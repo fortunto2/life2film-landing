@@ -216,6 +216,7 @@ const res = RESULT[lang];
   const R = (key: string, vars: Record<string, string> = {}) =>
     (RES[key] ?? key).replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
     import { loadEngine } from '../../lib/engine';
+    import { decodeAnyAudio } from '../../lib/audio-io';
     import { clock, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
 
     const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -362,10 +363,9 @@ const res = RESULT[lang];
       // about four at once before `new AudioContext()` starts throwing.
       const ctx = new AudioContext();
       try {
-        const bytes = await file.arrayBuffer();
         status(say.decoding);
 
-        audioBuffer = await ctx.decodeAudioData(bytes);
+        audioBuffer = await decodeAnyAudio(file, ctx);
 
         status(say.loadingAnalyser);
         const engine = await loadEngine();

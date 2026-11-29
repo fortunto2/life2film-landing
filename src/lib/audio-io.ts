@@ -59,3 +59,45 @@ export async function pushStereo(source: AudioBufferSource, L: Float32Array, R: 
   }
   source.close();
 }
+
+/** A video container by type or name: its sound is read through mediabunny before decodeAudioData. */
+export function isVideoFile(file: { type: string; name: string }): boolean {
+  return file.type.startsWith('video/') || /\.(mov|mp4|m4v|webm|mkv|3gp)$/i.test(file.name);
+}
+
+/** The track's sound as a 48 kHz stereo AudioBuffer through mediabunny; null when it has none it can decode. */
+async function demuxBuffer(file: File): Promise<AudioBuffer | null> {
+  const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
+  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  const pcm = await trackStereo(await input.getPrimaryAudioTrack(), await input.computeDuration());
+  if (!pcm || !pcm[0].length) return null;
+  const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });
+  b.getChannelData(0).set(pcm[0]);
+  b.getChannelData(1).set(pcm[1]);
+  return b;
+}
+
+/**
+ * A file's sound as an AudioBuffer, whatever the container. Safari's decodeAudioData refuses an
+ * iPhone .mov («EncodingError: Decoding failed»: 5 people of 5 on /tools/bpm-detector/ who picked
+ * a .mov on iOS, 24-28 Nov 2026), so a video goes through mediabunny first — which also never
+ * loads the whole file — and decodeAudioData is the fallback; audio files go the other way round.
+ */
+export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise<AudioBuffer> {
+  const viaBrowser = async () => ctx.decodeAudioData(await file.arrayBuffer());
+  const viaDemux = async () => {
+    const b = await demuxBuffer(file);
+    if (!b) throw new Error('This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.');
+    return b;
+  };
+  const [first, second] = isVideoFile(file) ? [viaDemux, viaBrowser] : [viaBrowser, viaDemux];
+  try {
+    return await first();
+  } catch (error) {
+    try {
+      return await second();
+    } catch {
+      throw error;
+    }
+  }
+}
