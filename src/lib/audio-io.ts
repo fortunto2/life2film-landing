@@ -78,10 +78,33 @@ async function demuxBuffer(file: File): Promise<AudioBuffer | null> {
 }
 
 /**
+ * The video's sound track copied, not decoded, into an audio-only .m4a: the AAC packets as they are.
+ * Needs no WebCodecs, so it is the door for a browser that has no AudioDecoder (Safari 18). Null
+ * when the track cannot be copied into MP4.
+ */
+async function soundAsM4a(file: File): Promise<ArrayBuffer | null> {
+  const { Input, BlobSource, ALL_FORMATS, Output, Mp4OutputFormat, BufferTarget, Conversion } = await loadMediabunny();
+  const target = new BufferTarget();
+  const conversion = await Conversion.init({
+    input: new Input({ source: new BlobSource(file), formats: ALL_FORMATS }),
+    output: new Output({ format: new Mp4OutputFormat(), target }),
+    video: { discard: true },
+    copy: { mode: 'forced' },
+    showWarnings: false,
+  });
+  if (!conversion.isValid) return null;
+  await conversion.execute();
+  return target.buffer;
+}
+
+/**
  * A file's sound as an AudioBuffer, whatever the container. Safari's decodeAudioData refuses an
  * iPhone .mov («EncodingError: Decoding failed»: 5 people of 5 on /tools/bpm-detector/ who picked
  * a .mov on iOS, 24-28 Nov 2026), so a video goes through mediabunny first — which also never
  * loads the whole file — and decodeAudioData is the fallback; audio files go the other way round.
+ * Safari 18 has no AudioDecoder, so mediabunny cannot decode there either (the first .mov after the
+ * fix, 29 Nov, Safari 18 / iOS, failed both ways): the last door copies the sound into an .m4a,
+ * which decodeAudioData reads.
  */
 export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise<AudioBuffer> {
   const viaBrowser = async () => ctx.decodeAudioData(await file.arrayBuffer());
@@ -90,14 +113,19 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise
     if (!b) throw new Error('This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.');
     return b;
   };
-  const [first, second] = isVideoFile(file) ? [viaDemux, viaBrowser] : [viaBrowser, viaDemux];
-  try {
-    return await first();
-  } catch (error) {
+  const viaCopy = async () => {
+    const m4a = await soundAsM4a(file);
+    if (!m4a) throw new Error('no sound track to copy');
+    return ctx.decodeAudioData(m4a);
+  };
+  const doors = isVideoFile(file) ? [viaDemux, viaBrowser, viaCopy] : [viaBrowser, viaDemux];
+  let first: unknown;
+  for (const door of doors) {
     try {
-      return await second();
-    } catch {
-      throw error;
+      return await door();
+    } catch (error) {
+      first ??= error;
     }
   }
+  throw first;
 }
