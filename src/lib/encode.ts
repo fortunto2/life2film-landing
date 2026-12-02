@@ -114,10 +114,30 @@ export const STALE_PAGE_MESSAGE = 'The site was updated while this page was open
 /** Loaded once and shared: two tools on one page must not fetch 670 KB twice. */
 let libraryPromise: Promise<typeof import('mediabunny')> | null = null;
 
+type Mediabunny = typeof import('mediabunny');
+
+/**
+ * mediabunny whose `BlobSource` reads a file in `slice().arrayBuffer()` pieces instead of keeping
+ * `blob.stream()` readers open. Up to four such readers per file stay open after the Input is gone
+ * (its dispose cancels none), and on Android Chrome a picked video's later reads then fail as
+ * «TypeError: network error»: 15 people in 7 days to 2 Dec 2026, 17 of 18 on Android, nearly all
+ * at the run after the same file had opened, several after an earlier run on the page had saved.
+ * Safari and iOS already read this way (mediabunny turns streams off for WebKit).
+ */
+export function withSliceReads(library: Mediabunny): Mediabunny {
+  type Options = ConstructorParameters<Mediabunny['BlobSource']>[1];
+  class SliceBlobSource extends library.BlobSource {
+    constructor(blob: Blob, options: Options = {}) {
+      super(blob, { useStreamReader: false, ...options });
+    }
+  }
+  return { ...library, BlobSource: SliceBlobSource };
+}
+
 export function loadMediabunny() {
   // A failed fetch is not cached: a dropped connection used to leave the promise rejected for the
   // life of the page, so every later click failed without trying again.
-  libraryPromise ??= import('mediabunny').catch((error) => {
+  libraryPromise ??= import('mediabunny').then(withSliceReads, (error) => {
     libraryPromise = null;
     // A deploy renames every chunk, so a page opened before it asks for a file that is gone.
     // Seen 4 times to 19 Nov 2026 as «Failed to fetch dynamically imported module»; retrying cannot help.
