@@ -20,4 +20,5 @@ const { lang, accept, formats, multiple = false } = Astro.props;
 const chrome = CHROME[lang];
 const label = Astro.props.label ?? chrome.chooseFile;
 ---
-<label class="drop" id="drop" for="file"><input type="file" id="file" accept={accept} multiple={multiple} hidden /><strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>
+{/* Two inputs written out: `multiple={false}` renders as multiple="false", which a browser reads as multiple. */}
+<label class="drop" id="drop" for="file">{multiple ? <input type="file" id="file" accept={accept} multiple hidden /> : <input type="file" id="file" accept={accept} hidden />}<strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>
