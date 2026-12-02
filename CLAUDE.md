@@ -76,7 +76,8 @@ never `git checkout`.
 A change to a component's imports or shared markup: build before and after and diff the HTML of every
 page (hashes of `/_astro/*` masked). Astro orders a page's stylesheets by import positions, so an
 added import can move a tool's CSS past `ToolPage.css` and flip rules that tie on specificity
-(2 Dec 2026: 35 tools flipped; see the AI-NOTE in `ToolPage.astro`).
+(2 Dec 2026: 35 tools flipped; see the AI-NOTE in `ToolPage.astro`). `npm run check:links` on a build
+refuses that flip and a file input with `multiple="…"`.
 
 ## Commits
 
