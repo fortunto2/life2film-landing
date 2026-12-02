@@ -38,6 +38,7 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
   import { saveBlob, formatBytes, probe, encode, type Probe } from '../../lib/encode';
   import { el, toolWords, baseName } from '../../lib/strings';
   import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { pickSize, smallerSizes } from '../../lib/resize-pick';
 
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
@@ -49,7 +50,12 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
     if (!file || busy) return;
     const edge = Number(el<HTMLSelectElement>('size').value);
     const W = info?.width ?? 0, H = info?.height ?? 0;
-    if (W && H && Math.max(W, H) <= edge) { status(w.up, 1, true); return; }
+    if (W && H && Math.max(W, H) <= edge) {
+      // A refusal is an event too: silence here read as «people pressed the button and left».
+      toolFailed('run', new Error(`not_smaller: ${W}x${H} to ${edge}`), file);
+      status(w.up, 1, true);
+      return;
+    }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     try {
@@ -74,6 +80,20 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
     file = f;
     fileChosen(f, how);
     info = await probe(f).catch(() => null);
+    // Offer only sizes that shrink this file, and start on the largest of them.
+    const select = el<HTMLSelectElement>('size');
+    const sizes = [...select.options].map((o) => Number(o.value));
+    const edge = Math.max(info?.width ?? 0, info?.height ?? 0);
+    const ok = smallerSizes(sizes, edge);
+    for (const o of select.options) o.disabled = !ok.includes(Number(o.value));
+    const size = pickSize(sizes, edge, Number(select.value));
+    if (size) select.value = String(size);
+    el<HTMLButtonElement>('run').disabled = !size;
+    if (!size) {
+      toolFailed('open', new Error(`not_smaller: ${info?.width}x${info?.height} is below every size`), f);
+      status(w.up, 1, true);
+      return;
+    }
     status(info?.width ? w.source.replace('{w}', String(info.width)).replace('{h}', String(info.height)) : f.name);
   }
   el<HTMLInputElement>('file').addEventListener('change', (e) => void take((e.target as HTMLInputElement).files?.[0], 'picker'));

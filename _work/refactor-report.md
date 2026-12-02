@@ -290,3 +290,22 @@ Checks: `astro check` 0 errors, 70 hints; 46 files, 263 tests; build 422 pages; 
 local rules pass on it (339 tool pages load ToolPage.css last). Browser: Playwright against a
 static server over that build, fixtures made with ffmpeg; no page errors. The server was stopped
 and `dist` removed afterwards.
+
+## 2 Dec, after the owner's «пуш и деплой, аналитику проверь»
+
+Rebased onto origin/main (`58f892c`: picked files are read in `slice().arrayBuffer()` pieces).
+
+Analytics, life2film web tools, 7 days (`tool_failed` by reason, bots excluded):
+
+- `TypeError: network error`, Chrome on Android, about 60 events over ten tools (auto-montage 14,
+  reverse 9, boomerang 7, cut-part 4, …). The fix is `dcd6ea8` on main, now under this branch.
+- resize-video: 11 files, 8 runs, 0 saved, 0 failures. Cause: 720p was preselected and the tool
+  refuses to scale up, silently for analytics. Fixed: after a pick only sizes smaller than the
+  source are offered, the largest of them is selected, and a refusal is sent as `tool_failed`
+  (`not_smaller`). Core `src/lib/resize-pick.ts` with tests. Browser: 1280x720 → 854 selected,
+  saved file measured 854x480 by ffprobe; 640x360 → button disabled with the message.
+- Not fixed: crop-video on Firefox/Android (`undecodable_source_codec`, 6 events, one visitor);
+  audio-to-video «Importing a module script failed» on Safari iOS (4 events on 2 Dec, looks like a
+  page kept open across a deploy, not confirmed); AVI files (8 events, the message already says so).
+
+Checks: `astro check` 0 errors, 70 hints; 271 tests; build 422 pages; 339 tool pages pass the local deploy rules.
