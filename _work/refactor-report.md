@@ -177,3 +177,29 @@ Skipped, with the reason:
 - **`fill` instead of ~114 `.replace('{k}', v)`**, the recorders' text-only `status`, moving
   `appAfterBy` onto `Tool`/`ToolTranslation` (18 strings, content migration), exporting a
   standalone status line from superduper-tools (package change).
+
+## Second /code-review high (on HEAD `deb1831`) and what it settled
+
+The reviewer rebuilt HEAD (422 pages) and walked tools in a browser, so the open point above
+("Not rebuilt after `415c5ca`") is closed:
+
+- `ToolPage.*.css` is the last stylesheet link on every `/tools/*` and `/<lang>/tools/*` page;
+  no `multiple="false"`; multi-file inputs keep `multiple`.
+- Files it saved from the tools, measured here with ffprobe from a 3.0 s 320x240 clip: fade 3.03 s,
+  speed 2x 1.55 s, loop x3 9.03 s, boomerang 11.8 s, resize 9:16 134x240, video-to-mp3 3.03 s MP3,
+  merge of two 5.04 s. No correctness bugs; three nits.
+
+Done about the nits:
+
+1. The stylesheet order had no automatic check. `scripts/check-links.mjs` (run by `npm run deploy`
+   after the build) now refuses a build where ToolPage.css is not the last stylesheet on a tool page
+   or a file input has `multiple="…"`. Known-answer run of the same two rules: baseline build 0 and 0
+   of 339 tool pages, the reviewer's HEAD build 0 and 0, the build with the two regressions 230 and 314.
+2. This report is committed although `_work` is gitignored: the run's brief asked for it. Drop the
+   file when merging if it should not live on main.
+3. `ToolDrop` falls back to «Choose a file» also for a `multiple` input without a `label`: left, every
+   locale passes its own label today.
+
+Left behind by that review and not removable from this session (a safety check refuses the delete):
+`.playwright-mcp/` in the worktree (22 downloaded test outputs, 4.6 MB, untracked). Its two static
+servers on ports 4391 and 4392 were stopped.

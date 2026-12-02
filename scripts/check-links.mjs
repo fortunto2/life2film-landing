@@ -22,6 +22,23 @@ if (missing.size) {
   console.error(`${missing.size} internal links point at nothing`);
   process.exit(1);
 }
+// Tool pages: ToolPage.css must be the LAST stylesheet (its rules tie on specificity with some tools'
+// own and are the ones that win), and no file input may carry multiple="…" with a value (a browser
+// reads multiple="false" as multiple). Both broke on 2 Dec 2026 with types and tests green: Astro
+// orders stylesheets by import positions, and renders `multiple={false}` as multiple="false".
+const wrong = [];
+for (const f of files) {
+  if (!/[\\/]tools[\\/][^\\/]+[\\/]index\.html$/.test(f)) continue;
+  const html = readFileSync(f, 'utf8');
+  const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+  if (sheets.some((h) => /\/ToolPage\./.test(h)) && !/\/ToolPage\./.test(sheets.at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
+  if (/<input[^>]*\smultiple="/.test(html)) wrong.push(`a file input with multiple="…": ${f}`);
+}
+if (wrong.length) {
+  for (const w of wrong.slice(0, 20)) console.error(w);
+  console.error(`${wrong.length} tool pages are built wrong`);
+  process.exit(1);
+}
 // Links to our other sites (from the shared registry) must answer 200 too: on 20 Nov 2026 every
 // locale hub shipped visayes.app/ru/en/... for a week, and only an internal check had run.
 const ours = /href="(https:\/\/(?:visayes\.app|superduperai\.co)\/[^"#?]*)/g;
