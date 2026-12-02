@@ -435,20 +435,20 @@ export const tr: ToolTranslations = {
     searchPhrase: 'Videoyu tersine çevirme online',
     title: 'Videoyu Tersine Çevir Online Ücretsiz — geriye oynat, yükleme yok',
     description:
-      'Videoyu online ve ücretsiz tersine çevirin: klip geriye oynar, ses de ters çevrilebilir. 60 saniyeye kadar klipler. Tarayıcıda, yükleme yok.',
+      'Videoyu online ve ücretsiz tersine çevirin: klip geriye oynar, ses de ters çevrilebilir. 5 dakikaya kadar klipler. Tarayıcıda, yükleme yok.',
     heading: 'Videoyu',
     accent: 'tersine çevir',
     lede: 'Bir klibi geriye oynatın. Cihazınızdan hiçbir şey çıkmaz.',
     blurb: 'Klip geriye, sesi ters çevrilmiş ya da sessiz.',
     featureList: [
-      '60 saniyeye kadar klipler',
+      '5 dakikaya kadar klipler',
       'Ses de ters çevrilir ya da kaldırılır',
       'Her şey tarayıcıda: yükleme yok',
     ],
     faq: [
       {
-        q: 'Neden yalnızca 60 saniye?',
-        a: 'Ters çevirmek için sonucun ilk karesinden önce tüm klibin çözülmesi gerekir; bir sekmeye bir dakika rahatça sığar.',
+        q: 'Neden 5 dakikaya kadar?',
+        a: 'Görüntü birkaç karede bir ters çevrilir, ama ters çevrilen sesin tamamı bellekte durmalıdır; bir sekmeye beş dakika rahatça sığar.',
       },
     ],
   },

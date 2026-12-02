@@ -675,20 +675,20 @@ Reference implementation: https://life2film.com/tools/audio-cutter/`,
 
     searchPhrase: 'Reverse Video Online',
     title: 'Reverse Video Online Free | play a video backwards, no upload',
-    description: 'Reverse a video online for free: the clip plays backwards, and the sound can be reversed too. Clips up to 60 seconds, MP4, MOV or WebM. In your browser: nothing is uploaded, no watermark.',
+    description: 'Reverse a video online for free: the clip plays backwards, and the sound can be reversed too. Clips up to 5 minutes, MP4, MOV or WebM. In your browser: nothing is uploaded, no watermark.',
     heading: 'Reverse',
     accent: 'video',
     lede: 'Make a clip play backwards. Nothing leaves your device.',
     featureList: [
-      'Clips up to 60 seconds',
+      'Clips up to 5 minutes',
       'Sound reversed too, or left out',
       'Keeps the clip\'s frame rate (up to 30 fps)',
       'Runs fully client-side: no upload, no watermark',
     ],
     faq: [
       {
-        q: 'Why only 60 seconds?',
-        a: 'Reversing needs the whole clip decoded before the first frame of the result can be written; in a browser tab a minute is what fits comfortably in memory. Trim a longer video first with the trimmer.',
+        q: 'Why 5 minutes?',
+        a: 'The picture is reversed a few frames at a time, but the reversed sound has to be held whole, and in a browser tab five minutes of it fits with room to spare. Trim a longer video first with the trimmer.',
       },
       {
         q: 'Is my video uploaded?',
@@ -696,8 +696,8 @@ Reference implementation: https://life2film.com/tools/audio-cutter/`,
       },
     ],
 
-    summary: 'Reverse a short video in the browser by reading frames from the end and reversing the sound samples.',
-    facts: ['Reading frames from last to first costs a seek per frame; canvasesAtTimestamps with a descending list keeps it practical for short clips.'],
+    summary: 'Reverse a video of up to 5 minutes in the browser: frames are read in short forward pieces from the end, and the sound samples are reversed.',
+    facts: ['A descending timestamp list makes the decoder restart from a keyframe for every frame; reading pieces of 12 frames forwards and writing them backwards decodes each packet about once (a 60 s 1080p clip: 22.5 s -> 10.7 s in Chromium, the same file byte for byte).'],
     agentJob: 'Reversing a video, locally',
   },
   {

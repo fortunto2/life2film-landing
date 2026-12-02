@@ -1,12 +1,32 @@
 /**
- * Play a video backwards. Frames are read at the clip's own frame rate (capped at 30) from the last
- * to the first and written forwards; the sound, if kept, is decoded whole and reversed sample by
- * sample. Both need the clip in memory, hence the 60-second limit.
+ * Play a video backwards. The picture is read in short pieces from the end: inside a piece the
+ * timestamps ascend, so the decoder reads each packet once, and the piece's frames are written out
+ * last-to-first. (A descending list made every frame decode again from its keyframe: a minute was
+ * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
+ * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 
-export const REVERSE_LIMIT = 60;
+export const REVERSE_LIMIT = 300;
+/** Frames held at once: 12 at 1920x1080 is ~100 MB of canvases. */
+const PIECE_FRAMES = 12;
+
+/**
+ * The frame times of a reversed clip, grouped into pieces that are each read forwards. Concatenating
+ * every piece reversed gives `duration - (i + 0.5) / fps` for i = 0..count-1: the result's frame i
+ * shows the source at that time.
+ */
+export function reversePieces(duration: number, fps: number, perPiece = PIECE_FRAMES): number[][] {
+  const count = Math.max(1, Math.floor(duration * fps));
+  const pieces: number[][] = [];
+  for (let start = 0; start < count; start += perPiece) {
+    const piece: number[] = [];
+    for (let i = Math.min(count, start + perPiece) - 1; i >= start; i--) piece.push(Math.max(0, duration - (i + 0.5) / fps));
+    pieces.push(piece);
+  }
+  return pieces;
+}
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
 export async function reverseVideo(
@@ -24,11 +44,10 @@ export async function reverseVideo(
   if (!video) throw new Error('That file has no picture.');
   if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
   const duration = await input.computeDuration();
-  if (duration > REVERSE_LIMIT + 0.5) throw new Error(`Reversing works on clips up to ${REVERSE_LIMIT} seconds; trim this one first.`);
+  if (duration > REVERSE_LIMIT + 0.5) throw new Error(`Reversing works on clips up to ${REVERSE_LIMIT / 60} minutes; trim this one first.`);
 
   const stats = await video.computePacketStats(300).catch(() => null);
   const fps = Math.min(30, Math.max(1, Math.round(stats?.averagePacketRate ?? 30)));
-  const count = Math.max(1, Math.floor(duration * fps));
 
   const scale = Math.min(1, 1920 / Math.max(video.displayWidth, video.displayHeight));
   const width = even(video.displayWidth * scale);
@@ -54,32 +73,43 @@ export async function reverseVideo(
   if (asource) output.addAudioTrack(asource);
   await output.start();
 
-  const times = Array.from({ length: count }, (_, i) => Math.max(0, duration - (i + 0.5) / fps));
+  const pieces = reversePieces(duration, fps);
+  const count = pieces.reduce((n, p) => n + p.length, 0);
+  const held = Array.from({ length: PIECE_FRAMES }, () => new OffscreenCanvas(width, height));
+  const reader = new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 });
   let i = 0;
-  for await (const wrapped of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(times)) {
-    if (wrapped) ctx.drawImage(wrapped.canvas as CanvasImageSource, 0, 0);
-    await vsource.add(i / fps, 1 / fps);
-    i++;
+  for (const piece of pieces) {
+    // `piece` ascends; frame k of it lands at position piece.length - 1 - k of the output.
+    let k = 0;
+    for await (const wrapped of reader.canvasesAtTimestamps(piece)) {
+      const hold = held[k]!.getContext('2d');
+      if (wrapped && hold) hold.drawImage(wrapped.canvas as CanvasImageSource, 0, 0);
+      k++;
+    }
+    for (let j = piece.length - 1; j >= 0; j--) {
+      ctx.drawImage(held[j]!, 0, 0);
+      await vsource.add(i / fps, 1 / fps);
+      i++;
+    }
     onProgress?.(Math.min(0.95, (i / count) * (asource ? 0.8 : 0.95)));
   }
   vsource.close();
 
   if (asource && audio) {
-    // Gather the whole sound as stereo at `rate`, then write it reversed in one-second pieces.
-    const left: Float32Array[] = [];
-    const right: Float32Array[] = [];
+    // Gather the whole sound as stereo at `rate` into one buffer per channel, then reverse in place.
+    const cap = Math.ceil((duration + 1) * rate);
+    let L = new Float32Array(cap);
+    let R = new Float32Array(cap);
+    let n = 0;
     for await (const { buffer } of new AudioBufferSink(audio).buffers(0, duration)) {
-      left.push(buffer.getChannelData(0).slice());
-      right.push(buffer.getChannelData(Math.min(1, buffer.numberOfChannels - 1)).slice());
+      const m = Math.min(buffer.length, cap - n);
+      if (m <= 0) break;
+      L.set(buffer.getChannelData(0).subarray(0, m), n);
+      R.set(buffer.getChannelData(Math.min(1, buffer.numberOfChannels - 1)).subarray(0, m), n);
+      n += m;
     }
-    const join = (parts: Float32Array[]) => {
-      const all = new Float32Array(parts.reduce((s, p) => s + p.length, 0));
-      let o = 0;
-      for (const p of parts) { all.set(p, o); o += p.length; }
-      return all.reverse();
-    };
-    const L = join(left);
-    const R = join(right);
+    L = L.subarray(0, n).reverse();
+    R = R.subarray(0, n).reverse();
     for (let o = 0; o < L.length; o += rate) {
       const n = Math.min(rate, L.length - o);
       const b = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate: rate });
