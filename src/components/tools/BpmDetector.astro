@@ -206,13 +206,14 @@ const res = RESULT[lang];
   }
 
     import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, el, baseName } from '../../lib/strings';
+    import { toolStrings, el, baseName } from '../../lib/strings';
   const RES = JSON.parse(document.getElementById('bpmI18n')?.dataset.strings ?? '{}') as Record<string, string>;
   const R = (key: string, vars: Record<string, string> = {}) =>
     (RES[key] ?? key).replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
     import { loadEngine } from '../../lib/engine';
     import { decodeAnyAudio } from '../../lib/audio-io';
     import { clock, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
+    import { dropHover } from '../../lib/tool-dom';
 
     const say = toolStrings();
 
@@ -418,18 +419,7 @@ const res = RESULT[lang];
       if (file) { fileChosen(file, 'picker'); void analyse(file); }
     });
 
-    for (const type of ['dragenter', 'dragover']) {
-      drop.addEventListener(type, (e) => {
-        e.preventDefault();
-        drop.classList.add('over');
-      });
-    }
-    for (const type of ['dragleave', 'drop']) {
-      drop.addEventListener(type, (e) => {
-        e.preventDefault();
-        drop.classList.remove('over');
-      });
-    }
+    dropHover(drop);
     drop.addEventListener('drop', (e) => {
       const file = (e as DragEvent).dataTransfer?.files?.[0];
       if (file) { fileChosen(file, 'drop'); void analyse(file); }

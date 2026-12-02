@@ -178,7 +178,7 @@ const chrome = CHROME[lang];
 <script>
   import { fileChosen, toolFailed, track as report } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
   import {
     probe, encodeDetailed, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -576,12 +576,7 @@ const chrome = CHROME[lang];
     if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
   });
 
-  for (const type of ['dragenter', 'dragover']) {
-    drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  }
-  for (const type of ['dragleave', 'drop']) {
-    drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.remove('over'); });
-  }
+  dropHover(drop);
   drop.addEventListener('drop', (e) => {
     const chosen = (e as DragEvent).dataTransfer?.files?.[0];
     if (chosen) { fileChosen(chosen, 'drop'); void open(chosen); }

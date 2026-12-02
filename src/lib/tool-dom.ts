@@ -10,7 +10,9 @@ export function showStatus(message: string, fraction?: number, isError = false):
   box.hidden = false;
   box.classList.toggle('err', isError);
   document.getElementById('statusText')!.textContent = message;
-  if (fraction !== undefined) document.getElementById('fill')!.style.width = `${Math.round(fraction * 100)}%`;
+  // No bar on a page that rendered `<ToolStatus bar={false} />`: the fraction is then ignored.
+  const bar = document.getElementById('fill');
+  if (bar && fraction !== undefined) bar.style.width = `${Math.round(fraction * 100)}%`;
 }
 
 /** Mark the dropzone with `over` while a drag hovers, and stop the browser opening the dropped file. */

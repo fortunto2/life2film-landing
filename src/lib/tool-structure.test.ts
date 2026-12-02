@@ -24,6 +24,13 @@ describe('tool structure', () => {
     });
     expect(broken).toEqual([]);
   });
+  it('a component whose script reads its words also renders them (toolWords() gives {} otherwise, and the first w.saved throws mid-run)', () => {
+    const silent = readdirSync('src/components/tools').filter((f) => {
+      const src = readFileSync(`src/components/tools/${f}`, 'utf8');
+      return src.includes('toolWords()') && !/<ToolStrings [^>]*words=\{/.test(src) && !src.includes('id="words" data-words=');
+    });
+    expect(silent).toEqual([]);
+  });
   it('no scaffold TODO is left in a tool’s text', () => {
     expect(TOOLS.filter((t) => JSON.stringify(t).includes('TODO')).map((t) => t.slug)).toEqual([]);
   });
