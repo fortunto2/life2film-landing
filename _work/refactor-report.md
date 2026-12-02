@@ -1,3 +1,10 @@
+> **Handoff, 2 Dec 2026 (parked).**
+> State: everything is in main (`bc75543`) and deployed (Pages `1d2538e4`); tree clean, no WIP; this note is the only commit on the branch after main.
+> Left: AddTextToVideo, AudioToVideo, AddLogo and the multi-file tools need a shell change before `mountTool`; scripts over 150 lines; `encodeDetailed` (222 lines); losing CSS rules in CutSection, SceneDetector, VideoSplitter, BpmDetector.
+> For superduper-tools: `messageOf` shows English text inside localized lines; `mountTool` does not clear the file input.
+> Read in a week: `tool_failed` «network error» on Android (was ~60 in 7 days) and resize-video saved/run (was 0 of 8).
+> Next command: `npx astro check && npx vitest run`, then pick the next item from "Left after this pass" below.
+
 # Refactor report: web tools (life2film-landing)
 
 Branch `fortunto2/refactor-l2f-tools`, 2 Dec 2026, unattended run. Scope: `src/pages/tools`,
