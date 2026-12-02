@@ -57,18 +57,15 @@ const words = WORDS[lang] ?? WORDS.en!;
 </style>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, encodeDetailed, saveBlob, formatBytes, CONTAINER_EXTENSION, type Container, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  const fileInput = el<HTMLInputElement>('file');
-  let file: File | null = null;
   let info: Probe | null = null;
-  let busy = false;
 
   /** The largest rectangle of the chosen shape inside the picture, slid along the free axis. Even sizes: encoders want them. */
   function rect(W: number, H: number) {
@@ -98,7 +95,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   }
 
   async function open(chosen: File) {
-    file = chosen;
     try {
       status(say.reading);
       info = await probe(chosen);
@@ -116,16 +112,16 @@ const words = WORDS[lang] ?? WORDS.en!;
   el('shape').addEventListener('change', drawBox);
   el('pos').addEventListener('input', drawBox);
 
-  el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (!file || !info || busy) return;
-    const crop = rect(info.width, info.height);
-    if (crop.width >= info.width - 1 && crop.height >= info.height - 1) { status(w.same, 1); return; }
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    const container = containerOf(file);
-    const name = baseName(file.name, 'video');
-    const shape = el<HTMLSelectElement>('shape').value;
-    try {
+  mountTool({
+    onFiles: ([f], via) => { info = null; fileChosen(f, via); void open(f); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
+      if (!info) return;
+      const crop = rect(info.width, info.height);
+      if (crop.width >= info.width - 1 && crop.height >= info.height - 1) { status(w.same, 1); return; }
+      const container = containerOf(file);
+      const name = baseName(file.name, 'video');
+      const shape = el<HTMLSelectElement>('shape').value;
       status(fill(say.working, { n: 0 }), 0);
       const result = await encodeDetailed(file, {
         container, crop,
@@ -134,16 +130,6 @@ const words = WORDS[lang] ?? WORDS.en!;
       saveBlob(result.blob, `${name}-${shape.replace(':', 'x')}.${CONTAINER_EXTENSION[container]}`);
       track('result_saved', { placement: 'result', format: container, shape: shape.replace(':', 'x') }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{w}', String(crop.width)).replace('{h}', String(crop.height)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
+    },
   });
-
-  fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void open(f); } });
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void open(f); } });
 </script>

@@ -45,18 +45,15 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
 </style>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { filterVideo, filterOf, PRESETS, type Look } from '../../lib/video-filter';
   import { el, toolWords, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
   const preview = el<HTMLVideoElement>('preview');
   const keys = ['brightness', 'contrast', 'saturation', 'warmth'] as const;
-  let file: File | null = null;
-  let busy = false;
   let preset = 'none';
 
   const look = (): Look => Object.fromEntries(keys.map((k) => [k, Number(el<HTMLInputElement>(k).value)])) as unknown as Look;
@@ -69,35 +66,21 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
     show();
   }));
 
-  el('run').addEventListener('click', async () => {
-    if (!file || busy) return;
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    try {
+  mountTool({
+    onFiles: ([f], via, status) => {
+      fileChosen(f, via);
+      preview.src = URL.createObjectURL(f);
+      preview.hidden = false;
+      void preview.play().catch(() => {});
+      show();
+      status(f.name);
+    },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
       const blob = await filterVideo(file, look(), (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(blob, `${baseName(file.name)}-${preset}.mp4`);
       track('result_saved', { placement: 'result', preset }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
+    },
   });
-
-  const take = (f: File | undefined, how: 'picker' | 'drop') => {
-    if (!f) return;
-    file = f;
-    fileChosen(f, how);
-    preview.src = URL.createObjectURL(f);
-    preview.hidden = false;
-    void preview.play().catch(() => {});
-    show();
-    status(f.name);
-  };
-  el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

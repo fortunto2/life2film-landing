@@ -50,18 +50,15 @@ const words = WORDS[lang] ?? WORDS.en!;
 </div>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, encodeDetailed, saveBlob, formatBytes, preciseClock, CONTAINER_EXTENSION, type Container, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const words = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  const fileInput = el<HTMLInputElement>('file');
-  let file: File | null = null;
   let info: Probe | null = null;
-  let busy = false;
 
   /** Keep the source's container: MOV stays MOV, WebM stays WebM, anything else becomes MP4. */
   function containerOf(f: File): Container {
@@ -72,7 +69,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   }
 
   async function open(chosen: File) {
-    file = chosen;
     try {
       status(say.reading);
       info = await probe(chosen);
@@ -88,17 +84,17 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   }
 
-  el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (!file || busy || !info) return;
-    const rotate = Number(el<HTMLSelectElement>('rotate').value) as 0 | 90 | 180 | 270;
-    const flip = el<HTMLInputElement>('flip').checked;
-    const bake = el<HTMLInputElement>('bake').checked;
-    if (!rotate && !flip) { status(words.nothing, 1); return; }
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    const container = containerOf(file);
-    const name = baseName(file.name, 'video');
-    try {
+  mountTool({
+    onFiles: ([f], via) => { info = null; fileChosen(f, via); void open(f); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return words.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
+      if (!info) return;
+      const rotate = Number(el<HTMLSelectElement>('rotate').value) as 0 | 90 | 180 | 270;
+      const flip = el<HTMLInputElement>('flip').checked;
+      const bake = el<HTMLInputElement>('bake').checked;
+      if (!rotate && !flip) { status(words.nothing, 1); return; }
+      const container = containerOf(file);
+      const name = baseName(file.name, 'video');
       status(fill(say.working, { n: 0 }), 0);
       const result = await encodeDetailed(file, {
         container,
@@ -110,23 +106,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       saveBlob(result.blob, `${name}-rotated.${CONTAINER_EXTENSION[container]}`);
       track('result_saved', { placement: 'result', format: container, turn: String(rotate) + (flip ? 'f' : '') + (bake ? 'b' : ''), copied: result.copiedVideo ? 'yes' : 'no' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status((result.copiedVideo ? words.copied : words.reencoded).replace('{size}', formatBytes(result.blob.size)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(words.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
-  });
-
-  fileInput.addEventListener('change', () => {
-    const chosen = fileInput.files?.[0];
-    if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
-  });
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => {
-    const chosen = (e as DragEvent).dataTransfer?.files?.[0];
-    if (chosen) { fileChosen(chosen, 'drop'); void open(chosen); }
+    },
   });
 </script>
 
