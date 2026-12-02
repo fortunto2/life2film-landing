@@ -46,22 +46,18 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { GIFEncoder, quantize, applyPalette } from 'gifenc';
+  import { mountTool, messageOf, type StatusFn } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { openVideo, type VideoSource } from '../../lib/frames';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  const fileInput = el<HTMLInputElement>('file');
-  let file: File | null = null;
   let source: VideoSource | null = null;
-  let busy = false;
 
-  async function open(chosen: File) {
-    file = chosen;
+  async function open(chosen: File, status: StatusFn) {
     source?.release();
     try {
       status(say.reading);
@@ -76,21 +72,21 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   }
 
-  el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (!file || !source || busy) return;
-    const start = Math.max(0, Math.min(Number(el<HTMLInputElement>('start').value) || 0, source.duration - 0.1));
-    let len = Number(el<HTMLInputElement>('len').value) || 4;
-    if (len > 15) { len = 15; el<HTMLInputElement>('len').value = '15'; }
-    len = Math.min(len, source.duration - start);
-    const fps = Number(el<HTMLSelectElement>('fps').value);
-    const width = Math.min(Number(el<HTMLSelectElement>('width').value), source.width);
-    // frameAt scales the LONG edge; for a portrait clip that is the height.
-    const longEdge = source.height > source.width ? Math.round((width * source.height) / source.width) : width;
-    const count = Math.max(1, Math.round(len * fps));
-    const delay = Math.round(1000 / fps);
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    try {
+  mountTool({
+    onFiles: ([f], via, status) => { fileChosen(f, via); void open(f, status); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
+      if (!source) return;
+      const start = Math.max(0, Math.min(Number(el<HTMLInputElement>('start').value) || 0, source.duration - 0.1));
+      let len = Number(el<HTMLInputElement>('len').value) || 4;
+      if (len > 15) { len = 15; el<HTMLInputElement>('len').value = '15'; }
+      len = Math.min(len, source.duration - start);
+      const fps = Number(el<HTMLSelectElement>('fps').value);
+      const width = Math.min(Number(el<HTMLSelectElement>('width').value), source.width);
+      // frameAt scales the LONG edge; for a portrait clip that is the height.
+      const longEdge = source.height > source.width ? Math.round((width * source.height) / source.width) : width;
+      const count = Math.max(1, Math.round(len * fps));
+      const delay = Math.round(1000 / fps);
       const gif = GIFEncoder();
       for (let i = 0; i < count; i++) {
         const frame = await source.frameAt(start + i / fps, longEdge);
@@ -113,16 +109,6 @@ const words = WORDS[lang] ?? WORDS.en!;
       saveBlob(blob, `${baseName(file.name, 'video')}.gif`);
       track('result_saved', { placement: 'result', format: 'gif', fps: String(fps) }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{n}', String(count)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
+    },
   });
-
-  fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void open(f); } });
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void open(f); } });
 </script>
