@@ -1,41 +1,85 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dropHover, showStatus } from './tool-dom';
+import { dropHover, hideStatus, showStatus } from './tool-dom';
 
-/** The three elements ToolStatus.astro renders, as plain objects: vitest runs without a DOM. */
-function fakePage() {
+/** The elements ToolStatus.astro renders, as plain objects: vitest runs without a DOM. */
+function fakePage({ bar = true }: { bar?: boolean } = {}) {
   const classes = new Set<string>();
-  const nodes = {
-    status: { hidden: true, classList: { toggle: (c: string, on: boolean) => (on ? classes.add(c) : classes.delete(c)) } },
-    statusText: { textContent: '' },
-    fill: { style: { width: '' } },
+  // Like the real DOMTokenList: without `force` the class flips.
+  const toggle = (c: string, force?: boolean) => {
+    const on = force === undefined ? !classes.has(c) : force;
+    if (on) classes.add(c); else classes.delete(c);
   };
-  vi.stubGlobal('document', { getElementById: (id: string) => nodes[id as keyof typeof nodes] ?? null });
-  return { nodes, classes };
+  const nodes: Record<string, unknown> = {
+    status: { hidden: true, classList: { toggle } },
+    statusText: { textContent: '' },
+    ...(bar ? { fill: { style: { width: '' } } } : {}),
+  };
+  vi.stubGlobal('document', { getElementById: (id: string) => nodes[id] ?? null });
+  return {
+    classes,
+    status: nodes.status as { hidden: boolean },
+    text: nodes.statusText as { textContent: string },
+    fill: nodes.fill as { style: { width: string } },
+  };
 }
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe('showStatus', () => {
   it('reveals the line, writes the message and moves the bar', () => {
-    const { nodes, classes } = fakePage();
+    const page = fakePage();
     showStatus('Encoding — 42%', 0.42);
-    expect(nodes.status.hidden).toBe(false);
-    expect(nodes.statusText.textContent).toBe('Encoding — 42%');
-    expect(nodes.fill.style.width).toBe('42%');
-    expect(classes.has('err')).toBe(false);
+    expect(page.status.hidden).toBe(false);
+    expect(page.text.textContent).toBe('Encoding — 42%');
+    expect(page.fill.style.width).toBe('42%');
+    expect(page.classes.has('err')).toBe(false);
   });
   it('leaves the bar where it was when no fraction is given', () => {
-    const { nodes } = fakePage();
+    const page = fakePage();
     showStatus('half', 0.5);
     showStatus('still half');
-    expect(nodes.fill.style.width).toBe('50%');
+    expect(page.fill.style.width).toBe('50%');
   });
-  it('marks an error and clears the mark on the next ordinary message', () => {
-    const { classes } = fakePage();
+  it('takes the bar back to 0 for a new run: 0 is a fraction, not «none»', () => {
+    const page = fakePage();
+    showStatus('Saved', 1);
+    showStatus('Working… 0%', 0);
+    expect(page.fill.style.width).toBe('0%');
+  });
+  it('rounds to whole percents and keeps the bar inside 0..100', () => {
+    const page = fakePage();
+    showStatus('a', 0.07); // 0.07 * 100 = 7.000000000000001
+    expect(page.fill.style.width).toBe('7%');
+    showStatus('b', 0.57); // 0.57 * 100 = 56.99999999999999
+    expect(page.fill.style.width).toBe('57%');
+    showStatus('c', 1.0000002);
+    expect(page.fill.style.width).toBe('100%');
+    showStatus('d', -0.2);
+    expect(page.fill.style.width).toBe('0%');
+  });
+  it('marks an error, and an ordinary message never does: every progress tick after it stays plain', () => {
+    const page = fakePage();
     showStatus('Could not read that file.', 1, true);
-    expect(classes.has('err')).toBe(true);
+    expect(page.classes.has('err')).toBe(true);
     showStatus('clip.mp4');
-    expect(classes.has('err')).toBe(false);
+    expect(page.classes.has('err')).toBe(false);
+    showStatus('10%', 0.1);
+    showStatus('20%', 0.2);
+    expect(page.classes.has('err')).toBe(false);
+  });
+  it('writes the message on a page without a bar and ignores the fraction', () => {
+    const page = fakePage({ bar: false });
+    expect(() => showStatus('Recording…', 0.5)).not.toThrow();
+    expect(page.text.textContent).toBe('Recording…');
+  });
+});
+
+describe('hideStatus', () => {
+  it('hides a line that was shown', () => {
+    const page = fakePage();
+    showStatus('Reading file…');
+    hideStatus();
+    expect(page.status.hidden).toBe(true);
   });
 });
 

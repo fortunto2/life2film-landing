@@ -139,7 +139,7 @@ finding the two regressions. What stands behind the fix without a build:
    `src/lib/strings.ts` (additions at the end), `tools/index.ts` (addition at the end), `tools.ts`
    and `tool-edits.ts` (two optional fields on 7 entries), new `tool-dom.ts`. If that branch edits
    a component's client script, the conflict is in the import lines and the removed helper lines.
-4. **No browser walk was done.** The client changes are moves of identical code, type-checked, but
+4. **No browser walk was done by this run** (superseded: the max-level review walked about 50 tools in Chrome on main and on the branch, see "Third review"). The client changes are moves of identical code, type-checked, but
    nothing was run in Chrome. Walk at least one `mountTool` tool (fade-video), one hand-wired
    (video-speed), one multi-file (merge-videos) and bpm-detector on the preview before deploy.
 5. Nothing was deployed, merged or pushed to main. `superduper-tools` was not touched.
@@ -160,7 +160,7 @@ found nothing measurable. Applied, none of it changes rendered HTML or CSS:
   so four tools no longer import CHROME for one label.
 - Test: every key of `appAfterBy` is a tool that exists.
 
-Checks after it: `astro check` 0 errors, 70 hints; 46 files, 258 tests. Not built (see above).
+Checks after it: `astro check` 0 errors, 70 hints; 46 files, 258 tests at that commit. Not built at that point (built later by the reviews, see below).
 
 Skipped, with the reason:
 
@@ -226,3 +226,47 @@ were stopped; if it reported, its findings are not in this report.
 Before merge: rebase on main (and on `fix-tool-failures` if it landed), `npm run build`,
 `npm run check:links`. Not merged, not deployed. `.playwright-mcp/` (untracked browser downloads of
 the review) and the session scratchpad are left for the owner to delete.
+
+## Third review (max level, started by the owner without a level) and the last commit
+
+It built main and HEAD, masked asset hashes and compared: the HTML and CSS of every page match main,
+including stylesheet order, `data-wait` and `multiple`. About 50 tools behaved the same in Chrome on
+both builds. No regression. Applied from its findings on this branch's own code:
+
+- `toolWords()` throws at load when `#words` is missing, as the inline parse on main did and as
+  `toolStrings()` does (raised by all three reviews; the lenient `{}` is gone).
+- `showStatus` now really matches the shell's status: fraction clamped to 0..1, a missing element
+  skipped. The comment said "cannot drift" while only the signature was shared.
+- `tool-dom.test.ts`: 8 tests. The review found 5 of 6 mutants of `tool-dom.ts` surviving; now 6 of 6
+  die (truthiness instead of `!== undefined`, the bar guard dropped, `hideStatus` showing, the
+  `isError` default removed, `Math.round` removed, the clamp removed). Mutants applied to the file
+  and reverted by copy, sha256 equal.
+- `scripts/check-links.mjs`: link tags are read in any attribute order, the rule fails when it
+  examined zero tool pages, and the last line prints how many it checked. Known-answer runs of its
+  local rules: main build and HEAD build pass with 339 tool pages; stubs with ToolPage.css first
+  (`href` before `rel`), with no ToolPage stylesheet, and with `multiple="false"` each exit 1.
+- CLAUDE.md: the dated count is gone from the rule (that file holds rules, not measurements).
+
+Pre-existing bugs it measured, identical on main, NOT fixed here (each changes behaviour; for the
+owner or the `fix-tool-failures` session):
+
+1. `TapTempo.astro:57`: the window keydown handler turns Enter/Space into a tap for any target but
+   an input, so «Start over» and links cannot be activated from the keyboard.
+2. `AutoSubtitles.astro:115`: picking a new file keeps the old cues and the result buttons; the old
+   captions download under the new file's name.
+3. `MergeVideos.astro:107`, `AudioJoiner.astro:112`, `PhotosToVideo.astro:118`: the file inputs are
+   never cleared, so removing a file and picking the same one again adds nothing.
+4. `VideoInfo.astro:99`: a failed open leaves the previous file's table on screen and the `err`
+   style stuck on the next message.
+5. Status bar: a finished run's 100% stays under the next file's «Reading…» (hand-wired tools and
+   `mountTool` alike), until the next run starts at 0.
+
+### Final checks (HEAD of the branch)
+
+| Check | Baseline (69c3803) | Final |
+|---|---|---|
+| `astro check` | 0 errors, 0 warnings, 70 hints | 0 errors, 0 warnings, 70 hints |
+| `vitest run` | 44 files, 246 tests | 46 files, 263 tests |
+| `astro build` | 422 pages | 422 pages, HTML and CSS equal to main (the review's build of `a2459f4`; the commit after it changes two client helpers, a deploy script and tests) |
+
+This section replaces the numbers in "Final state" above.

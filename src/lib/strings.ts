@@ -28,11 +28,14 @@ export function fill(template: string, values: Record<string, string | number>):
 export const el = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 
 /**
- * The tool's own words for this language, written into `#words` by `ToolStrings.astro`.
- * Empty when the page rendered none, so a missing key reads as `undefined`, as it did before.
+ * The tool's own words for this language, written into `#words` by `ToolStrings.astro`. Throws at
+ * load when the page rendered none, as `toolStrings()` does: the inline parse this replaced threw
+ * there too, and a silent `{}` would surface only as a TypeError in the middle of a run.
  */
 export function toolWords(): Record<string, string> {
-  return JSON.parse(document.getElementById('words')?.dataset.words ?? '{}') as Record<string, string>;
+  const raw = document.getElementById('words')?.dataset.words;
+  if (!raw) throw new Error('Tool words missing — the page did not render the #words element.');
+  return JSON.parse(raw) as Record<string, string>;
 }
 
 /**
