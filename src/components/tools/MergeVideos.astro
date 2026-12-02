@@ -104,8 +104,15 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   });
 
-  el<HTMLInputElement>('file').addEventListener('change', (e) => addFiles((e.target as HTMLInputElement).files, 'picker'));
-  el<HTMLInputElement>('more').addEventListener('change', (e) => addFiles((e.target as HTMLInputElement).files, 'picker'));
+  // The input is cleared after each pick (addFiles has copied the list by then): without it, removing a
+  // file from the list and choosing the same one again fires no `change`, and nothing is added.
+  for (const id of ['file', 'more']) {
+    el<HTMLInputElement>(id).addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      addFiles(input.files, 'picker');
+      input.value = '';
+    });
+  }
   dropHover(drop);
   drop.addEventListener('drop', (e) => addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
 </script>

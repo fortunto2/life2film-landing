@@ -54,6 +54,12 @@ const words = WORDS[lang] ?? WORDS.en!;
   el('tap').addEventListener('pointerdown', (e) => { e.preventDefault(); tap(); });
   el('reset').addEventListener('click', () => { times = []; reported = false; show(); });
   addEventListener('keydown', (e) => {
-    if ((e.code === 'Space' || e.code === 'Enter') && !(e.target instanceof HTMLInputElement) && !e.repeat) { e.preventDefault(); tap(); }
+    if ((e.code !== 'Space' && e.code !== 'Enter') || e.repeat) return;
+    // A focused link or button keeps its own Enter/Space («Start over», the link to the BPM detector):
+    // the key is a tap only on the page itself or on the tap button.
+    const on = e.target instanceof Element ? e.target.closest('a, button, input, select, textarea, summary, [contenteditable]') : null;
+    if (on && on !== el('tap')) return;
+    e.preventDefault();
+    tap();
   });
 </script>
