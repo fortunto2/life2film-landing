@@ -48,22 +48,18 @@ const words = WORDS[lang] ?? WORDS.en!;
 </style>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { cutAudio } from '../../lib/audio-cut';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  const fileInput = el<HTMLInputElement>('file');
   const player = el<HTMLAudioElement>('player');
-  let file: File | null = null;
-  let busy = false;
 
   function open(chosen: File) {
-    file = chosen;
     player.src = URL.createObjectURL(chosen);
     player.onloadedmetadata = () => {
       if (Number.isFinite(player.duration)) el<HTMLInputElement>('b').value = String(Math.min(30, Math.round(player.duration * 10) / 10));
@@ -75,31 +71,20 @@ const words = WORDS[lang] ?? WORDS.en!;
   el('setA').addEventListener('click', () => { el<HTMLInputElement>('a').value = player.currentTime.toFixed(1); });
   el('setB').addEventListener('click', () => { el<HTMLInputElement>('b').value = player.currentTime.toFixed(1); });
 
-  el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (!file || busy) return;
-    const start = Number(el<HTMLInputElement>('a').value) || 0;
-    const end = Number(el<HTMLInputElement>('b').value) || 0;
-    if (end <= start) { status(w.order, 1, true); return; }
-    const format = el<HTMLSelectElement>('format').value as 'mp3' | 'wav';
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    try {
+  mountTool({
+    onFiles: ([f], via) => { fileChosen(f, via); open(f); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
+      const start = Number(el<HTMLInputElement>('a').value) || 0;
+      const end = Number(el<HTMLInputElement>('b').value) || 0;
+      if (end <= start) { status(w.order, 1, true); return; }
+      const format = el<HTMLSelectElement>('format').value as 'mp3' | 'wav';
       status(fill(say.working, { n: 0 }), 0);
       const result = await cutAudio(file, { start, end, fade: el<HTMLInputElement>('fade').checked ? 0.5 : 0, format,
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p) });
       saveBlob(result.blob, `${baseName(file.name, 'audio')}-cut.${format}`);
       track('result_saved', { placement: 'result', format }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
+    },
   });
-
-  fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); open(f); } });
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); open(f); } });
 </script>
