@@ -111,10 +111,10 @@ const isAudioOnly = (container: Container) => AUDIO_ONLY.has(container);
 
 export const STALE_PAGE_MESSAGE = 'The site was updated while this page was open. Reload the page and run it again.';
 
-/** Loaded once and shared: two tools on one page must not fetch 670 KB twice. */
-let libraryPromise: Promise<typeof import('mediabunny')> | null = null;
-
 type Mediabunny = typeof import('mediabunny');
+
+/** Loaded once and shared: two tools on one page must not fetch 670 KB twice. */
+let libraryPromise: Promise<Mediabunny> | null = null;
 
 /**
  * mediabunny whose `BlobSource` reads a file in `slice().arrayBuffer()` pieces instead of keeping
@@ -127,7 +127,7 @@ type Mediabunny = typeof import('mediabunny');
 export function withSliceReads(library: Mediabunny): Mediabunny {
   type Options = ConstructorParameters<Mediabunny['BlobSource']>[1];
   class SliceBlobSource extends library.BlobSource {
-    constructor(blob: Blob, options: Options = {}) {
+    constructor(blob: Blob, options?: Options) {
       super(blob, { useStreamReader: false, ...options });
     }
   }

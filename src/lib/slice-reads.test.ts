@@ -3,7 +3,8 @@ import * as mediabunny from 'mediabunny';
 import { withSliceReads } from './encode';
 
 /** One second of 8 kHz mono 16-bit silence as a WAV file. */
-function wav(seconds = 1, rate = 8000): Uint8Array<ArrayBuffer> {
+function wav(): Uint8Array<ArrayBuffer> {
+  const seconds = 1, rate = 8000;
   const data = seconds * rate * 2;
   const bytes = new Uint8Array(44 + data);
   const v = new DataView(bytes.buffer);
@@ -25,22 +26,21 @@ class StreamlessBlob extends Blob {
   }
 }
 
+/** Seconds of a WAV whose streams fail, opened through `library`'s BlobSource. */
+const duration = (library: typeof mediabunny, options?: { useStreamReader?: boolean }) =>
+  new library.Input({ source: new library.BlobSource(new StreamlessBlob([wav()]), options), formats: library.ALL_FORMATS })
+    .computeDuration();
+
 describe('withSliceReads', () => {
   test('a file whose streams fail still opens: reads go through slice().arrayBuffer()', async () => {
-    const { Input, BlobSource, ALL_FORMATS } = withSliceReads(mediabunny);
-    const input = new Input({ source: new BlobSource(new StreamlessBlob([wav()])), formats: ALL_FORMATS });
-    expect(await input.computeDuration()).toBeCloseTo(1, 2);
+    expect(await duration(withSliceReads(mediabunny))).toBeCloseTo(1, 2);
   });
 
   test('the stock BlobSource on the same file fails the way users saw it', async () => {
-    const { Input, BlobSource, ALL_FORMATS } = mediabunny;
-    const input = new Input({ source: new BlobSource(new StreamlessBlob([wav()])), formats: ALL_FORMATS });
-    await expect(input.computeDuration()).rejects.toThrow('network error');
+    await expect(duration(mediabunny)).rejects.toThrow('network error');
   });
 
   test('a caller that asks for streams explicitly still gets them', async () => {
-    const { Input, BlobSource, ALL_FORMATS } = withSliceReads(mediabunny);
-    const source = new BlobSource(new StreamlessBlob([wav()]), { useStreamReader: true });
-    await expect(new Input({ source, formats: ALL_FORMATS }).computeDuration()).rejects.toThrow('network error');
+    await expect(duration(withSliceReads(mediabunny), { useStreamReader: true })).rejects.toThrow('network error');
   });
 });
