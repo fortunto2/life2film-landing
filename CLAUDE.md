@@ -46,7 +46,7 @@ A site shows the registry as of the commit it pins.
 - `src/components/toolkit/`: `ToolStrings` (`#i18n`, `#words`), `ToolDrop` (the dropzone), `ToolStatus`
   (status line + bar). A tool component writes only its own controls between them.
 - `src/lib/strings.ts`: `el`, `toolWords`, `toolStrings`, `fill`, `baseName` for client scripts;
-  `src/lib/tool-dom.ts`: `showStatus`, `hideStatus`, `dropHover` for the tools not on `mountTool` yet.
+  `src/lib/tool-dom.ts`: `showStatus`, `hideStatus`, `dropHover` for the tools not on `mountTool` (24 of 51; three cannot move, see Pitfalls).
 - `toolLangPaths(slug)` is the whole `getStaticPaths` of a locale page; `Tool.starts` / `Tool.after`
   in the registry tell `ToolPage` when the wait offer starts and which app line fits.
 - `toolName(slug, lang, fallback)` for a tool's name in a language; never rebuild heading+accent.
@@ -63,6 +63,21 @@ A site shows the registry as of the commit it pins.
   loops must survive it (`decodedUntilFailure`) but rethrow `isFileLost` errors.
 - Group `tool_failed` by `props.cfg` `head=` too: AVI/MPEG-PS (no demuxer) and sub-0.5 MB stubs look
   like «no video track» in `reason` alone.
+
+## Pitfalls in a tool's client script
+
+- A probe (or opened source) belongs to the file it was made from: `open()` records the latest pick,
+  clears the old result and drops an answer for an earlier file. Otherwise Run encodes file B with
+  file A's size (five tools did, 2 Dec 2026).
+- A refusal is an event: an early `return` with a status line also calls `toolFailed`. Silence reads
+  in analytics as «pressed the button and left» (resize-video: 8 runs, 0 saved, 0 failures).
+- Do not move a tool onto `mountTool` when a click without a file must show a hint, or when its
+  dropzone takes two kinds of file (AddTextToVideo, AudioToVideo, AddLogo): the shell stays silent
+  without a file and replaces the main file on any drop.
+- Clear a file input after each pick in a tool that keeps a list, or a removed file cannot be picked again.
+- Compare a client change with prod by a scripted walk (no file, pick, run, run again, broken file)
+  and measure the downloads with ffprobe; in Playwright MCP a script cannot `require('fs')`, save
+  results through a page download.
 
 ## SEO rules
 

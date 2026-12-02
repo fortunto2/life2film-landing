@@ -360,3 +360,5 @@ pass the deploy check's local rules. Not merged to main, not deployed.
 Left after this pass: the three tools above, the multi-file tools and recorders (do not fit
 `mountTool` as it is), client scripts over 150 lines, `encodeDetailed` (222 lines), the losing
 CSS rules in CutSection / SceneDetector / VideoSplitter / BpmDetector.
+
+Finish (2 Dec): rebased on main `33dc485` without conflicts; `astro check` 0 errors, 70 hints; 48 files, 281 tests; build 422 pages; merged to main by fast-forward. Not deployed.
