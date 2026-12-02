@@ -1,0 +1,145 @@
+# Refactor report: web tools (life2film-landing)
+
+Branch `fortunto2/refactor-l2f-tools`, 2 Dec 2026, unattended run. Scope: `src/pages/tools`,
+`src/pages/[lang]/tools`, `src/components/tools`, `src/lib/tools`. Goal: one structure for the
+tools, less duplication, every URL and its SEO metadata unchanged.
+
+## Baseline (commit 69c3803, before any change)
+
+| Check | Result |
+|---|---|
+| `npx astro check` | exit 0: 0 errors, 0 warnings, 70 hints |
+| `npx vitest run` | exit 0: 44 files, 246 tests passed |
+| `npx astro build` | exit 0: 422 pages |
+
+Nothing was red at the start. There is no lint script in `package.json` (no ESLint config), so
+types + tests + build are the whole gate.
+
+Reference for "SEO unchanged": the baseline `dist/` was copied aside and every `.html`, `.md`,
+`.txt`, `.xml`, `.json` in it (577 files) is compared with the build after the change, with only
+the content hashes of `/_astro/*.js|css` file names masked.
+
+## Constraints that changed the plan mid-run
+
+- The Mac was overloaded (load average 200-370, other agents running). The orchestrator's note at
+  ~14:34: limited parallelism, no dev servers, at most one more full build, delete build artefacts.
+- A parallel agent (worktree `fix-tool-failures`) owns logic in `src/lib/*.ts`; this branch keeps
+  to components and pages. In `src/lib` this branch touched only `tools/index.ts`, `strings.ts`
+  (additions) and two test files; it was told so over Orca orchestration.
+
+Because of the first point the planned move of ~20 hand-wired client scripts onto `mountTool` was
+dropped: it changes behaviour in the browser and CLAUDE.md asks for a walk in real Chrome with a
+measured output per tool, which needs a preview server and several builds. See "Left".
+
+## Debt found, ranked by payoff
+
+1. Markup copy-paste: the hidden strings spans, the dropzone label and the status block were
+   written out in 46-49 of 51 tool components. **Done.**
+2. Locale pages: 52 files each carried the same 25-line `getStaticPaths` + comment. **Done.**
+3. Client helpers repeated per component: `el` (50 files), the `#words` parse (43), the
+   file-stem regex (37 call sites). **Done.**
+4. Hand-wired shell: 38 of 51 components keep their own `status()`, drag listeners and `busy`
+   flag instead of `mountTool` (33-36 copies). **Left**, see below.
+5. `ToolPage.astro` knows tools by slug (`waitMode`, `phoneAfter` lists). **Done.**
+6. `encodeDetailed` in `src/lib/encode.ts` is 222 lines (limit 150). **Left**: the parallel
+   agent's territory.
+7. Client scripts over 150 lines inside components: SceneDetector 435, VideoTrimmer 420,
+   VideoSplitter 401, BpmDetector 355, VideoCompressor 320, VideoToMp3 157, VideoToFrames 156.
+   **Left.**
+8. Modules over 1000 lines: none (`tool-text.ts` 964, `tools/ru.ts` 963, `tool-edits.ts` 946 are
+   data and close to the limit).
+
+## What changed, per commit
+
+| Commit | What | Why |
+|---|---|---|
+| `f9242ad` | 52 locale pages call `toolLangPaths(slug)` (in `src/lib/tools/index.ts`, tested) | Each page file repeated the same `getStaticPaths` body and a 9-line comment. Pages still name their component statically, which is what keeps per-tool CSS split. |
+| `5b6c7a1` | `src/components/toolkit/`: `ToolStrings`, `ToolDrop`, `ToolStatus`; 50 components use them | The hidden strings spans, the dropzone and the status block were written out 46-49 times. Same ids and classes, so no client script changed. |
+| `664c922` | `el`, `toolWords`, `baseName` in `src/lib/strings.ts`; `npm run new-tool` writes the partials and helpers | 50, 43 and 37 inline copies. Test for `fill` and `baseName`. |
+| `b340562` | `Tool.starts` / `Tool.after` in the registry; `ToolPage` reads them | The page component listed tools by slug in two places (leaky layer: the framework layer knew entity instances). |
+| `73d9208` | `showStatus`, `dropHover` in `src/lib/tool-dom.ts` (tested with plain objects) | 30 byte-identical `status()` functions and 26 identical listener pairs in hand-wired tools. `showStatus` is imported under the name `status`, so it is hoisted like the declaration it replaces. |
+| `415c5ca` | Fixes for two regressions introduced by `5b6c7a1` | See "Regressions caught". |
+| `e2efcf9` | Review fixes: 7 remaining multi-line drag-hover loops, leftover `el`/`baseName` copies, `showStatus` tolerates a bar-less status, structure test "a component that reads its words renders them", CLAUDE.md | `/code-review high` on `main...HEAD`: no correctness bugs, 7 nits; 6 fixed, 1 declined (below). |
+
+Net against main: 118 files, +901 / -1846 lines; `src/components/tools` went from 8541 to 7892 lines.
+
+## Regressions caught by the HTML diff (both fixed in `415c5ca`)
+
+1. `ToolDrop` wrote `multiple={multiple}`. Astro renders a false value as `multiple="false"`, and a
+   browser treats any `multiple` attribute as true: every single-file input would have accepted
+   several files. Types and tests were green. Now one of two inputs is written out.
+2. Stylesheet order. Astro sorts a page's `<link rel=stylesheet>` by the sum of import positions on
+   the path to each style. `ToolPage.css` sat at 6 (through `AgentBlock`, imported third); tools
+   sat at 4-5. Three partial imports moved 35 tools to 6-8, so on 230 pages the tool's CSS loaded
+   after `ToolPage.css` instead of before. The CSS files themselves were byte-identical, but
+   `select[cid]` in BpmDetector, `input[cid][type=text]` in CutSection and `.fps select` / `.tool
+   select` in SceneDetector and VideoSplitter tie on specificity with `.tool select` /
+   `.tool input[type=text]` in ToolPage, and the later sheet wins. Fix: `AgentBlock` and `AgentUse`
+   are imported last in `ToolPage.astro` (AI-NOTE there); ToolPage.css now sorts at 11.
+
+## Checks before / after
+
+| Check | Baseline | After (HEAD `e2efcf9`) |
+|---|---|---|
+| `astro check` | 0 errors, 0 warnings, 70 hints | 0 errors, 0 warnings, 70 hints |
+| `vitest run` | 44 files, 246 tests | 46 files, 257 tests |
+| `astro build` | 422 pages | 422 pages (built before `415c5ca`, see below) |
+| CSS files in `dist/_astro` | 53 | 53, all byte-identical to baseline |
+
+HTML/SEO comparison, 579 files (577 + the two sitemap files that the baseline snapshot missed
+because it was taken before the sitemap integration wrote them):
+
+- After `f9242ad` (first build): all 577 byte-identical.
+- Final build (everything except `415c5ca`): 242 byte-identical; the other 337, all under
+  `/tools/` and `/<lang>/tools/`, differ only by whitespace between tags, the
+  `data-astro-cid-*` attribute on the moved elements, and the two regressions above. With those
+  normalised: 0 unexplained differences. Titles, descriptions, canonical, hreflang, JSON-LD, H1,
+  body text, llms.txt, markdown twins, sitemap: unchanged.
+
+**Not rebuilt after `415c5ca`.** The orchestrator allowed one build after 14:34 and it was spent
+finding the two regressions. What stands behind the fix without a build:
+- the `multiple` fix writes the same static attribute forms the components had on main;
+- the stylesheet order was modelled with the Astro compiler (import lists of every component, the
+  rule from `astro/dist/core/build/graph.js`): the model reproduces both observed builds (main: 39
+  of 39 tool stylesheets before ToolPage.css; final build: 35 flipped, which is 230 pages) and
+  gives 39 of 39 before again for HEAD.
+
+## Left, and why
+
+- **Hand-wired tools onto `mountTool`** (about 17 simple ones fit: LoopVideo, VideoSpeed,
+  ReverseVideo, VolumeBooster, RemoveAudio, RotateVideo, CropVideo, ResizeVideo, CutSection,
+  ChangeKey, AudioToVideo, AddLogo, VideoFilters, AddTextToVideo, AudioCutter, VideoToGif, AddMusic).
+  It changes browser behaviour and needs the Chrome walk CLAUDE.md asks for; not possible under
+  the load limits. Recipe: `onFiles: ([f], via) => { fileChosen(f, via); void open(f); }`, the click
+  handler's body becomes `run`, `onError` reports `toolFailed('run', …)`. Does not fit as is:
+  AudioJoiner, MergeVideos, PhotosToVideo (collect files across picks; `mountTool` replaces the
+  list), the three recorders, TapTempo, the analysis tools that start on a file.
+- **`WORDS` tables inside components** (44 components, 7 languages each): they are the tool's UI
+  strings next to the markup that uses them. Moving them to `src/lib/tools/<lang>.ts` is a content
+  migration with translation risk and no dedup gain.
+- **`w.failed.replace('{msg}', …)`** (41 places) could be `fill(w.failed, { msg })`. Cosmetic.
+- **Review nit declined:** `ToolDrop` falls back to «Choose a file» when `label` is undefined;
+  before, a missing `words.pick` rendered an empty bold line. Every locale has the key today; the
+  fallback is the better failure.
+- **Client scripts over 150 lines** (7 components) and **`encodeDetailed` (222 lines)**: logic
+  changes, the second in the parallel agent's files.
+- **Mutation runs** on the new tests were not done (load).
+
+## Risks for whoever merges
+
+1. **Build and diff before deploying.** One command pair confirms `415c5ca`:
+   `npx astro build`, then check on any tool page that `ToolPage.*.css` is the LAST stylesheet link
+   and that `<input type="file" id="file" …>` has no `multiple="false"`:
+   `grep -o '<link rel="stylesheet"[^>]*>' dist/tools/bpm-detector/index.html` and
+   `grep -c 'multiple="' -r dist/tools | grep -v ':0'` (expect no lines).
+2. **Stylesheet order is import-position dependent.** A tool component with more than 8 imports
+   before its `<style>`, or a new import placed before `AgentBlock` in `ToolPage.astro`, can flip it
+   again. Noted in CLAUDE.md and in the AI-NOTE.
+3. **Rebase with `fix-tool-failures`.** That branch edits `src/lib/*.ts` logic; this one touched
+   `src/lib/strings.ts` (additions at the end), `tools/index.ts` (addition at the end), `tools.ts`
+   and `tool-edits.ts` (two optional fields on 7 entries), new `tool-dom.ts`. If that branch edits
+   a component's client script, the conflict is in the import lines and the removed helper lines.
+4. **No browser walk was done.** The client changes are moves of identical code, type-checked, but
+   nothing was run in Chrome. Walk at least one `mountTool` tool (fade-video), one hand-wired
+   (video-speed), one multi-file (merge-videos) and bpm-detector on the preview before deploy.
+5. Nothing was deployed, merged or pushed to main. `superduper-tools` was not touched.
