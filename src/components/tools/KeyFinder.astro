@@ -44,6 +44,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { chromagram, detectKey, camelot, NOTE_NAMES, type KeyGuess } from '../../lib/key';
   import { el, toolWords } from '../../lib/strings';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
@@ -51,13 +52,6 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
   const fileInput = el<HTMLInputElement>('file');
   const RATE = 22050;
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
     // Solfège where musicians speak it (ru, es, pt, tr, ar), with the chord symbol beside it.
   const local = w.notes ? w.notes.split(',') : null;
@@ -100,7 +94,6 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
   }
 
   fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void run(f); } });
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void run(f); } });
 </script>

@@ -56,20 +56,13 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   import { saveBlob, preciseClock } from '../../lib/encode';
   import { transcribe, toSrt, toVtt, type Chunk, type ModelSize } from '../../lib/transcribe';
   import { el, toolWords } from '../../lib/strings';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;
   let cues: Chunk[] = [];
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   const base = () => (file?.name.replace(/\.[^.]+$/, '') || 'subtitles');
 
@@ -121,7 +114,6 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
 
   const take = (f: File | undefined, how: 'picker' | 'drop') => { if (!f) return; file = f; fileChosen(f, how); status(f.name); };
   el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

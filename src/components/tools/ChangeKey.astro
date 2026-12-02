@@ -47,20 +47,13 @@ const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-find
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { changeKey } from '../../lib/pitch';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;
   let busy = false;
   const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   el<HTMLInputElement>('st').addEventListener('input', (e) => { el('stv').textContent = signed(Number((e.target as HTMLInputElement).value)); });
 
@@ -91,7 +84,6 @@ const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-find
 
   const take = (f: File | undefined, how: 'picker' | 'drop') => { if (!f) return; file = f; fileChosen(f, how); status(f.name); };
   el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

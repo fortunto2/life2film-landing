@@ -178,6 +178,7 @@ const chrome = CHROME[lang];
 <script>
   import { fileChosen, toolFailed, track as report } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
+  import { showStatus as status } from '../../lib/tool-dom';
   import {
     probe, encodeDetailed, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -194,7 +195,6 @@ const chrome = CHROME[lang];
   const track = el<HTMLDivElement>('track');
   const statusEl = el<HTMLDivElement>('status');
 
-
   let file: File | null = null;
   let info: Probe | null = null;
   let objectUrl: string | null = null;
@@ -204,13 +204,6 @@ const chrome = CHROME[lang];
   let busy = false;
 
   el('preset').innerHTML = presetOptions();
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   function draw() {
     const left = (inPoint / duration) * 100;

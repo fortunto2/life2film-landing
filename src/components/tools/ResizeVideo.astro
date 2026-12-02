@@ -37,20 +37,13 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, probe, encode, type Probe } from '../../lib/encode';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;
   let info: Probe | null = null;
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   el('run').addEventListener('click', async () => {
     if (!file || busy) return;
@@ -84,7 +77,6 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
     status(info?.width ? w.source.replace('{w}', String(info.width)).replace('{h}', String(info.height)) : f.name);
   }
   el<HTMLInputElement>('file').addEventListener('change', (e) => void take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => void take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

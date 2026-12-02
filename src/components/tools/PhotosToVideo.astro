@@ -52,6 +52,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { toolStrings, fill, el, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { makeSlideshow, type Shape } from '../../lib/slideshow';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
@@ -60,13 +61,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   let files: File[] = [];
   let music: File | null = null;
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   function render() {
     const list = el('clips');
@@ -125,7 +119,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   el<HTMLInputElement>('file').addEventListener('change', (e) => addFiles((e.target as HTMLInputElement).files, 'picker'));
   el<HTMLInputElement>('more').addEventListener('change', (e) => addFiles((e.target as HTMLInputElement).files, 'picker'));
   el<HTMLInputElement>('song').addEventListener('change', (e) => addFiles((e.target as HTMLInputElement).files, 'picker'));
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
 </script>

@@ -101,6 +101,7 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
+  import { showStatus as status } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -115,13 +116,6 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
   let file: File | null = null;
   let info: Probe | null = null;
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   const container = () => el<HTMLSelectElement>('container').value as Container;
   const bitrate = () => Number(el<HTMLSelectElement>('bitrate').value) || 192_000;
