@@ -36,6 +36,16 @@ describe('tool structure', () => {
     const stray = Object.values(CHROME).flatMap((c) => Object.keys(c.appAfterBy ?? {})).filter((s) => !slugs.has(s));
     expect([...new Set(stray)]).toEqual([]);
   });
+  it('a dropzone label taken from the tool’s words exists in every language of that tool (ToolDrop falls back to «Choose a file» on undefined, silently)', () => {
+    const gaps = readdirSync('src/components/tools').flatMap((f) => {
+      const src = readFileSync(`src/components/tools/${f}`, 'utf8');
+      const key = src.match(/<ToolDrop [^>]*label=\{words\.(\w+)\}/)?.[1];
+      if (!key) return [];
+      const rows = src.split('\n').filter((line) => /^\s+[a-z]{2}: \{/.test(line));
+      return rows.filter((line) => !new RegExp(`\\b${key}: `).test(line)).map((line) => `${f} ${line.trim().slice(0, 2)}: no ${key}`);
+    });
+    expect(gaps).toEqual([]);
+  });
   it('no scaffold TODO is left in a tool’s text', () => {
     expect(TOOLS.filter((t) => JSON.stringify(t).includes('TODO')).map((t) => t.slug)).toEqual([]);
   });
