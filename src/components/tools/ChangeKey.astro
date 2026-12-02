@@ -43,28 +43,24 @@ const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-find
 </style>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { changeKey } from '../../lib/pitch';
   import { el, toolWords, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  let file: File | null = null;
-  let busy = false;
   const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
   el<HTMLInputElement>('st').addEventListener('input', (e) => { el('stv').textContent = signed(Number((e.target as HTMLInputElement).value)); });
 
-  el('run').addEventListener('click', async () => {
-    if (!file || busy) return;
-    const st = Number(el<HTMLInputElement>('st').value);
-    const format = el<HTMLSelectElement>('format').value as 'mp3' | 'wav';
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    status(w.working, 0.02);
-    try {
+  mountTool({
+    onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
+      const st = Number(el<HTMLInputElement>('st').value);
+      const format = el<HTMLSelectElement>('format').value as 'mp3' | 'wav';
+      status(w.working, 0.02);
       const { blob, duration } = await changeKey(file, st, format, (f) => status(w.working, f));
       const play = el<HTMLAudioElement>('play');
       play.src = URL.createObjectURL(blob);
@@ -73,17 +69,6 @@ const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-find
       saveBlob(blob, `${base} (${signed(st)}).${format}`);
       track('result_saved', { placement: 'result', format, semitones: signed(st) }, { seconds: Math.round(duration) });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{st}', signed(st)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
+    },
   });
-
-  const take = (f: File | undefined, how: 'picker' | 'drop') => { if (!f) return; file = f; fileChosen(f, how); status(f.name); };
-  el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

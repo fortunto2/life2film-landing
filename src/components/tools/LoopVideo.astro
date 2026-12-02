@@ -40,21 +40,17 @@ const words = WORDS[lang] ?? WORDS.en!;
 </style>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { mergeVideos } from '../../lib/merge';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  const fileInput = el<HTMLInputElement>('file');
-  let file: File | null = null;
-  let busy = false;
 
   async function open(chosen: File) {
-    file = chosen;
     try {
       status(say.reading);
       const info = await probe(chosen);
@@ -68,27 +64,16 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   }
 
-  el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (!file || busy) return;
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    try {
+  mountTool({
+    onFiles: ([f], via) => { fileChosen(f, via); void open(f); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file }) => {
       status(fill(say.working, { n: 0 }), 0);
       const n = Number(el<HTMLSelectElement>('times').value) || 2;
-      const result = await mergeVideos(Array.from({ length: n }, () => file!), (p) => status(fill(say.working, { n: Math.round(p * 100) }), p));
+      const result = await mergeVideos(Array.from({ length: n }, () => file), (p) => status(fill(say.working, { n: Math.round(p * 100) }), p));
       saveBlob(result.blob, `${baseName(file.name, 'video')}-x${n}.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4', times: String(n) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
+    },
   });
-
-  fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void open(f); } });
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void open(f); } });
 </script>
