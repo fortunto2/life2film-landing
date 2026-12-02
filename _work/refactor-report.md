@@ -203,3 +203,26 @@ Done about the nits:
 Left behind by that review and not removable from this session (a safety check refuses the delete):
 `.playwright-mcp/` in the worktree (22 downloaded test outputs, 4.6 MB, untracked). Its two static
 servers on ports 4391 and 4392 were stopped.
+
+## Final state (2 Dec 2026, branch waits for merge)
+
+Last change: the one review finding still open, the `ToolDrop` label fallback (raised by both
+reviews). The fallback stays; `tool-structure.test.ts` now fails when a dropzone label taken from a
+tool's words (`label={words.pick}`) is missing in any language of that tool. Mutation: removing
+`pick` from the Turkish line of SplitScreen turns it red («SplitScreen.astro tr: no pick»);
+reverted by copy, sha256 equal.
+
+| Check | Baseline (69c3803) | Final |
+|---|---|---|
+| `astro check` | 0 errors, 0 warnings, 70 hints | 0 errors, 0 warnings, 70 hints |
+| `vitest run` | 44 files, 246 tests | 46 files, 259 tests |
+| `astro build` | 422 pages | 422 pages (the reviewer's build of `deb1831`; nothing rendered changed since: a deploy check and tests) |
+| Tool pages, deploy check rules | 0 of 339 wrong | 0 of 339 wrong |
+
+Every review finding is either applied or listed under "Left" / "Skipped" with its reason. A
+second review the owner started without a level was still walking tools when its two static servers
+were stopped; if it reported, its findings are not in this report.
+
+Before merge: rebase on main (and on `fix-tool-failures` if it landed), `npm run build`,
+`npm run check:links`. Not merged, not deployed. `.playwright-mcp/` (untracked browser downloads of
+the review) and the session scratchpad are left for the owner to delete.
