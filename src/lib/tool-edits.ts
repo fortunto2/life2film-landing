@@ -311,6 +311,7 @@ Reference implementation: https://life2film.com/tools/video-to-gif/`,
   {
     // 20 Nov 2026: «add music to video» — the job closest to the app (a film cut to music).
     slug: 'add-music-to-video',
+    after: 'beat',
     group: 'everyday',
     name: 'Add Music to Video',
     appName: 'Add Music to Video',
@@ -782,6 +783,8 @@ Reference implementation: https://life2film.com/tools/audio-cutter/`,
     // 20 Nov 2026: the BPM page's readers (its RU queries are 2,756 impressions in 28 days) are the
     // people who also ask «тональность песни», «song key finder», «camelot key».
     slug: 'key-finder',
+    starts: 'file',
+    after: 'beat',
     group: 'audio',
     name: 'Song Key Finder',
     appName: 'Key Finder',
@@ -906,6 +909,7 @@ Reference implementation: https://life2film.com/tools/audio-cutter/`,
     // 20 Nov 2026: «сделать видео из фото с музыкой», «photos to video», «slideshow maker» — the
     // nearest thing on the site to what the app does, so it is also the most natural door into it.
     slug: 'photos-to-video',
+    after: 'photos',
     group: 'create',
     name: 'Photos to Video',
     appName: 'Slideshow Maker',

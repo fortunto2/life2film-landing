@@ -30,6 +30,16 @@ export interface Tool {
   /** One line on the hub card. */
   blurb: string;
 
+  // --- the app offer on the page (ToolPage) ---
+  /**
+   * When the tool's work begins, for the offer shown while a long job runs: on its run button
+   * (the default), as soon as a file is chosen (`file`: splitter, scenes, bpm, key), or `never`
+   * (the trimmer has no long job to wait for).
+   */
+  starts?: 'file' | 'never';
+  /** Which app line fits the result: a song is on the table (`beat`) or photos are; the general line otherwise. */
+  after?: 'beat' | 'photos';
+
   // --- page ---
   /**
    * How people actually search for this, from Google Autocomplete.
@@ -74,6 +84,7 @@ export interface Tool {
 export const TOOLS: Tool[] = [
   {
     slug: 'video-trimmer',
+    starts: 'never',
     group: 'everyday',
     name: 'Trim Video',
     appName: 'Video Trimmer',
@@ -505,6 +516,7 @@ Reference implementation: https://life2film.com/tools/video-converter/`,
   },
   {
     slug: 'video-splitter',
+    starts: 'file',
     group: 'engine',
     name: 'Video Splitter',
     appName: 'Video Splitter',
@@ -600,6 +612,8 @@ Reference implementation: https://life2film.com/tools/video-splitter/`,
   },
   {
     slug: 'bpm-detector',
+    starts: 'file',
+    after: 'beat',
     group: 'engine',
     reading: {
       href: '/blog/cut-video-to-the-beat/',
@@ -689,6 +703,7 @@ Reference implementation: https://life2film.com/tools/bpm-detector/`,
   },
   {
     slug: 'scene-detector',
+    starts: 'file',
     group: 'engine',
     name: 'Scene Detector',
     appName: 'Scene Detector',
