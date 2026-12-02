@@ -53,6 +53,17 @@ A site shows the registry as of the commit it pins.
 - vitest cannot load the package's code (pnpm keeps it in a directory with `#`): tests import its
   types and read its JSON only.
 
+## Media pitfalls (each cost real users)
+
+- mediabunny only through `loadMediabunny()` (`encode.ts`): it forces `useStreamReader: false`, because
+  leftover `blob.stream()` readers made Android Chrome fail later reads as «TypeError: network error».
+- Sound only through `decodeAnyAudio` / `trackStereo` (`audio-io.ts`), never raw `decodeAudioData`: it
+  refuses video containers and some mp4 on Safari/Firefox (a test fails on any other caller).
+- `canDecode()` checks the config only: Safari/Android AAC decoders still throw mid-track, so decode
+  loops must survive it (`decodedUntilFailure`) but rethrow `isFileLost` errors.
+- Group `tool_failed` by `props.cfg` `head=` too: AVI/MPEG-PS (no demuxer) and sub-0.5 MB stubs look
+  like «no video track» in `reason` alone.
+
 ## SEO rules
 
 - One canonical page per search intent across all our sites; another site links to it, never
