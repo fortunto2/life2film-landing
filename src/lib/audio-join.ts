@@ -5,6 +5,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny } from './encode';
+import { decodeAnyAudio } from './audio-io';
 
 export interface JoinOptions {
   /** Seconds of crossfade at each join; 0 butts the files together. */
@@ -17,7 +18,7 @@ export interface JoinOptions {
 async function decode(file: File, rate: number | null): Promise<AudioBuffer> {
   const ctx = new AudioContext();
   try {
-    const raw = await ctx.decodeAudioData(await file.arrayBuffer());
+    const raw = await decodeAnyAudio(file, ctx);
     const target = rate ?? raw.sampleRate;
     const off = new OfflineAudioContext(2, Math.max(1, Math.round(raw.duration * target)), target);
     const node = off.createBufferSource();

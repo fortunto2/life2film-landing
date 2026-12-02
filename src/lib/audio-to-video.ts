@@ -5,6 +5,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { decodeAnyAudio } from './audio-io';
 
 export type Shape = '16:9' | '1:1' | '9:16';
 export const SHAPES: Record<Shape, [number, number]> = { '16:9': [1280, 720], '1:1': [1080, 1080], '9:16': [1080, 1920] };
@@ -56,7 +57,7 @@ export async function audioToVideo(audio: File, o: AudioToVideoOptions): Promise
   const ctx = new AudioContext();
   let song: AudioBuffer;
   try {
-    song = await ctx.decodeAudioData(await audio.arrayBuffer());
+    song = await decodeAnyAudio(audio, ctx);
   } catch {
     throw new Error('This browser cannot decode that file. MP3, M4A and WAV work everywhere.');
   } finally {

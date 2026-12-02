@@ -5,6 +5,8 @@
  * Float32Array, so the arithmetic is tested without a browser.
  */
 
+import { decodeAnyAudio } from './audio-io';
+
 /** Semitones to a frequency ratio: +12 is 2, −12 is 0.5. */
 export const ratioOf = (semitones: number) => 2 ** (semitones / 12);
 
@@ -77,7 +79,7 @@ export async function changeKey(file: File, semitones: number, format: 'mp3' | '
   const ctx = new AudioContext();
   let raw: AudioBuffer;
   try {
-    raw = await ctx.decodeAudioData(await file.arrayBuffer());
+    raw = await decodeAnyAudio(file, ctx);
   } catch {
     throw new Error('This browser cannot decode that file. MP3, M4A, WAV and most videos work.');
   } finally {

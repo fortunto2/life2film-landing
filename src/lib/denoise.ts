@@ -6,6 +6,8 @@
  * back under the untouched picture.
  */
 
+import { decodeAnyAudio } from './audio-io';
+
 export interface FrameDenoiser {
   processFrame(frame: Float32Array): number;
 }
@@ -48,7 +50,7 @@ export async function denoise(file: File, o: DenoiseOptions): Promise<{ blob: Bl
   const ctx = new AudioContext();
   let raw: AudioBuffer;
   try {
-    raw = await ctx.decodeAudioData(await file.arrayBuffer());
+    raw = await decodeAnyAudio(file, ctx);
   } catch {
     throw new Error('This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.');
   } finally {

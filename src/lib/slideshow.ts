@@ -6,6 +6,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { decodeAnyAudio } from './audio-io';
 
 export type Shape = '9:16' | '16:9' | '1:1';
 export const SHAPES: Record<Shape, [number, number]> = { '9:16': [1080, 1920], '16:9': [1920, 1080], '1:1': [1080, 1080] };
@@ -74,7 +75,7 @@ export async function makeSlideshow(photos: File[], o: SlideshowOptions): Promis
   if (o.music) {
     const ctx = new AudioContext();
     try {
-      const raw = await ctx.decodeAudioData(await o.music.arrayBuffer());
+      const raw = await decodeAnyAudio(o.music, ctx);
       const off = new OfflineAudioContext(2, Math.round(duration * 48_000), 48_000);
       const node = off.createBufferSource();
       node.buffer = raw;

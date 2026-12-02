@@ -8,6 +8,7 @@
  * 26.9 MB, over Cloudflare Pages' 25 MiB per-file limit, and only people who press the button need it.
  */
 import type * as Transformers from '@huggingface/transformers';
+import { decodeAnyAudio } from './audio-io';
 
 const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
 
@@ -110,7 +111,7 @@ export function toVtt(cues: Chunk[]): string {
 async function pcm16k(file: File): Promise<Float32Array> {
   const ctx = new AudioContext();
   try {
-    const raw = await ctx.decodeAudioData(await file.arrayBuffer());
+    const raw = await decodeAnyAudio(file, ctx);
     const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * 16_000)), 16_000);
     const node = off.createBufferSource();
     node.buffer = raw;

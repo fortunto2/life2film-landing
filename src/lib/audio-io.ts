@@ -3,7 +3,7 @@
  * hand stereo samples to the encoder. Shared by redraw, ranges and split-screen.
  */
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
-import { loadMediabunny } from './encode';
+import { isFileLost, loadMediabunny } from './encode';
 
 export const RATE = 48_000;
 
@@ -26,7 +26,9 @@ export function placeBuffer(timestamp: number, from: number): { when: number; of
 export async function* decodedUntilFailure<T>(source: AsyncIterable<T>): AsyncGenerator<T> {
   try {
     yield* source;
-  } catch {
+  } catch (error) {
+    // A file the browser lost is not a decoder fault: silence would hide it, so it still fails.
+    if (isFileLost(error)) throw error;
     // The picture is what the person came for; the sound ends where the decoder gave up.
   }
 }
@@ -134,7 +136,11 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise
     if (!m4a) throw new Error('no sound track to copy');
     return ctx.decodeAudioData(m4a);
   };
-  const doors = isVideoFile(file) ? [viaDemux, viaBrowser, viaCopy] : [viaBrowser, viaDemux];
+  return firstThatWorks(isVideoFile(file) ? [viaDemux, viaBrowser, viaCopy] : [viaBrowser, viaDemux]);
+}
+
+/** Run the doors in order; the first result wins, and when all fail the FIRST error is the one thrown. */
+export async function firstThatWorks<T>(doors: Array<() => Promise<T>>): Promise<T> {
   let first: unknown;
   for (const door of doors) {
     try {
