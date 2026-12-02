@@ -49,9 +49,9 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { filterVideo, filterOf, PRESETS, type Look } from '../../lib/video-filter';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const preview = el<HTMLVideoElement>('preview');
   const keys = ['brightness', 'contrast', 'saturation', 'warmth'] as const;
@@ -59,12 +59,6 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
   let busy = false;
   let preset = 'none';
 
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
   const look = (): Look => Object.fromEntries(keys.map((k) => [k, Number(el<HTMLInputElement>(k).value)])) as unknown as Look;
   const show = () => { preview.style.filter = filterOf(look()); };
   for (const k of keys) el(k).addEventListener('input', () => { preset = 'custom'; show(); });
@@ -104,7 +98,6 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
     status(f.name);
   };
   el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

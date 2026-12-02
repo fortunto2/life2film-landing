@@ -60,6 +60,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, encodeDetailed, saveBlob, formatBytes, CONTAINER_EXTENSION, type Container, type Probe } from '../../lib/encode';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
@@ -69,13 +70,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   let file: File | null = null;
   let info: Probe | null = null;
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   /** The largest rectangle of the chosen shape inside the picture, slid along the free axis. Even sizes: encoders want them. */
   function rect(W: number, H: number) {
@@ -151,7 +145,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   });
 
   fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void open(f); } });
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void open(f); } });
 </script>

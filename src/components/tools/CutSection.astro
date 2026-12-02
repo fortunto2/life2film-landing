@@ -46,21 +46,14 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { cutSection, parseClock } from '../../lib/cut-section';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const preview = el<HTMLVideoElement>('preview');
   let file: File | null = null;
   let url = '';
   let busy = false;
-
-  function status(message: string, fraction?: number, isError = false) {
-    statusEl.hidden = false;
-    statusEl.classList.toggle('err', isError);
-    el('statusText').textContent = message;
-    if (fraction !== undefined) el('fill').style.width = `${Math.round(fraction * 100)}%`;
-  }
 
   const clock = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
   el('fromHere').addEventListener('click', () => { el<HTMLInputElement>('from').value = clock(preview.currentTime); });
@@ -98,7 +91,6 @@ const words = WORDS[lang] ?? WORDS.en!;
     status(f.name);
   };
   el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
 </script>

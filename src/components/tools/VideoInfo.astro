@@ -40,6 +40,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, el, toolWords } from '../../lib/strings';
   import { loadMediabunny, formatBytes, preciseClock } from '../../lib/encode';
+  import { dropHover } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
@@ -105,7 +106,6 @@ const words = WORDS[lang] ?? WORDS.en!;
     track('result_saved', { placement: 'result', format: 'text' });
   });
   fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void open(f); } });
-  for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  for (const t of ['dragleave', 'drop']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  dropHover(drop);
   drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void open(f); } });
 </script>
