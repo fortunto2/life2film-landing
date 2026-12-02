@@ -8,21 +8,23 @@ import type { StatusFn } from 'superduper-tools/shell';
 
 /**
  * Show `message` in the status line; `fraction` (0..1) moves the bar; `isError` styles it as a failure.
- * Typed as the shell's `StatusFn`, so it cannot drift from the `status` that `mountTool` hands a tool.
+ * The same contract as the `status` that `mountTool` hands a tool (superduper-tools shell/tool.ts):
+ * its signature (`StatusFn`), the fraction clamped to 0..1, a missing element skipped (a page with
+ * `<ToolStatus bar={false} />` has no bar). Like there, a call without a fraction leaves the bar alone.
  */
 export const showStatus: StatusFn = (message, fraction, isError = false) => {
-  const box = document.getElementById('status')!;
-  box.hidden = false;
-  box.classList.toggle('err', isError);
-  document.getElementById('statusText')!.textContent = message;
-  // No bar on a page that rendered `<ToolStatus bar={false} />`: the fraction is then ignored.
+  const box = document.getElementById('status');
+  const text = document.getElementById('statusText');
   const bar = document.getElementById('fill');
-  if (bar && fraction !== undefined) bar.style.width = `${Math.round(fraction * 100)}%`;
+  if (box) { box.hidden = false; box.classList.toggle('err', isError); }
+  if (text) text.textContent = message;
+  if (bar && fraction !== undefined) bar.style.width = `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%`;
 };
 
 /** Take the status line off the screen again (a file opened fine, a notice timed out). */
 export function hideStatus(): void {
-  document.getElementById('status')!.hidden = true;
+  const box = document.getElementById('status');
+  if (box) box.hidden = true;
 }
 
 /**

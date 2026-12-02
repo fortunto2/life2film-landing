@@ -27,13 +27,20 @@ if (missing.size) {
 // reads multiple="false" as multiple). Both broke on 2 Dec 2026 with types and tests green: Astro
 // orders stylesheets by import positions, and renders `multiple={false}` as multiple="false".
 const wrong = [];
+let toolPages = 0;
 for (const f of files) {
   if (!/[\\/]tools[\\/][^\\/]+[\\/]index\.html$/.test(f)) continue;
   const html = readFileSync(f, 'utf8');
-  const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-  if (sheets.some((h) => /\/ToolPage\./.test(h)) && !/\/ToolPage\./.test(sheets.at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
+  // Any attribute order: a rule that reads only `rel` before `href` checks nothing the day Astro writes them the other way.
+  const sheets = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).filter((t) => /\brel="stylesheet"/.test(t)).map((t) => t.match(/\bhref="([^"]+)"/)?.[1] ?? '');
+  if (sheets.some((h) => /\/ToolPage\./.test(h))) {
+    toolPages++;
+    if (!/\/ToolPage\./.test(sheets.at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
+  }
   if (/<input[^>]*\smultiple="/.test(html)) wrong.push(`a file input with multiple="…": ${f}`);
 }
+// Zero pages examined is not a pass: a renamed chunk or a new tag format must not read as «ok».
+if (!toolPages) wrong.push('no tool page with a ToolPage stylesheet was found: the stylesheet-order rule checked nothing');
 if (wrong.length) {
   for (const w of wrong.slice(0, 20)) console.error(w);
   console.error(`${wrong.length} tool pages are built wrong`);
@@ -54,4 +61,4 @@ if (dead.length) {
   console.error(`${dead.length} links to our other sites are dead`);
   process.exit(1);
 }
-console.log(`links ok: ${files.length} pages checked, ${external.size} links to our other sites answer 200`);
+console.log(`links ok: ${files.length} pages checked, ${toolPages} tool pages load ToolPage.css last, ${external.size} links to our other sites answer 200`);
