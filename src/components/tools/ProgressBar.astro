@@ -1,11 +1,11 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { color: 'Colour', pos: 'Position', bottom: 'Bottom', top: 'Top', run: 'Add progress bar', working: 'Drawing… {n}%', saved: 'Saved — {size}, {len}.', failed: 'Could not add it — {msg}' },
@@ -21,13 +21,8 @@ const COLORS = [['#ffffff', '⬜'], ['#ff2d55', '🟥'], ['#ffcc00', '🟨'], ['
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="video/*" hidden />
-    <strong>{chrome.chooseFile}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, WebM</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">
     <label class="control"><span class="muted">{words.color}</span>
       <select id="color">{COLORS.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
@@ -36,10 +31,7 @@ const COLORS = [['#ffffff', '⬜'], ['#ff2d55', '🟥'], ['#ffcc00', '🟨'], ['
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <script>

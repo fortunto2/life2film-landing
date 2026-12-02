@@ -1,5 +1,6 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
 import type { Lang } from '../../i18n';
 
 interface Props {
@@ -7,8 +8,6 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 // Tap tempo: no file at all, tap along and read the tempo. People search for exactly that
 // («bpm finder tap», «счетчик бпм», 20 Nov 2026).
@@ -45,13 +44,9 @@ const res = RESULT[lang];
 ---
 
 <div class="tool" slot="tool">
-    <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
+    <ToolStrings lang={lang} />
     <span id="bpmI18n" data-strings={JSON.stringify(res)} hidden></span>
-          <label class="drop" id="drop" for="file">
-            <input type="file" id="file" accept="audio/*,video/*" hidden />
-            <strong>{chrome.chooseFile}</strong>
-            <span class="muted">{chrome.dragHint} — MP3, WAV, M4A, FLAC, OGG</span>
-          </label>
+          <ToolDrop lang={lang} accept="audio/*,video/*" formats="MP3, WAV, M4A, FLAC, OGG" />
 
           <div class="tap" id="tap">
             <span class="muted">{tap.hint}</span>

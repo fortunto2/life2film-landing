@@ -1,11 +1,11 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { key: 'Key', camelot: 'Camelot', or: 'Second guess', sure: 'clear', unsure: 'close call: listen to both', major: 'major', minor: 'minor', listening: 'Listening…', failed: 'Could not read the key — {msg}', bpm: 'Tempo and beats: BPM detector' },
@@ -21,13 +21,8 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="audio/*,video/*" hidden />
-    <strong>{chrome.chooseFile}</strong>
-    <span class="muted">{chrome.dragHint} — MP3, M4A, WAV, OGG, FLAC</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="audio/*,video/*" formats="MP3, M4A, WAV, OGG, FLAC" />
   <div id="result" class="keyresult" hidden>
     <div><span class="muted">{words.key}</span><strong id="kName"></strong></div>
     <div><span class="muted">{words.camelot}</span><strong id="kCam"></strong></div>
@@ -35,10 +30,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
     <p class="muted" id="kNote"></p>
     <p><a href={bpmHref}>{words.bpm} →</a></p>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <style>

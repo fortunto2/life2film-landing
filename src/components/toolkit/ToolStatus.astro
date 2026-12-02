@@ -1,0 +1,9 @@
+---
+/**
+ * The status line with its progress bar: ids `status`, `statusText`, `fill` (what `mountTool`
+ * writes to). Hidden until the tool says something. `bar={false}` for tools that only report text.
+ */
+interface Props { bar?: boolean }
+const { bar = true } = Astro.props;
+---
+<div id="status" class="status" hidden>{bar && <div class="bar"><span id="fill"></span></div>}<div class="statustext" id="statusText"></div></div>

@@ -1,11 +1,11 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { txt: 'Save text', model: 'Model', base: 'Fast (base, ~80 MB once)', small: 'Accurate (small, ~250 MB once)', language: 'Language', auto: 'Detect', run: 'Make subtitles', audio: 'Reading the sound…', loading: 'Loading the speech model, once: {n}%', listening: 'Listening…', done: '{n} lines, {len} of audio.', srt: 'Save .srt', vtt: 'Save .vtt', burn: 'Burn them into the video →', failed: 'Could not make subtitles — {msg}', note: 'The model downloads once from Hugging Face and stays in the browser cache. Your video is not uploaded.' },
@@ -22,13 +22,8 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="video/*,audio/*" hidden />
-    <strong>{chrome.chooseFile}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, MP3, M4A, WAV</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*,audio/*" formats="MP4, MOV, MP3, M4A, WAV" />
   <div class="controls">
     <label class="control"><span class="muted">{words.model}</span>
       <select id="model"><option value="base" selected>{words.base}</option><option value="small">{words.small}</option></select></label>
@@ -48,10 +43,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
       <a href={burnHref}>{words.burn}</a>
     </div>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <style>

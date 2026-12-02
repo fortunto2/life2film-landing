@@ -1,5 +1,8 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
+import { CHROME } from '../../lib/tools-i18n';
 import type { Lang } from '../../i18n';
 
 interface Props {
@@ -8,7 +11,6 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 /**
  * The video-trimmer interface: markup and behaviour, with no page metadata.
@@ -19,12 +21,8 @@ const status = STATUS[lang];
 ---
 
 <div class="tool" slot="tool">
-    <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-    <label class="drop" id="drop" for="file">
-      <input type="file" id="file" accept="video/*" hidden />
-      <strong>{chrome.chooseVideo}</strong>
-      <span class="muted">{chrome.dragHint} — MP4, MOV (H.264), WebM</span>
-    </label>
+    <ToolStrings lang={lang} />
+    <ToolDrop lang={lang} accept="video/*" label={chrome.chooseVideo} formats="MP4, MOV (H.264), WebM" />
 
     <div id="editor" hidden>
       <video id="preview" playsinline></video>
@@ -98,10 +96,7 @@ const status = STATUS[lang];
       <div class="facts" id="facts"></div>
     </div>
 
-    <div id="status" class="status" hidden>
-      <div class="bar"><span id="fill"></span></div>
-      <div class="statustext" id="statusText"></div>
-    </div>
+    <ToolStatus />
   </div>
 
   {lang === 'en' && (

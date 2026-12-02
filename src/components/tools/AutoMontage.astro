@@ -1,12 +1,12 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 import { localePath } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { clips: 'Your clips (up to 10)', song: 'The song', songHint: 'MP3, M4A or WAV — the cuts land on its beats', length: 'Length', shape: 'Shape', auto: 'Like the clips', run: 'Make the montage', engine: 'Loading the montage engine (1.3 MB, once)…', analyze: 'Watching the clips… {n}%', music: 'Finding the beats…', render: 'Cutting to the beat… {n}%', saved: 'Saved — {shots} cuts from {clips} clips at {bpm} BPM, {len}, {size}.', needSong: 'Add a song first.', failed: 'Could not make it — {msg}', app: 'Want it in 4K, with titles and your photos? The Life2Film app does the same montage on your iPhone.', editor: 'Rather put the shots in order yourself? Open the video editor' },
@@ -16,13 +16,8 @@ const words = WORDS[lang] ?? WORDS.en!;
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="video/*" multiple hidden />
-    <strong>{words.clips}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, WebM</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*" multiple label={words.clips} formats="MP4, MOV, WebM" />
   <label class="drop song" for="song">
     <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" hidden />
     <strong>{words.song}</strong>
@@ -36,10 +31,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
   <p class="muted small">{words.app}</p>
   <p class="muted small"><a class="link" href={localePath(lang, '/tools/video-editor/')}>{words.editor} →</a></p>
 </div>

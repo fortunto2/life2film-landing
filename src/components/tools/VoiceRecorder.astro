@@ -1,10 +1,11 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
+import { CHROME } from '../../lib/tools-i18n';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const status = STATUS[lang];
 void CHROME;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
@@ -21,8 +22,7 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
+  <ToolStrings lang={lang} words={words} />
   <div class="controls">
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">● {words.start}</button>
     <button id="stop" type="button" class="ghost" hidden>■ {words.stop}</button>
@@ -33,9 +33,7 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
   <canvas id="level" width="600" height="48" hidden></canvas>
   <audio id="play" controls hidden></audio>
   <p id="next" hidden><a href={nextHref} data-sda-event="cta_click" data-sda-placement="result">{words.next}</a></p>
-  <div id="status" class="status" hidden>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus bar={false} />
 </div>
 
 <style>

@@ -1,0 +1,18 @@
+---
+import { STATUS } from '../../lib/tools-i18n';
+import type { Lang } from '../../i18n';
+
+/**
+ * The strings a tool's client script reads back at run time: the shared status words (`#i18n`, read
+ * by `toolStrings()`) and the tool's own words (`#words`, read by `toolWords()`), both from
+ * `src/lib/strings.ts`. They ride in data attributes because `define:vars` would inline the script
+ * and break its imports.
+ */
+interface Props {
+  lang: Lang;
+  /** The tool's own words in this language; omitted by tools that have none. */
+  words?: Record<string, string>;
+}
+const { lang, words } = Astro.props;
+---
+<span id="i18n" data-strings={JSON.stringify(STATUS[lang])} hidden></span>{words && <span id="words" data-words={JSON.stringify(words)} hidden></span>}
