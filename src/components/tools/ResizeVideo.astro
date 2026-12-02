@@ -34,50 +34,17 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
 </div>
 
 <script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, probe, encode, type Probe } from '../../lib/encode';
   import { el, toolWords, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status } from '../../lib/tool-dom';
   import { pickSize, smallerSizes } from '../../lib/resize-pick';
 
   const w = toolWords();
-  const drop = el<HTMLLabelElement>('drop');
-  let file: File | null = null;
   let info: Probe | null = null;
-  let busy = false;
 
-  el('run').addEventListener('click', async () => {
-    if (!file || busy) return;
-    const edge = Number(el<HTMLSelectElement>('size').value);
-    const W = info?.width ?? 0, H = info?.height ?? 0;
-    if (W && H && Math.max(W, H) <= edge) {
-      // A refusal is an event too: silence here read as «people pressed the button and left».
-      toolFailed('run', new Error(`not_smaller: ${W}x${H} to ${edge}`), file);
-      status(w.up, 1, true);
-      return;
-    }
-    busy = true;
-    el<HTMLButtonElement>('run').disabled = true;
-    try {
-      // encode()'s `width` is the longest edge for either orientation; `height` alone is ignored.
-      const blob = await encode(file, { container: 'mp4', width: edge, quality: 'high', onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
-      // Report what the file actually is, not what was asked for.
-      const out = await probe(new File([blob], 'out.mp4', { type: 'video/mp4' })).catch(() => ({ width: 0, height: 0 }));
-      saveBlob(blob, `${baseName(file.name)}-${edge}.mp4`);
-      track('result_saved', { placement: 'result' }, { edge, size_mb: Math.round(blob.size / 104_857.6) / 10 });
-      status(w.saved.replace('{w}', String(out.width)).replace('{h}', String(out.height)).replace('{size}', formatBytes(blob.size)), 1);
-    } catch (error) {
-      toolFailed('run', error, file);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
-    } finally {
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
-    }
-  });
-
-  async function take(f: File | undefined, how: 'picker' | 'drop') {
-    if (!f) return;
-    file = f;
+  async function take(f: File, how: 'picker' | 'drop') {
     fileChosen(f, how);
     info = await probe(f).catch(() => null);
     // Offer only sizes that shrink this file, and start on the largest of them.
@@ -96,7 +63,26 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
     }
     status(info?.width ? w.source.replace('{w}', String(info.width)).replace('{h}', String(info.height)) : f.name);
   }
-  el<HTMLInputElement>('file').addEventListener('change', (e) => void take((e.target as HTMLInputElement).files?.[0], 'picker'));
-  dropHover(drop);
-  drop.addEventListener('drop', (e) => void take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));
+
+  mountTool({
+    onFiles: ([f], via) => { void take(f, via); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    run: async ({ file, status }) => {
+      const edge = Number(el<HTMLSelectElement>('size').value);
+      const W = info?.width ?? 0, H = info?.height ?? 0;
+      if (W && H && Math.max(W, H) <= edge) {
+        // A refusal is an event too: silence here read as «people pressed the button and left».
+        toolFailed('run', new Error(`not_smaller: ${W}x${H} to ${edge}`), file);
+        status(w.up, 1, true);
+        return;
+      }
+      // encode()'s `width` is the longest edge for either orientation; `height` alone is ignored.
+      const blob = await encode(file, { container: 'mp4', width: edge, quality: 'high', onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
+      // Report what the file actually is, not what was asked for.
+      const out = await probe(new File([blob], 'out.mp4', { type: 'video/mp4' })).catch(() => ({ width: 0, height: 0 }));
+      saveBlob(blob, `${baseName(file.name)}-${edge}.mp4`);
+      track('result_saved', { placement: 'result' }, { edge, size_mb: Math.round(blob.size / 104_857.6) / 10 });
+      status(w.saved.replace('{w}', String(out.width)).replace('{h}', String(out.height)).replace('{size}', formatBytes(blob.size)), 1);
+    },
+  });
 </script>
