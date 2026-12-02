@@ -207,6 +207,7 @@ const tune = TUNE[lang];
 </style>
 
 <script>
+  import { el, baseName } from '../../lib/strings';
     import { fileChosen, toolFailed, track } from '../../lib/track';
     import type { Shot } from '../../lib/clips';
     import { loadEngine, loadFullEngine } from '../../lib/engine';
@@ -216,8 +217,7 @@ const tune = TUNE[lang];
     import { detectShots, type ShotInput, type ShotMethod, type ShotOptions } from '../../lib/shots';
     import { clock, timecode, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
 
-    const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-
+  
     const drop = el<HTMLLabelElement>('drop');
     const fileInput = el<HTMLInputElement>('file');
     const statusEl = el<HTMLDivElement>('status');
@@ -292,7 +292,7 @@ const tune = TUNE[lang];
       // Two drops used to run two analyses on the same module state and one grid.
       if (busy) return;
       busy = true;
-      fileName = file.name.replace(/\.[^.]+$/, '') || 'video';
+      fileName = baseName(file.name) || 'video';
       resultEl.hidden = true;
       grid.replaceChildren();
       generation++;

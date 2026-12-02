@@ -29,13 +29,13 @@ import Tool from '../../components/tools/${Comp}.astro';
   [`src/pages/[lang]/tools/${slug}.astro`]: readFileSync('src/pages/[lang]/tools/add-border-to-video.astro', 'utf8')
     .replaceAll('AddBorder', Comp).replaceAll('add-border-to-video', slug),
   [`src/components/tools/${Comp}.astro`]: `---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 // One line per language that has this tool translated (see src/lib/tools/<lang>-text.ts).
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
@@ -45,30 +45,22 @@ const words = WORDS[lang] ?? WORDS.en!;
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="video/*" hidden />
-    <strong>{chrome.chooseFile}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, WebM</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { toolWords } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },

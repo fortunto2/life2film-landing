@@ -36,9 +36,9 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, probe, encode, type Probe } from '../../lib/encode';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;
@@ -64,7 +64,7 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
       const blob = await encode(file, { container: 'mp4', width: edge, quality: 'high', onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
       // Report what the file actually is, not what was asked for.
       const out = await probe(new File([blob], 'out.mp4', { type: 'video/mp4' })).catch(() => ({ width: 0, height: 0 }));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-${edge}.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-${edge}.mp4`);
       track('result_saved', { placement: 'result' }, { edge, size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{w}', String(out.width)).replace('{h}', String(out.height)).replace('{size}', formatBytes(blob.size)), 1);
     } catch (error) {

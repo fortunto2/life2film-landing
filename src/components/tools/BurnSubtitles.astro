@@ -42,13 +42,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { burnSubtitles, parseCues, type Cue } from '../../lib/subtitles';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let video: File | null = null;
@@ -96,7 +95,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         position: el<HTMLSelectElement>('pos').value as 'bottom' | 'top',
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
       });
-      saveBlob(result.blob, `${video.name.replace(/\.[^.]+$/, '') || 'video'}-subtitled.mp4`);
+      saveBlob(result.blob, `${baseName(video.name) || 'video'}-subtitled.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10, cues: cues.length });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{n}', String(result.shown)), 1);
     } catch (error) {

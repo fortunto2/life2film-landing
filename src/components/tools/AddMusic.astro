@@ -46,13 +46,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { addMusic } from '../../lib/add-music';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -94,7 +93,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         fadeOut: Number(el<HTMLSelectElement>('fade').value),
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
       });
-      saveBlob(result.blob, `${file.name.replace(/\.[^.]+$/, '') || 'video'}-music.${result.extension}`);
+      saveBlob(result.blob, `${baseName(file.name) || 'video'}-music.${result.extension}`);
       track('result_saved', { placement: 'result', format: result.extension }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       const size = formatBytes(result.blob.size);
       status(result.covered < result.duration - 0.5

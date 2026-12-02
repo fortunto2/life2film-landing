@@ -55,9 +55,9 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, preciseClock } from '../../lib/encode';
   import { transcribe, toSrt, toVtt, type Chunk, type ModelSize } from '../../lib/transcribe';
+  import { el, toolWords } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;

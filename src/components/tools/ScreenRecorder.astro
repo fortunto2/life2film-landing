@@ -41,9 +41,9 @@ const words = WORDS[lang] ?? WORDS.en!;
 <script>
   import { toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { el, toolWords } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   let recorder: MediaRecorder | null = null;
   let streams: MediaStream[] = [];

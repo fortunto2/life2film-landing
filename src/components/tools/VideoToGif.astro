@@ -47,13 +47,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 <script>
   import { GIFEncoder, quantize, applyPalette } from 'gifenc';
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { openVideo, type VideoSource } from '../../lib/frames';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -118,7 +117,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       const out = el<HTMLImageElement>('out');
       out.src = URL.createObjectURL(blob);
       out.hidden = false;
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '') || 'video'}.gif`);
+      saveBlob(blob, `${baseName(file.name) || 'video'}.gif`);
       track('result_saved', { placement: 'result', format: 'gif', fps: String(fps) }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{n}', String(count)), 1);
     } catch (error) {

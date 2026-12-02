@@ -38,9 +38,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { normalize, type NormalizeMode } from '../../lib/normalize';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -49,7 +49,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       const mode = el<HTMLSelectElement>('mode').value as NormalizeMode;
       const fmt = el<HTMLSelectElement>('fmt').value as 'mp3' | 'wav';
       const { blob, duration, gainDb } = await normalize(file, mode, fmt, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-normalized.${fmt}`);
+      saveBlob(blob, `${baseName(file.name)}-normalized.${fmt}`);
       track('result_saved', { placement: 'result', mode, format: fmt }, { seconds: Math.round(duration), gain_db: Math.round(gainDb * 10) / 10 });
       status(w.saved.replace('{gain}', `${gainDb >= 0 ? '+' : ''}${gainDb.toFixed(1)}`).replace('{size}', formatBytes(blob.size)), 1);
     },

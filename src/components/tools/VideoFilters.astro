@@ -48,9 +48,9 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { filterVideo, filterOf, PRESETS, type Look } from '../../lib/video-filter';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const preview = el<HTMLVideoElement>('preview');
@@ -81,7 +81,7 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
     el<HTMLButtonElement>('run').disabled = true;
     try {
       const blob = await filterVideo(file, look(), (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-${preset}.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-${preset}.mp4`);
       track('result_saved', { placement: 'result', preset }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)), 1);
     } catch (error) {

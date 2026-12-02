@@ -43,9 +43,9 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { replaceBackground, type Backdrop } from '../../lib/video-background';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const kind = el<HTMLSelectElement>('kind');
   const sync = () => {
     el('color').hidden = kind.value !== 'color';
@@ -69,7 +69,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
       }
       const r = await replaceBackground(file, backdrop, (stage, f) =>
         stage === 'model' ? status(w.model, 0.02) : status(w.render.replace('{n}', String(Math.round(f * 100))), 0.05 + f * 0.93));
-      const base = file.name.replace(/\.[^.]+$/, '');
+      const base = baseName(file.name);
       saveBlob(r.blob, `${base}-background.mp4`);
       track('result_saved', { placement: 'result', backdrop: kind.value }, { seconds: Math.round(r.duration) });
       status(w.saved.replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);

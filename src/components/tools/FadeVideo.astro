@@ -39,9 +39,9 @@ const LENGTHS = [0, 0.5, 1, 2, 3];
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { fadeVideo } from '../../lib/fade';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -50,7 +50,7 @@ const LENGTHS = [0, 0.5, 1, 2, 3];
       const fin = Number(el<HTMLSelectElement>('fin').value);
       const fout = Number(el<HTMLSelectElement>('fout').value);
       const { blob, duration } = await fadeVideo(file, fin, fout, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-fade.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-fade.mp4`);
       track('result_saved', { placement: 'result' }, { seconds: Math.round(duration), fade_in: fin, fade_out: fout });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
     },

@@ -46,9 +46,9 @@ const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-find
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { changeKey } from '../../lib/pitch';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;
@@ -76,7 +76,7 @@ const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-find
       const play = el<HTMLAudioElement>('play');
       play.src = URL.createObjectURL(blob);
       play.hidden = false;
-      const base = file.name.replace(/\.[^.]+$/, '');
+      const base = baseName(file.name);
       saveBlob(blob, `${base} (${signed(st)}).${format}`);
       track('result_saved', { placement: 'result', format, semitones: signed(st) }, { seconds: Math.round(duration) });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{st}', signed(st)), 1);

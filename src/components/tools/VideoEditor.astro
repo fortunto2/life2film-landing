@@ -96,10 +96,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { MIN_SHOT, addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
   import { exportFilm, type EditorShape } from '../../lib/video-editor';
+  import { el, toolWords } from '../../lib/strings';
 
   const MAX_CLIPS = 10;
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const stage = el('stage'), trackEl = el('track'), ruler = el('ruler'), head = el('playhead');
   const playBtn = el<HTMLButtonElement>('play'), splitBtn = el<HTMLButtonElement>('split'), delBtn = el<HTMLButtonElement>('del');
   const keep = el<HTMLInputElement>('keep');

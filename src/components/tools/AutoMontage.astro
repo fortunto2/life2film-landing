@@ -48,9 +48,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { autoMontage } from '../../lib/auto-montage';
+  import { el, toolWords } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   let song: File | null = null;
   el<HTMLInputElement>('song').addEventListener('change', (e) => {
     song = (e.target as HTMLInputElement).files?.[0] ?? null;

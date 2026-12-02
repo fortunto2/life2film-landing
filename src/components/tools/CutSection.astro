@@ -45,9 +45,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { cutSection, parseClock } from '../../lib/cut-section';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const preview = el<HTMLVideoElement>('preview');
@@ -75,7 +75,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     el<HTMLButtonElement>('run').disabled = true;
     try {
       const r = await cutSection(file, from, to, preview.duration || Infinity, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(r.blob, `${file.name.replace(/\.[^.]+$/, '')}-cut.mp4`);
+      saveBlob(r.blob, `${baseName(file.name)}-cut.mp4`);
       track('result_saved', { placement: 'result' }, { before_s: Math.round(r.before), removed_s: Math.round(r.before - r.after) });
       status(w.saved.replace('{before}', preciseClock(r.before)).replace('{after}', preciseClock(r.after)).replace('{size}', formatBytes(r.blob.size)), 1);
     } catch (error) {

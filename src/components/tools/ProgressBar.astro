@@ -39,9 +39,9 @@ const COLORS = [['#ffffff', '⬜'], ['#ff2d55', '🟥'], ['#ffcc00', '🟨'], ['
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { addProgressBar, type BarPosition } from '../../lib/progress-bar';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -50,7 +50,7 @@ const COLORS = [['#ffffff', '⬜'], ['#ff2d55', '🟥'], ['#ffcc00', '🟨'], ['
       const color = el<HTMLSelectElement>('color').value;
       const pos = el<HTMLSelectElement>('pos').value as BarPosition;
       const { blob, duration } = await addProgressBar(file, color, pos, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-progress.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-progress.mp4`);
       track('result_saved', { placement: 'result', pos }, { seconds: Math.round(duration) });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
     },

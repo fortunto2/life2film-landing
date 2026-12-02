@@ -165,14 +165,13 @@ const chrome = CHROME[lang];
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, baseName } from '../../lib/strings';
   import { probe, encode, saveBlob, formatBytes, preciseClock, type QualityName, type Probe } from '../../lib/encode';
   import {
     budgetFor, bytesFor, sourceBitrate, reasonableBitrate, aimFor, autoLongEdge,
     encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE,
   } from '../../lib/bitrate';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
 
   const drop = el<HTMLLabelElement>('drop');
@@ -461,7 +460,7 @@ const chrome = CHROME[lang];
 
   el<HTMLButtonElement>('save').addEventListener('click', () => {
     if (!result || !file) return;
-    saveBlob(result, `${file.name.replace(/\.[^.]+$/, '') || 'video'}-compressed.mp4`);
+    saveBlob(result, `${baseName(file.name) || 'video'}-compressed.mp4`);
     track('result_saved', { placement: 'result', mode }, { size_mb: Math.round(result.size / 104_857.6) / 10 });
   });
 

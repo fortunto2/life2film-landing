@@ -43,9 +43,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { boomerang } from '../../lib/boomerang';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -54,7 +54,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       const loops = Number(el<HTMLSelectElement>('loops').value);
       const speed = Number(el<HTMLSelectElement>('speed').value);
       const { blob, duration } = await boomerang(file, loops, speed, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-boomerang.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-boomerang.mp4`);
       track('result_saved', { placement: 'result' }, { seconds: Math.round(duration), loops, speed });
       status(w.saved.replace('{len}', preciseClock(duration)).replace('{size}', formatBytes(blob.size)), 1);
     },
