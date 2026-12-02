@@ -309,3 +309,54 @@ Analytics, life2film web tools, 7 days (`tool_failed` by reason, bots excluded):
   page kept open across a deploy, not confirmed); AVI files (8 events, the message already says so).
 
 Checks: `astro check` 0 errors, 70 hints; 271 tests; build 422 pages; 339 tool pages pass the local deploy rules.
+
+## Second pass (2 Dec, evening): hand-wired tools onto `mountTool`
+
+The first item of "Left". Three subagents, one group of components each, no shared files.
+
+| Commit | What |
+|---|---|
+| `4a4339c` | LoopVideo, VideoSpeed, ReverseVideo, VolumeBooster, RemoveAudio, ChangeKey on `mountTool` |
+| `4a13772` | RotateVideo, CropVideo, ResizeVideo, CutSection, VideoFilters on `mountTool` |
+| `2ec1041` | AudioCutter, VideoToGif, AddMusic on `mountTool` |
+| next | `/code-review high` finding: a probe is tied to the file it was made from (five tools) |
+
+14 of the 17 moved; 27 components are on the shell now, 24 are not. `src/components/tools` is
+7677 lines (8541 at the baseline). Only `<script>` blocks changed; markup and frontmatter did not.
+
+Not moved, with the reason: **AddTextToVideo** (a click without a file shows «Choose a video and
+type the text», `mountTool` stays silent; it also skips non-video files in a multi-file pick),
+**AudioToVideo** and **AddLogo** (the main dropzone takes both the main file and the picture, and
+the button without files shows the `need` text).
+
+Verification: a Playwright walk of all 17 pages on prod (`b0c99fa`) and on the build, five steps
+each: Run with no file, pick a good file, Run, Run again, drop a broken file and Run. Compared:
+status text, error style, button state, bar width, download names, and each saved file by size
+and ffprobe (streams, frame counts, duration). 15 output files equal byte for byte in size and in
+ffprobe. Status differences, all in the last step and all intended:
+
+- remove-audio, rotate, crop: after a broken file, Run does nothing and the read error stays;
+  prod ran the broken file with the previous file's probe and showed «Could not … — Input has an
+  unsupported or unrecognizable format.» (and sent a second `tool_failed`, stage `run`).
+- video-to-gif: prod drew from the previous file's released source («Failed to set the
+  'currentTime' property…»); now the read error stays.
+
+Known differences not visible in that walk:
+- Run-time errors go through the shell's `messageOf`: NotReadableError, NotFoundError and
+  «network error» show its long English «The browser could not read that file…» inside the
+  localized `failed` line. The text lives in superduper-tools; translating it is a change there.
+- On an early return from `run` (nothing to cut, same size, no music) the button is disabled for
+  one tick.
+
+Review findings not applied: resize's Run button can be re-enabled by the shell when a too-small
+file is picked during a run (the guard in `run` still refuses); Run is silent after a failed
+probe in rotate/crop (as before for a first file); preview object URLs are not revoked in
+VideoFilters, AudioCutter, CropVideo (pre-existing); the shell does not clear the file input, so
+re-picking the same file after a failure does nothing (pre-existing, package).
+
+Checks at the end: `astro check` 0 errors, 70 hints; 271 tests; build 422 pages; 339 tool pages
+pass the deploy check's local rules. Not merged to main, not deployed.
+
+Left after this pass: the three tools above, the multi-file tools and recorders (do not fit
+`mountTool` as it is), client scripts over 150 lines, `encodeDetailed` (222 lines), the losing
+CSS rules in CutSection / SceneDetector / VideoSplitter / BpmDetector.
