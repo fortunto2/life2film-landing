@@ -16,6 +16,22 @@ export function placeBuffer(timestamp: number, from: number): { when: number; of
 }
 
 /**
+ * What an audio decoder yields, up to the point it throws. canDecode() only checks the codec's
+ * configuration, so Safari's AAC decoder ("EncodingError: Decoder failure", "InternalAudioDecoderCocoa
+ * decoding failed") and Android's ("Decoding error.") pass it and fail on a packet in the middle
+ * of the file: 10 people of 10 in the 7 days to 2 Dec 2026, in 6 tools that render a video with its
+ * sound, and each lost the whole render for a sound track. The sound decoded so far is kept; the
+ * rest of the render is silent, and a track that fails at the first packet is the same as no track.
+ */
+export async function* decodedUntilFailure<T>(source: AsyncIterable<T>): AsyncGenerator<T> {
+  try {
+    yield* source;
+  } catch {
+    // The picture is what the person came for; the sound ends where the decoder gave up.
+  }
+}
+
+/**
  * A track's sound from `from` (default 0) for `duration`, resampled to 48 kHz stereo, through an optional node chain
  * (`chain` gets the context and returns the node the sources connect to). Null when it cannot decode.
  */
@@ -30,7 +46,7 @@ export async function trackStereo(
   const off = new OfflineAudioContext(2, Math.max(1, Math.round(duration * RATE)), RATE);
   const into = chain ? chain(off) : off.destination;
   let at = 0, any = false;
-  for await (const { buffer, timestamp } of new AudioBufferSink(track).buffers(from, from + duration)) {
+  for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(track).buffers(from, from + duration))) {
     const s = off.createBufferSource();
     s.buffer = buffer;
     s.connect(into);
