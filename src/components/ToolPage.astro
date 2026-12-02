@@ -22,14 +22,14 @@ const savedSplit = (text: string): [string, string] => {
   const i = text.indexOf('. ');
   return i < 0 ? ['', text] : [text.slice(0, i + 1), text.slice(i + 2)];
 };
-const waitMode = ['video-splitter', 'scene-detector', 'bpm-detector', 'key-finder'].includes(slug)
-  ? 'file'
-  : slug === 'video-trimmer' ? 'none' : 'run';
 // On a computer the App Store button leads nowhere useful; a QR code hands the page to the phone.
 // Its own `ct` so App Store Connect counts installs that came through it.
 const qrSvg = await QRCode.toString(`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}-qr&mt=8`, { type: 'svg', margin: 1, width: 112, color: { dark: '#000000', light: '#ffffff' } });
 const STUDIO_DMG = 'https://github.com/fortunto2/life2film-landing/releases/latest/download/Life2FilmStudio.dmg';
 const base = TOOL[slug];
+if (!base) throw new Error(`No registry entry for tool "${slug}"`);
+// `data-wait` for the script below: which event starts the wait, or none at all.
+const waitMode = base.starts === 'file' ? 'file' : base.starts === 'never' ? 'none' : 'run';
 
 // The words for this locale, or the English original when there is no translation yet.
 const tool = lang === 'en' ? asTranslation(base) : TRANSLATIONS[lang]?.[slug] ?? asTranslation(base);
@@ -37,14 +37,11 @@ const chrome = CHROME[lang];
 // A song is on the table on both pages: the offer that names cutting to a track's beat fits there.
 // A line about what the app would do with THIS result where the locale wrote one; the general lines otherwise.
 const phoneAfter = chrome.appAfterBy?.[slug]
-  ?? (slug === 'photos-to-video' ? chrome.appAfterPhotos
-    : ['bpm-detector', 'add-music-to-video', 'key-finder'].includes(slug) ? chrome.appAfterBeat : chrome.appAfter);
+  ?? (base.after === 'photos' ? chrome.appAfterPhotos : base.after === 'beat' ? chrome.appAfterBeat : chrome.appAfter);
 const path = localePath(lang, `/tools/${slug}/`);
 
 /** Only the locales that actually have this page — never claim a translation that does not exist. */
 const locales = localesFor(slug);
-
-if (!base) throw new Error(`No registry entry for tool "${slug}"`);
 
 /**
  * The other tools, linked from every page.
