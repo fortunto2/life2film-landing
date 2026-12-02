@@ -1,11 +1,11 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { size: 'Resolution', run: 'Resize', source: 'Source: {w}x{h}', working: 'Resizing… {n}%', saved: 'Saved — {w}x{h}, {size}.', failed: 'Could not resize — {msg}', up: 'Already that size or smaller; nothing is scaled up.' },
@@ -22,23 +22,15 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="video/*" hidden />
-    <strong>{chrome.chooseFile}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, WebM</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">
     <label class="control"><span class="muted">{words.size}</span>
       <select id="size">{SIZES.map(([n, v]) => <option value={v} selected={v === 1280}>{n}</option>)}</select></label>
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <script>

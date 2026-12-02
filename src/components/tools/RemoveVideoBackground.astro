@@ -1,12 +1,12 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 import { toolById, toolAbsoluteUrl } from 'superduper-tools/registry';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { photo: 'A photo instead? Remove the background of a photo on VisaYes', video: 'Your video (a person in it)', bg: 'Background', blur: 'Blur', color: 'Colour', image: 'Picture', green: 'Green screen', pick: 'Choose a picture', run: 'Remove background', model: 'Loading the model (once)…', render: 'Cutting out the person… {n}%', saved: 'Saved — {len}, {size}.', needImage: 'Choose a picture for the background first.', failed: 'Could not do it — {msg}', limit: 'Up to 2 minutes; long side up to 1280 px.' },
@@ -19,13 +19,8 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="video/*" hidden />
-    <strong>{words.video}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, WebM. {words.limit}</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*" label={words.video} formats={`MP4, MOV, WebM. ${words.limit}`} />
   <div class="controls">
     <label class="control"><span class="muted">{words.bg}</span>
       <select id="kind">
@@ -40,10 +35,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
   {photoUrl && <p class="muted"><a href={photoUrl}>{words.photo}</a></p>}
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <script>

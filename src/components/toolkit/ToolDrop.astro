@@ -1,0 +1,23 @@
+---
+import { CHROME } from '../../lib/tools-i18n';
+import type { Lang } from '../../i18n';
+
+/**
+ * The dropzone every file tool opens with: a label around a hidden file input, ids `drop` and
+ * `file` (what `mountTool` and the hand-wired tools look up). Styled by `.drop` in ToolPage.
+ */
+interface Props {
+  lang: Lang;
+  /** The input's `accept` list. */
+  accept: string;
+  /** What follows «or drag it here — »: the formats, or any hint. */
+  formats: string;
+  /** The bold line; «Choose a file» in this language when omitted. */
+  label?: string;
+  multiple?: boolean;
+}
+const { lang, accept, formats, multiple = false } = Astro.props;
+const chrome = CHROME[lang];
+const label = Astro.props.label ?? chrome.chooseFile;
+---
+<label class="drop" id="drop" for="file"><input type="file" id="file" accept={accept} multiple={multiple} hidden /><strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>

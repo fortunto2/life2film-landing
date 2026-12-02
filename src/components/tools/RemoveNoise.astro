@@ -1,11 +1,11 @@
 ---
-import { CHROME, STATUS } from '../../lib/tools-i18n';
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
-const status = STATUS[lang];
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { strength: 'Strength', format: 'Audio saved as', run: 'Remove noise', working: 'Cleaning…', saved: 'Saved — {size}, {len}.', novoice: 'Saved — {size}. Very little speech was heard: RNNoise is made for voices, music may come out thin.', failed: 'Could not clean — {msg}', before: 'Before', after: 'After' },
@@ -20,13 +20,8 @@ const words = WORDS[lang] ?? WORDS.en!;
 ---
 
 <div class="tool" slot="tool">
-  <span id="i18n" data-strings={JSON.stringify(status)} hidden></span>
-  <span id="words" data-words={JSON.stringify(words)} hidden></span>
-  <label class="drop" id="drop" for="file">
-    <input type="file" id="file" accept="audio/*,video/*" hidden />
-    <strong>{chrome.chooseFile}</strong>
-    <span class="muted">{chrome.dragHint} — MP4, MOV, MP3, M4A, WAV</span>
-  </label>
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="audio/*,video/*" formats="MP4, MOV, MP3, M4A, WAV" />
   <div class="controls">
     <label class="control grow"><span class="muted">{words.strength}: <b id="sv">100%</b></span>
       <input type="range" id="strength" min="0.3" max="1" step="0.05" value="1" /></label>
@@ -39,10 +34,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <label><span class="muted">{words.before}</span><audio id="before" controls></audio></label>
     <label><span class="muted">{words.after}</span><audio id="after" controls></audio></label>
   </div>
-  <div id="status" class="status" hidden>
-    <div class="bar"><span id="fill"></span></div>
-    <div class="statustext" id="statusText"></div>
-  </div>
+  <ToolStatus />
 </div>
 
 <style>
