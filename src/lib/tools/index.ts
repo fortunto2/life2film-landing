@@ -33,3 +33,14 @@ export const toolPath = (lang: Lang, slug: string): string =>
 /** Locales that have this tool translated, English always included. */
 export const localesFor = (slug: string): Lang[] =>
   (['en', ...(Object.keys(TRANSLATIONS) as Lang[]).filter((lang) => TRANSLATIONS[lang]?.[slug])] as Lang[]);
+
+/**
+ * `getStaticPaths` of a tool's locale page: one path per locale that has the tool translated.
+ *
+ * Each tool keeps its own page file rather than a single `[tool].astro`: a dynamic route has to
+ * reach every component, so Astro cannot tell which tool's styles a page needs and ships them all
+ * (a Russian trimmer page carried 16.3 KB of CSS against the English page's 8.9 KB). Naming the
+ * component statically in the page is what lets the bundler split it; only the paths are shared.
+ */
+export const toolLangPaths = (slug: string): { params: { lang: Lang }; props: { lang: Lang } }[] =>
+  localesFor(slug).filter((lang) => lang !== 'en').map((lang) => ({ params: { lang }, props: { lang } }));
