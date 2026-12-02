@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileShape, headSignature } from './frames-webcodecs';
+import { fileShape, headSignature, refusalMessage, undecodableMessage, FILE_UNREADABLE_MESSAGE } from './frames-webcodecs';
 
 describe('fileShape', () => {
   it('names the kind of file, never the file', () => {
@@ -31,5 +31,24 @@ describe('headSignature', () => {
     expect(headSignature(bytes('<!DOCTYPE html>'))).toBe('html');
     expect(headSignature(new Uint8Array())).toBe('empty');
     expect(headSignature(new Uint8Array([0xde, 0xad, 0xbe, 0xef, 0]))).toBe('hex:deadbeef');
+  });
+});
+
+describe('refusalMessage', () => {
+  it('names AVI and MPEG-PS instead of a codec nobody mentioned', () => {
+    expect(headSignature(new Uint8Array([0, 0, 1, 0xba, 0x44]))).toBe('mpeg-ps');
+    expect(refusalMessage('riff:AVI ', false, 379e6)).toMatch(/AVI/);
+    expect(refusalMessage('mpeg-ps', false, 2813e6)).toMatch(/MPEG/);
+  });
+
+  it('says a tiny MP4 is cut off, a big unknown one stays the generic message', () => {
+    expect(refusalMessage('ftyp:isom', false, 300_000)).toMatch(/under 0.5 MB/);
+    expect(refusalMessage('ftyp:isom', false, 50e6)).toBe(undecodableMessage(null));
+  });
+
+  it('keeps the older cases: lost file, empty file, saved web page', () => {
+    expect(refusalMessage('unreadable:NotReadableError', true, 9e6)).toBe(FILE_UNREADABLE_MESSAGE);
+    expect(refusalMessage('empty', false, 0)).toMatch(/empty/);
+    expect(refusalMessage('html', false, 9e4)).toMatch(/web page/);
   });
 });

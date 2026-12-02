@@ -63,6 +63,8 @@ export function headSignature(bytes: Uint8Array): string {
   if (bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) return 'ebml';
   if (ascii(0, 4) === 'RIFF') return `riff:${ascii(8, 12)}`;
   if (bytes.length >= 8 && ['moov', 'mdat', 'wide', 'free', 'skip'].includes(ascii(4, 8))) return `box:${ascii(4, 8)}`;
+  // MPEG program stream (.mpg, DVD rips): pack header 00 00 01 BA, or a bare sequence header 00 00 01 B3.
+  if (bytes[0] === 0 && bytes[1] === 0 && bytes[2] === 1 && (bytes[3] === 0xba || bytes[3] === 0xb3)) return 'mpeg-ps';
   if (ascii(0, 5).toLowerCase() === '<!doc' || ascii(0, 5).toLowerCase() === '<html') return 'html';
   return `hex:${Array.from(bytes.slice(0, 4), (b) => b.toString(16).padStart(2, '0')).join('')}`;
 }
@@ -80,6 +82,22 @@ async function readHead(file: Blob): Promise<{ head: string; lost: boolean }> {
 export const FILE_UNREADABLE_MESSAGE =
   'The browser could not read that file at all. On a phone this is usually a video that is still in the cloud (Google Photos, Drive): download it to the phone and choose it again.';
 
+/**
+ * What to tell a person whose file has no video track mediabunny can open, from the file's first
+ * bytes. 2 Dec 2026: of 11 such events in 7 days (10 people), 4 were AVI or MPEG-PS on Windows
+ * Chrome: containers mediabunny has no demuxer for, so no codec is "unknown", the wrapper is.
+ * Two more were MP4s under 0.5 MB (a stub or cut-off copy) and the rest predate the head capture.
+ */
+export function refusalMessage(head: string, lost: boolean, size: number): string {
+  if (lost) return FILE_UNREADABLE_MESSAGE;
+  if (head === 'empty' || size === 0) return 'That file is empty (0 bytes).';
+  if (head === 'html') return 'That file is a web page saved with a video name, not a video. Download the video itself and choose it again.';
+  if (head.startsWith('riff:AVI')) return 'This is an AVI file, and browsers cannot open AVI. Convert it to MP4 (H.264) first, then choose it again.';
+  if (head === 'mpeg-ps') return 'This is an MPEG file (.mpg, .vob), and browsers cannot open that container. Convert it to MP4 (H.264) first, then choose it again.';
+  if (size < 500_000) return 'That file is under 0.5 MB and has no picture in it: it looks cut off or is only a link to a video in the cloud. Download the whole video to the device and choose it again.';
+  return undecodableMessage(null);
+}
+
 export async function openVideoWebCodecs(file: File): Promise<VideoSource> {
   const { Input, BlobSource, ALL_FORMATS, CanvasSink } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -92,13 +110,7 @@ export async function openVideoWebCodecs(file: File): Promise<VideoSource> {
     const { head, lost } = await readHead(file);
     // `context` is what `toolFailed` sends as `cfg`.
     const context = `${fileShape(file)} format=${format} head=${head}`;
-    const message = lost
-      ? FILE_UNREADABLE_MESSAGE
-      : head === 'empty'
-        ? 'That file is empty (0 bytes).'
-        : head === 'html'
-          ? 'That file is a web page saved with a video name, not a video. Download the video itself and choose it again.'
-          : undecodableMessage(null);
+    const message = refusalMessage(head, lost, file.size);
     throw Object.assign(new Error(message), { context });
   }
   if (!(await track.canDecode().catch(() => false))) throw new Error(undecodableMessage(track.codec));
