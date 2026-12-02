@@ -167,7 +167,7 @@ const chrome = CHROME[lang];
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
   import { probe, encode, saveBlob, formatBytes, preciseClock, type QualityName, type Probe } from '../../lib/encode';
-  import { showStatus as status } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover } from '../../lib/tool-dom';
   import {
     budgetFor, bytesFor, sourceBitrate, reasonableBitrate, aimFor, autoLongEdge,
     encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE,
@@ -465,12 +465,7 @@ const chrome = CHROME[lang];
     if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
   });
 
-  for (const type of ['dragenter', 'dragover']) {
-    drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
-  }
-  for (const type of ['dragleave', 'drop']) {
-    drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.remove('over'); });
-  }
+  dropHover(drop);
   drop.addEventListener('drop', (e) => {
     const chosen = (e as DragEvent).dataTransfer?.files?.[0];
     if (chosen) { fileChosen(chosen, 'drop'); void open(chosen); }

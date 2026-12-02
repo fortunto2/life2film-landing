@@ -55,7 +55,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, preciseClock } from '../../lib/encode';
   import { transcribe, toSrt, toVtt, type Chunk, type ModelSize } from '../../lib/transcribe';
-  import { el, toolWords } from '../../lib/strings';
+  import { el, toolWords, baseName } from '../../lib/strings';
   import { showStatus as status, dropHover } from '../../lib/tool-dom';
 
   const w = toolWords();
@@ -64,7 +64,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   let cues: Chunk[] = [];
   let busy = false;
 
-  const base = () => (file?.name.replace(/\.[^.]+$/, '') || 'subtitles');
+  const base = () => ((file && baseName(file.name)) || 'subtitles');
 
   async function run() {
     if (!file || busy) return;

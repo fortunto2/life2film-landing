@@ -43,6 +43,12 @@ A site shows the registry as of the commit it pins.
 - `src/lib/audio-io.ts`: `trackStereo` (decode a track to 48 kHz stereo) + `pushStereo`.
 - `src/lib/redraw.ts` (`redrawVideo`: fade, border, progress bar), `silence.ts` `renderRanges`
   (remove silence, cut part), `split-screen.ts` `compose` (split screen, collage).
+- `src/components/toolkit/`: `ToolStrings` (`#i18n`, `#words`), `ToolDrop` (the dropzone), `ToolStatus`
+  (status line + bar). A tool component writes only its own controls between them.
+- `src/lib/strings.ts`: `el`, `toolWords`, `toolStrings`, `fill`, `baseName` for client scripts;
+  `src/lib/tool-dom.ts`: `showStatus`, `dropHover` for the tools not on `mountTool` yet.
+- `toolLangPaths(slug)` is the whole `getStaticPaths` of a locale page; `Tool.starts` / `Tool.after`
+  in the registry tell `ToolPage` when the wait offer starts and which app line fits.
 - `toolName(slug, lang, fallback)` for a tool's name in a language; never rebuild heading+accent.
 - vitest cannot load the package's code (pnpm keeps it in a directory with `#`): tests import its
   types and read its JSON only.
@@ -66,6 +72,11 @@ Walk the tool in real Chrome (Playwright `chromium.launch({ channel: 'chrome' })
 with a fixture made by ffmpeg, and measure the output (ffprobe, volumedetect, frame checks) — not
 "it saved a file". Then the same on prod after deploy. Mutations are reverted by copy + sha256,
 never `git checkout`.
+
+A change to a component's imports or shared markup: build before and after and diff the HTML of every
+page (hashes of `/_astro/*` masked). Astro orders a page's stylesheets by import positions, so an
+added import can move a tool's CSS past `ToolPage.css` and flip rules that tie on specificity
+(2 Dec 2026: 35 tools flipped; see the AI-NOTE in `ToolPage.astro`).
 
 ## Commits
 

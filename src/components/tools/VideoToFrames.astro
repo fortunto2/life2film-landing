@@ -100,7 +100,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { openVideo, type VideoSource } from '../../lib/frames';
   import { frameTimes, frameName, baseName, extensionFor } from 'superduper-tools/video-to-frames';
@@ -108,7 +108,6 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   import { zipStoredBlob } from '../../lib/zip';
   import { showStatus as status } from '../../lib/tool-dom';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
   const w = JSON.parse(el('words').dataset.strings!) as Record<string, string>;
 

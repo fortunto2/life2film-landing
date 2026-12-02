@@ -160,7 +160,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
 
 <script>
     import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, el, baseName } from '../../lib/strings';
+    import { toolStrings, el, baseName } from '../../lib/strings';
     import { encode, saveBlob } from '../../lib/encode';
     import { loadEngine } from '../../lib/engine';
     import { openVideo, samplePlan, centerPixel, refineBoundary, type VideoSource } from '../../lib/frames';
@@ -169,6 +169,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
     import type { SplitterChrome } from '../../lib/splitter-i18n';
     import { clock } from '../../lib/timeline-export';
     import { modeChangeAction, runToken } from '../../lib/mode-switch';
+    import { dropHover } from '../../lib/tool-dom';
 
     const say = toolStrings();
     const sp = JSON.parse(document.getElementById('sp')!.dataset.strings!) as SplitterChrome;
@@ -541,18 +542,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
       if (file) { fileChosen(file, 'picker'); start(file); }
     });
 
-    for (const type of ['dragenter', 'dragover']) {
-      drop.addEventListener(type, (e) => {
-        e.preventDefault();
-        drop.classList.add('over');
-      });
-    }
-    for (const type of ['dragleave', 'drop']) {
-      drop.addEventListener(type, (e) => {
-        e.preventDefault();
-        drop.classList.remove('over');
-      });
-    }
+    dropHover(drop);
     drop.addEventListener('drop', (e) => {
       const file = (e as DragEvent).dataTransfer?.files?.[0];
       if (file) { fileChosen(file, 'drop'); start(file); }
