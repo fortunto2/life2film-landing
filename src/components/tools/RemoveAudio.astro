@@ -57,10 +57,17 @@ const words = WORDS[lang] ?? WORDS.en!;
     return 'mp4';
   }
 
+  /** The latest pick: a probe that answers after the next file was chosen must not describe that file. */
+  let current: File | null = null;
+
   async function open(chosen: File) {
+    current = chosen;
+    info = null;
     try {
       status(say.reading);
-      info = await probe(chosen);
+      const found = await probe(chosen);
+      if (current !== chosen) return;
+      info = found;
       el('editor').hidden = false;
       el('facts').innerHTML =
         `<span>Inside: <b>${info.videoCodec ?? 'no video'}${info.hasAudio ? ` + ${info.audioCodec}` : ''}</b></span>` +
@@ -70,7 +77,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       else hideStatus();
     } catch (error) {
       toolFailed('open', error, chosen);
-      status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
+      if (current === chosen) status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
     }
   }
 
