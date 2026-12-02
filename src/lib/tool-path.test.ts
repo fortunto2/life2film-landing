@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest';
-import { toolPath } from './tools/index';
+import { describe, expect, it, test } from 'vitest';
+import { localesFor, toolLangPaths, toolPath } from './tools/index';
 
 describe('toolPath', () => {
   test('links a translated tool in its locale', () => {
@@ -11,5 +11,18 @@ describe('toolPath', () => {
   });
   test('English is always the plain path', () => {
     expect(toolPath('en', 'video-to-frames')).toBe('/tools/video-to-frames/');
+  });
+});
+
+describe('toolLangPaths', () => {
+  it('lists exactly the locales that have the tool translated, never English', () => {
+    const langs = toolLangPaths('video-trimmer').map((p) => p.params.lang);
+    expect(langs).toEqual(localesFor('video-trimmer').filter((l) => l !== 'en'));
+    expect(langs).toContain('ru');
+    expect(langs).not.toContain('en');
+  });
+  it('gives each path its lang as a prop, and nothing for an unknown tool', () => {
+    for (const p of toolLangPaths('video-trimmer')) expect(p.props.lang).toBe(p.params.lang);
+    expect(toolLangPaths('no-such-tool')).toEqual([]);
   });
 });
