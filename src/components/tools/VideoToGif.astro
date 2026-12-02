@@ -50,11 +50,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { openVideo, type VideoSource } from '../../lib/frames';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
   let file: File | null = null;
@@ -68,7 +67,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(say.reading);
       source = await openVideo(chosen);
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       el('facts').innerHTML = `<span>${source.width}×${source.height}</span><span>${preciseClock(source.duration)}</span>`;
       el<HTMLInputElement>('len').value = String(Math.min(4, Math.max(0.5, Math.floor(source.duration * 2) / 2)));
     } catch (error) {
@@ -111,7 +110,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       const out = el<HTMLImageElement>('out');
       out.src = URL.createObjectURL(blob);
       out.hidden = false;
-      saveBlob(blob, `${baseName(file.name) || 'video'}.gif`);
+      saveBlob(blob, `${baseName(file.name, 'video')}.gif`);
       track('result_saved', { placement: 'result', format: 'gif', fps: String(fps) }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{n}', String(count)), 1);
     } catch (error) {

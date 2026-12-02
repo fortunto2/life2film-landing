@@ -350,7 +350,7 @@ const res = RESULT[lang];
     async function analyse(file: File) {
       if (busy) return;
       busy = true;
-      fileName = baseName(file.name) || 'track';
+      fileName = baseName(file.name, 'track');
       resultEl.hidden = true;
       status(say.reading);
 

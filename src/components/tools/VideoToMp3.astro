@@ -101,7 +101,7 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -111,7 +111,6 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
 
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
-  const statusEl = el<HTMLDivElement>('status');
 
   let file: File | null = null;
   let info: Probe | null = null;
@@ -172,7 +171,7 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
       }
 
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       el('facts').innerHTML =
         `<span>Audio: <b>${info.audioCodec ?? 'unknown'}</b></span>` +
         `<span>Length: <b>${preciseClock(info.duration)}</b></span>` +
@@ -202,7 +201,7 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
     el<HTMLButtonElement>('run').disabled = true;
 
     const format = container();
-    const name = baseName(file.name) || 'audio';
+    const name = baseName(file.name, 'audio');
 
     try {
       status(format === 'mp3' ? 'Loading the MP3 encoder…' : 'Extracting…', 0);
@@ -218,7 +217,7 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
       saveBlob(blob, `${name}.${CONTAINER_EXTENSION[format]}`);
       track('result_saved', { placement: 'result', format }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(`Saved — ${formatBytes(blob.size)} ${format.toUpperCase()}.`, 1);
-      setTimeout(() => { statusEl.hidden = true; }, 5000);
+      setTimeout(() => { hideStatus(); }, 5000);
     } catch (error) {
       toolFailed('run', error, file);
       status(

@@ -64,7 +64,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   let cues: Chunk[] = [];
   let busy = false;
 
-  const base = () => ((file && baseName(file.name)) || 'subtitles');
+  const base = () => baseName(file?.name ?? '', 'subtitles');
 
   async function run() {
     if (!file || busy) return;

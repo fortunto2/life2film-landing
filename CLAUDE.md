@@ -46,7 +46,7 @@ A site shows the registry as of the commit it pins.
 - `src/components/toolkit/`: `ToolStrings` (`#i18n`, `#words`), `ToolDrop` (the dropzone), `ToolStatus`
   (status line + bar). A tool component writes only its own controls between them.
 - `src/lib/strings.ts`: `el`, `toolWords`, `toolStrings`, `fill`, `baseName` for client scripts;
-  `src/lib/tool-dom.ts`: `showStatus`, `dropHover` for the tools not on `mountTool` yet.
+  `src/lib/tool-dom.ts`: `showStatus`, `hideStatus`, `dropHover` for the tools not on `mountTool` yet.
 - `toolLangPaths(slug)` is the whole `getStaticPaths` of a locale page; `Tool.starts` / `Tool.after`
   in the registry tell `ToolPage` when the wait offer starts and which app line fits.
 - `toolName(slug, lang, fallback)` for a tool's name in a language; never rebuild heading+accent.

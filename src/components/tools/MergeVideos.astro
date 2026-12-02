@@ -46,11 +46,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { toolStrings, fill, el, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { mergeVideos } from '../../lib/merge';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let files: File[] = [];
   let busy = false;
@@ -81,7 +80,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     if (!chosen.length) return;
     fileChosen(chosen[0], how);
     files.push(...chosen);
-    statusEl.hidden = true;
+    hideStatus();
     render();
   }
 

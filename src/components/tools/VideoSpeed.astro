@@ -49,11 +49,10 @@ const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4, 8];
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { changeSpeed } from '../../lib/speed';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
   let file: File | null = null;
@@ -66,7 +65,7 @@ const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4, 8];
       const info = await probe(chosen);
       if (!info.width) throw new Error('That file has no video track.');
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       el('facts').innerHTML = `<span>${info.width}×${info.height}</span><span>${preciseClock(info.duration)}</span><span>${formatBytes(info.size)}</span>`;
     } catch (error) {
       toolFailed('open', error, chosen);
@@ -82,7 +81,7 @@ const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4, 8];
     try {
       status(fill(say.working, { n: 0 }), 0);
       const result = await changeSpeed(file, speed, el<HTMLInputElement>('sound').checked, (p) => status(fill(say.working, { n: Math.round(p * 100) }), p));
-      saveBlob(result.blob, `${baseName(file.name) || 'video'}-${String(speed).replace('.', '_')}x.mp4`);
+      saveBlob(result.blob, `${baseName(file.name, 'video')}-${String(speed).replace('.', '_')}x.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4', speed: String(speed).replace('.', '_') }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
     } catch (error) {

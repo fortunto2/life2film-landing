@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TOOLS } from './tools';
 import { TRANSLATIONS } from './tools/index';
+import { CHROME } from './tools-i18n';
 
 // Every tool is a set of files that must agree; `npm run new-tool` writes the set, this keeps it whole.
 const en = new Set(readdirSync('src/pages/tools').filter((f) => f.endsWith('.astro') && f !== 'index.astro').map((f) => f.slice(0, -6)));
@@ -27,9 +28,13 @@ describe('tool structure', () => {
   it('a component whose script reads its words also renders them (toolWords() gives {} otherwise, and the first w.saved throws mid-run)', () => {
     const silent = readdirSync('src/components/tools').filter((f) => {
       const src = readFileSync(`src/components/tools/${f}`, 'utf8');
-      return src.includes('toolWords()') && !/<ToolStrings [^>]*words=\{/.test(src) && !src.includes('id="words" data-words=');
+      return /\btoolWords\s*\(/.test(src) && !/<ToolStrings [^>]*words=\{/.test(src) && !src.includes('id="words" data-words=');
     });
     expect(silent).toEqual([]);
+  });
+  it('an app line written for one tool names a tool that exists (a mistyped slug falls back to the general line, silently)', () => {
+    const stray = Object.values(CHROME).flatMap((c) => Object.keys(c.appAfterBy ?? {})).filter((s) => !slugs.has(s));
+    expect([...new Set(stray)]).toEqual([]);
   });
   it('no scaffold TODO is left in a tool’s text', () => {
     expect(TOOLS.filter((t) => JSON.stringify(t).includes('TODO')).map((t) => t.slug)).toEqual([]);

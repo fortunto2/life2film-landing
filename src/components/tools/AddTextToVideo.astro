@@ -48,11 +48,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { burnSubtitles } from '../../lib/subtitles';
   import { probe } from '../../lib/encode';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let video: File | null = null;
   let busy = false;
@@ -70,7 +69,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         fileChosen(f, how);
       }
     }
-    statusEl.hidden = true;
+    hideStatus();
     facts();
   }
 
@@ -88,7 +87,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         position: el<HTMLSelectElement>('pos').value as 'bottom' | 'top',
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
       });
-      saveBlob(result.blob, `${baseName(video.name) || 'video'}-text.mp4`);
+      saveBlob(result.blob, `${baseName(video.name, 'video')}-text.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)), 1);
     } catch (error) {

@@ -43,11 +43,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { changeVolume } from '../../lib/volume';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
   let file: File | null = null;
@@ -59,7 +58,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(say.reading);
       const info = await probe(chosen);
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       el('facts').innerHTML = `${info.width ? `<span>${info.width}×${info.height}</span>` : ''}<span>${preciseClock(info.duration)}</span><span>${formatBytes(info.size)}</span>`;
     } catch (error) {
       toolFailed('open', error, chosen);
@@ -75,7 +74,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(fill(say.working, { n: 0 }), 0);
       const g = el<HTMLSelectElement>('gain').value;
       const result = await changeVolume(file, g === 'auto' ? 'auto' : Number(g), (p) => status(fill(say.working, { n: Math.round(p * 100) }), p));
-      saveBlob(result.blob, `${baseName(file.name) || 'video'}-louder.${result.ext}`);
+      saveBlob(result.blob, `${baseName(file.name, 'video')}-louder.${result.ext}`);
       track('result_saved', { placement: 'result', format: result.ext, gain: g.replace('.', '_') }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{x}', result.factor.toFixed(1)), 1);
     } catch (error) {

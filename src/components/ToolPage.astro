@@ -9,7 +9,8 @@ import { relatedForTool } from '../lib/related';
 // AI-NOTE: keep these two LAST. Astro orders a page's stylesheets by the import positions on the path
 // to each style; ToolPage.css (this file's global rules + these two components' styles) must load
 // AFTER the tool's own CSS, because `.tool select`, `.tool input[type=text]` here tie on specificity
-// with rules in BpmDetector, CutSection, SceneDetector and VideoSplitter and are meant to win.
+// with rules in BpmDetector, CutSection, SceneDetector and VideoSplitter and win today (two of those
+// tool rules, CutSection `input[type=text]` and SceneDetector `.fps select`, lose every shared declaration).
 // With them at positions 3-4 a tool component could have at most 2 imports before the order flipped.
 import AgentBlock from './AgentBlock.astro';
 import AgentUse from './AgentUse.astro';
@@ -34,7 +35,7 @@ const STUDIO_DMG = 'https://github.com/fortunto2/life2film-landing/releases/late
 const base = TOOL[slug];
 if (!base) throw new Error(`No registry entry for tool "${slug}"`);
 // `data-wait` for the script below: which event starts the wait, or none at all.
-const waitMode = base.starts === 'file' ? 'file' : base.starts === 'never' ? 'none' : 'run';
+const waitMode = base.starts ?? 'run';
 
 // The words for this locale, or the English original when there is no translation yet.
 const tool = lang === 'en' ? asTranslation(base) : TRANSLATIONS[lang]?.[slug] ?? asTranslation(base);

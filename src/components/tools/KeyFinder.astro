@@ -44,10 +44,9 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { chromagram, detectKey, camelot, NOTE_NAMES, type KeyGuess } from '../../lib/key';
   import { el, toolWords } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const w = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
   const RATE = 22050;
@@ -83,7 +82,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
       el('kAlt').textContent = `${name(result.runnerUp)} · ${camelot(result.runnerUp)}`;
       el('kNote').textContent = result.margin < 0.05 ? w.unsure : w.sure;
       el('result').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       track('result_shown', { placement: 'result', key: camelot(result.best), sure: String(result.margin >= 0.05) }, { seconds: Math.round(seconds) });
     } catch (error) {
       toolFailed('run', error, file);

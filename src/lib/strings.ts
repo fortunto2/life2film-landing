@@ -35,5 +35,9 @@ export function toolWords(): Record<string, string> {
   return JSON.parse(document.getElementById('words')?.dataset.words ?? '{}') as Record<string, string>;
 }
 
-/** A file name without its last extension: `clip.final.mov` → `clip.final`. The stem of a saved file's name. */
-export const baseName = (name: string): string => name.replace(/\.[^.]+$/, '');
+/**
+ * A file name without its last extension: `clip.final.mov` → `clip.final`. The stem of a saved
+ * file's name; `fallback` when nothing is left (a file called `.mp4`). The package's `baseName`
+ * (superduper-tools/video-to-frames) always falls back to `video`; tools here name their own.
+ */
+export const baseName = (name: string, fallback = ''): string => name.replace(/\.[^.]+$/, '') || fallback;
