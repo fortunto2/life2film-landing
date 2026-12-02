@@ -1,13 +1,18 @@
 ---
 import QRCode from 'qrcode';
 import Base from '../layouts/Base.astro';
-import AgentBlock from './AgentBlock.astro';
-import AgentUse from './AgentUse.astro';
 import { TOOL, TOOLS } from '../lib/tools';
 import { TRANSLATIONS, toolName, localesFor, toolPath } from '../lib/tools/index';
 import { CHROME, asTranslation } from '../lib/tools-i18n';
 import { localePath, type Lang } from '../i18n';
 import { relatedForTool } from '../lib/related';
+// AI-NOTE: keep these two LAST. Astro orders a page's stylesheets by the import positions on the path
+// to each style; ToolPage.css (this file's global rules + these two components' styles) must load
+// AFTER the tool's own CSS, because `.tool select`, `.tool input[type=text]` here tie on specificity
+// with rules in BpmDetector, CutSection, SceneDetector and VideoSplitter and are meant to win.
+// With them at positions 3-4 a tool component could have at most 2 imports before the order flipped.
+import AgentBlock from './AgentBlock.astro';
+import AgentUse from './AgentUse.astro';
 
 interface Props {
   /** Which tool this is. Everything else comes from the registry. */
