@@ -62,12 +62,15 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   const drop = el<HTMLLabelElement>('drop');
   let file: File | null = null;
   let cues: Chunk[] = [];
+  /** The file the cues on screen were made from: a file picked afterwards must not lend them its name. */
+  let cuesFrom = '';
   let busy = false;
 
-  const base = () => baseName(file?.name ?? '', 'subtitles');
+  const base = () => baseName(cuesFrom, 'subtitles');
 
   async function run() {
     if (!file || busy) return;
+    const source = file; // `file` may change while this run is in flight
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     el('result').hidden = true;
@@ -75,7 +78,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
     const language = el<HTMLSelectElement>('language').value || null;
     const t0 = performance.now();
     try {
-      const out = await transcribe(file, {
+      const out = await transcribe(source, {
         model,
         language,
         onStage: (stage, f) => {
@@ -85,12 +88,13 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
         },
       });
       cues = out.cues;
+      cuesFrom = source.name;
       el<HTMLTextAreaElement>('text').value = cues.map((c) => c.text).join('\n');
       el('result').hidden = false;
       status(w.done.replace('{n}', String(cues.length)).replace('{len}', preciseClock(out.duration)), 1);
       track('result_shown', { placement: 'result', model, device: out.device, language: language ?? 'auto' }, { seconds: Math.round(out.duration), lines: cues.length, took_s: Math.round((performance.now() - t0) / 1000) });
     } catch (error) {
-      toolFailed('run', error, file);
+      toolFailed('run', error, source);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;

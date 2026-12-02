@@ -270,3 +270,23 @@ owner or the `fix-tool-failures` session):
 | `astro build` | 422 pages | 422 pages, HTML and CSS equal to main (the review's build of `a2459f4`; the commit after it changes two client helpers, a deploy script and tests) |
 
 This section replaces the numbers in "Final state" above.
+
+## Bug fixes on top of the refactor (owner asked: «чини самое важное»)
+
+Four of the five pre-existing bugs listed above, fixed in the components. These are behaviour
+changes, unlike everything before them on this branch.
+
+| Bug | Fix | Checked |
+|---|---|---|
+| TapTempo: Enter/Space on a focused button or link was a tap | The key is a tap only on the page itself or on the tap button | Browser: two Space taps → «taps: 2»; Enter on «Start over» → counter empty; Space + Enter on the tap button → «taps: 2»; Enter on the link → `/tools/bpm-detector/` |
+| MergeVideos, AudioJoiner, PhotosToVideo: the same file could not be picked again after removing it | Every file input is cleared after its pick (the list is copied first) | Browser: after a pick `input.value` is `''` on all three; merge: pick → 1 item, remove → 0, same file → 1 |
+| VideoInfo: a failed open left the previous table and a stuck error style | On failure the table is cleared and hidden; the status goes through `showStatus` / `hideStatus` | Browser: good file → 17 rows; broken file → table hidden, 0 rows, error style; good file again → 17 rows, no error style |
+| AutoSubtitles: captions of file A downloaded under file B's name | The download name follows the file the cues were made from; a run keeps its own file if another is picked meanwhile | **Not run in a browser** (needs the Whisper model download); read and type-checked only |
+
+Not fixed: the progress bar keeping 100% under the next file's «Reading…». Cosmetic, and the same
+in `mountTool` (package).
+
+Checks: `astro check` 0 errors, 70 hints; 46 files, 263 tests; build 422 pages; the deploy check's
+local rules pass on it (339 tool pages load ToolPage.css last). Browser: Playwright against a
+static server over that build, fixtures made with ffmpeg; no page errors. The server was stopped
+and `dist` removed afterwards.
