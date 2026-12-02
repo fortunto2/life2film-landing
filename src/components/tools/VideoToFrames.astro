@@ -106,12 +106,11 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   import { frameTimes, frameName, baseName, extensionFor } from 'superduper-tools/video-to-frames';
   import { fileFromEvent } from 'superduper-tools/shell';
   import { zipStoredBlob } from '../../lib/zip';
-  import { showStatus as status } from '../../lib/tool-dom';
+  import { showStatus as status, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = JSON.parse(el('words').dataset.strings!) as Record<string, string>;
 
-  const statusEl = el<HTMLDivElement>('status');
   const grid = el<HTMLDivElement>('frames');
 
   /** Thumbnails cost memory too; the archive gets every frame, the page shows the first ones. */
@@ -144,7 +143,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
         `<span>${preciseClock(duration)}</span>` +
         `<span>${formatBytes(chosen.size)}</span>`;
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
     } catch (error) {
       toolFailed('open', error, chosen);
       status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
@@ -200,7 +199,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
         (interval > asked + 1e-9 ? w.widened : '') +
         (images.length > PREVIEW ? `. ${fill(w.shown, { n: PREVIEW })}` : '');
       el('result').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       track('result_shown', { placement: 'result', format: ext }, {
         frames: images.length,
         duration_s: Math.round(duration),
@@ -231,7 +230,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
         size_mb: Math.round(zip.size / 104_857.6) / 10,
       });
       status(fill(w.saved, { n: entries.length }), 1);
-      setTimeout(() => { statusEl.hidden = true; }, 4000);
+      setTimeout(() => { hideStatus(); }, 4000);
     } catch (error) {
       toolFailed('save', error, file);
       status(error instanceof Error ? error.message : 'Failed.', 1, true);

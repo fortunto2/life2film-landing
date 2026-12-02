@@ -12,13 +12,14 @@ interface Props {
   accept: string;
   /** What follows «or drag it here — »: the formats, or any hint. */
   formats: string;
-  /** The bold line; «Choose a file» in this language when omitted. */
+  /** The bold line; «Choose a file» in this language when omitted, «Choose a video file» with `video`. */
   label?: string;
+  video?: boolean;
   multiple?: boolean;
 }
-const { lang, accept, formats, multiple = false } = Astro.props;
+const { lang, accept, formats, multiple = false, video = false } = Astro.props;
 const chrome = CHROME[lang];
-const label = Astro.props.label ?? chrome.chooseFile;
+const label = Astro.props.label ?? (video ? chrome.chooseVideo : chrome.chooseFile);
 ---
-{/* Two inputs written out: `multiple={false}` renders as multiple="false", which a browser reads as multiple. */}
-<label class="drop" id="drop" for="file">{multiple ? <input type="file" id="file" accept={accept} multiple hidden /> : <input type="file" id="file" accept={accept} hidden />}<strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>
+{/* `multiple={false}` would render multiple="false", which a browser reads as multiple: '' renders the bare attribute, undefined none. */}
+<label class="drop" id="drop" for="file"><input type="file" id="file" accept={accept} multiple={multiple ? '' : undefined} hidden /><strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>

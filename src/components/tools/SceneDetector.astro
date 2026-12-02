@@ -1,7 +1,6 @@
 ---
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
-import { CHROME } from '../../lib/tools-i18n';
 import type { Lang } from '../../i18n';
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
 
 // The detector choice and its two knobs, in the page's language. Three of the Life2Film core's
 // detectors (shots.ts says which is which and why).
@@ -34,7 +32,7 @@ const tune = TUNE[lang];
 
 <div class="tool" slot="tool">
           <span id="sceneI18n" data-strings={JSON.stringify(tune)} hidden></span>
-          <ToolDrop lang={lang} accept="video/*" label={chrome.chooseVideo} formats="MP4, MOV (H.264), WebM" />
+          <ToolDrop lang={lang} accept="video/*" video formats="MP4, MOV (H.264), WebM" />
 
           <ToolStatus />
 
@@ -216,12 +214,11 @@ const tune = TUNE[lang];
     import { openVideo, samplePlan, centerPixel, refineBoundary, type VideoSource } from '../../lib/frames';
     import { detectShots, type ShotInput, type ShotMethod, type ShotOptions } from '../../lib/shots';
     import { clock, timecode, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
-    import { dropHover } from '../../lib/tool-dom';
+    import { dropHover, showStatus as status, hideStatus } from '../../lib/tool-dom';
 
 
     const drop = el<HTMLLabelElement>('drop');
     const fileInput = el<HTMLInputElement>('file');
-    const statusEl = el<HTMLDivElement>('status');
     const resultEl = el<HTMLDivElement>('result');
     const grid = el<HTMLDivElement>('shotGrid');
 
@@ -278,14 +275,6 @@ const tune = TUNE[lang];
       minShot: Number(minEl.value) || 0.6,
     });
 
-    function status(message: string, fraction?: number, isError = false) {
-      statusEl.hidden = false;
-      statusEl.classList.toggle('err', isError);
-      el('statusText').textContent = message;
-      if (fraction !== undefined) {
-        el('fill').style.width = `${Math.round(fraction * 100)}%`;
-      }
-    }
 
     let busy = false;
 
@@ -293,7 +282,7 @@ const tune = TUNE[lang];
       // Two drops used to run two analyses on the same module state and one grid.
       if (busy) return;
       busy = true;
-      fileName = baseName(file.name) || 'video';
+      fileName = baseName(file.name, 'video');
       resultEl.hidden = true;
       grid.replaceChildren();
       generation++;
@@ -446,7 +435,7 @@ const tune = TUNE[lang];
       el('average').textContent = clock(m.input.duration / shots.length);
       el('methodHint').textContent = T(`hint_${opts.method}`);
 
-      statusEl.hidden = true;
+      hideStatus();
       resultEl.hidden = false;
       grid.replaceChildren();
       track(first ? 'result_shown' : 'tool_tuned', {

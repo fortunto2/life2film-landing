@@ -93,7 +93,7 @@ const { lang = 'en' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, encodableCodec, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container,
@@ -103,7 +103,6 @@ const { lang = 'en' } = Astro.props;
 
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
-  const statusEl = el<HTMLDivElement>('status');
 
   let file: File | null = null;
   let busy = false;
@@ -147,7 +146,7 @@ const { lang = 'en' } = Astro.props;
       const info = await probe(chosen);
 
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
       el('facts').innerHTML =
         `<span>Inside: <b>${info.videoCodec ?? 'no video'}${info.hasAudio ? ` + ${info.audioCodec}` : ''}</b></span>` +
         `<span>Resolution: <b>${info.width ? `${info.width}×${info.height}` : '—'}</b></span>` +
@@ -181,7 +180,7 @@ const { lang = 'en' } = Astro.props;
 
     const container = el<HTMLSelectElement>('container').value as Container;
     const width = Number(el<HTMLSelectElement>('resolution').value) || undefined;
-    const name = baseName(file.name) || 'file';
+    const name = baseName(file.name, 'file');
 
     try {
       status(fill(say.working, { n: 0 }), 0);
@@ -194,7 +193,7 @@ const { lang = 'en' } = Astro.props;
       saveBlob(blob, `${name}.${CONTAINER_EXTENSION[container]}`);
       track('result_saved', { placement: 'result', format: container }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(`Saved — ${formatBytes(blob.size)} ${container.toUpperCase()}.`, 1);
-      setTimeout(() => { statusEl.hidden = true; }, 5000);
+      setTimeout(() => { hideStatus(); }, 5000);
     } catch (error) {
       toolFailed('run', error, file);
       status(

@@ -33,10 +33,10 @@ export interface Tool {
   // --- the app offer on the page (ToolPage) ---
   /**
    * When the tool's work begins, for the offer shown while a long job runs: on its run button
-   * (the default), as soon as a file is chosen (`file`: splitter, scenes, bpm, key), or `never`
+   * (the default), as soon as a file is chosen (`file`: splitter, scenes, bpm, key), or `none`
    * (the trimmer has no long job to wait for).
    */
-  starts?: 'file' | 'never';
+  starts?: 'file' | 'none';
   /** Which app line fits the result: a song is on the table (`beat`) or photos are; the general line otherwise. */
   after?: 'beat' | 'photos';
 
@@ -84,7 +84,7 @@ export interface Tool {
 export const TOOLS: Tool[] = [
   {
     slug: 'video-trimmer',
-    starts: 'never',
+    starts: 'none',
     group: 'everyday',
     name: 'Trim Video',
     appName: 'Video Trimmer',

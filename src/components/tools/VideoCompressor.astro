@@ -2,7 +2,6 @@
 import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
-import { CHROME } from '../../lib/tools-i18n';
 import type { Lang } from '../../i18n';
 
 interface Props {
@@ -10,7 +9,6 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
-const chrome = CHROME[lang];
 
 /**
  * The video-compressor interface: markup and behaviour, with no page metadata.
@@ -22,7 +20,7 @@ const chrome = CHROME[lang];
 
 <div class="tool" slot="tool">
     <ToolStrings lang={lang} />
-    <ToolDrop lang={lang} accept="video/*" label={chrome.chooseVideo} formats="MP4, MOV (H.264), WebM" />
+    <ToolDrop lang={lang} accept="video/*" video formats="MP4, MOV (H.264), WebM" />
 
     <div id="editor" hidden>
       <div class="facts" id="facts"></div>
@@ -167,7 +165,7 @@ const chrome = CHROME[lang];
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
   import { probe, encode, saveBlob, formatBytes, preciseClock, type QualityName, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
   import {
     budgetFor, bytesFor, sourceBitrate, reasonableBitrate, aimFor, autoLongEdge,
     encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE,
@@ -177,7 +175,6 @@ const chrome = CHROME[lang];
 
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
-  const statusEl = el<HTMLDivElement>('status');
 
   let file: File | null = null;
   let info: Probe | null = null;
@@ -293,7 +290,7 @@ const chrome = CHROME[lang];
       info = await probe(chosen);
 
       el('editor').hidden = false;
-      statusEl.hidden = true;
+      hideStatus();
 
       const bitrate = sourceBitrate(info.size, info.duration);
       el('facts').innerHTML =
@@ -449,12 +446,12 @@ const chrome = CHROME[lang];
     }
 
     el('outcome').hidden = false;
-    statusEl.hidden = true;
+    hideStatus();
   }
 
   el<HTMLButtonElement>('save').addEventListener('click', () => {
     if (!result || !file) return;
-    saveBlob(result, `${baseName(file.name) || 'video'}-compressed.mp4`);
+    saveBlob(result, `${baseName(file.name, 'video')}-compressed.mp4`);
     track('result_saved', { placement: 'result', mode }, { size_mb: Math.round(result.size / 104_857.6) / 10 });
   });
 

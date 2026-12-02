@@ -143,3 +143,37 @@ finding the two regressions. What stands behind the fix without a build:
    nothing was run in Chrome. Walk at least one `mountTool` tool (fade-video), one hand-wired
    (video-speed), one multi-file (merge-videos) and bpm-detector on the preview before deploy.
 5. Nothing was deployed, merged or pushed to main. `superduper-tools` was not touched.
+
+## /simplify pass (after the report above)
+
+Four read-only reviews of `main...HEAD` (reuse, simplification, efficiency, altitude). Efficiency
+found nothing measurable. Applied, none of it changes rendered HTML or CSS:
+
+- SceneDetector and VideoSplitter still had their own copy of the status function: now `showStatus`.
+- `hideStatus()` in `lib/tool-dom.ts` replaces 31 `statusEl.hidden = true`; 23 components no longer
+  keep a `statusEl` constant just for that.
+- `baseName(name, fallback)`: 20 call sites wrote `baseName(x) || 'video'`.
+- `showStatus` is typed as the shell's `StatusFn`, so it cannot drift from `mountTool`'s status.
+- `Tool.starts` is `'file' | 'none'`, the same words as `data-wait`; ToolPage reads `base.starts ?? 'run'`.
+- `ToolDrop`: one input with `multiple={multiple ? '' : undefined}` (Astro renders `''` as the bare
+  attribute, `undefined` as none: `astro/dist/runtime/server/render/util.js`), and a `video` prop,
+  so four tools no longer import CHROME for one label.
+- Test: every key of `appAfterBy` is a tool that exists.
+
+Checks after it: `astro check` 0 errors, 70 hints; 46 files, 258 tests. Not built (see above).
+
+Skipped, with the reason:
+
+- **Delete the tool CSS rules that duplicate or lose to ToolPage** (CutSection `input[type=text]`,
+  SceneDetector `.tool select` / `.fps select`, VideoSplitter `.tool select`, BpmDetector `select`).
+  This is the deeper fix for the stylesheet-order fragility: with them gone no tool depends on link
+  order. It changes CSS bytes and needs a computed-style look at four pages in a browser. Note
+  SceneDetector's `.fps select` loses to ToolPage on main, so its fps select renders full size while
+  BpmDetector's renders compact: restoring the compact size is a product decision.
+- **VideoToFrames onto `ToolStrings`**: its `#words` span uses `data-strings`; the attribute name in
+  the HTML would change. It also uses the package's `Dropzone.astro`, the second dropzone contract.
+- **`messageOf` instead of ~30 inline `error instanceof Error ? …`**: changes the text shown for a
+  lost file (to the better), so it is a behaviour change for the parallel agent's topic.
+- **`fill` instead of ~114 `.replace('{k}', v)`**, the recorders' text-only `status`, moving
+  `appAfterBy` onto `Tool`/`ToolTranslation` (18 strings, content migration), exporting a
+  standalone status line from superduper-tools (package change).

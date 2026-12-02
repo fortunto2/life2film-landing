@@ -53,11 +53,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, encodeDetailed, saveBlob, formatBytes, preciseClock, CONTAINER_EXTENSION, type Container, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const words = toolWords();
-  const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
   let file: File | null = null;
@@ -82,7 +81,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         `<span>Inside: <b>${info.videoCodec ?? 'no video'}${info.hasAudio ? ` + ${info.audioCodec}` : ''}</b></span>` +
         `<span>Length: <b>${preciseClock(info.duration)}</b></span>` +
         `<span>Size: <b>${formatBytes(info.size)}</b></span>`;
-      statusEl.hidden = true;
+      hideStatus();
     } catch (error) {
       toolFailed('open', error, chosen);
       status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
@@ -98,7 +97,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     const container = containerOf(file);
-    const name = baseName(file.name) || 'video';
+    const name = baseName(file.name, 'video');
     try {
       status(fill(say.working, { n: 0 }), 0);
       const result = await encodeDetailed(file, {

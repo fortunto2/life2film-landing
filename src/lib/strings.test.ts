@@ -19,5 +19,7 @@ describe('baseName', () => {
   it('keeps a name that has no extension, and empties a bare dotfile', () => {
     expect(baseName('clip')).toBe('clip');
     expect(baseName('.mp4')).toBe('');
+    expect(baseName('.mp4', 'video')).toBe('video');
+    expect(baseName('clip.mp4', 'video')).toBe('clip');
   });
 });
