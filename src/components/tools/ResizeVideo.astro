@@ -44,9 +44,16 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
   const w = toolWords();
   let info: Probe | null = null;
 
+  /** The latest pick: a probe that answers after the next file was chosen must not describe that file. */
+  let current: File | null = null;
+
   async function take(f: File, how: 'picker' | 'drop') {
     fileChosen(f, how);
-    info = await probe(f).catch(() => null);
+    current = f;
+    info = null;
+    const found = await probe(f).catch(() => null);
+    if (current !== f) return;
+    info = found;
     // Offer only sizes that shrink this file, and start on the largest of them.
     const select = el<HTMLSelectElement>('size');
     const sizes = [...select.options].map((o) => Number(o.value));
