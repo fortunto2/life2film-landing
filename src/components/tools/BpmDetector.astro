@@ -206,7 +206,7 @@ const res = RESULT[lang];
   }
 
     import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings } from '../../lib/strings';
+  import { toolStrings, el, baseName } from '../../lib/strings';
   const RES = JSON.parse(document.getElementById('bpmI18n')?.dataset.strings ?? '{}') as Record<string, string>;
   const R = (key: string, vars: Record<string, string> = {}) =>
     (RES[key] ?? key).replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
@@ -214,8 +214,7 @@ const res = RESULT[lang];
     import { decodeAnyAudio } from '../../lib/audio-io';
     import { clock, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
 
-    const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const say = toolStrings();
+    const say = toolStrings();
 
     const drop = el<HTMLLabelElement>('drop');
     const fileInput = el<HTMLInputElement>('file');
@@ -350,7 +349,7 @@ const res = RESULT[lang];
     async function analyse(file: File) {
       if (busy) return;
       busy = true;
-      fileName = file.name.replace(/\.[^.]+$/, '') || 'track';
+      fileName = baseName(file.name) || 'track';
       resultEl.hidden = true;
       status(say.reading);
 

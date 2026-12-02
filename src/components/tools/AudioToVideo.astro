@@ -42,9 +42,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { audioToVideo, type Shape } from '../../lib/audio-to-video';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let audio: File | null = null;
@@ -79,7 +79,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     const bars = el<HTMLInputElement>('bars').checked;
     try {
       const { blob, duration } = await audioToVideo(audio, { shape, image, bars, onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
-      saveBlob(blob, `${audio.name.replace(/\.[^.]+$/, '')}.mp4`);
+      saveBlob(blob, `${baseName(audio.name)}.mp4`);
       track('result_saved', { placement: 'result', shape, bars: bars ? 'yes' : 'no', cover: image ? 'yes' : 'no' }, { seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
     } catch (error) {

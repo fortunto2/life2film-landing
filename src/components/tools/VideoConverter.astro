@@ -92,13 +92,12 @@ const { lang = 'en' } = Astro.props;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, baseName } from '../../lib/strings';
   import {
     probe, encode, saveBlob, encodableCodec, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container,
   } from '../../lib/encode';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
 
   const drop = el<HTMLLabelElement>('drop');
@@ -188,7 +187,7 @@ const { lang = 'en' } = Astro.props;
 
     const container = el<HTMLSelectElement>('container').value as Container;
     const width = Number(el<HTMLSelectElement>('resolution').value) || undefined;
-    const name = file.name.replace(/\.[^.]+$/, '') || 'file';
+    const name = baseName(file.name) || 'file';
 
     try {
       status(fill(say.working, { n: 0 }), 0);

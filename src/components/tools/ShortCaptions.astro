@@ -47,9 +47,9 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { transcribe, type ModelSize } from '../../lib/transcribe';
   import { burnSubtitles } from '../../lib/subtitles';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -71,7 +71,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
       });
       const cues = t.cues;
       const { blob } = await burnSubtitles(file, cues, { size: 'l', position: 'middle', weight: 800, onProgress: (f) => status(w.burning.replace('{n}', String(Math.round(f * 100))), 0.5 + f * 0.5) });
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-captions.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-captions.mp4`);
       track('result_saved', { placement: 'result', model, device: t.device, language: language ?? 'auto' }, { seconds: Math.round(t.duration), captions: cues.length, per });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{n}', String(cues.length)), 1);
     },

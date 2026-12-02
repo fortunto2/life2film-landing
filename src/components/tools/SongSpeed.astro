@@ -54,9 +54,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { songSpeed } from '../../lib/song-speed';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const speed = el<HTMLInputElement>('speed');
   const reverb = el<HTMLInputElement>('reverb');
   let preset = 'custom';
@@ -83,7 +83,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       play.src = URL.createObjectURL(blob);
       play.hidden = false;
       const tag = preset === 'sped-up' ? 'sped up' : preset === 'slowed-reverb' ? 'slowed + reverb' : `${sp.toFixed(2)}x`;
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')} (${tag}).${format}`);
+      saveBlob(blob, `${baseName(file.name)} (${tag}).${format}`);
       track('result_saved', { placement: 'result', format, preset, mode: keep ? 'keep-pitch' : 'turntable' }, { speed: sp, seconds: Math.round(duration) });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
     },

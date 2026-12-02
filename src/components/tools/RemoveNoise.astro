@@ -50,9 +50,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { denoise } from '../../lib/denoise';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const strength = el<HTMLInputElement>('strength');
 
   strength.addEventListener('input', () => { el('sv').textContent = `${Math.round(Number(strength.value) * 100)}%`; });
@@ -68,7 +68,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         el<HTMLAudioElement>('after').src = URL.createObjectURL(r.blob);
         el('compare').hidden = false;
       }
-      saveBlob(r.blob, `${file.name.replace(/\.[^.]+$/, '')}-clean.${r.extension}`);
+      saveBlob(r.blob, `${baseName(file.name)}-clean.${r.extension}`);
       track('result_saved', { placement: 'result', format: r.extension }, { seconds: Math.round(r.duration), voice: Math.round(r.voice * 100) / 100 });
       const msg = r.voice < 0.15 ? w.novoice : w.saved;
       status(msg.replace('{size}', formatBytes(r.blob.size)).replace('{len}', preciseClock(r.duration)), 1);

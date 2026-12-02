@@ -47,13 +47,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { joinAudio } from '../../lib/audio-join';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let files: File[] = [];

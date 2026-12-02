@@ -38,9 +38,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { removeSilence } from '../../lib/silence';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -49,7 +49,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       const db = Number(el<HTMLSelectElement>('db').value);
       const pause = Number(el<HTMLSelectElement>('pause').value);
       const r = await removeSilence(file, db, pause, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(r.blob, `${file.name.replace(/\.[^.]+$/, '')}-cut.mp4`);
+      saveBlob(r.blob, `${baseName(file.name)}-cut.mp4`);
       track('result_saved', { placement: 'result' }, { before_s: Math.round(r.before), after_s: Math.round(r.after), cuts: r.cuts, db, pause });
       status(w.saved.replace('{before}', preciseClock(r.before)).replace('{after}', preciseClock(r.after)).replace('{cuts}', String(r.cuts)).replace('{size}', formatBytes(r.blob.size)), 1);
     },

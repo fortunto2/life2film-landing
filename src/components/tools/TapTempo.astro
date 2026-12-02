@@ -33,9 +33,10 @@ const words = WORDS[lang] ?? WORDS.en!;
 <script>
   import { tapBpm } from '../../lib/tap-tempo';
   import { track } from '../../lib/track';
+  import { toolWords } from '../../lib/strings';
 
   const el = (id: string) => document.getElementById(id)!;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   let times: number[] = [];
   let reported = false;
 

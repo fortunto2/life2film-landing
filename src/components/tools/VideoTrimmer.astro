@@ -177,7 +177,7 @@ const chrome = CHROME[lang];
 
 <script>
   import { fileChosen, toolFailed, track as report } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, baseName } from '../../lib/strings';
   import {
     probe, encodeDetailed, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -186,7 +186,6 @@ const chrome = CHROME[lang];
     budgetFor, encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE, aimFor, autoLongEdge, sourceBitrate,
   } from '../../lib/bitrate';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
 
   const drop = el<HTMLLabelElement>('drop');
@@ -465,7 +464,7 @@ const chrome = CHROME[lang];
     const current = mode();
     const muted = el<HTMLInputElement>('mute').checked;
     const trim = { start: inPoint, end: outPoint };
-    const name = file.name.replace(/\.[^.]+$/, '') || 'video';
+    const name = baseName(file.name) || 'video';
 
     // Copying can only go into a container that already accepts the source codec. MP4 holds H.264
     // and HEVC, which is what a browser can open anyway, so it is the safe destination.

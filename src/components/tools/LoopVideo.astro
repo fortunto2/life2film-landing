@@ -41,13 +41,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { mergeVideos } from '../../lib/merge';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -84,7 +83,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(fill(say.working, { n: 0 }), 0);
       const n = Number(el<HTMLSelectElement>('times').value) || 2;
       const result = await mergeVideos(Array.from({ length: n }, () => file!), (p) => status(fill(say.working, { n: Math.round(p * 100) }), p));
-      saveBlob(result.blob, `${file.name.replace(/\.[^.]+$/, '') || 'video'}-x${n}.mp4`);
+      saveBlob(result.blob, `${baseName(file.name) || 'video'}-x${n}.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4', times: String(n) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
     } catch (error) {

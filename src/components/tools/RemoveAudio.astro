@@ -40,12 +40,11 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, encodeDetailed, saveBlob, formatBytes, preciseClock, CONTAINER_EXTENSION, type Container, type Probe } from '../../lib/encode';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const words = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const words = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -92,7 +91,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     const container = containerOf(file);
-    const name = file.name.replace(/\.[^.]+$/, '') || 'video';
+    const name = baseName(file.name) || 'video';
     try {
       status(fill(say.working, { n: 0 }), 0);
       const result = await encodeDetailed(file, {

@@ -46,13 +46,12 @@ const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4, 8];
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill } from '../../lib/strings';
+  import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { changeSpeed } from '../../lib/speed';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const say = toolStrings();
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -89,7 +88,7 @@ const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4, 8];
     try {
       status(fill(say.working, { n: 0 }), 0);
       const result = await changeSpeed(file, speed, el<HTMLInputElement>('sound').checked, (p) => status(fill(say.working, { n: Math.round(p * 100) }), p));
-      saveBlob(result.blob, `${file.name.replace(/\.[^.]+$/, '') || 'video'}-${String(speed).replace('.', '_')}x.mp4`);
+      saveBlob(result.blob, `${baseName(file.name) || 'video'}-${String(speed).replace('.', '_')}x.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4', speed: String(speed).replace('.', '_') }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
     } catch (error) {

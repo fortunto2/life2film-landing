@@ -43,9 +43,9 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { chromagram, detectKey, camelot, NOTE_NAMES, type KeyGuess } from '../../lib/key';
+  import { el, toolWords } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');

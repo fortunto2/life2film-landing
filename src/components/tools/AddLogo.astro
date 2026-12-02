@@ -43,9 +43,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { addWatermark, type Corner } from '../../lib/watermark';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   const drop = el<HTMLLabelElement>('drop');
   let video: File | null = null;
@@ -84,7 +84,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         opacity: Number(el<HTMLInputElement>('opacity').value),
         onProgress: (p) => status(`${Math.round(p * 100)}%`, p),
       });
-      saveBlob(blob, `${video.name.replace(/\.[^.]+$/, '')}-logo.mp4`);
+      saveBlob(blob, `${baseName(video.name)}-logo.mp4`);
       track('result_saved', { placement: 'result', corner }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)), 1);
     } catch (error) {

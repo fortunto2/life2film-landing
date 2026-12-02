@@ -39,9 +39,9 @@ const COLORS = [['#ffffff', '⬜'], ['#000000', '⬛'], ['#ff2d55', '🟥'], ['#
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { addBorder, BORDER } from '../../lib/border';
+  import { el, toolWords, baseName } from '../../lib/strings';
 
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const w = JSON.parse(el('words').dataset.words ?? '{}') as Record<string, string>;
+  const w = toolWords();
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -50,7 +50,7 @@ const COLORS = [['#ffffff', '⬜'], ['#000000', '⬛'], ['#ff2d55', '🟥'], ['#
       const color = el<HTMLSelectElement>('color').value;
       const pos = el<HTMLSelectElement>('pos').value as keyof typeof BORDER;
       const { blob, duration } = await addBorder(file, pos, color, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-border.mp4`);
+      saveBlob(blob, `${baseName(file.name)}-border.mp4`);
       track('result_saved', { placement: 'result', pos }, { seconds: Math.round(duration) });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
     },

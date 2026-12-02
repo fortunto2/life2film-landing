@@ -23,3 +23,17 @@ export function fill(template: string, values: Record<string, string | number>):
     key in values ? String(values[key]) : whole,
   );
 }
+
+/** An element by id, typed: `el<HTMLSelectElement>('speed').value`. The page's markup guarantees it. */
+export const el = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
+
+/**
+ * The tool's own words for this language, written into `#words` by `ToolStrings.astro`.
+ * Empty when the page rendered none, so a missing key reads as `undefined`, as it did before.
+ */
+export function toolWords(): Record<string, string> {
+  return JSON.parse(document.getElementById('words')?.dataset.words ?? '{}') as Record<string, string>;
+}
+
+/** A file name without its last extension: `clip.final.mov` → `clip.final`. The stem of a saved file's name. */
+export const baseName = (name: string): string => name.replace(/\.[^.]+$/, '');
