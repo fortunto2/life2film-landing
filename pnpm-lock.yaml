@@ -43,7 +43,7 @@ importers:
         version: 1.5.4
       superduper-site-kit:
         specifier: git+file:///Users/rustam/startups/shared/superduper-site-kit
-        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#2304fb61a3c4dfe29d7ea198cc5fd97bc89c5936(astro@6.4.8(@types/node@24.13.3)(rollup@4.62.3)(yaml@2.9.0))
+        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#65a6f7a243a6f484f502e52aa899a254027c07c6(astro@6.4.8(@types/node@24.13.3)(rollup@4.62.3)(yaml@2.9.0))
       superduper-tools:
         specifier: git+file:///Users/rustam/startups/shared/superduper-tools#98e0c017f466fc4df62e26190ae42c06be3397f1
         version: git+file:///Users/rustam/startups/shared/superduper-tools#98e0c017f466fc4df62e26190ae42c06be3397f1(astro@6.4.8(@types/node@24.13.3)(rollup@4.62.3)(yaml@2.9.0))
@@ -2049,8 +2049,8 @@ packages:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#2304fb61a3c4dfe29d7ea198cc5fd97bc89c5936:
-    resolution: {commit: 2304fb61a3c4dfe29d7ea198cc5fd97bc89c5936, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#65a6f7a243a6f484f502e52aa899a254027c07c6:
+    resolution: {commit: 65a6f7a243a6f484f502e52aa899a254027c07c6, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
     version: 0.1.0
     peerDependencies:
       astro: '>=5.0.0'
@@ -4733,7 +4733,7 @@ snapshots:
     dependencies:
       ansi-regex: 6.2.2
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#2304fb61a3c4dfe29d7ea198cc5fd97bc89c5936(astro@6.4.8(@types/node@24.13.3)(rollup@4.62.3)(yaml@2.9.0)):
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#65a6f7a243a6f484f502e52aa899a254027c07c6(astro@6.4.8(@types/node@24.13.3)(rollup@4.62.3)(yaml@2.9.0)):
     optionalDependencies:
       astro: 6.4.8(@types/node@24.13.3)(rollup@4.62.3)(yaml@2.9.0)
 
