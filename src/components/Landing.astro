@@ -15,6 +15,8 @@ const note = homeNote(lang);
 const heroQr = await QRCode.toString('https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-hero-qr&mt=8', { type: 'svg', margin: 1, width: 112, color: { dark: '#000000', light: '#ffffff' } });
 const qrNote = CHROME[lang]?.qrNote ?? CHROME.en.qrNote;
 const studio = CHROME[lang] ?? CHROME.en;
+// Studio's page exists in en, ru and tr only; the other locales get the English one.
+const STUDIO_PAGE = ['ru', 'tr'].includes(lang) ? localePath(lang, '/studio/') : '/studio/';
 const STUDIO_DMG = 'https://github.com/fortunto2/life2film-landing/releases/latest/download/Life2FilmStudio.dmg';
 
 const steps = [
@@ -78,7 +80,7 @@ const feats = [
             downloads the .dmg in one click (binary_downloaded), the App Store steps back. Other computers keep the
             App Store bright and get the QR below. The swap runs before paint.
           */}
-          <a class="btn btn-studio" data-studio data-dmg={STUDIO_DMG} href={localePath(lang, '/studio/')}
+          <a class="btn btn-studio" data-studio data-dmg={STUDIO_DMG} href={STUDIO_PAGE}
              data-sda-event="studio_opened" data-sda-placement="site-hero">
             <img src="/img/studio-icon.png" alt="" width="20" height="20" />
             <span>{studio.studioCta}</span>
