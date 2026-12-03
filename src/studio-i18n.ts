@@ -72,8 +72,146 @@ export const studio: Record<string, Record<string, string>> = {
     countsBody:
       'Studio counts, with no names, files or words, how many people open it and which parts they use (a film opened, an agent let in, a film written), so we know what to fix first. Life2Film Studio > Share Anonymous Usage Counts turns it off.',
   },
-  ru: {},
-  tr: {},
+  ru: {
+    metaTitle: 'Life2Film Studio — видеоредактор для Mac, где монтирует агент (бета)',
+    metaDesc:
+      'Нативный видеоредактор для Mac в паре с Claude и другими ИИ-агентами: агент читает фильм, смотрит кадры и предлагает склейки, а вы их принимаете. Играет прямо с исходных файлов, сводит звук через живые CLAP-плагины, экспортирует для YouTube и Reels.',
+    badge: 'Открытая бета',
+    badgeVersion: 'Открытая бета · {version}',
+    title: 'Видеоредактор, где монтирует агент',
+    kicker: 'Life2Film Studio',
+    lede:
+      'Нативный редактор для Mac в паре с Claude и другими ИИ-агентами. Агент читает фильм, смотрит кадры, меряет звук и предлагает склейки. Каждое предложение рисуется на таймлайне, и вы проигрываете его, прежде чем принять. Откройте папку с роликами, и клипы уже лежат на таймлайне: режьте руками или вместе с агентом. Фильм играет прямо с ваших исходников: без прокси, без импорта, без загрузки.',
+    ctaDownload: 'Скачать для Mac',
+    ctaAgent: 'Подключить к агенту',
+    ctaReleases: 'Все версии',
+    ctaNote: 'Apple Silicon · macOS 15 или новее · бесплатно на время беты',
+    versionLine: 'Версия {version}, {date}',
+    newTitle: 'Что нового в {version}',
+    newAll: 'Все версии и что в них',
+    shotCaption: 'Фильм о поездке на 51 минуту, 1164 куска поверх исходных файлов, открылся за 0,34 с.',
+    shotSound: 'Раздел «Звук»: полоса на каждую дорожку и на выбранный кусок, у каждой своя цепочка плагинов, и мастер.',
+    shotAgent: 'Предложение Claude на таймлайне: что уходит, заштриховано, в заметке сказано почему, а Play показывает фильм таким, как предложено, до того как вы примете.',
+    shotWords: 'Все строки субтитров в порядке фильма. Правьте строку на месте или нажмите на неё, чтобы перейти к её моменту.',
+
+    installTitle: 'Установка',
+    installBrew: 'Через Homebrew:',
+    installDmg:
+      'Или скачайте DMG и перетащите приложение в «Программы». Оно подписано Developer ID и заверено Apple, поэтому открывается без предупреждений Gatekeeper. Ставить заранее ничего не нужно.',
+
+    doesTitle: 'Что он делает',
+    d1t: 'Играет исходники',
+    d1d: 'Откройте папку с роликами, и клипы лягут на таймлайн в том порядке, в каком снимались. Фильм — это маленький файл .otio, который ссылается на ваши исходники. Studio играет их как есть, MKV тоже, поэтому часовой монтаж открывается меньше чем за секунду, и на полном диске ничего не копируется и не перекодируется.',
+    d2t: 'Правит файл, а не проект',
+    d2d: 'Разрез, сдвиг со сдвигом соседей, slip, скорость, наплывы, перебивки, закадровый голос, главы и сцены. Каждая правка сразу пишется в .otio, и её можно отменить. Тот же файл открывается в других редакторах через копию для обмена.',
+    d3t: 'Пускает агента',
+    d3d: 'MCP-вход с двенадцатью инструментами: прочитать фильм, посмотреть кадры, измерить громкость, предложить правки. Предложение рисуется на таймлайне, и его можно проиграть до того, как принять. Сам фильм агент не пишет никогда.',
+
+    featTitle: 'В окне',
+    f1t: 'Звук как в DAW',
+    f1d: 'CLAP-плагины работают прямо в тракте воспроизведения: на дорожке, на мастере или на одном куске звука. Что слышите, то и уйдёт в экспорт, а одна кнопка по замеру приводит микс к -16 LUFS.',
+    pluginsNote: 'Эффекты — это SuperDuper DSP: 36 бесплатных плагинов с открытым кодом на Rust (CLAP, VST3, AU), они работают и в любой DAW.',
+    pluginsLink: 'Скачать плагины',
+    f2t: 'Слова и субтитры',
+    f2d: 'Дорожки субтитров, подписей и титров идут за картинкой через все правки. Строки правятся на месте, вжигаются в картинку или пишутся в .srt, для каждой дорожки отдельно.',
+    f3t: 'Внутри исходника',
+    f3d: 'Откройте любой план и увидите весь его файл: какие куски фильм уже взял, какие остались. Вставьте кусок или положите его поверх перебивкой.',
+    f4t: 'Куда экспортировать',
+    f4d: 'YouTube, вертикаль, лёгкая копия для мессенджера, мастер, копия для просмотра с таймкодом поверх. Отметьте несколько, и они запишутся одна за другой, с субтитрами, главами и картой фильма рядом.',
+    f5t: 'Заметки, которые не съезжают',
+    f5d: 'Приколите заметку к моменту или вставьте список таймкодов после просмотра. Каждая заметка остаётся на своём кадре при любых правках, и агент читает их как задание.',
+    f6t: 'Скоро — приложение для iPhone',
+    f6d: 'Следующим будет личная связь с Life2Film на iPhone: забрать день клипов прямо с телефона по вашей же сети, вместе с анализом, который телефон уже сделал, и без облака посередине.',
+
+    agentTitle: 'Свой агент',
+    agentBody:
+      'В Studio нет ни модели, ни ключа. Вход — это консольная программа внутри приложения, она говорит по MCP через stdio, так что нет ни порта, ни чего-то слушающего. Когда Studio лежит в «Программах» и установлен Claude Code (в руководстве для агентов есть обе строки), одна команда говорит Claude Code, где вход; она ничего не скачивает:',
+    agentAfter:
+      'Дальше попросите его разобрать монтаж или срежиссировать фильм. Он читает таймлайн, смотрит кадры и предлагает; принимаете только вы. Из панели заметок можно одной кнопкой позвать агента, установленного на вашем Mac.',
+    agentLink: 'Руководство для агентов: инструменты, скилл, рабочий цикл',
+
+    phoneTitle: 'Вместе с приложением для iPhone',
+    phoneBody:
+      'Life2Film на iPhone находит в дне клипов моменты, которые стоит оставить, и прямо на телефоне собирает первый фильм под бит. Studio ведёт тот же день дальше на Mac: клипы приходят с телефона или из «Фото», лежат в порядке съёмки и готовы к монтажу, вашему и агента.',
+    phoneCta: 'Life2Film для iPhone',
+
+    betaTitle: 'Пока бета',
+    betaBody:
+      'Это новое нативное приложение на смену прежнему Studio. Оно правит файл .otio и никогда не трогает ваши ролики: исходники только читаются. Шероховатости будут. Прежнее приложение, которое оценивало кадры и собирало монтаж из папки, осталось в списке версий как 0.3; этот анализ теперь живёт в приложении Life2Film для iPhone и в командной строке.',
+    betaContact: 'Что-то сломалось?',
+    countsBody:
+      'Studio считает, без имён, файлов и слов, сколько людей его открывают и какими частями пользуются (открыт фильм, пущен агент, записан фильм), чтобы мы знали, что чинить первым. Выключается в Life2Film Studio > Share Anonymous Usage Counts.',
+  },
+  tr: {
+    metaTitle: "Life2Film Studio — Mac için ajan öncelikli video düzenleyici (beta)",
+    metaDesc:
+      "Claude ve diğer yapay zekâ ajanlarıyla birlikte çalışan yerel bir Mac video düzenleyici: ajan filmi okur, karelere bakar ve kesimler önerir, siz onaylarsınız. Orijinal dosyalardan oynatır, sesi canlı CLAP eklentileriyle karıştırır, YouTube ve Reels için dışa aktarır.",
+    badge: "Herkese açık beta",
+    badgeVersion: "Herkese açık beta · {version}",
+    title: "Ajan öncelikli video düzenleyici",
+    kicker: "Life2Film Studio",
+    lede:
+      "Claude ve diğer yapay zekâ ajanlarıyla birlikte çalışan yerel bir Mac düzenleyici. Ajanınız filmi okur, karelere bakar, sesi ölçer ve kesimler önerir. Her öneri zaman çizelgesine çizilir ve kabul etmeden önce oynatırsınız. Bir çekim klasörü açın, klipleri zaman çizelgesinde hazır: elle ya da ajanla kesin. Film orijinal çekimlerinizden oynar: proxy yok, içe aktarma yok, yükleme yok.",
+    ctaDownload: "Mac için indir",
+    ctaAgent: "Ajanına ekle",
+    ctaReleases: "Tüm sürümler",
+    ctaNote: "Apple Silicon · macOS 15 veya üstü · beta boyunca ücretsiz",
+    versionLine: "Sürüm {version}, {date}",
+    newTitle: "{version} sürümünde yeni",
+    newAll: "Tüm sürümler ve notları",
+    shotCaption: "51 dakikalık bir seyahat filmi, orijinal dosyalar üzerinde 1164 parça, 0,34 saniyede açıldı.",
+    shotSound: "Ses çalışma alanı: her kanal ve seçili parça için bir şerit, her birinin kendi eklenti zinciri ve ana çıkış.",
+    shotAgent: "Zaman çizelgesinde Claude'un bir önerisi: çıkacak kısım taranmış, not nedenini söylüyor ve Oynat, kabul etmeden önce filmi önerildiği hâliyle gösteriyor.",
+    shotWords: "Film sırasıyla tüm altyazı satırları. Bir satırı yerinde düzenleyin ya da o âna gitmek için tıklayın.",
+
+    installTitle: "Kurulum",
+    installBrew: "Homebrew ile:",
+    installDmg:
+      "Ya da DMG'yi indirip uygulamayı Uygulamalar'a sürükleyin. Developer ID ile imzalı ve Apple tarafından onaylı olduğu için Gatekeeper uyarısı olmadan açılır. Önceden kurulacak bir şey yok.",
+
+    doesTitle: "Ne yapar",
+    d1t: "Orijinalleri oynatır",
+    d1d: "Bir çekim klasörü açın, klipler çekildikleri sırayla zaman çizelgesine dizilir. Film, çekimlerinize işaret eden küçük bir .otio dosyasıdır. Studio onu olduğu gibi oynatır, MKV dahil; bu yüzden bir saatlik kurgu bir saniyeden kısa sürede açılır ve dolu bir diskte hiçbir şey kopyalanmaz ya da dönüştürülmez.",
+    d2t: "Projeyi değil, dosyayı düzenler",
+    d2d: "Kesme, ripple, slip, hız, geçişler, ara planlar, dış ses, bölümler ve sahneler. Her düzenleme hemen .otio dosyasına yazılır ve geri alınabilir. Aynı dosya bir aktarım kopyasıyla başka düzenleyicilerde de açılır.",
+    d3t: "Ajanı içeri alır",
+    d3d: "On iki araçlı bir MCP kapısı: filmi oku, karelere bak, ses yüksekliğini ölç, düzenleme öner. Öneri zaman çizelgesine çizilir ve kabul etmeden önce oynatılabilir. Ajan filmi asla kendisi yazmaz.",
+
+    featTitle: "Pencerede",
+    f1t: "DAW gibi ses",
+    f1d: "CLAP eklentileri oynatma yolunda çalışır: bir kanalda, ana çıkışta ya da tek bir ses parçasında. Ne duyuyorsanız dışa aktarılan odur ve tek tık, ölçerek miksi -16 LUFS'a getirir.",
+    pluginsNote: "Efektler SuperDuper DSP: Rust ile yazılmış 36 ücretsiz, açık kaynak ses eklentisi (CLAP, VST3, AU), her DAW'da da çalışır.",
+    pluginsLink: "Eklentileri al",
+    f2t: "Sözler ve altyazılar",
+    f2d: "Altyazı, açıklama ve başlık kanalları her düzenlemede görüntüyü izler. Satırlar yerinde düzenlenir, görüntüye yakılır ya da kanal başına .srt olarak yazılır.",
+    f3t: "Kaynağın içinde",
+    f3d: "Herhangi bir planı açıp dosyasının tamamını görün: filmin hangi kısımları zaten kullandığını, hangilerinin kaldığını. Bir kısmı araya ekleyin ya da ara plan olarak üstüne koyun.",
+    f4t: "Dışa aktarma yerleri",
+    f4d: "YouTube, dikey, mesajlaşma için küçük bir kopya, master, saati üzerine yakılmış bir inceleme kopyası. Birkaçını işaretleyin, altyazılar, bölümler ve filmin haritasıyla birlikte art arda yazılır.",
+    f5t: "Yerinde duran notlar",
+    f5d: "Bir âna not iliştirin ya da izlemeden kalan zaman kodu listesini yapıştırın. Her not düzenlemeler boyunca kendi karesinde kalır ve ajan onları görev olarak okur.",
+    f6t: "iPhone uygulaması, yakında",
+    f6d: "Sırada iPhone'daki Life2Film ile özel bir bağlantı var: bir günün kliplerini, telefonun zaten yaptığı analizle birlikte, kendi ağınız üzerinden doğrudan telefondan alın; arada bulut olmadan.",
+
+    agentTitle: "Kendi ajanını getir",
+    agentBody:
+      "Studio'da ne model ne anahtar var. Kapı, uygulamanın içinde stdio üzerinden MCP konuşan bir komut satırı programıdır; port yok, dinleyen hiçbir şey yok. Studio Uygulamalar'da ve Claude Code kuruluyken (ajan rehberinde iki satır da var), tek bir komut Claude Code'a kapının yerini söyler; hiçbir şey indirmez:",
+    agentAfter:
+      "Sonra ondan bir kurguyu incelemesini ya da bir filmi yönetmesini isteyin. Zaman çizelgesini okur, karelere bakar ve önerir; kabul eden yalnızca sizsiniz. Notlar panelinden Mac'inizde kurulu ajanı tek tıkla da çağırabilirsiniz.",
+    agentLink: "Ajan rehberi: araçlar, beceri, çalışma döngüsü",
+
+    phoneTitle: "iPhone uygulamasıyla",
+    phoneBody:
+      "iPhone'daki Life2Film bir günün kliplerinde saklanmaya değer anları bulur ve ilk filmi telefonda, ritme göre keser. Studio aynı günü Mac'te ileri taşır: klipler telefondan ya da Fotoğraflar'dan gelir, çekim sırasıyla dizilir, size ve ajana kesilmeye hazırdır.",
+    phoneCta: "iPhone için Life2Film",
+
+    betaTitle: "Hâlâ beta",
+    betaBody:
+      "Bu, önceki Studio'nun yerini alan yeni bir yerel uygulama. .otio dosyasını düzenler, çekimlerinize asla dokunmaz: orijinaller yalnızca okunur. Pürüzler olacaktır. Kareleri puanlayıp bir klasörden montaj kuran önceki uygulama sürüm listesinde 0.3 olarak duruyor; o analiz artık Life2Film iPhone uygulamasında ve komut satırında.",
+    betaContact: "Bozuk bir şey mi buldunuz?",
+    countsBody:
+      "Studio, isim, dosya ya da söz olmadan, kaç kişinin onu açtığını ve hangi kısımlarını kullandığını sayar (film açıldı, ajan içeri alındı, film yazıldı); böylece önce neyi düzelteceğimizi biliriz. Life2Film Studio > Share Anonymous Usage Counts ile kapatılır.",
+  },
 };
 
 export function useStudio(lang: Lang) {
