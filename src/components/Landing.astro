@@ -1,5 +1,7 @@
 ---
+import QRCode from 'qrcode';
 import CalendarWheel from './CalendarWheel.astro';
+import { CHROME } from '../lib/tools-i18n';
 import { localePath, useTranslations, type Lang } from '../i18n';
 import { homeNote } from '../lib/related';
 interface Props { lang: Lang }
@@ -7,6 +9,11 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const note = homeNote(lang);
+// A computer reads the hero's App Store button as a web page it cannot install from: ChatGPT's desktop
+// visitors (13 days to 3 Dec) opened the store 1 time in 30, phones 13 in 48. Desktop gets the QR the
+// tool pages already show, with its own `ct` so App Store Connect counts the installs it brings.
+const heroQr = await QRCode.toString('https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-hero-qr&mt=8', { type: 'svg', margin: 1, width: 112, color: { dark: '#000000', light: '#ffffff' } });
+const qrNote = CHROME[lang]?.qrNote ?? CHROME.en.qrNote;
 
 const steps = [
   { t: t('h1t'), d: t('h1d') },
@@ -64,6 +71,19 @@ const feats = [
           </a>
           <a href="/studio/" class="maclink" data-sda-event="studio_opened" data-sda-placement="site-hero">{t('macCta')} <span class="arrow" aria-hidden="true">→</span></a>
         </div>
+        <div class="heroqr" data-heroqr hidden>
+          <span class="qr-code" set:html={heroQr} aria-hidden="true"></span>
+          <span class="muted small">{qrNote}</span>
+        </div>
+        <script is:inline>
+          (() => {
+            // Same rule as the tool pages: no touch and no phone in the user agent is a computer.
+            const ua = navigator.userAgent;
+            if (navigator.maxTouchPoints > 0 || /iPhone|iPad|iPod|Android|Mobile/i.test(ua)) return;
+            const n = document.querySelector('[data-heroqr]');
+            if (n) n.hidden = false;
+          })();
+        </script>
         <p class="proof">{t('heroProof')}</p>
       </div>
 
@@ -223,6 +243,10 @@ const feats = [
   .arrow { display: inline-block; }
   :global([dir='rtl']) .arrow { transform: scaleX(-1); }
   .proof { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .heroqr { margin-top: 24px; display: flex; align-items: center; gap: 16px; max-width: 42ch; }
+  .heroqr[hidden] { display: none; }
+  .qr-code { display: block; width: 112px; height: 112px; border-radius: 8px; overflow: hidden; flex: none; }
+  .qr-code :global(svg) { width: 112px; height: 112px; display: block; }
 
   .btn-store {
     display: inline-flex; align-items: center; gap: 8px;
