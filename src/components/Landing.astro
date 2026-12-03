@@ -14,6 +14,8 @@ const note = homeNote(lang);
 // tool pages already show, with its own `ct` so App Store Connect counts the installs it brings.
 const heroQr = await QRCode.toString('https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-hero-qr&mt=8', { type: 'svg', margin: 1, width: 112, color: { dark: '#000000', light: '#ffffff' } });
 const qrNote = CHROME[lang]?.qrNote ?? CHROME.en.qrNote;
+const studio = CHROME[lang] ?? CHROME.en;
+const STUDIO_DMG = 'https://github.com/fortunto2/life2film-landing/releases/latest/download/Life2FilmStudio.dmg';
 
 const steps = [
   { t: t('h1t'), d: t('h1d') },
@@ -57,6 +59,7 @@ const feats = [
             новой кнопке, и тогда «сколько установок дал герой» перестаёт иметь ответ.
           */}
           <a
+            data-store
             class="btn btn-store"
             href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-hero&mt=8"
             target="_blank"
@@ -69,8 +72,19 @@ const feats = [
             </svg>
             {t('ctaPrimary')}
           </a>
-          <a href="/studio/" class="maclink" data-sda-event="studio_opened" data-sda-placement="site-hero">{t('macCta')} <span class="arrow" aria-hidden="true">→</span></a>
+          {/*
+            Both doors are always on screen, so a person picks; the one for this device is the bright one.
+            Default (a phone, or no script) = the App Store. A Mac swaps the two: Studio becomes the button and
+            downloads the .dmg in one click (binary_downloaded), the App Store steps back. Other computers keep the
+            App Store bright and get the QR below. The swap runs before paint.
+          */}
+          <a class="btn btn-studio" data-studio data-dmg={STUDIO_DMG} href={localePath(lang, '/studio/')}
+             data-sda-event="studio_opened" data-sda-placement="site-hero">
+            <img src="/img/studio-icon.png" alt="" width="20" height="20" />
+            <span>{studio.studioCta}</span>
+          </a>
         </div>
+        <p class="muted small studionote" data-studionote hidden>{studio.studioNote}</p>
         <div class="heroqr" data-heroqr hidden>
           <span class="qr-code" set:html={heroQr} aria-hidden="true"></span>
           <span class="muted small">{qrNote}</span>
@@ -82,6 +96,17 @@ const feats = [
             if (navigator.maxTouchPoints > 0 || /iPhone|iPad|iPod|Android|Mobile/i.test(ua)) return;
             const n = document.querySelector('[data-heroqr]');
             if (n) n.hidden = false;
+            if (!/Macintosh/.test(ua)) return;
+            const studio = document.querySelector('[data-studio]');
+            const store = document.querySelector('[data-store]');
+            if (!studio || !store) return;
+            studio.href = studio.dataset.dmg;
+            studio.dataset.sdaEvent = 'binary_downloaded';
+            studio.classList.add('lead');
+            store.classList.add('quiet');
+            studio.parentElement.prepend(studio);
+            const note = document.querySelector('[data-studionote]');
+            if (note) note.hidden = false;
           })();
         </script>
         <p class="proof">{t('heroProof')}</p>
@@ -243,6 +268,19 @@ const feats = [
   .arrow { display: inline-block; }
   :global([dir='rtl']) .arrow { transform: scaleX(-1); }
   .proof { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .btn-studio {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+  }
+  .btn-studio img { width: 20px; height: 20px; border-radius: 5px; }
+  .btn-studio:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+  .btn-studio:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 12px; }
+  /* On a Mac the two trade places: Studio takes the store button's light, the store goes quiet. */
+  .btn-studio.lead { background: var(--grad); color: #050506; box-shadow: 0 8px 28px rgba(1, 122, 255, 0.25); }
+  .btn-store.quiet { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+  .studionote { margin: 12px 0 0; }
+  .studionote[hidden] { display: none; }
   .heroqr { margin-top: 24px; display: flex; align-items: center; gap: 16px; max-width: 42ch; }
   .heroqr[hidden] { display: none; }
   .qr-code { display: block; width: 112px; height: 112px; border-radius: 8px; overflow: hidden; flex: none; }
