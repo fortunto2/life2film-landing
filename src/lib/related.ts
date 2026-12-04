@@ -36,6 +36,13 @@ interface Copy {
   logo: string;
   border: string;
   bar: string;
+  gif: string;
+  music: string;
+  fade: string;
+  bpm: string;
+  reverse: string;
+  loop: string;
+  merge: string;
   hub: string;
   homeNote: (hub: string, frames: string, guides: string) => string;
   hubNote: (frames: string, guides: string) => string;
@@ -65,6 +72,13 @@ const COPY: Partial<Record<Lang, Copy>> = {
     logo: 'Add your logo or watermark',
     border: 'Put a coloured border around the video',
     bar: 'Add a progress bar that fills as it plays',
+    gif: 'Turn a short part of the video into a GIF',
+    music: 'Put a song under the video (add music)',
+    fade: 'Fade the video in from black and out to black',
+    bpm: 'Find the tempo of the song (BPM)',
+    reverse: 'Play the video backwards (reverse)',
+    loop: 'Repeat the video several times (loop)',
+    merge: 'Join several videos into one',
     hub: 'All free video tools',
     homeNote: (hub, frames, guides) =>
       `Free in the browser: <a href="${hub}">video tools</a> such as <a href="${frames}">splitting a video into frames</a>, and <a href="${guides}">guides to editing video with an AI agent</a>.`,
@@ -94,6 +108,13 @@ const COPY: Partial<Record<Lang, Copy>> = {
     logo: 'Добавить свой логотип или водяной знак',
     border: 'Обвести видео цветной рамкой',
     bar: 'Добавить полосу прогресса по ходу ролика',
+    gif: 'Сделать GIF из короткого куска видео',
+    music: 'Наложить музыку на видео',
+    fade: 'Плавное появление и затемнение видео',
+    bpm: 'Узнать темп песни (BPM)',
+    reverse: 'Перевернуть видео задом наперёд (реверс)',
+    loop: 'Зациклить видео несколько раз',
+    merge: 'Склеить несколько видео в одно',
     hub: 'Все бесплатные видеоинструменты',
     homeNote: (hub, frames, guides) =>
       `Бесплатно в браузере: <a href="${hub}">видеоинструменты</a>, например <a href="${frames}">разбить видео на кадры</a>, и <a href="${guides}">руководства по монтажу видео с ИИ-агентом</a>.`,
@@ -152,7 +173,11 @@ export function relatedForTool(slug: string, lang: Lang): { heading: string; lin
       { href: toolPath(lang, 'remove-background-noise'), text: c.denoise },
       { href: toolPath(lang, 'normalize-audio'), text: c.normalize },
     ],
-    'remove-background-noise': [{ href: toolPath(lang, 'normalize-audio'), text: c.normalize }],
+    'remove-background-noise': [
+      { href: toolPath(lang, 'normalize-audio'), text: c.normalize },
+      { href: toolPath(lang, 'remove-silence-from-video'), text: c.silence },
+      { href: toolPath(lang, 'auto-subtitles'), text: c.autoSubs },
+    ],
     'normalize-audio': [{ href: toolPath(lang, 'remove-background-noise'), text: c.denoise }],
     'split-screen-video': [{ href: toolPath(lang, 'video-collage'), text: c.collage }],
     'video-collage': [{ href: toolPath(lang, 'split-screen-video'), text: c.split }],
@@ -168,10 +193,30 @@ export function relatedForTool(slug: string, lang: Lang): { heading: string; lin
       { href: toolPath(lang, 'add-text-to-video'), text: c.text },
       { href: toolPath(lang, 'video-progress-bar'), text: c.bar },
     ],
-    'add-border-to-video': [{ href: toolPath(lang, 'add-text-to-video'), text: c.text }],
+    // 4 Dec 2026: the growing pages (border, fade, boomerang, noise, add music) and video-to-frames
+    // (494 impressions, position 9.1) point at the tools their visitors reach for next.
+    'add-border-to-video': [
+      { href: toolPath(lang, 'add-text-to-video'), text: c.text },
+      { href: toolPath(lang, 'add-logo-to-video'), text: c.logo },
+      { href: toolPath(lang, 'fade-video'), text: c.fade },
+    ],
+    'fade-video': [
+      { href: toolPath(lang, 'add-music-to-video'), text: c.music },
+      { href: toolPath(lang, 'merge-videos'), text: c.merge },
+    ],
+    'boomerang-video': [
+      { href: toolPath(lang, 'reverse-video'), text: c.reverse },
+      { href: toolPath(lang, 'loop-video'), text: c.loop },
+      { href: toolPath(lang, 'add-music-to-video'), text: c.music },
+    ],
+    'add-music-to-video': [
+      { href: toolPath(lang, 'fade-video'), text: c.fade },
+      { href: toolPath(lang, 'bpm-detector'), text: c.bpm },
+      { href: toolPath(lang, 'normalize-audio'), text: c.normalize },
+    ],
     'video-progress-bar': [{ href: toolPath(lang, 'add-text-to-video'), text: c.text }],
     'video-splitter': [frames, guide],
-    'video-to-frames': [splitter, guide],
+    'video-to-frames': [splitter, { href: toolPath(lang, 'video-to-gif'), text: c.gif }, guide],
     'scene-detector': [frames],
   };
   const links = byTool[slug];

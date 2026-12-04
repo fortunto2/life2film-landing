@@ -1,0 +1,63 @@
+/**
+ * One sign-up to the app waitlist, read from a form post (functions/api/waitlist.js).
+ *
+ * Two forms post here: the home page's (reason chosen by the visitor) and the card after a saved
+ * result on a tool page (platform detected in the browser, the tool's slug as the source). A
+ * platform implies the list: Android waits for the Android app, a computer for Life2Film Studio
+ * on it (Windows, Linux; a Mac already has Studio and never sees the form).
+ */
+
+export type Reason = 'android' | 'studio';
+export type Platform = 'android' | 'windows' | 'linux' | 'mac';
+
+const REASONS = new Set<string>(['android', 'studio']);
+const PLATFORMS = new Set<string>(['android', 'windows', 'linux', 'mac']);
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SLUG = /^[a-z0-9-]{1,60}$/;
+/** Domains that can never receive mail (RFC 2606): a test address is stored, never sent a confirmation. */
+const UNDELIVERABLE = /@(?:[^@]+\.)?(?:example\.(?:com|net|org)|example|test|invalid|localhost)$/;
+
+export interface Signup {
+  email: string;
+  reason: Reason;
+  /** Empty when the form did not say (the home page's). */
+  platform: Platform | '';
+  /** The tool page the form sat on, or empty. */
+  tool: string;
+  lang: string;
+}
+
+export type Parsed = { ok: true; signup: Signup } | { ok: false; status: 204 | 400; error: string };
+
+export function parseSignup(data: Record<string, unknown>): Parsed {
+  // The honeypot: a bot that fills it is told it worked, and nothing is stored.
+  if (data.website) return { ok: false, status: 204, error: 'honeypot' };
+  const email = String(data.email ?? '').trim().toLowerCase();
+  if (email.length > 254 || !EMAIL.test(email)) return { ok: false, status: 400, error: 'an email address is needed' };
+  const platform = PLATFORMS.has(String(data.platform)) ? (String(data.platform) as Platform) : '';
+  const reason: Reason = REASONS.has(String(data.reason))
+    ? (String(data.reason) as Reason)
+    : platform === 'android' || platform === '' ? 'android' : 'studio';
+  const tool = SLUG.test(String(data.tool ?? '')) ? String(data.tool) : '';
+  const lang = /^[a-z]{2}(?:-[a-zA-Z]{2})?$/.test(String(data.lang ?? '')) ? String(data.lang) : 'en';
+  return { ok: true, signup: { email, reason, platform, tool, lang } };
+}
+
+/** Where Mailroom files the sign-up (its utm_source, `[\w .:/@-]` only): the tool and platform, or the home form. */
+export function mailroomSource(s: Signup): string {
+  return s.tool ? `life2film-tool-${s.tool}${s.platform ? `-${s.platform}` : ''}` : 'life2film-waitlist';
+}
+
+/** False for an address no mail server will ever accept: no confirmation email is sent to it. */
+export function deliverable(email: string): boolean {
+  return !UNDELIVERABLE.test(email);
+}
+
+/** Which device a user agent is, for the after-save card. Mirrors the inline script in ToolPage.astro. */
+export function deviceOf(userAgent: string, touchPoints: number): Platform | 'ios' {
+  if (/Android/i.test(userAgent)) return 'android';
+  if (/iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 0)) return 'ios';
+  if (/Macintosh/.test(userAgent)) return 'mac';
+  if (/Windows/.test(userAgent)) return 'windows';
+  return 'linux';
+}

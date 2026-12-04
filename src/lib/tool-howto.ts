@@ -1,0 +1,91 @@
+/**
+ * How-tos under the English tool pages, above the questions: the steps on the page, then short
+ * sections answering what people ask next. Added 4 Dec 2026 to the pages sitting at positions 9-11
+ * in Search Console (video to frames 494 impressions at 9.1, add music 123 at 9.5, boomerang maker
+ * 97 at 9.4, background noise removal 76 at 11) and the two growing fastest (border, fade).
+ * Kept apart from the registry files so each stays under 1000 lines.
+ *
+ * HTML is allowed for internal links (written here, never user input; check-links verifies them).
+ */
+export interface HowTo {
+  heading: string;
+  steps: string[];
+  sections?: { h: string; p: string }[];
+}
+
+export const HOWTO: Record<string, HowTo> = {
+  'video-to-frames': {
+    heading: "How to convert a video to frames",
+    steps: [
+      "Drop the video on the box above, or click it and choose the file. MP4, MOV and WebM open in any recent browser, and the file is read by your browser, not uploaded.",
+      "Choose how often to take a frame: 10, 5 or 2 per second for movement, one a second for an overview, or one every 2, 5, 10 or 30 seconds for a long recording.",
+      "Pick JPG or PNG and a size: the original resolution, or 1920, 1280 or 640 px wide when the frames are going on a web page or a slide.",
+      "Press Extract frames, then download every frame in one ZIP, or save single frames from the grid.",
+    ],
+    sections: [
+      { h: "Which interval to pick", p: "A phone records 30 frames a second, so neighbouring frames are nearly identical. For a cover or a thumbnail, take one a second and choose the best. To study a movement (a golf swing, a jump, a dance step), take 10 per second from a short clip. For a lecture or a screen recording, one every 10 or 30 seconds gives a contact sheet that fits in the 600-frame limit." },
+      { h: "Pieces of video instead of pictures", p: "If you want the video cut into clips rather than stills, the <a href=\"/tools/video-splitter/\">video splitter</a> cuts it into equal parts or at its shot changes, and <a href=\"/tools/scene-detector/\">scene detection</a> lists every cut with a still of each. For a short moving picture to send in a chat, <a href=\"/tools/video-to-gif/\">make a GIF</a>." },
+    ],
+  },
+  'add-music-to-video': {
+    heading: "How to add music to a video",
+    steps: [
+      "Choose the video. The picture is copied as it is, so a 4K clip stays 4K and the job is quick.",
+      "Choose the music: an MP3, M4A, WAV or OGG file, or another video whose sound you want to use.",
+      "Set where the song starts, in seconds, to skip a slow intro, and pick a fade-out of 0, 1, 2 or 4 seconds.",
+      "Press Add music. The song is cut to the video's length and the MP4 is saved to your device.",
+    ],
+    sections: [
+      { h: "Where to get music you can use", p: "A song from your own library is fine for a video you keep or send to friends. For anything posted publicly, Instagram and TikTok mute or block tracks they recognise, so either add the song inside their apps from their sound library, or use royalty-free music: the YouTube Audio Library (in YouTube Studio) is free to download, and Pixabay Music lets you use its tracks without credit." },
+      { h: "Getting the timing right", p: "Most songs take 10 to 20 seconds to get going, so starting the music at the chorus often works better than at zero. If the song is longer than you need, <a href=\"/tools/audio-cutter/\">cut the audio</a> first; if it is quieter than your other videos, <a href=\"/tools/normalize-audio/\">normalize it</a>. To start the picture softly too, <a href=\"/tools/fade-video/\">add a fade in</a>. Want to know the tempo for cutting on the beat? <a href=\"/tools/bpm-detector/\">Find the song's BPM</a>." },
+    ],
+  },
+  'remove-background-noise': {
+    heading: "How to remove background noise from audio or video",
+    steps: [
+      "Choose the file: a voice memo, a podcast take, a call recording or a video with someone speaking.",
+      "Leave the strength at 100% for loud noise (fan, wind, traffic). For a quiet room, try 60 to 80% so the voice keeps some of its air.",
+      "Press Remove noise, compare before and after (audio files get two players), and save.",
+    ],
+    sections: [
+      { h: "What it fixes and what it cannot", p: "RNNoise is a small neural network from Xiph trained on speech mixed with everyday noise. It is good at steady and semi-steady sounds: air conditioning, computer fans, mains hum, hiss, road noise, wind on a phone microphone, keyboard clatter. It cannot undo clipping (distortion from recording too loud), and it is not for music: on a song it thins out the instruments." },
+      { h: "After cleaning", p: "Cleaned speech often sounds quieter, so <a href=\"/tools/normalize-audio/\">normalize the loudness</a> next. In a talking-head video, <a href=\"/tools/remove-silence-from-video/\">cut out the pauses</a>, and if it needs captions, <a href=\"/tools/auto-subtitles/\">auto subtitles</a> transcribe clean audio more accurately. Recording again? The <a href=\"/tools/voice-recorder/\">voice recorder</a> on this site saves straight from the browser." },
+    ],
+  },
+  'fade-video': {
+    heading: "How to fade a video in and out",
+    steps: [
+      "Choose the video.",
+      "Set the fade in and the fade out separately: none, 0.5, 1, 2 or 3 seconds.",
+      "Press Add fades and save the MP4. The sound fades over the same seconds as the picture.",
+    ],
+    sections: [
+      { h: "How long a fade should be", p: "One second in and two out are the defaults and suit most clips. A long or emotional video (a wedding, a trip, a memorial) ends better on 3 seconds. A Reel or a TikTok is different: people decide in the first second, so skip the fade in and keep only the fade out." },
+      { h: "Fading the music too", p: "The fade here applies to the video's own sound. To put a song under the video with its own fade-out, use <a href=\"/tools/add-music-to-video/\">Add Music to Video</a> first, then fade the picture here. For a sound that is too quiet overall, <a href=\"/tools/video-volume-booster/\">boost the volume</a>." },
+    ],
+  },
+  'boomerang-video': {
+    heading: "How to make a boomerang from a video",
+    steps: [
+      "Choose a clip with movement in it: a jump, a toast, hair in the wind, a wave hitting rocks. Only the first 6 seconds are used.",
+      "Set the loops (1 to 5) and the speed: 1x, 1.5x or 2x. 1.5x is the default and looks like most boomerangs people know.",
+      "Press Make a boomerang and save the MP4. It plays forward, then backward, with no pause at the turn.",
+    ],
+    sections: [
+      { h: "Turning a video you already have into a boomerang", p: "Instagram's Boomerang only works when you shoot inside the app. A video already on your phone or computer has to go through something like this page. If the good moment is in the middle of the clip, <a href=\"/tools/video-trimmer/\">trim it out first</a> so it starts within the first 6 seconds. Short movement works best: one or two seconds of motion played forward and back reads as a boomerang, six seconds reads as a rewind." },
+      { h: "Similar effects", p: "<a href=\"/tools/reverse-video/\">Reverse Video</a> plays the clip backward once. <a href=\"/tools/loop-video/\">Loop Video</a> repeats it forward without the turn. <a href=\"/tools/video-to-gif/\">Video to GIF</a> fits a chat or a web page better than Stories. A boomerang is silent; to put a song under it, <a href=\"/tools/add-music-to-video/\">add music</a> afterwards." },
+    ],
+  },
+  'add-border-to-video': {
+    heading: "How to add a border to a video",
+    steps: [
+      "Choose the video.",
+      "Pick a colour and a thickness. White and thin is the classic look; black suits dark footage.",
+      "Press Add border and save the MP4. Size and sound stay the same as the original.",
+    ],
+    sections: [
+      { h: "A border, or bars around the video?", p: "A border keeps the video's size and puts a frame inside it. If what you need is to fit a horizontal video into a vertical 9:16 post, that is a different job: <a href=\"/tools/resize-video/\">resize the video</a> to the new shape, or <a href=\"/tools/blur-background-video/\">fill the bars with a blurred copy</a> of the picture." },
+      { h: "Finishing the look", p: "A thin white border makes a video read like a print, which is why it is common on feed posts. Add <a href=\"/tools/add-text-to-video/\">a caption or title</a>, <a href=\"/tools/add-logo-to-video/\">your logo</a>, or <a href=\"/tools/fade-video/\">a fade at both ends</a> after the border." },
+    ],
+  },
+};

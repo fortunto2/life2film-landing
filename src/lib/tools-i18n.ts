@@ -53,6 +53,14 @@ export interface ToolChrome {
   studioAfter: string;
   /** What Studio needs, under its button. */
   studioNote: string;
+  /** After a save on Android, Windows or Linux, where no app exists yet: a waitlist form instead of
+   * the App Store. `{platform}` is filled in the browser; the first sentence shows only after a save. */
+  emailAfter: string;
+  /** Under the form: what the address is for. */
+  emailNote: string;
+  emailCta: string;
+  emailDone: string;
+  emailFail: string;
   /** The phone offer on the BPM page: its visitors come with a track, not a camera roll
    * (the RU page is the site's most-searched, 5,937 impressions in 28 days to 19 Nov 2026). */
   appAfterBeat: string;
@@ -92,6 +100,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "Download Life2Film Studio",
     studioAfter: "Saved. Life2Film Studio for Mac does the whole edit by itself: best moments, cut to music, on your desktop.",
     studioNote: "Apple Silicon · macOS 15+ · free in beta",
+    emailAfter: "Saved. Life2Film, the app that edits a whole day of clips into a film by itself, is coming to {platform}. Leave your email and we'll send the link when it's out.",
+    emailNote: "One email on launch day, nothing else. We'll ask you to confirm the address.",
+    emailCta: "Notify me",
+    emailDone: "Done. Check your inbox and confirm the address.",
+    emailFail: "That didn't go through. Try again in a minute.",
     appAfterBeat: 'Saved. Life2Film cuts your iPhone videos to the beat of a track like this one by itself: pick the song, it picks the moments.',
     appAfterPhotos: 'Saved. Life2Film makes this from your iPhone\'s photos and videos together, by itself: you pick the song, it picks the moments and cuts on the beat.',
     appAfterBy: {
@@ -132,6 +145,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "Descargar Life2Film Studio",
     studioAfter: "Guardado. Life2Film Studio para Mac hace toda la edición solo: los mejores momentos, montados con música, en tu ordenador.",
     studioNote: "Apple Silicon · macOS 15+ · gratis en beta",
+    emailAfter: "Guardado. Life2Film, la app que convierte todos los clips de un día en una película por sí sola, llegará pronto a {platform}. Deja tu email y te enviaremos el enlace cuando salga.",
+    emailNote: "Un solo email el día del lanzamiento, nada más. Te pediremos confirmar la dirección.",
+    emailCta: "Avísame",
+    emailDone: "Listo. Revisa tu correo y confirma la dirección.",
+    emailFail: "No se pudo enviar. Inténtalo de nuevo en un minuto.",
     appAfterBeat: 'Guardado. Life2Film monta solo los vídeos de tu iPhone al ritmo de una canción como esta: tú eliges la canción, él elige los momentos.',
     appAfterPhotos: 'Guardado. Life2Film hace esto solo con las fotos y los vídeos de tu iPhone juntos: tú eliges la canción, él elige los momentos y corta al ritmo.',
   },
@@ -160,6 +178,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "Baixar Life2Film Studio",
     studioAfter: "Salvo. O Life2Film Studio para Mac faz toda a edição sozinho: os melhores momentos, montados com música, no seu computador.",
     studioNote: "Apple Silicon · macOS 15+ · grátis no beta",
+    emailAfter: "Salvo. O Life2Film, o app que transforma todos os clipes de um dia em um filme sozinho, chega em breve ao {platform}. Deixe seu e-mail e enviamos o link quando sair.",
+    emailNote: "Um único e-mail no lançamento, nada mais. Vamos pedir para você confirmar o endereço.",
+    emailCta: "Me avise",
+    emailDone: "Pronto. Veja seu e-mail e confirme o endereço.",
+    emailFail: "Não foi possível enviar. Tente de novo em um minuto.",
     appAfterBeat: 'Salvo. O Life2Film monta sozinho os vídeos do seu iPhone no ritmo de uma música como esta: você escolhe a música, ele escolhe os momentos.',
     appAfterPhotos: 'Salvo. O Life2Film faz isso sozinho com as fotos e os vídeos do seu iPhone juntos: você escolhe a música, ele escolhe os momentos e corta no ritmo.',
   },
@@ -188,6 +211,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "Unduh Life2Film Studio",
     studioAfter: "Tersimpan. Life2Film Studio untuk Mac mengerjakan seluruh editan sendiri: momen terbaik, dipotong sesuai musik, di komputer Anda.",
     studioNote: "Apple Silicon · macOS 15+ · gratis selama beta",
+    emailAfter: "Tersimpan. Life2Film, aplikasi yang menyunting semua klip sehari menjadi film dengan sendirinya, segera hadir untuk {platform}. Tinggalkan email Anda, kami kirim tautannya saat rilis.",
+    emailNote: "Satu email saat rilis, tidak ada yang lain. Kami akan meminta Anda mengonfirmasi alamatnya.",
+    emailCta: "Kabari saya",
+    emailDone: "Selesai. Cek kotak masuk dan konfirmasi alamatnya.",
+    emailFail: "Gagal terkirim. Coba lagi sebentar lagi.",
     appAfterBeat: 'Tersimpan. Life2Film memotong video iPhone Anda sendiri mengikuti ketukan lagu seperti ini: Anda pilih lagunya, ia pilih momennya.',
     appAfterPhotos: 'Tersimpan. Life2Film membuat ini sendiri dari foto dan video iPhone Anda sekaligus: Anda pilih lagunya, ia pilih momen dan memotong mengikuti ketukan.',
   },
@@ -216,6 +244,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "تنزيل Life2Film Studio",
     studioAfter: "تم الحفظ. يتولى Life2Film Studio لأجهزة Mac المونتاج كاملًا بنفسه: أفضل اللحظات، مقطّعة على الموسيقى، على حاسوبك.",
     studioNote: "Apple Silicon · macOS 15 أو أحدث · مجاني خلال النسخة التجريبية",
+    emailAfter: "تم الحفظ. Life2Film، التطبيق الذي يحوّل كل مقاطع يومك إلى فيلم بنفسه، سيصل قريبًا إلى {platform}. اترك بريدك الإلكتروني وسنرسل لك الرابط عند صدوره.",
+    emailNote: "رسالة واحدة يوم الإطلاق، لا شيء غيرها. سنطلب منك تأكيد العنوان.",
+    emailCta: "أبلغني",
+    emailDone: "تم. افحص بريدك وأكّد العنوان.",
+    emailFail: "تعذّر الإرسال. حاول مجددًا بعد دقيقة.",
     appAfterBeat: 'تم الحفظ. يقطّع Life2Film مقاطع الآيفون بنفسه على إيقاع أغنية مثل هذه: أنت تختار الأغنية، وهو يختار اللحظات.',
     appAfterPhotos: 'تم الحفظ. يصنع Life2Film هذا بنفسه من صور الآيفون ومقاطعه معًا: أنت تختار الأغنية، وهو يختار اللحظات ويقطع على الإيقاع.',
   },
@@ -244,6 +277,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "Скачать Life2Film Studio",
     studioAfter: "Сохранено. Life2Film Studio для Mac делает весь монтаж сам: лучшие моменты, нарезанные под музыку, прямо на компьютере.",
     studioNote: "Apple Silicon · macOS 15+ · бесплатно на время беты",
+    emailAfter: "Сохранено. Life2Film, приложение, которое само монтирует фильм из всех роликов за день, скоро выйдет для {platform}. Оставьте email, пришлём ссылку, когда выйдет.",
+    emailNote: "Одно письмо в день выхода, больше ничего. Попросим подтвердить адрес.",
+    emailCta: "Сообщить мне",
+    emailDone: "Готово. Проверьте почту и подтвердите адрес.",
+    emailFail: "Не получилось отправить. Попробуйте через минуту.",
     appAfterBeat: 'Сохранено. Life2Film сам режет видео с iPhone в бит такого трека: вы выбираете песню, он выбирает моменты.',
     appAfterPhotos: 'Сохранено. Life2Film делает такое сам — из фото и видео с iPhone вместе: вы выбираете песню, он выбирает моменты и режет в бит.',
     appAfterBy: {
@@ -284,6 +322,11 @@ export const CHROME: Record<Lang, ToolChrome> = {
     studioCta: "Life2Film Studio'yu indir",
     studioAfter: "Kaydedildi. Mac için Life2Film Studio tüm kurguyu kendisi yapar: en iyi anlar, müziğe göre kesilmiş, bilgisayarınızda.",
     studioNote: "Apple Silicon · macOS 15+ · beta süresince ücretsiz",
+    emailAfter: "Kaydedildi. Bir günün tüm kliplerinden kendi kendine film çıkaran Life2Film yakında {platform} için geliyor. E-postanızı bırakın, çıktığında bağlantıyı gönderelim.",
+    emailNote: "Çıkış gününde tek bir e-posta, başka bir şey yok. Adresi onaylamanızı isteyeceğiz.",
+    emailCta: "Bana haber ver",
+    emailDone: "Tamam. Gelen kutunuza bakıp adresi onaylayın.",
+    emailFail: "Gönderilemedi. Bir dakika sonra tekrar deneyin.",
     appAfterBeat: 'Kaydedildi. Life2Film iPhone videolarınızı böyle bir şarkının ritmine göre kendisi keser: şarkıyı siz seçersiniz, anları o seçer.',
     appAfterPhotos: 'Kaydedildi. Life2Film bunu iPhone’unuzdaki fotoğraf ve videolardan birlikte kendisi yapar: şarkıyı siz seçersiniz, anları o seçer ve ritme göre keser.',
   },

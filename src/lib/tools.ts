@@ -504,6 +504,18 @@ Reference implementation: https://life2film.com/tools/video-converter/`,
         q: 'Are the frames exact?',
         a: 'Each one is the frame the browser shows at that instant, at the video\'s own resolution unless you choose a smaller size. File names carry the time in seconds, so you can find any frame again in the video.',
       },
+      {
+        q: "Can I get every single frame of a video?",
+        a: "For a short clip, close to it: 10 per second on a 30 fps phone video keeps every third frame, and the 600-frame cap allows about a minute at that rate. Every frame of a long video means tens of thousands of images; for that, ffmpeg on a computer is the right tool: ffmpeg -i video.mp4 frame_%05d.png.",
+      },
+      {
+        q: "Does it work on a phone?",
+        a: "Yes, in Chrome on Android and Safari on iPhone. Keep the run to a few hundred frames there: the images are held in the tab until the ZIP is written, and a phone has less memory to spare.",
+      },
+      {
+        q: "How do I get one frame as a picture?",
+        a: "Run it at one frame a second (or 10 per second around the moment you need), then save that frame from the grid instead of downloading the whole archive.",
+      },
     ],
 
     summary: 'Extract still frames from a video at a chosen interval, as JPG or PNG, and download them as a ZIP, in the browser.',

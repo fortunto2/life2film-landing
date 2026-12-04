@@ -1,17 +1,16 @@
-// POST /api/waitlist — one address, one reason (android | studio = Studio for Windows/Linux).
+// POST /api/waitlist — one address, one list (android | studio = Studio for Windows/Linux).
 //
 // Stored under `email:<sha256(address)>`, so sending twice updates one row instead of
-// adding a second; a per-reason counter is kept beside it. Nothing else is recorded: no
-// IP, no cookie, no user agent — the address is the whole identity, and it is there
-// because the person typed it to be written to. GET answers the two counts and nothing
-// about any address.
+// adding a second; a per-reason counter is kept beside it. Besides the address the row keeps
+// only what the form said: list, platform, language, and the tool page it came from. No IP, no
+// cookie, no user agent. GET answers the counts and nothing about any address.
 //
 // The `website` field is a honeypot: a bot that fills it gets a 204 and nothing stored.
+// Parsing lives in src/lib/waitlist.ts (tested there).
+import { parseSignup, mailroomSource, deliverable } from '../../src/lib/waitlist';
 
-const REASONS = new Set(['android', 'studio']);
 // reason -> Mailroom sign-up form (mailroom.life2film.com, Contacts > Sign-up forms).
 const MAILROOM_FORMS = { android: 'frm_waitlistAndroid', studio: 'frm_waitlistWindows' };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 async function sha256(text) {
   const bytes = new TextEncoder().encode(text);
@@ -26,14 +25,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
     ? await request.json().catch(() => ({}))
     : Object.fromEntries((await request.formData()).entries());
 
-  if (data.website) return new Response(null, { status: 204 });
-
-  const email = String(data.email || '').trim().toLowerCase();
-  const reason = REASONS.has(data.reason) ? data.reason : 'android';
-  const lang = String(data.lang || 'en').slice(0, 5);
-  if (!EMAIL.test(email) || email.length > 254) {
-    return new Response('an email address is needed', { status: 400 });
+  const parsed = parseSignup(data);
+  if (!parsed.ok) {
+    return parsed.status === 204 ? new Response(null, { status: 204 }) : new Response(parsed.error, { status: 400 });
   }
+  const { email, reason, platform, tool, lang } = parsed.signup;
   if (!env.WAITLIST) return new Response('waitlist store not bound', { status: 503 });
 
   // Where the sign-up came from: utm_* of the page the form sat on (the referer), so an email
@@ -51,7 +47,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const prior = await env.WAITLIST.get(key, 'json');
   await env.WAITLIST.put(
     key,
-    JSON.stringify({ email, reason, lang, ...utm, since: prior?.since ?? now, updated: now }),
+    JSON.stringify({ email, reason, platform, tool, lang, ...utm, since: prior?.since ?? now, updated: now }),
   );
   if (!prior || prior.reason !== reason) {
     const counter = `count:${reason}`;
@@ -63,11 +59,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // the confirmed address lands in the "Waitlist <platform>" segment, ready for the launch email.
   // Best effort: the KV row above is the record, a Mailroom outage must not lose the sign-up.
   const form = MAILROOM_FORMS[reason];
-  if (form) {
+  // A test address (example.com and the other reserved domains) is stored but gets no confirmation.
+  if (form && deliverable(email)) {
     const copy = fetch(`https://mailroom.life2film.com/subscribe/${form}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', origin: 'https://life2film.com' },
-      body: JSON.stringify({ email, utm_source: 'life2film-waitlist', ...utm }),
+      body: JSON.stringify({ email, ...utm, utm_source: utm.utm_source || mailroomSource(parsed.signup) }),
     }).catch(() => {});
     if (waitUntil) waitUntil(copy);
   }

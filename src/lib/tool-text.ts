@@ -312,6 +312,9 @@ export const TEXT_TOOLS: Tool[] = [
         q: 'Is my file uploaded?',
         a: 'No. The network runs in your browser through WebAssembly; the file never leaves your device.',
       },
+      { q: "Can it remove echo or a TV in the background?", a: "Echo, no: it is the room's reverb, not noise, and stays. A TV or people talking nearby only partly: the network is trained to keep speech, and other speech looks like speech to it. It does best on steady sounds such as fans, hum, hiss, wind and traffic." },
+      { q: "Does it work on a phone?", a: "Yes, the page runs in a phone's browser too. A long video takes longer there than on a computer, so keep the tab open until it is saved." },
+      { q: "What do I get back?", a: "From a video, the same video with the cleaned sound (the picture is copied, not re-encoded). From an audio file, an MP3 or a WAV, your choice." },
     ],
 
     summary: 'Denoise speech in audio or video with RNNoise (WASM) in the browser; video picture copied.',
@@ -535,6 +538,9 @@ export const TEXT_TOOLS: Tool[] = [
         q: 'Is the video uploaded?',
         a: 'No. Your browser decodes it, darkens the frames and encodes the result.',
       },
+      { q: "Can it fade to white?", a: "No, to black only. A fade to black is what almost every film and phone editor means by fade out." },
+      { q: "Can I fade only the start or only the end?", a: "Yes. Set the other end to none." },
+      { q: "How do I fade between two clips?", a: "Fade the end of the first and the start of the second here, then join them with Merge Videos on this site. The result dips to black between them, the simplest transition there is." },
     ],
 
     summary: 'Fade in from black and out to black, with the sound, in the browser.',
@@ -655,6 +661,9 @@ export const TEXT_TOOLS: Tool[] = [
         q: 'Is the video uploaded?',
         a: 'No. Your browser decodes and encodes it.',
       },
+      { q: "How do I post it to Instagram as a boomerang?", a: "Post it as a regular Story or Reel: it is an MP4, and Instagram plays it like any video. It will not carry the Boomerang label, which only clips shot inside the Instagram camera get." },
+      { q: "Can I make a boomerang from a Live Photo?", a: "On iPhone a Live Photo has one built in: open it in Photos, tap Live in the corner and choose Bounce. For a regular video, or on Android and a computer, use this page." },
+      { q: "How do I make it longer?", a: "Raise the loops (up to 5) or lower the speed to 1x. To make a short boomerang play for a whole Story, run it once here, then repeat the result with Loop Video on this site." },
     ],
 
     summary: 'Forward-then-backward loop (boomerang) from the first 6 s of a clip, in the browser.',
@@ -836,6 +845,9 @@ export const TEXT_TOOLS: Tool[] = [
         q: 'Is the video uploaded?',
         a: 'No. Your browser redraws the frames and encodes the result.',
       },
+      { q: "Which colours and sizes are there?", a: "Six colours (white, black, red, yellow, green and blue) and three thicknesses: thin is 2% of the video's short edge, medium 5%, thick 9%. On a vertical 1080x1920 video that is about 22, 54 and 97 pixels." },
+      { q: "Does it change the video's size or aspect ratio?", a: "No. The output has the same width, height and sound as the original; the picture shrinks a little to fit inside the frame." },
+      { q: "Does it work for Instagram and TikTok videos?", a: "Yes. A vertical 9:16 video stays 9:16, so it posts as a Reel or a TikTok without being cropped." },
     ],
 
     summary: 'A coloured border (2–9% of the short edge) around a video, picture kept whole, in the browser.',

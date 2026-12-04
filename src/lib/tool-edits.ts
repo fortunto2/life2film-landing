@@ -346,6 +346,14 @@ Reference implementation: https://life2film.com/tools/video-to-gif/`,
         q: 'Is anything uploaded?',
         a: 'No. Your browser reads both files and writes the result itself; nothing leaves your device.',
       },
+      {
+        q: "Will Instagram or TikTok accept the file?",
+        a: "It is an MP4 with AAC sound, and the picture is your original, untouched. A video from a phone (H.264 or HEVC) uploads to Instagram, TikTok, YouTube and WhatsApp as it is. Whether they let a copyrighted song play is up to them, not the file: the section on music you can use explains.",
+      },
+      {
+        q: "Is there a watermark or a length limit?",
+        a: "No watermark. There is no fixed limit either: the picture is copied rather than re-encoded, so even a long video is mostly a matter of reading the file.",
+      },
     ],
 
     summary: 'Lay a music track under a video in the browser: video packets copied, music cut to length, faded and encoded to AAC.',
