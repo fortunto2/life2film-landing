@@ -9,7 +9,10 @@
 // Parsing lives in src/lib/waitlist.ts (tested there).
 import { parseSignup, mailroomSource, deliverable } from '../../src/lib/waitlist';
 
-// reason -> Mailroom sign-up form (mailroom.life2film.com, Contacts > Sign-up forms).
+// reason -> Mailroom sign-up form (mailroom.life2film.com, Contacts > Sign-up forms), posted
+// through the API with a sending key kept to news.life2film.com (secret MAILROOM_KEY, Mailroom >
+// API keys > "life2film-site waitlist"): that door skips Mailroom's Turnstile and its per-IP
+// limit, which would count every visitor's sign-up against this Function's one address.
 const MAILROOM_FORMS = { android: 'frm_waitlistAndroid', studio: 'frm_waitlistWindows' };
 
 async function sha256(text) {
@@ -60,12 +63,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // Best effort: the KV row above is the record, a Mailroom outage must not lose the sign-up.
   const form = MAILROOM_FORMS[reason];
   // A test address (example.com and the other reserved domains) is stored but gets no confirmation.
-  if (form && deliverable(email)) {
-    const copy = fetch(`https://mailroom.life2film.com/subscribe/${form}`, {
+  if (form && deliverable(email) && env.MAILROOM_KEY) {
+    const copy = fetch(`https://mailroom.life2film.com/api/signup-forms/${form}/signups`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', origin: 'https://life2film.com' },
-      body: JSON.stringify({ email, ...utm, utm_source: utm.utm_source || mailroomSource(parsed.signup) }),
-    }).catch(() => {});
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${env.MAILROOM_KEY}` },
+      body: JSON.stringify({ email, utm_source: utm.utm_source || mailroomSource(parsed.signup) }),
+    })
+      .then((r) => { if (!r.ok) console.error(`waitlist: mailroom answered ${r.status}`); })
+      .catch((e) => console.error('waitlist: mailroom unreachable', e));
     if (waitUntil) waitUntil(copy);
   }
 
