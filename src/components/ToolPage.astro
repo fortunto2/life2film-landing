@@ -140,6 +140,8 @@ const jsonLd = {
   <main>
     <section class="tool-head">
       <div class="wrap">
+        <div class="tool-cols">
+        <div class="tool-main">
         <a class="back" href={localePath(lang, '/tools/')}>{chrome.allTools}</a>
         <h1>{tool.heading} <span class="gradient-text">{tool.accent}</span></h1>
         <p class="lede">{tool.lede}</p>
@@ -148,8 +150,6 @@ const jsonLd = {
              data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" />{chrome.appTop}</a></p>
         )}
 
-        <div class="tool-cols">
-        <div class="tool-main">
         <slot name="tool" />
 
         {/* Revealed by `tool:shown` or `tool:saved` (see lib/track.ts): the offer at the moment the result exists;
@@ -257,7 +257,7 @@ const jsonLd = {
             <video id="toolShort" data-slug={slug} controls playsinline preload="none" poster={shortSrc.poster} width="540" height="960">
               <source src={shortSrc.mp4} type="video/mp4" />
             </video>
-            <figcaption class="muted">{Math.round(short.seconds)} s · how it works</figcaption>
+            <figcaption class="muted">How it works · {Math.round(short.seconds)} s</figcaption>
           </figure>
         )}
 
@@ -541,12 +541,15 @@ const jsonLd = {
     body:has(.tool-cols) .wrap { width: min(1360px, 94vw); }
     .tool-side { display: grid; gap: 16px; align-content: start; margin-top: 24px; }
     .short { margin: 0; }
-    .short video { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-2xl); border: 1px solid var(--color-line); background: #000; }
+    .short video { display: block; width: 100%; max-width: 360px; max-height: 70vh; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: var(--radius-2xl); border: 1px solid var(--color-line); background: #000; }
     .short figcaption { margin-top: 8px; font-size: var(--text-sm); }
     .tool-side .app-pitch { margin-top: 0; }
     @media (min-width: 1024px) {
       .tool-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); gap: 32px; align-items: start; }
       .tool-side { margin-top: 0; position: sticky; top: 88px; }
+      /* the film and the app card under it fit one screen */
+      .tool-side { min-width: 0; }
+      .short video { width: min(100%, calc((100vh - 300px) * 9 / 16)); max-height: none; }
       .short video { max-width: none; }
       .tool-side .app-pitch .offer { flex-direction: column; align-items: flex-start; }
     }
