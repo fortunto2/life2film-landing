@@ -59,6 +59,10 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
 # video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
+# a tall tool reads tiny when the whole block is fitted (Rustam on video-editor): the camera pushes in
+# on its working area while it works, pulls back for the export button, and pushes in again for the end
+FOCUS = {"video-editor": ["#stage", "#timeline"]}
+
 EXTRA = {
     # the voice says "with the sound reversed": the box must be ticked on camera (it was not)
     "reverse-video": [{"click": "#sound"}],
@@ -174,6 +178,7 @@ def write_draft(slug: str, row: list) -> None:
         {"files": "[data-film=subject] input[type=file]", "at": "#drop", "set": INPUT_FOR.get(slug, INPUTS[kind])},
         {"wait": 1000},
         *EXTRA.get(slug, []),
+        *([{"focus": FOCUS[slug]}, {"wait": 2600}, {"focus": []}] if slug in FOCUS else []),
         {"wait": 600, "mark": "run"},
     ]
     if has_run(slug):
@@ -181,6 +186,8 @@ def write_draft(slug: str, row: list) -> None:
     steps.append({"settle": 90000, "mark": "saved"})
     if save_button(slug):
         steps.append({"download": save_button(slug), "save": f"{FIX}/out/{slug}.bin", "timeout": 30000, "optional": True})
+    if slug in FOCUS:
+        steps.append({"focus": FOCUS[slug]})
     steps.append({"wait": 1600, "mark": "end"})
     product = {"name": name, "brand": "life2film", "platform": "web", "site": url, "draft": True,
                "demo": {"web": {"url": url, "scenarios": {"run": {"must_work": True, "viewport": {"9:16": [470, 665, 2], "16:9": [960, 540, 2]}, "steps": steps}}}}}
