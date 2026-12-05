@@ -55,7 +55,7 @@ EXTRA = {
     "add-music-to-video": [{"files": "#music", "set": [f"{FIX}/party-track.m4a"]}],
     "add-text-to-video": [{"type": "#caption", "text": "Chicago, day one"}, {"select": "#size", "value": "l"}],
     "audio-joiner": [{"files": "#more", "set": [f"{FIX}/clips/talk.mp4"]}],
-    "burn-subtitles": [{"files": "#subs", "set": [f"{FIX}/talk.srt"]}],
+    "burn-subtitles": [{"files": "#subs", "set": [f"{FIX}/talk.srt"]}, {"select": "#size", "value": "l"}],
     "cut-part-of-video": [{"type": "#from", "text": "4.6"}, {"type": "#to", "text": "9.4"}],
     # "Drag the handles" is said, so the handles move: 13 s of speech cut to its middle line
     "video-trimmer": [{"drag": "#handleIn", "along": "#track", "to": 0.36}, {"wait": 300},
