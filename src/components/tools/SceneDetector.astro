@@ -119,39 +119,6 @@ const tune = TUNE[lang];
           </div>
         </div>
 
-  {lang === 'en' && (
-  <Fragment slot="prose">
-        <h2>What a cut looks like to a machine</h2>
-        <p>
-          Within a single shot, consecutive frames resemble each other: the camera moves, people
-          move, light shifts, but the change is gradual. At a cut, everything changes at once, the
-          colour of the picture, its brightness, its structure, all in the space of one frame.
-        </p>
-        <p>
-          So shot detection is the search for discontinuities in an otherwise continuous signal. The
-          hard part is not spotting the jump; it is not mistaking a whip-pan, a flash or a fast
-          dissolve for one. That is why the boundaries here come with thumbnails: the fastest way to
-          check a shot list is to look at it.
-        </p>
-
-        <h2>Why it runs on your machine</h2>
-        <p>
-          Video is heavy. Uploading a gigabyte to answer a question about where the cuts are means
-          waiting on the upload, paying for the transcode and handing the footage over, for an
-          analysis that reads a few hundred small frames.
-        </p>
-        <p>
-          The engine behind <a href="/">Life2Film</a> was built to run on a phone, so it is small
-          enough to run in a tab. The browser already has a video decoder; this page uses it, hands
-          the pixels to the same Rust the app uses, compiled to WebAssembly, and never opens a
-          socket.
-        </p>
-        <p>
-          The <a href="/tools/bpm-detector/">BPM detector</a> is the same engine looking at sound
-          instead of pictures.
-        </p>
-    </Fragment>
-)}
 {/* Global: the cards are built with innerHTML, so they never get Astro's scoping attribute and
     scoped rules never matched them. Only this tool's CSS loads on its page. */}
 <style is:global>

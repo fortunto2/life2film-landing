@@ -14,5 +14,5 @@ const RUN: Partial<Record<Lang, string>> = { ru: 'Конвертировать',
 ---
 
 <ToolPage slug="audio-converter" lang={lang}>
-  <Tool slot="tool" lang={lang} runLabel={RUN[lang] ?? 'Convert'} prose={false} />
+  <Tool slot="tool" lang={lang} runLabel={RUN[lang] ?? 'Convert'} />
 </ToolPage>

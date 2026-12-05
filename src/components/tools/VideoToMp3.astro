@@ -6,12 +6,11 @@ import type { Lang } from '../../i18n';
 
 interface Props {
   lang?: Lang;
-  /** The audio-converter page reuses this tool with its own words and without the video prose. */
+  /** The audio-converter page reuses this tool with its own words. */
   runLabel?: string;
-  prose?: boolean;
 }
 
-const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
+const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 
 /**
  * The video-to-mp3 interface: markup and behaviour, with no page metadata.
@@ -64,39 +63,6 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
     <ToolStatus />
   </div>
 
-  {prose && lang === 'en' && (
-  <Fragment slot="prose">
-    <h2>What extracting audio actually is</h2>
-    <p>
-      A video file is a container holding separate tracks, picture in one, sound in another. They
-      are already independent, so pulling the audio out is not a conversion in the usual sense: the
-      picture is simply left behind.
-    </p>
-    <p>
-      What happens next depends on the format you choose. WAV takes the decoded audio as it is and
-      writes it uncompressed, which loses nothing and produces a large file. MP3 and OGG re-encode
-      it, which is why the bitrate matters, and why converting a file that was already compressed
-      once cannot recover what the first encoder discarded, no matter how high you set it.
-    </p>
-
-    <h2>Why in the browser</h2>
-    <p>
-      The audio in a video you want to keep is usually the part that is personal: a lecture you
-      recorded, an interview, a rehearsal, something a family member said. Handing that to a website
-      to have it handed back is a strange trade when a laptop can do it in seconds.
-    </p>
-    <p>
-      This page uses WebCodecs for decoding and, for MP3, a LAME encoder compiled to WebAssembly —
-      loaded only if you choose MP3. No file leaves the machine, and there is no size limit because
-      there is nothing to upload to.
-    </p>
-    <p>
-      To take a section rather than the whole file, trim it first with
-      the <a href="/tools/video-trimmer/">trimmer</a>. To convert the video itself between formats,
-      use the <a href="/tools/video-converter/">converter</a>.
-    </p>
-    </Fragment>
-)}
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
