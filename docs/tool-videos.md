@@ -69,3 +69,23 @@ Mix -16 LUFS, music about -34 under the voice. Voice: Cartesia Molly, 13 lines, 
 - [ ] real footage instead of generator fixtures: USA (Chicago, SF), sea/water; Rustam, Alina,
       Azalia allowed (said 5 Dec). Re-capture the tool runs with them
 - [ ] render, look, site, deploy, Telegram
+
+## The template is fixed (5 Dec, night): auto-montage v9 approved
+
+Rustam: «ролик мне уже нравится, оставляем такой шаблон». The engine side is Studio
+`library/templates/tool-demo/README.md`: the story order, the rules from each review, and the
+approved brief and capture as an example. It ships with Studio 690baa9. Every tool's film is now
+`briefs/<slug>.json` + `products/<slug>.json` `run` + `studio tool-demo video <slug>`.
+
+Per tool, before recording, check the tool itself on camera. If it shows a wall of text or a list
+of file names, or a result can't be seen, fix the tool first, deploy it, then record. Auto-montage
+got clip stills and the EDL/FCPXML/OTIO export this way.
+
+Queue (status: ✅ film approved · 🟡 brief to write · ⬜ not started):
+- ✅ auto-montage (v9; 16:9 rendered, not reviewed)
+- 🟡 bpm-detector: the problem is cuts off the beat; the result is beats on the song's wave; the
+  export is markers to Premiere/Resolve/Final Cut (exists in the tool)
+- 🟡 scene-detector: the problem is scrubbing for cuts; the result is every shot found, thumbnails
+  on the timeline; the export is the cut list (exists in the tool)
+- ⬜ then by traffic (superduper-analytics, tool_run per tool, last 30 days): the other 46 tools
+- Site: the three films go into the tool pages after bpm and scene are approved, then deploy.

@@ -17,14 +17,16 @@
   },
   "analysis": {
     "marks": {
-      "drop": 1.967,
-      "song": 3.099,
-      "run": 5.354,
-      "saved": 11.425,
-      "end": 13.227
+      "drop": 1.925,
+      "song": 3.075,
+      "run": 5.316,
+      "saved": 11.238,
+      "edit": 12.744,
+      "end": 16.72
     },
     "downloads": {
-      "assets/fixtures/montage-out.mp4": 11.425
+      "assets/fixtures/montage-out.mp4": 11.238,
+      "assets/fixtures/montage.fcpxml": 14.017
     }
   },
   "kind": "asset",

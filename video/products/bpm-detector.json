@@ -8,20 +8,74 @@
    "url": "https://life2film.com/tools/bpm-detector/",
    "scenarios": {
     "run": {
-     "viewport": {"9:16": [470, 665, 2], "16:9": [960, 540, 2]},
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
      "steps": [
-      {"hide": "nav"},
-      {"scroll": ".tool", "offset": 12},
-      {"wait": 600, "mark": "drop"},
-      {"files": "#file", "at": "#drop", "set": ["assets/fixtures/party-track.m4a"]},
-      {"until": "#result", "timeout": 60000, "mark": "result"},
-      {"wait": 1800},
-      {"scroll": "#wave", "offset": 220, "ms": 700},
-      {"wait": 400, "mark": "export"},
-      {"select": "#format", "value": "fcpxml"},
-      {"wait": 500},
-      {"move": "#save"},
-      {"wait": 1400, "mark": "end"}
+      {
+       "hide": "nav"
+      },
+      {
+       "hide": ".tool ~ *"
+      },
+      {
+       "hide": "section.film"
+      },
+      {
+       "scroll": ".tool",
+       "offset": 12
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "#file",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/party-track.m4a"
+       ]
+      },
+      {
+       "until": "#result",
+       "timeout": 60000,
+       "mark": "result"
+      },
+      {
+       "wait": 1800
+      },
+      {
+       "scroll": "#format",
+       "offset": 150,
+       "ms": 700
+      },
+      {
+       "wait": 400,
+       "mark": "export"
+      },
+      {
+       "select": "#format",
+       "value": "fcpxml"
+      },
+      {
+       "wait": 500
+      },
+      {
+       "move": "#save"
+      },
+      {
+       "wait": 1400,
+       "mark": "end"
+      }
      ]
     }
    }

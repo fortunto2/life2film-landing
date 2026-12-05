@@ -76,6 +76,32 @@
        "mark": "saved"
       },
       {
+       "wait": 500
+      },
+      {
+       "scroll": "#edit",
+       "offset": 260,
+       "ms": 700
+      },
+      {
+       "wait": 300,
+       "mark": "edit"
+      },
+      {
+       "select": "#editFormat",
+       "value": "fcpxml"
+      },
+      {
+       "wait": 400
+      },
+      {
+       "download": "#editSave",
+       "save": "assets/fixtures/montage.fcpxml"
+      },
+      {
+       "wait": 900
+      },
+      {
        "wait": 1800,
        "mark": "end"
       }

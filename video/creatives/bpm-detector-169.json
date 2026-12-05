@@ -7,6 +7,24 @@
   "slides": [
     {
       "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Cutting a video to a song?",
+      "dur": 5.3,
+      "audio": "assets/fixtures/party-track.m4a",
+      "from": 4.0,
+      "pulse": 128,
+      "beat0": 0,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
       "text": "This song is",
       "value": "128",
       "unit": "BPM",
@@ -14,43 +32,106 @@
       "beat0": 0,
       "tag": "BPM Finder · free, online",
       "at": 0.35,
-      "dur": 4.6,
-      "mark": true
+      "dur": 5.1,
+      "mark": true,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
     },
     {
       "type": "web",
       "asset": "assets/capture-bpm-detector-run-169.mp4",
       "from": 1.2,
-      "to": 3.261,
+      "to": 3.82,
       "step": 1,
       "text": "Drop any song",
-      "dur": 3.4
+      "dur": 2.9
     },
     {
       "type": "web",
       "asset": "assets/capture-bpm-detector-run-169.mp4",
-      "from": 3.261,
-      "to": 6.169,
+      "from": 3.82,
+      "to": 6.729,
       "step": 2,
       "text": "It finds every beat",
-      "dur": 5.5
+      "dur": 2.8,
+      "zoom": [
+        {
+          "t": 0.3,
+          "x": 0.5,
+          "y": 0.55,
+          "scale": 1.12,
+          "dur": 0.8
+        }
+      ]
     },
     {
       "type": "web",
       "asset": "assets/capture-bpm-detector-run-169.mp4",
-      "from": 6.169,
-      "to": 8.89,
+      "from": 6.729,
+      "to": 9.438,
       "step": 3,
-      "text": "Cut on the beat",
-      "dur": 4.8
+      "text": "Beats as markers",
+      "dur": 4.3,
+      "zoom": [
+        {
+          "t": 0.2,
+          "x": 0.5,
+          "y": 0.7,
+          "scale": 1.12,
+          "dur": 0.7
+        }
+      ],
+      "chips": [
+        {
+          "label": "",
+          "items": [
+            "Premiere",
+            "DaVinci Resolve",
+            "Final Cut"
+          ],
+          "on": ""
+        },
+        {
+          "label": "",
+          "items": [
+            "FCPXML",
+            "EDL",
+            "OTIO",
+            "CSV"
+          ],
+          "on": "FCPXML"
+        }
+      ]
+    },
+    {
+      "type": "beats",
+      "asset": "assets/fixtures/montage-out.mp4",
+      "text": "Every cut on a beat",
+      "from": 5.0,
+      "to": 8.0,
+      "bpm": 128,
+      "beat0": 0,
+      "dur": 3.0
     },
     {
       "type": "rings",
       "act": "end",
       "mark": true,
       "url": "life2film.com/tools/bpm-detector",
-      "line": "Free · in your browser · nothing uploaded",
-      "dur": 4.0
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
     }
   ],
   "layers": [
@@ -59,23 +140,32 @@
       "keys": [
         {
           "t": 0.0,
+          "at": "prob",
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 6
+        },
+        {
+          "t": 5.3,
           "at": "hero",
           "glyph": {
             "text": "128",
             "sub": "BPM"
           },
           "pulse": true,
-          "wave": true
+          "wave": true,
+          "morph": 0.6
         },
         {
-          "t": 4.6,
+          "t": 10.399999999999999,
           "at": "badge",
           "glyph": {
             "icon": "music"
           }
         },
         {
-          "t": 8.0,
+          "t": 13.299999999999999,
           "at": "badge",
           "glyph": {
             "icon": "beat",
@@ -85,22 +175,28 @@
           "wave": true
         },
         {
-          "t": 13.5,
+          "t": 16.099999999999998,
           "at": "badge",
           "glyph": {
-            "icon": "cut"
-          },
-          "segments": {
-            "n": 8.0,
-            "from": 0.5,
-            "step": 0.23
+            "icon": "export"
           }
         },
         {
-          "t": 18.3,
+          "t": 20.4,
+          "at": "top",
+          "glyph": {
+            "icon": "beat",
+            "text": "128"
+          },
+          "pulse": true
+        },
+        {
+          "t": 23.4,
           "at": "logo",
-          "glyph": {},
-          "disc": 0.0,
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
           "pulse": true,
           "morph": 1.1
         }
@@ -115,279 +211,364 @@
       "kind": "captions",
       "words": [
         [
-          "This",
+          "Cutting",
           0.0,
-          0.34
+          0.4
         ],
         [
-          "song",
-          0.34,
-          0.56
+          "a",
+          0.4,
+          0.48
         ],
         [
-          "is",
-          0.56,
-          0.8
-        ],
-        [
-          "128",
-          0.8,
-          1.24
-        ],
-        [
-          "BPM.",
-          1.24,
-          2.22
-        ],
-        [
-          "I",
-          2.5,
-          2.76
-        ],
-        [
-          "found",
-          2.76,
-          2.96
-        ],
-        [
-          "that",
-          2.96,
-          3.1
-        ],
-        [
-          "in",
-          3.1,
-          3.24
-        ],
-        [
-          "two",
-          3.24,
-          3.44
-        ],
-        [
-          "seconds.",
-          3.44,
-          3.82
-        ],
-        [
-          "Drop",
-          4.4,
-          4.96
-        ],
-        [
-          "any",
-          4.96,
-          5.26
-        ],
-        [
-          "song",
-          5.26,
-          5.58
-        ],
-        [
-          "into",
-          5.58,
-          5.94
-        ],
-        [
-          "the",
-          5.94,
-          6.1
-        ],
-        [
-          "free",
-          6.1,
-          6.36
-        ],
-        [
-          "BPM",
-          6.36,
-          6.86
-        ],
-        [
-          "finder.",
-          6.86,
-          7.4
-        ],
-        [
-          "It",
-          7.68,
-          8.24
-        ],
-        [
-          "finds",
-          8.24,
-          8.56
-        ],
-        [
-          "the",
-          8.56,
-          8.72
-        ],
-        [
-          "tempo",
-          8.72,
-          9.06
-        ],
-        [
-          "and",
-          9.06,
-          9.48
-        ],
-        [
-          "every",
-          9.48,
-          9.88
-        ],
-        [
-          "beat",
-          9.88,
-          10.22
-        ],
-        [
-          "right",
-          10.22,
-          10.78
-        ],
-        [
-          "in",
-          10.78,
-          10.96
-        ],
-        [
-          "your",
-          10.96,
-          11.08
-        ],
-        [
-          "browser.",
-          11.08,
-          11.42
-        ],
-        [
-          "Nothing",
-          11.64,
-          12.1
-        ],
-        [
-          "is",
-          12.1,
-          12.32
-        ],
-        [
-          "uploaded.",
-          12.32,
-          12.6
-        ],
-        [
-          "Export",
-          13.36,
-          13.92
-        ],
-        [
-          "the",
-          13.92,
-          14.16
-        ],
-        [
-          "beat",
-          14.16,
-          14.34
-        ],
-        [
-          "grid",
-          14.34,
-          14.5
+          "video",
+          0.48,
+          0.76
         ],
         [
           "to",
-          14.5,
-          14.72
+          0.76,
+          1.0
         ],
         [
-          "Final",
-          14.72,
-          15.0
+          "a",
+          1.0,
+          1.14
         ],
         [
-          "Cut,",
-          15.0,
-          15.22
+          "song,",
+          1.14,
+          1.44
         ],
         [
-          "Premiere,",
-          15.4,
-          15.66
+          "counting",
+          1.6,
+          2.08
+        ],
+        [
+          "beats",
+          2.08,
+          2.4
+        ],
+        [
+          "by",
+          2.4,
+          2.6
+        ],
+        [
+          "hand,",
+          2.6,
+          2.98
         ],
         [
           "or",
-          15.94,
-          16.1
+          3.16,
+          3.5
         ],
         [
-          "DaVinci,",
-          16.1,
-          16.52
+          "paying",
+          3.5,
+          3.84
         ],
         [
-          "and",
-          16.58,
-          16.96
+          "for",
+          3.84,
+          4.04
         ],
         [
-          "cut",
-          16.96,
-          17.14
+          "a",
+          4.04,
+          4.2
         ],
         [
-          "on",
-          17.14,
-          17.3
+          "plug",
+          4.2,
+          4.36
+        ],
+        [
+          "-in.",
+          4.36,
+          4.58
+        ],
+        [
+          "Drop",
+          5.1,
+          5.66
         ],
         [
           "the",
-          17.3,
-          17.4
+          5.66,
+          5.78
+        ],
+        [
+          "song",
+          5.78,
+          5.98
+        ],
+        [
+          "in,",
+          5.98,
+          6.22
+        ],
+        [
+          "128",
+          6.36,
+          6.92
+        ],
+        [
+          "BPM,",
+          6.92,
+          7.88
+        ],
+        [
+          "and",
+          8.12,
+          8.4
+        ],
+        [
+          "every",
+          8.4,
+          8.72
+        ],
+        [
+          "beat,",
+          8.72,
+          9.0
+        ],
+        [
+          "free.",
+          9.16,
+          9.54
+        ],
+        [
+          "Drop",
+          10.18,
+          10.74
+        ],
+        [
+          "any",
+          10.74,
+          10.98
+        ],
+        [
+          "song",
+          10.98,
+          11.3
+        ],
+        [
+          "into",
+          11.3,
+          11.62
+        ],
+        [
+          "the",
+          11.62,
+          11.76
+        ],
+        [
+          "BPM",
+          11.76,
+          12.08
+        ],
+        [
+          "Finder.",
+          12.08,
+          12.52
+        ],
+        [
+          "It",
+          12.98,
+          13.54
+        ],
+        [
+          "finds",
+          13.54,
+          13.88
+        ],
+        [
+          "the",
+          13.88,
+          14.02
+        ],
+        [
+          "tempo",
+          14.02,
+          14.34
+        ],
+        [
+          "and",
+          14.34,
+          14.72
+        ],
+        [
+          "every",
+          14.72,
+          15.08
         ],
         [
           "beat.",
-          17.4,
-          17.62
+          15.08,
+          15.4
         ],
         [
-          "Life2Film",
+          "Take",
+          15.84,
+          16.4
+        ],
+        [
+          "the",
+          16.4,
+          16.5
+        ],
+        [
+          "beats",
+          16.5,
+          16.74
+        ],
+        [
+          "to",
+          16.74,
+          16.9
+        ],
+        [
+          "Premiere,",
+          16.9,
+          17.14
+        ],
+        [
+          "Resolve,",
+          17.48,
+          18.12
+        ],
+        [
+          "or",
+          18.16,
+          18.36
+        ],
+        [
+          "Final",
+          18.36,
+          18.74
+        ],
+        [
+          "Cut",
           18.74,
-          19.3
+          18.96
         ],
         [
-          ".com",
-          19.3,
-          19.76
+          "as",
+          18.96,
+          19.18
         ],
         [
-          "slash",
-          19.76,
-          20.24
+          "markers.",
+          19.18,
+          19.52
         ],
         [
-          "tools.",
-          20.24,
-          20.7
+          "Now",
+          20.1,
+          20.66
         ],
         [
-          "Free!",
-          21.04,
-          21.46
+          "every",
+          20.66,
+          20.98
+        ],
+        [
+          "cut",
+          20.98,
+          21.3
+        ],
+        [
+          "lands",
+          21.3,
+          21.6
+        ],
+        [
+          "on",
+          21.6,
+          21.86
+        ],
+        [
+          "a",
+          21.86,
+          21.96
+        ],
+        [
+          "beat.",
+          21.96,
+          22.1
+        ],
+        [
+          "Free",
+          23.2,
+          23.76
+        ],
+        [
+          "and",
+          23.76,
+          24.06
+        ],
+        [
+          "private.",
+          24.06,
+          24.4
+        ],
+        [
+          "It",
+          24.68,
+          25.0
+        ],
+        [
+          "runs",
+          25.0,
+          25.18
+        ],
+        [
+          "on",
+          25.18,
+          25.34
+        ],
+        [
+          "your",
+          25.34,
+          25.44
+        ],
+        [
+          "computer,",
+          25.44,
+          25.84
+        ],
+        [
+          "and",
+          25.92,
+          26.2
+        ],
+        [
+          "nothing",
+          26.2,
+          26.56
+        ],
+        [
+          "is",
+          26.56,
+          26.72
+        ],
+        [
+          "uploaded.",
+          26.72,
+          26.98
         ]
       ],
-      "from": 4.5,
-      "to": 18.3
+      "from": 10.299999999999999,
+      "to": 23.4
     }
   ],
   "audio": {
     "voice": {
       "file": "assets/bpm-detector-voice.wav",
-      "text": "This song is a hundred and twenty-eight BPM. I found that in two seconds. Drop any song into the free BPM finder. It finds the tempo and every beat, right in your browser. Nothing is uploaded. Export the beat grid to Final Cut, Premiere or DaVinci, and cut on the beat. Life2Film dot com, slash tools. Free.",
+      "text": "Cutting a video to a song? Counting beats by hand, or paying for a plugin? Drop the song in. A hundred and twenty-eight BPM, and every beat, free. Drop any song into the BPM finder. It finds the tempo and every beat. Take the beats to Premiere, Resolve or Final Cut as markers. Now every cut lands on a beat. Free and private. It runs on your computer, and nothing is uploaded.",
       "at": 0.0,
       "lang": "en"
     },
@@ -401,27 +582,37 @@
       },
       {
         "sound": "synth:whoosh",
-        "at": 4.25,
+        "at": 4.95,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 7.65,
+        "at": 10.049999999999999,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 13.15,
+        "at": 12.95,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 17.95,
+        "at": 15.749999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 20.049999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 23.049999999999997,
         "gain": 0.3
       },
       {
         "sound": "synth:pop",
-        "at": 18.85,
+        "at": 23.95,
         "gain": 0.5
       }
     ]
@@ -436,7 +627,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "a09fe6656bacca54315176c8ed0c5ed0"
+      "film": "d52e38b26143f7c9a23cfb4e83124a04"
     },
     "voice": null,
     "safe_zone": null,
