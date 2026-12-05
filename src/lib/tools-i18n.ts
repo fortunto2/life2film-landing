@@ -35,6 +35,10 @@ export interface ToolChrome {
   dragHint: string;
   download: string;
   otherTools: string;
+  /** Heading of the related-tools cards under a tool. */
+  similar: string;
+  /** The link to the hub beside it; {n} is the number of tools. */
+  allToolsN: string;
   privacyNote: string;
   questions: string;
   buildIntoProject: string;
@@ -83,6 +87,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'or drag it here',
     download: 'Download',
     otherTools: 'The other tools',
+    similar: 'Tools like this',
+    allToolsN: 'All {n} tools →',
     privacyNote:
       'Your file is read and re-encoded by your own browser. No request carries it anywhere — this page has no upload endpoint to send it to.',
     questions: 'Questions',
@@ -128,6 +134,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'o arrástralo aquí',
     download: 'Descargar',
     otherTools: 'Las demás herramientas',
+    similar: 'Herramientas parecidas',
+    allToolsN: 'Las {n} herramientas →',
     privacyNote:
       'Tu navegador lee y recodifica el archivo. Ninguna petición lo envía a ninguna parte: esta página no tiene servidor al que subirlo.',
     questions: 'Preguntas',
@@ -161,6 +169,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'ou arraste-o para aqui',
     download: 'Descarregar',
     otherTools: 'As outras ferramentas',
+    similar: 'Ferramentas parecidas',
+    allToolsN: 'Todas as {n} ferramentas →',
     privacyNote:
       'O seu navegador lê e recodifica o ficheiro. Nenhum pedido o envia para lado nenhum — esta página não tem servidor para onde o enviar.',
     questions: 'Perguntas',
@@ -194,6 +204,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'atau seret ke sini',
     download: 'Unduh',
     otherTools: 'Alat lainnya',
+    similar: 'Alat serupa',
+    allToolsN: 'Semua {n} alat →',
     privacyNote:
       'Peramban Anda yang membaca dan mengodekan ulang berkas. Tidak ada permintaan yang mengirimnya ke mana pun — halaman ini tidak punya server tujuan unggah.',
     questions: 'Pertanyaan',
@@ -227,6 +239,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'أو اسحبه إلى هنا',
     download: 'تنزيل',
     otherTools: 'الأدوات الأخرى',
+    similar: 'أدوات مشابهة',
+    allToolsN: 'كل الأدوات ({n}) ←',
     privacyNote:
       'متصفحك هو الذي يقرأ الملف ويعيد ترميزه. لا يُرسَل في أي طلب إلى أي مكان — فهذه الصفحة لا تملك خادمًا يُرفع إليه.',
     questions: 'أسئلة',
@@ -260,6 +274,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'или перетащите сюда',
     download: 'Скачать',
     otherTools: 'Другие инструменты',
+    similar: 'Похожие инструменты',
+    allToolsN: 'Все инструменты ({n}) →',
     privacyNote:
       'Файл читает и перекодирует ваш собственный браузер. Ни один запрос никуда его не отправляет — у этой страницы просто нет сервера, куда его загружать.',
     questions: 'Вопросы',
@@ -305,6 +321,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     dragHint: 'ya da buraya sürükleyin',
     download: 'İndir',
     otherTools: 'Diğer araçlar',
+    similar: 'Benzer araçlar',
+    allToolsN: 'Tüm araçlar ({n}) →',
     privacyNote:
       'Dosyayı sizin tarayıcınız okur ve yeniden kodlar. Hiçbir istek onu bir yere göndermez — bu sayfanın yükleme yapacağı bir sunucu yok.',
     questions: 'Sorular',

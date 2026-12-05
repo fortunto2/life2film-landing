@@ -16,6 +16,8 @@ import { TOOL_VIDEOS, videoFiles, isoDuration } from '../lib/tool-videos';
 // tool rules, CutSection `input[type=text]` and SceneDetector `.fps select`, lose every shared declaration).
 // With them at positions 3-4 a tool component could have at most 2 imports before the order flipped.
 import AgentBlock from './AgentBlock.astro';
+import FaqList from 'superduper-site-kit/astro/Faq.astro';
+import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
 import AgentUse from './AgentUse.astro';
 
 interface Props {
@@ -72,6 +74,21 @@ const others = TOOLS.filter((other) => other.slug !== slug).map((other) => ({
 }));
 
 const related = relatedForTool(slug, lang);
+/*
+ * Up to six tools of this tool's group, starting after it and wrapping round, so each page links a
+ * different six and every tool in a group gets inbound links from its neighbours.
+ */
+const group = TOOLS.filter((t) => t.group === base.group);
+const at = group.findIndex((t) => t.slug === slug);
+const similar = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 6).map((t) => {
+  const o = others.find((x) => x.slug === t.slug)!;
+  return { href: toolPath(lang, t.slug), name: o.name, blurb: o.blurb };
+});
+/** The article's own links (a guide, the frames tool...) and the one further reading, as cards. */
+const reading = [
+  ...(lang === 'en' && base.reading ? [{ href: base.reading.href, name: base.reading.title, blurb: base.reading.note }] : []),
+  ...(related?.links ?? []).map((l) => ({ href: l.href, name: l.text })),
+];
 const howTo = lang === 'en' ? HOWTO[slug] : undefined;
 // The tool's demo film (English voice): English pages only, below the tool and the offers.
 const film = lang === 'en' ? TOOL_VIDEOS[slug] : undefined;
@@ -314,7 +331,7 @@ const jsonLd = {
       </section>
     )}
 
-    <section>
+    <section class="tool-foot">
       <div class="wrap prose">
         <slot name="prose" />
 
@@ -333,54 +350,22 @@ const jsonLd = {
           </>
         )}
 
-        <h2>{chrome.questions}</h2>
-        {tool.faq.map(({ q, a }) => (
-          <>
-            <h3 class="q">{q}</h3>
-            <p>{a}</p>
-          </>
-        ))}
+        {/* The order every tool page shares (superduper-site-kit DESIGN.md, "The tool page"): the
+            article and how-to above stay open; questions folded; one folded agent block; up to six
+            tools of the same group as cards. Every tool is still linked from every page, by the
+            header's Tools menu (Base.astro), not by a list of all of them here. */}
+        <FaqList heading={chrome.questions} items={tool.faq} class="block-gap" />
 
-        <AgentUse slug={slug} name={base.name} lang={lang} />
+        <AgentUse slug={slug} name={base.name} lang={lang}>
+          {base.code && base.prompt && base.agentJob && (
+            <AgentBlock job={base.agentJob} code={base.code} prompt={base.prompt} lang={lang} />
+          )}
+        </AgentUse>
 
-        {lang === 'en' && base.reading && (
-          <>
-            <h2>Further reading</h2>
-            <ul class="related">
-              <li>
-                <a href={base.reading.href}>{base.reading.title}</a> — {base.reading.note}
-              </li>
-            </ul>
-          </>
-        )}
+        <LinkCards heading={chrome.similar} items={similar} class="block-gap"
+          all={{ href: localePath(lang, '/tools/'), label: chrome.allToolsN.replace('{n}', String(TOOLS.length)) }} />
 
-        {related && (
-          <>
-            <h2>{related.heading}</h2>
-            <ul class="related">
-              {related.links.map((link) => (
-                <li><a href={link.href}>{link.text}</a></li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        <h2>{chrome.otherTools}</h2>
-        <ul class="related">
-          {others.map((other) => (
-            <li>
-              <a href={toolPath(lang, other.slug)}>{other.name}</a> — {other.blurb}
-            </li>
-          ))}
-        </ul>
-
-        {/*
-          Rendered here rather than wired into each page: the registry knows which tools have a
-          snippet, so all seven get one instead of the two that happened to import the component.
-        */}
-        {base.code && base.prompt && base.agentJob && (
-          <AgentBlock job={base.agentJob} code={base.code} prompt={base.prompt} lang={lang} />
-        )}
+        <LinkCards heading={related?.heading ?? 'Further reading'} items={reading} class="block-gap" />
       </div>
     </section>
   </main>
@@ -503,6 +488,12 @@ const jsonLd = {
     .prose h2, .tool-head > .wrap > h2 { margin: 48px 0 16px; text-wrap: balance; }
     .prose p:not([class]), .tool-head > .wrap > p:not([class]) { margin: 0 0 16px; color: var(--color-fg-soft); max-width: 72ch; }
     .prose .q { margin: 28px 0 8px; font-size: var(--text-base); }
+    .block-gap { margin-top: 48px; }
+    /* The blocks under the tool take the tool's column (text inside them keeps its 72ch), and follow
+       it without a second section's 84px of air on top of the tool's own 40px. */
+    .tool-foot { padding-top: 0; }
+    .tool-foot > .wrap.prose { max-width: none; }
+    .prose .faq h2, .prose .link-cards h2 { margin: 0 0 16px; }
     .howto { padding-left: 22px; }
     .howto li { margin-bottom: 10px; }
 
