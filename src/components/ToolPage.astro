@@ -4,7 +4,7 @@ import { toolManifestPath } from 'superduper-tools/pwa';
 import Base from '../layouts/Base.astro';
 import { TOOL, TOOLS } from '../lib/tools';
 import { TRANSLATIONS, toolName, localesFor, toolPath } from '../lib/tools/index';
-import { CHROME, asTranslation } from '../lib/tools-i18n';
+import { CHROME, PHONE_LINK, asTranslation } from '../lib/tools-i18n';
 import { localePath, type Lang } from '../i18n';
 import { relatedForTool } from '../lib/related';
 import { HOWTO } from '../lib/tool-howto';
@@ -16,6 +16,8 @@ import { TOOL_VIDEOS, videoFiles, isoDuration } from '../lib/tool-videos';
 // tool rules, CutSection `input[type=text]` and SceneDetector `.fps select`, lose every shared declaration).
 // With them at positions 3-4 a tool component could have at most 2 imports before the order flipped.
 import AgentBlock from './AgentBlock.astro';
+import FaqList from 'superduper-site-kit/astro/Faq.astro';
+import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
 import AgentUse from './AgentUse.astro';
 
 interface Props {
@@ -51,6 +53,7 @@ const path = localePath(lang, `/tools/${slug}/`);
 // The waitlist card (Android, Windows, Linux): «Saved.» first, then the line with the platform's name
 // filled in by the script below.
 const [emailSaved, emailLine] = savedSplit(chrome.emailAfter);
+const phoneLink = PHONE_LINK[lang] ?? PHONE_LINK.en;
 const [emailBefore, emailAfterPlatform = ''] = emailLine.split('{platform}');
 
 /** Only the locales that actually have this page — never claim a translation that does not exist. */
@@ -72,6 +75,21 @@ const others = TOOLS.filter((other) => other.slug !== slug).map((other) => ({
 }));
 
 const related = relatedForTool(slug, lang);
+/*
+ * Up to six tools of this tool's group, starting after it and wrapping round, so each page links a
+ * different six and every tool in a group gets inbound links from its neighbours.
+ */
+const group = TOOLS.filter((t) => t.group === base.group);
+const at = group.findIndex((t) => t.slug === slug);
+const similar = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 6).map((t) => {
+  const o = others.find((x) => x.slug === t.slug)!;
+  return { href: toolPath(lang, t.slug), name: o.name, blurb: o.blurb };
+});
+/** The article's own links (a guide, the frames tool...) and the one further reading, as cards. */
+const reading = [
+  ...(lang === 'en' && base.reading ? [{ href: base.reading.href, name: base.reading.title, blurb: base.reading.note }] : []),
+  ...(related?.links ?? []).map((l) => ({ href: l.href, name: l.text })),
+];
 const howTo = lang === 'en' ? HOWTO[slug] : undefined;
 // The tool's demo film (English voice): English pages only, below the tool and the offers.
 const film = lang === 'en' ? TOOL_VIDEOS[slug] : undefined;
@@ -150,11 +168,27 @@ const jsonLd = {
             <a class="ghost primary" href={STUDIO_DMG}
                data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}-result`}>{chrome.studioCta}</a>
           </div>
+          {/* On a computer, under the QR: one email with the App Store link to open on the iPhone
+              (POST /api/phone-link; without JavaScript it posts and comes back). Analytics gets
+              `email_captured` with kind phone-link, never the address. «On Android?» swaps in the waitlist. */}
+          <form class="offer email-offer phone-link" data-offer="qr" method="post" action="/api/phone-link"
+                data-placement={`tool-${slug}-result`} data-kind="phone-link" data-done={phoneLink.done} data-fail={phoneLink.fail} hidden>
+            <span>{phoneLink.lead}<small class="muted">{phoneLink.note}</small></span>
+            <span class="email-row">
+              <input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-label="Email" />
+              <button class="ghost primary" type="submit">{phoneLink.cta}</button>
+            </span>
+            <input type="hidden" name="tool" value={slug} />
+            <input type="hidden" name="lang" value={lang} />
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <small class="email-msg" role="status" aria-live="polite"></small>
+            <button class="to-android" type="button" data-switch="email">{phoneLink.android}</button>
+          </form>
           {/* Android, Windows, Linux: no app to open yet, so a waitlist form (POST /api/waitlist; without
               JavaScript it posts and comes back). The address goes to the waitlist only: analytics gets
               `email_captured` with the placement and the device, never the address. */}
           <form class="offer email-offer" data-offer="email" method="post" action="/api/waitlist"
-                data-placement={`tool-${slug}-result`} data-done={chrome.emailDone} data-fail={chrome.emailFail} hidden>
+                data-placement={`tool-${slug}-result`} data-kind="waitlist" data-done={chrome.emailDone} data-fail={chrome.emailFail} hidden>
             <img src="/img/app-icon.png" alt="" width="48" height="48" />
             <span><span class="when-saved">{emailSaved} </span>{emailBefore}<b data-platform>Android</b>{emailAfterPlatform}<small class="muted">{chrome.emailNote}</small></span>
             <span class="email-row">
@@ -255,19 +289,24 @@ const jsonLd = {
           import { deviceOf } from '../lib/waitlist';
 
           // The card after a result, one offer per device: the App Store on an iPhone or iPad, the QR on a
-          // Mac (Studio is the card at the bottom), and where no app exists yet (Android, Windows, Linux)
-          // the waitlist form. 85% of the people saving a result were on those three (CF, 7 days to 4 Dec 2026).
+          // computer (Studio is the card at the bottom on a Mac) with «email me the link» under it, and the
+          // waitlist on Android. 85% of the people saving a result were on Android, Windows or Linux (CF, 7 days
+          // to 4 Dec 2026); until 6 Dec 2026 Windows and Linux got the Studio waitlist here instead.
           const card = document.getElementById('appAfter');
           if (card) {
             const device = deviceOf(navigator.userAgent, navigator.maxTouchPoints);
-            const show = device === 'ios' ? 'phone' : device === 'mac' ? 'qr' : 'email';
-            card.querySelectorAll<HTMLElement>('[data-offer]').forEach((n) => { n.hidden = n.dataset.offer !== show; });
-            const form = card.querySelector<HTMLFormElement>('form[data-offer="email"]');
-            if (form && show === 'email') {
-              const name = device === 'android' ? 'Android' : device === 'windows' ? 'Windows' : /CrOS/.test(navigator.userAgent) ? 'ChromeOS' : 'Linux';
-              const label = form.querySelector('[data-platform]');
-              if (label) label.textContent = name;
-              (form.elements.namedItem('platform') as HTMLInputElement).value = device;
+            // A computer (Mac, Windows, Linux) gets the QR plus «email me the link»; Android the waitlist.
+            const showOnly = (show: string) =>
+              card.querySelectorAll<HTMLElement>('[data-offer]').forEach((n) => { n.hidden = n.dataset.offer !== show; });
+            showOnly(device === 'ios' ? 'phone' : device === 'android' ? 'email' : 'qr');
+            const waitlist = card.querySelector<HTMLFormElement>('form[data-offer="email"]');
+            if (waitlist) {
+              const label = waitlist.querySelector('[data-platform]');
+              if (label) label.textContent = 'Android';
+              (waitlist.elements.namedItem('platform') as HTMLInputElement).value = 'android';
+            }
+            card.querySelector('[data-switch="email"]')?.addEventListener('click', () => showOnly('email'));
+            card.querySelectorAll<HTMLFormElement>('form.email-offer').forEach((form) => {
               form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const msg = form.querySelector<HTMLElement>('.email-msg');
@@ -284,13 +323,13 @@ const jsonLd = {
                   if (msg) msg.textContent = form.dataset.done ?? '';
                   input?.setAttribute('readonly', '');
                   form.dataset.sent = '1';
-                  track('email_captured', { placement: form.dataset.placement ?? '', device });
+                  track('email_captured', { placement: form.dataset.placement ?? '', device, kind: form.dataset.kind ?? '' });
                 } catch {
                   if (msg) msg.textContent = form.dataset.fail ?? '';
                   if (button) button.disabled = false;
                 }
               });
-            }
+            });
           }
         </script>
       </div>
@@ -314,7 +353,7 @@ const jsonLd = {
       </section>
     )}
 
-    <section>
+    <section class="tool-foot">
       <div class="wrap prose">
         <slot name="prose" />
 
@@ -333,54 +372,22 @@ const jsonLd = {
           </>
         )}
 
-        <h2>{chrome.questions}</h2>
-        {tool.faq.map(({ q, a }) => (
-          <>
-            <h3 class="q">{q}</h3>
-            <p>{a}</p>
-          </>
-        ))}
+        {/* The order every tool page shares (superduper-site-kit DESIGN.md, "The tool page"): the
+            article and how-to above stay open; questions folded; one folded agent block; up to six
+            tools of the same group as cards. Every tool is still linked from every page, by the
+            header's Tools menu (Base.astro), not by a list of all of them here. */}
+        <FaqList heading={chrome.questions} items={tool.faq} class="block-gap" />
 
-        <AgentUse slug={slug} name={base.name} lang={lang} />
+        <AgentUse slug={slug} name={base.name} lang={lang}>
+          {base.code && base.prompt && base.agentJob && (
+            <AgentBlock job={base.agentJob} code={base.code} prompt={base.prompt} lang={lang} />
+          )}
+        </AgentUse>
 
-        {lang === 'en' && base.reading && (
-          <>
-            <h2>Further reading</h2>
-            <ul class="related">
-              <li>
-                <a href={base.reading.href}>{base.reading.title}</a> — {base.reading.note}
-              </li>
-            </ul>
-          </>
-        )}
+        <LinkCards heading={chrome.similar} items={similar} class="block-gap"
+          all={{ href: localePath(lang, '/tools/'), label: chrome.allToolsN.replace('{n}', String(TOOLS.length)) }} />
 
-        {related && (
-          <>
-            <h2>{related.heading}</h2>
-            <ul class="related">
-              {related.links.map((link) => (
-                <li><a href={link.href}>{link.text}</a></li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        <h2>{chrome.otherTools}</h2>
-        <ul class="related">
-          {others.map((other) => (
-            <li>
-              <a href={toolPath(lang, other.slug)}>{other.name}</a> — {other.blurb}
-            </li>
-          ))}
-        </ul>
-
-        {/*
-          Rendered here rather than wired into each page: the registry knows which tools have a
-          snippet, so all seven get one instead of the two that happened to import the component.
-        */}
-        {base.code && base.prompt && base.agentJob && (
-          <AgentBlock job={base.agentJob} code={base.code} prompt={base.prompt} lang={lang} />
-        )}
+        <LinkCards heading={related?.heading ?? 'Further reading'} items={reading} class="block-gap" />
       </div>
     </section>
   </main>
@@ -497,12 +504,24 @@ const jsonLd = {
     .email-offer .email-msg:empty { display: none; }
     .email-offer[data-sent] .email-row button { display: none; }
     .email-offer .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    /* Under the QR: no icon of its own, so it reads as the QR card's second half. */
+    .phone-link { margin-top: 8px; }
+    .phone-link .to-android {
+      flex: 1 1 100%; text-align: start; padding: 0; border: 0; background: none; cursor: pointer;
+      font: inherit; font-size: var(--text-sm); color: var(--color-muted, inherit); text-decoration: underline;
+    }
     /* The article under a tool: a section starts a step apart from what is above it, paragraphs breathe. */
     /* A tool component that puts its article in slot="prose" from inside slot="tool" lands in the
        tool head (Astro does not forward a nested slot; 7 tools do it), so the article style covers both. */
     .prose h2, .tool-head > .wrap > h2 { margin: 48px 0 16px; text-wrap: balance; }
     .prose p:not([class]), .tool-head > .wrap > p:not([class]) { margin: 0 0 16px; color: var(--color-fg-soft); max-width: 72ch; }
     .prose .q { margin: 28px 0 8px; font-size: var(--text-base); }
+    .block-gap { margin-top: 48px; }
+    /* The blocks under the tool take the tool's column (text inside them keeps its 72ch), and follow
+       it without a second section's 84px of air on top of the tool's own 40px. */
+    .tool-foot { padding-top: 0; }
+    .tool-foot > .wrap.prose { max-width: none; }
+    .prose .faq h2, .prose .link-cards h2 { margin: 0 0 16px; }
     .howto { padding-left: 22px; }
     .howto li { margin-bottom: 10px; }
 
