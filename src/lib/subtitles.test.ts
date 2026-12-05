@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cueAt, parseCues, wrap } from './subtitles';
+import { captionPx, cueAt, parseCues, wrap } from './subtitles';
 
 const SRT = `1
 00:00:01,000 --> 00:00:02,500
@@ -63,5 +63,13 @@ describe('wrap', () => {
   });
   it('never loses a word longer than the width', () => {
     expect(wrap('supercalifragilistic', 5, measure)).toEqual(['supercalifragilistic']);
+  });
+});
+
+describe('captionPx', () => {
+  it('draws short-video captions big: 11% of the short side (79 px on 720p), above large', () => {
+    expect(captionPx(1280, 720, 'xl')).toBe(79);
+    expect(captionPx(1280, 720, 'l')).toBe(58);
+    expect(captionPx(720, 1280, 'xl')).toBeGreaterThan(captionPx(720, 1280, 'l'));
   });
 });

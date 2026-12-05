@@ -56,6 +56,11 @@ export function cueAt(cues: Cue[], t: number): Cue | null {
 }
 
 /** Break a cue into lines no wider than `max`, keeping the cue's own line breaks. */
+/** Text height in pixels for a frame: a share of its short side. */
+export function captionPx(width: number, height: number, size: BurnOptions['size']): number {
+  return Math.round(Math.min(width, height) * { s: 0.045, m: 0.06, l: 0.08, xl: 0.11 }[size]);
+}
+
 export function wrap(text: string, max: number, measure: (s: string) => number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
@@ -70,7 +75,8 @@ export function wrap(text: string, max: number, measure: (s: string) => number):
 }
 
 export interface BurnOptions {
-  size: 's' | 'm' | 'l';
+  /** xl: the short-video look (TikTok captions), a few words big in the middle. */
+  size: 's' | 'm' | 'l' | 'xl';
   position: 'bottom' | 'top' | 'middle';
   /** Font weight; 600 by default, 800 for the bold short-caption look. */
   weight?: number;
@@ -96,7 +102,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
-  const px = Math.round(Math.min(width, height) * { s: 0.045, m: 0.06, l: 0.08 }[o.size]);
+  const px = captionPx(width, height, o.size);
   ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
