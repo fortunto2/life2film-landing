@@ -334,7 +334,10 @@ def size_of(p: Path) -> str:
 # silent (Rustam, 6 Dec: «звуковые результаты надо чтоб слышно было… в это время можно молчать»)
 HEAR = {"video-volume-booster", "remove-background-noise", "normalize-audio", "change-key", "sped-up-slowed-reverb",
         "remove-audio-from-video", "remove-silence-from-video", "add-music-to-video", "audio-joiner"}
-HEAR_EACH = {"remove-silence-from-video": 4.0, "audio-joiner": 3.0}
+HEAR_EACH = {"remove-silence-from-video": 4.0, "audio-joiner": 3.0, "remove-background-noise": 2.8}
+# where the difference lives: noise is masked by speech and plain in a pause (talk.mp4: line 1 ends
+# at 3.4 s, line 2 starts at 5.0 s)
+HEAR_FROM = {"remove-background-noise": 2.0}
 
 
 def has_audio(path: Path) -> bool:
@@ -350,7 +353,7 @@ def heard(slug: str, row: list, sh: dict | None) -> dict | None:
     after = sh["after"] if sh.get("kind") == "audio" else f"{FIX}/out/{slug}.bin"
     if not has_audio(VIDEO / before):
         before = f"{FIX}/silence.wav"
-    return {"before": before, "after": after, "each": HEAR_EACH.get(slug, 2.4)}
+    return {"before": before, "after": after, "each": HEAR_EACH.get(slug, 2.4), "from": HEAR_FROM.get(slug, 0.0)}
 
 
 def labelled(slug: str, sh: dict | None) -> dict | None:
