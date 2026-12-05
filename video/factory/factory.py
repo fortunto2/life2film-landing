@@ -128,6 +128,31 @@ def build(slug: str) -> tuple[bool, str]:
     return r.returncode == 0, f"{time.time() - t0:.0f}s {tail[0][:160] if r.returncode else ''}"
 
 
+def queue() -> dict:
+    """The running batch, for the review page: which films are rebuilt, which one now, which wait.
+    `queue.json` is written by `draft`; done and failed come from its log, `[k/N] slug: ok|FAILED`."""
+    q = load(FACTORY / "queue.json", None)
+    if not q:
+        return {}
+    done, secs = {}, []
+    log = FACTORY / "logs" / "batch.log"
+    for line in (log.read_text().splitlines() if log.exists() else []):
+        m = re.match(r"\[\d+/\d+\] ([\w-]+): (ok|FAILED) (\d+)s", line)
+        if m:
+            done[m.group(1)] = m.group(2)
+            secs.append(int(m.group(3)))
+    try:
+        os.kill(q["pid"], 0)
+        alive = True
+    except OSError:
+        alive = False
+    left = [s for s in q["slugs"] if s not in done]
+    avg = sum(secs) / len(secs) if secs else 60
+    return {"started": q["started"], "total": len(q["slugs"]), "done": len(q["slugs"]) - len(left), "alive": alive,
+            "now": left[0] if alive and left else None, "waiting": left[1:] if alive else [],
+            "eta_min": round(avg * len(left) / 60) if alive else 0, "failed": [k for k, v in done.items() if v == "FAILED"]}
+
+
 def status() -> dict:
     reviews = load(FACTORY / "reviews.json", {})
     reg = load(FACTORY / "films.json", {})
@@ -161,11 +186,14 @@ def status() -> dict:
             "placements": reg.get(slug, {}).get("placements", []),
         }
     (FACTORY / "films.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    return out
+    q = queue()
+    for slug, v in out.items():
+        v["queue"] = "now" if slug == q.get("now") else (q["waiting"].index(slug) + 1) if slug in q.get("waiting", []) else None
+    return {"films": out, "queue": q}
 
 
 def cmd_status() -> None:
-    s = status()
+    s = status()["films"]
     counts: dict = {}
     for slug, v in s.items():
         counts[v["state"]] = counts.get(v["state"], 0) + 1
@@ -177,6 +205,7 @@ def cmd_draft(slugs: list[str]) -> None:
     rows = load(FACTORY / "drafts.json", {})
     photos()
     todo = slugs or [s for s in tools() if s in rows and not (VIDEO / "briefs" / f"{s}.json").exists()]
+    (FACTORY / "queue.json").write_text(json.dumps({"pid": os.getpid(), "started": time.strftime("%Y-%m-%d %H:%M"), "slugs": todo}) + "\n")
     for k, slug in enumerate(todo, 1):
         brief = load(VIDEO / "briefs" / f"{slug}.json", None)
         if brief and not brief.get("draft"):

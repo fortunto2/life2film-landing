@@ -27,6 +27,12 @@
   button.v { flex:1; padding:9px; border-radius:10px; border:1px solid var(--line); background:#05052a; color:var(--ink); font-weight:600; cursor:pointer; }
   button.v.yes.on { background:var(--yes); color:#00110a; } button.v.no.on { background:var(--no); color:#200008; }
   details { color:var(--mute); font-size:13px; } summary { cursor:pointer; }
+  .prog { width:100%; display:flex; align-items:center; gap:12px; font-size:13px; color:var(--mute); }
+  .prog .track { flex:1; max-width:480px; height:8px; border-radius:8px; background:var(--line); overflow:hidden; }
+  .prog .track i { display:block; height:100%; background:var(--grad); }
+  .wrapv { position:relative; }
+  .q { position:absolute; left:10px; top:10px; z-index:1; font-size:13px; font-weight:600; padding:5px 11px; border-radius:999px; background:rgba(0,0,35,.85); border:1px solid var(--line); }
+  .q.now { border-color:#FFB700; color:#FFB700; }
   .saved { color:var(--yes); font-size:12px; min-height:16px; }
 </style>
 </head>
@@ -35,16 +41,22 @@
   <h1>Ролики инструментов</h1>
   <span id="filters"></span>
   <span class="hint">Сохраняется пока печатаешь, в <code>video/factory/reviews.json</code>; зелёное «сохранено на сервере» = записано. Клавиши: J/K следующий/предыдущий, Y да, N нет.</span>
+  <div class="prog" id="prog"></div>
 </header>
 <main id="grid"></main>
 <script>
 const STATES = { all: 'все', draft: 'черновики', final: 'готовые', approved: 'да', rejected: 'нет', failed: 'не собрались', building: 'собираются', none: 'нет ролика', manual: 'вручную' };
-let films = {}, filter = localStorage.getItem('filter') || 'all';
+let queue = {}, films = {}, filter = localStorage.getItem('filter') || 'all';
 const pending = {};  // slug -> body not yet confirmed by the server
 const el = (t, a = {}, ...c) => { const e = document.createElement(t); Object.assign(e, a); c.forEach(x => e.append(x)); return e; };
 
 async function load() {
-  films = await (await fetch('/films.json')).json();
+  const st = await (await fetch('/films.json')).json();
+  films = st.films; queue = st.queue || {};
+  const pg = document.getElementById('prog'); pg.textContent = '';
+  if (queue.alive) pg.append(`Пересборка: ${queue.done} из ${queue.total}`, el('span', { className: 'track' }, el('i', { style: `width:${100 * queue.done / queue.total}%` })),
+    `сейчас ${queue.now || '—'}, осталось ~${queue.eta_min} мин${queue.failed.length ? ', не собрались: ' + queue.failed.join(', ') : ''}`);
+  else if (queue.total) pg.append(`Пересборка закончена: ${queue.done} из ${queue.total}${queue.failed.length ? ', не собрались: ' + queue.failed.join(', ') : ''}`);
   const n = s => Object.values(films).filter(f => s === 'all' || f.state === s).length;
   const fl = document.getElementById('filters'); fl.textContent = '';
   for (const [k, label] of Object.entries(STATES)) {
@@ -90,6 +102,8 @@ function render() {
     const local = JSON.parse(localStorage.getItem('rv:' + slug) || 'null');  // text the server never confirmed
     if (local) f.review = { ...f.review, verdict: local.verdict, comment: local.comment };
     const verdict = f.review.verdict || '';
+    const q = f.queue === 'now' ? el('div', { className: 'q now', textContent: 'собирается сейчас…' })
+            : f.queue ? el('div', { className: 'q', textContent: `старая версия · в очереди ${f.queue}-й` }) : null;
     const card = el('section', { className: 'card ' + verdict, tabIndex: 0 });
     card.dataset.slug = slug;
     const note = el('div', { className: 'saved' });
@@ -109,7 +123,7 @@ function render() {
       el('div', { textContent: yt.title || '—' }), el('div', { textContent: yt.description || '' }),
       el('div', { textContent: f.placements.length ? f.placements.map(p => `${p.channel}: ${p.url || p.status}`).join(', ') : 'нигде не опубликован' }),
       el('div', { textContent: f.on_site ? 'на сайте: есть' : 'на сайте: нет' }));
-    card.append(media, el('div', { className: 'body' },
+    card.append(q ? el('div', { className: 'wrapv' }, q, media) : media, el('div', { className: 'body' },
       el('div', { className: 'row' }, el('span', { className: 'name' }, el('a', { href: f.url, target: '_blank', textContent: f.name })), el('span', { className: 'st', textContent: STATES[f.state] || f.state })),
       fmts, el('div', { className: 'row' }, yes, no), ta, note, meta));
     g.append(card);
@@ -126,6 +140,10 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ' && i >= 0) { e.preventDefault(); const v = cards[i].querySelector('video'); v && (v.paused ? v.play() : v.pause()); }
 });
 load();
+setInterval(async () => {
+  if (!queue.alive || document.activeElement?.tagName === 'TEXTAREA' || [...document.querySelectorAll('video')].some(v => !v.paused)) return;
+  const y = scrollY; await load(); scrollTo(0, y);
+}, 30000);
 </script>
 </body>
 </html>
