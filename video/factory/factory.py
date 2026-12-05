@@ -79,7 +79,8 @@ def photos() -> None:
 
 
 def write_draft(slug: str, row: list) -> None:
-    problem, problem_line, value, unit, kicker, verb, said, kind = row
+    problem, problem_line, value, unit, kicker, verb, said, kind, *rest = row
+    scene = rest[0] if rest else None
     t = names().get(slug, {})
     name = t.get("name", slug.replace("-", " ").title())
     url = f"https://life2film.com/tools/{slug}/"
@@ -89,10 +90,10 @@ def write_draft(slug: str, row: list) -> None:
         "voice": "lib:voices/draft-samantha",
         "formats": ["9:16"],
         "fixtures": [],
-        "problem": {"text": problem, "line": problem_line, "icon": "clock"},
+        "problem": {"text": problem, "line": problem_line, "icon": "clock", **({"scene": scene} if scene else {})},
         "hook": {"text": kicker, "value": value, "unit": unit, "line": f"{kicker}. Free, right in your browser."},
         "steps": [
-            {"line": f"{DROP_TEXT[kind]} into the {name.lower()}.", "text": DROP_TEXT[kind], "icon": "drop", "from": "drop", "to": "run"},
+            {"line": f"{DROP_TEXT[kind]} in. It never leaves your computer.", "text": DROP_TEXT[kind], "icon": "drop", "from": "drop", "to": "run"},
             {"line": said, "text": verb, "icon": "spark", "from": "run", "to": "end"},
         ],
         "end": {"line": "Free and private. It runs on your computer, and nothing is uploaded.", "text": "Free · private · nothing uploaded"},

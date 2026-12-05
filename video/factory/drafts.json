@@ -1,5 +1,5 @@
 {
- "_doc": "Draft briefs for the tool films, one row per tool: [problem (on screen, <=6 words), problem said, hook value, hook unit, hook kicker, the step verb (on screen), the step said, input]. input: video | clips | audio | image | speech | none. factory.py turns a row into briefs/<slug>.json + products/<slug>.json when the tool has no hand-written brief yet.",
+ "_doc": "Draft briefs for the tool films, one row per tool: [problem (on screen, <=6 words), problem said, hook value, hook unit, hook kicker, the step verb (on screen), the step said, input]. [8] the problem drawn: {kind, label?, file?, size?} (Studio slides/pain.rs). input: video | clips | audio | image | speech | none. factory.py turns a row into briefs/<slug>.json + products/<slug>.json when the tool has no hand-written brief yet.",
  "add-border-to-video": [
   "Your video gets cropped?",
   "Instagram keeps cropping your video?",
@@ -8,7 +8,10 @@
   "Whole picture, any shape",
   "Add a border",
   "Pick a colour and the frame keeps the whole picture.",
-  "video"
+  "video",
+  {
+   "kind": "feed-crop"
+  }
  ],
  "add-logo-to-video": [
   "Your logo, by hand?",
@@ -18,7 +21,11 @@
   "Your logo, in a corner",
   "Place your logo",
   "Drop the logo, pick the corner and the size.",
-  "video"
+  "video",
+  {
+   "kind": "by-hand",
+   "label": "Your logo, by hand, again"
+  }
  ],
  "add-music-to-video": [
   "Silent video, no editor?",
@@ -28,7 +35,11 @@
   "Music under your video",
   "Add the song",
   "Drop a song. It is trimmed and faded out for you.",
-  "video"
+  "video",
+  {
+   "kind": "muted",
+   "label": "No music"
+  }
  ],
  "add-text-to-video": [
   "Nobody watches with sound?",
@@ -38,7 +49,10 @@
   "A caption, readable anywhere",
   "Type your caption",
   "Type it, pick top or bottom, and it stays readable.",
-  "video"
+  "video",
+  {
+   "kind": "muted"
+  }
  ],
  "audio-converter": [
   "Wrong audio format again?",
@@ -48,7 +62,13 @@
   "Any audio, any format",
   "Pick the format",
   "Pick MP3, WAV or OGG and the bitrate.",
-  "audio"
+  "audio",
+  {
+   "kind": "format",
+   "file": "song.m4a",
+   "size": "7.8 MB",
+   "label": "The app wants MP3"
+  }
  ],
  "audio-cutter": [
   "Need ten seconds of a song?",
@@ -58,7 +78,12 @@
   "Just the part you need",
   "Cut the piece",
   "Pick the start and the length, with a soft fade.",
-  "audio"
+  "audio",
+  {
+   "kind": "long",
+   "size": "3:42",
+   "label": "You need ten seconds"
+  }
  ],
  "audio-joiner": [
   "Three recordings, one file?",
@@ -68,7 +93,11 @@
   "Joined, in your order",
   "Join them",
   "Set the order, add a crossfade, save one file.",
-  "audio"
+  "audio",
+  {
+   "kind": "many",
+   "label": "3 recordings"
+  }
  ],
  "audio-to-video": [
   "YouTube won't take MP3?",
@@ -78,7 +107,13 @@
   "Your sound, as a video",
   "Make the video",
   "Your sound, a cover and bars that move with it.",
-  "audio"
+  "audio",
+  {
+   "kind": "format",
+   "file": "track.mp3",
+   "size": "6.1 MB",
+   "label": "Video only"
+  }
  ],
  "auto-subtitles": [
   "Typing subtitles by hand?",
@@ -88,7 +123,11 @@
   "Subtitles from speech",
   "It listens",
   "Whisper writes every word, right in your browser.",
-  "speech"
+  "speech",
+  {
+   "kind": "by-hand",
+   "label": "Typing every word"
+  }
  ],
  "blur-background-video": [
   "Horizontal video, vertical feed?",
@@ -98,7 +137,10 @@
   "Vertical, nothing cut",
   "Fill with blur",
   "The blurred copy fills the frame, nothing is cut off.",
-  "video"
+  "video",
+  {
+   "kind": "letterbox"
+  }
  ],
  "boomerang-video": [
   "Boring clip?",
@@ -108,7 +150,11 @@
   "Forward, back, again",
   "Make the loop",
   "Forward, backward, again, in one click.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "Over in a second"
+  }
  ],
  "burn-subtitles": [
   "Subtitles vanish on upload?",
@@ -118,7 +164,11 @@
   "Captions burned in",
   "Burn them in",
   "Drop the video and the subtitle file.",
-  "video"
+  "video",
+  {
+   "kind": "muted",
+   "label": "Subtitles gone"
+  }
  ],
  "change-key": [
   "Song too high to sing?",
@@ -128,7 +178,11 @@
   "Same tempo, new key",
   "Shift the key",
   "Move it up or down, the tempo stays.",
-  "audio"
+  "audio",
+  {
+   "kind": "uneven",
+   "label": "Too high to sing"
+  }
  ],
  "crop-video": [
   "Landscape video for Reels?",
@@ -138,7 +192,10 @@
   "Cropped for the feed",
   "Pick the frame",
   "Drag the frame to what matters.",
-  "video"
+  "video",
+  {
+   "kind": "letterbox"
+  }
  ],
  "cut-part-of-video": [
   "One bad moment ruins it?",
@@ -148,7 +205,12 @@
   "Gone, the rest joins up",
   "Cut it out",
   "Mark the part, and the rest joins up.",
-  "video"
+  "video",
+  {
+   "kind": "long",
+   "size": "4:20",
+   "label": "One bad moment"
+  }
  ],
  "fade-video": [
   "Abrupt start, abrupt end?",
@@ -158,7 +220,10 @@
   "In from black, out to black",
   "Add the fades",
   "Picture and sound fade together.",
-  "video"
+  "video",
+  {
+   "kind": "abrupt"
+  }
  ],
  "key-finder": [
   "Which key is this song?",
@@ -168,7 +233,11 @@
   "Key and Camelot code",
   "Drop the song",
   "It hears the key and gives the Camelot code.",
-  "audio"
+  "audio",
+  {
+   "kind": "by-hand",
+   "label": "Guessing by ear"
+  }
  ],
  "loop-video": [
   "Clip too short?",
@@ -178,7 +247,11 @@
   "Looped, sound included",
   "Set the loops",
   "Two to ten times, in one file.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "Too short"
+  }
  ],
  "merge-videos": [
   "Five clips, one video?",
@@ -188,7 +261,11 @@
   "Joined, in your order",
   "Set the order",
   "Drag them in order and join.",
-  "clips"
+  "clips",
+  {
+   "kind": "many",
+   "label": "5 clips"
+  }
  ],
  "normalize-audio": [
   "Too quiet, then too loud?",
@@ -198,7 +275,10 @@
   "One even loudness",
   "Level it",
   "To the loudness the platforms use.",
-  "audio"
+  "audio",
+  {
+   "kind": "uneven"
+  }
  ],
  "photos-to-video": [
   "Photos nobody scrolls through?",
@@ -208,7 +288,11 @@
   "Photos to a film",
   "Add a song",
   "A slow zoom on every photo, cut to your song.",
-  "image"
+  "image",
+  {
+   "kind": "many",
+   "label": "Photos nobody opens"
+  }
  ],
  "remove-audio-from-video": [
   "Embarrassing background noise?",
@@ -218,7 +302,11 @@
   "Muted, picture untouched",
   "Drop the sound",
   "The picture is copied as it is.",
-  "video"
+  "video",
+  {
+   "kind": "noise",
+   "label": "Don't want that heard"
+  }
  ],
  "remove-background-noise": [
   "Fan hum in every take?",
@@ -228,7 +316,10 @@
   "Speech, without the hum",
   "Clean it",
   "Hum, wind and room noise, gone.",
-  "speech"
+  "speech",
+  {
+   "kind": "noise"
+  }
  ],
  "remove-silence-from-video": [
   "Pauses kill your video?",
@@ -238,7 +329,12 @@
   "Every pause, cut",
   "Cut the silence",
   "Picture and sound cut together.",
-  "speech"
+  "speech",
+  {
+   "kind": "long",
+   "size": "18:40",
+   "label": "Pauses everywhere"
+  }
  ],
  "remove-video-background": [
   "No green screen?",
@@ -248,7 +344,11 @@
   "You, on any background",
   "Pick a background",
   "Blur, a colour, green or a picture.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "No green screen"
+  }
  ],
  "resize-video": [
   "File too big to send?",
@@ -258,7 +358,12 @@
   "Smaller, same shape",
   "Pick the size",
   "4K to 1080p, 1080p to 720p.",
-  "video"
+  "video",
+  {
+   "kind": "too-big",
+   "file": "clip-4k.mp4",
+   "size": "4.1 GB"
+  }
  ],
  "reverse-video": [
   "Want it backwards?",
@@ -268,7 +373,11 @@
   "Backwards, in one click",
   "Reverse it",
   "With the sound reversed too, or not.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "Play it backwards?"
+  }
  ],
  "rotate-video": [
   "Filmed it sideways?",
@@ -278,7 +387,10 @@
   "Upright, no re-encode",
   "Turn it",
   "Rotate or mirror, nothing is re-encoded.",
-  "video"
+  "video",
+  {
+   "kind": "sideways"
+  }
  ],
  "sped-up-slowed-reverb": [
   "Want the sped up version?",
@@ -288,7 +400,11 @@
   "Sped up, or slowed and reverb",
   "Pick the speed",
   "Sped up, or slowed with reverb.",
-  "audio"
+  "audio",
+  {
+   "kind": "by-hand",
+   "label": "Hours in an editor"
+  }
  ],
  "split-screen-video": [
   "Two videos, one frame?",
@@ -298,7 +414,11 @@
   "Side by side, in sync",
   "Pick the layout",
   "Side by side or one above the other.",
-  "clips"
+  "clips",
+  {
+   "kind": "many",
+   "label": "2 videos, 2 posts"
+  }
  ],
  "tiktok-captions": [
   "Captions like the big creators?",
@@ -308,7 +428,10 @@
   "Bold words, as you speak",
   "It listens",
   "A few words at a time, right in the middle.",
-  "speech"
+  "speech",
+  {
+   "kind": "muted"
+  }
  ],
  "video-collage": [
   "Four clips, one post?",
@@ -318,7 +441,11 @@
   "One frame, four clips",
   "Pick the grid",
   "Two to four videos, playing together.",
-  "clips"
+  "clips",
+  {
+   "kind": "many",
+   "label": "4 clips, 4 posts"
+  }
  ],
  "video-compressor": [
   "Too big to send?",
@@ -328,7 +455,10 @@
   "Smaller, and you see the cost",
   "Compress it",
   "No size limit, because there is no server.",
-  "video"
+  "video",
+  {
+   "kind": "too-big"
+  }
  ],
  "video-converter": [
   "MOV won't play?",
@@ -338,7 +468,13 @@
   "Any video, any format",
   "Pick the format",
   "MP4, WebM or MOV, either way.",
-  "video"
+  "video",
+  {
+   "kind": "format",
+   "file": "clip.mov",
+   "size": "212 MB",
+   "label": "Won't play"
+  }
  ],
  "video-editor": [
   "Editors are too heavy?",
@@ -348,7 +484,11 @@
   "An editor in your browser",
   "Trim and arrange",
   "Clips on a timeline, music, export.",
-  "clips"
+  "clips",
+  {
+   "kind": "by-hand",
+   "label": "A heavy editor"
+  }
  ],
  "video-filters": [
   "Too dark to watch?",
@@ -358,7 +498,10 @@
   "Brighter, warmer, any look",
   "Pick a filter",
   "With a live preview.",
-  "video"
+  "video",
+  {
+   "kind": "dark"
+  }
  ],
  "video-info": [
   "What's in this file?",
@@ -368,7 +511,13 @@
   "Every detail of a file",
   "Drop the file",
   "Codec, bitrate, frame rate, in a second.",
-  "video"
+  "video",
+  {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "96 MB",
+   "label": "Upload failed"
+  }
  ],
  "video-progress-bar": [
   "People leave too early?",
@@ -378,7 +527,11 @@
   "A bar that keeps them watching",
   "Add the bar",
   "It fills as the video plays.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "Swiped away"
+  }
  ],
  "video-speed": [
   "Too slow to keep up?",
@@ -388,7 +541,12 @@
   "Faster, or slower",
   "Pick the speed",
   "From a quarter to eight times.",
-  "video"
+  "video",
+  {
+   "kind": "long",
+   "size": "12:05",
+   "label": "It drags"
+  }
  ],
  "video-splitter": [
   "Long video, many Shorts?",
@@ -398,7 +556,12 @@
   "Split on the shot changes",
   "Drop the video",
   "It splits where the shots change.",
-  "video"
+  "video",
+  {
+   "kind": "long",
+   "size": "42:10",
+   "label": "One long video"
+  }
  ],
  "video-to-frames": [
   "Need a still from a video?",
@@ -408,7 +571,11 @@
   "Every frame you want",
   "Pick the rate",
   "One a second, or ten, all in one zip.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "Need a still"
+  }
  ],
  "video-to-gif": [
   "Need it as a GIF?",
@@ -418,7 +585,13 @@
   "A GIF from any clip",
   "Pick the moment",
   "Start, length, frame rate, width.",
-  "video"
+  "video",
+  {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "38 MB",
+   "label": "The chat wants a GIF"
+  }
  ],
  "video-to-mp3": [
   "Just the sound?",
@@ -428,7 +601,11 @@
   "The sound, as MP3",
   "Pick the format",
   "MP3, WAV or OGG.",
-  "video"
+  "video",
+  {
+   "kind": "plain",
+   "label": "Just the sound"
+  }
  ],
  "video-trimmer": [
   "Too long?",
@@ -438,7 +615,12 @@
   "Just the part you want",
   "Drag the handles",
   "Preview it, save it, sound in sync.",
-  "video"
+  "video",
+  {
+   "kind": "long",
+   "size": "6:30",
+   "label": "Too long"
+  }
  ],
  "video-volume-booster": [
   "Can't hear a thing?",
@@ -448,6 +630,9 @@
   "Louder, no crackle",
   "Boost it",
   "Louder without crackle, picture untouched.",
-  "video"
+  "video",
+  {
+   "kind": "quiet"
+  }
  ]
 }
