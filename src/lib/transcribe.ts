@@ -10,7 +10,7 @@
 import type * as Transformers from '@huggingface/transformers';
 import { decodeAnyAudio } from './audio-io';
 
-const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+import { TRANSFORMERS_URL } from './cdn-pins';
 
 export interface Chunk {
   start: number;
