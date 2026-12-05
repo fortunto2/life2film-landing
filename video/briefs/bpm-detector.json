@@ -2,21 +2,124 @@
  "url": "https://life2film.com/tools/bpm-detector/",
  "voice": "lib:voices/cartesia-molly",
  "fixtures": [],
- "hook": {"text": "This song is", "value": "128", "unit": "BPM", "pulse": 128, "beat0": 0,
-          "line": "This song is a hundred and twenty-eight BPM. I found that in two seconds."},
+ "hook": {
+  "text": "This song is",
+  "value": "128",
+  "unit": "BPM",
+  "pulse": 128,
+  "beat0": 0,
+  "line": "This one is a hundred and twenty-eight BPM. Found in two seconds."
+ },
  "steps": [
-  {"line": "Drop any song into the free BPM finder.", "text": "Drop any song", "icon": "music", "from": 1.2, "to": "result"},
-  {"line": "It finds the tempo and every beat, right in your browser. Nothing is uploaded.", "text": "It finds every beat", "from": "result", "to": "export",
-   "motif": {"kind": "pulse", "bpm": 128, "beat0": 0, "label": "128"}},
-  {"line": "Export the beat grid to Final Cut, Premiere or DaVinci, and cut on the beat.", "text": "Cut on the beat", "mark": {"glyph": {"icon": "cut"}}, "from": "export", "to": "end",
-   "motif": {"kind": "segments", "n": 8, "from": 0.5, "step": 0.23}}
+  {
+   "line": "Drop any song into the BPM finder.",
+   "text": "Drop any song",
+   "icon": "music",
+   "from": 1.2,
+   "to": "result"
+  },
+  {
+   "line": "It finds the tempo and every beat.",
+   "text": "It finds every beat",
+   "icon": "beat",
+   "from": "result",
+   "to": "export",
+   "motif": {
+    "kind": "pulse",
+    "bpm": 128,
+    "beat0": 0,
+    "label": "128"
+   },
+   "zoom": [
+    {
+     "t": 0.3,
+     "x": 0.5,
+     "y": 0.55,
+     "scale": 1.12,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "line": "Take the beats to Premiere, Resolve or Final Cut as markers.",
+   "text": "Beats as markers",
+   "icon": "export",
+   "from": "export",
+   "to": "end",
+   "min": 3.0,
+   "chips": [
+    {
+     "label": "",
+     "items": [
+      "Premiere",
+      "DaVinci Resolve",
+      "Final Cut"
+     ],
+     "on": ""
+    },
+    {
+     "label": "",
+     "items": [
+      "FCPXML",
+      "EDL",
+      "OTIO",
+      "CSV"
+     ],
+     "on": "FCPXML"
+    }
+   ],
+   "zoom": [
+    {
+     "t": 0.2,
+     "x": 0.5,
+     "y": 0.7,
+     "scale": 1.12,
+     "dur": 0.7
+    }
+   ]
+  }
  ],
- "end": {"line": "Life2Film dot com, slash tools. Free.", "text": "Free · in your browser · nothing uploaded"},
- "music": {"file": "lib:music/beat-128.m4a", "gain": 0.12},
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
  "youtube": {
   "title": "BPM Finder: find the BPM of any song in seconds (free, online)",
   "description": "Find the tempo of any song: drop an MP3, WAV or M4A into the free BPM finder and it counts every beat in your browser. Nothing is uploaded. Then export the beat grid as markers for Final Cut Pro, Premiere Pro or DaVinci Resolve and cut your video on the beat.",
-  "tags": ["bpm finder", "find bpm of a song", "song bpm", "tempo finder", "bpm detector", "beat markers", "cut on the beat", "final cut pro", "premiere pro", "davinci resolve"],
-  "links": [{"label": "Life2Film for iPhone (your videos turned into films)", "url": "https://apps.apple.com/app/id6761656888?pt=128499174&ct=yt-{slug}&mt=8"}]
+  "tags": [
+   "bpm finder",
+   "find bpm of a song",
+   "song bpm",
+   "tempo finder",
+   "bpm detector",
+   "beat markers",
+   "cut on the beat",
+   "final cut pro",
+   "premiere pro",
+   "davinci resolve"
+  ],
+  "links": [
+   {
+    "label": "Life2Film for iPhone (your videos turned into films)",
+    "url": "https://apps.apple.com/app/id6761656888?pt=128499174&ct=yt-{slug}&mt=8"
+   }
+  ]
+ },
+ "problem": {
+  "text": "Guessing the tempo by ear?",
+  "line": "Still guessing the tempo by ear?",
+  "icon": "clock",
+  "audio": "assets/fixtures/party-track.m4a",
+  "from": 4.0
+ },
+ "result": {
+  "text": "Cut on every beat",
+  "line": "Now every cut lands on a beat.",
+  "asset": "assets/fixtures/montage-out.mp4",
+  "from": 5.0
  }
 }
