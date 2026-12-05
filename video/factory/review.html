@@ -75,12 +75,17 @@ async function save(slug, verdict, comment, note) {
 }
 addEventListener('beforeunload', () => { for (const b of Object.values(pending)) navigator.sendBeacon('/review', new Blob([b], { type: 'application/json' })); });
 
+// a film loads when its card comes near the screen: Chrome opens 6 connections to one host, and
+// 40 films asked at once left most cards blank
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; seen.unobserve(e.target); } }), { rootMargin: '600px' });
+const lazy = (v, src) => { v.dataset.src = src; seen.observe(v); return v; };
+
 function render() {
   const g = document.getElementById('grid'); g.textContent = '';
   for (const [slug, f] of Object.entries(films)) {
     if (filter !== 'all' && f.state !== filter) continue;
     const main = f.films['9:16'] || Object.values(f.films)[0];
-    const media = main ? el('video', { src: '/file?p=' + encodeURIComponent(main.file), controls: true, preload: 'metadata', playsInline: true })
+    const media = main ? lazy(el('video', { controls: true, preload: 'metadata', playsInline: true }), '/file?p=' + encodeURIComponent(main.file) + '&v=' + encodeURIComponent(main.at))
                        : el('div', { className: 'none', textContent: STATES[f.state] || f.state });
     const local = JSON.parse(localStorage.getItem('rv:' + slug) || 'null');  // text the server never confirmed
     if (local) f.review = { ...f.review, verdict: local.verdict, comment: local.comment };
@@ -98,7 +103,7 @@ function render() {
     const set = v => { card.dataset.v = v; card.className = 'card ' + v; yes.classList.toggle('on', v === 'yes'); no.classList.toggle('on', v === 'no'); save(slug, v, ta.value, note); };
     yes.onclick = () => set('yes'); no.onclick = () => set('no');
     card.set = set;
-    const fmts = el('span', { className: 'fmts' }, ...Object.entries(f.films).map(([k, v]) => el('a', { href: '/file?p=' + encodeURIComponent(v.file), target: '_blank', textContent: `${k} · ${v.mb} MB` })));
+    const fmts = el('span', { className: 'fmts' }, ...Object.entries(f.films).map(([k, v]) => el('a', { href: '/file?p=' + encodeURIComponent(v.file), target: '_blank', textContent: `${k} · ${v.mb} MB · собран ${v.at.slice(11)}` })));
     const yt = f.youtube || {};
     const meta = el('details', {}, el('summary', { textContent: 'для публикации' }),
       el('div', { textContent: yt.title || '—' }), el('div', { textContent: yt.description || '' }),

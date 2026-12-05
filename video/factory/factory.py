@@ -230,18 +230,23 @@ class Review(BaseHTTPRequestHandler):
             if rng and rng.startswith("bytes="):
                 a, _, b = rng[6:].partition("-")
                 start = int(a or 0)
-                end = int(b) if b else size - 1
+                # a slice at a time: a page of 45 films must not pull 45 whole files at once
+                end = min(int(b) if b else size - 1, start + 2_000_000, size - 1)
             with open(f, "rb") as fh:
                 fh.seek(start)
                 body = fh.read(end - start + 1)
             self.send_response(206 if rng else 200)
             self.send_header("Content-Type", mimetypes.guess_type(f.name)[0] or "application/octet-stream")
             self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Cache-Control", "no-cache")
             self.send_header("Content-Length", str(len(body)))
             if rng:
                 self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
             self.end_headers()
-            self.wfile.write(body)
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # the browser moved on to another range
             return
         self.send(404, b"not found", "text/plain")
 
