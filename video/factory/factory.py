@@ -43,7 +43,7 @@ INPUTS = {
 # a tool whose point needs its own input
 INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
-             "video-filters": [f"{FIX}/clips/alina-dark.mp4"]}
+             "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"]}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
 EXTRA = {
     "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}],
@@ -110,7 +110,7 @@ def photos() -> None:
 
 
 def fps_of(path: str) -> str:
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(VIDEO / path)], capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(VIDEO / path)], capture_output=True, text=True, check=False).stdout.strip()
     n, _, d = r.partition("/")
     return str(round(int(n) / int(d or 1)))
 
@@ -147,7 +147,7 @@ def write_draft(slug: str, row: list) -> None:
         # the tool alone: the page marks its root (data-film="subject"); `.tool` until that is deployed
         {"only": "[data-film=subject], .tool"},
         {"wait": 600, "mark": "drop"},
-        {"files": "#file", "at": "#drop", "set": INPUT_FOR.get(slug, INPUTS[kind])},
+        {"files": "[data-film=subject] input[type=file]", "at": "#drop", "set": INPUT_FOR.get(slug, INPUTS[kind])},
         {"wait": 1000},
         *EXTRA.get(slug, []),
         {"wait": 600, "mark": "run"},
@@ -183,7 +183,7 @@ def proof(slug: str, row: list) -> dict | None:
     raw = VIDEO / FIX / "out" / f"{slug}.bin"
     if not raw.exists() or raw.stat().st_size < 40:
         return None
-    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=format_name:stream=codec_type", "-of", "json", str(raw)], capture_output=True, text=True)
+    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=format_name:stream=codec_type", "-of", "json", str(raw)], capture_output=True, text=True, check=False)
     info = json.loads(pr.stdout or "{}")
     fmt = info.get("format", {}).get("format_name", "")
     kinds = {st.get("codec_type") for st in info.get("streams", [])}
@@ -207,7 +207,7 @@ def proof(slug: str, row: list) -> dict | None:
             return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your film"]}
         if row[7] == "audio":
             return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your sound, as a video"]}
-        dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip().split(",")
+        dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=False).stdout.strip().split(",")
         tall_out = len(dims) == 2 and int(dims[1]) > int(dims[0])
         # a tall result beside its source, not squeezed under it
         return {"kind": "video", "before": src, "after": f"{FIX}/out/{slug}.mp4", "labels": lab, **({"row": True} if tall_out else {})}
@@ -235,7 +235,7 @@ def build(slug: str) -> tuple[bool, str]:
     logs.mkdir(exist_ok=True)
     t0 = time.time()
     with open(logs / f"{slug}.log", "w") as log:
-        r = subprocess.run(["nice", str(STUDIO), "tool-demo", "video", slug], cwd=REPO, stdout=log, stderr=subprocess.STDOUT, timeout=900)
+        r = subprocess.run(["nice", str(STUDIO), "tool-demo", "video", slug], cwd=REPO, stdout=log, stderr=subprocess.STDOUT, timeout=900, check=False)
     tail = (logs / f"{slug}.log").read_text().strip().splitlines()[-1:] or [""]
     return r.returncode == 0, f"{time.time() - t0:.0f}s {tail[0][:160] if r.returncode else ''}"
 
