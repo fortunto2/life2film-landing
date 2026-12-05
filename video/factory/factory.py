@@ -437,6 +437,8 @@ def status() -> dict:
             if f.exists():
                 films[fmt] = {"file": str(f.relative_to(REPO)), "at": time.strftime("%Y-%m-%d %H:%M", time.localtime(f.stat().st_mtime)), "mb": round(f.stat().st_size / 1e6, 1)}
         site = REPO / "public/video/tools" / f"{slug}-16x9.mp4"
+        if not site.exists():
+            site = REPO / "public/video/tools" / f"{slug}-916.mp4"
         rv = reviews.get(slug, {})
         if not brief:
             state = "manual" if slug in MANUAL else "none"
@@ -606,6 +608,45 @@ def cmd_site(slugs: list[str]) -> None:
         shorts[slug] = {"seconds": secs, "uploaded": shorts.get(slug, {}).get("uploaded", time.strftime("%Y-%m-%d"))}
         print(f"{slug}: {secs}s {mp4.stat().st_size // 1024} KB", flush=True)
     listed.write_text(json.dumps(dict(sorted(shorts.items())), indent=1) + "\n")
+    # the registry remembers when and where each film went up: the next session reads the tool's
+    # numbers before and after that date (analytics placement tool-<slug>-short, video_played)
+    reg_p = FACTORY / "films.json"
+    reg = load(reg_p, {})
+    for slug in slugs:
+        if slug in shorts and slug in reg:
+            pl = reg[slug].setdefault("placements", [])
+            if not any(x.get("channel") == "site" for x in pl):
+                pl.append({"channel": "site", "where": f"right column, {reg[slug].get('url', '')}", "analytics": f"tool-{slug}-short",
+                           "at": time.strftime("%Y-%m-%d"), "status": "published"})
+    reg_p.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+
+
+def cmd_youtube(slugs: list[str]) -> None:
+    """Prepare the Shorts for YouTube, publish nothing: a description per film and a queue script of
+    private uploads (yt_upload.py, 5 a day by quota). Which channel is Rustam's call (YT_ACCOUNT)."""
+    out = FACTORY / "youtube"
+    out.mkdir(exist_ok=True)
+    lines = ["#!/usr/bin/env bash", "# Private uploads of the tool Shorts; `publish ID` opens one. 5 a day (quota 10k, upload 1600).",
+             "# YT_ACCOUNT=<channel token name> bash video/factory/youtube-queue.sh [first] [count]", "set -euo pipefail",
+             'cd ~/startups/active/life2film/video-analyzer', 'acct=${YT_ACCOUNT:+--account $YT_ACCOUNT}',
+             'first=${1:-1}; count=${2:-5}; i=0', 'up() { i=$((i+1)); [ "$i" -lt "$first" ] && return 0; [ "$i" -ge $((first+count)) ] && exit 0; uv run scripts/yt_upload.py $acct upload "$@"; }']
+    for slug in slugs:
+        b = load(VIDEO / "briefs" / f"{slug}.json", {})
+        film = VIDEO / "out" / f"{slug}-916.mp4"
+        if not b or not film.exists():
+            continue
+        yt = b.get("youtube", {})
+        title = f"{yt.get('title', slug)} #shorts"[:100]
+        url = f"https://life2film.com/tools/{slug}/"
+        desc = (f"{yt.get('description', '')}\n\nTry it free: {url}\nRuns in your browser: the file never leaves your computer, nothing is uploaded.\n\n"
+                "Edited automatically by Life2Film — AI Video Maker · https://life2film.com\n")
+        (out / f"{slug}.md").write_text(desc)
+        tags = ",".join(yt.get("tags", []) + ["shorts", "life2film"])
+        lines.append(f"up {film} --title {json.dumps(title)} --description-file {out / (slug + '.md')} --tags {json.dumps(tags)} --privacy private --playlist 'Life2Film tools' --no-outro 'ends on its own Life2Film end card'")
+    q = FACTORY / "youtube-queue.sh"
+    q.write_text("\n".join(lines) + "\n")
+    q.chmod(0o755)
+    print(f"{len(lines) - 8} uploads in {q}", flush=True)
 
 
 def cmd_serve(port: int) -> None:
@@ -621,6 +662,8 @@ if __name__ == "__main__":
         cmd_draft(a[1:])
     elif a[0] == "site":
         cmd_site(a[1:])
+    elif a[0] == "youtube":
+        cmd_youtube(a[1:])
     elif a[0] == "serve":
         cmd_serve(int(a[1]) if len(a) > 1 else 4400)
     else:
