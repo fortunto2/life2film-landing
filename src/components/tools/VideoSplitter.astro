@@ -81,41 +81,6 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
           <div class="clips" id="clipGrid"></div>
         </div>
 
-  {lang === 'en' && (
-  <Fragment slot="prose">
-        <h2>Why cut on the shot, not on the clock</h2>
-        <p>
-          A thirty-second rule knows nothing about the video it is cutting. It will end a clip in the
-          middle of a movement and open the next one on the tail of it, and the join is visible to
-          anyone watching, the first second of a clip is the second that decides whether they stay.
-        </p>
-        <p>
-          A shot change is a boundary the footage already contains. Starting there means each clip
-          opens on something new, which is what a person would do by hand. That is the only real
-          difference here, and it is the whole point.
-        </p>
-
-        <h2>What it does not do</h2>
-        <p>
-          It does not read speech, so it cannot find the moment someone says something quotable —
-          tools built around transcription do that, and they do it well. It does not track faces, so
-          the vertical crop takes the centre of the frame and trusts you to look at the previews.
-        </p>
-        <p>
-          What it does have is the picture: where the shots are, and which of them are sharp,
-          well-exposed and worth a viewer's attention. For footage without much talking (travel,
-          action, b-roll, anything shot on a gimbal) that is the information that matters.
-        </p>
-
-        <h2>How it works</h2>
-        <p>
-          The <a href="/tools/scene-detector/">scene detector</a> finds the shot boundaries, the same
-          per-frame scorer that <a href="/">Life2Film</a> uses ranks them, and the clips are grouped
-          so no cut ever lands inside a shot. Encoding uses the browser's own video pipeline, so the
-          output is a normal MP4 with no watermark.
-        </p>
-    </Fragment>
-)}
 {/* Global: the cards are built with innerHTML, so they never get Astro's scoping attribute and
     scoped rules never matched them. Only this tool's CSS loads on its page. */}
 <style is:global>

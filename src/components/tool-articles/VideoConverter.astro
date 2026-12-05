@@ -1,0 +1,31 @@
+---
+/**
+ * The video-converter article, English only. Passed to ToolPage's "prose" slot by the page file: a slot
+ * filled from inside the tool component is not forwarded by Astro and landed in the tool head.
+ */
+---
+<h2>Container and codec are not the same thing</h2>
+<p>
+  An .mp4 is a box. What matters is what is inside it, usually H.264, sometimes HEVC or AV1.
+  Most "this file will not play" problems are about the codec, not the extension, which is why
+  renaming a file never helps and why a .mov from a professional camera can defeat a browser
+  that opens .mov files all day.
+</p>
+<p>
+  This tool reads what is actually inside your file and tells you before converting. When a
+  target is not available in your browser, it says so rather than failing partway through a long
+  encode.
+</p>
+
+<h2>Which format to pick</h2>
+<p>
+  <strong>MP4</strong> unless you have a reason not to: every phone, editor and platform accepts
+  it. <strong>WebM</strong> is smaller at the same quality and ideal for a website, but is not
+  universally accepted by apps. <strong>MOV</strong> is what Apple tools expect.
+  <strong>WAV</strong> discards the picture entirely and leaves clean audio for transcription or
+  an editor.
+</p>
+<p>
+  To shorten a file, use the <a href="/tools/video-trimmer/">trimmer</a>; to make it smaller
+  without changing its length, the <a href="/tools/video-compressor/">compressor</a>.
+</p>

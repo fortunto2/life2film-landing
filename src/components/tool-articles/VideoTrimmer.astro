@@ -1,0 +1,39 @@
+---
+/**
+ * The video-trimmer article, English only. Passed to ToolPage's "prose" slot by the page file: a slot
+ * filled from inside the tool component is not forwarded by Astro and landed in the tool head.
+ */
+---
+<h2>Why the handles, not two boxes</h2>
+<p>
+  Choosing an in-point by typing a number means guessing, checking, and typing again. Dragging a
+  handle while the frame under it updates is the same decision made once. The numbers are still
+  there, you can type into them when you know exactly where the cut goes, but they follow the
+  handles rather than replacing them.
+</p>
+
+<h2>Copy or re-encode</h2>
+<p>
+  Video is not stored as a sequence of independent pictures. It is stored in groups that begin
+  with one complete frame (a keyframe) followed by frames that describe only what changed.
+  That is why a cut is not simply a matter of deleting bytes: everything after the in-point
+  depends on what came before it.
+</p>
+<p>
+  Copying keeps those groups intact and hands them over as they are, which is why nothing is
+  lost and why it is quick. When the in-point lands mid-group, the frames back to the previous
+  keyframe come along for the ride, playback still starts where you asked, but the file
+  carries them. Re-encoding writes only your selection, producing a smaller file at the cost of
+  one generation of compression.
+</p>
+<p>
+  Either way it runs through the browser's own video pipeline, hardware-accelerated where the
+  machine allows. No server is involved at any point: the page has no upload endpoint, and you
+  can confirm it by watching the network tab or by disconnecting once the page has loaded.
+</p>
+<p>
+  Trimming is the first thing most footage needs. When a video needs cutting into several pieces
+  instead of one, the <a href="/tools/video-splitter/">splitter</a> does that at the shot
+  changes; to make a file smaller without changing its length, use
+  the <a href="/tools/video-compressor/">compressor</a>.
+</p>

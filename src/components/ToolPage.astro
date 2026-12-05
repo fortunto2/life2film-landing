@@ -555,10 +555,10 @@ const jsonLd = {
       font: inherit; color: inherit; text-decoration: underline;
     }
     /* The article under a tool: a section starts a step apart from what is above it, paragraphs breathe. */
-    /* A tool component that puts its article in slot="prose" from inside slot="tool" lands in the
-       tool head (Astro does not forward a nested slot; 7 tools do it), so the article style covers both. */
-    .prose h2, .tool-head > .wrap > h2 { margin: 48px 0 16px; text-wrap: balance; }
-    .prose p:not([class]), .tool-head > .wrap > p:not([class]) { margin: 0 0 16px; color: var(--color-fg-soft); max-width: 72ch; }
+    /* An article reaches the "prose" slot from the page file only (src/components/tool-articles/):
+       Astro does not forward a slot filled from inside the tool component. */
+    .prose h2 { margin: 48px 0 16px; text-wrap: balance; }
+    .prose p:not([class]) { margin: 0 0 16px; color: var(--color-fg-soft); max-width: 72ch; }
     .prose .q { margin: 28px 0 8px; font-size: var(--text-base); }
     .block-gap { margin-top: 48px; }
     /* The blocks under the tool take the tool's column (text inside them keeps its 72ch), and follow

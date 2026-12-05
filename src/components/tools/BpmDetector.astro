@@ -107,36 +107,6 @@ const res = RESULT[lang];
           </div>
         </div>
 
-  {lang === 'en' && (
-  <Fragment slot="prose">
-        <h2>What it measures</h2>
-        <p>
-          Tempo detection starts by finding <em>onsets</em> — the moments when energy rises sharply
-          across the spectrum, which is what a drum hit, a plucked string or a syllable looks like to
-          a machine. Those moments form a jagged curve over time. A steady pulse shows up as a
-          repeating pattern in that curve, and the strongest period is the tempo.
-        </p>
-        <p>
-          Knowing the tempo is not the same as knowing where the beats fall, so a second pass places
-          a grid: it searches for the sequence of beat positions that both lands on strong onsets and
-          stays evenly spaced, trading one against the other. That is why the beats returned here sit
-          on the music rather than on a metronome started at zero.
-        </p>
-
-        <h2>Why it runs in your browser</h2>
-        <p>
-          Every comparable tool asks you to upload the track first. That is a consequence of how they
-          are built, not a requirement of the problem, the analysis is a few million floating-point
-          operations, which a phone does without noticing.
-        </p>
-        <p>
-          This one is the montage engine from <a href="/">Life2Film</a>, compiled to WebAssembly.
-          The same code decides where to cut when the app assembles a video, and it runs on your
-          device there for the same reason it does here: sending someone’s footage to a server to
-          answer a question the device can answer is a cost, not a feature.
-        </p>
-    </Fragment>
-)}
 <style>
 
     .status { margin-top: 16px; font-size: var(--text-sm); color: var(--color-fg-muted); }
