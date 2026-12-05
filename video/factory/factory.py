@@ -42,7 +42,8 @@ INPUTS = {
 }
 # a tool whose point needs its own input
 INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
-             "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"]}
+             "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
+             "video-filters": [f"{FIX}/clips/alina-dark.mp4"]}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
 EXTRA = {
     "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}],
@@ -51,6 +52,10 @@ EXTRA = {
     "audio-joiner": [{"files": "#more", "set": [f"{FIX}/clips/talk.mp4"]}],
     "burn-subtitles": [{"files": "#subs", "set": [f"{FIX}/talk.srt"]}],
     "cut-part-of-video": [{"type": "#from", "text": "4.6"}, {"type": "#to", "text": "9.4"}],
+    "video-progress-bar": [{"select": "#color", "value": "#ff2d55"}, {"wait": 500}],
+    # rule 7, many options shown many: flip through the looks, land on the one the problem asks for
+    "video-filters": [{"click": "[data-preset=vintage]"}, {"wait": 450}, {"click": "[data-preset=bw]"}, {"wait": 450},
+                      {"click": "[data-preset=warm]"}, {"wait": 450}, {"click": "[data-preset=brighten]"}, {"wait": 700}],
 }
 DROP_TEXT = {"video": "Drop a video", "speech": "Drop a video", "clips": "Drop your clips", "audio": "Drop a song", "image": "Drop your photos"}
 
@@ -104,9 +109,21 @@ def photos() -> None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(VIDEO / FIX / f"clips/{clip}.mp4"), "-frames:v", "1", "-q:v", "2", str(out / f"p{k}.jpg")], check=True)
 
 
+def fps_of(path: str) -> str:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(VIDEO / path)], capture_output=True, text=True).stdout.strip()
+    n, _, d = r.partition("/")
+    return str(round(int(n) / int(d or 1)))
+
+
+# a number the film states must be the one the tool shows for our fixture, never a hopeful one
+# (video-info said "60 fps" over a 30 fps file)
+MEASURED = {"video-info": lambda: fps_of(INPUTS["video"][0])}
+
+
 def write_draft(slug: str, row: list) -> None:
     problem, problem_line, value, unit, kicker, verb, said, kind, *rest = row
     scene = rest[0] if rest else None
+    value = MEASURED.get(slug, lambda: value)()
     t = names().get(slug, {})
     name = t.get("name", slug.replace("-", " ").title())
     url = f"https://life2film.com/tools/{slug}/"
@@ -184,7 +201,10 @@ def proof(slug: str, row: list) -> dict | None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", "12", "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", str(out)], check=True)
         ext_out = "GIF" if fmt == "gif" else "MP4"
         lab = [ext_in, ext_out] if ext_in != ext_out and fmt == "gif" else ["Before", "After"]
-        # a sound made into a video has no picture before: the after alone
+        # a sound made into a video has no picture before, an editor's export looks like its input:
+        # the after alone
+        if slug == "video-editor":
+            return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your film"]}
         if row[7] == "audio":
             return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your sound, as a video"]}
         dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip().split(",")
