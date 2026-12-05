@@ -77,7 +77,15 @@ the base for every channel: the title and description adapt per channel, and a t
 (`utm_source=<channel>&utm_campaign=<slug>`) is added. They are written into the placement when it
 is prepared.
 
+## Rustam's rule after the first drafts (5 Dec 2026)
+
+Every film: **the problem, drawn so you recognise it** (a scene, not an icon) → our solution (the
+tool) → the arguments → the end. Example: add-border opens on a phone feed where the video is
+cropped. Engine: the `problem` slide gets `scene` kinds built from our fixtures, one per draft row.
+
 ## Tasks
+
+- [ ] Problem scenes in Studio (cropped-in-feed, file-too-big, sideways, too-quiet, noisy, silent-feed, by-hand timeline…), a `scene` column in drafts.json, re-render the drafts
 
 - [x] Engine: one skeleton for every format (layout.rs), GPU encode, 4:5 and 1:1
 - [x] Factory: drafts.json (45 tools), factory.py status / draft / serve, review page
