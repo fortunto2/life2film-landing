@@ -52,7 +52,8 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
              # it takes two: a third drop replaced the first, and "before" showed a clip not in the result
              "split-screen-video": [f"{FIX}/clips/clip3.mp4", f"{FIX}/clips/clip4.mp4"],
              # its heading says four clips: three left a black quarter
-             "video-collage": [f"{FIX}/clips/clip{i}.mp4" for i in (1, 3, 4, 5)]}
+             # alina, not clip1: clip1 cuts to another person at 3.83 s (rule 12)
+             "video-collage": [f"{FIX}/clips/{c}.mp4" for c in ("alina", "clip3", "clip4", "clip5")]}
 # video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
