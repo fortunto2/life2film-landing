@@ -740,12 +740,12 @@ export const ELSEWHERE: Record<Lang, { name: string; note: string }> = {
 };
 
 /**
- * Under the QR on a computer, after a result: one email with the App Store link to open on the iPhone
+ * Beside the QR on a computer, after a result: one email with the App Store link to open on the iPhone
  * (POST /api/phone-link). `android` switches the card to the Android waitlist for people without an iPhone.
  */
 export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string; done: string; fail: string; android: string }> = {
   en: {
-    lead: 'No phone at hand? We can email you the link.',
+    lead: 'Point your phone camera at the code, or get the link by email:',
     cta: 'Email me the link',
     note: 'One email with the App Store link, nothing else.',
     done: 'Sent. Open it on your iPhone.',
@@ -753,7 +753,7 @@ export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string;
     android: 'On Android? Get notified when it comes out',
   },
   ru: {
-    lead: 'Телефона нет под рукой? Пришлём ссылку на почту.',
+    lead: 'Наведите камеру телефона на код или получите ссылку на почту:',
     cta: 'Прислать ссылку',
     note: 'Одно письмо со ссылкой в App Store, больше ничего.',
     done: 'Отправили. Откройте письмо на iPhone.',
@@ -761,7 +761,7 @@ export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string;
     android: 'У вас Android? Напишем, когда выйдет',
   },
   es: {
-    lead: '¿No tienes el teléfono a mano? Te enviamos el enlace por email.',
+    lead: 'Apunta la cámara del teléfono al código o recibe el enlace por email:',
     cta: 'Enviarme el enlace',
     note: 'Un solo email con el enlace al App Store, nada más.',
     done: 'Enviado. Ábrelo en tu iPhone.',
@@ -769,7 +769,7 @@ export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string;
     android: '¿Usas Android? Te avisamos cuando salga',
   },
   pt: {
-    lead: 'Sem o celular por perto? Enviamos o link por e-mail.',
+    lead: 'Aponte a câmera do celular para o código ou receba o link por e-mail:',
     cta: 'Enviar o link',
     note: 'Um único e-mail com o link da App Store, nada mais.',
     done: 'Enviado. Abra no seu iPhone.',
@@ -777,7 +777,7 @@ export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string;
     android: 'Usa Android? Avisamos quando sair',
   },
   id: {
-    lead: 'Ponsel tidak di dekat Anda? Kami kirim tautannya lewat email.',
+    lead: 'Arahkan kamera ponsel ke kode, atau terima tautannya lewat email:',
     cta: 'Kirim tautannya',
     note: 'Satu email berisi tautan App Store, tidak lebih.',
     done: 'Terkirim. Buka di iPhone Anda.',
@@ -785,7 +785,7 @@ export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string;
     android: 'Pakai Android? Kami kabari saat rilis',
   },
   tr: {
-    lead: 'Telefon yanınızda değil mi? Bağlantıyı e-postayla gönderelim.',
+    lead: 'Telefon kamerasını koda tutun ya da bağlantıyı e-postayla alın:',
     cta: 'Bağlantıyı gönder',
     note: "App Store bağlantısını içeren tek bir e-posta, başka bir şey değil.",
     done: "Gönderildi. iPhone'unuzda açın.",
@@ -793,7 +793,7 @@ export const PHONE_LINK: Record<Lang, { lead: string; cta: string; note: string;
     android: 'Android mi kullanıyorsunuz? Çıkınca haber verelim',
   },
   ar: {
-    lead: 'الهاتف ليس بقربك؟ نرسل لك الرابط بالبريد.',
+    lead: 'وجّه كاميرا الهاتف إلى الرمز، أو استلم الرابط بالبريد:',
     cta: 'أرسل لي الرابط',
     note: 'رسالة واحدة فيها رابط App Store، لا أكثر.',
     done: 'أُرسلت. افتحها على iPhone.',

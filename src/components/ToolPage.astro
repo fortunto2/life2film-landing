@@ -158,32 +158,30 @@ const jsonLd = {
             <a class="ghost primary" href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}-result&mt=8`}
                target="_blank" rel="noopener" data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-result`}>{chrome.appCta}</a>
           </div>
+          {/* A computer: the QR, and under the same sentence «or get the link by email» (POST /api/phone-link;
+              without JavaScript it posts and comes back). Analytics gets `email_captured` with kind phone-link,
+              never the address. The small line: what the email is, «On Android?» (swaps in the waitlist) and, on
+              a Mac, Studio, so a result gets one card, not a pile of offers. */}
           <div class="offer qr" data-offer="qr" hidden>
             <span class="qr-code" set:html={qrSvg} aria-hidden="true"></span>
-            <span><span class="when-saved">{savedSplit(phoneAfter)[0]} </span>{savedSplit(phoneAfter)[1]} <small class="muted">{chrome.qrNote ?? CHROME.en.qrNote}</small></span>
+            <div class="qr-body">
+              <p class="pitch"><span class="when-saved">{savedSplit(phoneAfter)[0]} </span>{savedSplit(phoneAfter)[1]}</p>
+              <form class="email-offer phone-link" method="post" action="/api/phone-link"
+                    data-placement={`tool-${slug}-result`} data-kind="phone-link" data-done={phoneLink.done} data-fail={phoneLink.fail}>
+                <label class="lead" for={`phone-link-${slug}`}>{phoneLink.lead}</label>
+                <span class="email-row">
+                  <input id={`phone-link-${slug}`} type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="name@example.com" />
+                  <button class="ghost primary" type="submit">{phoneLink.cta}</button>
+                </span>
+                <input type="hidden" name="tool" value={slug} />
+                <input type="hidden" name="lang" value={lang} />
+                <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <small class="email-msg" role="status" aria-live="polite"></small>
+              </form>
+              <small class="muted more">{phoneLink.note} · <button class="to-android" type="button" data-switch="email">{phoneLink.android}</button><span class="mac-only" hidden> · <a href={STUDIO_DMG}
+                 data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}-result`}>{chrome.studioCta}</a></span></small>
+            </div>
           </div>
-          <div class="offer" data-offer="mac" hidden>
-            <img src="/img/studio-icon.png" alt="" width="48" height="48" />
-            <span><span class="when-saved">{savedSplit(chrome.studioAfter)[0]} </span>{savedSplit(chrome.studioAfter)[1]}<small class="muted">{chrome.studioNote}</small></span>
-            <a class="ghost primary" href={STUDIO_DMG}
-               data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}-result`}>{chrome.studioCta}</a>
-          </div>
-          {/* On a computer, under the QR: one email with the App Store link to open on the iPhone
-              (POST /api/phone-link; without JavaScript it posts and comes back). Analytics gets
-              `email_captured` with kind phone-link, never the address. «On Android?» swaps in the waitlist. */}
-          <form class="offer email-offer phone-link" data-offer="qr" method="post" action="/api/phone-link"
-                data-placement={`tool-${slug}-result`} data-kind="phone-link" data-done={phoneLink.done} data-fail={phoneLink.fail} hidden>
-            <span>{phoneLink.lead}<small class="muted">{phoneLink.note}</small></span>
-            <span class="email-row">
-              <input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-label="Email" />
-              <button class="ghost primary" type="submit">{phoneLink.cta}</button>
-            </span>
-            <input type="hidden" name="tool" value={slug} />
-            <input type="hidden" name="lang" value={lang} />
-            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <small class="email-msg" role="status" aria-live="polite"></small>
-            <button class="to-android" type="button" data-switch="email">{phoneLink.android}</button>
-          </form>
           {/* Android, Windows, Linux: no app to open yet, so a waitlist form (POST /api/waitlist; without
               JavaScript it posts and comes back). The address goes to the waitlist only: analytics gets
               `email_captured` with the placement and the device, never the address. */}
@@ -289,7 +287,7 @@ const jsonLd = {
           import { deviceOf } from '../lib/waitlist';
 
           // The card after a result, one offer per device: the App Store on an iPhone or iPad, the QR on a
-          // computer (Studio is the card at the bottom on a Mac) with «email me the link» under it, and the
+          // computer with «email me the link» under it (and a Studio link on a Mac), and the
           // waitlist on Android. 85% of the people saving a result were on Android, Windows or Linux (CF, 7 days
           // to 4 Dec 2026); until 6 Dec 2026 Windows and Linux got the Studio waitlist here instead.
           const card = document.getElementById('appAfter');
@@ -306,6 +304,8 @@ const jsonLd = {
               (waitlist.elements.namedItem('platform') as HTMLInputElement).value = 'android';
             }
             card.querySelector('[data-switch="email"]')?.addEventListener('click', () => showOnly('email'));
+            const studio = card.querySelector<HTMLElement>('.mac-only');
+            if (studio) studio.hidden = device !== 'mac';
             card.querySelectorAll<HTMLFormElement>('form.email-offer').forEach((form) => {
               form.addEventListener('submit', async (e) => {
                 e.preventDefault();
@@ -504,11 +504,19 @@ const jsonLd = {
     .email-offer .email-msg:empty { display: none; }
     .email-offer[data-sent] .email-row button { display: none; }
     .email-offer .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    /* Under the QR: no icon of its own, so it reads as the QR card's second half. */
-    .phone-link { margin-top: 8px; }
-    .phone-link .to-android {
-      flex: 1 1 100%; text-align: start; padding: 0; border: 0; background: none; cursor: pointer;
-      font: inherit; font-size: var(--text-sm); color: var(--color-muted, inherit); text-decoration: underline;
+    /* The QR card: the code, then one column with the pitch, the email form and one small line. */
+    .offer.qr { align-items: flex-start; flex-wrap: nowrap; }
+    .qr-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; text-align: start; }
+    .qr-body .pitch { margin: 0; }
+    .qr-body .lead { display: block; margin-bottom: 6px; font-size: var(--text-sm); color: var(--color-fg-soft); }
+    .qr-body .more { margin: 0; }
+    .qr-body .more a { color: inherit; text-decoration: underline; }
+    @media (max-width: 560px) { .offer.qr { flex-wrap: wrap; } .qr-body { flex-basis: 100%; } }
+    /* The result's card says it all once it shows: the card at the bottom would repeat it. */
+    .app-after:not([hidden]) ~ .app-pitch { display: none; }
+    .to-android {
+      padding: 0; border: 0; background: none; cursor: pointer;
+      font: inherit; color: inherit; text-decoration: underline;
     }
     /* The article under a tool: a section starts a step apart from what is above it, paragraphs breathe. */
     /* A tool component that puts its article in slot="prose" from inside slot="tool" lands in the
