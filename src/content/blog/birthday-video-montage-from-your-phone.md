@@ -2,6 +2,7 @@
 title: "Birthday video montage from the clips on your phone: ideas, structure, and the one-tap version"
 description: "How to turn a day of birthday clips into a two-minute film people actually watch: what to keep, how to order it, where the music goes, and how Life2Film's Happy birthday preset does it in one tap."
 date: 2026-10-17
+source: wiki/birthday-video-montage-from-your-phone.md
 ---
 
 A birthday leaves forty clips on a phone: the cake from three angles, a song nobody finished, a

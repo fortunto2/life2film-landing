@@ -1,6 +1,8 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+// Posts that live on our other sites (rustman.org, superduperai.co), from the wiki export.
+import elsewhere from '../../data/elsewhere.json';
 
 const posts = (await getCollection('blog', ({ data }: CollectionEntry<'blog'>) => !data.draft)).sort(
   (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) =>
@@ -34,6 +36,21 @@ const fmt = (d: Date) =>
             </a>
           ))}
         </div>
+
+        {elsewhere.length > 0 && (
+          <>
+            <h2 class="elsewhere-title">On our other sites</h2>
+            <div class="posts">
+              {elsewhere.map(c => (
+                <a class="post" href={c.url}>
+                  <span class="muted site">{c.site}</span>
+                  <h2>{c.title}</h2>
+                  <p>{c.description}</p>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   </main>
@@ -53,4 +70,6 @@ const fmt = (d: Date) =>
   .post time { font-size: 13px; letter-spacing: 0.02em; }
   .post h2 { margin: 8px 0 8px; font-size: 21px; color: var(--fg); }
   .post p { color: var(--muted); font-size: 15px; }
+  .elsewhere-title { margin-top: 48px; font-size: 22px; }
+  .post .site { font-size: 13px; letter-spacing: 0.02em; }
 </style>

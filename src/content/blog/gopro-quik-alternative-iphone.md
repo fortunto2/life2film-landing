@@ -1,7 +1,8 @@
 ---
 title: "GoPro Quik alternatives for iPhone: what each one actually does"
-description: "Quik makes a decent automatic edit but lives inside a subscription built for GoPro owners. Four alternatives for phone footage, including two already on your iPhone, and what each one gives up."
+description: Quik makes a decent automatic edit but lives inside a subscription built for GoPro owners. Four alternatives for phone footage, including two already on your iPhone, and what each one gives up.
 date: 2026-10-17
+source: wiki/gopro-quik-alternative-iphone.md
 ---
 
 Quik does one thing well: give it clips, get a cut with music. The reason people look for an

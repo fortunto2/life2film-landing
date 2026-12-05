@@ -1,7 +1,8 @@
 ---
 title: "Travel recap video: how to make one from a week of phone clips, with the days in order"
-description: "A trip leaves a hundred clips and the recap never gets made. What a travel recap needs that a party montage does not, how to keep the days readable, and the preset that does it in one tap, with DJI Osmo Pocket import."
+description: A trip leaves a hundred clips and the recap never gets made. What a travel recap needs that a party montage does not, how to keep the days readable, and the preset that does it in one tap, with DJI Osmo Pocket import.
 date: 2026-10-17
+source: wiki/travel-recap-video-app.md
 ---
 
 A week away produces a hundred clips and a promise to edit them on the plane home. The plane home

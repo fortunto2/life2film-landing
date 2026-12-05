@@ -1,7 +1,8 @@
 ---
-title: "Can ChatGPT edit video? Yes, with Codex on your computer"
-description: "ChatGPT in the browser cannot cut your clips. The ChatGPT desktop app in Codex mode can. Here is how to set it up and what to say, step by step."
+title: Can ChatGPT edit video? Yes, with Codex on your computer
+description: ChatGPT in the browser cannot cut your clips. The ChatGPT desktop app in Codex mode can. Here is how to set it up and what to say, step by step.
 date: 2026-11-05
+source: wiki/edit-video-with-chatgpt-codex.md
 ---
 
 The honest answer has two parts. ChatGPT in the browser or on the phone cannot edit video files that sit on your computer. It can write a script, captions and a shot list. The ChatGPT desktop app in Codex mode, and the Codex command line tool, can: they work inside a folder you choose and run programs such as ffmpeg. This page is the ChatGPT part of the [full guide](/guides/edit-video-with-ai-agents/).

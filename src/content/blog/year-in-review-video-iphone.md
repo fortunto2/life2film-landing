@@ -2,6 +2,7 @@
 title: "How to make a year in review video on iPhone: the recap, the chronicle, and the one for Instagram"
 description: "Three shapes of a year recap video and how to make each from the clips already on your phone: a two-minute best-of to music, a ten-minute chronicle in order, and a fifteen-second vertical for Instagram."
 date: 2026-10-17
+source: wiki/year-in-review-video-iphone.md
 ---
 
 **How do you make a year in review video on iPhone?** Pick the year's best clips, put them in order

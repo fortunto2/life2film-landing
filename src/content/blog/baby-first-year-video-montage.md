@@ -1,7 +1,8 @@
 ---
 title: "Baby's first year video montage: how to make one from the clips you already have"
-description: "A first-year video is three hundred clips and no time. How to shape it, which clips to keep, how to keep the dates visible, and how to make it on the phone without uploading a year of your child."
+description: A first-year video is three hundred clips and no time. How to shape it, which clips to keep, how to keep the dates visible, and how to make it on the phone without uploading a year of your child.
 date: 2026-10-17
+source: wiki/baby-first-year-video-montage.md
 ---
 
 The first year produces more video than any other year of a life, and it is filmed by the two most

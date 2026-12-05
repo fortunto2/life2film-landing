@@ -1,7 +1,8 @@
 ---
 title: "Auto beat sync: how CapCut, Filmora and the automatic apps place cuts on the music"
-description: "What auto beat sync actually detects, how to use it in CapCut and Filmora, why the markers still need fixing by hand, and which apps do the whole cut for you."
+description: What auto beat sync actually detects, how to use it in CapCut and Filmora, why the markers still need fixing by hand, and which apps do the whole cut for you.
 date: 2026-10-17
+source: wiki/auto-beat-sync-apps.md
 ---
 
 Every editor now has a button that promises to put your cuts on the beat. They all do roughly the

@@ -1,7 +1,8 @@
 ---
-title: "Where your footage actually goes when you edit on your phone"
-description: "Most video editors upload your clips before they touch them. Here is which ones do it, what it means in practice, and how to tell without reading a privacy policy."
+title: Where your footage actually goes when you edit on your phone
+description: Most video editors upload your clips before they touch them. Here is which ones do it, what it means in practice, and how to tell without reading a privacy policy.
 date: 2026-07-31
+source: wiki/where-your-footage-goes.md
 ---
 
 You film your kid's birthday. You open an editor, pick the clips, ask for a one-minute cut. Somewhere

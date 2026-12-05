@@ -1,7 +1,8 @@
 ---
-title: "The automatic montage tools that came and went"
-description: "Magisto, GoPro Quik, Google Photos and the idea that software should pick your clips for you — what worked, what closed, and why the problem is still open."
+title: The automatic montage tools that came and went
+description: Magisto, GoPro Quik, Google Photos and the idea that software should pick your clips for you — what worked, what closed, and why the problem is still open.
 date: 2026-07-31
+source: wiki/automatic-montage-tools.md
 ---
 
 Around 2011 a handful of companies decided the same thing: people film far more than they will ever

@@ -1,7 +1,8 @@
 ---
-title: "How to make your own Memories video on iPhone, and what Photos will not let you change"
-description: "Where the Memories button went in Photos, how to pick the music and the length, why the song choice depends on an Apple Music subscription, and what to use when you want to direct the cut."
+title: How to make your own Memories video on iPhone, and what Photos will not let you change
+description: Where the Memories button went in Photos, how to pick the music and the length, why the song choice depends on an Apple Music subscription, and what to use when you want to direct the cut.
 date: 2026-10-17
+source: wiki/make-your-own-memories-video-iphone.md
 ---
 
 Photos makes Memories on its own and shows them to you whether you asked or not. Making one on

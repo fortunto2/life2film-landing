@@ -1,7 +1,8 @@
 ---
 title: "What each Life2Film preset does: Just a film, Summary, Reels, Travel, Chronicle, Birthday, New Year, Vlog"
-description: "The Make sheet offers a period and a list of presets. Each one changes the length, the shape, whether music is asked for and what the title says. Here is the whole list, with the numbers."
+description: The Make sheet offers a period and a list of presets. Each one changes the length, the shape, whether music is asked for and what the title says. Here is the whole list, with the numbers.
 date: 2026-10-17
+source: wiki/life2film-presets.md
 ---
 
 When you tap Make in Life2Film you choose a period first (a day, a month, a year, or custom dates)

@@ -1,7 +1,8 @@
 ---
-title: "How to edit video with Claude Code, step by step"
-description: "Install Claude Code, add the video editing skills and cut a film from a folder of clips by chatting. Written for people who never used a terminal."
+title: How to edit video with Claude Code, step by step
+description: Install Claude Code, add the video editing skills and cut a film from a folder of clips by chatting. Written for people who never used a terminal.
 date: 2026-11-05
+source: wiki/edit-video-with-claude-code.md
 ---
 
 Claude Code is an assistant from Anthropic that works inside a folder on your computer. It can read files, run programs like ffmpeg, and write scripts. That is what video editing needs. This page is the Claude Code part of the [full guide](/guides/edit-video-with-ai-agents/).

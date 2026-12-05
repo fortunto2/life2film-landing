@@ -2,6 +2,7 @@
 title: "Edit video with an AI assistant: Claude Code, ChatGPT and Codex"
 description: "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. No upload, no timeline."
 date: 2026-11-05
+source: wiki/edit-video-with-ai-agents.md
 ---
 
 You can edit video by talking to an AI assistant. You drop your clips in a folder and say what film you want. The assistant reads what people say in the clips, picks the shots, cuts to the music and renders an mp4. You watch, say what is wrong, and it fixes it.
