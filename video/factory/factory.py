@@ -158,7 +158,9 @@ def write_draft(slug: str, row: list) -> None:
     brief = {
         "draft": True,
         "url": url,
-        "voice": "lib:voices/cartesia-molly",  # Rustam 6 Dec: «озвучка ужасная», Cartesia for every film
+        # Rustam 6 Dec: «озвучка ужасная», Cartesia for every film. FACTORY_VOICE=lib:voices/draft-samantha
+        # builds with the free voice (captures and proofs checked while the paid lines wait for a human)
+        "voice": os.environ.get("FACTORY_VOICE", "lib:voices/cartesia-molly"),
         "formats": ["9:16"],
         "fixtures": [],
         "problem": {"text": problem, "line": problem_line, "icon": "clock", **({"scene": scene} if scene else {})},
