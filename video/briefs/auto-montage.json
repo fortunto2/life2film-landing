@@ -9,6 +9,11 @@
    "6"
   ]
  ],
+ "problem": {
+  "text": "An hour in an editor to cut clips to a song?",
+  "line": "Cutting clips to a beat by hand takes an hour.",
+  "icon": "clock"
+ },
  "hook": {
   "text": "Five clips and a song",
   "value": "0:15",
@@ -20,7 +25,8 @@
   "stack": [
    "assets/fixtures/clips/clip1.mp4",
    "assets/fixtures/clips/clip3.mp4",
-   "assets/fixtures/clips/clip4.mp4"
+   "assets/fixtures/clips/clip4.mp4",
+   "assets/fixtures/clips/clip5.mp4"
   ]
  },
  "steps": [
