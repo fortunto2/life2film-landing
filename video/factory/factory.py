@@ -62,6 +62,8 @@ EXTRA = {
                       {"drag": "#handleOut", "along": "#track", "to": 0.6}, {"wait": 500}],
     # contrast (Rustam: «скорость может 4х нагляднее»): the strongest setting that still reads
     "video-speed": [{"select": "#speed", "value": "4"}, {"wait": 500}],
+    # the problem is "too high to sing": the key goes down, and far enough to hear
+    "change-key": [{"slide": "#st", "value": -3}, {"wait": 400}],
     "video-progress-bar": [{"select": "#color", "value": "#ff2d55"}, {"wait": 500}],
     # rule 7, many options shown many: flip through the looks, land on the one the problem asks for
     "video-filters": [{"click": "[data-preset=vintage]"}, {"wait": 450}, {"click": "[data-preset=bw]"}, {"wait": 450},
@@ -176,7 +178,7 @@ def write_draft(slug: str, row: list) -> None:
 
 # the two sides named by what changed, where "Before / After" says less
 LABELS = {
-    "change-key": ["Original", "+2 semitones"], "sped-up-slowed-reverb": ["Original", "Sped up"],
+    "change-key": ["Original", "3 semitones lower"], "sped-up-slowed-reverb": ["Original", "Sped up"],
     "normalize-audio": ["Uneven", "Even"], "video-volume-booster": ["Too quiet", "Louder"],
     "remove-background-noise": ["With hum", "Clean"], "remove-silence-from-video": ["With pauses", "Pauses cut"],
     "audio-cutter": ["Whole song", "Your piece"], "remove-audio-from-video": ["With sound", "Muted"],
