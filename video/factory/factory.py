@@ -251,6 +251,10 @@ def proof(slug: str, row: list) -> dict | None:
             looped = out.with_name(f"{slug}-loop.mp4")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(out), "-t", f"{min(d_in, 12):.2f}", "-c", "copy", str(looped)], check=True)
             looped.replace(out)
+        if slug in DURATIONS:
+            # a cut is not seen in two stills: the lengths say it (`studio proof` refused 0.997 alike)
+            a, b = media_secs(VIDEO / src), media_secs(raw)
+            lab = [clock(a), f"{clock(b)} · −{a - b:.1f} s"]
         if slug in SIZES:
             lab = [f"{dims_of(VIDEO / src)} · {size_of(VIDEO / src)}", f"{dims_of(raw)} · {size_of(raw)} · {pct(VIDEO / src, raw)}"]
         dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=False).stdout.strip().split(",")
@@ -275,6 +279,14 @@ def proof(slug: str, row: list) -> dict | None:
 
 # tools whose point is a number (pixels, megabytes): the labels say it (Rustam: «размеры и проценты сжатия»)
 SIZES = {"resize-video", "video-compressor", "video-converter"}
+
+
+# tools that take time out: the result is shorter, which only numbers show
+DURATIONS = {"cut-part-of-video", "video-trimmer", "remove-silence-from-video"}
+
+
+def clock(t: float) -> str:
+    return f"{int(t // 60)}:{t % 60:04.1f}"
 
 
 def media_secs(p: Path) -> float:
@@ -324,7 +336,7 @@ def heard(slug: str, row: list, sh: dict | None) -> dict | None:
 
 
 def labelled(slug: str, sh: dict | None) -> dict | None:
-    if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES:
+    if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES | DURATIONS:
         sh["labels"] = LABELS[slug]
     return sh
 
