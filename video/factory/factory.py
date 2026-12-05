@@ -43,7 +43,8 @@ INPUTS = {
 # a tool whose point needs its own input
 INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
-             "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"]}
+             "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
+             "video-trimmer": [f"{FIX}/clips/talk.mp4"]}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
 EXTRA = {
     "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}],
@@ -52,6 +53,9 @@ EXTRA = {
     "audio-joiner": [{"files": "#more", "set": [f"{FIX}/clips/talk.mp4"]}],
     "burn-subtitles": [{"files": "#subs", "set": [f"{FIX}/talk.srt"]}],
     "cut-part-of-video": [{"type": "#from", "text": "4.6"}, {"type": "#to", "text": "9.4"}],
+    # "Drag the handles" is said, so the handles move: 13 s of speech cut to its middle line
+    "video-trimmer": [{"drag": "#handleIn", "along": "#track", "to": 0.36}, {"wait": 300},
+                      {"drag": "#handleOut", "along": "#track", "to": 0.6}, {"wait": 500}],
     "video-progress-bar": [{"select": "#color", "value": "#ff2d55"}, {"wait": 500}],
     # rule 7, many options shown many: flip through the looks, land on the one the problem asks for
     "video-filters": [{"click": "[data-preset=vintage]"}, {"wait": 450}, {"click": "[data-preset=bw]"}, {"wait": 450},
@@ -216,12 +220,20 @@ def proof(slug: str, row: list) -> dict | None:
         out = VIDEO / FIX / "out" / f"{slug}.{(ext_out or 'm4a').lower()}"
         out.write_bytes(raw.read_bytes())
         lab = [ext_in, ext_out] if ext_out and ext_out != ext_in else ["Before", "After"]
+        if ext_out and ext_out != ext_in:
+            # two waves of one sound look alike: the size is what the format changed
+            lab = [f"{lab[0]} · {size_of(VIDEO / src)}", f"{lab[1]} · {size_of(raw)}"]
         return {"kind": "audio", "before": src, "after": f"{FIX}/out/{out.name}", "labels": lab}
     if fmt == "image2" or "png" in fmt or "mjpeg" in fmt:
         out = VIDEO / FIX / "out" / f"{slug}.png"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-frames:v", "1", str(out)], check=True)
         return {"kind": "video", "before": src, "after": f"{FIX}/out/{slug}.png", "labels": ["Before", "After"]}
     return None
+
+
+def size_of(p: Path) -> str:
+    n = p.stat().st_size
+    return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{round(n / 1e3)} KB"
 
 
 def labelled(slug: str, sh: dict | None) -> dict | None:
