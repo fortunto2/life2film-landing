@@ -19,7 +19,7 @@ const WORDS: Partial<Record<Lang, Record<string, string>>> = {
 const words = WORDS[lang] ?? WORDS.en!;
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="image/*,audio/*" multiple formats={words.hint} />
   <div id="editor" hidden>

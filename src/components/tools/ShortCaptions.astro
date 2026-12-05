@@ -20,7 +20,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], ['pt', 'Português'], ['id', 'Bahasa Indonesia'], ['tr', 'Türkçe'], ['ar', 'العربية'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'], ['uk', 'Українська'], ['ja', '日本語'], ['zh', '中文'], ['ko', '한국어'], ['hi', 'हिन्दी']];
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">

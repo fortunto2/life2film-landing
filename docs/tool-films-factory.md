@@ -83,6 +83,30 @@ Every film: **the problem, drawn so you recognise it** (a scene, not an icon) �
 tool) → the arguments → the end. Example: add-border opens on a phone feed where the video is
 cropped. Engine: the `problem` slide gets `scene` kinds built from our fixtures, one per draft row.
 
+## Rules from Rustam's review of the drafts (5 Dec 2026, 23 films marked)
+
+Calibrated on his comments; they hold for every tool film, marked or not.
+
+1. **The problem, drawn.** The film opens on the pain as the viewer meets it (a cropped feed, a refused
+   file), never an icon. (add-border, add-logo)
+2. **The example first.** Right after the problem, show what the tool makes: before → after, the real
+   output of the real run. "Где бумеранг? пример надо вначале", "нет результата, вначале до и после",
+   "вначале надо сравнение". (boomerang, fade, photos-to-video, blur, key-finder, loop)
+3. **Sound is shown as sound.** An audio tool draws waveforms: the song as a wave, before and after
+   (two pitches, one wave evened out, a track that leaves the video). (audio-cutter, change-key,
+   remove-audio, audio-converter)
+4. **Text is big.** Subtitles and captions in the film are readable at a glance, as large as the frame
+   allows. (burn-subtitles, auto-subtitles)
+5. **No error on camera.** A run that fails is not filmed: the capture refuses it (`must_work`), and
+   the fixtures carry what the tool needs (video with sound, speech, speech with hum).
+   (normalize-audio, remove-background-noise)
+6. **Only the tool.** The capture films the block the page marks `data-film="subject"`, zoomed to the
+   frame: no footer, no app offer, no article, no heading. (audio-to-video)
+7. **Many options → show many.** Where the value is choice (formats), flip through them fast.
+   (audio-converter)
+8. **A weak result is a tool bug.** If the output does not convince on camera, fix the tool, not the
+   film. (cut-part-of-video)
+
 ## Tasks
 
 - [ ] Problem scenes in Studio (cropped-in-feed, file-too-big, sideways, too-quiet, noisy, silent-feed, by-hand timeline…), a `scene` column in drafts.json, re-render the drafts

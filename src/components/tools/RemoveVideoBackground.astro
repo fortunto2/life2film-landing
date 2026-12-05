@@ -18,7 +18,7 @@ const photoTool = toolById('visayes-background');
 const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" label={words.video} formats={`MP4, MOV, WebM. ${words.limit}`} />
   <div class="controls">

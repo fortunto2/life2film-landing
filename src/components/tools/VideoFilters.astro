@@ -20,7 +20,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <video id="preview" muted playsinline loop controls hidden></video>

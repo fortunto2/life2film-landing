@@ -33,12 +33,15 @@ FORMATS = {"916": "9:16", "169": "16:9", "45": "4:5", "11": "1:1"}
 MANUAL = {"screen-recorder", "webcam-recorder", "voice-recorder", "tap-tempo"}
 FIX = "assets/fixtures"
 INPUTS = {
-    "video": [f"{FIX}/clips/clip1.mp4"],
-    "speech": [f"{FIX}/clips/clip1.mp4"],
+    # with a sound track: the clips have none, and every tool that reads sound failed on them
+    "video": [f"{FIX}/clips/clip1-sound.mp4"],
+    "speech": [f"{FIX}/clips/talk.mp4"],
     "clips": [f"{FIX}/clips/clip1.mp4", f"{FIX}/clips/clip3.mp4", f"{FIX}/clips/clip4.mp4"],
     "audio": [f"{FIX}/party-track.m4a"],
     "image": [f"{FIX}/photos/p1.jpg", f"{FIX}/photos/p2.jpg", f"{FIX}/photos/p3.jpg", f"{FIX}/photos/p4.jpg"],
 }
+# a tool whose point needs its own input
+INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"]}
 DROP_TEXT = {"video": "Drop a video", "speech": "Drop a video", "clips": "Drop your clips", "audio": "Drop a song", "image": "Drop your photos"}
 
 
@@ -58,6 +61,19 @@ def load(p: Path, default):
         return json.loads(p.read_text())
     except (OSError, ValueError):
         return default
+
+
+def component(slug: str) -> str:
+    page = (REPO / "src/pages/tools" / f"{slug}.astro").read_text()
+    m = re.search(r"components/tools/(\w+)\.astro", page)
+    comp = REPO / "src/components/tools" / f"{m.group(1)}.astro" if m else None
+    return comp.read_text() if comp and comp.exists() else ""
+
+
+def save_button(slug: str) -> str | None:
+    """A separate save button (the result shows first, then it is saved): #srt, #save."""
+    src = component(slug)
+    return next((f"#{i}" for i in ("srt", "save") if f'id="{i}"' in src), None)
 
 
 def has_run(slug: str) -> bool:
@@ -101,21 +117,76 @@ def write_draft(slug: str, row: list) -> None:
         "youtube": {"title": f"{name}: free, online, in your browser", "description": t.get("blurb", ""), "tags": [name.lower(), "free", "online", "no upload"], "links": []},
     }
     steps = [
-        {"hide": "nav"}, {"hide": ".tool ~ *"}, {"hide": "section.film"}, {"hide": "section:has(> .wrap.prose)"},
-        {"scroll": ".tool", "offset": 12},
+        # the tool alone: the page marks its root (data-film="subject"); `.tool` until that is deployed
+        {"only": "[data-film=subject], .tool"},
         {"wait": 600, "mark": "drop"},
-        {"files": "#file", "at": "#drop", "set": INPUTS[kind]},
+        {"files": "#file", "at": "#drop", "set": INPUT_FOR.get(slug, INPUTS[kind])},
         {"wait": 1400, "mark": "run"},
     ]
     if has_run(slug):
-        steps.append({"download": "#run", "save": f"{FIX}/out/{slug}.bin", "timeout": 90000, "optional": True, "mark": "saved"})
-    else:
-        steps.append({"wait": 4000, "mark": "saved"})
+        steps.append({"download": "#run", "save": f"{FIX}/out/{slug}.bin", "timeout": 90000, "optional": True})
+    steps.append({"settle": 90000, "mark": "saved"})
+    if save_button(slug):
+        steps.append({"download": save_button(slug), "save": f"{FIX}/out/{slug}.bin", "timeout": 30000, "optional": True})
     steps.append({"wait": 1600, "mark": "end"})
     product = {"name": name, "brand": "life2film", "platform": "web", "site": url, "draft": True,
-               "demo": {"web": {"url": url, "scenarios": {"run": {"viewport": {"9:16": [470, 665, 2], "16:9": [960, 540, 2]}, "steps": steps}}}}}
+               "demo": {"web": {"url": url, "scenarios": {"run": {"must_work": True, "viewport": {"9:16": [470, 665, 2], "16:9": [960, 540, 2]}, "steps": steps}}}}}
     for path, doc in [(VIDEO / "briefs" / f"{slug}.json", brief), (VIDEO / "products" / f"{slug}.json", product)]:
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+
+
+# the two sides named by what changed, where "Before / After" says less
+LABELS = {
+    "change-key": ["Original", "+2 semitones"], "sped-up-slowed-reverb": ["Original", "Sped up"],
+    "normalize-audio": ["Uneven", "Even"], "video-volume-booster": ["Too quiet", "Louder"],
+    "remove-background-noise": ["With hum", "Clean"], "remove-silence-from-video": ["With pauses", "Pauses cut"],
+    "audio-cutter": ["Whole song", "Your piece"], "remove-audio-from-video": ["With sound", "Muted"],
+    "fade-video": ["Abrupt", "Faded"], "boomerang-video": ["Clip", "Boomerang"], "reverse-video": ["Clip", "Reversed"],
+    "loop-video": ["Once", "Looped"], "blur-background-video": ["Wide", "Vertical, blurred fill"],
+    "add-border-to-video": ["Wide", "Whole, with a border"], "crop-video": ["Wide", "Cropped"],
+    "video-filters": ["Original", "Filtered"], "video-speed": ["Original", "2x"], "rotate-video": ["Sideways", "Upright"],
+}
+
+
+def proof(slug: str, row: list) -> dict | None:
+    """What the run made, as the hook's `show` (rule 2: the example first): the download typed by
+    ffprobe, beside the input it came from. None when the tool saved nothing to show."""
+    raw = VIDEO / FIX / "out" / f"{slug}.bin"
+    if not raw.exists() or raw.stat().st_size < 40:
+        return None
+    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=format_name:stream=codec_type", "-of", "json", str(raw)], capture_output=True, text=True)
+    info = json.loads(pr.stdout or "{}")
+    fmt = info.get("format", {}).get("format_name", "")
+    kinds = {st.get("codec_type") for st in info.get("streams", [])}
+    src = INPUT_FOR.get(slug, INPUTS[row[7]])[0]
+    ext_in = Path(src).suffix[1:].upper()
+    if fmt in ("srt", "webvtt"):
+        text = [ln.strip() for ln in raw.read_text(errors="ignore").splitlines() if ln.strip() and "-->" not in ln and not ln.strip().isdigit() and ln.strip() != "WEBVTT"]
+        return {"kind": "captions", "before": src, "text": text[:6], "labels": ["", "Subtitles"]}
+    if "video" in kinds and fmt != "image2":
+        out = VIDEO / FIX / "out" / f"{slug}.mp4"
+        # every output plays as an mp4 in the film (a GIF too), its own name kept on the label
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", "12", "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", str(out)], check=True)
+        ext_out = "GIF" if fmt == "gif" else "MP4"
+        lab = [ext_in, ext_out] if ext_in != ext_out and fmt == "gif" else ["Before", "After"]
+        return {"kind": "video", "before": src, "after": f"{FIX}/out/{slug}.mp4", "labels": lab}
+    if "audio" in kinds:
+        ext_out = {"mp3": "MP3", "wav": "WAV", "ogg": "OGG"}.get(fmt.split(",")[0], "")
+        out = VIDEO / FIX / "out" / f"{slug}.{(ext_out or 'm4a').lower()}"
+        out.write_bytes(raw.read_bytes())
+        lab = [ext_in, ext_out] if ext_out and ext_out != ext_in else ["Before", "After"]
+        return {"kind": "audio", "before": src, "after": f"{FIX}/out/{out.name}", "labels": lab}
+    if fmt == "image2" or "png" in fmt or "mjpeg" in fmt:
+        out = VIDEO / FIX / "out" / f"{slug}.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-frames:v", "1", str(out)], check=True)
+        return {"kind": "video", "before": src, "after": f"{FIX}/out/{slug}.png", "labels": ["Before", "After"]}
+    return None
+
+
+def labelled(slug: str, sh: dict | None) -> dict | None:
+    if sh and slug in LABELS and sh["kind"] != "captions":
+        sh["labels"] = LABELS[slug]
+    return sh
 
 
 def build(slug: str) -> tuple[bool, str]:
@@ -222,6 +293,16 @@ def cmd_draft(slugs: list[str]) -> None:
                 cap.rename(cap.with_suffix(".old.mp4"))
         try:
             ok, info = build(slug)
+            # rule 2, the example first: the run's real output goes into the hook, and the film is
+            # rendered again (the recording is cached, so only the render repeats)
+            b = load(VIDEO / "briefs" / f"{slug}.json", {})
+            if ok and b.get("draft") and slug in rows:
+                sh = labelled(slug, proof(slug, rows[slug]))
+                if sh and b["hook"].get("show") != sh:
+                    b["hook"]["show"] = sh
+                    (VIDEO / "briefs" / f"{slug}.json").write_text(json.dumps(b, indent=1, ensure_ascii=False) + "\n")
+                    ok, info2 = build(slug)
+                    info = f"{info} + show {info2}"
         except subprocess.TimeoutExpired:
             ok, info = False, "timeout 900s"
         print(f"[{k}/{len(todo)}] {slug}: {'ok' if ok else 'FAILED'} {info}", flush=True)

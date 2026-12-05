@@ -21,7 +21,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto-subtitles/`;
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <div class="controls">
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">● {words.start}</button>
