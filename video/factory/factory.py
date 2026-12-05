@@ -50,9 +50,10 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
 EXTRA = {
-    "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}],
+    # rules 4 and 10: the overlay as big as the tool allows (`studio proof` refused 1.3 % of the frame)
+    "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}, {"slide": "#size", "value": 0.34}, {"slide": "#opacity", "value": 1}],
     "add-music-to-video": [{"files": "#music", "set": [f"{FIX}/party-track.m4a"]}],
-    "add-text-to-video": [{"type": "#caption", "text": "Chicago, day one"}],
+    "add-text-to-video": [{"type": "#caption", "text": "Chicago, day one"}, {"select": "#size", "value": "l"}],
     "audio-joiner": [{"files": "#more", "set": [f"{FIX}/clips/talk.mp4"]}],
     "burn-subtitles": [{"files": "#subs", "set": [f"{FIX}/talk.srt"]}],
     "cut-part-of-video": [{"type": "#from", "text": "4.6"}, {"type": "#to", "text": "9.4"}],
@@ -443,6 +444,14 @@ def cmd_draft(slugs: list[str]) -> None:
                     (VIDEO / "briefs" / f"{slug}.json").write_text(json.dumps(b, indent=1, ensure_ascii=False) + "\n")
                     ok, info2 = build(slug)
                     info = f"{info} + show {info2}"
+            if ok:
+                # the engine's own judge (`studio proof`): does the example show or sound a difference?
+                pr = subprocess.run([str(STUDIO), "proof", "video", f"{slug}-916"], cwd=REPO, capture_output=True, text=True, check=False)
+                try:
+                    v = json.loads(pr.stdout)[0]["proof"]
+                    info += f"  proof {'ok' if v['ok'] else 'REFUSED'}: {v['why']}"
+                except (ValueError, IndexError, KeyError):
+                    info += f"  proof ?: {pr.stderr.strip()[:120]}"
         except subprocess.TimeoutExpired:
             ok, info = False, "timeout 900s"
         print(f"[{k}/{len(todo)}] {slug}: {'ok' if ok else 'FAILED'} {info}", flush=True)
