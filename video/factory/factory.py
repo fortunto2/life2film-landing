@@ -46,7 +46,9 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
              "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
              "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-speed": [f"{FIX}/clips/shots.mp4"],
              **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video", "video-converter")}, "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"],
-             "normalize-audio": [f"{FIX}/song-quiet.m4a"]}
+             "normalize-audio": [f"{FIX}/song-quiet.m4a"],
+             # an upright clip turned "right" came out lying on its side: start from a sideways one
+             "rotate-video": [f"{FIX}/clips/sideways.mp4"]}
 # video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
