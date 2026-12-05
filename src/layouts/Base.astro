@@ -10,6 +10,10 @@ import { ORG_ID } from 'superduper-site-kit/company';
 import { GUIDES_UI } from '../lib/guides-ui';
 import { studioRelease } from '../lib/studio-release';
 import { installHint } from 'superduper-tools/pwa';
+import MenuGroups from 'superduper-site-kit/astro/MenuGroups.astro';
+import { GROUPS, byGroup, TOOLS } from '../lib/tools';
+import { toolName, toolPath } from '../lib/tools/index';
+import { CHROME, HUB } from '../lib/tools-i18n';
 interface Props {
   lang: Lang;
   /**
@@ -216,7 +220,10 @@ const jsonLd = {
       <div class="navlinks">
         <a href={localePath(lang, '/about')}>{t('navAbout')}</a>
         <a href={studioHref}>{t('navStudio')}</a>
-        <a href={localePath(lang, '/tools/')}>Tools</a>
+        {/* Every tool, by group, on every page: the tool pages no longer list them all. */}
+        <MenuGroups label="Tools" class="navmenu"
+          hub={{ href: localePath(lang, '/tools/'), label: CHROME[lang].allToolsN.replace('{n}', String(TOOLS.length)) }}
+          groups={GROUPS.map((g) => ({ title: HUB[lang].groups[g.id].name, items: byGroup(g.id).map((t) => ({ href: toolPath(lang, t.slug), name: toolName(t.slug, lang, t.name) })) }))} />
         <a href={localePath(lang, '/guides/')}>{GUIDES_UI[lang].nav}</a>
         <a href={'/blog/'}>{t('navBlog')}</a>
       </div>
@@ -352,6 +359,10 @@ const jsonLd = {
     transition: color 300ms var(--ease-out-quint);
   }
   .navlinks a:hover, .footlinks a:hover { color: var(--color-fg); }
+  .navmenu { color: var(--color-fg-muted); font-size: var(--text-sm); transition: color 300ms var(--ease-out-quint); }
+  .navmenu:hover, .menu-groups[open] .navmenu { color: var(--color-fg); }
+  .navlinks .menu-groups-panel a { color: var(--color-fg); font-size: var(--text-sm); }
+  .navlinks .menu-groups-panel a:hover { color: var(--color-accent); }
   .langmenu { position: relative; font-size: var(--text-sm); font-weight: 500; }
   .langmenu > summary {
     list-style: none; cursor: pointer;
