@@ -104,6 +104,29 @@ rules in `docs/tool-films-factory.md`.
   node is `WebApplication`. HowTo markup: not used (no rich result since 2023).
 - Honest growth only: no review asks, no doorway pages, comparisons only on checkable facts.
 
+## The app offer on a tool page (one card at a time)
+
+- Before a result: the line under the heading, the card at the bottom (iPhone app; Studio on a Mac),
+  the footer button. After a result: ONE card (`#appAfter`), picked by device: App Store on iOS, QR +
+  «email me the link» (+ a Studio link on a Mac) on a computer, the Android waitlist on Android. The
+  bottom card hides while it shows (CSS `~`). Never stack a second offer under the result: two cards
+  of two products read as a pile (cut 6 Dec 2026).
+- Every offer keeps its `data-sda-placement` (`tool-<slug>`, `-top`, `-result`, `-wait`): the loop
+  reads clicks per placement. Moving an offer = same placement, not a new one.
+- `POST /api/phone-link` (functions/api/phone-link.js, lib `phone-link.ts`): one email through
+  Mailroom with `life2film.com/go/mail-<tool>`; limits 1/address/day, 3/network/day, 300/site/day;
+  over a limit it answers as if sent. Secrets on Pages: `MAILROOM_KEY` (sending key, news.life2film.com),
+  `LINK_SALT`. Every mail this site sends carries Mailroom tag `source=life2film`.
+
+## A second session in this repo
+
+Another session often has uncommitted work in the main tree. Work in `git worktree add -b <name>
+~/startups/.worktrees/<name> origin/main`; a fresh worktree needs `CI=true pnpm install
+--config.confirmModulesPurge=false` and `npx astro sync` (else `astro:content` fails to resolve), and
+`pnpm install` again after merging a commit that moved `superduper-site-kit`. Deploy from the worktree
+with `npm run deploy` only after merging local `main` (an unpushed commit there would be rolled back
+live), push `HEAD:main`, `git merge --ff-only` in the main tree, `git worktree remove`.
+
 ## Verifying a change
 
 Walk the tool in real Chrome (Playwright `chromium.launch({ channel: 'chrome' })`) on the preview,
