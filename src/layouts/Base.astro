@@ -297,6 +297,10 @@ const jsonLd = {
 </html>
 
 <style is:global>
+  /* The site's base styles, in the base layer: a utility (superduper-site-kit components, new
+     markup) wins over an element rule here, as on the other sites. Component <style> blocks stay
+     unlayered and still win over both. */
+  @layer base {
 
   * { box-sizing: border-box; }
 
@@ -411,8 +415,8 @@ const jsonLd = {
     box-shadow: 0 8px 28px rgba(1, 122, 255, 0.25);
   }
 
-  section { padding: 84px 0; }
-  section + section { border-top: 1px solid var(--color-line); }
+  main > section { padding: 84px 0; }  /* page bands only, not a component that happens to be a <section> */
+  main > section + section { border-top: 1px solid var(--color-line); }
 
   .grid { display: grid; gap: 22px; }
   @media (min-width: 720px) { .grid.cols-2 { grid-template-columns: 1fr 1fr; } .grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
@@ -442,5 +446,6 @@ const jsonLd = {
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
   }
 </style>

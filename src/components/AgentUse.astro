@@ -1,11 +1,15 @@
 ---
 import { mcpSetup } from 'superduper-tools/agent';
+import Disclosure from 'superduper-site-kit/astro/Disclosure.astro';
+import CodeRow from 'superduper-site-kit/astro/CodeRow.astro';
 import { ALL_TOOLS } from 'superduper-tools/registry';
 import type { Lang } from '../i18n';
 
 /**
  * "Let your agent <do this>": one visible line + the MCP add command, phrased for this tool from
- * its name; details hold a ready prompt for this tool, get_tool("<slug>") and the skill link.
+ * its name, folded to that one line (superduper-site-kit DESIGN.md: one Disclosure for the agent).
+ * Inside: the MCP line, a ready prompt, get_tool("<slug>"), the skill link, and the slot (the
+ * tool's own code and prompt, AgentBlock, when it has them).
  * The shared MCP knows every tool of every site, so the pitch names them all.
  */
 interface Props { slug: string; name: string; lang?: Lang }
@@ -21,33 +25,16 @@ const t = L[lang as 'ru'] ?? L.en;
 const setup = mcpSetup('life2film');
 const ask = `Use Life2Film's ${slug} on my file: call get_tool("${slug}") on the life2film MCP, then do it.`;
 ---
-<div class="agent-use">
-  <p class="pitch"><strong>{t.pitch}:</strong> {t.mcp}</p>
-  <div class="row"><code>{setup.claudeCode}</code><button type="button" class="au-copy" data-text={setup.claudeCode} data-sda-event="agent_setup_copied" data-sda-placement={`tool-${slug}-mcp`}>Copy</button></div>
-  <details>
-    <summary>{t.more}</summary>
-    <p>{t.prompt}</p>
-    <div class="row"><code>{ask}</code><button type="button" class="au-copy" data-text={ask} data-sda-event="agent_setup_copied" data-sda-placement={`tool-${slug}-prompt`}>Copy</button></div>
-    <p class="small">Claude.ai / ChatGPT connector: <code>{setup.connector}</code> · Cursor: <code>{setup.cursor}</code></p>
-    <p class="small"><code>get_tool("{slug}")</code> · <a href={`/tools/${slug}/skill.md`}>{t.skill}: /tools/{slug}/skill.md</a> · <a href="/.well-known/agent-skills/index.json">all skills</a></p>
-  </details>
-</div>
-<script>
-  for (const b of document.querySelectorAll<HTMLButtonElement>('.au-copy')) {
-    b.addEventListener('click', () => {
-      navigator.clipboard?.writeText(b.dataset.text ?? '').then(() => { b.textContent = '✓'; setTimeout(() => (b.textContent = 'Copy'), 1500); });
-    });
-  }
-</script>
-<style>
-  .agent-use { margin: 28px 0 8px; border: 1px solid var(--color-line, rgba(255,255,255,.12)); border-radius: var(--radius-xl); padding: 10px 14px; font-size: var(--text-sm); }
-  .agent-use .pitch { margin: 0 0 8px; }
-  .agent-use summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--text-xs); margin-top: 8px; }
-  .agent-use p { margin: 8px 0 4px; }
-  .agent-use .row { display: flex; gap: 8px; align-items: center; }
-  .agent-use .row code { flex: 1; overflow-x: auto; white-space: nowrap; padding: 6px 8px; border-radius: var(--radius-md); background: rgba(127,127,127,.12); font-size: var(--text-xs); }
-  .agent-use .small { font-size: var(--text-xs); }
-  .agent-use .small code { font-size: var(--text-xs); word-break: break-all; }
-  .au-copy { font: inherit; font-size: var(--text-xs); padding: 4px 10px; border-radius: var(--radius-md); border: 1px solid var(--color-line, rgba(127,127,127,.4)); background: transparent; color: inherit; cursor: pointer; }
+<Disclosure title={t.pitch} hint={t.mcp} class="agent-use block-gap">
+  <CodeRow label="Claude Code" code={setup.claudeCode} placement={`tool-${slug}-mcp`} />
+  <CodeRow label={t.prompt} code={ask} placement={`tool-${slug}-prompt`} />
+  <p class="small">Claude.ai / ChatGPT connector: <code>{setup.connector}</code> · Cursor: <code>{setup.cursor}</code></p>
+  <p class="small"><code>get_tool("{slug}")</code> · <a href={`/tools/${slug}/skill.md`}>{t.skill}</a> · <a href="/.well-known/agent-skills/index.json">all skills</a></p>
+  <slot />
+</Disclosure>
+<style is:global>
+  /* Global: the root is the kit's Disclosure, which a scoped style here would not reach. */
+  .agent-use .small { margin: 16px 0 0; font-size: var(--text-sm); color: var(--color-fg-muted); }
+  .agent-use .small code { word-break: break-all; }
   .agent-use a { color: var(--color-accent); }
 </style>
