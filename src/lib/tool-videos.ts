@@ -6,6 +6,8 @@
  * Files: `public/video/tools/<slug>-16x9.mp4`, `-poster.jpg` (1280x720), `-og.jpg` (1200x630).
  * Served as plain static files (no Function on /video/*): Cloudflare answers Range with 206.
  */
+import shorts from './tool-shorts.json';
+
 export interface ToolVideo {
   /** What the film shows, one sentence: the VideoObject description. */
   description: string;
@@ -32,6 +34,25 @@ export const TOOL_VIDEOS: Record<string, ToolVideo> = {
     uploaded: '2026-12-05',
   },
 };
+
+/**
+ * The vertical how-to films (9:16, English voice), shown in the right column beside the tool.
+ * Written by `video/factory/factory.py site` from the drafts that passed `studio proof` and a look
+ * at their frames: `public/video/tools/<slug>-916.mp4` and `<slug>-916-poster.jpg` (540x960).
+ */
+export interface ToolShort {
+  /** Length, seconds. */
+  seconds: number;
+  /** When the file was published on this site, YYYY-MM-DD. */
+  uploaded: string;
+}
+
+export const TOOL_SHORTS: Record<string, ToolShort> = shorts;
+
+export const shortFiles = (slug: string) => ({
+  mp4: `/video/tools/${slug}-916.mp4`,
+  poster: `/video/tools/${slug}-916-poster.jpg`,
+});
 
 export const videoFiles = (slug: string) => ({
   mp4: `/video/tools/${slug}-16x9.mp4`,

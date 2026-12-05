@@ -158,7 +158,7 @@ def write_draft(slug: str, row: list) -> None:
     brief = {
         "draft": True,
         "url": url,
-        "voice": "lib:voices/draft-samantha",
+        "voice": "lib:voices/cartesia-molly",  # Rustam 6 Dec: «озвучка ужасная», Cartesia for every film
         "formats": ["9:16"],
         "fixtures": [],
         "problem": {"text": problem, "line": problem_line, "icon": "clock", **({"scene": scene} if scene else {})},
@@ -583,6 +583,29 @@ class Review(BaseHTTPRequestHandler):
         self.send(200, b"{}", "application/json")
 
 
+def cmd_site(slugs: list[str]) -> None:
+    """Put the 9:16 drafts on the site: a light copy (540x960) and a poster per tool, listed in
+    src/lib/tool-shorts.json, which the tool page reads for its right column."""
+    pub = REPO / "public" / "video" / "tools"
+    pub.mkdir(parents=True, exist_ok=True)
+    listed = REPO / "src" / "lib" / "tool-shorts.json"
+    shorts = load(listed, {})
+    for slug in slugs:
+        src = VIDEO / "out" / f"{slug}-916.mp4"
+        if not src.exists():
+            print(f"{slug}: no film", flush=True)
+            continue
+        mp4, poster = pub / f"{slug}-916.mp4", pub / f"{slug}-916-poster.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "27",
+                        "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(mp4)], check=True)
+        # the poster is the example (before/after), not the problem: it is what the film promises
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4.0", "-i", str(src), "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4", str(poster)], check=True)
+        secs = round(media_secs(mp4), 1)
+        shorts[slug] = {"seconds": secs, "uploaded": shorts.get(slug, {}).get("uploaded", time.strftime("%Y-%m-%d"))}
+        print(f"{slug}: {secs}s {mp4.stat().st_size // 1024} KB", flush=True)
+    listed.write_text(json.dumps(dict(sorted(shorts.items())), indent=1) + "\n")
+
+
 def cmd_serve(port: int) -> None:
     print(f"review page: http://127.0.0.1:{port}/", flush=True)
     ThreadingHTTPServer(("127.0.0.1", port), Review).serve_forever()
@@ -594,6 +617,8 @@ if __name__ == "__main__":
         cmd_status()
     elif a[0] == "draft":
         cmd_draft(a[1:])
+    elif a[0] == "site":
+        cmd_site(a[1:])
     elif a[0] == "serve":
         cmd_serve(int(a[1]) if len(a) > 1 else 4400)
     else:

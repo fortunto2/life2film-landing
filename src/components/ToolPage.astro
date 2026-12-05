@@ -8,7 +8,7 @@ import { CHROME, PHONE_LINK, asTranslation } from '../lib/tools-i18n';
 import { localePath, type Lang } from '../i18n';
 import { relatedForTool } from '../lib/related';
 import { HOWTO } from '../lib/tool-howto';
-import { TOOL_VIDEOS, videoFiles, isoDuration } from '../lib/tool-videos';
+import { TOOL_VIDEOS, TOOL_SHORTS, videoFiles, shortFiles, isoDuration } from '../lib/tool-videos';
 // AI-NOTE: keep these two LAST. Astro orders a page's stylesheets by the import positions on the path
 // to each style; ToolPage.css (this file's global rules + these two components' styles) must load
 // AFTER the tool's own CSS, because `.tool select`, `.tool input[type=text]` here tie on specificity
@@ -94,6 +94,10 @@ const howTo = lang === 'en' ? HOWTO[slug] : undefined;
 // The tool's demo film (English voice): English pages only, below the tool and the offers.
 const film = lang === 'en' ? TOOL_VIDEOS[slug] : undefined;
 const filmFiles = videoFiles(slug);
+// The vertical how-to film (9:16, English voice) in the right column beside the tool (Rustam, 6 Dec:
+// tools are too wide, the column on the right holds the film and the app card).
+const short = lang === 'en' ? TOOL_SHORTS[slug] : undefined;
+const shortSrc = shortFiles(slug);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -144,6 +148,8 @@ const jsonLd = {
              data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" />{chrome.appTop}</a></p>
         )}
 
+        <div class="tool-cols">
+        <div class="tool-main">
         <slot name="tool" />
 
         {/* Revealed by `tool:shown` or `tool:saved` (see lib/track.ts): the offer at the moment the result exists;
@@ -242,6 +248,18 @@ const jsonLd = {
         <p class="privacy-note muted">
 {chrome.privacyNote}
         </p>
+        </div>
+
+        <aside class="tool-side">
+        {short && (
+          <figure class="short">
+            {/* preload none: only the poster is fetched until play */}
+            <video id="toolShort" data-slug={slug} controls playsinline preload="none" poster={shortSrc.poster} width="540" height="960">
+              <source src={shortSrc.mp4} type="video/mp4" />
+            </video>
+            <figcaption class="muted">{Math.round(short.seconds)} s · how it works</figcaption>
+          </figure>
+        )}
 
         {/*
           The only way from a tool to the app, and counted from both ends under ONE name, like the
@@ -262,6 +280,8 @@ const jsonLd = {
             <a class="ghost primary" href={STUDIO_DMG}
                data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}`}>{chrome.studioCta}</a>
           </div>
+        </div>
+        </aside>
         </div>
         {/* A desktop Mac gets Studio; an iPad says "Macintosh" too, but reports touch points (a Mac reports 0). Everything else keeps
             the iPhone offer, as before. Runs before paint of the cards below the tool, no flash on top. */}
@@ -349,6 +369,8 @@ const jsonLd = {
           const v = document.getElementById('toolFilm') as HTMLVideoElement | null;
           // once per page view: a replay is not a second viewer
           v?.addEventListener('play', () => track('video_played', { placement: `tool-${v.dataset.slug}-video` }), { once: true });
+          const s = document.getElementById('toolShort') as HTMLVideoElement | null;
+          s?.addEventListener('play', () => track('video_played', { placement: `tool-${s.dataset.slug}-short` }), { once: true });
         </script>
       </section>
     )}
@@ -513,7 +535,21 @@ const jsonLd = {
     .qr-body .more a { color: inherit; text-decoration: underline; }
     @media (max-width: 560px) { .offer.qr { flex-wrap: wrap; } .qr-body { flex-basis: 100%; } }
     /* The result's card says it all once it shows: the card at the bottom would repeat it. */
-    .app-after:not([hidden]) ~ .app-pitch { display: none; }
+    .tool-cols:has(.app-after:not([hidden])) .app-pitch { display: none; }
+    /* Desktop: the tool 3/4, a right column 1/4 with the vertical film and the app card, on a wider page. */
+    /* every .wrap of a tool page (header, footer too), so all of them keep one left edge */
+    body:has(.tool-cols) .wrap { width: min(1360px, 94vw); }
+    .tool-side { display: grid; gap: 16px; align-content: start; margin-top: 24px; }
+    .short { margin: 0; }
+    .short video { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-2xl); border: 1px solid var(--color-line); background: #000; }
+    .short figcaption { margin-top: 8px; font-size: var(--text-sm); }
+    .tool-side .app-pitch { margin-top: 0; }
+    @media (min-width: 1024px) {
+      .tool-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); gap: 32px; align-items: start; }
+      .tool-side { margin-top: 0; position: sticky; top: 88px; }
+      .short video { max-width: none; }
+      .tool-side .app-pitch .offer { flex-direction: column; align-items: flex-start; }
+    }
     .to-android {
       padding: 0; border: 0; background: none; cursor: pointer;
       font: inherit; color: inherit; text-decoration: underline;
