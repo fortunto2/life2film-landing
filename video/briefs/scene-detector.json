@@ -1,0 +1,75 @@
+{
+ "url": "https://life2film.com/tools/scene-detector/",
+ "voice": "lib:voices/cartesia-molly",
+ "fixtures": [
+  [
+   "shots",
+   "assets/fixtures/shots.mp4",
+   "9",
+   "1.6"
+  ]
+ ],
+ "hook": {
+  "text": "This video has",
+  "value": "9",
+  "unit": "shots",
+  "asset": "assets/fixtures/shots.mp4",
+  "line": "This video has nine shots. I found every cut in seconds."
+ },
+ "steps": [
+  {
+   "line": "Drop a video into the free scene detector.",
+   "text": "Drop a video",
+   "from": 1.2,
+   "to": "result"
+  },
+  {
+   "line": "It finds every cut and shows each shot, right in your browser.",
+   "text": "It finds every cut",
+   "from": "result",
+   "to": "export",
+   "motif": {
+    "kind": "segments",
+    "n": 9,
+    "from": 0.5,
+    "step": 0.22
+   }
+  },
+  {
+   "line": "Export the cuts as markers for Final Cut, Premiere or DaVinci.",
+   "text": "Export the cuts",
+   "from": "export",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Life2Film dot com, slash tools. Free.",
+  "text": "Free \u00b7 in your browser \u00b7 nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Scene Detector: find every cut in a video (free, online)",
+  "description": "Split a video into shots automatically: drop an MP4 or MOV into the free scene detector and it finds every cut in your browser. Nothing is uploaded. See each shot as a thumbnail, then export the cuts as markers or an edit list for Final Cut Pro, Premiere Pro or DaVinci Resolve.",
+  "tags": [
+   "scene detection",
+   "detect scene changes",
+   "find cuts in video",
+   "shot detection",
+   "video scene detector",
+   "split video into scenes",
+   "edl",
+   "fcpxml",
+   "davinci resolve",
+   "premiere pro"
+  ],
+  "links": [
+   {
+    "label": "Life2Film for iPhone (your videos turned into films)",
+    "url": "https://apps.apple.com/app/id6761656888?pt=128499174&ct=yt-{slug}&mt=8"
+   }
+  ]
+ }
+}

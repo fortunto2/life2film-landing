@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-bpm-detector-run-169.mp4",
+  "rights": "own",
+  "product": "bpm-detector",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/bpm-detector/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.916,
+      "result": 3.261,
+      "export": 6.169,
+      "end": 8.89
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-bpm-detector-run-169"
+}

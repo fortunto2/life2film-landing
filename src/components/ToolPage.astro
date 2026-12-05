@@ -7,6 +7,7 @@ import { CHROME, asTranslation } from '../lib/tools-i18n';
 import { localePath, type Lang } from '../i18n';
 import { relatedForTool } from '../lib/related';
 import { HOWTO } from '../lib/tool-howto';
+import { TOOL_VIDEOS, videoFiles, isoDuration } from '../lib/tool-videos';
 // AI-NOTE: keep these two LAST. Astro orders a page's stylesheets by the import positions on the path
 // to each style; ToolPage.css (this file's global rules + these two components' styles) must load
 // AFTER the tool's own CSS, because `.tool select`, `.tool input[type=text]` here tie on specificity
@@ -71,6 +72,9 @@ const others = TOOLS.filter((other) => other.slug !== slug).map((other) => ({
 
 const related = relatedForTool(slug, lang);
 const howTo = lang === 'en' ? HOWTO[slug] : undefined;
+// The tool's demo film (English voice): English pages only, below the tool and the offers.
+const film = lang === 'en' ? TOOL_VIDEOS[slug] : undefined;
+const filmFiles = videoFiles(slug);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -93,11 +97,21 @@ const jsonLd = {
         acceptedAnswer: { '@type': 'Answer', text: a },
       })),
     },
+    ...(film ? [{
+      '@type': 'VideoObject',
+      name: `${base.appName}: how it works`,
+      description: film.description,
+      thumbnailUrl: `https://life2film.com${filmFiles.poster}`,
+      contentUrl: `https://life2film.com${filmFiles.mp4}`,
+      uploadDate: film.uploaded,
+      duration: isoDuration(film.seconds),
+      publisher: { '@id': 'https://life2film.com/#org' },
+    }] : []),
   ],
 };
 ---
 
-<Base lang={lang} title={tool.title} description={tool.description} basePath={`/tools/${slug}/`} locales={locales}>
+<Base lang={lang} title={tool.title} description={tool.description} basePath={`/tools/${slug}/`} locales={locales} image={film ? filmFiles.og : undefined}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
 
   <main>
@@ -281,6 +295,24 @@ const jsonLd = {
       </div>
     </section>
 
+    {film && (
+      <section class="film">
+        <div class="wrap">
+          <h2>{base.appName} in {Math.round(film.seconds)} seconds</h2>
+          {/* preload none: nothing is fetched until a press on play; the poster is the only cost */}
+          <video id="toolFilm" data-slug={slug} controls playsinline preload="none" poster={filmFiles.poster} width="1280" height="720">
+            <source src={filmFiles.mp4} type="video/mp4" />
+          </video>
+        </div>
+        <script>
+          import { track } from '../lib/track';
+          const v = document.getElementById('toolFilm') as HTMLVideoElement | null;
+          // once per page view: a replay is not a second viewer
+          v?.addEventListener('play', () => track('video_played', { placement: `tool-${v.dataset.slug}-video` }), { once: true });
+        </script>
+      </section>
+    )}
+
     <section>
       <div class="wrap prose">
         <slot name="prose" />
@@ -354,6 +386,8 @@ const jsonLd = {
 
   <style is:global>
     .tool-head { padding-bottom: 40px; }
+    .film video { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); background: #000; }
+    .film h2 { margin: 0 0 16px; }
     .tool-head .back { color: var(--muted); text-decoration: none; font-size: 14px; }
     .tool-head .back:hover { color: var(--fg); }
     .tool-head h1 { margin: 14px 0 12px; }

@@ -1,0 +1,44 @@
+{
+  "title": "style test: sting, hook, end card",
+  "product": "life2film-tools",
+  "format": "9:16",
+  "slides": [
+    {
+      "type": "rings",
+      "text": "This song is",
+      "value": "128",
+      "unit": "BPM",
+      "pulse": 128,
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "url": "life2film.com/tools/bpm-detector",
+      "line": "Free · in your browser · nothing uploaded",
+      "dur": 3.0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "sweep"
+    }
+  ],
+  "audio": {
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.5
+  },
+  "kind": "creative",
+  "id": "sting-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/sting-916.mp4",
+  "poster": "out/sting-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "8584874e277a94fb9f48810aa4e62d83"
+    }
+  }
+}

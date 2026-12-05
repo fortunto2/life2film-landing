@@ -1,0 +1,405 @@
+{
+  "title": "BPM Finder: find the BPM of any song in seconds (free, online) — tool demo 16:9",
+  "product": "bpm-detector",
+  "format": "16:9",
+  "hook": "This song is 128 BPM",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "text": "This song is",
+      "value": "128",
+      "unit": "BPM",
+      "pulse": 128,
+      "beat0": 0,
+      "tag": "BPM Finder · free, online",
+      "at": 0.35,
+      "dur": 4.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-bpm-detector-run-169.mp4",
+      "from": 1.2,
+      "to": 3.261,
+      "step": 1,
+      "text": "Drop any song",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-bpm-detector-run-169.mp4",
+      "from": 3.261,
+      "to": 6.169,
+      "step": 2,
+      "text": "It finds every beat",
+      "dur": 5.5,
+      "motif": {
+        "kind": "pulse",
+        "bpm": 128,
+        "beat0": 0,
+        "label": "128"
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-bpm-detector-run-169.mp4",
+      "from": 6.169,
+      "to": 8.89,
+      "step": 3,
+      "text": "Cut on the beat",
+      "dur": 4.8,
+      "motif": {
+        "kind": "segments",
+        "n": 8,
+        "from": 0.5,
+        "step": 0.23
+      }
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "url": "life2film.com/tools/bpm-detector",
+      "line": "Free · in your browser · nothing uploaded",
+      "dur": 4.0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "sweep"
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "This",
+          0.0,
+          0.34
+        ],
+        [
+          "song",
+          0.34,
+          0.56
+        ],
+        [
+          "is",
+          0.56,
+          0.8
+        ],
+        [
+          "128",
+          0.8,
+          1.24
+        ],
+        [
+          "BPM.",
+          1.24,
+          2.22
+        ],
+        [
+          "I",
+          2.5,
+          2.76
+        ],
+        [
+          "found",
+          2.76,
+          2.96
+        ],
+        [
+          "that",
+          2.96,
+          3.1
+        ],
+        [
+          "in",
+          3.1,
+          3.24
+        ],
+        [
+          "two",
+          3.24,
+          3.44
+        ],
+        [
+          "seconds.",
+          3.44,
+          3.82
+        ],
+        [
+          "Drop",
+          4.4,
+          4.96
+        ],
+        [
+          "any",
+          4.96,
+          5.26
+        ],
+        [
+          "song",
+          5.26,
+          5.58
+        ],
+        [
+          "into",
+          5.58,
+          5.94
+        ],
+        [
+          "the",
+          5.94,
+          6.1
+        ],
+        [
+          "free",
+          6.1,
+          6.36
+        ],
+        [
+          "BPM",
+          6.36,
+          6.86
+        ],
+        [
+          "finder.",
+          6.86,
+          7.4
+        ],
+        [
+          "It",
+          7.68,
+          8.24
+        ],
+        [
+          "finds",
+          8.24,
+          8.56
+        ],
+        [
+          "the",
+          8.56,
+          8.72
+        ],
+        [
+          "tempo",
+          8.72,
+          9.06
+        ],
+        [
+          "and",
+          9.06,
+          9.48
+        ],
+        [
+          "every",
+          9.48,
+          9.88
+        ],
+        [
+          "beat",
+          9.88,
+          10.22
+        ],
+        [
+          "right",
+          10.22,
+          10.78
+        ],
+        [
+          "in",
+          10.78,
+          10.96
+        ],
+        [
+          "your",
+          10.96,
+          11.08
+        ],
+        [
+          "browser.",
+          11.08,
+          11.42
+        ],
+        [
+          "Nothing",
+          11.64,
+          12.1
+        ],
+        [
+          "is",
+          12.1,
+          12.32
+        ],
+        [
+          "uploaded.",
+          12.32,
+          12.6
+        ],
+        [
+          "Export",
+          13.36,
+          13.92
+        ],
+        [
+          "the",
+          13.92,
+          14.16
+        ],
+        [
+          "beat",
+          14.16,
+          14.34
+        ],
+        [
+          "grid",
+          14.34,
+          14.5
+        ],
+        [
+          "to",
+          14.5,
+          14.72
+        ],
+        [
+          "Final",
+          14.72,
+          15.0
+        ],
+        [
+          "Cut,",
+          15.0,
+          15.22
+        ],
+        [
+          "Premiere,",
+          15.4,
+          15.66
+        ],
+        [
+          "or",
+          15.94,
+          16.1
+        ],
+        [
+          "DaVinci,",
+          16.1,
+          16.52
+        ],
+        [
+          "and",
+          16.58,
+          16.96
+        ],
+        [
+          "cut",
+          16.96,
+          17.14
+        ],
+        [
+          "on",
+          17.14,
+          17.3
+        ],
+        [
+          "the",
+          17.3,
+          17.4
+        ],
+        [
+          "beat.",
+          17.4,
+          17.62
+        ],
+        [
+          "Life2Film",
+          18.74,
+          19.3
+        ],
+        [
+          ".com",
+          19.3,
+          19.76
+        ],
+        [
+          "slash",
+          19.76,
+          20.24
+        ],
+        [
+          "tools.",
+          20.24,
+          20.7
+        ],
+        [
+          "Free!",
+          21.04,
+          21.46
+        ]
+      ],
+      "from": 4.5,
+      "to": 18.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/bpm-detector-voice.wav",
+      "text": "This song is a hundred and twenty-eight BPM. I found that in two seconds. Drop any song into the free BPM finder. It finds the tempo and every beat, right in your browser. Nothing is uploaded. Export the beat grid to Final Cut, Premiere or DaVinci, and cut on the beat. Life2Film dot com, slash tools. Free.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 4.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.85,
+        "gain": 0.5
+      }
+    ]
+  },
+  "kind": "creative",
+  "id": "bpm-detector-169",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/bpm-detector-169.mp4",
+  "poster": "out/bpm-detector-169/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f04d330a5209d8bf4bc9e7189feedf4f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

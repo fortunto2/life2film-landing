@@ -1,0 +1,87 @@
+{
+ "url": "https://life2film.com/tools/auto-montage/",
+ "voice": "lib:voices/cartesia-molly",
+ "fixtures": [
+  [
+   "clips",
+   "assets/fixtures/clips",
+   "5",
+   "6"
+  ]
+ ],
+ "hook": {
+  "text": "Five clips and a song",
+  "value": "0:15",
+  "unit": "cut on the beat",
+  "asset": "assets/fixtures/montage-out.mp4",
+  "pulse": 128,
+  "beat0": 0,
+  "line": "Five clips and a song became this fifteen-second edit, cut on the beat."
+ },
+ "steps": [
+  {
+   "line": "Drop your clips into the free auto montage.",
+   "text": "Drop your clips",
+   "from": 1.2,
+   "to": "song",
+   "motif": {
+    "kind": "fly",
+    "images": [
+     "assets/fixtures/clips/clip1.jpg",
+     "assets/fixtures/clips/clip2.jpg",
+     "assets/fixtures/clips/clip3.jpg",
+     "assets/fixtures/clips/clip4.jpg",
+     "assets/fixtures/clips/clip5.jpg"
+    ],
+    "from": 0.3,
+    "step": 0.28
+   }
+  },
+  {
+   "line": "Add a song and pick the length.",
+   "text": "Add a song",
+   "from": "song",
+   "to": "run"
+  },
+  {
+   "line": "It finds the beat and cuts your clips to it, right in your browser.",
+   "text": "It cuts on the beat",
+   "from": "run",
+   "to": "end",
+   "motif": {
+    "kind": "pulse",
+    "bpm": 128,
+    "beat0": 0,
+    "label": "128"
+   }
+  }
+ ],
+ "end": {
+  "line": "Life2Film dot com, slash tools. Free.",
+  "text": "Free \u00b7 in your browser \u00b7 nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Auto Montage: make a video edit to music automatically (free, online)",
+  "description": "Make a music video from your clips automatically: drop up to 10 clips and a song into the free auto montage, pick 15, 30 or 60 seconds, and it cuts your clips on the beat in your browser. Nothing is uploaded. Download the edit as MP4 in 9:16 or 16:9.",
+  "tags": [
+   "auto montage",
+   "automatic video editing",
+   "edit video to music",
+   "beat sync video",
+   "music video maker",
+   "cut on the beat",
+   "montage maker",
+   "free video editor online"
+  ],
+  "links": [
+   {
+    "label": "Life2Film for iPhone (your videos turned into films)",
+    "url": "https://apps.apple.com/app/id6761656888?pt=128499174&ct=yt-{slug}&mt=8"
+   }
+  ]
+ }
+}

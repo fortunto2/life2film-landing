@@ -1,0 +1,90 @@
+{
+ "name": "Scene Detector",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/tools/scene-detector/",
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/tools/scene-detector/",
+   "scenarios": {
+    "run": {
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "hide": "nav"
+      },
+      {
+       "scroll": ".tool",
+       "offset": 12
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "#file",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/shots.mp4"
+       ]
+      },
+      {
+       "until": "#result",
+       "timeout": 90000,
+       "mark": "result"
+      },
+      {
+       "wait": 1500
+      },
+      {
+       "scroll": "#shotGrid",
+       "offset": 90,
+       "ms": 900
+      },
+      {
+       "wait": 300,
+       "mark": "grid"
+      },
+      {
+       "wait": 2200
+      },
+      {
+       "scroll": "#format",
+       "offset": 200,
+       "ms": 700
+      },
+      {
+       "wait": 300,
+       "mark": "export"
+      },
+      {
+       "select": "#format",
+       "value": "fcpxml"
+      },
+      {
+       "wait": 500
+      },
+      {
+       "move": "#save"
+      },
+      {
+       "wait": 1400,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

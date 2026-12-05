@@ -1,0 +1,87 @@
+{
+ "name": "Auto Montage",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/tools/auto-montage/",
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/tools/auto-montage/",
+   "scenarios": {
+    "run": {
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "hide": "nav"
+      },
+      {
+       "scroll": ".tool",
+       "offset": 12
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "#file",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/clip1.mp4",
+        "assets/fixtures/clips/clip2.mp4",
+        "assets/fixtures/clips/clip3.mp4",
+        "assets/fixtures/clips/clip4.mp4",
+        "assets/fixtures/clips/clip5.mp4"
+       ]
+      },
+      {
+       "wait": 700,
+       "mark": "song"
+      },
+      {
+       "files": "#song",
+       "at": "label.song",
+       "set": [
+        "assets/fixtures/party-track.m4a"
+       ]
+      },
+      {
+       "wait": 600
+      },
+      {
+       "select": "#target",
+       "value": "15"
+      },
+      {
+       "select": "#shape",
+       "value": "9:16"
+      },
+      {
+       "wait": 400,
+       "mark": "run"
+      },
+      {
+       "download": "#run",
+       "save": "assets/fixtures/montage-out.mp4",
+       "timeout": 240000,
+       "mark": "saved"
+      },
+      {
+       "wait": 1800,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

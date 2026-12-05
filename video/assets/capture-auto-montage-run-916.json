@@ -1,0 +1,32 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-auto-montage-run-916.mp4",
+  "rights": "own",
+  "product": "auto-montage",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/auto-montage/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.946,
+      "song": 3.083,
+      "run": 5.327,
+      "saved": 11.136,
+      "end": 12.937
+    },
+    "downloads": {
+      "assets/fixtures/montage-out.mp4": 11.136
+    }
+  },
+  "kind": "asset",
+  "id": "capture-auto-montage-run-916"
+}

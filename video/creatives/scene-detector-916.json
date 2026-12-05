@@ -1,0 +1,369 @@
+{
+  "title": "Scene Detector: find every cut in a video (free, online) — tool demo 9:16",
+  "product": "scene-detector",
+  "format": "9:16",
+  "hook": "This video has 9 shots",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "text": "This video has",
+      "value": "9",
+      "unit": "shots",
+      "beat0": 0.0,
+      "asset": "assets/fixtures/shots.mp4",
+      "tag": "Scene Detector · free, online",
+      "at": 0.35,
+      "dur": 4.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-scene-detector-run-916.mp4",
+      "from": 1.2,
+      "to": 4.648,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.1
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-scene-detector-run-916.mp4",
+      "from": 4.648,
+      "to": 10.563,
+      "step": 2,
+      "text": "It finds every cut",
+      "dur": 4.7,
+      "motif": {
+        "kind": "segments",
+        "n": 9,
+        "from": 0.5,
+        "step": 0.22
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-scene-detector-run-916.mp4",
+      "from": 10.563,
+      "to": 13.308,
+      "step": 3,
+      "text": "Export the cuts",
+      "dur": 4.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "url": "life2film.com/tools/scene-detector",
+      "line": "Free · in your browser · nothing uploaded",
+      "dur": 4.0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "sweep"
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "This",
+          0.0,
+          0.28
+        ],
+        [
+          "video",
+          0.28,
+          0.52
+        ],
+        [
+          "has",
+          0.52,
+          0.76
+        ],
+        [
+          "nine",
+          0.76,
+          1.08
+        ],
+        [
+          "shots.",
+          1.08,
+          1.62
+        ],
+        [
+          "I",
+          1.76,
+          2.06
+        ],
+        [
+          "found",
+          2.06,
+          2.22
+        ],
+        [
+          "every",
+          2.22,
+          2.56
+        ],
+        [
+          "cut",
+          2.56,
+          2.84
+        ],
+        [
+          "in",
+          2.84,
+          3.02
+        ],
+        [
+          "seconds.",
+          3.02,
+          3.42
+        ],
+        [
+          "Drop",
+          4.04,
+          4.68
+        ],
+        [
+          "a",
+          4.68,
+          4.82
+        ],
+        [
+          "video",
+          4.82,
+          5.08
+        ],
+        [
+          "into",
+          5.08,
+          5.44
+        ],
+        [
+          "the",
+          5.44,
+          5.6
+        ],
+        [
+          "Free",
+          5.6,
+          5.82
+        ],
+        [
+          "Scene",
+          5.82,
+          6.14
+        ],
+        [
+          "Detector.",
+          6.14,
+          6.64
+        ],
+        [
+          "It",
+          7.12,
+          7.76
+        ],
+        [
+          "finds",
+          7.76,
+          8.06
+        ],
+        [
+          "every",
+          8.06,
+          8.42
+        ],
+        [
+          "cut",
+          8.42,
+          8.76
+        ],
+        [
+          "and",
+          8.76,
+          9.08
+        ],
+        [
+          "shows",
+          9.08,
+          9.32
+        ],
+        [
+          "each",
+          9.32,
+          9.7
+        ],
+        [
+          "shot",
+          9.7,
+          10.12
+        ],
+        [
+          "right",
+          10.12,
+          10.66
+        ],
+        [
+          "in",
+          10.66,
+          10.84
+        ],
+        [
+          "your",
+          10.84,
+          10.96
+        ],
+        [
+          "browser.",
+          10.96,
+          11.28
+        ],
+        [
+          "Export",
+          11.86,
+          12.5
+        ],
+        [
+          "the",
+          12.5,
+          12.74
+        ],
+        [
+          "cuts",
+          12.74,
+          13.0
+        ],
+        [
+          "as",
+          13.0,
+          13.14
+        ],
+        [
+          "markers",
+          13.14,
+          13.54
+        ],
+        [
+          "for",
+          13.54,
+          13.82
+        ],
+        [
+          "Final",
+          13.82,
+          14.2
+        ],
+        [
+          "Cut,",
+          14.2,
+          14.4
+        ],
+        [
+          "Premiere,",
+          14.64,
+          14.92
+        ],
+        [
+          "or",
+          15.26,
+          15.46
+        ],
+        [
+          "DaVinci.",
+          15.46,
+          15.86
+        ],
+        [
+          "Life2Film",
+          17.06,
+          17.7
+        ],
+        [
+          ".com",
+          17.7,
+          18.12
+        ],
+        [
+          "slash",
+          18.12,
+          18.64
+        ],
+        [
+          "tools.",
+          18.64,
+          19.1
+        ],
+        [
+          "Free!",
+          19.44,
+          19.86
+        ]
+      ],
+      "from": 4.2,
+      "to": 16.700000000000003
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/scene-detector-voice.wav",
+      "text": "This video has nine shots. I found every cut in seconds. Drop a video into the free scene detector. It finds every cut and shows each shot, right in your browser. Export the cuts as markers for Final Cut, Premiere or DaVinci. Life2Film dot com, slash tools. Free.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.250000000000004,
+        "gain": 0.5
+      }
+    ]
+  },
+  "kind": "creative",
+  "id": "scene-detector-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/scene-detector-916.mp4",
+  "poster": "out/scene-detector-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d2ec643ebc6f30e331cfdde0e7281bff"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}
