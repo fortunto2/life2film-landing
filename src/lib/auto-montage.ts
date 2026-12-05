@@ -11,6 +11,7 @@
 import { loadMediabunny } from './encode';
 import { openVideo, type OpenedVideo } from './canvas-out';
 import { frameSchedule, renderShots, type Shot } from './render-shots';
+import type { Cut } from './edit-export';
 import { decodeAnyAudio } from './audio-io';
 
 export { frameSchedule, type Shot };
@@ -102,7 +103,7 @@ async function songBeats(p: Planner, song: File): Promise<{ beats: number[]; bpm
   return { beats: r.beats, bpm: r.bpm, duration: raw.duration };
 }
 
-export interface MontageResult { blob: Blob; duration: number; shots: number; clipsUsed: number; bpm: number }
+export interface MontageResult { blob: Blob; duration: number; shots: number; clipsUsed: number; bpm: number; cuts: Cut[] }
 
 export async function autoMontage(
   clips: File[], song: File, target: number, shape: 'auto' | '9:16' | '16:9',
@@ -131,6 +132,8 @@ export async function autoMontage(
   const portrait = shape === '9:16' || (shape === 'auto' && opened.filter((c) => c.height > c.width).length * 2 >= opened.length);
   const [W, H] = portrait ? [720, 1280] : [1280, 720];
   const { blob } = await renderShots(opened, shots, { W, H, song, onProgress: (f) => onStage('render', f) });
-  return { blob, duration, shots: shots.length, clipsUsed: new Set(shots.map((s) => s.source_id)).size, bpm: music.bpm };
+  // the same plan as an edit an editor can open (Premiere, Resolve, Final Cut)
+  const cuts: Cut[] = shots.map((s) => ({ file: clips[s.source_id]?.name ?? `clip${s.source_id + 1}`, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));
+  return { blob, duration, shots: shots.length, clipsUsed: new Set(shots.map((s) => s.source_id)).size, bpm: music.bpm, cuts };
 }
 

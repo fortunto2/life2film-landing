@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { recLength, toEditEDL, toEditFCPXML, toEditOTIO, type Cut } from './edit-export';
+
+const cuts: Cut[] = [
+  { file: 'clip1.mp4', srcIn: 2, srcOut: 3.4, recIn: 0 },
+  { file: 'clip3.mp4', srcIn: 0.5, srcOut: 1.44, recIn: 1.4 },
+  { file: 'clip1.mp4', srcIn: 4, srcOut: 6, recIn: 2.34, speed: 2 },
+];
+const opts = { title: 'montage', rate: 25, duration: 3.34, song: 'song.m4a' };
+
+describe('edit export', () => {
+  it('a sped-up shot is shorter on the timeline than its source part', () => {
+    expect(recLength(cuts[2])).toBeCloseTo(1);
+    expect(recLength(cuts[0])).toBeCloseTo(1.4);
+  });
+
+  it('EDL: one event per shot with source and record timecodes, the clip name, the song', () => {
+    const edl = toEditEDL(cuts, opts);
+    expect(edl).toContain('001  AX       V     C        00:00:02:00 00:00:03:10 00:00:00:00 00:00:01:10');
+    expect(edl).toContain('002  AX       V     C        00:00:00:13 00:00:01:11 00:00:01:10 00:00:02:09');
+    expect(edl).toContain('* FROM CLIP NAME: clip3.mp4');
+    expect(edl).toContain('M2   AX       050.0');
+    expect(edl).toContain('004  AX       A     C        00:00:00:00 00:00:03:09');
+    expect(edl).toContain('* FROM CLIP NAME: song.m4a');
+  });
+
+  it('OTIO: clips in record order with their source ranges, a gap where nothing plays, a song track', () => {
+    const o = JSON.parse(toEditOTIO([cuts[0], { ...cuts[1], recIn: 2 }], opts));
+    const [video, audio] = o.tracks.children;
+    expect(video.children.map((c: { OTIO_SCHEMA: string }) => c.OTIO_SCHEMA)).toEqual(['Clip.2', 'Gap.1', 'Clip.2']);
+    expect(video.children[0].source_range.start_time.value).toBe(50);
+    expect(video.children[0].source_range.duration.value).toBe(35);
+    expect(video.children[1].source_range.duration.value).toBe(15);
+    expect(video.children[2].media_references.DEFAULT_MEDIA.target_url).toBe('clip3.mp4');
+    expect(audio.kind).toBe('Audio');
+    expect(audio.children[0].name).toBe('song.m4a');
+  });
+
+  it('FCPXML: one asset per file, shots at their offsets, the song connected below', () => {
+    const x = toEditFCPXML(cuts, opts);
+    expect(x.match(/<asset id="a\d"/g)).toHaveLength(2);
+    expect(x).toContain('<asset-clip ref="a2" offset="35/25s" start="13/25s" duration="24/25s" name="clip3.mp4">');
+    expect(x).toContain('<asset-clip ref="s1" lane="-1"');
+    expect(x.indexOf('ref="a1" offset="0/25s"')).toBeLessThan(x.indexOf('ref="a2"'));
+  });
+});
