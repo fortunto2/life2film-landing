@@ -8,7 +8,7 @@
   "unit": "BPM",
   "pulse": 128,
   "beat0": 0,
-  "line": "This one is a hundred and twenty-eight BPM. Found in two seconds."
+  "line": "Drop the song in. A hundred and twenty-eight BPM, and every beat, free."
  },
  "steps": [
   {
@@ -110,16 +110,22 @@
   ]
  },
  "problem": {
-  "text": "Guessing the tempo by ear?",
-  "line": "Still guessing the tempo by ear?",
+  "text": "Cutting a video to a song?",
+  "line": "Cutting a video to a song? Counting beats by hand, or paying for a plugin?",
   "icon": "clock",
   "audio": "assets/fixtures/party-track.m4a",
   "from": 4.0
  },
  "result": {
-  "text": "Cut on every beat",
+  "text": "Every cut on a beat",
   "line": "Now every cut lands on a beat.",
   "asset": "assets/fixtures/montage-out.mp4",
   "from": 5.0
- }
+ },
+ "formats": [
+  "9:16",
+  "16:9",
+  "4:5",
+  "1:1"
+ ]
 }

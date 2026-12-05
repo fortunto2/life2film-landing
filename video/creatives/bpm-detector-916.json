@@ -9,8 +9,8 @@
       "type": "rings",
       "act": "problem",
       "mark": true,
-      "text": "Guessing the tempo by ear?",
-      "dur": 2.4,
+      "text": "Cutting a video to a song?",
+      "dur": 5.3,
       "audio": "assets/fixtures/party-track.m4a",
       "from": 4.0,
       "pulse": 128,
@@ -32,7 +32,7 @@
       "beat0": 0,
       "tag": "BPM Finder · free, online",
       "at": 0.35,
-      "dur": 4.2,
+      "dur": 5.1,
       "mark": true,
       "trust": [
         "Free",
@@ -111,7 +111,7 @@
     {
       "type": "beats",
       "asset": "assets/fixtures/montage-out.mp4",
-      "text": "Cut on every beat",
+      "text": "Every cut on a beat",
       "from": 5.0,
       "to": 8.0,
       "bpm": 128,
@@ -147,7 +147,7 @@
           "emit": 6
         },
         {
-          "t": 2.4,
+          "t": 5.3,
           "at": "hero",
           "glyph": {
             "text": "128",
@@ -158,14 +158,14 @@
           "morph": 0.6
         },
         {
-          "t": 6.6,
+          "t": 10.399999999999999,
           "at": "badge",
           "glyph": {
             "icon": "music"
           }
         },
         {
-          "t": 9.5,
+          "t": 13.299999999999999,
           "at": "badge",
           "glyph": {
             "icon": "beat",
@@ -175,22 +175,23 @@
           "wave": true
         },
         {
-          "t": 12.3,
+          "t": 16.099999999999998,
           "at": "badge",
           "glyph": {
             "icon": "export"
           }
         },
         {
-          "t": 16.6,
+          "t": 20.4,
           "at": "top",
           "glyph": {
-            "icon": "beat"
+            "icon": "beat",
+            "text": "128"
           },
           "pulse": true
         },
         {
-          "t": 19.6,
+          "t": 23.4,
           "at": "logo",
           "glyph": {
             "icon": "play",
@@ -210,309 +211,364 @@
       "kind": "captions",
       "words": [
         [
-          "Still",
+          "Cutting",
           0.0,
-          0.38
-        ],
-        [
-          "guessing",
-          0.38,
-          0.76
-        ],
-        [
-          "the",
-          0.76,
-          0.92
-        ],
-        [
-          "tempo",
-          0.92,
-          1.16
-        ],
-        [
-          "by",
-          1.16,
-          1.34
-        ],
-        [
-          "ear?",
-          1.34,
-          1.6
-        ],
-        [
-          "This",
-          2.08,
-          2.7
-        ],
-        [
-          "one",
-          2.7,
-          2.88
-        ],
-        [
-          "is",
-          2.88,
-          3.08
-        ],
-        [
-          "128",
-          3.08,
-          3.5
-        ],
-        [
-          "BPM,",
-          3.5,
-          4.4
-        ],
-        [
-          "found",
-          4.66,
-          5.04
-        ],
-        [
-          "in",
-          5.04,
-          5.22
-        ],
-        [
-          "two",
-          5.22,
-          5.42
-        ],
-        [
-          "seconds.",
-          5.42,
-          5.78
-        ],
-        [
-          "Drop",
-          6.3,
-          6.92
-        ],
-        [
-          "any",
-          6.92,
-          7.14
-        ],
-        [
-          "song",
-          7.14,
-          7.5
-        ],
-        [
-          "into",
-          7.5,
-          7.82
-        ],
-        [
-          "the",
-          7.82,
-          7.96
-        ],
-        [
-          "BPM",
-          7.96,
-          8.3
-        ],
-        [
-          "finder.",
-          8.3,
-          8.86
-        ],
-        [
-          "It",
-          9.08,
-          9.7
-        ],
-        [
-          "finds",
-          9.7,
-          10.06
-        ],
-        [
-          "the",
-          10.06,
-          10.18
-        ],
-        [
-          "tempo",
-          10.18,
-          10.58
-        ],
-        [
-          "and",
-          10.58,
-          10.92
-        ],
-        [
-          "every",
-          10.92,
-          11.28
-        ],
-        [
-          "beat.",
-          11.28,
-          11.6
-        ],
-        [
-          "Take",
-          11.98,
-          12.6
-        ],
-        [
-          "the",
-          12.6,
-          12.7
-        ],
-        [
-          "beats",
-          12.7,
-          12.94
-        ],
-        [
-          "to",
-          12.94,
-          13.08
-        ],
-        [
-          "Premiere,",
-          13.08,
-          13.34
-        ],
-        [
-          "Resolve,",
-          13.68,
-          14.34
-        ],
-        [
-          "or",
-          14.36,
-          14.56
-        ],
-        [
-          "Final",
-          14.56,
-          14.94
-        ],
-        [
-          "Cut",
-          14.94,
-          15.16
-        ],
-        [
-          "as",
-          15.16,
-          15.38
-        ],
-        [
-          "markers.",
-          15.38,
-          15.76
-        ],
-        [
-          "Now",
-          16.22,
-          16.84
-        ],
-        [
-          "every",
-          16.84,
-          17.22
-        ],
-        [
-          "cut",
-          17.22,
-          17.48
-        ],
-        [
-          "lands",
-          17.48,
-          17.8
-        ],
-        [
-          "on",
-          17.8,
-          18.06
+          0.4
         ],
         [
           "a",
-          18.06,
-          18.14
+          0.4,
+          0.48
         ],
         [
-          "beat.",
-          18.14,
-          18.3
+          "video",
+          0.48,
+          0.76
         ],
         [
-          "Free",
-          19.32,
-          19.94
+          "to",
+          0.76,
+          1.0
+        ],
+        [
+          "a",
+          1.0,
+          1.14
+        ],
+        [
+          "song,",
+          1.14,
+          1.44
+        ],
+        [
+          "counting",
+          1.6,
+          2.08
+        ],
+        [
+          "beats",
+          2.08,
+          2.4
+        ],
+        [
+          "by",
+          2.4,
+          2.6
+        ],
+        [
+          "hand,",
+          2.6,
+          2.98
+        ],
+        [
+          "or",
+          3.16,
+          3.5
+        ],
+        [
+          "paying",
+          3.5,
+          3.84
+        ],
+        [
+          "for",
+          3.84,
+          4.04
+        ],
+        [
+          "a",
+          4.04,
+          4.2
+        ],
+        [
+          "plug",
+          4.2,
+          4.36
+        ],
+        [
+          "-in.",
+          4.36,
+          4.58
+        ],
+        [
+          "Drop",
+          5.1,
+          5.66
+        ],
+        [
+          "the",
+          5.66,
+          5.78
+        ],
+        [
+          "song",
+          5.78,
+          5.98
+        ],
+        [
+          "in,",
+          5.98,
+          6.22
+        ],
+        [
+          "128",
+          6.36,
+          6.92
+        ],
+        [
+          "BPM,",
+          6.92,
+          7.88
         ],
         [
           "and",
-          19.94,
-          20.26
+          8.12,
+          8.4
         ],
         [
-          "private.",
-          20.26,
-          20.68
+          "every",
+          8.4,
+          8.72
+        ],
+        [
+          "beat,",
+          8.72,
+          9.0
+        ],
+        [
+          "free.",
+          9.16,
+          9.54
+        ],
+        [
+          "Drop",
+          10.18,
+          10.74
+        ],
+        [
+          "any",
+          10.74,
+          10.98
+        ],
+        [
+          "song",
+          10.98,
+          11.3
+        ],
+        [
+          "into",
+          11.3,
+          11.62
+        ],
+        [
+          "the",
+          11.62,
+          11.76
+        ],
+        [
+          "BPM",
+          11.76,
+          12.08
+        ],
+        [
+          "Finder.",
+          12.08,
+          12.52
         ],
         [
           "It",
-          20.9,
-          21.22
+          12.98,
+          13.54
         ],
         [
-          "runs",
-          21.22,
-          21.38
+          "finds",
+          13.54,
+          13.88
         ],
         [
-          "on",
-          21.38,
-          21.54
+          "the",
+          13.88,
+          14.02
         ],
         [
-          "your",
-          21.54,
-          21.64
-        ],
-        [
-          "computer",
-          21.64,
-          22.02
+          "tempo",
+          14.02,
+          14.34
         ],
         [
           "and",
-          22.02,
-          22.36
+          14.34,
+          14.72
+        ],
+        [
+          "every",
+          14.72,
+          15.08
+        ],
+        [
+          "beat.",
+          15.08,
+          15.4
+        ],
+        [
+          "Take",
+          15.84,
+          16.4
+        ],
+        [
+          "the",
+          16.4,
+          16.5
+        ],
+        [
+          "beats",
+          16.5,
+          16.74
+        ],
+        [
+          "to",
+          16.74,
+          16.9
+        ],
+        [
+          "Premiere,",
+          16.9,
+          17.14
+        ],
+        [
+          "Resolve,",
+          17.48,
+          18.12
+        ],
+        [
+          "or",
+          18.16,
+          18.36
+        ],
+        [
+          "Final",
+          18.36,
+          18.74
+        ],
+        [
+          "Cut",
+          18.74,
+          18.96
+        ],
+        [
+          "as",
+          18.96,
+          19.18
+        ],
+        [
+          "markers.",
+          19.18,
+          19.52
+        ],
+        [
+          "Now",
+          20.1,
+          20.66
+        ],
+        [
+          "every",
+          20.66,
+          20.98
+        ],
+        [
+          "cut",
+          20.98,
+          21.3
+        ],
+        [
+          "lands",
+          21.3,
+          21.6
+        ],
+        [
+          "on",
+          21.6,
+          21.86
+        ],
+        [
+          "a",
+          21.86,
+          21.96
+        ],
+        [
+          "beat.",
+          21.96,
+          22.1
+        ],
+        [
+          "Free",
+          23.2,
+          23.76
+        ],
+        [
+          "and",
+          23.76,
+          24.06
+        ],
+        [
+          "private.",
+          24.06,
+          24.4
+        ],
+        [
+          "It",
+          24.68,
+          25.0
+        ],
+        [
+          "runs",
+          25.0,
+          25.18
+        ],
+        [
+          "on",
+          25.18,
+          25.34
+        ],
+        [
+          "your",
+          25.34,
+          25.44
+        ],
+        [
+          "computer,",
+          25.44,
+          25.84
+        ],
+        [
+          "and",
+          25.92,
+          26.2
         ],
         [
           "nothing",
-          22.36,
-          22.72
+          26.2,
+          26.56
         ],
         [
           "is",
-          22.72,
-          22.92
+          26.56,
+          26.72
         ],
         [
           "uploaded.",
-          22.92,
-          23.18
+          26.72,
+          26.98
         ]
       ],
-      "from": 6.5,
-      "to": 19.6
+      "from": 10.299999999999999,
+      "to": 23.4
     }
   ],
   "audio": {
     "voice": {
       "file": "assets/bpm-detector-voice.wav",
-      "text": "Still guessing the tempo by ear? This one is a hundred and twenty-eight BPM. Found in two seconds. Drop any song into the BPM finder. It finds the tempo and every beat. Take the beats to Premiere, Resolve or Final Cut as markers. Now every cut lands on a beat. Free and private. It runs on your computer, and nothing is uploaded.",
+      "text": "Cutting a video to a song? Counting beats by hand, or paying for a plugin? Drop the song in. A hundred and twenty-eight BPM, and every beat, free. Drop any song into the BPM finder. It finds the tempo and every beat. Take the beats to Premiere, Resolve or Final Cut as markers. Now every cut lands on a beat. Free and private. It runs on your computer, and nothing is uploaded.",
       "at": 0.0,
       "lang": "en"
     },
@@ -526,37 +582,37 @@
       },
       {
         "sound": "synth:whoosh",
-        "at": 2.05,
+        "at": 4.95,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 6.25,
+        "at": 10.049999999999999,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 9.15,
+        "at": 12.95,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 11.950000000000001,
+        "at": 15.749999999999998,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 16.25,
+        "at": 20.049999999999997,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 19.25,
+        "at": 23.049999999999997,
         "gain": 0.3
       },
       {
         "sound": "synth:pop",
-        "at": 20.150000000000002,
+        "at": 23.95,
         "gain": 0.5
       }
     ]
@@ -571,7 +627,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "75dfbdf91ba5fd32273b2695b4249143"
+      "film": "6f24b0e12d50802d79584029f7c19071"
     },
     "voice": null,
     "safe_zone": null,
