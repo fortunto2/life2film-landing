@@ -51,6 +51,8 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
 EXTRA = {
+    # the voice says "with the sound reversed": the box must be ticked on camera (it was not)
+    "reverse-video": [{"click": "#sound"}],
     # rules 4 and 10: the overlay as big as the tool allows (`studio proof` refused 1.3 % of the frame)
     "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}, {"slide": "#size", "value": 0.34}, {"slide": "#opacity", "value": 1}],
     "add-music-to-video": [{"files": "#music", "set": [f"{FIX}/party-track.m4a"]}],
