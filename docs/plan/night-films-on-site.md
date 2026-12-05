@@ -24,3 +24,11 @@ Not placed (need taste): see the report at the end of the run.
   and `audioTracks` plays in Safari only. Page picks `<slug>-916-<lang>.mp4`, falls back to en.
   Needs: lines + on-screen text translated per draft row, the voice's `lang` per film (Cartesia sonic is
   multilingual, one voice id), `site` writes per-language files. After the English set is live.
+
+## State 6 Dec 2026, 03:00
+- [x] 44 films live in the right column (all but video-splitter: its «6 Shorts» is not measured), Cartesia voice
+- [x] Feed behaviour: muted autoplay in view, tap = sound, corner = pause; app card = tabs iPhone | Mac
+- [x] YouTube: `video/factory/youtube-queue.sh` (44 private uploads, 5 a day), descriptions in `video/factory/youtube/`
+- [ ] Rustam picks the channel (Rust Starman default, or `YT_ACCOUNT=sds`) and runs the queue
+- [ ] Loop: read `video_played` / `video_sound_on` per `tool-<slug>-short` and app clicks per `tool-<slug>` a week after 6 Dec
+- [ ] Per-language films; video-splitter measured; video-filters (curves), key-finder (two songs) stronger
