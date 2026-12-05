@@ -44,7 +44,9 @@ INPUTS = {
 INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
              "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
-             "video-trimmer": [f"{FIX}/clips/talk.mp4"]}
+             "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"]}
+# video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
+SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
 EXTRA = {
     "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}],
@@ -199,6 +201,10 @@ def proof(slug: str, row: list) -> dict | None:
     if fmt in ("srt", "webvtt"):
         text = [ln.strip() for ln in raw.read_text(errors="ignore").splitlines() if ln.strip() and "-->" not in ln and not ln.strip().isdigit() and ln.strip() != "WEBVTT"]
         return {"kind": "captions", "before": src, "text": text[:6], "labels": ["", "Subtitles"]}
+    if slug in SOUND_ONLY:
+        out = VIDEO / FIX / "out" / f"{slug}.m4a"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-vn", "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
+        return {"kind": "audio", "before": src, "after": f"{FIX}/out/{out.name}", "labels": ["Before", "After"]}
     if "video" in kinds and fmt != "image2":
         out = VIDEO / FIX / "out" / f"{slug}.mp4"
         # every output plays as an mp4 in the film (a GIF too), its own name kept on the label
