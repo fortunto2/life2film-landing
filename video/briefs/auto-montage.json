@@ -39,7 +39,7 @@
   },
   {
    "line": "Add a song and pick the length.",
-   "text": "Add a song",
+   "text": "Add a song", "icon": "music",
    "from": "song",
    "to": "run"
   },

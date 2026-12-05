@@ -19,7 +19,7 @@
  "steps": [
   {
    "line": "Drop a video into the free scene detector.",
-   "text": "Drop a video",
+   "text": "Drop a video", "icon": "film",
    "from": 1.2,
    "to": "result"
   },
@@ -37,7 +37,7 @@
   },
   {
    "line": "Export the cuts as markers for Final Cut, Premiere or DaVinci.",
-   "text": "Export the cuts",
+   "text": "Export the cuts", "icon": "export",
    "from": "export",
    "to": "end"
   }

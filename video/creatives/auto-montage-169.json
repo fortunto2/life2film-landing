@@ -15,7 +15,8 @@
       "asset": "assets/fixtures/montage-out.mp4",
       "tag": "Auto Montage · free, online",
       "at": 0.35,
-      "dur": 4.7
+      "dur": 4.7,
+      "mark": true
     },
     {
       "type": "web",
@@ -24,19 +25,7 @@
       "to": 3.062,
       "step": 1,
       "text": "Drop your clips",
-      "dur": 3.1,
-      "motif": {
-        "kind": "fly",
-        "images": [
-          "assets/fixtures/clips/clip1.jpg",
-          "assets/fixtures/clips/clip2.jpg",
-          "assets/fixtures/clips/clip3.jpg",
-          "assets/fixtures/clips/clip4.jpg",
-          "assets/fixtures/clips/clip5.jpg"
-        ],
-        "from": 0.3,
-        "step": 0.28
-      }
+      "dur": 3.1
     },
     {
       "type": "web",
@@ -54,17 +43,12 @@
       "to": 12.373,
       "step": 3,
       "text": "It cuts on the beat",
-      "dur": 4.2,
-      "motif": {
-        "kind": "pulse",
-        "bpm": 128,
-        "beat0": 0,
-        "label": "128"
-      }
+      "dur": 4.2
     },
     {
       "type": "rings",
       "act": "end",
+      "mark": true,
       "url": "life2film.com/tools/auto-montage",
       "line": "Free · in your browser · nothing uploaded",
       "dur": 4.0
@@ -72,7 +56,69 @@
   ],
   "layers": [
     {
-      "kind": "sweep"
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "rings": 2,
+          "glyph": {
+            "text": "0:15",
+            "sub": "cut on the beat"
+          },
+          "pulse": true
+        },
+        {
+          "t": 4.7,
+          "at": "badge",
+          "rings": 1,
+          "glyph": {
+            "icon": "clips"
+          },
+          "fly": {
+            "images": [
+              "assets/fixtures/clips/clip1.jpg",
+              "assets/fixtures/clips/clip2.jpg",
+              "assets/fixtures/clips/clip3.jpg",
+              "assets/fixtures/clips/clip4.jpg",
+              "assets/fixtures/clips/clip5.jpg"
+            ],
+            "from": 0.3,
+            "step": 0.28
+          }
+        },
+        {
+          "t": 7.800000000000001,
+          "at": "badge",
+          "rings": 1,
+          "glyph": {
+            "icon": "music"
+          }
+        },
+        {
+          "t": 10.600000000000001,
+          "at": "badge",
+          "rings": 1,
+          "glyph": {
+            "icon": "beat",
+            "text": "128"
+          },
+          "pulse": true
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "rings": 14,
+          "glyph": {
+            "icon": "play"
+          },
+          "morph": 1.1
+        }
+      ],
+      "beats": {
+        "bpm": 128.0,
+        "beat0": 0.0
+      }
     },
     {
       "kind": "captions",
@@ -374,7 +420,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "09188c46befb4f4263bd2b9556de5e7d"
+      "film": "23bf337b87dc16a1bdf43c78a3cb493b"
     },
     "voice": null,
     "safe_zone": null,

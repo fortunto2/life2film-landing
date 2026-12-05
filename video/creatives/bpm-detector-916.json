@@ -14,7 +14,8 @@
       "beat0": 0,
       "tag": "BPM Finder · free, online",
       "at": 0.35,
-      "dur": 4.6
+      "dur": 4.6,
+      "mark": true
     },
     {
       "type": "web",
@@ -32,13 +33,7 @@
       "to": 6.213,
       "step": 2,
       "text": "It finds every beat",
-      "dur": 5.5,
-      "motif": {
-        "kind": "pulse",
-        "bpm": 128,
-        "beat0": 0,
-        "label": "128"
-      }
+      "dur": 5.5
     },
     {
       "type": "web",
@@ -47,17 +42,12 @@
       "to": 8.93,
       "step": 3,
       "text": "Cut on the beat",
-      "dur": 4.8,
-      "motif": {
-        "kind": "segments",
-        "n": 8,
-        "from": 0.5,
-        "step": 0.23
-      }
+      "dur": 4.8
     },
     {
       "type": "rings",
       "act": "end",
+      "mark": true,
       "url": "life2film.com/tools/bpm-detector",
       "line": "Free · in your browser · nothing uploaded",
       "dur": 4.0
@@ -65,7 +55,63 @@
   ],
   "layers": [
     {
-      "kind": "sweep"
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "rings": 2,
+          "glyph": {
+            "text": "128",
+            "sub": "BPM"
+          },
+          "pulse": true
+        },
+        {
+          "t": 4.6,
+          "at": "badge",
+          "rings": 1,
+          "glyph": {
+            "icon": "music"
+          }
+        },
+        {
+          "t": 8.0,
+          "at": "badge",
+          "rings": 1,
+          "glyph": {
+            "icon": "beat",
+            "text": "128"
+          },
+          "pulse": true
+        },
+        {
+          "t": 13.5,
+          "at": "badge",
+          "rings": 2,
+          "glyph": {
+            "icon": "cut"
+          },
+          "segments": {
+            "n": 8.0,
+            "from": 0.5,
+            "step": 0.23
+          }
+        },
+        {
+          "t": 18.3,
+          "at": "logo",
+          "rings": 14,
+          "glyph": {
+            "icon": "play"
+          },
+          "morph": 1.1
+        }
+      ],
+      "beats": {
+        "bpm": 128.0,
+        "beat0": 0.0
+      }
     },
     {
       "kind": "captions",
@@ -392,7 +438,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "723b834fa6cb669ce8adf8f2455ef8bb"
+      "film": "d0748216096f6e4550b3ebc640f0d8bf"
     },
     "voice": null,
     "safe_zone": null,
