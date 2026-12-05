@@ -46,14 +46,32 @@
     ],
     "from": 0.3,
     "step": 0.28
-   }
+   },
+   "zoom": [
+    {
+     "t": 1.0,
+     "x": 0.5,
+     "y": 0.3,
+     "scale": 1.4,
+     "dur": 0.8
+    }
+   ]
   },
   {
    "line": "Add a song and pick the length.",
    "text": "Add a song",
    "icon": "music",
    "from": "song",
-   "to": "run"
+   "to": "run",
+   "zoom": [
+    {
+     "t": 0.3,
+     "x": 0.5,
+     "y": 0.55,
+     "scale": 1.35,
+     "dur": 0.8
+    }
+   ]
   },
   {
    "line": "It finds the beat and cuts your clips to it, right in your browser.",
@@ -65,7 +83,16 @@
     "bpm": 128,
     "beat0": 0,
     "label": "128"
-   }
+   },
+   "zoom": [
+    {
+     "t": 0.4,
+     "x": 0.5,
+     "y": 1.0,
+     "scale": 1.45,
+     "dur": 0.9
+    }
+   ]
   }
  ],
  "end": {

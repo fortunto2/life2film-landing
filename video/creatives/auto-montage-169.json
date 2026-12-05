@@ -7,6 +7,13 @@
   "slides": [
     {
       "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "An hour in an editor to cut clips to a song?",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
       "text": "Five clips and a song",
       "value": "0:15",
       "unit": "cut on the beat",
@@ -22,35 +29,64 @@
       "stack": [
         "assets/fixtures/clips/clip1.mp4",
         "assets/fixtures/clips/clip3.mp4",
-        "assets/fixtures/clips/clip4.mp4"
-      ]
+        "assets/fixtures/clips/clip4.mp4",
+        "assets/fixtures/clips/clip5.mp4"
+      ],
+      "reveal": 1.3
     },
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-169.mp4",
       "from": 1.2,
-      "to": 3.073,
+      "to": 3.051,
       "step": 1,
       "text": "Drop your clips",
-      "dur": 3.1
+      "dur": 3.1,
+      "zoom": [
+        {
+          "t": 1.0,
+          "x": 0.5,
+          "y": 0.3,
+          "scale": 1.4,
+          "dur": 0.8
+        }
+      ]
     },
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-169.mp4",
-      "from": 3.073,
-      "to": 5.427,
+      "from": 3.051,
+      "to": 5.343,
       "step": 2,
       "text": "Add a song",
-      "dur": 2.8
+      "dur": 2.8,
+      "zoom": [
+        {
+          "t": 0.3,
+          "x": 0.5,
+          "y": 0.55,
+          "scale": 1.35,
+          "dur": 0.8
+        }
+      ]
     },
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-169.mp4",
-      "from": 5.427,
-      "to": 13.36,
+      "from": 5.343,
+      "to": 12.555,
       "step": 3,
       "text": "It cuts on the beat",
-      "dur": 4.2
+      "dur": 4.2,
+      "zoom": [
+        {
+          "t": 0.4,
+          "x": 0.5,
+          "y": 1.0,
+          "scale": 1.45,
+          "dur": 0.9
+        }
+      ]
     },
     {
       "type": "rings",
@@ -67,15 +103,34 @@
       "keys": [
         {
           "t": 0.0,
-          "at": "side",
+          "at": "hero",
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 6
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
           "glyph": {
             "text": "0:15"
           },
           "pulse": true,
-          "wave": true
+          "wave": true,
+          "morph": 0.6
         },
         {
-          "t": 4.7,
+          "t": 4.8,
+          "at": "crown",
+          "glyph": {
+            "text": "0:15"
+          },
+          "pulse": true,
+          "wave": true,
+          "morph": 0.7
+        },
+        {
+          "t": 8.2,
           "at": "badge",
           "glyph": {
             "icon": "clips"
@@ -93,14 +148,14 @@
           }
         },
         {
-          "t": 7.800000000000001,
+          "t": 11.299999999999999,
           "at": "badge",
           "glyph": {
             "icon": "music"
           }
         },
         {
-          "t": 10.600000000000001,
+          "t": 14.099999999999998,
           "at": "badge",
           "glyph": {
             "icon": "beat",
@@ -110,7 +165,7 @@
           "wave": true
         },
         {
-          "t": 14.8,
+          "t": 18.299999999999997,
           "at": "logo",
           "glyph": {
             "icon": "play",
@@ -130,254 +185,304 @@
       "kind": "captions",
       "words": [
         [
-          "Five",
+          "Cutting",
           0.0,
-          0.42
+          0.4
         ],
         [
           "clips",
-          0.42,
-          0.72
-        ],
-        [
-          "and",
-          0.72,
-          0.98
-        ],
-        [
-          "a",
-          0.98,
-          1.06
-        ],
-        [
-          "song",
-          1.06,
-          1.34
-        ],
-        [
-          "became",
-          1.34,
-          1.6
-        ],
-        [
-          "this",
-          1.6,
-          1.9
-        ],
-        [
-          "15",
-          1.9,
-          2.34
-        ],
-        [
-          "-second",
-          2.34,
-          2.8
-        ],
-        [
-          "edit",
-          2.8,
-          3.08
-        ],
-        [
-          "cut",
-          3.08,
-          3.48
-        ],
-        [
-          "on",
-          3.48,
-          3.66
-        ],
-        [
-          "the",
-          3.66,
-          3.74
-        ],
-        [
-          "beat.",
-          3.74,
-          3.96
-        ],
-        [
-          "Drop",
-          4.6,
-          5.12
-        ],
-        [
-          "your",
-          5.12,
-          5.24
-        ],
-        [
-          "clips",
-          5.24,
-          5.56
-        ],
-        [
-          "into",
-          5.56,
-          5.8
-        ],
-        [
-          "the",
-          5.8,
-          5.94
-        ],
-        [
-          "free",
-          5.94,
-          6.18
-        ],
-        [
-          "auto",
-          6.18,
-          6.46
-        ],
-        [
-          "montage.",
-          6.46,
-          6.88
-        ],
-        [
-          "Add",
-          7.52,
-          8.04
-        ],
-        [
-          "a",
-          8.04,
-          8.2
-        ],
-        [
-          "song",
-          8.2,
-          8.46
-        ],
-        [
-          "and",
-          8.46,
-          8.72
-        ],
-        [
-          "pick",
-          8.72,
-          8.92
-        ],
-        [
-          "the",
-          8.92,
-          9.1
-        ],
-        [
-          "length.",
-          9.1,
-          9.36
-        ],
-        [
-          "It",
-          10.4,
-          10.92
-        ],
-        [
-          "finds",
-          10.92,
-          11.32
-        ],
-        [
-          "the",
-          11.32,
-          11.44
-        ],
-        [
-          "beat",
-          11.44,
-          11.68
-        ],
-        [
-          "and",
-          11.68,
-          11.9
-        ],
-        [
-          "cuts",
-          11.9,
-          12.16
-        ],
-        [
-          "your",
-          12.16,
-          12.34
-        ],
-        [
-          "clips",
-          12.34,
-          12.6
+          0.4,
+          0.56
         ],
         [
           "to",
-          12.6,
-          12.74
+          0.56,
+          0.8
         ],
         [
-          "it",
-          12.74,
-          12.96
+          "a",
+          0.8,
+          0.94
         ],
         [
-          "right",
-          12.96,
-          13.38
+          "beat",
+          0.94,
+          1.16
         ],
         [
-          "in",
-          13.38,
-          13.54
+          "by",
+          1.16,
+          1.32
+        ],
+        [
+          "hand",
+          1.32,
+          1.76
+        ],
+        [
+          "takes",
+          1.76,
+          2.04
+        ],
+        [
+          "an",
+          2.04,
+          2.3
+        ],
+        [
+          "hour.",
+          2.3,
+          2.68
+        ],
+        [
+          "Five",
+          3.36,
+          3.92
+        ],
+        [
+          "clips",
+          3.92,
+          4.22
+        ],
+        [
+          "and",
+          4.22,
+          4.48
+        ],
+        [
+          "a",
+          4.48,
+          4.56
+        ],
+        [
+          "song",
+          4.56,
+          4.84
+        ],
+        [
+          "became",
+          4.84,
+          5.12
+        ],
+        [
+          "this",
+          5.12,
+          5.4
+        ],
+        [
+          "15",
+          5.4,
+          5.84
+        ],
+        [
+          "-second",
+          5.84,
+          6.28
+        ],
+        [
+          "edit",
+          6.28,
+          6.58
+        ],
+        [
+          "cut",
+          6.58,
+          6.98
+        ],
+        [
+          "on",
+          6.98,
+          7.16
+        ],
+        [
+          "the",
+          7.16,
+          7.24
+        ],
+        [
+          "beat.",
+          7.24,
+          7.46
+        ],
+        [
+          "Drop",
+          8.06,
+          8.62
         ],
         [
           "your",
-          13.54,
-          13.66
+          8.62,
+          8.76
         ],
         [
-          "browser.",
-          13.66,
-          13.98
+          "clips",
+          8.76,
+          9.06
         ],
         [
-          "Life2Film",
-          15.28,
-          15.8
+          "into",
+          9.06,
+          9.3
         ],
         [
-          ".com",
-          15.8,
+          "the",
+          9.3,
+          9.42
+        ],
+        [
+          "free",
+          9.42,
+          9.68
+        ],
+        [
+          "auto",
+          9.68,
+          9.96
+        ],
+        [
+          "montage.",
+          9.96,
+          10.38
+        ],
+        [
+          "Add",
+          10.98,
+          11.54
+        ],
+        [
+          "a",
+          11.54,
+          11.7
+        ],
+        [
+          "song",
+          11.7,
+          11.98
+        ],
+        [
+          "and",
+          11.98,
+          12.2
+        ],
+        [
+          "pick",
+          12.2,
+          12.42
+        ],
+        [
+          "the",
+          12.42,
+          12.6
+        ],
+        [
+          "length.",
+          12.6,
+          12.86
+        ],
+        [
+          "It",
+          13.86,
+          14.42
+        ],
+        [
+          "finds",
+          14.42,
+          14.82
+        ],
+        [
+          "the",
+          14.82,
+          14.94
+        ],
+        [
+          "beat",
+          14.94,
+          15.18
+        ],
+        [
+          "and",
+          15.18,
+          15.38
+        ],
+        [
+          "cuts",
+          15.38,
+          15.66
+        ],
+        [
+          "your",
+          15.66,
+          15.82
+        ],
+        [
+          "clips",
+          15.82,
+          16.1
+        ],
+        [
+          "to",
+          16.1,
           16.26
         ],
         [
-          "slash",
+          "it",
           16.26,
-          16.74
+          16.46
+        ],
+        [
+          "right",
+          16.46,
+          16.88
+        ],
+        [
+          "in",
+          16.88,
+          17.04
+        ],
+        [
+          "your",
+          17.04,
+          17.16
+        ],
+        [
+          "browser.",
+          17.16,
+          17.48
+        ],
+        [
+          "Life2Film",
+          18.74,
+          19.3
+        ],
+        [
+          ".com",
+          19.3,
+          19.76
+        ],
+        [
+          "slash",
+          19.76,
+          20.26
         ],
         [
           "tools.",
-          16.74,
-          17.2
+          20.26,
+          20.7
         ],
         [
           "Free.",
-          17.52,
-          17.94
+          21.02,
+          21.44
         ]
       ],
-      "from": 4.6000000000000005,
-      "to": 14.8
+      "from": 8.1,
+      "to": 18.299999999999997
     }
   ],
   "audio": {
     "voice": {
       "file": "assets/auto-montage-voice.wav",
-      "text": "Five clips and a song became this fifteen-second edit, cut on the beat. Drop your clips into the free auto montage. Add a song and pick the length. It finds the beat and cuts your clips to it, right in your browser. Life2Film dot com, slash tools. Free.",
+      "text": "Cutting clips to a beat by hand takes an hour. Five clips and a song became this fifteen-second edit, cut on the beat. Drop your clips into the free auto montage. Add a song and pick the length. It finds the beat and cuts your clips to it, right in your browser. Life2Film dot com, slash tools. Free.",
       "at": 0.0,
       "lang": "en"
     },
@@ -391,27 +496,32 @@
       },
       {
         "sound": "synth:whoosh",
-        "at": 4.3500000000000005,
+        "at": 3.15,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 7.450000000000001,
+        "at": 7.85,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 10.250000000000002,
+        "at": 10.95,
         "gain": 0.3
       },
       {
         "sound": "synth:whoosh",
-        "at": 14.450000000000001,
+        "at": 13.749999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.949999999999996,
         "gain": 0.3
       },
       {
         "sound": "synth:pop",
-        "at": 15.350000000000001,
+        "at": 18.849999999999998,
         "gain": 0.5
       }
     ]
@@ -426,7 +536,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "6968ffa91d718ba65eea00e60191d707"
+      "film": "e02bb009ce70d0c10cb25e51f90b00c4"
     },
     "voice": null,
     "safe_zone": null,
