@@ -34,12 +34,13 @@
 <header>
   <h1>Ролики инструментов</h1>
   <span id="filters"></span>
-  <span class="hint">Да, нет, комментарий: сохраняется сразу, в <code>video/factory/reviews.json</code>. Клавиши: J/K следующий/предыдущий, Y да, N нет.</span>
+  <span class="hint">Сохраняется пока печатаешь, в <code>video/factory/reviews.json</code>; зелёное «сохранено на сервере» = записано. Клавиши: J/K следующий/предыдущий, Y да, N нет.</span>
 </header>
 <main id="grid"></main>
 <script>
 const STATES = { all: 'все', draft: 'черновики', final: 'готовые', approved: 'да', rejected: 'нет', failed: 'не собрались', building: 'собираются', none: 'нет ролика', manual: 'вручную' };
-let films = {}, filter = 'draft';
+let films = {}, filter = localStorage.getItem('filter') || 'all';
+const pending = {};  // slug -> body not yet confirmed by the server
 const el = (t, a = {}, ...c) => { const e = document.createElement(t); Object.assign(e, a); c.forEach(x => e.append(x)); return e; };
 
 async function load() {
@@ -49,17 +50,30 @@ async function load() {
   for (const [k, label] of Object.entries(STATES)) {
     if (k !== 'all' && !n(k)) continue;
     const b = el('button', { className: 'f' + (k === filter ? ' on' : ''), textContent: `${label} ${n(k)}` });
-    b.onclick = () => { filter = k; load(); };
+    b.onclick = () => { filter = k; localStorage.setItem('filter', k); load(); };
     fl.append(b, ' ');
   }
   render();
 }
 
+// every keystroke goes to localStorage at once and to the server after a short pause;
+// the note turns green only when the server answered, so a reload never loses text
 async function save(slug, verdict, comment, note) {
-  await fetch('/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, verdict, comment }) });
-  films[slug].review = { verdict, comment };
-  note.textContent = 'сохранено ' + new Date().toLocaleTimeString().slice(0, 5);
+  const body = JSON.stringify({ slug, verdict, comment });
+  pending[slug] = body;
+  localStorage.setItem('rv:' + slug, body);
+  note.style.color = ''; note.textContent = 'сохраняю…';
+  try {
+    const r = await fetch('/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    if (!r.ok) throw new Error(r.status);
+    if (pending[slug] === body) { delete pending[slug]; localStorage.removeItem('rv:' + slug); }
+    films[slug].review = { verdict, comment };
+    note.textContent = 'сохранено на сервере ' + new Date().toLocaleTimeString().slice(0, 5);
+  } catch (e) {
+    note.style.color = 'var(--no)'; note.textContent = 'не сохранилось на сервере (' + e.message + '), текст держится в браузере';
+  }
 }
+addEventListener('beforeunload', () => { for (const b of Object.values(pending)) navigator.sendBeacon('/review', new Blob([b], { type: 'application/json' })); });
 
 function render() {
   const g = document.getElementById('grid'); g.textContent = '';
@@ -68,12 +82,17 @@ function render() {
     const main = f.films['9:16'] || Object.values(f.films)[0];
     const media = main ? el('video', { src: '/file?p=' + encodeURIComponent(main.file), controls: true, preload: 'metadata', playsInline: true })
                        : el('div', { className: 'none', textContent: STATES[f.state] || f.state });
+    const local = JSON.parse(localStorage.getItem('rv:' + slug) || 'null');  // text the server never confirmed
+    if (local) f.review = { ...f.review, verdict: local.verdict, comment: local.comment };
     const verdict = f.review.verdict || '';
     const card = el('section', { className: 'card ' + verdict, tabIndex: 0 });
     card.dataset.slug = slug;
     const note = el('div', { className: 'saved' });
     const ta = el('textarea', { placeholder: 'комментарий…', value: f.review.comment || '' });
-    ta.onchange = () => save(slug, card.dataset.v || verdict, ta.value, note);
+    let t;
+    ta.oninput = () => { localStorage.setItem('rv:' + slug, JSON.stringify({ slug, verdict: card.dataset.v || verdict, comment: ta.value })); note.textContent = 'печатаю…'; clearTimeout(t); t = setTimeout(() => save(slug, card.dataset.v || verdict, ta.value, note), 600); };
+    if (local) save(slug, verdict, ta.value, note);
+    else if (f.review.at) note.textContent = 'на сервере с ' + f.review.at.slice(11);
     const yes = el('button', { className: 'v yes' + (verdict === 'yes' ? ' on' : ''), textContent: 'Да' });
     const no = el('button', { className: 'v no' + (verdict === 'no' ? ' on' : ''), textContent: 'Нет' });
     const set = v => { card.dataset.v = v; card.className = 'card ' + v; yes.classList.toggle('on', v === 'yes'); no.classList.toggle('on', v === 'no'); save(slug, v, ta.value, note); };
