@@ -41,7 +41,17 @@ INPUTS = {
     "image": [f"{FIX}/photos/p1.jpg", f"{FIX}/photos/p2.jpg", f"{FIX}/photos/p3.jpg", f"{FIX}/photos/p4.jpg"],
 }
 # a tool whose point needs its own input
-INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"]}
+INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
+             "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"]}
+# what a tool needs besides the main file, done on camera before Run: a second file, a typed field
+EXTRA = {
+    "add-logo-to-video": [{"files": "#logo", "set": [f"{FIX}/logo.png"]}],
+    "add-music-to-video": [{"files": "#music", "set": [f"{FIX}/party-track.m4a"]}],
+    "add-text-to-video": [{"type": "#caption", "text": "Chicago, day one"}],
+    "audio-joiner": [{"files": "#more", "set": [f"{FIX}/clips/talk.mp4"]}],
+    "burn-subtitles": [{"files": "#subs", "set": [f"{FIX}/talk.srt"]}],
+    "cut-part-of-video": [{"type": "#from", "text": "4.6"}, {"type": "#to", "text": "9.4"}],
+}
 DROP_TEXT = {"video": "Drop a video", "speech": "Drop a video", "clips": "Drop your clips", "audio": "Drop a song", "image": "Drop your photos"}
 
 
@@ -121,7 +131,9 @@ def write_draft(slug: str, row: list) -> None:
         {"only": "[data-film=subject], .tool"},
         {"wait": 600, "mark": "drop"},
         {"files": "#file", "at": "#drop", "set": INPUT_FOR.get(slug, INPUTS[kind])},
-        {"wait": 1400, "mark": "run"},
+        {"wait": 1000},
+        *EXTRA.get(slug, []),
+        {"wait": 600, "mark": "run"},
     ]
     if has_run(slug):
         steps.append({"download": "#run", "save": f"{FIX}/out/{slug}.bin", "timeout": 90000, "optional": True})
@@ -159,6 +171,9 @@ def proof(slug: str, row: list) -> dict | None:
     fmt = info.get("format", {}).get("format_name", "")
     kinds = {st.get("codec_type") for st in info.get("streams", [])}
     src = INPUT_FOR.get(slug, INPUTS[row[7]])[0]
+    if slug == "remove-audio-from-video":
+        # the point is the sound leaving: its wave, then nothing
+        return {"kind": "audio", "before": src, "after": f"{FIX}/silence.wav", "labels": ["With sound", "Muted"]}
     ext_in = Path(src).suffix[1:].upper()
     if fmt in ("srt", "webvtt"):
         text = [ln.strip() for ln in raw.read_text(errors="ignore").splitlines() if ln.strip() and "-->" not in ln and not ln.strip().isdigit() and ln.strip() != "WEBVTT"]
@@ -169,7 +184,13 @@ def proof(slug: str, row: list) -> dict | None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", "12", "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", str(out)], check=True)
         ext_out = "GIF" if fmt == "gif" else "MP4"
         lab = [ext_in, ext_out] if ext_in != ext_out and fmt == "gif" else ["Before", "After"]
-        return {"kind": "video", "before": src, "after": f"{FIX}/out/{slug}.mp4", "labels": lab}
+        # a sound made into a video has no picture before: the after alone
+        if row[7] == "audio":
+            return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your sound, as a video"]}
+        dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip().split(",")
+        tall_out = len(dims) == 2 and int(dims[1]) > int(dims[0])
+        # a tall result beside its source, not squeezed under it
+        return {"kind": "video", "before": src, "after": f"{FIX}/out/{slug}.mp4", "labels": lab, **({"row": True} if tall_out else {})}
     if "audio" in kinds:
         ext_out = {"mp3": "MP3", "wav": "WAV", "ogg": "OGG"}.get(fmt.split(",")[0], "")
         out = VIDEO / FIX / "out" / f"{slug}.{(ext_out or 'm4a').lower()}"
