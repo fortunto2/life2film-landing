@@ -247,12 +247,12 @@ export const BeatFlash = ({ beats, bpm }) => {
     .install {
       display: inline-flex; align-items: center; gap: 12px;
       padding: 12px 14px; border-radius: 12px;
-      background: #08080a; border: 1px solid var(--line);
+      background: #08080a; border: 1px solid var(--color-line);
     }
-    .install code { font-family: ui-monospace, monospace; font-size: 15px; color: var(--cyan); }
+    .install code { font-family: ui-monospace, monospace; font-size: 15px; color: var(--color-accent); }
 
     .links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
-    .link { border: none; padding: 0; background: none; color: var(--cyan); text-decoration: none; font-size: 15px; }
+    .link { border: none; padding: 0; background: none; color: var(--color-accent); text-decoration: none; font-size: 15px; }
     .link:hover { text-decoration: underline; }
 
     .uses { margin-top: 20px; }
@@ -265,21 +265,21 @@ export const BeatFlash = ({ beats, bpm }) => {
 
     .ghost {
       padding: 9px 16px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-      color: var(--fg); background: transparent; border: 1px solid var(--line); text-decoration: none;
+      color: var(--color-fg); background: transparent; border: 1px solid var(--color-line); text-decoration: none;
     }
-    .ghost:hover { border-color: var(--cyan); color: var(--cyan); }
-    .ghost.primary { border-color: rgba(0,242,224,.4); color: var(--cyan); }
+    .ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .ghost.primary { border-color: rgba(0,242,224,.4); color: var(--color-accent); }
     .ghost.small { padding: 6px 12px; font-size: 13px; min-height: 44px; }
 
-    .skillbox { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .skillbox { margin-top: 22px; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-surface-raised); }
     .skillbox summary {
-      padding: 14px 18px; cursor: pointer; font-size: 15px; color: var(--muted);
+      padding: 14px 18px; cursor: pointer; font-size: 15px; color: var(--color-fg-muted);
       list-style: none;
     }
     .skillbox summary::-webkit-details-marker { display: none; }
     .skillbox summary::before { content: '▸ '; }
     .skillbox[open] summary::before { content: '▾ '; }
-    .skillbox summary:hover { color: var(--fg); }
+    .skillbox summary:hover { color: var(--color-fg); }
     .skillbox pre {
       margin: 0; padding: 0 18px 18px; max-height: 60vh; overflow: auto;
     }
@@ -289,9 +289,9 @@ export const BeatFlash = ({ beats, bpm }) => {
     }
 
     .api { width: 100%; border-collapse: collapse; margin: 14px 0; }
-    .api td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+    .api td { padding: 9px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; font-size: 15px; }
     .api td:first-child { width: 34%; padding-right: 16px; }
-    .api code { color: var(--cyan); font-size: 13.5px; }
+    .api code { color: var(--color-accent); font-size: 13.5px; }
 
     .small { font-size: 13px; }
 
@@ -299,17 +299,17 @@ export const BeatFlash = ({ beats, bpm }) => {
     .pair { display: grid; gap: 18px; }
     @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
     .pairstep {
-      border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+      border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-surface-raised);
       padding: 18px; position: relative; min-width: 0;
     }
     .pairstep .num {
       position: absolute; top: 16px; right: 18px;
-      font-size: 13px; color: var(--muted); font-family: ui-monospace, monospace;
+      font-size: 13px; color: var(--color-fg-muted); font-family: ui-monospace, monospace;
     }
     .pairstep h3 { margin-bottom: 12px; }
     .pairstep pre {
       margin: 0; padding: 14px; border-radius: 10px; overflow-x: auto;
-      background: #08080a; border: 1px solid var(--line);
+      background: #08080a; border: 1px solid var(--color-line);
     }
     .pairstep code {
       font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; color: #cfcfd6;

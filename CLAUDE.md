@@ -37,6 +37,10 @@ A site shows the registry as of the commit it pins.
 
 ## Shared code (do not copy it again)
 
+- Design: `DESIGN.md` here and in `superduper-site-kit/design/` (the theme every SuperDuperAI site
+  shares; colours are `--color-*`, dark-only values in `src/styles/global.css`). `npm run gate` is the
+  design gate; the build runs it first.
+
 - `superduper-tools` (`~/startups/shared/superduper-tools`): registry, `mountTool`, dropzone, copy,
   SEO helpers. Its README is the spec.
 - `src/lib/canvas-out.ts`: `openVideo` + `canvasMp4` — every canvas renderer opens and encodes here.

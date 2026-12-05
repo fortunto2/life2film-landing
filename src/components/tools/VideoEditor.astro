@@ -52,7 +52,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 </div>
 
 <style>
-  .stage { position: relative; margin-top: 14px; aspect-ratio: 16 / 9; max-height: 420px; width: 100%; background: #000; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+  .stage { position: relative; margin-top: 14px; aspect-ratio: 16 / 9; max-height: 420px; width: 100%; background: #000; border: 1px solid var(--color-line); border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
   .stage :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
   .stage :global(video.on) { visibility: visible; }
   #emptyNote { padding: 16px; text-align: center; }
@@ -60,31 +60,31 @@ const words = WORDS[lang] ?? WORDS.en!;
   .clock { font-variant-numeric: tabular-nums; font-size: 0.9rem; }
   .spacer { flex: 1; }
   .timeline { position: relative; margin-top: 10px; user-select: none; touch-action: none; }
-  .ruler { height: 22px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; position: relative; }
-  .ruler :global(i) { position: absolute; top: 2px; font-style: normal; font-size: 0.7rem; color: var(--muted); transform: translateX(2px); pointer-events: none; }
+  .ruler { height: 22px; border-radius: 6px; background: var(--color-surface-raised); border: 1px solid var(--color-line); cursor: pointer; position: relative; }
+  .ruler :global(i) { position: absolute; top: 2px; font-style: normal; font-size: 0.7rem; color: var(--color-fg-muted); transform: translateX(2px); pointer-events: none; }
   .track { position: relative; height: 64px; margin-top: 6px; display: flex; gap: 4px; }
-  .track :global(.blk) { position: relative; flex: none; height: 100%; border-radius: 6px; background: #17171c; outline: 2px solid transparent; outline-offset: -2px; cursor: grab; overflow: hidden; min-width: 12px; transition: transform 120ms var(--ease); }
+  .track :global(.blk) { position: relative; flex: none; height: 100%; border-radius: 6px; background: #17171c; outline: 2px solid transparent; outline-offset: -2px; cursor: grab; overflow: hidden; min-width: 12px; transition: transform 120ms var(--ease-out-quint); }
   .track :global(.blk:hover) { outline-color: rgba(255, 255, 255, 0.35); }
-  .track :global(.blk.sel) { outline-color: var(--cyan); }
+  .track :global(.blk.sel) { outline-color: var(--color-accent); }
   .track :global(.strip) { position: absolute; inset: 0; display: flex; pointer-events: none; }
   .track :global(.strip img) { flex: none; height: 100%; object-fit: cover; display: block; }
   .track :global(.blk b) { position: absolute; left: 6px; top: 5px; padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.72); font-size: 0.7rem; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap; }
   .track :global(.h) { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; opacity: 0; transition: opacity 120ms; z-index: 1; }
-  .track :global(.h::after) { content: ''; position: absolute; top: 50%; width: 4px; height: 26px; margin-top: -13px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); }
+  .track :global(.h::after) { content: ''; position: absolute; top: 50%; width: 4px; height: 26px; margin-top: -13px; border-radius: 2px; background: var(--color-accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); }
   .track :global(.h.l) { left: 0; }
   .track :global(.h.l::after) { left: 2px; }
   .track :global(.h.r) { right: 0; }
   .track :global(.h.r::after) { right: 2px; }
   .track :global(.blk:hover .h), .track :global(.blk.sel .h) { opacity: 1; }
-  .track :global(.ins) { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); pointer-events: none; z-index: 2; }
-  :global(.ve-ghost) { position: fixed; z-index: 50; pointer-events: none; opacity: 0.75; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); outline: 2px solid var(--cyan); outline-offset: -2px; transform: scale(1.04); }
+  .track :global(.ins) { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--color-accent); box-shadow: 0 0 10px var(--color-accent); pointer-events: none; z-index: 2; }
+  :global(.ve-ghost) { position: fixed; z-index: 50; pointer-events: none; opacity: 0.75; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); outline: 2px solid var(--color-accent); outline-offset: -2px; transform: scale(1.04); }
   :global(.ve-ghost .strip) { position: absolute; inset: 0; display: flex; }
   :global(.ve-ghost .strip img) { flex: none; height: 100%; object-fit: cover; }
   :global(.ve-ghost b) { position: absolute; left: 6px; top: 5px; padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.72); font-size: 0.7rem; }
   :global(.ve-ghost .h) { display: none; }
-  .link { color: var(--cyan); text-decoration: none; font-weight: 500; }
+  .link { color: var(--color-accent); text-decoration: none; font-weight: 500; }
   .link:hover { text-decoration: underline; }
-  .playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--pink); pointer-events: none; left: 0; }
+  .playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--color-brand-pink); pointer-events: none; left: 0; }
   .song { margin-top: 14px; padding: 14px; }
   .check { flex-direction: row; align-items: center; gap: 6px; }
   .small { font-size: 0.85rem; }
@@ -296,7 +296,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       others = [...trackEl.querySelectorAll<HTMLElement>('.blk')].filter((b) => b !== blk);
       const tl = trackEl.getBoundingClientRect().left;
       lefts = others.map((b) => b.getBoundingClientRect().left - tl);
-      for (const b of others) b.style.transition = 'transform 120ms var(--ease)';
+      for (const b of others) b.style.transition = 'transform 120ms var(--ease-out-quint)';
       bar = document.createElement('div');
       bar.className = 'ins';
       trackEl.appendChild(bar);

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npm run -s vendor && astro dev",
     "vendor": "mkdir -p public/mediapipe && cp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_* public/mediapipe/",
-    "build": "npm run -s vendor && astro check && astro build",
+    "build": "npm run -s vendor && node scripts/design-gate.mjs && astro check && astro build",
     "preview": "astro preview",
     "deploy": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} STUDIO_RELEASE_REQUIRED=1 npm run -s vendor && GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} STUDIO_RELEASE_REQUIRED=1 astro build && node scripts/check-links.mjs && wrangler pages deploy dist --project-name=life2film-site --branch=production",
     "test": "vitest run",
@@ -14,7 +14,8 @@
     "check:links": "node scripts/check-links.mjs",
     "new-tool": "node scripts/new-tool.mjs",
     "bump-tools": "sh scripts/bump-tools.sh",
-    "wasm": "cp node_modules/life2film-engine/va_wasm.js node_modules/life2film-engine/va_wasm_bg.wasm public/wasm/"
+    "wasm": "cp node_modules/life2film-engine/va_wasm.js node_modules/life2film-engine/va_wasm_bg.wasm public/wasm/",
+    "gate": "node scripts/design-gate.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -36,10 +37,12 @@
     "@fontsource/inter": "5.3.0",
     "@fontsource/space-grotesk": "5.3.0",
     "@resvg/resvg-js": "2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/qrcode": "^1.5.6",
     "life2film-engine": "^0.2.0",
     "satori": "0.12.2",
     "sharp": "0.34.5",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"
   }

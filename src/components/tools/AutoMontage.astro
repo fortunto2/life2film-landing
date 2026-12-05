@@ -49,11 +49,11 @@ const words = WORDS[lang] ?? WORDS.en!;
 <style>
   .song { margin-top: 10px; padding: 14px; }
   .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
-  .strip :global(video) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #000; border: 1px solid var(--line, #26262e); display: block; }
+  .strip :global(video) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #000; border: 1px solid var(--color-line, #26262e); display: block; }
   .small { font-size: 0.85rem; }
   .edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
   .edit span { font-weight: 600; margin-right: auto; }
-  .link { color: var(--cyan); text-decoration: none; font-weight: 500; }
+  .link { color: var(--color-accent); text-decoration: none; font-weight: 500; }
   .link:hover { text-decoration: underline; }
 </style>
 

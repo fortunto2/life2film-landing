@@ -1,0 +1,44 @@
+/*
+ * life2film.com on the shared theme of every SuperDuperAI site (superduper-site-kit/design/theme.css:
+ * semantic colour names, Tailwind scales, one easing curve). Rules: DESIGN.md here and in the kit.
+ * No preflight: the site's own CSS (Base.astro, the components) sets the base styles it was built
+ * on; Tailwind brings the theme variables and the utilities only.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "superduper-site-kit/design/theme.css";
+@source "../../node_modules/superduper-site-kit/astro";
+
+@theme {
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* The brand. life2film is dark in both schemes, so these are unlayered: they win over the kit's
+   light values and its dark @media alike. */
+:root {
+  --color-surface: #050506;
+  --color-surface-raised: #0d0d10;
+  --color-surface-overlay: #15151a;
+  --color-line: #1c1c22;
+  --color-fg: #f2f2f4;
+  --color-fg-muted: #8a8a95;
+  --color-accent: #00f2e0;          /* cyan: the next action and the selected state */
+  --color-accent-hover: #5ff8ec;
+  --color-accent-fg: #000000;
+  --color-warn: #fbbf24;
+  --color-warn-surface: #1c1405;
+  --color-ok: #4ade80;
+  --color-ok-surface: #052e16;
+  --color-bad: #f87171;
+  /* The logo gradient's stops: the gradient and the hero only, never a UI state. */
+  --color-brand-blue: #017aff;
+  --color-brand-pink: #fa3fa5;
+  --color-brand-orange: #ffa61d;
+  --color-brand-yellow: #feff00;
+  --grad: linear-gradient(120deg, var(--color-accent), var(--color-brand-blue) 35%, var(--color-brand-pink) 65%, var(--color-brand-orange) 85%, var(--color-brand-yellow));
+  /* superduper-site-kit components (legal footer, policy) read these. */
+  --sdk-muted: var(--color-fg-muted);
+  --sdk-border: var(--color-line);
+  color-scheme: dark;
+}

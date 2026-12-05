@@ -387,14 +387,14 @@ const jsonLd = {
 
   <style is:global>
     .tool-head { padding-bottom: 40px; }
-    .film video { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); background: #000; }
+    .film video { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--color-line); background: #000; }
     .film h2 { margin: 0 0 16px; }
-    .tool-head .back { color: var(--muted); text-decoration: none; font-size: 14px; }
-    .tool-head .back:hover { color: var(--fg); }
+    .tool-head .back { color: var(--color-fg-muted); text-decoration: none; font-size: 14px; }
+    .tool-head .back:hover { color: var(--color-fg); }
     .tool-head h1 { margin: 14px 0 12px; }
     .tool-head .lede { color: #cfcfd6; max-width: 60ch; margin-bottom: 30px; font-size: 19px; }
 
-    .tool { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 22px; }
+    .tool { border: 1px solid var(--color-line); border-radius: 18px; background: var(--color-surface-raised); padding: 22px; }
     /* `.controls` and `.control` set display, which beats the browser's own [hidden] rule: every
        control panel was on screen before a file was chosen, all modes at once. */
     .tool [hidden] { display: none !important; }
@@ -402,10 +402,10 @@ const jsonLd = {
     .drop {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       min-height: 150px; padding: 24px; text-align: center; cursor: pointer;
-      border: 1.5px dashed var(--line); border-radius: 14px;
+      border: 1.5px dashed var(--color-line); border-radius: 14px;
       transition: border-color .15s ease, background .15s ease;
     }
-    .drop:hover, .drop.over { border-color: var(--cyan); background: rgba(0, 242, 224, .04); }
+    .drop:hover, .drop.over { border-color: var(--color-accent); background: rgba(0, 242, 224, .04); }
     .drop strong { font-size: 17px; }
 
     .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
@@ -416,9 +416,9 @@ const jsonLd = {
 
     .tool select, .tool input[type=text] {
       padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-      color: var(--fg); background: #0a0a0d; border: 1px solid var(--line);
+      color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
     }
-    .tool select:hover { border-color: var(--cyan); }
+    .tool select:hover { border-color: var(--color-accent); }
 
     /* Chrome draws the list itself when asked (customizable select). Without it macOS 26 opens a
        system menu twice the size of the control, translucent over the page text — it read as a
@@ -426,57 +426,57 @@ const jsonLd = {
     @supports (appearance: base-select) {
       .tool select, .tool select::picker(select) { appearance: base-select; }
       .tool select { display: inline-flex; align-items: center; gap: 8px; }
-      .tool select::picker-icon { color: var(--muted); transition: rotate .15s; }
+      .tool select::picker-icon { color: var(--color-fg-muted); transition: rotate .15s; }
       .tool select:open::picker-icon { rotate: 180deg; }
       .tool select::picker(select) {
         margin-top: 6px; padding: 4px; border-radius: 10px;
-        color: var(--fg); background: #0a0a0d; border: 1px solid var(--line);
+        color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
         box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
       }
       .tool select option {
         padding: 8px 12px; border-radius: 7px; font-size: 14px; cursor: pointer;
       }
-      .tool select option::checkmark { color: var(--cyan); }
+      .tool select option::checkmark { color: var(--color-accent); }
       .tool select option:hover, .tool select option:focus-visible { background: #17171c; }
-      .tool select option:checked { color: var(--cyan); }
+      .tool select option:checked { color: var(--color-accent); }
     }
 
     .ghost {
       padding: 9px 16px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-      color: var(--fg); background: transparent; border: 1px solid var(--line);
+      color: var(--color-fg); background: transparent; border: 1px solid var(--color-line);
     }
-    .ghost:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+    .ghost:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-accent); }
     .ghost:disabled { opacity: .45; cursor: default; }
-    .ghost.primary { border-color: rgba(0,242,224,.4); color: var(--cyan); }
+    .ghost.primary { border-color: rgba(0,242,224,.4); color: var(--color-accent); }
 
     .status { margin-top: 18px; }
-    .status.err .statustext { color: var(--pink); }
+    .status.err .statustext { color: var(--color-brand-pink); }
     .bar { height: 3px; border-radius: 2px; background: #17171c; overflow: hidden; }
     .bar span { display: block; height: 100%; width: 0; background: var(--grad); transition: width .12s linear; }
-    .statustext { margin-top: 9px; font-size: 15px; color: var(--muted); }
+    .statustext { margin-top: 9px; font-size: 15px; color: var(--color-fg-muted); }
 
     .facts { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 18px; font-size: 15px; color: #cfcfd6; }
-    .facts b { color: var(--fg); }
+    .facts b { color: var(--color-fg); }
 
     .verdict {
       margin-top: 14px; padding: 11px 14px; border-radius: 10px; font-size: 14px;
-      border: 1px solid var(--line); background: #0a0a0d; color: #cfcfd6;
+      border: 1px solid var(--color-line); background: #0a0a0d; color: #cfcfd6;
     }
-    .verdict.warn { border-color: rgba(255,166,29,.4); color: var(--orange); }
-    .verdict.bad { border-color: rgba(250,63,165,.4); color: var(--pink); }
+    .verdict.warn { border-color: rgba(255,166,29,.4); color: var(--color-brand-orange); }
+    .verdict.bad { border-color: rgba(250,63,165,.4); color: var(--color-brand-pink); }
 
     .privacy-note { margin-top: 16px; font-size: 14px; max-width: 62ch; }
     .app-pitch, .app-after {
       margin-top: 18px; padding: 14px 16px; border-radius: 16px; font-size: 15px;
-      border: 1px solid var(--line); color: #cfcfd6;
+      border: 1px solid var(--color-line); color: #cfcfd6;
       background: linear-gradient(135deg, rgba(0,242,224,.06), rgba(250,63,165,.05));
     }
-    .app-after { margin-top: 14px; border-color: rgba(0,242,224,.45); color: var(--fg); }
+    .app-after { margin-top: 14px; border-color: rgba(0,242,224,.45); color: var(--color-fg); }
     .app-after[hidden], .offer[hidden] { display: none; }
     .offer { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
     .app-top { margin-top: 10px; font-size: 14px; }
-    .app-top a { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; }
-    .app-top a:hover { color: var(--fg); }
+    .app-top a { display: inline-flex; gap: 8px; align-items: center; color: var(--color-fg-muted); text-decoration: none; }
+    .app-top a:hover { color: var(--color-fg); }
     .app-top img { border-radius: 5px; flex: none; }
     .qr-code { display: block; width: 112px; height: 112px; border-radius: 8px; overflow: hidden; flex: none; }
     .qr-code :global(svg) { width: 112px; height: 112px; display: block; }
@@ -490,10 +490,10 @@ const jsonLd = {
     .email-offer .email-row { display: flex; flex: 1 1 100%; gap: 8px; flex-wrap: wrap; }
     .email-offer input[type=email] {
       flex: 1 1 22ch; min-width: 0; padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 15px;
-      color: var(--fg); background: #0a0a0d; border: 1px solid var(--line);
+      color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
     }
-    .email-offer input[type=email]:focus { outline: none; border-color: var(--cyan); }
-    .email-offer .email-msg { flex: 1 1 100%; font-size: 14px; color: var(--cyan); }
+    .email-offer input[type=email]:focus { outline: none; border-color: var(--color-accent); }
+    .email-offer .email-msg { flex: 1 1 100%; font-size: 14px; color: var(--color-accent); }
     .email-offer .email-msg:empty { display: none; }
     .email-offer[data-sent] .email-row button { display: none; }
     .email-offer .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -502,8 +502,8 @@ const jsonLd = {
     .howto li { margin-bottom: 10px; }
 
     .related { padding-left: 0; list-style: none; }
-    .related li { margin-bottom: 10px; color: var(--muted); font-size: 15px; }
-    .related a { color: var(--cyan); text-decoration: none; font-weight: 500; }
+    .related li { margin-bottom: 10px; color: var(--color-fg-muted); font-size: 15px; }
+    .related a { color: var(--color-accent); text-decoration: none; font-weight: 500; }
     .related a:hover { text-decoration: underline; }
     .app-after:not([data-saved]) .when-saved { display: none; }
   </style>

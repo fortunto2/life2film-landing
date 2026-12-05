@@ -139,8 +139,8 @@ const res = RESULT[lang];
 )}
 <style>
 
-    .status { margin-top: 16px; font-size: 15px; color: var(--muted); }
-    .status.err { color: var(--pink); }
+    .status { margin-top: 16px; font-size: 15px; color: var(--color-fg-muted); }
+    .status.err { color: var(--color-brand-pink); }
 
     .result { margin-top: 20px; }
     .readout { display: flex; flex-wrap: wrap; gap: 28px; align-items: baseline; margin-bottom: 18px; }
@@ -150,7 +150,7 @@ const res = RESULT[lang];
       background: var(--grad); -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .bpm em { font-style: normal; font-size: 15px; color: var(--muted); letter-spacing: .08em; }
+    .bpm em { font-style: normal; font-size: 15px; color: var(--color-fg-muted); letter-spacing: .08em; }
     .meta { font-size: 15px; color: #cfcfd6; display: grid; gap: 2px; }
 
     canvas { width: 100%; height: 120px; display: block; border-radius: 10px; background: #08080a; }
@@ -161,9 +161,9 @@ const res = RESULT[lang];
     .fps { display: flex; gap: 6px; align-items: center; font-size: 13px; }
     select {
       padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-      color: var(--fg); background: #0a0a0d; border: 1px solid var(--line);
+      color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
     }
-    select:hover { border-color: var(--cyan); }
+    select:hover { border-color: var(--color-accent); }
     .fps select { padding: 7px 8px; font-size: 13px; }
 
     .scrubline { display: flex; gap: 14px; justify-content: space-between; margin-top: 8px; font-size: 13px; }

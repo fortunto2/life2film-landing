@@ -141,24 +141,24 @@ const { lang = 'en' } = Astro.props;
   .modes { display: flex; gap: 6px; margin-top: 20px; }
   .mode {
     padding: 8px 15px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-    color: var(--muted); background: transparent; border: 1px solid var(--line);
+    color: var(--color-fg-muted); background: transparent; border: 1px solid var(--color-line);
   }
-  .mode:hover { color: var(--fg); }
-  .mode.on { color: var(--cyan); border-color: rgba(0,242,224,.45); background: rgba(0,242,224,.05); }
+  .mode:hover { color: var(--color-fg); }
+  .mode.on { color: var(--color-accent); border-color: rgba(0,242,224,.45); background: rgba(0,242,224,.05); }
 
 
   .estimate { font-size: 14px; }
 
-  .outcome { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .outcome { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--color-line); }
   .sizes { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; }
-  .was { font-size: 20px; color: var(--muted); text-decoration: line-through; }
-  .arrow { color: var(--muted); }
+  .was { font-size: 20px; color: var(--color-fg-muted); text-decoration: line-through; }
+  .arrow { color: var(--color-fg-muted); }
   .now {
     font-size: 34px; font-weight: 700; letter-spacing: -.03em;
     background: var(--grad); -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .saved { font-size: 15px; color: var(--cyan); }
+  .saved { font-size: 15px; color: var(--color-accent); }
 </style>
 
 <script>

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import ogCards from './src/integrations/og-cards.mjs';
+import tailwindcss from '@tailwindcss/vite';
 
 // Static site → dist/ for Cloudflare Pages. Localized routes: / (en), /ru, /tr.
 export default defineConfig({
@@ -17,6 +18,7 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   site: 'https://life2film.com',
+  vite: { plugins: [tailwindcss()] },
   integrations: [
     ogCards(),
     sitemap({
