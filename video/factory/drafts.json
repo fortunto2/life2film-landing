@@ -1,0 +1,453 @@
+{
+ "_doc": "Draft briefs for the tool films, one row per tool: [problem (on screen, <=6 words), problem said, hook value, hook unit, hook kicker, the step verb (on screen), the step said, input]. input: video | clips | audio | image | speech | none. factory.py turns a row into briefs/<slug>.json + products/<slug>.json when the tool has no hand-written brief yet.",
+ "add-border-to-video": [
+  "Your video gets cropped?",
+  "Instagram keeps cropping your video?",
+  "1:1",
+  "",
+  "Whole picture, any shape",
+  "Add a border",
+  "Pick a colour and the frame keeps the whole picture.",
+  "video"
+ ],
+ "add-logo-to-video": [
+  "Your logo, by hand?",
+  "Adding your logo to every video by hand?",
+  "PNG",
+  "",
+  "Your logo, in a corner",
+  "Place your logo",
+  "Drop the logo, pick the corner and the size.",
+  "video"
+ ],
+ "add-music-to-video": [
+  "Silent video, no editor?",
+  "Need a song under a video, but no editor?",
+  "+1",
+  "song",
+  "Music under your video",
+  "Add the song",
+  "Drop a song. It is trimmed and faded out for you.",
+  "video"
+ ],
+ "add-text-to-video": [
+  "Nobody watches with sound?",
+  "Most people watch with the sound off.",
+  "Aa",
+  "",
+  "A caption, readable anywhere",
+  "Type your caption",
+  "Type it, pick top or bottom, and it stays readable.",
+  "video"
+ ],
+ "audio-converter": [
+  "Wrong audio format again?",
+  "The app wants MP3 and you have M4A?",
+  "MP3",
+  "",
+  "Any audio, any format",
+  "Pick the format",
+  "Pick MP3, WAV or OGG and the bitrate.",
+  "audio"
+ ],
+ "audio-cutter": [
+  "Need ten seconds of a song?",
+  "You only need ten seconds of that song?",
+  "0:10",
+  "",
+  "Just the part you need",
+  "Cut the piece",
+  "Pick the start and the length, with a soft fade.",
+  "audio"
+ ],
+ "audio-joiner": [
+  "Three recordings, one file?",
+  "Three recordings that should be one file?",
+  "1",
+  "file",
+  "Joined, in your order",
+  "Join them",
+  "Set the order, add a crossfade, save one file.",
+  "audio"
+ ],
+ "audio-to-video": [
+  "YouTube won't take MP3?",
+  "YouTube won't take an MP3 on its own.",
+  "MP4",
+  "",
+  "Your sound, as a video",
+  "Make the video",
+  "Your sound, a cover and bars that move with it.",
+  "audio"
+ ],
+ "auto-subtitles": [
+  "Typing subtitles by hand?",
+  "Still typing subtitles by hand?",
+  "SRT",
+  "",
+  "Subtitles from speech",
+  "It listens",
+  "Whisper writes every word, right in your browser.",
+  "speech"
+ ],
+ "blur-background-video": [
+  "Horizontal video, vertical feed?",
+  "A horizontal video in a vertical feed?",
+  "9:16",
+  "",
+  "Vertical, nothing cut",
+  "Fill with blur",
+  "The blurred copy fills the frame, nothing is cut off.",
+  "video"
+ ],
+ "boomerang-video": [
+  "Boring clip?",
+  "A clip that is over in a second?",
+  "LOOP",
+  "",
+  "Forward, back, again",
+  "Make the loop",
+  "Forward, backward, again, in one click.",
+  "video"
+ ],
+ "burn-subtitles": [
+  "Subtitles vanish on upload?",
+  "Your subtitles disappear once you upload?",
+  "SRT",
+  "",
+  "Captions burned in",
+  "Burn them in",
+  "Drop the video and the subtitle file.",
+  "video"
+ ],
+ "change-key": [
+  "Song too high to sing?",
+  "The song is too high to sing along?",
+  "−2",
+  "",
+  "Same tempo, new key",
+  "Shift the key",
+  "Move it up or down, the tempo stays.",
+  "audio"
+ ],
+ "crop-video": [
+  "Landscape video for Reels?",
+  "Your landscape video looks tiny in Reels?",
+  "9:16",
+  "",
+  "Cropped for the feed",
+  "Pick the frame",
+  "Drag the frame to what matters.",
+  "video"
+ ],
+ "cut-part-of-video": [
+  "One bad moment ruins it?",
+  "One bad moment in the middle ruins the video?",
+  "CUT",
+  "",
+  "Gone, the rest joins up",
+  "Cut it out",
+  "Mark the part, and the rest joins up.",
+  "video"
+ ],
+ "fade-video": [
+  "Abrupt start, abrupt end?",
+  "Your video starts and ends too abruptly?",
+  "Fade",
+  "",
+  "In from black, out to black",
+  "Add the fades",
+  "Picture and sound fade together.",
+  "video"
+ ],
+ "key-finder": [
+  "Which key is this song?",
+  "Mixing two songs, but which key are they in?",
+  "8A",
+  "",
+  "Key and Camelot code",
+  "Drop the song",
+  "It hears the key and gives the Camelot code.",
+  "audio"
+ ],
+ "loop-video": [
+  "Clip too short?",
+  "Your clip is too short for the post?",
+  "×4",
+  "",
+  "Looped, sound included",
+  "Set the loops",
+  "Two to ten times, in one file.",
+  "video"
+ ],
+ "merge-videos": [
+  "Five clips, one video?",
+  "Five clips that should be one video?",
+  "1",
+  "video",
+  "Joined, in your order",
+  "Set the order",
+  "Drag them in order and join.",
+  "clips"
+ ],
+ "normalize-audio": [
+  "Too quiet, then too loud?",
+  "Your recording is too quiet in one place, too loud in another?",
+  "−14",
+  "LUFS",
+  "One even loudness",
+  "Level it",
+  "To the loudness the platforms use.",
+  "audio"
+ ],
+ "photos-to-video": [
+  "Photos nobody scrolls through?",
+  "A folder of photos nobody scrolls through?",
+  "0:15",
+  "",
+  "Photos to a film",
+  "Add a song",
+  "A slow zoom on every photo, cut to your song.",
+  "image"
+ ],
+ "remove-audio-from-video": [
+  "Embarrassing background noise?",
+  "Something in the background you don't want heard?",
+  "MUTE",
+  "",
+  "Muted, picture untouched",
+  "Drop the sound",
+  "The picture is copied as it is.",
+  "video"
+ ],
+ "remove-background-noise": [
+  "Fan hum in every take?",
+  "A fan humming under every take?",
+  "−20",
+  "dB",
+  "Speech, without the hum",
+  "Clean it",
+  "Hum, wind and room noise, gone.",
+  "speech"
+ ],
+ "remove-silence-from-video": [
+  "Pauses kill your video?",
+  "Long pauses killing your talking video?",
+  "−30%",
+  "",
+  "Every pause, cut",
+  "Cut the silence",
+  "Picture and sound cut together.",
+  "speech"
+ ],
+ "remove-video-background": [
+  "No green screen?",
+  "No green screen at home?",
+  "NEW",
+  "background",
+  "You, on any background",
+  "Pick a background",
+  "Blur, a colour, green or a picture.",
+  "video"
+ ],
+ "resize-video": [
+  "File too big to send?",
+  "A 4K file too big to send anywhere?",
+  "720p",
+  "",
+  "Smaller, same shape",
+  "Pick the size",
+  "4K to 1080p, 1080p to 720p.",
+  "video"
+ ],
+ "reverse-video": [
+  "Want it backwards?",
+  "Want a clip to play backwards?",
+  "REV",
+  "",
+  "Backwards, in one click",
+  "Reverse it",
+  "With the sound reversed too, or not.",
+  "video"
+ ],
+ "rotate-video": [
+  "Filmed it sideways?",
+  "Filmed it sideways?",
+  "90°",
+  "",
+  "Upright, no re-encode",
+  "Turn it",
+  "Rotate or mirror, nothing is re-encoded.",
+  "video"
+ ],
+ "sped-up-slowed-reverb": [
+  "Want the sped up version?",
+  "Want the sped up version of your song?",
+  "1.25×",
+  "",
+  "Sped up, or slowed and reverb",
+  "Pick the speed",
+  "Sped up, or slowed with reverb.",
+  "audio"
+ ],
+ "split-screen-video": [
+  "Two videos, one frame?",
+  "Two videos that should play side by side?",
+  "2",
+  "videos",
+  "Side by side, in sync",
+  "Pick the layout",
+  "Side by side or one above the other.",
+  "clips"
+ ],
+ "tiktok-captions": [
+  "Captions like the big creators?",
+  "Want the big bold captions the creators use?",
+  "Aa",
+  "",
+  "Bold words, as you speak",
+  "It listens",
+  "A few words at a time, right in the middle.",
+  "speech"
+ ],
+ "video-collage": [
+  "Four clips, one post?",
+  "Four clips you want in one post?",
+  "4",
+  "clips",
+  "One frame, four clips",
+  "Pick the grid",
+  "Two to four videos, playing together.",
+  "clips"
+ ],
+ "video-compressor": [
+  "Too big to send?",
+  "Your video is too big to send?",
+  "−70%",
+  "",
+  "Smaller, and you see the cost",
+  "Compress it",
+  "No size limit, because there is no server.",
+  "video"
+ ],
+ "video-converter": [
+  "MOV won't play?",
+  "A MOV file that won't play anywhere?",
+  "MP4",
+  "",
+  "Any video, any format",
+  "Pick the format",
+  "MP4, WebM or MOV, either way.",
+  "video"
+ ],
+ "video-editor": [
+  "Editors are too heavy?",
+  "Installing a heavy editor for one quick video?",
+  "0",
+  "installs",
+  "An editor in your browser",
+  "Trim and arrange",
+  "Clips on a timeline, music, export.",
+  "clips"
+ ],
+ "video-filters": [
+  "Too dark to watch?",
+  "Your video came out too dark?",
+  "+40%",
+  "",
+  "Brighter, warmer, any look",
+  "Pick a filter",
+  "With a live preview.",
+  "video"
+ ],
+ "video-info": [
+  "What's in this file?",
+  "Why won't this file upload?",
+  "60",
+  "fps",
+  "Every detail of a file",
+  "Drop the file",
+  "Codec, bitrate, frame rate, in a second.",
+  "video"
+ ],
+ "video-progress-bar": [
+  "People leave too early?",
+  "People leave your video too early?",
+  "100%",
+  "",
+  "A bar that keeps them watching",
+  "Add the bar",
+  "It fills as the video plays.",
+  "video"
+ ],
+ "video-speed": [
+  "Too slow to keep up?",
+  "Your video drags?",
+  "2×",
+  "",
+  "Faster, or slower",
+  "Pick the speed",
+  "From a quarter to eight times.",
+  "video"
+ ],
+ "video-splitter": [
+  "Long video, many Shorts?",
+  "One long video, but you need Shorts?",
+  "6",
+  "Shorts",
+  "Split on the shot changes",
+  "Drop the video",
+  "It splits where the shots change.",
+  "video"
+ ],
+ "video-to-frames": [
+  "Need a still from a video?",
+  "You need a still from a video?",
+  "JPG",
+  "",
+  "Every frame you want",
+  "Pick the rate",
+  "One a second, or ten, all in one zip.",
+  "video"
+ ],
+ "video-to-gif": [
+  "Need it as a GIF?",
+  "The chat only takes GIFs?",
+  "GIF",
+  "",
+  "A GIF from any clip",
+  "Pick the moment",
+  "Start, length, frame rate, width.",
+  "video"
+ ],
+ "video-to-mp3": [
+  "Just the sound?",
+  "You only want the sound of that video?",
+  "MP3",
+  "",
+  "The sound, as MP3",
+  "Pick the format",
+  "MP3, WAV or OGG.",
+  "video"
+ ],
+ "video-trimmer": [
+  "Too long?",
+  "Your video is too long?",
+  "0:15",
+  "",
+  "Just the part you want",
+  "Drag the handles",
+  "Preview it, save it, sound in sync.",
+  "video"
+ ],
+ "video-volume-booster": [
+  "Can't hear a thing?",
+  "Your video is too quiet to hear?",
+  "+12",
+  "dB",
+  "Louder, no crackle",
+  "Boost it",
+  "Louder without crackle, picture untouched.",
+  "video"
+ ]
+}

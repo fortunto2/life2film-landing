@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""The tool-film factory: one registry of every tool's film, drafts for the tools without one, and a
+review page for Rustam. Python 3.13 stdlib only.
+
+    python3 video/factory/factory.py status            # rebuild films.json, print the table
+    python3 video/factory/factory.py draft [slug …]    # draft brief + capture + 9:16 film (default: every tool without a brief)
+    python3 video/factory/factory.py serve [port]      # the review page on http://127.0.0.1:4400
+
+The engine is SuperDuperAI Studio (`studio tool-demo`, template `library/templates/tool-demo`). A draft
+uses the free voice (`lib:voices/draft-samantha`) and renders 9:16 only; a film Rustam approves gets
+the paid voice and every format. `films.json` is the registry (status, files, review, where it is
+published); `reviews.json` holds his verdicts and comments, written by the review page.
+"""
+
+import json
+import mimetypes
+import os
+import re
+import subprocess
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+VIDEO = Path(__file__).resolve().parent.parent  # <repo>/video
+REPO = VIDEO.parent
+FACTORY = VIDEO / "factory"
+STUDIO = Path(os.environ.get("STUDIO_BIN", Path.home() / ".cargo-target-tooldemo/debug/studio"))
+REGISTRY = Path.home() / "startups/shared/superduper-tools/registry/tools.json"
+FORMATS = {"916": "9:16", "169": "16:9", "45": "4:5", "11": "1:1"}
+# tools a generic scenario cannot film: they record a screen, a camera, a microphone or taps
+MANUAL = {"screen-recorder", "webcam-recorder", "voice-recorder", "tap-tempo"}
+FIX = "assets/fixtures"
+INPUTS = {
+    "video": [f"{FIX}/clips/clip1.mp4"],
+    "speech": [f"{FIX}/clips/clip1.mp4"],
+    "clips": [f"{FIX}/clips/clip1.mp4", f"{FIX}/clips/clip3.mp4", f"{FIX}/clips/clip4.mp4"],
+    "audio": [f"{FIX}/party-track.m4a"],
+    "image": [f"{FIX}/photos/p1.jpg", f"{FIX}/photos/p2.jpg", f"{FIX}/photos/p3.jpg", f"{FIX}/photos/p4.jpg"],
+}
+DROP_TEXT = {"video": "Drop a video", "speech": "Drop a video", "clips": "Drop your clips", "audio": "Drop a song", "image": "Drop your photos"}
+
+
+def tools() -> list[str]:
+    return sorted(p.stem for p in (REPO / "src/pages/tools").glob("*.astro") if p.stem != "index")
+
+
+def names() -> dict:
+    try:
+        return {t["id"]: t for t in json.loads(REGISTRY.read_text())["tools"]}
+    except OSError:
+        return {}
+
+
+def load(p: Path, default):
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def has_run(slug: str) -> bool:
+    """Whether the tool's component has a Run button (it saves on click) or works on the drop."""
+    page = (REPO / "src/pages/tools" / f"{slug}.astro").read_text()
+    m = re.search(r"components/tools/(\w+)\.astro", page)
+    comp = REPO / "src/components/tools" / f"{m.group(1)}.astro" if m else None
+    return bool(comp and comp.exists() and 'id="run"' in comp.read_text())
+
+
+def photos() -> None:
+    """Four stills from the real clips, the photo tools' input (made once)."""
+    out = VIDEO / FIX / "photos"
+    if (out / "p4.jpg").exists():
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    for k, (clip, t) in enumerate([("clip1", 1), ("clip3", 2), ("clip4", 1.5), ("clip5", 2)], 1):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(VIDEO / FIX / f"clips/{clip}.mp4"), "-frames:v", "1", "-q:v", "2", str(out / f"p{k}.jpg")], check=True)
+
+
+def write_draft(slug: str, row: list) -> None:
+    problem, problem_line, value, unit, kicker, verb, said, kind = row
+    t = names().get(slug, {})
+    name = t.get("name", slug.replace("-", " ").title())
+    url = f"https://life2film.com/tools/{slug}/"
+    brief = {
+        "draft": True,
+        "url": url,
+        "voice": "lib:voices/draft-samantha",
+        "formats": ["9:16"],
+        "fixtures": [],
+        "problem": {"text": problem, "line": problem_line, "icon": "clock"},
+        "hook": {"text": kicker, "value": value, "unit": unit, "line": f"{kicker}. Free, right in your browser."},
+        "steps": [
+            {"line": f"{DROP_TEXT[kind]} into the {name.lower()}.", "text": DROP_TEXT[kind], "icon": "drop", "from": "drop", "to": "run"},
+            {"line": said, "text": verb, "icon": "spark", "from": "run", "to": "end"},
+        ],
+        "end": {"line": "Free and private. It runs on your computer, and nothing is uploaded.", "text": "Free · private · nothing uploaded"},
+        "music": {"file": "lib:music/beat-128.m4a", "gain": 0.12},
+        "youtube": {"title": f"{name}: free, online, in your browser", "description": t.get("blurb", ""), "tags": [name.lower(), "free", "online", "no upload"], "links": []},
+    }
+    steps = [
+        {"hide": "nav"}, {"hide": ".tool ~ *"}, {"hide": "section.film"}, {"hide": "section:has(> .wrap.prose)"},
+        {"scroll": ".tool", "offset": 12},
+        {"wait": 600, "mark": "drop"},
+        {"files": "#file", "at": "#drop", "set": INPUTS[kind]},
+        {"wait": 1400, "mark": "run"},
+    ]
+    if has_run(slug):
+        steps.append({"download": "#run", "save": f"{FIX}/out/{slug}.bin", "timeout": 90000, "optional": True, "mark": "saved"})
+    else:
+        steps.append({"wait": 4000, "mark": "saved"})
+    steps.append({"wait": 1600, "mark": "end"})
+    product = {"name": name, "brand": "life2film", "platform": "web", "site": url, "draft": True,
+               "demo": {"web": {"url": url, "scenarios": {"run": {"viewport": {"9:16": [470, 665, 2], "16:9": [960, 540, 2]}, "steps": steps}}}}}
+    for path, doc in [(VIDEO / "briefs" / f"{slug}.json", brief), (VIDEO / "products" / f"{slug}.json", product)]:
+        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+
+
+def build(slug: str) -> tuple[bool, str]:
+    logs = FACTORY / "logs"
+    logs.mkdir(exist_ok=True)
+    t0 = time.time()
+    with open(logs / f"{slug}.log", "w") as log:
+        r = subprocess.run(["nice", str(STUDIO), "tool-demo", "video", slug], cwd=REPO, stdout=log, stderr=subprocess.STDOUT, timeout=900)
+    tail = (logs / f"{slug}.log").read_text().strip().splitlines()[-1:] or [""]
+    return r.returncode == 0, f"{time.time() - t0:.0f}s {tail[0][:160] if r.returncode else ''}"
+
+
+def status() -> dict:
+    reviews = load(FACTORY / "reviews.json", {})
+    reg = load(FACTORY / "films.json", {})
+    t = names()
+    out = {}
+    for slug in tools():
+        brief = load(VIDEO / "briefs" / f"{slug}.json", None)
+        films = {}
+        for tag, fmt in FORMATS.items():
+            f = VIDEO / "out" / f"{slug}-{tag}.mp4"
+            if f.exists():
+                films[fmt] = {"file": str(f.relative_to(REPO)), "at": time.strftime("%Y-%m-%d %H:%M", time.localtime(f.stat().st_mtime)), "mb": round(f.stat().st_size / 1e6, 1)}
+        site = REPO / "public/video/tools" / f"{slug}-16x9.mp4"
+        rv = reviews.get(slug, {})
+        if not brief:
+            state = "manual" if slug in MANUAL else "none"
+        elif not films:
+            log = FACTORY / "logs" / f"{slug}.log"
+            # a log still being written is a build in progress, not a failure
+            state = "brief" if not log.exists() else "building" if time.time() - log.stat().st_mtime < 120 else "failed"
+        elif rv.get("verdict") in ("yes", "no"):
+            state = {"yes": "approved", "no": "rejected"}[rv["verdict"]]
+        else:
+            state = "draft" if brief.get("draft") else "final"
+        out[slug] = {
+            "name": t.get(slug, {}).get("name", slug), "url": f"https://life2film.com/tools/{slug}/",
+            "state": state, "brief": ("draft" if brief.get("draft") else "hand") if brief else None,
+            "films": films, "on_site": site.exists(), "review": rv,
+            "youtube": (brief or {}).get("youtube", {}),
+            # where it went out: [{channel, url, at}] — written by the publisher, kept across rebuilds
+            "placements": reg.get(slug, {}).get("placements", []),
+        }
+    (FACTORY / "films.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    return out
+
+
+def cmd_status() -> None:
+    s = status()
+    counts: dict = {}
+    for slug, v in s.items():
+        counts[v["state"]] = counts.get(v["state"], 0) + 1
+        print(f"{v['state']:9} {slug:28} {' '.join(v['films'])}{'  site' if v['on_site'] else ''}  {v['review'].get('comment', '')[:60]}")
+    print(" · ".join(f"{k} {n}" for k, n in sorted(counts.items())))
+
+
+def cmd_draft(slugs: list[str]) -> None:
+    rows = load(FACTORY / "drafts.json", {})
+    photos()
+    todo = slugs or [s for s in tools() if s in rows and not (VIDEO / "briefs" / f"{s}.json").exists()]
+    for k, slug in enumerate(todo, 1):
+        brief = load(VIDEO / "briefs" / f"{slug}.json", None)
+        if brief and not brief.get("draft"):
+            print(f"[{k}/{len(todo)}] {slug}: hand-written brief, built as is")
+        elif slug in rows:
+            write_draft(slug, rows[slug])
+        else:
+            print(f"[{k}/{len(todo)}] {slug}: no draft row, skipped")
+            continue
+        # a new draft is recorded fresh
+        for tag in ("916", "169"):
+            cap = VIDEO / "assets" / f"capture-{slug}-run-{tag}.mp4"
+            if brief is None and cap.exists():
+                cap.rename(cap.with_suffix(".old.mp4"))
+        try:
+            ok, info = build(slug)
+        except subprocess.TimeoutExpired:
+            ok, info = False, "timeout 900s"
+        print(f"[{k}/{len(todo)}] {slug}: {'ok' if ok else 'FAILED'} {info}", flush=True)
+        status()
+
+
+PAGE = (FACTORY / "review.html")
+
+
+class Review(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def send(self, code: int, body: bytes, ctype: str) -> None:
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self) -> None:
+        u = urlparse(self.path)
+        if u.path == "/":
+            return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+        if u.path == "/films.json":
+            return self.send(200, json.dumps(status()).encode(), "application/json")
+        if u.path == "/file":
+            rel = parse_qs(u.query).get("p", [""])[0]
+            f = (REPO / rel).resolve()
+            if not (str(f).startswith(str(VIDEO / "out")) or str(f).startswith(str(REPO / "public/video"))) or not f.is_file():
+                return self.send(404, b"not found", "text/plain")
+            size = f.stat().st_size
+            start, end = 0, size - 1
+            rng = self.headers.get("Range")
+            if rng and rng.startswith("bytes="):
+                a, _, b = rng[6:].partition("-")
+                start = int(a or 0)
+                end = int(b) if b else size - 1
+            with open(f, "rb") as fh:
+                fh.seek(start)
+                body = fh.read(end - start + 1)
+            self.send_response(206 if rng else 200)
+            self.send_header("Content-Type", mimetypes.guess_type(f.name)[0] or "application/octet-stream")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(len(body)))
+            if rng:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self.send(404, b"not found", "text/plain")
+
+    def do_POST(self) -> None:
+        if self.path != "/review":
+            return self.send(404, b"", "text/plain")
+        d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        slug = d.get("slug")
+        if slug not in tools():
+            return self.send(400, b"unknown slug", "text/plain")
+        p = FACTORY / "reviews.json"
+        rv = load(p, {})
+        rv[slug] = {"verdict": d.get("verdict", ""), "comment": d.get("comment", ""), "at": time.strftime("%Y-%m-%d %H:%M")}
+        p.write_text(json.dumps(rv, indent=1, ensure_ascii=False) + "\n")
+        self.send(200, b"{}", "application/json")
+
+
+def cmd_serve(port: int) -> None:
+    print(f"review page: http://127.0.0.1:{port}/", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", port), Review).serve_forever()
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:] or ["status"]
+    if a[0] == "status":
+        cmd_status()
+    elif a[0] == "draft":
+        cmd_draft(a[1:])
+    elif a[0] == "serve":
+        cmd_serve(int(a[1]) if len(a) > 1 else 4400)
+    else:
+        sys.exit(__doc__)
