@@ -253,11 +253,22 @@ const jsonLd = {
         <aside class="tool-side">
         {short && (
           <figure class="short">
-            {/* preload none: only the poster is fetched until play */}
-            <video id="toolShort" data-slug={slug} controls playsinline preload="none" poster={shortSrc.poster} width="540" height="960">
-              <source src={shortSrc.mp4} type="video/mp4" />
-            </video>
-            <figcaption class="muted">How it works · {Math.round(short.seconds)} s</figcaption>
+            {/* Plays muted on its own while in view, like a feed; a tap turns the sound on, the corner button
+                pauses. preload none: nothing but the poster is fetched until the film scrolls into view. */}
+            <div class="short-frame">
+              <video id="toolShort" data-slug={slug} muted loop playsinline preload="none" poster={shortSrc.poster} width="540" height="960" aria-label={`How ${slug.replaceAll('-', ' ')} works, ${Math.round(short.seconds)} s`}>
+                <source src={shortSrc.mp4} type="video/mp4" />
+              </video>
+              <button type="button" class="short-sound" aria-pressed="false" aria-label="Sound">
+                <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6" /></svg>
+                <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
+                <span>Tap for sound</span>
+              </button>
+              <button type="button" class="short-pause" aria-label="Pause">
+                <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+                <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
+              </button>
+            </div>
           </figure>
         )}
 
@@ -267,20 +278,82 @@ const jsonLd = {
           `data-sda-placement` tells our counter the click happened. Per tool, because "which tool
           feeds the app" is the question this exists to answer.
         */}
-        <div class="app-pitch">
-          <div class="offer" data-offer="phone">
-            <img src="/img/app-icon.png" alt="" width="48" height="48" loading="lazy" />
-            <span>{chrome.appPitch}</span>
-            <a class="ghost primary" href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}&mt=8`}
-               target="_blank" rel="noopener" data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}`}>{chrome.appCta}</a>
+        <div class="app-pitch apps" data-apps>
+          {/* Two apps, one card: a tab each, the one for this device open (script below). Every link keeps
+              its placement tool-<slug> and the App Store ct, so the loop reads clicks as before. */}
+          <div class="apps-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-tab="phone">iPhone</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="mac">Mac</button>
           </div>
-          <div class="offer" data-offer="mac" hidden>
-            <img src="/img/studio-icon.png" alt="" width="48" height="48" loading="lazy" />
-            <span>{chrome.studioPitch}<small class="muted">{chrome.studioNote}</small></span>
-            <a class="ghost primary" href={STUDIO_DMG}
-               data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}`}>{chrome.studioCta}</a>
+          <div class="apps-panel" role="tabpanel" data-panel="phone">
+            <div class="apps-head">
+              <img src="/img/app-icon.png" alt="" width="44" height="44" loading="lazy" />
+              <span><b>Life2Film</b><small>iPhone · free on the App Store</small></span>
+            </div>
+            <img class="apps-shot phone" src="/img/side-iphone.jpg" alt="Life2Film on iPhone: the gallery of a day's clips" width="480" height="588" loading="lazy" />
+            <p>{chrome.appPitch}</p>
+            <a class="store" href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}&mt=8`}
+               target="_blank" rel="noopener" data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}`} aria-label={chrome.appCta}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+              <span><small>Download on the</small>App Store</span>
+            </a>
+          </div>
+          <div class="apps-panel" role="tabpanel" data-panel="mac" hidden>
+            <div class="apps-head">
+              <img src="/img/studio-icon.png" alt="" width="44" height="44" loading="lazy" />
+              <span><b>Life2Film Studio</b><small>{chrome.studioNote}</small></span>
+            </div>
+            <img class="apps-shot mac" src="/img/side-mac.jpg" alt="Life2Film Studio on a Mac: the film, its timeline and notes" width="720" height="379" loading="lazy" />
+            <p>{chrome.studioPitch}</p>
+            <a class="store mac" href={STUDIO_DMG} data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
+              <span><small>Free in beta</small>Download for Mac</span>
+            </a>
           </div>
         </div>
+        {short && (
+          <script>
+            import { track } from '../lib/track';
+            const s = document.getElementById('toolShort') as HTMLVideoElement | null;
+          if (s) {
+            const frame = s.closest('.short-frame') as HTMLElement;
+            const sound = frame.querySelector('.short-sound') as HTMLButtonElement;
+            const pause = frame.querySelector('.short-pause') as HTMLButtonElement;
+            const placement = `tool-${s.dataset.slug}-short`;
+            // stopped by hand stays stopped; reduced motion never starts by itself
+            let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let seen = false;
+            const show = () => frame.toggleAttribute('data-paused', s.paused);
+            s.addEventListener('play', show);
+            s.addEventListener('pause', show);
+            s.addEventListener('playing', () => {
+              if (!seen) { seen = true; track('video_played', { placement }); }
+            });
+            new IntersectionObserver(([e]) => {
+              if (e.isIntersecting && !held) s.play().catch(() => {});
+              else if (!e.isIntersecting && !s.paused) s.pause();
+            }, { threshold: 0.5 }).observe(s);
+            const setSound = (on: boolean) => {
+              s.muted = !on;
+              sound.setAttribute('aria-pressed', String(on));
+              frame.toggleAttribute('data-sound', on);
+              if (on) {
+                track('video_sound_on', { placement });
+                if (s.paused) { held = false; s.currentTime = 0; s.play().catch(() => {}); }
+              }
+            };
+            // a tap on the picture is the feed gesture: sound on (from the start), again: off
+            s.addEventListener('click', () => {
+              if (s.muted) { s.currentTime = 0; setSound(true); } else setSound(false);
+            });
+            sound.addEventListener('click', () => setSound(s.muted));
+            pause.addEventListener('click', () => {
+              if (s.paused) { held = false; s.play().catch(() => {}); } else { held = true; s.pause(); }
+            });
+            show();
+          }
+          </script>
+        )}
         </aside>
         </div>
         {/* A desktop Mac gets Studio; an iPad says "Macintosh" too, but reports touch points (a Mac reports 0). Everything else keeps
@@ -300,6 +373,18 @@ const jsonLd = {
               if (n.closest('#appAfter')) continue;
               n.hidden = o !== (mac ? 'mac' : 'phone');
             }
+          })();
+          (() => {
+            const box = document.querySelector('[data-apps]');
+            if (!box) return;
+            const pick = (t) => {
+              box.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+              box.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t; });
+            };
+            const ua = navigator.userAgent;
+            const mac = /Macintosh/.test(ua) && navigator.maxTouchPoints === 0;
+            pick(mac ? 'mac' : 'phone');
+            box.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.tab)));
           })();
         </script>
         <script>
@@ -369,8 +454,6 @@ const jsonLd = {
           const v = document.getElementById('toolFilm') as HTMLVideoElement | null;
           // once per page view: a replay is not a second viewer
           v?.addEventListener('play', () => track('video_played', { placement: `tool-${v.dataset.slug}-video` }), { once: true });
-          const s = document.getElementById('toolShort') as HTMLVideoElement | null;
-          s?.addEventListener('play', () => track('video_played', { placement: `tool-${s.dataset.slug}-short` }), { once: true });
         </script>
       </section>
     )}
@@ -541,17 +624,48 @@ const jsonLd = {
     body:has(.tool-cols) .wrap { width: min(1360px, 94vw); }
     .tool-side { display: grid; gap: 16px; align-content: start; margin-top: 24px; }
     .short { margin: 0; }
-    .short video { display: block; width: 100%; max-width: 360px; max-height: 70vh; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: var(--radius-2xl); border: 1px solid var(--color-line); background: #000; }
-    .short figcaption { margin-top: 8px; font-size: var(--text-sm); }
+    /* the film and the card under it share one width: one column, not two objects */
+    .tool-side { width: min(100%, 300px); margin-inline: auto; }
+    .short-frame { position: relative; border-radius: var(--radius-2xl); overflow: hidden; border: 1px solid var(--color-line); background: #000; }
+    .short video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; cursor: pointer; }
+    .short button { position: absolute; display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
+      color: #fff; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); font: inherit; font-size: var(--text-xs); }
+    .short svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .short .short-pause svg.play { fill: currentColor; }
+    .short-sound { left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; }
+    .short-pause { right: 10px; bottom: 10px; width: 32px; height: 32px; justify-content: center; border-radius: 999px; }
+    .short-sound .on, .short-frame[data-sound] .short-sound .off, .short-frame[data-sound] .short-sound span { display: none; }
+    .short-frame[data-sound] .short-sound .on { display: block; }
+    .short-pause .play, .short-frame[data-paused] .short-pause .pause { display: none; }
+    .short-frame[data-paused] .short-pause .play { display: block; }
     .tool-side .app-pitch { margin-top: 0; }
+    .apps { padding: 0; overflow: hidden; background: var(--color-surface-raised, rgba(255,255,255,.03)); }
+    .apps-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--color-line); }
+    .apps-tabs button { padding: 10px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--text-sm);
+      color: var(--color-fg-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .apps-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-accent); }
+    .apps-panel { display: grid; gap: 12px; padding: 14px; }
+    .apps-panel[hidden] { display: none; }
+    .apps-head { display: flex; gap: 10px; align-items: center; }
+    .apps-head img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+    .apps-head b { display: block; color: var(--color-fg); font-size: var(--text-base); }
+    .apps-head small { display: block; font-size: var(--text-xs); color: var(--color-fg-muted); }
+    .apps-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
+    .apps-shot.phone { max-height: 220px; object-fit: cover; object-position: top; }
+    .apps-panel p { margin: 0; font-size: var(--text-sm); line-height: 1.45; color: var(--color-fg-soft); }
+    .store { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
+      background: #000; color: #fff; border: 1px solid rgba(255,255,255,.35); text-decoration: none; line-height: 1.1; }
+    .store:hover { border-color: #fff; }
+    .store svg { width: 22px; height: 22px; flex: none; }
+    .store span { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+    .store small { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0; }
     @media (min-width: 1024px) {
-      .tool-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); gap: 32px; align-items: start; }
-      .tool-side { margin-top: 0; position: sticky; top: 88px; }
+      /* the right column is as wide as a film that fits the screen with the card under it */
+      .tool-cols { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, calc((100vh - 400px) * 9 / 16), 300px); gap: 40px; align-items: start; }
+      .tool-side { margin-top: 0; }
       /* the film and the app card under it fit one screen */
       .tool-side { min-width: 0; }
-      .short video { width: min(100%, calc((100vh - 300px) * 9 / 16)); max-height: none; }
-      .short video { max-width: none; }
-      .tool-side .app-pitch .offer { flex-direction: column; align-items: flex-start; }
+      .tool-side { width: auto; }
     }
     .to-android {
       padding: 0; border: 0; background: none; cursor: pointer;
