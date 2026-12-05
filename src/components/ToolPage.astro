@@ -96,8 +96,10 @@ const film = lang === 'en' ? TOOL_VIDEOS[slug] : undefined;
 const filmFiles = videoFiles(slug);
 // The vertical how-to film (9:16, English voice) in the right column beside the tool (Rustam, 6 Dec:
 // tools are too wide, the column on the right holds the film and the app card).
-const short = lang === 'en' ? TOOL_SHORTS[slug] : undefined;
-const shortSrc = shortFiles(slug);
+// every language shows the film; English until a film in that language exists (shortFiles falls back)
+const short = TOOL_SHORTS[slug];
+const readMore = ({ ru: 'Читать дальше', es: 'Leer más', pt: 'Ler mais', id: 'Baca selengkapnya', tr: 'Devamını oku', ar: 'اقرأ المزيد' } as Record<string, string>)[lang] ?? 'Read more';
+const shortSrc = shortFiles(slug, lang);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -290,7 +292,7 @@ const jsonLd = {
               <img src="/img/app-icon.png" alt="" width="44" height="44" loading="lazy" />
               <span><b>Life2Film</b><small>iPhone · free on the App Store</small></span>
             </div>
-            <img class="apps-shot phone" src="/img/side-iphone.jpg" alt="Life2Film on iPhone: the gallery of a day's clips" width="480" height="588" loading="lazy" />
+            <img class="apps-wheel" src="/img/app-wheel.webp" alt="Life2Film's calendar wheel: a year of clips around one day's film" width="400" height="400" loading="lazy" />
             <p>{chrome.appPitch}</p>
             <a class="store" href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}&mt=8`}
                target="_blank" rel="noopener" data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}`} aria-label={chrome.appCta}>
@@ -460,6 +462,9 @@ const jsonLd = {
 
     <section class="tool-foot">
       <div class="wrap prose">
+        {/* The article: kept whole in the HTML (search reads it), shown as its first lines with «Read
+            more» when it runs long. Rustam, 6 Dec 2026: nobody reads a wall under a small tool. */}
+        <div class="article" id="toolArticle">
         <slot name="prose" />
 
         {howTo && (
@@ -476,6 +481,16 @@ const jsonLd = {
             ))}
           </>
         )}
+        </div>
+        <button type="button" class="article-more" id="toolArticleMore" hidden>{readMore}</button>
+        <script is:inline>
+          (() => {
+            const a = document.getElementById('toolArticle'), b = document.getElementById('toolArticleMore');
+            if (!a || !b || a.scrollHeight < 520) return;
+            a.classList.add('folded'); b.hidden = false;
+            b.addEventListener('click', () => { a.classList.remove('folded'); b.remove(); });
+          })();
+        </script>
 
         {/* The order every tool page shares (superduper-site-kit DESIGN.md, "The tool page"): the
             article and how-to above stay open; questions folded; one folded agent block; up to six
@@ -499,6 +514,12 @@ const jsonLd = {
 
   <style is:global>
     .tool-head { padding-bottom: 40px; }
+    .article.folded { max-height: 300px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .article-more { display: inline-flex; margin-top: 4px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-size: var(--text-sm); color: var(--color-fg); background: none; border: 1px solid var(--color-line); }
+    .article-more:hover { border-color: var(--color-accent); }
+    .article-more[hidden] { display: none; }
     .film video { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-2xl); border: 1px solid var(--color-line); background: #000; }
     .film h2 { margin: 0 0 16px; }
     .tool-head .back { color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
@@ -621,7 +642,7 @@ const jsonLd = {
     .tool-cols:has(.app-after:not([hidden])) .app-pitch { display: none; }
     /* Desktop: the tool 3/4, a right column 1/4 with the vertical film and the app card, on a wider page. */
     /* every .wrap of a tool page (header, footer too), so all of them keep one left edge */
-    body:has(.tool-cols) .wrap { width: min(1360px, 94vw); }
+    body:has(.tool-cols) .wrap { width: min(1200px, 94vw); }
     .tool-side { display: grid; gap: 16px; align-content: start; margin-top: 24px; }
     .short { margin: 0; }
     /* the film and the card under it share one width: one column, not two objects */
@@ -651,7 +672,7 @@ const jsonLd = {
     .apps-head b { display: block; color: var(--color-fg); font-size: var(--text-base); }
     .apps-head small { display: block; font-size: var(--text-xs); color: var(--color-fg-muted); }
     .apps-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
-    .apps-shot.phone { max-height: 220px; object-fit: cover; object-position: top; }
+    .apps-wheel { display: block; width: 78%; height: auto; margin: 2px auto; border-radius: 50%; box-shadow: 0 0 0 1px var(--color-line), 0 12px 40px rgba(0,242,224,.12); }
     .apps-panel p { margin: 0; font-size: var(--text-sm); line-height: 1.45; color: var(--color-fg-soft); }
     .store { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
       background: #000; color: #fff; border: 1px solid rgba(255,255,255,.35); text-decoration: none; line-height: 1.1; }
@@ -661,7 +682,7 @@ const jsonLd = {
     .store small { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0; }
     @media (min-width: 1024px) {
       /* the right column is as wide as a film that fits the screen with the card under it */
-      .tool-cols { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, calc((100vh - 400px) * 9 / 16), 300px); gap: 40px; align-items: start; }
+      .tool-cols { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, calc((100vh - 400px) * 9 / 16), 290px); gap: 40px; align-items: start; }
       .tool-side { margin-top: 0; }
       /* the film and the app card under it fit one screen */
       .tool-side { min-width: 0; }

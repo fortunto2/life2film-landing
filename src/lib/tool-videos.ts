@@ -15,6 +15,8 @@ export interface ToolVideo {
   seconds: number;
   /** When the file was published on this site, YYYY-MM-DD. */
   uploaded: string;
+  /** Languages with their own voiced film (`<slug>-916-<lang>.mp4`); every other language plays English. */
+  langs?: string[];
 }
 
 export const TOOL_VIDEOS: Record<string, ToolVideo> = {
@@ -45,14 +47,16 @@ export interface ToolShort {
   seconds: number;
   /** When the file was published on this site, YYYY-MM-DD. */
   uploaded: string;
+  /** Languages with their own voiced film (`<slug>-916-<lang>.mp4`); every other language plays English. */
+  langs?: string[];
 }
 
 export const TOOL_SHORTS: Record<string, ToolShort> = shorts;
 
-export const shortFiles = (slug: string) => ({
-  mp4: `/video/tools/${slug}-916.mp4`,
-  poster: `/video/tools/${slug}-916-poster.jpg`,
-});
+export const shortFiles = (slug: string, lang = 'en') => {
+  const own = lang !== 'en' && TOOL_SHORTS[slug]?.langs?.includes(lang) ? `-${lang}` : '';
+  return { mp4: `/video/tools/${slug}-916${own}.mp4`, poster: `/video/tools/${slug}-916${own}-poster.jpg` };
+};
 
 export const videoFiles = (slug: string) => ({
   mp4: `/video/tools/${slug}-16x9.mp4`,

@@ -600,8 +600,8 @@ def cmd_site(slugs: list[str]) -> None:
             print(f"{slug}: no film", flush=True)
             continue
         mp4, poster = pub / f"{slug}-916.mp4", pub / f"{slug}-916-poster.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "27",
-                        "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(mp4)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "31",
+                        "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(mp4)], check=True)
         # the poster is the example (before/after), not the problem: it is what the film promises
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4.0", "-i", str(src), "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4", str(poster)], check=True)
         secs = round(media_secs(mp4), 1)
