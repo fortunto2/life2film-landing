@@ -50,7 +50,9 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
              # an upright clip turned "right" came out lying on its side: start from a sideways one
              "rotate-video": [f"{FIX}/clips/sideways.mp4"],
              # it takes two: a third drop replaced the first, and "before" showed a clip not in the result
-             "split-screen-video": [f"{FIX}/clips/clip3.mp4", f"{FIX}/clips/clip4.mp4"]}
+             "split-screen-video": [f"{FIX}/clips/clip3.mp4", f"{FIX}/clips/clip4.mp4"],
+             # its heading says four clips: three left a black quarter
+             "video-collage": [f"{FIX}/clips/clip{i}.mp4" for i in (1, 3, 4, 5)]}
 # video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
@@ -265,7 +267,7 @@ def proof(slug: str, row: list) -> dict | None:
         inputs = INPUT_FOR.get(slug, INPUTS[row[7]])
         if len(inputs) > 1 and row[7] in ("clips", "image"):
             # several clips or photos in, one film out: the count and the length say it
-            lab = [f"{len(inputs)} {'clips' if row[7] == 'clips' else 'photos'}", f"{'One frame' if slug == 'split-screen-video' else 'One film'} · {clock(media_secs(raw))}"]
+            lab = [f"{len(inputs)} {'clips' if row[7] == 'clips' else 'photos'}", f"{'One frame' if slug in ('split-screen-video', 'video-collage') else 'One film'} · {clock(media_secs(raw))}"]
         if slug in DURATIONS:
             # a cut is not seen in two stills: the lengths say it (`studio proof` refused 0.997 alike)
             a, b = media_secs(VIDEO / src), media_secs(raw)
