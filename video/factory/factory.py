@@ -44,7 +44,8 @@ INPUTS = {
 INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
              "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
-             "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"]}
+             "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-speed": [f"{FIX}/clips/shots.mp4"],
+             **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video", "video-converter")}, "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"]}
 # video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
@@ -58,6 +59,8 @@ EXTRA = {
     # "Drag the handles" is said, so the handles move: 13 s of speech cut to its middle line
     "video-trimmer": [{"drag": "#handleIn", "along": "#track", "to": 0.36}, {"wait": 300},
                       {"drag": "#handleOut", "along": "#track", "to": 0.6}, {"wait": 500}],
+    # contrast (Rustam: «скорость может 4х нагляднее»): the strongest setting that still reads
+    "video-speed": [{"select": "#speed", "value": "4"}, {"wait": 500}],
     "video-progress-bar": [{"select": "#color", "value": "#ff2d55"}, {"wait": 500}],
     # rule 7, many options shown many: flip through the looks, land on the one the problem asks for
     "video-filters": [{"click": "[data-preset=vintage]"}, {"wait": 450}, {"click": "[data-preset=bw]"}, {"wait": 450},
@@ -179,13 +182,32 @@ LABELS = {
     "fade-video": ["Abrupt", "Faded"], "boomerang-video": ["Clip", "Boomerang"], "reverse-video": ["Clip", "Reversed"],
     "loop-video": ["Once", "Looped"], "blur-background-video": ["Wide", "Vertical, blurred fill"],
     "add-border-to-video": ["Wide", "Whole, with a border"], "crop-video": ["Wide", "Cropped"],
-    "video-filters": ["Original", "Filtered"], "video-speed": ["Original", "2x"], "rotate-video": ["Sideways", "Upright"],
+    "video-filters": ["Original", "Filtered"], "video-speed": ["Original", "4× faster"], "rotate-video": ["Sideways", "Upright"],
 }
+
+
+# the result is the tool's own screen (a table, a key, a timeline): the hook opens on that screen,
+# taken from the recording at a mark (Rustam: «сразу интерфейс можно», «сразу инфо… поверх»)
+STILL = {"video-info": ("end", "What's in this file"), "key-finder": ("end", "The key, found"),
+         "video-editor": ("end", "Your clips, on a timeline")}
+
+
+def still(slug: str, mark: str, label: str) -> dict | None:
+    cap = VIDEO / "assets" / f"capture-{slug}-run-916"
+    meta = load(cap.with_suffix(".json"), {})
+    at = meta.get("analysis", {}).get("marks", {}).get(mark)
+    if at is None or not cap.with_suffix(".mp4").exists():
+        return None
+    out = VIDEO / FIX / "out" / f"{slug}.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, at - 0.2):.2f}", "-i", str(cap.with_suffix(".mp4")), "-frames:v", "1", str(out)], check=True)
+    return {"kind": "image", "after": f"{FIX}/out/{slug}.png", "labels": ["", label]}
 
 
 def proof(slug: str, row: list) -> dict | None:
     """What the run made, as the hook's `show` (rule 2: the example first): the download typed by
     ffprobe, beside the input it came from. None when the tool saved nothing to show."""
+    if slug in STILL:
+        return still(slug, *STILL[slug])
     raw = VIDEO / FIX / "out" / f"{slug}.bin"
     if not raw.exists() or raw.stat().st_size < 40:
         return None
@@ -213,10 +235,21 @@ def proof(slug: str, row: list) -> dict | None:
         lab = [ext_in, ext_out] if ext_in != ext_out and fmt == "gif" else ["Before", "After"]
         # a sound made into a video has no picture before, an editor's export looks like its input:
         # the after alone
-        if slug == "video-editor":
+        # an overlay that is the whole point reads in the after alone, big (Rustam: «достаточно 1 видео»)
+        if slug in ("video-editor", "video-progress-bar"):
+            if slug == "video-progress-bar":
+                return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Progress bar"]}
             return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your film"]}
         if row[7] == "audio":
             return {"kind": "video", "after": f"{FIX}/out/{slug}.mp4", "labels": ["", "Your sound, as a video"]}
+        # a shorter result loops under its source instead of freezing on its last frame
+        d_in, d_out = media_secs(VIDEO / src), media_secs(out)
+        if 0 < d_out < 0.8 * min(d_in, 12):
+            looped = out.with_name(f"{slug}-loop.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(out), "-t", f"{min(d_in, 12):.2f}", "-c", "copy", str(looped)], check=True)
+            looped.replace(out)
+        if slug in SIZES:
+            lab = [f"{dims_of(VIDEO / src)} · {size_of(VIDEO / src)}", f"{dims_of(raw)} · {size_of(raw)} · {pct(VIDEO / src, raw)}"]
         dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=False).stdout.strip().split(",")
         tall_out = len(dims) == 2 and int(dims[1]) > int(dims[0])
         # a tall result beside its source, not squeezed under it
@@ -237,13 +270,58 @@ def proof(slug: str, row: list) -> dict | None:
     return None
 
 
+# tools whose point is a number (pixels, megabytes): the labels say it (Rustam: «размеры и проценты сжатия»)
+SIZES = {"resize-video", "video-compressor", "video-converter"}
+
+
+def media_secs(p: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True, check=False)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def dims_of(p: Path) -> str:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", str(p)], capture_output=True, text=True, check=False)
+    return r.stdout.strip().replace("x", "×")
+
+
+def pct(a: Path, b: Path) -> str:
+    n = round(100 * (b.stat().st_size / a.stat().st_size - 1))
+    return f"{'+' if n > 0 else '−'}{abs(n)}%"
+
+
 def size_of(p: Path) -> str:
     n = p.stat().st_size
     return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{round(n / 1e3)} KB"
 
 
+# tools whose result is a sound: the film plays it out loud, before then after, while the voice is
+# silent (Rustam, 6 Dec: «звуковые результаты надо чтоб слышно было… в это время можно молчать»)
+HEAR = {"video-volume-booster", "remove-background-noise", "normalize-audio", "change-key", "sped-up-slowed-reverb",
+        "remove-audio-from-video", "remove-silence-from-video", "add-music-to-video", "audio-joiner"}
+HEAR_EACH = {"remove-silence-from-video": 4.0, "audio-joiner": 3.0}
+
+
+def has_audio(path: Path) -> bool:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=False)
+    return bool(r.stdout.strip())
+
+
+def heard(slug: str, row: list, sh: dict | None) -> dict | None:
+    if slug not in HEAR or not sh:
+        return None
+    src = INPUT_FOR.get(slug, INPUTS[row[7]])[0]
+    before = sh["before"] if sh.get("kind") == "audio" else src
+    after = sh["after"] if sh.get("kind") == "audio" else f"{FIX}/out/{slug}.bin"
+    if not has_audio(VIDEO / before):
+        before = f"{FIX}/silence.wav"
+    return {"before": before, "after": after, "each": HEAR_EACH.get(slug, 2.4)}
+
+
 def labelled(slug: str, sh: dict | None) -> dict | None:
-    if sh and slug in LABELS and sh["kind"] != "captions":
+    if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES:
         sh["labels"] = LABELS[slug]
     return sh
 
@@ -357,8 +435,11 @@ def cmd_draft(slugs: list[str]) -> None:
             b = load(VIDEO / "briefs" / f"{slug}.json", {})
             if ok and b.get("draft") and slug in rows:
                 sh = labelled(slug, proof(slug, rows[slug]))
-                if sh and b["hook"].get("show") != sh:
+                hear = heard(slug, rows[slug], sh)
+                if sh and (b["hook"].get("show") != sh or b["hook"].get("hear") != hear):
                     b["hook"]["show"] = sh
+                    if hear:
+                        b["hook"]["hear"] = hear
                     (VIDEO / "briefs" / f"{slug}.json").write_text(json.dumps(b, indent=1, ensure_ascii=False) + "\n")
                     ok, info2 = build(slug)
                     info = f"{info} + show {info2}"
