@@ -18,8 +18,9 @@
       "trust": [
         "Free",
         "Private",
-        "Runs in your browser",
-        "Nothing uploaded"
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
       ]
     },
     {
@@ -46,15 +47,16 @@
       "trust": [
         "Free",
         "Private",
-        "Runs in your browser",
-        "Nothing uploaded"
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
       ]
     },
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-916.mp4",
       "from": 1.2,
-      "to": 3.099,
+      "to": 3.075,
       "step": 1,
       "text": "Drop your clips",
       "dur": 3.1,
@@ -71,8 +73,8 @@
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-916.mp4",
-      "from": 3.099,
-      "to": 5.354,
+      "from": 3.075,
+      "to": 5.316,
       "step": 2,
       "text": "Add a song",
       "dur": 2.8,
@@ -100,8 +102,8 @@
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-916.mp4",
-      "from": 5.354,
-      "to": 13.227,
+      "from": 5.316,
+      "to": 11.238,
       "step": 3,
       "text": "It cuts on the beat",
       "dur": 2.8,
@@ -112,6 +114,44 @@
           "y": 1.0,
           "scale": 1.15,
           "dur": 0.9
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-montage-run-916.mp4",
+      "from": 12.744,
+      "to": 16.72,
+      "step": 4,
+      "text": "Finish it in your editor",
+      "dur": 4.1,
+      "zoom": [
+        {
+          "t": 0.2,
+          "x": 0.5,
+          "y": 0.6,
+          "scale": 1.15,
+          "dur": 0.7
+        }
+      ],
+      "chips": [
+        {
+          "label": "",
+          "items": [
+            "Premiere",
+            "DaVinci Resolve",
+            "Final Cut"
+          ],
+          "on": ""
+        },
+        {
+          "label": "",
+          "items": [
+            "EDL",
+            "FCPXML",
+            "OTIO"
+          ],
+          "on": "FCPXML"
         }
       ]
     },
@@ -131,12 +171,13 @@
       "mark": true,
       "url": "life2film.com/tools/auto-montage",
       "line": "Free · in your browser · nothing uploaded",
-      "dur": 4.0,
+      "dur": 4.4,
       "trust": [
         "Free",
         "Private",
-        "Runs in your browser",
-        "Nothing uploaded"
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
       ]
     }
   ],
@@ -209,6 +250,13 @@
         },
         {
           "t": 15.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "export"
+          }
+        },
+        {
+          "t": 19.9,
           "at": "top",
           "glyph": {
             "icon": "beat"
@@ -216,7 +264,7 @@
           "pulse": true
         },
         {
-          "t": 18.8,
+          "t": 22.9,
           "at": "logo",
           "glyph": {
             "icon": "play",
@@ -238,11 +286,11 @@
         [
           "Cutting",
           0.0,
-          0.4
+          0.38
         ],
         [
           "clips",
-          0.4,
+          0.38,
           0.58
         ],
         [
@@ -272,7 +320,7 @@
         ],
         [
           "Five",
-          2.26,
+          2.32,
           2.82
         ],
         [
@@ -303,26 +351,26 @@
         [
           "this",
           4.02,
-          4.3
+          4.32
         ],
         [
           "15",
-          4.3,
+          4.32,
           4.74
         ],
         [
           "-second",
           4.74,
-          5.2
+          5.18
         ],
         [
-          "edit",
-          5.2,
+          "edit,",
+          5.18,
           5.48
         ],
         [
           "cut",
-          5.48,
+          5.66,
           5.88
         ],
         [
@@ -353,11 +401,11 @@
         [
           "clips",
           7.66,
-          7.98
+          7.96
         ],
         [
           "into",
-          7.98,
+          7.96,
           8.2
         ],
         [
@@ -413,7 +461,7 @@
         [
           "length.",
           11.48,
-          11.74
+          11.76
         ],
         [
           "It",
@@ -443,82 +491,167 @@
         [
           "cuts",
           14.18,
-          14.48
+          14.46
         ],
         [
           "your",
-          14.48,
+          14.46,
           14.6
         ],
         [
           "clips.",
           14.6,
-          14.9
+          14.94
+        ],
+        [
+          "Or",
+          15.5,
+          16.06
+        ],
+        [
+          "open",
+          16.06,
+          16.46
+        ],
+        [
+          "the",
+          16.46,
+          16.6
+        ],
+        [
+          "edit",
+          16.6,
+          16.84
+        ],
+        [
+          "in",
+          16.84,
+          17.06
+        ],
+        [
+          "Premiere,",
+          17.06,
+          17.36
+        ],
+        [
+          "Resolve,",
+          17.72,
+          18.42
+        ],
+        [
+          "or",
+          18.46,
+          18.62
+        ],
+        [
+          "Final",
+          18.62,
+          18.88
+        ],
+        [
+          "Cut.",
+          18.88,
+          19.1
         ],
         [
           "Every",
-          15.6,
-          16.16
+          19.72,
+          20.28
         ],
         [
           "cut",
-          16.16,
-          16.48
+          20.28,
+          20.58
         ],
         [
           "lands",
-          16.48,
-          16.82
+          20.58,
+          20.9
         ],
         [
           "on",
-          16.82,
-          17.14
+          20.9,
+          21.22
         ],
         [
           "a",
-          17.14,
-          17.22
+          21.22,
+          21.32
         ],
         [
           "beat.",
-          17.22,
-          17.42
+          21.32,
+          21.52
         ],
         [
-          "Life2Film",
-          19.22,
-          19.78
+          "Free",
+          22.68,
+          23.24
         ],
         [
-          ".com",
-          19.78,
-          20.24
+          "and",
+          23.24,
+          23.56
         ],
         [
-          "slash",
-          20.24,
-          20.76
+          "private.",
+          23.56,
+          23.98
         ],
         [
-          "tools.",
-          20.76,
-          21.2
+          "It",
+          24.18,
+          24.5
         ],
         [
-          "Free!",
-          21.52,
-          21.96
+          "runs",
+          24.5,
+          24.68
+        ],
+        [
+          "on",
+          24.68,
+          24.84
+        ],
+        [
+          "your",
+          24.84,
+          24.94
+        ],
+        [
+          "computer",
+          24.94,
+          25.32
+        ],
+        [
+          "and",
+          25.32,
+          25.66
+        ],
+        [
+          "nothing",
+          25.66,
+          26.02
+        ],
+        [
+          "is",
+          26.02,
+          26.22
+        ],
+        [
+          "uploaded.",
+          26.22,
+          26.48
         ]
       ],
       "from": 7.0,
-      "to": 18.8
+      "to": 22.9
     }
   ],
   "audio": {
     "voice": {
       "file": "assets/auto-montage-voice.wav",
-      "text": "Cutting clips to the beat by hand? Five clips and a song became this fifteen-second edit, cut on the beat. Drop your clips into the free auto montage. Add a song and pick the length. It finds the beat and cuts your clips. Every cut lands on a beat. Life2Film dot com, slash tools. Free.",
+      "text": "Cutting clips to the beat by hand? Five clips and a song became this fifteen-second edit, cut on the beat. Drop your clips into the free auto montage. Add a song and pick the length. It finds the beat and cuts your clips. Or open the edit in Premiere, Resolve or Final Cut. Every cut lands on a beat. Free and private. It runs on your computer, and nothing is uploaded.",
       "at": 0.0,
       "lang": "en"
     },
@@ -557,12 +690,17 @@
       },
       {
         "sound": "synth:whoosh",
-        "at": 18.45,
+        "at": 19.549999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 22.549999999999997,
         "gain": 0.3
       },
       {
         "sound": "synth:pop",
-        "at": 19.35,
+        "at": 23.45,
         "gain": 0.5
       }
     ]
@@ -577,7 +715,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "b82a4c506af9a59b346f048fe942a187"
+      "film": "662c55e16a9f81120a9f772ea065c12a"
     },
     "voice": null,
     "safe_zone": null,

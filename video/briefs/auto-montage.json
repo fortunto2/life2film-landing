@@ -90,7 +90,7 @@
    "line": "It finds the beat and cuts your clips.",
    "text": "It cuts on the beat",
    "from": "run",
-   "to": "end",
+   "to": "saved",
    "motif": {
     "kind": "pulse",
     "bpm": 128,
@@ -106,6 +106,43 @@
      "dur": 0.9
     }
    ]
+  },
+  {
+   "line": "Or open the edit in Premiere, Resolve or Final Cut.",
+   "text": "Finish it in your editor",
+   "icon": "export",
+   "from": "edit",
+   "min": 2.8,
+   "chips": [
+    {
+     "label": "",
+     "items": [
+      "Premiere",
+      "DaVinci Resolve",
+      "Final Cut"
+     ],
+     "on": ""
+    },
+    {
+     "label": "",
+     "items": [
+      "EDL",
+      "FCPXML",
+      "OTIO"
+     ],
+     "on": "FCPXML"
+    }
+   ],
+   "zoom": [
+    {
+     "t": 0.2,
+     "x": 0.5,
+     "y": 0.6,
+     "scale": 1.15,
+     "dur": 0.7
+    }
+   ],
+   "to": "end"
   }
  ],
  "result": {
@@ -114,7 +151,7 @@
   "from": 5.0
  },
  "end": {
-  "line": "Life2Film dot com, slash tools. Free.",
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
   "text": "Free · in your browser · nothing uploaded"
  },
  "music": {
@@ -140,5 +177,12 @@
     "url": "https://apps.apple.com/app/id6761656888?pt=128499174&ct=yt-{slug}&mt=8"
    }
   ]
- }
+ },
+ "trust": [
+  "Free",
+  "Private",
+  "Runs on your computer",
+  "Nothing uploaded",
+  "Works with your AI agent"
+ ]
 }
