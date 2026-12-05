@@ -16,7 +16,14 @@
       "tag": "Auto Montage · free, online",
       "at": 0.35,
       "dur": 4.7,
-      "mark": true
+      "mark": true,
+      "sub": "cut on the beat",
+      "layout": "stack",
+      "stack": [
+        "assets/fixtures/clips/clip1.mp4",
+        "assets/fixtures/clips/clip3.mp4",
+        "assets/fixtures/clips/clip4.mp4"
+      ]
     },
     {
       "type": "web",
@@ -60,10 +67,9 @@
       "keys": [
         {
           "t": 0.0,
-          "at": "hero",
+          "at": "side",
           "glyph": {
-            "text": "0:15",
-            "sub": "cut on the beat"
+            "text": "0:15"
           },
           "pulse": true,
           "wave": true
@@ -94,7 +100,7 @@
           }
         },
         {
-          "t": 10.6,
+          "t": 10.600000000000001,
           "at": "badge",
           "glyph": {
             "icon": "beat",
@@ -106,8 +112,10 @@
         {
           "t": 14.8,
           "at": "logo",
-          "glyph": {},
-          "disc": 0.0,
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
           "pulse": true,
           "morph": 1.1
         }
@@ -398,12 +406,12 @@
       },
       {
         "sound": "synth:whoosh",
-        "at": 14.45,
+        "at": 14.450000000000001,
         "gain": 0.3
       },
       {
         "sound": "synth:pop",
-        "at": 15.35,
+        "at": 15.350000000000001,
         "gain": 0.5
       }
     ]
@@ -418,7 +426,14 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "725884c693986e64310c8dfbb57205e7"
-    }
+      "film": "b8cfbe26caa0b90d499770cf0eaf565d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
   }
 }

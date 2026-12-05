@@ -16,7 +16,12 @@
   "asset": "assets/fixtures/montage-out.mp4",
   "pulse": 128,
   "beat0": 0,
-  "line": "Five clips and a song became this fifteen-second edit, cut on the beat."
+  "line": "Five clips and a song became this fifteen-second edit, cut on the beat.",
+  "stack": [
+   "assets/fixtures/clips/clip1.mp4",
+   "assets/fixtures/clips/clip3.mp4",
+   "assets/fixtures/clips/clip4.mp4"
+  ]
  },
  "steps": [
   {
@@ -39,7 +44,8 @@
   },
   {
    "line": "Add a song and pick the length.",
-   "text": "Add a song", "icon": "music",
+   "text": "Add a song",
+   "icon": "music",
    "from": "song",
    "to": "run"
   },
@@ -58,7 +64,7 @@
  ],
  "end": {
   "line": "Life2Film dot com, slash tools. Free.",
-  "text": "Free \u00b7 in your browser \u00b7 nothing uploaded"
+  "text": "Free · in your browser · nothing uploaded"
  },
  "music": {
   "file": "lib:music/beat-128.m4a",
