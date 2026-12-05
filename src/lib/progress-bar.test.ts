@@ -7,9 +7,10 @@ describe('barRect', () => {
     expect(barRect(5, 10, 1080, 1920, 'bottom').w).toBe(540);
     expect(barRect(12, 10, 1080, 1920, 'bottom').w).toBe(1080);
   });
-  it('sits at the bottom or the top edge, a few pixels thick', () => {
+  it('sits at the bottom or the top edge, thick enough to see on a phone', () => {
     const b = barRect(1, 10, 1080, 1920, 'bottom');
-    expect(b.h).toBe(9);
+    expect(b.h).toBe(17);
+    expect(barRect(1, 10, 1280, 720, 'bottom').h).toBe(12);
     expect(b.y + b.h).toBe(1920);
     expect(barRect(1, 10, 1080, 1920, 'top').y).toBe(0);
   });

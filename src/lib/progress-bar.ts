@@ -5,7 +5,9 @@ export type BarPosition = 'top' | 'bottom';
 
 /** The bar's rectangle at time t: full width at the end, thickness ~0.8% of the short edge. */
 export function barRect(t: number, duration: number, width: number, height: number, position: BarPosition) {
-  const h = Math.max(4, Math.round(Math.min(width, height) * 0.008));
+  // AI-NOTE: 1.6% of the short side (17 px on 1080). At 0.8% a white bar was lost on a phone screen
+  // and in our own promo film, so the tool's one effect went unseen.
+  const h = Math.max(6, Math.round(Math.min(width, height) * 0.016));
   const w = Math.round(width * Math.min(1, Math.max(0, duration > 0 ? t / duration : 0)));
   return { x: 0, y: position === 'top' ? 0 : height - h, w, h };
 }
