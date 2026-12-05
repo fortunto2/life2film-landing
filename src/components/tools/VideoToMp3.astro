@@ -21,7 +21,7 @@ const { lang = 'en', runLabel = 'Extract audio', prose = true } = Astro.props;
  */
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
     <ToolStrings lang={lang} />
     <ToolDrop lang={lang} accept="video/*,audio/*" formats="MP4, MOV, WebM, M4A" />
 

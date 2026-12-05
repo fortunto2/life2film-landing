@@ -35,6 +35,14 @@ After adding or renaming a tool: registry write → commit + push superduper-too
 bump-tools` here → deploy → `pnpm update superduper-tools`, build, deploy on superduperai-site.
 A site shows the registry as of the commit it pins.
 
+## Filming a tool
+
+A tool component's root is `<div class="tool" slot="tool" data-film="subject">` (the scaffold writes
+it; `tool-structure.test.ts` refuses a component without it). Studio's `capture` films that block alone,
+scaled to the frame: nothing outside it reaches a promo film (no heading, app offer, article, footer).
+Inside the block, `data-film="skip"` hides a part from the camera. Promo films: `video/factory/`,
+rules in `docs/tool-films-factory.md`.
+
 ## Shared code (do not copy it again)
 
 - Design: `DESIGN.md` here and in `superduper-site-kit/design/` (the theme every SuperDuperAI site

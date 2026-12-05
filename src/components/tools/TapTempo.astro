@@ -12,7 +12,7 @@ const WORDS: Partial<Record<Lang, Record<string, string>>> = {
 const words = WORDS[lang] ?? WORDS.en!;
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <span id="words" data-words={JSON.stringify(words)} hidden></span>
   <div class="tap">
     <div class="bpm"><span id="bpm">—</span> <small>BPM</small></div>

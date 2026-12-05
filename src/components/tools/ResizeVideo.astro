@@ -21,7 +21,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080p', 1920], ['720p', 1280], ['480p', 854], ['360p', 640]];
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">

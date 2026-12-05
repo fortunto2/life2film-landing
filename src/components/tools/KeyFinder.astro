@@ -20,7 +20,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-detector/`;
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="audio/*,video/*" formats="MP3, M4A, WAV, OGG, FLAC" />
   <div id="result" class="keyresult" hidden>

@@ -35,7 +35,7 @@ const words = lang === 'ru' ? WORDS.ru : WORDS.en;
 const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} />
   <span id="words" data-strings={JSON.stringify(words)} hidden></span>
   <Dropzone id="drop" accept="video/*" class="drop" label={chrome.chooseVideo} hint={`${chrome.dragHint} — ${words.hint}`} lang={lang} />

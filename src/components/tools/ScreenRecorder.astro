@@ -18,7 +18,7 @@ const WORDS: Partial<Record<Lang, Record<string, string>>> = {
 const words = WORDS[lang] ?? WORDS.en!;
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <div class="rec">
     <video id="live" muted playsinline hidden></video>

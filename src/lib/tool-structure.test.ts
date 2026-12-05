@@ -18,6 +18,10 @@ describe('tool structure', () => {
     const missing = Object.values(TRANSLATIONS).flatMap((t) => Object.keys(t ?? {})).filter((s) => slugs.has(s) && !local.has(s));
     expect([...new Set(missing)]).toEqual([]);
   });
+  it('every component marks its root as the film subject (studio capture films that block alone: no footer, no app offer)', () => {
+    const unmarked = readdirSync('src/components/tools').filter((f) => !/<div class="tool" slot="tool" data-film="subject">/.test(readFileSync(`src/components/tools/${f}`, 'utf8')));
+    expect(unmarked).toEqual([]);
+  });
   it('the component each page names exists', () => {
     const broken = [...en].filter((s) => {
       const m = readFileSync(`src/pages/tools/${s}.astro`, 'utf8').match(/components\/tools\/(\w+)\.astro/);

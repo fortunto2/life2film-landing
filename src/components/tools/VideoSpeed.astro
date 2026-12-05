@@ -20,7 +20,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const SPEEDS = [0.25, 0.5, 0.75, 1.25, 1.5, 2, 3, 4, 8];
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div id="editor" hidden>

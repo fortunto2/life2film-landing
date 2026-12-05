@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ролики инструментов: просмотр</title>
+<style>
+  :root { --bg:#000023; --panel:#0b0b33; --line:#23235a; --ink:#f3f3ff; --mute:#9a9ac4; --yes:#2bd98a; --no:#ff4d6a; --grad:linear-gradient(90deg,#00F0E0,#00B9FF,#007AFF,#FF4DAA,#FFB700); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.4 -apple-system, "Space Grotesk", system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:rgba(0,0,35,.94); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0 12px 0 0; }
+  .f { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .f.on { background:var(--grad); color:#000023; border-color:transparent; font-weight:600; }
+  .hint { color:var(--mute); font-size:13px; margin-left:auto; }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px; padding:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
+  .card.yes { border-color:var(--yes); } .card.no { border-color:var(--no); }
+  video { width:100%; aspect-ratio:9/16; background:#000; display:block; }
+  .none { aspect-ratio:9/16; display:grid; place-items:center; color:var(--mute); padding:20px; text-align:center; }
+  .body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .name { font-weight:700; font-size:16px; } .name a { color:inherit; }
+  .st { font-size:12px; padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--mute); }
+  .fmts a { color:var(--mute); font-size:12px; margin-right:6px; }
+  textarea { width:100%; min-height:58px; resize:vertical; background:#05052a; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px; font:inherit; }
+  button.v { flex:1; padding:9px; border-radius:10px; border:1px solid var(--line); background:#05052a; color:var(--ink); font-weight:600; cursor:pointer; }
+  button.v.yes.on { background:var(--yes); color:#00110a; } button.v.no.on { background:var(--no); color:#200008; }
+  details { color:var(--mute); font-size:13px; } summary { cursor:pointer; }
+  .prog { width:100%; display:flex; align-items:center; gap:12px; font-size:13px; color:var(--mute); }
+  .prog .track { flex:1; max-width:480px; height:8px; border-radius:8px; background:var(--line); overflow:hidden; }
+  .prog .track i { display:block; height:100%; background:var(--grad); }
+  .wrapv { position:relative; }
+  .q { position:absolute; left:10px; top:10px; z-index:1; font-size:13px; font-weight:600; padding:5px 11px; border-radius:999px; background:rgba(0,0,35,.85); border:1px solid var(--line); }
+  .q.now { border-color:#FFB700; color:#FFB700; }
+  .saved { color:var(--yes); font-size:12px; min-height:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ролики инструментов</h1>
+  <span id="filters"></span>
+  <span class="hint">Сохраняется пока печатаешь, в <code>video/factory/reviews.json</code>; зелёное «сохранено на сервере» = записано. Клавиши: J/K следующий/предыдущий, Y да, N нет.</span>
+  <div class="prog" id="prog"></div>
+</header>
+<main id="grid"></main>
+<script>
+const STATES = { all: 'все', draft: 'черновики', final: 'готовые', approved: 'да', rejected: 'нет', failed: 'не собрались', building: 'собираются', none: 'нет ролика', manual: 'вручную' };
+let queue = {}, films = {}, filter = localStorage.getItem('filter') || 'all';
+const pending = {};  // slug -> body not yet confirmed by the server
+const el = (t, a = {}, ...c) => { const e = document.createElement(t); Object.assign(e, a); c.forEach(x => e.append(x)); return e; };
+
+async function load() {
+  const st = await (await fetch('/films.json')).json();
+  films = st.films; queue = st.queue || {};
+  const pg = document.getElementById('prog'); pg.textContent = '';
+  if (queue.alive) pg.append(`Пересборка: ${queue.done} из ${queue.total}`, el('span', { className: 'track' }, el('i', { style: `width:${100 * queue.done / queue.total}%` })),
+    `сейчас ${queue.now || '—'}, осталось ~${queue.eta_min} мин${queue.failed.length ? ', не собрались: ' + queue.failed.join(', ') : ''}`);
+  else if (queue.total) pg.append(`Пересборка закончена: ${queue.done} из ${queue.total}${queue.failed.length ? ', не собрались: ' + queue.failed.join(', ') : ''}`);
+  const n = s => Object.values(films).filter(f => s === 'all' || f.state === s).length;
+  const fl = document.getElementById('filters'); fl.textContent = '';
+  for (const [k, label] of Object.entries(STATES)) {
+    if (k !== 'all' && !n(k)) continue;
+    const b = el('button', { className: 'f' + (k === filter ? ' on' : ''), textContent: `${label} ${n(k)}` });
+    b.onclick = () => { filter = k; localStorage.setItem('filter', k); load(); };
+    fl.append(b, ' ');
+  }
+  render();
+}
+
+// every keystroke goes to localStorage at once and to the server after a short pause;
+// the note turns green only when the server answered, so a reload never loses text
+async function save(slug, verdict, comment, note) {
+  const body = JSON.stringify({ slug, verdict, comment });
+  pending[slug] = body;
+  localStorage.setItem('rv:' + slug, body);
+  note.style.color = ''; note.textContent = 'сохраняю…';
+  try {
+    const r = await fetch('/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    if (!r.ok) throw new Error(r.status);
+    if (pending[slug] === body) { delete pending[slug]; localStorage.removeItem('rv:' + slug); }
+    films[slug].review = { verdict, comment };
+    note.textContent = 'сохранено на сервере ' + new Date().toLocaleTimeString().slice(0, 5);
+  } catch (e) {
+    note.style.color = 'var(--no)'; note.textContent = 'не сохранилось на сервере (' + e.message + '), текст держится в браузере';
+  }
+}
+addEventListener('beforeunload', () => { for (const b of Object.values(pending)) navigator.sendBeacon('/review', new Blob([b], { type: 'application/json' })); });
+
+// a film loads when its card comes near the screen: Chrome opens 6 connections to one host, and
+// 40 films asked at once left most cards blank
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; seen.unobserve(e.target); } }), { rootMargin: '600px' });
+const lazy = (v, src) => { v.dataset.src = src; seen.observe(v); return v; };
+
+function render() {
+  const g = document.getElementById('grid'); g.textContent = '';
+  for (const [slug, f] of Object.entries(films)) {
+    if (filter !== 'all' && f.state !== filter) continue;
+    const main = f.films['9:16'] || Object.values(f.films)[0];
+    const media = main ? lazy(el('video', { controls: true, preload: 'metadata', playsInline: true }), '/file?p=' + encodeURIComponent(main.file) + '&v=' + encodeURIComponent(main.at))
+                       : el('div', { className: 'none', textContent: STATES[f.state] || f.state });
+    const local = JSON.parse(localStorage.getItem('rv:' + slug) || 'null');  // text the server never confirmed
+    if (local) f.review = { ...f.review, verdict: local.verdict, comment: local.comment };
+    const verdict = f.review.verdict || '';
+    const q = f.queue === 'now' ? el('div', { className: 'q now', textContent: 'собирается сейчас…' })
+            : f.queue ? el('div', { className: 'q', textContent: `старая версия · в очереди ${f.queue}-й` }) : null;
+    const card = el('section', { className: 'card ' + verdict, tabIndex: 0 });
+    card.dataset.slug = slug;
+    const note = el('div', { className: 'saved' });
+    const ta = el('textarea', { placeholder: 'комментарий…', value: f.review.comment || '' });
+    let t;
+    ta.oninput = () => { localStorage.setItem('rv:' + slug, JSON.stringify({ slug, verdict: card.dataset.v || verdict, comment: ta.value })); note.textContent = 'печатаю…'; clearTimeout(t); t = setTimeout(() => save(slug, card.dataset.v || verdict, ta.value, note), 600); };
+    if (local) save(slug, verdict, ta.value, note);
+    else if (f.review.at) note.textContent = 'на сервере с ' + f.review.at.slice(11);
+    const yes = el('button', { className: 'v yes' + (verdict === 'yes' ? ' on' : ''), textContent: 'Да' });
+    const no = el('button', { className: 'v no' + (verdict === 'no' ? ' on' : ''), textContent: 'Нет' });
+    const set = v => { card.dataset.v = v; card.className = 'card ' + v; yes.classList.toggle('on', v === 'yes'); no.classList.toggle('on', v === 'no'); save(slug, v, ta.value, note); };
+    yes.onclick = () => set('yes'); no.onclick = () => set('no');
+    card.set = set;
+    const fmts = el('span', { className: 'fmts' }, ...Object.entries(f.films).map(([k, v]) => el('a', { href: '/file?p=' + encodeURIComponent(v.file), target: '_blank', textContent: `${k} · ${v.mb} MB · собран ${v.at.slice(11)}` })));
+    const yt = f.youtube || {};
+    const meta = el('details', {}, el('summary', { textContent: 'для публикации' }),
+      el('div', { textContent: yt.title || '—' }), el('div', { textContent: yt.description || '' }),
+      el('div', { textContent: f.placements.length ? f.placements.map(p => `${p.channel}: ${p.url || p.status}`).join(', ') : 'нигде не опубликован' }),
+      el('div', { textContent: f.on_site ? 'на сайте: есть' : 'на сайте: нет' }));
+    card.append(q ? el('div', { className: 'wrapv' }, q, media) : media, el('div', { className: 'body' },
+      el('div', { className: 'row' }, el('span', { className: 'name' }, el('a', { href: f.url, target: '_blank', textContent: f.name })), el('span', { className: 'st', textContent: STATES[f.state] || f.state })),
+      fmts, el('div', { className: 'row' }, yes, no), ta, note, meta));
+    g.append(card);
+  }
+}
+
+// keyboard: J/K move between cards, Y/N decide, space plays
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  const cards = [...document.querySelectorAll('.card')];
+  let i = cards.indexOf(document.activeElement.closest?.('.card'));
+  if (e.key === 'j' || e.key === 'k') { i = Math.max(0, Math.min(cards.length - 1, i + (e.key === 'j' ? 1 : -1))); cards[i].focus(); cards[i].scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  if ((e.key === 'y' || e.key === 'n') && i >= 0) cards[i].set(e.key === 'y' ? 'yes' : 'no');
+  if (e.key === ' ' && i >= 0) { e.preventDefault(); const v = cards[i].querySelector('video'); v && (v.paused ? v.play() : v.pause()); }
+});
+load();
+setInterval(async () => {
+  if (!queue.alive || document.activeElement?.tagName === 'TEXTAREA' || [...document.querySelectorAll('video')].some(v => !v.paused)) return;
+  const y = scrollY; await load(); scrollTo(0, y);
+}, 30000);
+</script>
+</body>
+</html>

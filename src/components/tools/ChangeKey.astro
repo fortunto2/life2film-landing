@@ -20,7 +20,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 const findHref = lang === 'en' ? '/tools/key-finder/' : `/${lang}/tools/key-finder/`;
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="audio/*,video/*" formats="MP3, M4A, WAV, MP4" />
   <div class="controls">

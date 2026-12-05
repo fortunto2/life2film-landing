@@ -25,7 +25,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
  */
 ---
 
-<div class="tool" slot="tool">
+<div class="tool" slot="tool" data-film="subject">
     <ToolStrings lang={lang} />
     <span id="sp" data-strings={JSON.stringify(sp)} hidden></span>
           <ToolDrop lang={lang} accept="video/*" video formats={sp.hint} />
