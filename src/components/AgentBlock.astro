@@ -60,14 +60,14 @@ const chrome = CHROME[lang];
 <style>
   .agentblock {
     margin-top: 44px; padding: 22px;
-    border: 1px solid var(--color-line); border-radius: 16px; background: var(--color-surface-raised);
+    border: 1px solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-surface-raised);
   }
-  .head h2 { font-size: 20px; margin-bottom: 6px; }
-  .head p { font-size: 15px; max-width: 72ch; }
+  .head h2 { font-size: var(--text-xl); margin-bottom: 6px; }
+  .head p { font-size: var(--text-sm); max-width: 72ch; }
 
   .tabs { display: flex; gap: 6px; margin: 18px 0 12px; }
   .tab {
-    padding: 7px 14px; border-radius: 9px; font: inherit; font-size: 13px; cursor: pointer;
+    padding: 7px 14px; border-radius: var(--radius-lg); font: inherit; font-size: var(--text-xs); cursor: pointer;
     color: var(--color-fg-muted); background: transparent; border: 1px solid var(--color-line);
   }
   .tab:hover { color: var(--color-fg); }
@@ -76,23 +76,23 @@ const chrome = CHROME[lang];
   .panel { position: relative; }
   .copy {
     position: absolute; top: 10px; right: 10px; z-index: 1;
-    padding: 5px 14px; min-height: 44px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer;
-    color: var(--color-fg-muted); background: #0e0e12; border: 1px solid var(--color-line);
+    padding: 5px 14px; min-height: 44px; border-radius: var(--radius-lg); font: inherit; font-size: var(--text-xs); cursor: pointer;
+    color: var(--color-fg-muted); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
   }
   .copy:hover { color: var(--color-accent); border-color: var(--color-accent); }
   .copy.done { color: var(--color-accent); }
 
   pre {
     margin: 0; padding: 16px; overflow-x: auto;
-    border-radius: 12px; background: #08080a; border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px; line-height: 1.65; color: #cfcfd6; white-space: pre;
+    font-size: var(--text-xs); line-height: 1.65; color: var(--color-fg-soft); white-space: pre;
   }
 
-  .foot { margin-top: 14px; font-size: 13px; }
-  .foot code { font-size: 12px; background: #08080a; padding: 2px 5px; border-radius: 4px; }
+  .foot { margin-top: 14px; font-size: var(--text-xs); }
+  .foot code { font-size: var(--text-xs); background: var(--color-surface-overlay); padding: 2px 5px; border-radius: var(--radius-sm); }
 </style>
 
 <script>

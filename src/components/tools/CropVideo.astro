@@ -50,9 +50,9 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <style>
   .stage { position: relative; max-width: 100%; margin: 0 auto 16px; width: fit-content; }
-  .stage video { display: block; max-width: 100%; max-height: 420px; border-radius: 8px; }
+  .stage video { display: block; max-width: 100%; max-height: 420px; border-radius: var(--radius-lg); }
   .box { position: absolute; top: 0; outline: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.55); pointer-events: none; }
-  .stage { overflow: hidden; border-radius: 8px; }
+  .stage { overflow: hidden; border-radius: var(--radius-lg); }
   .grow { flex: 1; min-width: 140px; }
 </style>
 

@@ -72,28 +72,28 @@ const article = {
 </Base>
 
 <style>
-  .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: 15px; }
+  .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
   .back:hover { color: var(--color-fg); }
-  .app-end { display: flex; gap: 14px; align-items: center; margin-top: 40px; padding: 16px; border: 1px solid #2a2a33; border-radius: 14px; }
-  .app-end span { flex: 1; color: #cfcfd6; font-size: 15px; }
+  .app-end { display: flex; gap: 14px; align-items: center; margin-top: 40px; padding: 16px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-2xl); }
+  .app-end span { flex: 1; color: var(--color-fg-soft); font-size: var(--text-sm); }
   @media (max-width: 560px) { .app-end { flex-wrap: wrap; } }
   h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 10px; }
-  .meta { font-size: 14px; margin-bottom: 34px; }
+  .meta { font-size: var(--text-sm); margin-bottom: 34px; }
 
-  article :global(h2) { margin: 40px 0 14px; font-size: 25px; }
-  article :global(h3) { margin: 28px 0 8px; font-size: 18px; }
-  article :global(p), article :global(li) { color: #cfcfd6; margin-bottom: 14px; }
+  article :global(h2) { margin: 40px 0 14px; font-size: var(--text-2xl); }
+  article :global(h3) { margin: 28px 0 8px; font-size: var(--text-lg); }
+  article :global(p), article :global(li) { color: var(--color-fg-soft); margin-bottom: 14px; }
   article :global(ul), article :global(ol) { padding-left: 22px; }
   article :global(a) { color: var(--color-accent); }
   article :global(strong) { color: var(--color-fg); }
   article :global(blockquote) {
     margin: 22px 0; padding: 14px 20px; border-left: 3px solid var(--color-line);
-    background: var(--color-surface-raised); border-radius: 0 10px 10px 0; color: #b9b9c4;
+    background: var(--color-surface-raised); border-radius: 0 var(--radius-xl) var(--radius-xl) 0; color: var(--color-fg-soft);
   }
-  article :global(table) { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+  article :global(table) { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: var(--text-sm); }
   article :global(th), article :global(td) {
-    text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-line); color: #cfcfd6;
+    text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-line); color: var(--color-fg-soft);
   }
   article :global(th) { color: var(--color-fg); font-weight: 700; }
-  article :global(code) { background: var(--color-surface-raised); padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+  article :global(code) { background: var(--color-surface-raised); padding: 2px 6px; border-radius: var(--radius-md); font-size: var(--text-sm); }
 </style>

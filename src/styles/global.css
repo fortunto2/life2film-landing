@@ -5,7 +5,7 @@
  * on; Tailwind brings the theme variables and the utilities only.
  */
 @layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/theme.css" layer(theme) theme(static);   /* every --text-*, --radius-* the component CSS reads */
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "superduper-site-kit/design/theme.css";
 @source "../../node_modules/superduper-site-kit/astro";
@@ -19,9 +19,11 @@
 :root {
   --color-surface: #050506;
   --color-surface-raised: #0d0d10;
-  --color-surface-overlay: #15151a;
+  --color-surface-overlay: #08080a;  /* a well inside a card: code, a log, a preview */
   --color-line: #1c1c22;
+  --color-line-strong: #33333d;     /* a line under the pointer */
   --color-fg: #f2f2f4;
+  --color-fg-soft: #cfcfd6;         /* reading text: ledes, article paragraphs */
   --color-fg-muted: #8a8a95;
   --color-accent: #00f2e0;          /* cyan: the next action and the selected state */
   --color-accent-hover: #5ff8ec;

@@ -160,47 +160,47 @@ const tune = TUNE[lang];
     .readout { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-bottom: 20px; }
     .count { display: flex; align-items: baseline; gap: 10px; }
     .count span {
-      font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+      font-size: var(--text-5xl); font-weight: 700; letter-spacing: -0.04em; line-height: 1;
       background: var(--grad); -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .count em { font-style: normal; font-size: 13px; color: var(--color-fg-muted); letter-spacing: .1em; }
-    .meta { font-size: 15px; color: #cfcfd6; display: grid; gap: 2px; }
+    .count em { font-style: normal; font-size: var(--text-xs); color: var(--color-fg-muted); letter-spacing: .1em; }
+    .meta { font-size: var(--text-sm); color: var(--color-fg-soft); display: grid; gap: 2px; }
 
     .export { display: flex; gap: 8px; align-items: center; margin-left: auto; flex-wrap: wrap; }
-    .fps { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+    .fps { display: flex; gap: 6px; align-items: center; font-size: var(--text-xs); }
     .tool select {
-      padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-      color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
+      padding: 9px 12px; border-radius: var(--radius-xl); font: inherit; font-size: var(--text-sm); cursor: pointer;
+      color: var(--color-fg); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
     }
     .tool select:hover { border-color: var(--color-accent); }
-    .fps select { padding: 7px 8px; font-size: 13px; }
+    .fps select { padding: 7px 8px; font-size: var(--text-xs); }
 
-    .tune { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin: 0 0 18px; padding: 14px; border: 1px solid var(--color-line); border-radius: 12px; }
-    .tune label { display: grid; gap: 6px; font-size: 13px; min-width: 0; }
+    .tune { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin: 0 0 18px; padding: 14px; border: 1px solid var(--color-line); border-radius: var(--radius-xl); }
+    .tune label { display: grid; gap: 6px; font-size: var(--text-xs); min-width: 0; }
     .tune input[type=range] { width: 180px; accent-color: var(--color-accent); }
-    .tune .hint { flex-basis: 100%; margin: 0; font-size: 13px; }
+    .tune .hint { flex-basis: 100%; margin: 0; font-size: var(--text-xs); }
     .tune select { max-width: 100%; }
     .shots { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
     .shot {
-      border: 1px solid var(--color-line); border-radius: 12px; overflow: hidden; background: #08080a;
+      border: 1px solid var(--color-line); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-surface-overlay);
     }
-    .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
+    .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-surface-overlay); }
     .shot .info { padding: 8px 10px; display: grid; gap: 2px; }
     .shot .thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-    .shot .thumb .play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; color: #fff; opacity: 0; transition: opacity .15s; background: rgba(0,0,0,.35); }
+    .shot .thumb .play { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-2xl); color: #fff; opacity: 0; transition: opacity .15s; background: rgba(0,0,0,.35); }
     .shot .thumb:hover .play, .shot .thumb:focus-visible .play { opacity: 1; }
     .shot .acts { display: flex; gap: 6px; margin-top: 6px; }
-    .shot .acts button { padding: 4px 8px; font-size: 12px; }
+    .shot .acts button { padding: 4px 8px; font-size: var(--text-xs); }
     .viewer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.94); }
     .viewer[hidden] { display: none; }
     .viewer .frame { width: min(1100px, 100%); display: grid; gap: 10px; }
-    .viewer video { width: 100%; max-height: calc(100dvh - 140px); background: #000; border-radius: 10px; }
-    .viewer .vbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: #ddd; font-size: 14px; }
+    .viewer video { width: 100%; max-height: calc(100dvh - 140px); background: #000; border-radius: var(--radius-xl); }
+    .viewer .vbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--color-fg-soft); font-size: var(--text-sm); }
     .viewer .vbar #viewerTitle { margin-right: auto; font-family: ui-monospace, monospace; }
-    .shot .tc { font-size: 13px; font-family: ui-monospace, monospace; }
-    .shot .len { font-size: 12px; color: var(--color-fg-muted); }
-    .shot .score { height: 3px; border-radius: 2px; background: #17171c; margin-top: 4px; }
+    .shot .tc { font-size: var(--text-xs); font-family: ui-monospace, monospace; }
+    .shot .len { font-size: var(--text-xs); color: var(--color-fg-muted); }
+    .shot .score { height: 3px; border-radius: var(--radius-xs); background: var(--color-surface-overlay); margin-top: 4px; }
     .shot .score span { display: block; height: 100%; background: var(--grad); }
 </style>
 

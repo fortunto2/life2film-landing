@@ -49,8 +49,8 @@ const words = WORDS[lang] ?? WORDS.en!;
 <style>
   .song { margin-top: 10px; padding: 14px; }
   .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
-  .strip :global(video) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #000; border: 1px solid var(--color-line, #26262e); display: block; }
-  .small { font-size: 0.85rem; }
+  .strip :global(video) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); background: #000; border: 1px solid var(--color-line); display: block; }
+  .small { font-size: var(--text-xs); }
   .edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
   .edit span { font-weight: 600; margin-right: auto; }
   .link { color: var(--color-accent); text-decoration: none; font-weight: 500; }

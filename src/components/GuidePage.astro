@@ -68,31 +68,31 @@ const schema = [
 </Base>
 
 <style>
-  .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: 15px; }
+  .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
   .back:hover { color: var(--color-fg); }
   h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 10px; }
-  .meta { font-size: 14px; margin-bottom: 34px; }
+  .meta { font-size: var(--text-sm); margin-bottom: 34px; }
   .meta a { color: var(--color-fg-muted); }
 
-  article :global(h2) { margin: 40px 0 14px; font-size: 25px; }
-  article :global(h3) { margin: 28px 0 8px; font-size: 18px; }
-  article :global(p), article :global(li) { color: #cfcfd6; margin-bottom: 14px; }
+  article :global(h2) { margin: 40px 0 14px; font-size: var(--text-2xl); }
+  article :global(h3) { margin: 28px 0 8px; font-size: var(--text-lg); }
+  article :global(p), article :global(li) { color: var(--color-fg-soft); margin-bottom: 14px; }
   article :global(ul), article :global(ol) { padding-inline-start: 22px; }
   article :global(a) { color: var(--color-accent); }
   article :global(strong) { color: var(--color-fg); }
   article :global(blockquote) {
     margin: 22px 0; padding: 14px 20px; border-inline-start: 3px solid var(--color-line);
-    background: var(--color-surface-raised); border-radius: 10px; color: #b9b9c4;
+    background: var(--color-surface-raised); border-radius: var(--radius-xl); color: var(--color-fg-soft);
   }
-  article :global(table) { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; display: block; overflow-x: auto; }
+  article :global(table) { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: var(--text-sm); display: block; overflow-x: auto; }
   article :global(th), article :global(td) {
-    text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--color-line); color: #cfcfd6;
+    text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--color-line); color: var(--color-fg-soft);
   }
   article :global(th) { color: var(--color-fg); font-weight: 700; }
-  article :global(code) { background: var(--color-surface-raised); padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+  article :global(code) { background: var(--color-surface-raised); padding: 2px 6px; border-radius: var(--radius-md); font-size: var(--text-sm); }
   article :global(pre) {
-    background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: 10px;
+    background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: var(--radius-xl);
     padding: 14px 16px; overflow-x: auto; direction: ltr; text-align: left; margin: 18px 0;
   }
-  article :global(pre code) { background: none; padding: 0; font-size: 14px; }
+  article :global(pre code) { background: none; padding: 0; font-size: var(--text-sm); }
 </style>

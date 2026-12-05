@@ -30,8 +30,8 @@ const words = WORDS[lang] ?? WORDS.en!;
 </div>
 
 <style>
-  .info { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .info :global(th) { text-align: left; padding: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+  .info { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .info :global(th) { text-align: left; padding: 14px 0 6px; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
   .info :global(td) { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
   .info :global(td:last-child) { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 </style>

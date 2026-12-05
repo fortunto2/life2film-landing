@@ -387,14 +387,14 @@ const jsonLd = {
 
   <style is:global>
     .tool-head { padding-bottom: 40px; }
-    .film video { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--color-line); background: #000; }
+    .film video { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-2xl); border: 1px solid var(--color-line); background: #000; }
     .film h2 { margin: 0 0 16px; }
-    .tool-head .back { color: var(--color-fg-muted); text-decoration: none; font-size: 14px; }
+    .tool-head .back { color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
     .tool-head .back:hover { color: var(--color-fg); }
     .tool-head h1 { margin: 14px 0 12px; }
-    .tool-head .lede { color: #cfcfd6; max-width: 60ch; margin-bottom: 30px; font-size: 19px; }
+    .tool-head .lede { color: var(--color-fg-soft); max-width: 60ch; margin-bottom: 30px; font-size: var(--text-lg); }
 
-    .tool { border: 1px solid var(--color-line); border-radius: 18px; background: var(--color-surface-raised); padding: 22px; }
+    .tool { border: 1px solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-surface-raised); padding: 22px; }
     /* `.controls` and `.control` set display, which beats the browser's own [hidden] rule: every
        control panel was on screen before a file was chosen, all modes at once. */
     .tool [hidden] { display: none !important; }
@@ -402,21 +402,21 @@ const jsonLd = {
     .drop {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       min-height: 150px; padding: 24px; text-align: center; cursor: pointer;
-      border: 1.5px dashed var(--color-line); border-radius: 14px;
+      border: 1.5px dashed var(--color-line); border-radius: var(--radius-2xl);
       transition: border-color .15s ease, background .15s ease;
     }
     .drop:hover, .drop.over { border-color: var(--color-accent); background: rgba(0, 242, 224, .04); }
-    .drop strong { font-size: 17px; }
+    .drop strong { font-size: var(--text-base); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
-    .control { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+    .control { display: flex; gap: 8px; align-items: center; font-size: var(--text-sm); }
     .control.checkbox { cursor: pointer; }
-    .control input[type=checkbox] { width: 16px; height: 16px; accent-color: #00f2e0; }
+    .control input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--color-accent); }
     .spacer { flex: 1; }
 
     .tool select, .tool input[type=text] {
-      padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
-      color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
+      padding: 9px 12px; border-radius: var(--radius-xl); font: inherit; font-size: var(--text-sm); cursor: pointer;
+      color: var(--color-fg); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
     }
     .tool select:hover { border-color: var(--color-accent); }
 
@@ -429,20 +429,20 @@ const jsonLd = {
       .tool select::picker-icon { color: var(--color-fg-muted); transition: rotate .15s; }
       .tool select:open::picker-icon { rotate: 180deg; }
       .tool select::picker(select) {
-        margin-top: 6px; padding: 4px; border-radius: 10px;
-        color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
+        margin-top: 6px; padding: 4px; border-radius: var(--radius-xl);
+        color: var(--color-fg); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
         box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
       }
       .tool select option {
-        padding: 8px 12px; border-radius: 7px; font-size: 14px; cursor: pointer;
+        padding: 8px 12px; border-radius: var(--radius-lg); font-size: var(--text-sm); cursor: pointer;
       }
       .tool select option::checkmark { color: var(--color-accent); }
-      .tool select option:hover, .tool select option:focus-visible { background: #17171c; }
+      .tool select option:hover, .tool select option:focus-visible { background: var(--color-surface-overlay); }
       .tool select option:checked { color: var(--color-accent); }
     }
 
     .ghost {
-      padding: 9px 16px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
+      padding: 9px 16px; border-radius: var(--radius-xl); font: inherit; font-size: var(--text-sm); cursor: pointer;
       color: var(--color-fg); background: transparent; border: 1px solid var(--color-line);
     }
     .ghost:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-accent); }
@@ -451,58 +451,63 @@ const jsonLd = {
 
     .status { margin-top: 18px; }
     .status.err .statustext { color: var(--color-brand-pink); }
-    .bar { height: 3px; border-radius: 2px; background: #17171c; overflow: hidden; }
+    .bar { height: 3px; border-radius: var(--radius-xs); background: var(--color-surface-overlay); overflow: hidden; }
     .bar span { display: block; height: 100%; width: 0; background: var(--grad); transition: width .12s linear; }
-    .statustext { margin-top: 9px; font-size: 15px; color: var(--color-fg-muted); }
+    .statustext { margin-top: 9px; font-size: var(--text-sm); color: var(--color-fg-muted); }
 
-    .facts { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 18px; font-size: 15px; color: #cfcfd6; }
+    .facts { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 18px; font-size: var(--text-sm); color: var(--color-fg-soft); }
     .facts b { color: var(--color-fg); }
 
     .verdict {
-      margin-top: 14px; padding: 11px 14px; border-radius: 10px; font-size: 14px;
-      border: 1px solid var(--color-line); background: #0a0a0d; color: #cfcfd6;
+      margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-xl); font-size: var(--text-sm);
+      border: 1px solid var(--color-line); background: var(--color-surface-overlay); color: var(--color-fg-soft);
     }
     .verdict.warn { border-color: rgba(255,166,29,.4); color: var(--color-brand-orange); }
     .verdict.bad { border-color: rgba(250,63,165,.4); color: var(--color-brand-pink); }
 
-    .privacy-note { margin-top: 16px; font-size: 14px; max-width: 62ch; }
+    .privacy-note { margin-top: 16px; font-size: var(--text-sm); max-width: 62ch; }
     .app-pitch, .app-after {
-      margin-top: 18px; padding: 14px 16px; border-radius: 16px; font-size: 15px;
-      border: 1px solid var(--color-line); color: #cfcfd6;
+      margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-2xl); font-size: var(--text-sm);
+      border: 1px solid var(--color-line); color: var(--color-fg-soft);
       background: linear-gradient(135deg, rgba(0,242,224,.06), rgba(250,63,165,.05));
     }
     .app-after { margin-top: 14px; border-color: rgba(0,242,224,.45); color: var(--color-fg); }
     .app-after[hidden], .offer[hidden] { display: none; }
     .offer { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
-    .app-top { margin-top: 10px; font-size: 14px; }
+    .app-top { margin-top: 10px; font-size: var(--text-sm); }
     .app-top a { display: inline-flex; gap: 8px; align-items: center; color: var(--color-fg-muted); text-decoration: none; }
     .app-top a:hover { color: var(--color-fg); }
-    .app-top img { border-radius: 5px; flex: none; }
-    .qr-code { display: block; width: 112px; height: 112px; border-radius: 8px; overflow: hidden; flex: none; }
+    .app-top img { border-radius: var(--radius-md); flex: none; }
+    .qr-code { display: block; width: 112px; height: 112px; border-radius: var(--radius-lg); overflow: hidden; flex: none; }
     .qr-code :global(svg) { width: 112px; height: 112px; display: block; }
     .offer.qr { justify-content: flex-start; }
     .offer.qr > span:last-child { flex: 1; min-width: 200px; text-align: left; }
-    .offer img { width: 48px; height: 48px; border-radius: 11px; flex: none; }
+    .offer img { width: 48px; height: 48px; border-radius: var(--radius-xl); flex: none; }
     .offer span { flex: 1 1 28ch; }
-    .offer small { display: block; margin-top: 4px; font-size: 13px; }
+    .offer small { display: block; margin-top: 4px; font-size: var(--text-xs); }
     .offer .qr-code { flex: none; }
     .offer a { text-decoration: none; white-space: nowrap; }
     .email-offer .email-row { display: flex; flex: 1 1 100%; gap: 8px; flex-wrap: wrap; }
     .email-offer input[type=email] {
-      flex: 1 1 22ch; min-width: 0; padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 15px;
-      color: var(--color-fg); background: #0a0a0d; border: 1px solid var(--color-line);
+      flex: 1 1 22ch; min-width: 0; padding: 9px 12px; border-radius: var(--radius-xl); font: inherit; font-size: var(--text-sm);
+      color: var(--color-fg); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
     }
     .email-offer input[type=email]:focus { outline: none; border-color: var(--color-accent); }
-    .email-offer .email-msg { flex: 1 1 100%; font-size: 14px; color: var(--color-accent); }
+    .email-offer .email-msg { flex: 1 1 100%; font-size: var(--text-sm); color: var(--color-accent); }
     .email-offer .email-msg:empty { display: none; }
     .email-offer[data-sent] .email-row button { display: none; }
     .email-offer .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .prose .q { margin: 28px 0 8px; font-size: 17px; }
+    /* The article under a tool: a section starts a step apart from what is above it, paragraphs breathe. */
+    /* A tool component that puts its article in slot="prose" from inside slot="tool" lands in the
+       tool head (Astro does not forward a nested slot; 7 tools do it), so the article style covers both. */
+    .prose h2, .tool-head > .wrap > h2 { margin: 48px 0 16px; text-wrap: balance; }
+    .prose p:not([class]), .tool-head > .wrap > p:not([class]) { margin: 0 0 16px; color: var(--color-fg-soft); max-width: 72ch; }
+    .prose .q { margin: 28px 0 8px; font-size: var(--text-base); }
     .howto { padding-left: 22px; }
     .howto li { margin-bottom: 10px; }
 
     .related { padding-left: 0; list-style: none; }
-    .related li { margin-bottom: 10px; color: var(--color-fg-muted); font-size: 15px; }
+    .related li { margin-bottom: 10px; color: var(--color-fg-muted); font-size: var(--text-sm); }
     .related a { color: var(--color-accent); text-decoration: none; font-weight: 500; }
     .related a:hover { text-decoration: underline; }
     .app-after:not([data-saved]) .when-saved { display: none; }

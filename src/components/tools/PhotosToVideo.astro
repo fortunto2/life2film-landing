@@ -43,7 +43,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   .clips { margin: 0 0 16px; padding-left: 22px; }
   .clips :global(li) { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
   .clips :global(li span) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .clips :global(button) { background: none; border: 1px solid rgba(255,255,255,.15); color: inherit; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+  .clips :global(button) { background: none; border: 1px solid rgba(255,255,255,.15); color: inherit; border-radius: var(--radius-md); padding: 2px 8px; cursor: pointer; }
   label.ghost { cursor: pointer; }
 </style>
 

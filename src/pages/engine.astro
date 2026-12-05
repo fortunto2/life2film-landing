@@ -242,17 +242,17 @@ export const BeatFlash = ({ beats, bpm }) => {
   <style>
     .hero { padding-bottom: 30px; }
     .hero h1 { margin: 16px 0 14px; }
-    .lede { color: #cfcfd6; max-width: 62ch; font-size: 19px; margin-bottom: 26px; }
+    .lede { color: var(--color-fg-soft); max-width: 62ch; font-size: var(--text-lg); margin-bottom: 26px; }
 
     .install {
       display: inline-flex; align-items: center; gap: 12px;
-      padding: 12px 14px; border-radius: 12px;
-      background: #08080a; border: 1px solid var(--color-line);
+      padding: 12px 14px; border-radius: var(--radius-xl);
+      background: var(--color-surface-overlay); border: 1px solid var(--color-line);
     }
-    .install code { font-family: ui-monospace, monospace; font-size: 15px; color: var(--color-accent); }
+    .install code { font-family: ui-monospace, monospace; font-size: var(--text-sm); color: var(--color-accent); }
 
     .links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
-    .link { border: none; padding: 0; background: none; color: var(--color-accent); text-decoration: none; font-size: 15px; }
+    .link { border: none; padding: 0; background: none; color: var(--color-accent); text-decoration: none; font-size: var(--text-sm); }
     .link:hover { text-decoration: underline; }
 
     .uses { margin-top: 20px; }
@@ -260,20 +260,20 @@ export const BeatFlash = ({ beats, bpm }) => {
 
     .skillhead { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: space-between; }
     .skillhead h2 { margin-bottom: 8px; }
-    .skillhead p { max-width: 60ch; font-size: 15px; }
+    .skillhead p { max-width: 60ch; font-size: var(--text-sm); }
     .skillactions { display: flex; gap: 10px; align-items: center; }
 
     .ghost {
-      padding: 9px 16px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
+      padding: 9px 16px; border-radius: var(--radius-xl); font: inherit; font-size: var(--text-sm); cursor: pointer;
       color: var(--color-fg); background: transparent; border: 1px solid var(--color-line); text-decoration: none;
     }
     .ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
     .ghost.primary { border-color: rgba(0,242,224,.4); color: var(--color-accent); }
-    .ghost.small { padding: 6px 12px; font-size: 13px; min-height: 44px; }
+    .ghost.small { padding: 6px 12px; font-size: var(--text-xs); min-height: 44px; }
 
-    .skillbox { margin-top: 22px; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-surface-raised); }
+    .skillbox { margin-top: 22px; border: 1px solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-surface-raised); }
     .skillbox summary {
-      padding: 14px 18px; cursor: pointer; font-size: 15px; color: var(--color-fg-muted);
+      padding: 14px 18px; cursor: pointer; font-size: var(--text-sm); color: var(--color-fg-muted);
       list-style: none;
     }
     .skillbox summary::-webkit-details-marker { display: none; }
@@ -284,38 +284,38 @@ export const BeatFlash = ({ beats, bpm }) => {
       margin: 0; padding: 0 18px 18px; max-height: 60vh; overflow: auto;
     }
     .skillbox code {
-      font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.6;
-      color: #cfcfd6; white-space: pre-wrap; word-break: break-word;
+      font-family: ui-monospace, monospace; font-size: var(--text-xs); line-height: 1.6;
+      color: var(--color-fg-soft); white-space: pre-wrap; word-break: break-word;
     }
 
     .api { width: 100%; border-collapse: collapse; margin: 14px 0; }
-    .api td { padding: 9px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; font-size: 15px; }
+    .api td { padding: 9px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; font-size: var(--text-sm); }
     .api td:first-child { width: 34%; padding-right: 16px; }
-    .api code { color: var(--color-accent); font-size: 13.5px; }
+    .api code { color: var(--color-accent); font-size: var(--text-xs); }
 
-    .small { font-size: 13px; }
+    .small { font-size: var(--text-xs); }
 
-    .pairnote { max-width: 66ch; font-size: 16px; margin: 10px 0 24px; }
+    .pairnote { max-width: 66ch; font-size: var(--text-base); margin: 10px 0 24px; }
     .pair { display: grid; gap: 18px; }
     @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
     .pairstep {
-      border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-surface-raised);
+      border: 1px solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-surface-raised);
       padding: 18px; position: relative; min-width: 0;
     }
     .pairstep .num {
       position: absolute; top: 16px; right: 18px;
-      font-size: 13px; color: var(--color-fg-muted); font-family: ui-monospace, monospace;
+      font-size: var(--text-xs); color: var(--color-fg-muted); font-family: ui-monospace, monospace;
     }
     .pairstep h3 { margin-bottom: 12px; }
     .pairstep pre {
-      margin: 0; padding: 14px; border-radius: 10px; overflow-x: auto;
-      background: #08080a; border: 1px solid var(--color-line);
+      margin: 0; padding: 14px; border-radius: var(--radius-xl); overflow-x: auto;
+      background: var(--color-surface-overlay); border: 1px solid var(--color-line);
     }
     .pairstep code {
-      font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; color: #cfcfd6;
+      font-family: ui-monospace, monospace; font-size: var(--text-xs); line-height: 1.6; color: var(--color-fg-soft);
     }
-    .verified { max-width: 74ch; font-size: 14px; margin-top: 20px; }
-    .verified code { background: #08080a; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    .verified { max-width: 74ch; font-size: var(--text-sm); margin-top: 20px; }
+    .verified code { background: var(--color-surface-overlay); padding: 2px 6px; border-radius: var(--radius-md); font-size: var(--text-xs); }
   </style>
 
   <script>

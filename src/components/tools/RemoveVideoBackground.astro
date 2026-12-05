@@ -60,7 +60,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
     run: async ({ files: [file], status }) => {
       let backdrop: Backdrop;
       if (kind.value === 'blur') backdrop = { kind: 'blur', radius: 18 };
-      else if (kind.value === 'green') backdrop = { kind: 'color', color: '#00b140' };
+      else if (kind.value === 'green') backdrop = { kind: 'color', color: '#00b140' }; // design-gate: allow: chroma-key green, a video colour
       else if (kind.value === 'color') backdrop = { kind: 'color', color: el<HTMLInputElement>('color').value };
       else {
         const img = el<HTMLInputElement>('image').files?.[0];
