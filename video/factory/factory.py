@@ -45,7 +45,8 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
              "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
              "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-speed": [f"{FIX}/clips/shots.mp4"],
-             **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video", "video-converter")}, "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"]}
+             **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video", "video-converter")}, "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"],
+             "normalize-audio": [f"{FIX}/song-quiet.m4a"]}
 # video in, video out, but only the sound changed (rule 3): the proof draws both sounds as waves
 SOUND_ONLY = {"video-volume-booster", "remove-background-noise", "normalize-audio"}
 # what a tool needs besides the main file, done on camera before Run: a second file, a typed field
@@ -179,7 +180,7 @@ def write_draft(slug: str, row: list) -> None:
 # the two sides named by what changed, where "Before / After" says less
 LABELS = {
     "change-key": ["Original", "3 semitones lower"], "sped-up-slowed-reverb": ["Original", "Sped up"],
-    "normalize-audio": ["Uneven", "Even"], "video-volume-booster": ["Too quiet", "Louder"],
+"video-volume-booster": ["Too quiet", "Louder"],
     "remove-background-noise": ["With hum", "Clean"], "remove-silence-from-video": ["With pauses", "Pauses cut"],
     "audio-cutter": ["Whole song", "Your piece"], "remove-audio-from-video": ["With sound", "Muted"],
     "fade-video": ["Abrupt", "Faded"], "boomerang-video": ["Clip", "Boomerang"], "reverse-video": ["Clip", "Reversed"],
@@ -229,7 +230,11 @@ def proof(slug: str, row: list) -> dict | None:
     if slug in SOUND_ONLY:
         out = VIDEO / FIX / "out" / f"{slug}.m4a"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-vn", "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
-        return {"kind": "audio", "before": src, "after": f"{FIX}/out/{out.name}", "labels": ["Before", "After"]}
+        lab = ["Before", "After"]
+        if slug == "normalize-audio":
+            # the point is a number: the loudness, measured, before and after
+            lab = [f"Too quiet · {lufs(VIDEO / src):.0f} LUFS", f"{lufs(out):.0f} LUFS"]
+        return {"kind": "audio", "before": src, "after": f"{FIX}/out/{out.name}", "labels": lab}
     if "video" in kinds and fmt != "image2":
         out = VIDEO / FIX / "out" / f"{slug}.mp4"
         # every output plays as an mp4 in the film (a GIF too), its own name kept on the label
@@ -291,6 +296,15 @@ DURATIONS = {"cut-part-of-video", "video-trimmer", "remove-silence-from-video", 
 
 def clock(t: float) -> str:
     return f"{int(t // 60)}:{t % 60:04.1f}"
+
+
+def lufs(p: Path) -> float:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(p), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, check=False)
+    tail = r.stderr.rsplit("Summary:", 1)[-1]
+    for line in tail.splitlines():
+        if line.strip().startswith("I:"):
+            return float(line.split()[1])
+    return float("nan")
 
 
 def media_secs(p: Path) -> float:
