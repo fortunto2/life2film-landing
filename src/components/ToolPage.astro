@@ -1,5 +1,6 @@
 ---
 import QRCode from 'qrcode';
+import { toolManifestPath } from 'superduper-tools/pwa';
 import Base from '../layouts/Base.astro';
 import { TOOL, TOOLS } from '../lib/tools';
 import { TRANSLATIONS, toolName, localesFor, toolPath } from '../lib/tools/index';
@@ -111,7 +112,7 @@ const jsonLd = {
 };
 ---
 
-<Base lang={lang} title={tool.title} description={tool.description} basePath={`/tools/${slug}/`} locales={locales} image={film ? filmFiles.og : undefined}>
+<Base lang={lang} title={tool.title} description={tool.description} basePath={`/tools/${slug}/`} locales={locales} manifest={toolManifestPath(path)} image={film ? filmFiles.og : undefined}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
 
   <main>

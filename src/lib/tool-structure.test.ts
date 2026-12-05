@@ -46,6 +46,15 @@ describe('tool structure', () => {
     });
     expect(gaps).toEqual([]);
   });
+  it('every tool page links its own manifest (a new tool cannot ship without being installable)', () => {
+    // The tool pages render through ToolPage, which hands Base the manifest at the page's own path.
+    expect(readFileSync('src/components/ToolPage.astro', 'utf8')).toMatch(/manifest=\{toolManifestPath\(path\)\}/);
+    const own = [...en, ...local].filter((s) => !/<ToolPage\b/.test(readFileSync(`src/pages/${en.has(s) ? '' : '[lang]/'}tools/${s}.astro`, 'utf8')));
+    expect(own).toEqual([]);
+    // …and the endpoints that serve them are built from the same list as the pages.
+    expect(existsSync('src/pages/tools/[tool]/manifest.webmanifest.ts')).toBe(true);
+    expect(existsSync('src/pages/[lang]/tools/[tool]/manifest.webmanifest.ts')).toBe(true);
+  });
   it('no scaffold TODO is left in a tool’s text', () => {
     expect(TOOLS.filter((t) => JSON.stringify(t).includes('TODO')).map((t) => t.slug)).toEqual([]);
   });

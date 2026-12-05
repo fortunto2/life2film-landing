@@ -38,6 +38,15 @@ for (const f of files) {
     if (!/\/ToolPage\./.test(sheets.at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
   }
   if (/<input[^>]*\smultiple="/.test(html)) wrong.push(`a file input with multiple="…": ${f}`);
+  // Installable: the page links a manifest that was built, whose scope is this page and whose start_url is inside it.
+  const href = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).find((t) => /\brel="manifest"/.test(t))?.match(/\bhref="([^"]+)"/)?.[1];
+  const page = f.slice(root.length).replace(/index\.html$/, '');
+  if (!href || !built.has(href)) wrong.push(`no built manifest linked: ${f}`);
+  else {
+    const m = JSON.parse(readFileSync(join(root, href), 'utf8'));
+    if (m.scope !== page || m.id !== page || !m.start_url.startsWith(page) || !m.icons?.length) wrong.push(`manifest ${href} does not describe ${page}`);
+    for (const i of m.icons ?? []) if (!built.has(i.src)) wrong.push(`manifest ${href}: icon ${i.src} is not built`);
+  }
 }
 // Zero pages examined is not a pass: a renamed chunk or a new tag format must not read as «ok».
 if (!toolPages) wrong.push('no tool page with a ToolPage stylesheet was found: the stylesheet-order rule checked nothing');

@@ -8,6 +8,7 @@ import { brandLd, orgLd } from 'superduper-site-kit/seo';
 import { ORG_ID } from 'superduper-site-kit/company';
 import { GUIDES_UI } from '../lib/guides-ui';
 import { studioRelease } from '../lib/studio-release';
+import { installHint } from 'superduper-tools/pwa';
 interface Props {
   lang: Lang;
   /**
@@ -38,8 +39,11 @@ interface Props {
    * markup calls the whole site a MobileApplication.
    */
   schema?: Record<string, unknown>[];
+  /** The web app manifest this page offers for install: the site's by default, a tool page passes its own. */
+  manifest?: string;
 }
-const { lang, title, description, basePath = '/', locales, schema = [] } = Astro.props;
+const { lang, title, description, basePath = '/', locales, schema = [], manifest = '/manifest.webmanifest' } = Astro.props;
+const pwa = installHint(lang);
 // Arabic pages share the English page's card: the card renderer cannot join or reverse Arabic letters.
 const cardOf = localePath(lang === 'ar' ? 'en' : lang, basePath);
 const image = Astro.props.image ?? `/og${cardOf === '/' ? '/home' : cardOf.replace(/\/$/, '')}.jpg`;
@@ -167,6 +171,9 @@ const jsonLd = {
       <link rel="alternate" hreflang="x-default" href={`${SITE}${localePath('en', basePath)}`} />
     </>
   )}
+  <meta name="theme-color" content="#000023" />
+  <link rel="manifest" href={manifest} />
+  <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎞️</text></svg>" />
   {/*
     Self-hosted (Fontsource), not fonts.googleapis.com: the Google stylesheet was the slowest
@@ -258,6 +265,11 @@ const jsonLd = {
   </script>
 
   <script>
+    import { initPwa } from '../lib/pwa-client';
+    if (import.meta.env.PROD) initPwa();
+  </script>
+
+  <script>
     // One-tap Copy on every code block (guides, blog, engine, install lines) and the copy event.
     // Blocks that carry their own button are skipped via `.agentblock` / data-no-copy.
     import { initCopyButtons } from 'superduper-tools/shell';
@@ -274,6 +286,8 @@ const jsonLd = {
         <a href="/llms.txt">{t('footerLlms')}</a>
         <a href="mailto:info@life2film.com">info@life2film.com</a>
       </div>
+      <button type="button" id="pwa-install" class="pwa-install" hidden>{pwa.install}</button>
+      <span id="pwa-ios" class="muted" hidden>{pwa.iosHint}</span>
       <span class="muted">© 2026 SuperDuperAI. {t('footerRights')}</span>
       <LegalFooter lang={lang} class="muted legal" />
     </div>
@@ -433,6 +447,11 @@ const jsonLd = {
 
   footer { border-top: 1px solid var(--line); padding: 32px 0; margin-top: 40px; }
   .footrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .pwa-install {
+    font: inherit; font-size: 14px; color: var(--fg); background: transparent; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  }
+  .pwa-install:hover { border-color: var(--muted); }
   .footlinks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .footrow .legal { flex-basis: 100%; margin: 0; }
 

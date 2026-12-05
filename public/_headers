@@ -20,3 +20,9 @@
 # RFC 9727 requires this type; an extensionless file would otherwise be served as a guess.
 /.well-known/api-catalog
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+
+# The worker and manifests must be re-checked on every visit, or a bad deploy of them sticks for days.
+/sw.js
+  Cache-Control: no-cache
+/*.webmanifest
+  Cache-Control: no-cache
