@@ -254,7 +254,7 @@ def proof(slug: str, row: list) -> dict | None:
         if slug in DURATIONS:
             # a cut is not seen in two stills: the lengths say it (`studio proof` refused 0.997 alike)
             a, b = media_secs(VIDEO / src), media_secs(raw)
-            lab = [clock(a), f"{clock(b)} · −{a - b:.1f} s"]
+            lab = [clock(a), f"{clock(b)} · −{a - b:.1f} s" if b < a else f"{clock(b)} · ×{b / a:.0f}"]
         if slug in SIZES:
             lab = [f"{dims_of(VIDEO / src)} · {size_of(VIDEO / src)}", f"{dims_of(raw)} · {size_of(raw)} · {pct(VIDEO / src, raw)}"]
         dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=False).stdout.strip().split(",")
@@ -282,7 +282,7 @@ SIZES = {"resize-video", "video-compressor", "video-converter"}
 
 
 # tools that take time out: the result is shorter, which only numbers show
-DURATIONS = {"cut-part-of-video", "video-trimmer", "remove-silence-from-video"}
+DURATIONS = {"cut-part-of-video", "video-trimmer", "remove-silence-from-video", "loop-video", "video-speed"}
 
 
 def clock(t: float) -> str:
