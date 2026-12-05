@@ -45,7 +45,9 @@ INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-sub
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
              "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
              "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-speed": [f"{FIX}/clips/shots.mp4"],
-             **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video", "video-converter")}, "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"],
+             **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video")},
+             # MOV in, MP4 out: an mp4 converted to mp4 read as "−0 %, the same" (Rustam: «что-то одинаковое»)
+             "video-converter": [f"{FIX}/clips/clip.mov"], "video-volume-booster": [f"{FIX}/clips/talk-quiet.mp4"],
              "normalize-audio": [f"{FIX}/song-quiet.m4a"],
              # an upright clip turned "right" came out lying on its side: start from a sideways one
              "rotate-video": [f"{FIX}/clips/sideways.mp4"],
@@ -296,7 +298,7 @@ def proof(slug: str, row: list) -> dict | None:
 
 
 # tools whose point is a number (pixels, megabytes): the labels say it (Rustam: «размеры и проценты сжатия»)
-SIZES = {"resize-video", "video-compressor", "video-converter"}
+SIZES = {"resize-video", "video-compressor"}
 
 
 # tools that take time out: the result is shorter, which only numbers show
@@ -369,6 +371,8 @@ def heard(slug: str, row: list, sh: dict | None) -> dict | None:
 def labelled(slug: str, sh: dict | None) -> dict | None:
     if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES | DURATIONS and not any(c.isdigit() for c in "".join(sh.get("labels", []))):
         sh["labels"] = LABELS[slug]
+    if sh and slug == "video-converter":
+        sh["labels"] = [f"MOV · {size_of(VIDEO / sh['before'])} · won't play", f"MP4 · {size_of(VIDEO / sh['after'])} · plays everywhere"]
     if sh and slug == "sped-up-slowed-reverb":
         # how much faster, measured from the two lengths (rule 13)
         r = media_secs(VIDEO / sh["before"]) / media_secs(VIDEO / sh["after"])
