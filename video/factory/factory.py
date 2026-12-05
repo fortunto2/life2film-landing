@@ -282,7 +282,7 @@ SIZES = {"resize-video", "video-compressor", "video-converter"}
 
 
 # tools that take time out: the result is shorter, which only numbers show
-DURATIONS = {"cut-part-of-video", "video-trimmer", "remove-silence-from-video", "loop-video", "video-speed"}
+DURATIONS = {"cut-part-of-video", "video-trimmer", "remove-silence-from-video", "loop-video"}
 
 
 def clock(t: float) -> str:
