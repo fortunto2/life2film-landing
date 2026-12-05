@@ -257,9 +257,9 @@ def proof(slug: str, row: list) -> dict | None:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(out), "-t", f"{min(d_in, 12):.2f}", "-c", "copy", str(looped)], check=True)
             looped.replace(out)
         inputs = INPUT_FOR.get(slug, INPUTS[row[7]])
-        if len(inputs) > 1 and row[7] == "clips":
-            # several clips in, one film out: the count and the length say it
-            lab = [f"{len(inputs)} clips", f"One film · {clock(media_secs(raw))}"]
+        if len(inputs) > 1 and row[7] in ("clips", "image"):
+            # several clips or photos in, one film out: the count and the length say it
+            lab = [f"{len(inputs)} {'clips' if row[7] == 'clips' else 'photos'}", f"One film · {clock(media_secs(raw))}"]
         if slug in DURATIONS:
             # a cut is not seen in two stills: the lengths say it (`studio proof` refused 0.997 alike)
             a, b = media_secs(VIDEO / src), media_secs(raw)
