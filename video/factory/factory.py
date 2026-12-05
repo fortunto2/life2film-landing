@@ -251,6 +251,10 @@ def proof(slug: str, row: list) -> dict | None:
             looped = out.with_name(f"{slug}-loop.mp4")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(out), "-t", f"{min(d_in, 12):.2f}", "-c", "copy", str(looped)], check=True)
             looped.replace(out)
+        inputs = INPUT_FOR.get(slug, INPUTS[row[7]])
+        if len(inputs) > 1 and row[7] == "clips":
+            # several clips in, one film out: the count and the length say it
+            lab = [f"{len(inputs)} clips", f"One film · {clock(media_secs(raw))}"]
         if slug in DURATIONS:
             # a cut is not seen in two stills: the lengths say it (`studio proof` refused 0.997 alike)
             a, b = media_secs(VIDEO / src), media_secs(raw)
@@ -336,7 +340,7 @@ def heard(slug: str, row: list, sh: dict | None) -> dict | None:
 
 
 def labelled(slug: str, sh: dict | None) -> dict | None:
-    if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES | DURATIONS:
+    if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES | DURATIONS and not any(c.isdigit() for c in "".join(sh.get("labels", []))):
         sh["labels"] = LABELS[slug]
     return sh
 
