@@ -10,9 +10,11 @@
   ]
  ],
  "problem": {
-  "text": "An hour in an editor to cut clips to a song?",
-  "line": "Cutting clips to a beat by hand takes an hour.",
-  "icon": "clock"
+  "text": "Cutting to the beat by hand?",
+  "line": "Cutting clips to the beat by hand?",
+  "icon": "clock",
+  "audio": "assets/fixtures/party-track.m4a",
+  "from": 4.0
  },
  "hook": {
   "text": "Five clips and a song",
@@ -74,7 +76,7 @@
    ]
   },
   {
-   "line": "It finds the beat and cuts your clips to it, right in your browser.",
+   "line": "It finds the beat and cuts your clips.",
    "text": "It cuts on the beat",
    "from": "run",
    "to": "end",
@@ -95,6 +97,11 @@
    ]
   }
  ],
+ "result": {
+  "text": "Every cut on a beat",
+  "line": "Every cut lands on a beat.",
+  "from": 5.0
+ },
  "end": {
   "line": "Life2Film dot com, slash tools. Free.",
   "text": "Free · in your browser · nothing uploaded"
