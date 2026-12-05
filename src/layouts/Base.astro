@@ -297,6 +297,10 @@ const jsonLd = {
 </html>
 
 <style is:global>
+  /* The site's base styles, in the base layer: a utility (superduper-site-kit components, new
+     markup) wins over an element rule here, as on the other sites. Component <style> blocks stay
+     unlayered and still win over both. */
+  @layer base {
 
   * { box-sizing: border-box; }
 
@@ -442,5 +446,6 @@ const jsonLd = {
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
   }
 </style>
