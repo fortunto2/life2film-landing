@@ -14,7 +14,13 @@
       "audio": "assets/fixtures/party-track.m4a",
       "from": 4.0,
       "pulse": 128,
-      "beat0": 0
+      "beat0": 0,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs in your browser",
+        "Nothing uploaded"
+      ]
     },
     {
       "type": "rings",
@@ -36,7 +42,13 @@
         "assets/fixtures/clips/clip4.mp4",
         "assets/fixtures/clips/clip5.mp4"
       ],
-      "reveal": 1.3
+      "reveal": 1.3,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs in your browser",
+        "Nothing uploaded"
+      ]
     },
     {
       "type": "web",
@@ -119,7 +131,13 @@
       "mark": true,
       "url": "life2film.com/tools/auto-montage",
       "line": "Free · in your browser · nothing uploaded",
-      "dur": 4.0
+      "dur": 4.0,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs in your browser",
+        "Nothing uploaded"
+      ]
     }
   ],
   "layers": [
@@ -559,7 +577,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "051da643cb52a540ec678a5c29eb0494"
+      "film": "b82a4c506af9a59b346f048fe942a187"
     },
     "voice": null,
     "safe_zone": null,
