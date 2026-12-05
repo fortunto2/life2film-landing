@@ -2,6 +2,7 @@
  * Cut a stretch out of a song (or a video's sound) and save it as MP3 or WAV, with an optional short
  * fade at both ends so the cut does not click. Decoded and encoded in the browser.
  */
+import { mp3Rate, Resampler } from './resample';
 import { PieceSink } from './sink';
 import { loadMediabunny } from './encode';
 
@@ -40,6 +41,9 @@ export async function cutAudio(file: File, o: CutOptions): Promise<{ blob: Blob;
   const source = new AudioBufferSource(o.format === 'mp3' ? { codec: 'mp3', bitrate: 192_000 } : { codec: 'pcm-s16' });
   output.addAudioTrack(source);
   await output.start();
+  // MP3 stops at 48 kHz: a faster source is converted on the way in. Decided on the first decoded
+  // buffer, not the container's rate: they differ (a 96 kHz m4a whose track reports less)
+  let rs: Resampler | null | undefined;
 
   for await (const { buffer, timestamp } of new AudioBufferSink(track).buffers(start, end)) {
     // Keep only the part of this buffer that lies inside [start, end).
@@ -62,7 +66,17 @@ export async function cutAudio(file: File, o: CutOptions): Promise<{ blob: Blob;
         }
       }
     }
-    await source.add(out);
+    if (rs === undefined) rs = o.format === 'mp3' && mp3Rate(rate) !== rate ? new Resampler(rate, mp3Rate(rate)) : null;
+    if (rs) {
+      const chs = rs.push(Array.from({ length: out.numberOfChannels }, (_, c) => out.getChannelData(c)));
+      if (chs[0].length) {
+        const r = new AudioBuffer({ length: chs[0].length, numberOfChannels: chs.length, sampleRate: rs.to });
+        chs.forEach((ch, c) => r.getChannelData(c).set(ch));
+        await source.add(r);
+      }
+    } else {
+      await source.add(out);
+    }
     o.onProgress?.(Math.min(0.99, (t0 + out.duration) / length));
   }
   source.close();

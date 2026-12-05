@@ -3,6 +3,7 @@
  * crossfade between neighbours. Every file is decoded and resampled to the first file's rate in
  * stereo, so mixed sources (a 48 kHz voice memo and a 44.1 kHz song) line up.
  */
+import { mp3Rate } from './resample';
 import { PieceSink } from './sink';
 import { loadMediabunny } from './encode';
 import { decodeAnyAudio } from './audio-io';
@@ -54,7 +55,9 @@ export async function joinAudio(files: File[], o: JoinOptions): Promise<{ blob: 
     registerMp3Encoder();
   }
 
-  const first = await decode(files[0], null);
+  // MP3 stops at 48 kHz: a faster first file sets the rate at 48 kHz instead
+  const head = await decode(files[0], null);
+  const first = o.format === 'mp3' && mp3Rate(head.sampleRate) !== head.sampleRate ? await decode(files[0], mp3Rate(head.sampleRate)) : head;
   const rate = first.sampleRate;
   let L: Float32Array = first.getChannelData(0).slice();
   let R: Float32Array = first.getChannelData(1).slice();
