@@ -363,6 +363,10 @@ def heard(slug: str, row: list, sh: dict | None) -> dict | None:
 def labelled(slug: str, sh: dict | None) -> dict | None:
     if sh and slug in LABELS and sh["kind"] != "captions" and slug not in SIZES | DURATIONS and not any(c.isdigit() for c in "".join(sh.get("labels", []))):
         sh["labels"] = LABELS[slug]
+    if sh and slug == "sped-up-slowed-reverb":
+        # how much faster, measured from the two lengths (rule 13)
+        r = media_secs(VIDEO / sh["before"]) / media_secs(VIDEO / sh["after"])
+        sh["labels"] = ["Original", f"Sped up · {r:.2f}×"]
     return sh
 
 
