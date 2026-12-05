@@ -57,3 +57,15 @@ below the tool and the app offers; the page works without it.
 Mix -16 LUFS, music about -34 under the voice. Voice: Cartesia Molly, 13 lines, ledger `estimated`
 (made under the brief's word, not `studio approve`d). Shorts 9:16 + youtube.md + thumb in
 `video/out/tools/<slug>/` (not in git); sent to Rustam in Telegram 5 Dec.
+
+## v3 (5 Dec evening): Rustam's review of the mark films
+
+- [ ] brand book into Studio: `library/brands/life2film/` (Figma export, Manitou 2019: mark, lockup,
+      patterns, deck, tokens); the look points at it. Ground #000023, not black
+- [ ] the mark is the real logo: inner whole ring + outer ring broken in three (gaps 16°), thick
+      (width = 0.163 of the outer radius), the SVG's diagonal gradient. No play triangle in the end
+- [ ] the 14 thin rings are the PATTERN (deck: background), not the logo: dim, behind, slow
+- [ ] music: a circular sound wave from the real track + a flash on every beat
+- [ ] real footage instead of generator fixtures: USA (Chicago, SF), sea/water; Rustam, Alina,
+      Azalia allowed (said 5 Dec). Re-capture the tool runs with them
+- [ ] render, look, site, deploy, Telegram

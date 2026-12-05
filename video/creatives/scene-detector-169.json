@@ -21,7 +21,7 @@
       "type": "web",
       "asset": "assets/capture-scene-detector-run-169.mp4",
       "from": 1.2,
-      "to": 6.686,
+      "to": 4.66,
       "step": 1,
       "text": "Drop a video",
       "dur": 3.1
@@ -29,8 +29,8 @@
     {
       "type": "web",
       "asset": "assets/capture-scene-detector-run-169.mp4",
-      "from": 6.686,
-      "to": 12.62,
+      "from": 4.66,
+      "to": 10.589,
       "step": 2,
       "text": "It finds every cut",
       "dur": 4.7
@@ -38,8 +38,8 @@
     {
       "type": "web",
       "asset": "assets/capture-scene-detector-run-169.mp4",
-      "from": 12.62,
-      "to": 15.351,
+      "from": 10.589,
+      "to": 13.33,
       "step": 3,
       "text": "Export the cuts",
       "dur": 4.6
@@ -60,17 +60,16 @@
         {
           "t": 0.0,
           "at": "hero",
-          "rings": 2,
           "glyph": {
             "text": "9",
             "sub": "shots"
           },
-          "pulse": false
+          "pulse": false,
+          "wave": false
         },
         {
           "t": 4.3,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "film"
           }
@@ -78,7 +77,6 @@
         {
           "t": 7.4,
           "at": "badge",
-          "rings": 2,
           "glyph": {
             "count": {
               "to": 9.0,
@@ -96,7 +94,6 @@
         {
           "t": 12.100000000000001,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "export"
           }
@@ -104,10 +101,9 @@
         {
           "t": 16.700000000000003,
           "at": "logo",
-          "rings": 14,
-          "glyph": {
-            "icon": "play"
-          },
+          "glyph": {},
+          "disc": 0.0,
+          "pulse": false,
           "morph": 1.1
         }
       ]
@@ -407,7 +403,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "4d12f21c8ec1c78d7b9947daac07140b"
+      "film": "3699c59ef3f78898ca23712742a7a484"
     },
     "voice": null,
     "safe_zone": null,

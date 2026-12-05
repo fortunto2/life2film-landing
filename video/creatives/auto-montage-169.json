@@ -22,7 +22,7 @@
       "type": "web",
       "asset": "assets/capture-auto-montage-run-169.mp4",
       "from": 1.2,
-      "to": 3.062,
+      "to": 3.073,
       "step": 1,
       "text": "Drop your clips",
       "dur": 3.1
@@ -30,8 +30,8 @@
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-169.mp4",
-      "from": 3.062,
-      "to": 5.339,
+      "from": 3.073,
+      "to": 5.427,
       "step": 2,
       "text": "Add a song",
       "dur": 2.8
@@ -39,8 +39,8 @@
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-169.mp4",
-      "from": 5.339,
-      "to": 12.373,
+      "from": 5.427,
+      "to": 13.36,
       "step": 3,
       "text": "It cuts on the beat",
       "dur": 4.2
@@ -61,17 +61,16 @@
         {
           "t": 0.0,
           "at": "hero",
-          "rings": 2,
           "glyph": {
             "text": "0:15",
             "sub": "cut on the beat"
           },
-          "pulse": true
+          "pulse": true,
+          "wave": true
         },
         {
           "t": 4.7,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "clips"
           },
@@ -90,7 +89,6 @@
         {
           "t": 7.800000000000001,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "music"
           }
@@ -98,23 +96,23 @@
         {
           "t": 10.600000000000001,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "beat",
             "text": "128"
           },
-          "pulse": true
+          "pulse": true,
+          "wave": true
         },
         {
           "t": 14.8,
           "at": "logo",
-          "rings": 14,
-          "glyph": {
-            "icon": "play"
-          },
+          "glyph": {},
+          "disc": 0.0,
+          "pulse": true,
           "morph": 1.1
         }
       ],
+      "audio": "lib:music/beat-128.m4a",
       "beats": {
         "bpm": 128.0,
         "beat0": 0.0
@@ -420,7 +418,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "23bf337b87dc16a1bdf43c78a3cb493b"
+      "film": "e42c71718aff686d87ab1a7b632551cf"
     },
     "voice": null,
     "safe_zone": null,

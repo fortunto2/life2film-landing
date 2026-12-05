@@ -22,7 +22,7 @@
       "type": "web",
       "asset": "assets/capture-auto-montage-run-916.mp4",
       "from": 1.2,
-      "to": 3.083,
+      "to": 3.066,
       "step": 1,
       "text": "Drop your clips",
       "dur": 3.1
@@ -30,8 +30,8 @@
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-916.mp4",
-      "from": 3.083,
-      "to": 5.327,
+      "from": 3.066,
+      "to": 5.334,
       "step": 2,
       "text": "Add a song",
       "dur": 2.8
@@ -39,8 +39,8 @@
     {
       "type": "web",
       "asset": "assets/capture-auto-montage-run-916.mp4",
-      "from": 5.327,
-      "to": 12.937,
+      "from": 5.334,
+      "to": 13.143,
       "step": 3,
       "text": "It cuts on the beat",
       "dur": 4.2
@@ -61,17 +61,16 @@
         {
           "t": 0.0,
           "at": "hero",
-          "rings": 2,
           "glyph": {
             "text": "0:15",
             "sub": "cut on the beat"
           },
-          "pulse": true
+          "pulse": true,
+          "wave": true
         },
         {
           "t": 4.7,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "clips"
           },
@@ -90,31 +89,30 @@
         {
           "t": 7.800000000000001,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "music"
           }
         },
         {
-          "t": 10.600000000000001,
+          "t": 10.6,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "beat",
             "text": "128"
           },
-          "pulse": true
+          "pulse": true,
+          "wave": true
         },
         {
           "t": 14.8,
           "at": "logo",
-          "rings": 14,
-          "glyph": {
-            "icon": "play"
-          },
+          "glyph": {},
+          "disc": 0.0,
+          "pulse": true,
           "morph": 1.1
         }
       ],
+      "audio": "lib:music/beat-128.m4a",
       "beats": {
         "bpm": 128.0,
         "beat0": 0.0
@@ -400,12 +398,12 @@
       },
       {
         "sound": "synth:whoosh",
-        "at": 14.450000000000001,
+        "at": 14.45,
         "gain": 0.3
       },
       {
         "sound": "synth:pop",
-        "at": 15.350000000000001,
+        "at": 15.35,
         "gain": 0.5
       }
     ]
@@ -420,14 +418,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "736f900348a8594504711643a5a32b31"
-    },
-    "voice": null,
-    "safe_zone": null,
-    "captions": null,
-    "faces": null,
-    "hook_frame": null,
-    "critic": null,
-    "gate": null
+      "film": "725884c693986e64310c8dfbb57205e7"
+    }
   }
 }

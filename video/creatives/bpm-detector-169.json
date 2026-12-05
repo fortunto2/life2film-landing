@@ -60,17 +60,16 @@
         {
           "t": 0.0,
           "at": "hero",
-          "rings": 2,
           "glyph": {
             "text": "128",
             "sub": "BPM"
           },
-          "pulse": true
+          "pulse": true,
+          "wave": true
         },
         {
           "t": 4.6,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "music"
           }
@@ -78,17 +77,16 @@
         {
           "t": 8.0,
           "at": "badge",
-          "rings": 1,
           "glyph": {
             "icon": "beat",
             "text": "128"
           },
-          "pulse": true
+          "pulse": true,
+          "wave": true
         },
         {
           "t": 13.5,
           "at": "badge",
-          "rings": 2,
           "glyph": {
             "icon": "cut"
           },
@@ -101,13 +99,13 @@
         {
           "t": 18.3,
           "at": "logo",
-          "rings": 14,
-          "glyph": {
-            "icon": "play"
-          },
+          "glyph": {},
+          "disc": 0.0,
+          "pulse": true,
           "morph": 1.1
         }
       ],
+      "audio": "lib:music/beat-128.m4a",
       "beats": {
         "bpm": 128.0,
         "beat0": 0.0
@@ -438,7 +436,7 @@
     "render": {
       "ok": true,
       "broken": [],
-      "film": "ca7e23901372ef669fc4c1d496de73ca"
+      "film": "a09fe6656bacca54315176c8ed0c5ed0"
     },
     "voice": null,
     "safe_zone": null,
