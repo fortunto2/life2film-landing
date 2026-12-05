@@ -103,10 +103,10 @@ export function letterFor(r: LinkRequest): { subject: string; text: string; html
     url,
     text: `${l.lead}\n\n${l.cta}: ${url}\n\n${l.after}\n\n${l.why}\n`,
     html:
-      `<div${dir} style="font-family:-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.5;max-width:480px">` +
+      `<div${dir} style="font-family:-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.5;max-width:480px">` + // design-gate: allow: email HTML, mail clients have no CSS variables
       `<p>${esc(l.lead)}</p>` +
-      `<p><a href="${url}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-weight:600">${esc(l.cta)}</a></p>` +
+      `<p><a href="${url}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-weight:600">${esc(l.cta)}</a></p>` + // design-gate: allow: email HTML, mail clients have no CSS variables
       `<p>${esc(l.after)}</p>` +
-      `<p style="color:#777;font-size:13px">${esc(l.why)}</p></div>`,
+      `<p style="color:#777;font-size:13px">${esc(l.why)}</p></div>`, // design-gate: allow: email HTML, mail clients have no CSS variables
   };
 }
