@@ -335,8 +335,9 @@ def pct(a: Path, b: Path) -> str:
 
 
 def size_of(p: Path) -> str:
+    # the tools count in 1024s (17.4 MB on screen for 18.2e6 bytes): the label must say the same number
     n = p.stat().st_size
-    return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{round(n / 1e3)} KB"
+    return f"{n / 2**20:.1f} MB" if n >= 2**20 else f"{round(n / 2**10)} KB"
 
 
 # tools whose result is a sound: the film plays it out loud, before then after, while the voice is
