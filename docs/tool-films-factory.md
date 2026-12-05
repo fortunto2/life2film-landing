@@ -107,6 +107,22 @@ Calibrated on his comments; they hold for every tool film, marked or not.
 8. **A weak result is a tool bug.** If the output does not convince on camera, fix the tool, not the
    film. (cut-part-of-video)
 
+### Second review (6 Dec 2026, 9 more films)
+
+9. **Sound is heard, not only seen.** A tool whose result is a sound plays it: before, then after,
+   the voice silent and the music stepped aside (`hook.hear`; both cuts moved by one gain, so a
+   quiet before stays quiet). «чтоб по звуку было понятно, что происходит». (volume-booster)
+10. **Contrast, for a viewer who is not trying.** Pick the input and the setting that make the change
+    obvious: a heavy 1080p file for a compressor, 4× not 2×, a dark clip for filters, a loud hum for
+    noise removal. Details big: sizes and percent on the labels. (resize, speed, filters)
+11. **One picture when one is enough.** An overlay (progress bar) reads in the after alone; a tool
+    whose result is its screen (video info, key, timeline) opens on that screen, not on before/after.
+    (progress-bar, video-editor, video-info)
+12. **No cut inside an example clip** unless the tool is about cuts: a stray second person in a
+    boomerang or a reverse reads as a bug. (resize, boomerang)
+13. **A number on screen is measured from the run**, never hoped for in a draft row (video-info said
+    60 fps over a 30 fps file; splitter said 6 Shorts and found 1).
+
 ## Tasks
 
 - [ ] Problem scenes in Studio (cropped-in-feed, file-too-big, sideways, too-quiet, noisy, silent-feed, by-hand timeline…), a `scene` column in drafts.json, re-render the drafts
