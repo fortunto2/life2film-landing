@@ -107,6 +107,12 @@ describe('a codec that passes the probe and fails on the first frame', async () 
     expect(nextAttempt(accel, hardware, true)).toEqual(software);
   });
 
+  test("Safari's «Decoder failure» is the same refusal as Chrome's «Decoding error»", () => {
+    const safari = new DOMException('Decoder failure', 'EncodingError');
+    expect(isCodecRefusal(safari)).toBe(true);
+    expect(nextAttempt(safari, hardware, true)).toEqual({ ...hardware, copy: true });
+  });
+
   test('a network error is not a codec problem', () => {
     expect(nextAttempt(new TypeError('network error'), hardware, true)).toBeNull();
     expect(isCodecRefusal(new TypeError('network error'))).toBe(false);

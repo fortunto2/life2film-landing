@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { fileFacts, failureReason, track } from './track';
+import { fileFacts, failureReason, noteSource, toolFailed, track } from './track';
 
 type Call = [string, Record<string, string>?, Record<string, number>?];
 const host = globalThis as unknown as { window?: { sda?: unknown } };
@@ -11,6 +11,15 @@ describe('track', () => {
     host.window = { sda: (...args: Call) => void calls.push(args) };
   });
   afterEach(() => { delete host.window; });
+
+  test('a failure with no context of its own carries the last opened source', () => {
+    noteSource('hvc1.2.4.L153.B0 3840x2160 9s a=aac');
+    toolFailed('run', new DOMException('Decoder failure', 'EncodingError'));
+    expect(calls.at(-1)?.[1]?.cfg).toBe('src=hvc1.2.4.L153.B0 3840x2160 9s a=aac');
+    const own = Object.assign(new Error('x'), { context: 'enc/hw | x' });
+    toolFailed('run', own);
+    expect(calls.at(-1)?.[1]?.cfg).toBe('enc/hw | x');
+  });
 
   test('hands the event to the snippet', () => {
     track('result_saved', { placement: 'result' }, { clips: 3 });

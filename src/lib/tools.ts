@@ -638,8 +638,9 @@ Reference implementation: https://life2film.com/tools/video-splitter/`,
 
     searchPhrase: 'BPM Detector Online',
     // 20 Nov 2026: «video bpm finder», «bpm finder from video» at position 7: the tool reads video too.
-    title: 'BPM Finder Online Free | find the tempo of a song or video, every beat',
-    description: 'Free online BPM finder: get a track’s tempo and the exact time of every beat, in your browser. Export the beat grid to DaVinci Resolve, Premiere, Final Cut or Audacity. Nothing is uploaded.',
+    // 6 Dec 2026 (analytics-loop h017): «bpm detector» is the top query (76 impr at 7.7, 1 click); page CTR 3.0% at 8.6 over 2662 impr.
+    title: 'BPM Detector Online Free: find the BPM of a song or video',
+    description: 'Free BPM detector: drop a song or a video and get its tempo in seconds, plus the time of every beat. Runs in your browser, nothing uploaded. Export the beat grid to DaVinci Resolve, Premiere, Final Cut or Audacity.',
     heading: 'BPM',
     accent: 'Detector',
     lede: 'Drop in a track. Get its tempo and the exact time of every beat, computed on your own machine, with nothing uploaded.',

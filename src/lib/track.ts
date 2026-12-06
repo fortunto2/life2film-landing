@@ -116,6 +116,16 @@ export function browserOf(userAgent: string): string {
   return `${browser} / ${os}`;
 }
 
+/**
+ * What the last opened source held (codec string, size, seconds, sound), for a failure that carries no
+ * `context` of its own: the canvas renderers (boomerang, border, fade, split screen) decode outside the
+ * encoder, and their «Decoder failure» reached us with no codec at all (6 Dec 2026).
+ */
+let sourceFacts = '';
+export function noteSource(facts: string): void {
+  sourceFacts = facts.slice(0, 120);
+}
+
 export function toolFailed(stage: 'open' | 'analyse' | 'run' | 'save', error: unknown, file?: File | null): void {
   const props: Props = { stage, reason: failureReason(error, file?.name) };
   if (typeof navigator !== 'undefined') props.ua = browserOf(navigator.userAgent);
@@ -123,6 +133,8 @@ export function toolFailed(stage: 'open' | 'analyse' | 'run' | 'save', error: un
   const context = error instanceof Error ? (error as Error & { context?: unknown }).context : undefined;
   if (typeof context === 'string') {
     props.cfg = (file?.name ? context.split(file.name).join('<file>') : context).slice(0, 200);
+  } else if (sourceFacts) {
+    props.cfg = `src=${sourceFacts}`;
   }
   track('tool_failed', props);
 }
