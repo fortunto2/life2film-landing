@@ -34,7 +34,7 @@ export const TEXT_TOOLS: Tool[] = [
       },
       {
         q: 'How long does it take?',
-        a: 'The first run downloads the model (about 80 MB for the fast one), which is most of the wait on a short clip; after that it is cached. Transcription itself is faster with WebGPU (recent Chrome or Edge) than on the CPU.',
+        a: 'The first run downloads the model (about 100 MB for the fast one, shared by every speech tool on the site), which is most of the wait on a short clip; after that it is cached. Transcription itself is faster with WebGPU (recent Chrome or Edge) than on the CPU.',
       },
       {
         q: 'Is my video uploaded?',
@@ -497,7 +497,7 @@ export const TEXT_TOOLS: Tool[] = [
       },
       {
         q: 'How long does it take?',
-        a: 'The first run downloads the speech model (about 80 MB for the fast one); then recognition plus drawing every frame, faster with WebGPU in recent Chrome or Edge.',
+        a: 'The first run downloads the speech model (about 100 MB for the fast one, shared by every speech tool on the site); then recognition plus drawing every frame, faster with WebGPU in recent Chrome or Edge.',
       },
       {
         q: 'Is the video uploaded?',

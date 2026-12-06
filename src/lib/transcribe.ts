@@ -19,12 +19,13 @@ export interface Chunk {
 }
 
 export type ModelSize = 'base' | 'small';
-const MODELS: Record<ModelSize, string> = {
-  base: 'onnx-community/whisper-base',
-  small: 'onnx-community/whisper-small',
-};
-/** Word timestamps need cross-attention outputs, which only the `_timestamped` exports carry. */
-const WORD_MODELS: Record<ModelSize, string> = {
+/**
+ * One export per size for every tool on the site. Word timestamps need cross-attention outputs,
+ * which only the `_timestamped` exports carry; they transcribe phrases just as well and their files
+ * are the same size, so auto-subtitles uses them too. Two repos meant two downloads of ~80-200 MB
+ * (the browser caches by URL): a tester waited for the model again on the second tool, 7 Dec 2026.
+ */
+export const MODELS: Record<ModelSize, string> = {
   base: 'onnx-community/whisper-base_timestamped',
   small: 'onnx-community/whisper-small_timestamped',
 };
@@ -136,17 +137,34 @@ export interface TranscribeOptions {
   onStage?: (stage: 'audio' | 'model' | 'listening', fraction?: number) => void;
 }
 
+/**
+ * Which weights to fetch. With half-precision shaders, fp16 + q4f16: base 110 MB instead of 206,
+ * small 322 instead of 586, and the same text and word times on a noisy English clip and a Russian
+ * one (measured 7 Dec 2026, Chrome on an M5). The 206 MB first run was where a tester saw the
+ * download «stall at 72-83%». Without them fp32 + q4; on the CPU q8 (base 77 MB).
+ */
+export function gpuDtype(adapter: { features: { has(f: string): boolean } } | null | undefined) {
+  if (!adapter) return 'q8' as const;
+  return adapter.features.has('shader-f16')
+    ? { encoder_model: 'fp16' as const, decoder_model_merged: 'q4f16' as const }
+    : { encoder_model: 'fp32' as const, decoder_model_merged: 'q4' as const };
+}
+
 export async function transcribe(file: File, o: TranscribeOptions): Promise<{ cues: Chunk[]; duration: number; device: string }> {
   o.onStage?.('audio');
   const audio = await pcm16k(file);
   const duration = audio.length / 16_000;
   const { pipeline } = (await import(/* @vite-ignore */ TRANSFORMERS_URL)) as typeof Transformers;
-  const gpu = typeof navigator !== 'undefined' && 'gpu' in navigator && !!(await (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu?.requestAdapter().catch(() => null));
+  type Adapter = { features: { has(f: string): boolean } };
+  const adapter = typeof navigator !== 'undefined' && 'gpu' in navigator
+    ? await (navigator as Navigator & { gpu?: { requestAdapter(): Promise<Adapter | null> } }).gpu?.requestAdapter().catch(() => null)
+    : null;
+  const gpu = !!adapter;
   const files = new Map<string, number>();
   o.onStage?.('model', 0);
-  const asr = await pipeline('automatic-speech-recognition', (o.words ? WORD_MODELS : MODELS)[o.model], {
+  const asr = await pipeline('automatic-speech-recognition', MODELS[o.model], {
     device: gpu ? 'webgpu' : 'wasm',
-    dtype: gpu ? { encoder_model: 'fp32', decoder_model_merged: 'q4' } : 'q8',
+    dtype: gpuDtype(adapter),
     progress_callback: (p: { status: string; file?: string; loaded?: number; total?: number }) => {
       if (p.status === 'progress' && p.file && p.total) {
         files.set(p.file, (p.loaded ?? 0) / p.total);
