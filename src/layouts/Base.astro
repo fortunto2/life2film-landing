@@ -21,6 +21,9 @@ interface Props {
    * drawn after the build from its headline (`src/integrations/og-cards.mjs`).
    */
   image?: string;
+  /** A film for the page's card (og:video): scrapers that play video (Facebook, Telegram, Slack, iMessage)
+   *  show it in place of the picture; the rest keep og:image. */
+  video?: { src: string; poster: string; width: number; height: number };
   title: string;
   description: string;
   basePath?: string;
@@ -161,6 +164,15 @@ const jsonLd = {
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={title} />
+  {Astro.props.video && (
+    <>
+      <meta property="og:video" content={`${SITE}${Astro.props.video.src}`} />
+      <meta property="og:video:secure_url" content={`${SITE}${Astro.props.video.src}`} />
+      <meta property="og:video:type" content="video/mp4" />
+      <meta property="og:video:width" content={String(Astro.props.video.width)} />
+      <meta property="og:video:height" content={String(Astro.props.video.height)} />
+    </>
+  )}
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : lang} />
   {alternates.filter((code) => code !== lang).map((code) => (
     <meta property="og:locale:alternate" content={code === 'en' ? 'en_US' : code} />

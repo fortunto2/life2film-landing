@@ -45,6 +45,8 @@ INPUTS = {
 INPUT_FOR = {"remove-background-noise": [f"{FIX}/clips/talk-hum.mp4"], "burn-subtitles": [f"{FIX}/clips/talk.mp4"],
              "cut-part-of-video": [f"{FIX}/clips/talk.mp4"], "add-music-to-video": [f"{FIX}/clips/alina.mp4"],
              "video-filters": [f"{FIX}/clips/alina-dark.mp4"], "video-splitter": [f"{FIX}/clips/shots.mp4"],
+             # a man walking under an umbrella: backwards is obvious at once; a girl sitting at a table is not
+             "reverse-video": [f"{FIX}/clips/clip4.mp4"],
              "video-trimmer": [f"{FIX}/clips/talk.mp4"], "video-speed": [f"{FIX}/clips/shots.mp4"],
              **{t: [f"{FIX}/clips/big.mp4"] for t in ("video-compressor", "resize-video")},
              # MOV in, MP4 out: an mp4 converted to mp4 read as "−0 %, the same" (Rustam: «что-то одинаковое»)
@@ -84,7 +86,10 @@ EXTRA = {
     "video-progress-bar": [{"select": "#color", "value": "#ff2d55"}, {"wait": 500}],
     # rule 7, many options shown many: flip through the looks, land on the one the problem asks for
     "video-filters": [{"click": "[data-preset=vintage]"}, {"wait": 450}, {"click": "[data-preset=bw]"}, {"wait": 450},
-                      {"click": "[data-preset=warm]"}, {"wait": 450}, {"click": "[data-preset=brighten]"}, {"wait": 700}],
+                      {"click": "[data-preset=warm]"}, {"wait": 450}, {"click": "[data-preset=brighten]"}, {"wait": 400},
+                      # the preset alone barely lifts a dark clip: push the sliders so the after reads at a glance
+                      {"slide": "#brightness", "value": 1.7}, {"slide": "#contrast", "value": 1.2}, {"slide": "#saturation", "value": 1.35},
+                      {"wait": 700}],
 }
 DROP_TEXT = {"video": "Drop a video", "speech": "Drop a video", "clips": "Drop your clips", "audio": "Drop a song", "image": "Drop your photos"}
 

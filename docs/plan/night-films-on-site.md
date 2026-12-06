@@ -32,3 +32,5 @@ Not placed (need taste): see the report at the end of the run.
 - [ ] Rustam picks the channel (Rust Starman default, or `YT_ACCOUNT=sds`) and runs the queue
 - [ ] Loop: read `video_played` / `video_sound_on` per `tool-<slug>-short` and app clicks per `tool-<slug>` a week after 6 Dec
 - [ ] Per-language films; video-splitter measured; video-filters (curves), key-finder (two songs) stronger
+- 6 Dec 03:30: 5 test Shorts on Rust Starman, private (YxXKSyQtzks vE4D-p5hSMA 0pXGPJ0emDk 1BLu33tewx0 f6dVFS7qCk0).
+  Rustam: no more uploads to this channel, he will make other channels. Queue paused at 6.

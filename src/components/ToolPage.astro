@@ -146,7 +146,8 @@ const jsonLd = {
 };
 ---
 
-<Base lang={lang} title={tool.title} description={tool.description} basePath={`/tools/${slug}/`} locales={locales} manifest={toolManifestPath(path)} image={film ? filmFiles.og : undefined}>
+<Base lang={lang} title={tool.title} description={tool.description} basePath={`/tools/${slug}/`} locales={locales} manifest={toolManifestPath(path)} image={film ? filmFiles.og : undefined}
+  video={short ? { src: shortSrc.mp4, poster: shortSrc.poster, width: 540, height: 960 } : undefined}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
 
   <main>
