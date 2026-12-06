@@ -45,9 +45,11 @@ rules in `docs/tool-films-factory.md`.
 
 ## Shared code (do not copy it again)
 
-- Design: `DESIGN.md` here and in `superduper-site-kit/design/` (the theme every SuperDuperAI site
-  shares; colours are `--color-*`, dark-only values in `src/styles/global.css`). `npm run gate` is the
-  design gate; the build runs it first.
+- Design: any UI work follows `node_modules/superduper-site-kit/design/AGENTS.md`: read `DESIGN.md` here
+  and in the kit, reuse kit pieces (`astro/`, `theme.css` utilities, `components.css` controls), tokens
+  only, a Claude Design canvas (system "SuperDuperAI") before a visible change. The brand is the kit's
+  `design/brands/life2film.css`: change it there, never here. `npm run gate` is the design gate; the build and `.solo-verify` (the Stop gate, every
+  turn) run it.
 
 - `superduper-tools` (`~/startups/shared/superduper-tools`): registry, `mountTool`, dropzone, copy,
   SEO helpers. Its README is the spec.
