@@ -39,5 +39,6 @@ Not placed (need taste): see the report at the end of the run.
 - [x] ru 41 live (redo after the batch: blur-background-video, burn-subtitles, tiktok-captions, sped-up-slowed-reverb: headings shortened)
 - [x] es 41 live (add-logo-to-video-es failed on a page load: redo)
 - [x] pt 42 live
-- [ ] tr, id, ar rendering (`video/factory/logs/l10n-<lang>.log`), then `l10n.py site <lang>`, build, deploy
+- [x] tr 42 live
+- [ ] id, ar rendering (`video/factory/logs/l10n-<lang>.log`), then `l10n.py site <lang>`, build, deploy
 - Redo after all: `python3 video/factory/l10n.py draft ru blur-background-video burn-subtitles tiktok-captions sped-up-slowed-reverb`, `draft es add-logo-to-video`, then `site`.
