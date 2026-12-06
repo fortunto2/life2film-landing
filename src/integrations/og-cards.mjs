@@ -30,7 +30,7 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const CACHE = join(ROOT, 'node_modules/.cache/og-cards');
 const IMG = join(ROOT, 'public/img');
 /** Bump when the drawing changes, so cached cards are drawn again. */
-const DESIGN = 5;
+const DESIGN = 7;
 
 const W = 1200;
 const H = 630;
@@ -61,8 +61,14 @@ function bare(path) {
   return m && LANGS.has(m[1]) ? m[2] : path;
 }
 
+/** A tool with a film gets the film's poster frame on its card (the before/after), not the app's screens:
+ *  the card is what a feed shows before the video plays, so it should promise what the film shows. */
+const FILMS = join(ROOT, 'public/video/tools');
+
 function pictureOf(path) {
   const p = bare(path);
+  const tool = p.match(/^\/tools\/([a-z0-9-]+)\/$/);
+  if (tool && existsSync(join(FILMS, `${tool[1]}-916-poster.jpg`))) return { film: join(FILMS, `${tool[1]}-916-poster.jpg`), label: 'Life2Film tools' };
   for (const [re, pick] of PICTURES) {
     const m = p.match(re);
     if (!m) continue;
@@ -96,7 +102,7 @@ function readPage(html) {
 
 const el = (type, style, children) => ({ type, props: { style, children } });
 const img = (src, style) => ({ type: 'img', props: { src, style } });
-const dataUri = async (file) => `data:image/jpeg;base64,${(await readFile(join(IMG, file))).toString('base64')}`;
+const dataUri = async (file) => `data:image/jpeg;base64,${(await readFile(file.startsWith('/') ? file : join(IMG, file))).toString('base64')}`;
 
 function brand(label, path) {
   return el('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }, [
@@ -154,6 +160,33 @@ async function phoneCard({ title, description, path, picture }) {
   ]);
 }
 
+async function filmCard({ title, description, path, picture }) {
+  const size = sizeOf(title, false);
+  // the 9:16 poster, 300x533, in a phone-like frame, with a play button: a film, not a screenshot
+  return el('div', { width: W, height: H, display: 'flex', position: 'relative', overflow: 'hidden', backgroundColor: C.bg, fontFamily: 'SG' }, [
+    el('div', { position: 'absolute', left: 640, top: -220, width: 820, height: 820, borderRadius: 410, backgroundImage: 'radial-gradient(circle, rgba(0,242,224,0.16), rgba(0,242,224,0) 70%)' }),
+    el('div', { width: 760, height: H, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '52px 0 58px 64px' }, [
+      el('div', { display: 'flex', alignItems: 'center' }, [
+        el('div', { width: 34, height: 34, borderRadius: 17, backgroundImage: `linear-gradient(135deg, ${C.cyan}, ${C.blue} 50%, ${C.pink})`, marginRight: 16 }),
+        el('div', { fontSize: 28, fontWeight: 700, color: C.fg }, picture.label),
+      ]),
+      el('div', { display: 'flex', flexDirection: 'column' }, [
+        el('div', { fontSize: size, fontWeight: 700, lineHeight: 1.1, color: C.fg, letterSpacing: -1 }, clip(title, 100)),
+        description ? el('div', { fontSize: 25, lineHeight: 1.38, color: C.muted, marginTop: 24 }, clip(description, 120)) : el('div', {}, ''),
+      ]),
+      el('div', { fontSize: 22, color: C.muted }, `life2film.com${path === '/' ? '' : path.replace(/\/$/, '')}`),
+    ]),
+    el('div', { position: 'absolute', left: 836, top: 48, width: 300, height: 533, display: 'flex', borderRadius: 22, border: `2px solid ${C.line}`, overflow: 'hidden', backgroundColor: '#000' }, [
+      img(await dataUri(picture.film), { width: 300, height: 533, objectFit: 'cover' }),
+    ]),
+    el('div', { position: 'absolute', left: 946, top: 274, width: 80, height: 80, borderRadius: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.6)', border: '2px solid rgba(255,255,255,0.85)' }, [
+      // satori draws a CSS border triangle as a square, so the play mark is an SVG path
+      { type: 'svg', props: { width: 30, height: 34, viewBox: '0 0 30 34', style: { marginLeft: 6 }, children: { type: 'path', props: { d: 'M0 0 L30 17 L0 34 Z', fill: '#fff' } } } },
+    ]),
+    el('div', { position: 'absolute', left: 0, bottom: 0, width: W, height: 6, backgroundImage: GRAD }),
+  ]);
+}
+
 async function fonts() {
   const f = (pkg, file) => readFile(join(ROOT, 'node_modules/@fontsource', pkg, 'files', file));
   const [sg4, sg7, sgx4, sgx7, in4, in7] = await Promise.all([
@@ -194,12 +227,14 @@ export async function drawCards(dist, log = console.log) {
   let drawn = 0;
   for (const [card, page] of wanted) {
     const picture = pictureOf(page.path);
-    const pictureBytes = await Promise.all((picture.wide ? [picture.wide] : picture.phones).map((f) => readFile(join(IMG, f))));
+    const files = picture.film ? [picture.film] : picture.wide ? [picture.wide] : picture.phones;
+    const pictureBytes = await Promise.all(files.map((f) => readFile(f.startsWith('/') ? f : join(IMG, f))));
     const hash = createHash('sha256').update(JSON.stringify([DESIGN, page.title, page.description, page.path, picture])).update(Buffer.concat(pictureBytes)).digest('hex').slice(0, 20);
     const cached = join(CACHE, `${hash}.jpg`);
     if (!existsSync(cached)) {
       const shape = await sharp(pictureBytes[0]).metadata();
-      const tree = picture.wide ? await wideCard({ ...page, picture, ratio: shape.height / shape.width }) : await phoneCard({ ...page, picture });
+      const tree = picture.film ? await filmCard({ ...page, picture })
+        : picture.wide ? await wideCard({ ...page, picture, ratio: shape.height / shape.width }) : await phoneCard({ ...page, picture });
       const svg = await satori(tree, { width: W, height: H, fonts: fontList });
       const png = new Resvg(svg, { fitTo: { mode: 'width', value: W } }).render().asPng();
       await writeFile(cached, await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toBuffer());
