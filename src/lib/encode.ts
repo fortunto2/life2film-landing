@@ -240,8 +240,11 @@ const HARDWARE_REFUSAL = /not supported by this browser|failed to initialize vid
  * "Unsupported configuration. Check isConfigSupported() prior to calling configure()" (an
  * OperationError, raised by a decoder or encoder after the probe passed); mid-stream it is
  * "Decoding error". Measured: 109 `tool_failed` events in 28 days, from two people.
+ * Safari words a decoder dying "EncodingError: Decoder failure" (12 people in 7 days to 6 Dec 2026, all
+ * Safari, iOS 17-27 and macOS 26); until then it matched nothing here, so it got no copy retry and no
+ * readable message.
  */
-const CODEC_REFUSAL = /unsupported configuration|decoding error/i;
+const CODEC_REFUSAL = /unsupported configuration|decoding error|decoder failure/i;
 
 /**
  * The attempt to make after `error`, or null when another try would fail the same way.

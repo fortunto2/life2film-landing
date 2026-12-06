@@ -25,8 +25,10 @@ export const ui = {
     navPrivacy: 'Privacy',
     navSupport: 'Support',
 
-    heroTitle: 'Your camera roll,<br>cut into a film.',
-    heroLede: 'Hours of clips from a trip or a year of your kid. Life2Film keeps the moments that matter and cuts them into a film, right on your iPhone.',
+    // December 2026 experiment (feedback loop): the year as a film, while people look back on it. Read 20 Dec:
+    // app_store_opened / page_viewed on / (11% over 14 d to 6 Dec). Was: 'Your camera roll,<br>cut into a film.'
+    heroTitle: 'Your 2026,<br>cut into a film.',
+    heroLede: 'A whole year of clips you never watched again. Life2Film keeps the moments that matter and cuts your year into a film to music, right on your iPhone.',
     ctaPrimary: 'Download on the App Store',
 
     heroProof: 'Free, no account · first version 2014, over a million installs',
@@ -454,8 +456,8 @@ export const ui = {
     navPrivacy: 'Приватность',
     navSupport: 'Поддержка',
 
-    heroTitle: 'Ваша галерея —<br>смонтированный фильм.',
-    heroLede: 'Часы роликов из поездки или за год жизни ребёнка. Life2Film оставляет главное и монтирует из этого фильм прямо на iPhone.',
+    heroTitle: 'Ваш 2026 —<br>смонтированный фильм.',
+    heroLede: 'Целый год роликов, которые вы так и не пересмотрели. Life2Film оставляет главное и монтирует ваш год в фильм под музыку прямо на iPhone.',
     ctaPrimary: 'Загрузить в App Store',
 
     heroProof: 'Бесплатно, без регистрации · первая версия в 2014, больше миллиона установок',
