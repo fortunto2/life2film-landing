@@ -50,6 +50,7 @@ rules in `docs/tool-films-factory.md`.
   only, a Claude Design canvas (system "SuperDuperAI") before a visible change. The brand is the kit's
   `design/brands/life2film.css`: change it there, never here. `npm run gate` is the design gate; the build and `.solo-verify` (the Stop gate, every
   turn) run it.
+  design-canvas: https://claude.ai/artifact/NrXab2LZBrGpFZLphApXhA (this site's pages in Claude Design; a new page is an artboard there first)
 
 - `superduper-tools` (`~/startups/shared/superduper-tools`): registry, `mountTool`, dropzone, copy,
   SEO helpers. Its README is the spec.
