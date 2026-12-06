@@ -1,0 +1,309 @@
+<Rive version="1" kind="fragment">
+  <Artboard defaultStateMachineId="0:3" viewModelId="0:100" viewModelInstanceId="0:101" styleId="0:5" width="400" height="400" name="Sting" id="0:2">
+    <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+    <StateMachine name="Main" id="0:3">
+      <StateMachineLayer name="Motion" id="0:4">
+        <AnyState x="320" y="-120"/>
+        <ExitState x="480" y="-120"/>
+        <EntryState x="0" y="0">
+          <StateTransition stateToId="0:7">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:100-0:102" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:6"/>
+        </EntryState>
+        <AnimationState x="160" y="0" animationId="0:20" id="0:6">
+          <StateTransition stateToId="0:7">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:100-0:102" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:8">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyTrigger>
+                  <DataBindContext sourcePathIds="0:100-0:103" propertyKey="686"/>
+                </BindablePropertyTrigger>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueTriggerComparator/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="320" y="0" animationId="0:21" id="0:7">
+          <StateTransition stateToId="0:6">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyTrigger>
+                  <DataBindContext sourcePathIds="0:100-0:103" propertyKey="686"/>
+                </BindablePropertyTrigger>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueTriggerComparator/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:100-0:102" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="160" y="160" animationId="0:22" id="0:8">
+          <StateTransition stateToId="0:6" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+        </AnimationState>
+      </StateMachineLayer>
+    </StateMachine>
+
+    <Shape x="200.0" y="200.0" name="Inner ring" id="0:30">
+      <Ellipse width="231.20" height="231.20" originX="0.5" originY="0.5" name="Path"/>
+      <Stroke thickness="27.71" cap="round" join="round" name="Stroke">
+        <LinearGradient startX="198.39" startY="-198.05" endX="-183.94" endY="184.28" name="Gradient">
+          <GradientStop colorValue="FF00F0E0" position="0.0"/>
+          <GradientStop colorValue="FF00F0E0" position="0.0794"/>
+          <GradientStop colorValue="FF00B9FF" position="0.1703"/>
+          <GradientStop colorValue="FF00B9FF" position="0.2091"/>
+          <GradientStop colorValue="FF007AFF" position="0.3089"/>
+          <GradientStop colorValue="FF007AFF" position="0.3515"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.5969"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.6454"/>
+          <GradientStop colorValue="FFFFB700" position="0.8732"/>
+          <GradientStop colorValue="FFFEFF00" position="1.0"/>
+        </LinearGradient>
+        <TrimPath start="0" end="1" offset="0" modeValue="1" name="Trim" id="0:31"/>
+      </Stroke>
+    </Shape>
+    <Shape x="200.0" y="200.0" name="Arc 1" id="0:40">
+      <Ellipse width="340.00" height="340.00" originX="0.5" originY="0.5" name="Path"/>
+      <Stroke thickness="27.71" cap="round" join="round" name="Stroke">
+        <LinearGradient startX="198.39" startY="-198.05" endX="-183.94" endY="184.28" name="Gradient">
+          <GradientStop colorValue="FF00F0E0" position="0.0"/>
+          <GradientStop colorValue="FF00F0E0" position="0.0794"/>
+          <GradientStop colorValue="FF00B9FF" position="0.1703"/>
+          <GradientStop colorValue="FF00B9FF" position="0.2091"/>
+          <GradientStop colorValue="FF007AFF" position="0.3089"/>
+          <GradientStop colorValue="FF007AFF" position="0.3515"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.5969"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.6454"/>
+          <GradientStop colorValue="FFFFB700" position="0.8732"/>
+          <GradientStop colorValue="FFFEFF00" position="1.0"/>
+        </LinearGradient>
+        <TrimPath start="0.02306" end="0.29694" offset="0" modeValue="1" name="Trim" id="0:41"/>
+      </Stroke>
+    </Shape>
+    <Shape x="200.0" y="200.0" name="Arc 2" id="0:42">
+      <Ellipse width="340.00" height="340.00" originX="0.5" originY="0.5" name="Path"/>
+      <Stroke thickness="27.71" cap="round" join="round" name="Stroke">
+        <LinearGradient startX="198.39" startY="-198.05" endX="-183.94" endY="184.28" name="Gradient">
+          <GradientStop colorValue="FF00F0E0" position="0.0"/>
+          <GradientStop colorValue="FF00F0E0" position="0.0794"/>
+          <GradientStop colorValue="FF00B9FF" position="0.1703"/>
+          <GradientStop colorValue="FF00B9FF" position="0.2091"/>
+          <GradientStop colorValue="FF007AFF" position="0.3089"/>
+          <GradientStop colorValue="FF007AFF" position="0.3515"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.5969"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.6454"/>
+          <GradientStop colorValue="FFFFB700" position="0.8732"/>
+          <GradientStop colorValue="FFFEFF00" position="1.0"/>
+        </LinearGradient>
+        <TrimPath start="0.34167" end="0.65778" offset="0" modeValue="1" name="Trim" id="0:43"/>
+      </Stroke>
+    </Shape>
+    <Shape x="200.0" y="200.0" name="Arc 3" id="0:44">
+      <Ellipse width="340.00" height="340.00" originX="0.5" originY="0.5" name="Path"/>
+      <Stroke thickness="27.71" cap="round" join="round" name="Stroke">
+        <LinearGradient startX="198.39" startY="-198.05" endX="-183.94" endY="184.28" name="Gradient">
+          <GradientStop colorValue="FF00F0E0" position="0.0"/>
+          <GradientStop colorValue="FF00F0E0" position="0.0794"/>
+          <GradientStop colorValue="FF00B9FF" position="0.1703"/>
+          <GradientStop colorValue="FF00B9FF" position="0.2091"/>
+          <GradientStop colorValue="FF007AFF" position="0.3089"/>
+          <GradientStop colorValue="FF007AFF" position="0.3515"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.5969"/>
+          <GradientStop colorValue="FFFF4DAA" position="0.6454"/>
+          <GradientStop colorValue="FFFFB700" position="0.8732"/>
+          <GradientStop colorValue="FFFEFF00" position="1.0"/>
+        </LinearGradient>
+        <TrimPath start="0.70417" end="0.97778" offset="0" modeValue="1" name="Trim" id="0:45"/>
+      </Stroke>
+    </Shape>
+    <Shape x="211.90" y="200.0" rotation="1.570796" name="Play" id="0:50">
+      <Triangle width="97.07" height="86.53" originX="0.5" originY="0.5" name="Path"/>
+      <Fill name="Fill">
+        <LinearGradient startX="48.5" startY="-48.5" endX="-48.5" endY="48.5" name="Gradient">
+          <GradientStop colorValue="FF00F2E0" position="0.0"/>
+          <GradientStop colorValue="FF017AFF" position="0.1"/>
+          <GradientStop colorValue="FFFA3FA5" position="0.5"/>
+          <GradientStop colorValue="FFFFA61D" position="0.9"/>
+          <GradientStop colorValue="FFFEFF00" position="1.0"/>
+        </LinearGradient>
+      </Fill>
+    </Shape>
+
+    <LinearAnimation fps="60" duration="96" name="Sting" id="0:20">
+      <KeyedObject objectId="0:31">
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="30" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:30">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="3" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:41">
+        <KeyedProperty property="offset">
+          <KeyFrameDouble value="0.88889" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.88889" frame="15" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="46" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0.02306" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.02306" frame="15" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="0.29694" frame="46" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:40">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="15" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="19" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:43">
+        <KeyedProperty property="offset">
+          <KeyFrameDouble value="0.88889" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.88889" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="53" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0.34167" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.34167" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="0.65778" frame="53" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:42">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="26" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:45">
+        <KeyedProperty property="offset">
+          <KeyFrameDouble value="0.88889" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.88889" frame="29" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="60" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0.70417" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.70417" frame="29" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="0.97778" frame="60" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:44">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="29" interpolationType="cubic"><CubicEaseInterpolator x1="0.0" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="33" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:50">
+        <KeyedProperty property="scaleX">
+          <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1.15" frame="69" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="78" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="scaleY">
+          <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1.15" frame="69" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0.0" x2="0.58" y2="1.0"/></KeyFrameDouble>
+          <KeyFrameDouble value="1" frame="78" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation fps="60" duration="1" name="Still" id="0:21">
+      <KeyedObject objectId="0:31">
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:30">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:41">
+        <KeyedProperty property="offset">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0.29694" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:40">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:43">
+        <KeyedProperty property="offset">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0.65778" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:42">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:45">
+        <KeyedProperty property="offset">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="end">
+          <KeyFrameDouble value="0.97778" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:44">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:50">
+        <KeyedProperty property="scaleX">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+        <KeyedProperty property="scaleY">
+          <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation fps="60" duration="1" name="Restart" id="0:22"/>
+  </Artboard>
+
+  <ViewModel defaultInstanceId="0:101" name="Sting" id="0:100">
+    <ViewModelPropertyBoolean name="still" id="0:102"/>
+    <ViewModelPropertyTrigger name="replay" id="0:103"/>
+    <ViewModelInstance exports="true" name="Default" id="0:101">
+      <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:102"/>
+      <ViewModelInstanceTrigger viewModelPropertyId="0:103"/>
+    </ViewModelInstance>
+  </ViewModel>
+</Rive>
