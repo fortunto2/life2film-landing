@@ -1,0 +1,810 @@
+{
+ "_trust": [
+  "Gratis",
+  "Privat",
+  "Jalan di komputer Anda",
+  "Tanpa unggah",
+  "Bisa lewat agen AI Anda"
+ ],
+ "add-border-to-video": {
+  "problem.text": "Video Anda terpotong?",
+  "problem.line": "Instagram terus memotong video Anda?",
+  "hook.text": "Gambar utuh, bentuk apa pun",
+  "hook.line": "Gambar utuh, bentuk apa pun. Gratis, langsung di browser.",
+  "hook.tag": "Tambah Bingkai ke Video · gratis, online",
+  "hook.show.labels": [
+   "Lebar",
+   "Utuh, dengan bingkai"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Tambah bingkai",
+  "steps.1.line": "Pilih warna, dan bingkai menjaga gambar tetap utuh."
+ },
+ "add-logo-to-video": {
+  "problem.text": "Logo, satu per satu?",
+  "problem.line": "Memasang logo di setiap video secara manual?",
+  "problem.scene.label": "Logo manual, lagi",
+  "hook.text": "Logo Anda, di pojok",
+  "hook.line": "Logo Anda, di pojok. Gratis, langsung di browser.",
+  "hook.tag": "Tambah Logo ke Video · gratis, online",
+  "hook.show.labels": [
+   "Sebelum",
+   "Sesudah"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Taruh logo",
+  "steps.1.line": "Masukkan logo, pilih pojok dan ukurannya."
+ },
+ "add-music-to-video": {
+  "problem.text": "Video bisu, tanpa editor?",
+  "problem.line": "Butuh lagu di video, tapi tak punya editor?",
+  "problem.scene.label": "Tanpa musik",
+  "hook.text": "Musik di bawah video Anda",
+  "hook.unit": "lagu",
+  "hook.line": "Musik di bawah video Anda. Gratis, langsung di browser.",
+  "hook.tag": "Tambah Musik ke Video · gratis, online",
+  "hook.show.labels": [
+   "Sebelum",
+   "Sesudah"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Tambah lagu",
+  "steps.1.line": "Masukkan lagu. Dipotong dan di-fade out otomatis."
+ },
+ "add-text-to-video": {
+  "problem.text": "Tak ada yang pakai suara?",
+  "problem.line": "Kebanyakan orang menonton tanpa suara.",
+  "hook.text": "Teks yang terbaca di mana saja",
+  "hook.line": "Teks yang terbaca di mana saja. Gratis, langsung di browser.",
+  "hook.tag": "Tambah Teks ke Video · gratis, online",
+  "hook.show.labels": [
+   "Sebelum",
+   "Sesudah"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Ketik teks",
+  "steps.1.line": "Ketik, pilih atas atau bawah, dan tetap terbaca."
+ },
+ "audio-converter": {
+  "problem.text": "Format audio salah lagi?",
+  "problem.line": "Aplikasinya minta MP3, Anda punya M4A?",
+  "problem.scene.label": "Aplikasi minta MP3",
+  "hook.text": "Audio apa pun, format apa pun",
+  "hook.line": "Audio apa pun, format apa pun. Gratis, langsung di browser.",
+  "hook.tag": "Konverter Audio · gratis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih format",
+  "steps.1.line": "Pilih MP3, WAV atau OGG dan bitrate-nya."
+ },
+ "audio-cutter": {
+  "problem.text": "Butuh sepuluh detik lagu?",
+  "problem.line": "Anda hanya butuh sepuluh detik dari lagu itu?",
+  "problem.scene.label": "Butuh sepuluh detik",
+  "hook.text": "Hanya bagian yang Anda perlukan",
+  "hook.line": "Hanya bagian yang Anda perlukan. Gratis, langsung di browser.",
+  "hook.tag": "Potong Audio · gratis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 704 KB"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Potong bagiannya",
+  "steps.1.line": "Pilih awal dan panjangnya, dengan fade halus."
+ },
+ "audio-joiner": {
+  "problem.text": "Tiga rekaman, satu file?",
+  "problem.line": "Tiga rekaman yang seharusnya jadi satu file?",
+  "problem.scene.label": "3 rekaman",
+  "hook.text": "Digabung sesuai urutan Anda",
+  "hook.unit": "file",
+  "hook.line": "Digabung sesuai urutan Anda. Gratis, langsung di browser.",
+  "hook.tag": "Gabung Audio · gratis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.6 MB"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Gabungkan",
+  "steps.1.line": "Atur urutan, tambah crossfade, simpan satu file."
+ },
+ "audio-to-video": {
+  "problem.text": "YouTube tak terima MP3?",
+  "problem.line": "YouTube tidak menerima MP3 begitu saja.",
+  "problem.scene.label": "Hanya video",
+  "hook.text": "Suara Anda, jadi video",
+  "hook.line": "Suara Anda, jadi video. Gratis, langsung di browser.",
+  "hook.tag": "Audio ke Video · gratis, online",
+  "hook.show.labels": [
+   "",
+   "Suara Anda, jadi video"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Buat videonya",
+  "steps.1.line": "Suara Anda, sampul, dan bar yang bergerak mengikutinya."
+ },
+ "auto-subtitles": {
+  "problem.text": "Ngetik subtitle manual?",
+  "problem.line": "Masih mengetik subtitle manual?",
+  "problem.scene.label": "Mengetik tiap kata",
+  "hook.text": "Subtitle dari ucapan",
+  "hook.line": "Subtitle dari ucapan. Gratis, langsung di browser.",
+  "hook.tag": "Subtitle Otomatis · gratis, online",
+  "hook.show.labels": [
+   "",
+   "Subtitle"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Ia mendengarkan",
+  "steps.1.line": "Whisper menulis setiap kata, langsung di browser."
+ },
+ "blur-background-video": {
+  "problem.text": "Video lebar, feed vertikal?",
+  "problem.line": "Video horizontal di feed vertikal?",
+  "hook.text": "Vertikal, tanpa terpotong",
+  "hook.line": "Vertikal, tanpa terpotong. Gratis, langsung di browser.",
+  "hook.tag": "Video Vertikal dengan Latar Blur · gratis, online",
+  "hook.show.labels": [
+   "Lebar",
+   "Vertikal, latar blur"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Isi dengan blur",
+  "steps.1.line": "Salinan blur mengisi frame, tak ada yang terpotong."
+ },
+ "boomerang-video": {
+  "problem.text": "Klip membosankan?",
+  "problem.line": "Klip yang selesai dalam sedetik?",
+  "problem.scene.label": "Selesai sedetik",
+  "hook.text": "Maju, mundur, lagi",
+  "hook.line": "Maju, mundur, lagi. Gratis, langsung di browser.",
+  "hook.tag": "Buat Boomerang · gratis, online",
+  "hook.show.labels": [
+   "Klip",
+   "Boomerang"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Buat loop-nya",
+  "steps.1.line": "Maju, mundur, lagi, dengan satu klik."
+ },
+ "burn-subtitles": {
+  "problem.text": "Subtitle hilang saat unggah?",
+  "problem.line": "Subtitle Anda hilang setelah diunggah?",
+  "problem.scene.label": "Subtitle hilang",
+  "hook.text": "Teks menempel di video",
+  "hook.line": "Teks menempel di video. Gratis, langsung di browser.",
+  "hook.tag": "Tambah Subtitle ke Video · gratis, online",
+  "hook.show.labels": [
+   "Sebelum",
+   "Sesudah"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Tanamkan",
+  "steps.1.line": "Masukkan video dan file subtitle."
+ },
+ "change-key": {
+  "problem.text": "Lagu terlalu tinggi?",
+  "problem.line": "Lagunya terlalu tinggi untuk dinyanyikan?",
+  "problem.scene.label": "Terlalu tinggi",
+  "hook.text": "Tempo sama, nada baru",
+  "hook.line": "Tempo sama, nada baru. Gratis, langsung di browser.",
+  "hook.tag": "Ubah Nada Dasar Lagu · gratis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Geser nadanya",
+  "steps.1.line": "Naik atau turun, tempo tetap."
+ },
+ "crop-video": {
+  "problem.text": "Video lebar untuk Reels?",
+  "problem.line": "Video lebar Anda tampak kecil di Reels?",
+  "hook.text": "Dipotong untuk feed",
+  "hook.line": "Dipotong untuk feed. Gratis, langsung di browser.",
+  "hook.tag": "Crop Video · gratis, online",
+  "hook.show.labels": [
+   "Lebar",
+   "Dipotong"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih framenya",
+  "steps.1.line": "Geser frame ke bagian yang penting."
+ },
+ "cut-part-of-video": {
+  "problem.text": "Satu momen merusak?",
+  "problem.line": "Satu momen buruk di tengah merusak videonya?",
+  "problem.scene.label": "Satu momen buruk",
+  "hook.text": "Hilang, sisanya menyambung",
+  "hook.line": "Hilang, sisanya menyambung. Gratis, langsung di browser.",
+  "hook.tag": "Hapus Bagian dari Video · gratis, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:08.3 · −4.8 s"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Potong keluar",
+  "steps.1.line": "Tandai bagiannya, sisanya menyambung."
+ },
+ "fade-video": {
+  "problem.text": "Awal dan akhir mendadak?",
+  "problem.line": "Video Anda mulai dan berakhir terlalu mendadak?",
+  "hook.text": "Masuk dari hitam, keluar ke hitam",
+  "hook.line": "Masuk dari hitam, keluar ke hitam. Gratis, langsung di browser.",
+  "hook.tag": "Fade In, Fade Out Video · gratis, online",
+  "hook.show.labels": [
+   "Mendadak",
+   "Dengan fade"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Tambah fade",
+  "steps.1.line": "Gambar dan suara memudar bersama."
+ },
+ "key-finder": {
+  "problem.text": "Lagu ini nadanya apa?",
+  "problem.line": "Mau mixing dua lagu, tapi nadanya apa?",
+  "problem.scene.label": "Menebak dengan telinga",
+  "hook.text": "Nada dan kode Camelot",
+  "hook.line": "Nada dan kode Camelot. Gratis, langsung di browser.",
+  "hook.tag": "Kunci Nada Lagu · gratis, online",
+  "hook.show.labels": [
+   "",
+   "Nadanya ketemu"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Masukkan lagu",
+  "steps.1.line": "Ia mendengar nadanya dan memberi kode Camelot."
+ },
+ "loop-video": {
+  "problem.text": "Klip terlalu pendek?",
+  "problem.line": "Klip Anda terlalu pendek untuk postingan?",
+  "problem.scene.label": "Terlalu pendek",
+  "hook.text": "Di-loop, suara ikut",
+  "hook.line": "Di-loop, suara ikut. Gratis, langsung di browser.",
+  "hook.tag": "Loop Video · gratis, online",
+  "hook.show.labels": [
+   "0:03.8",
+   "0:11.4 · ×3"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Atur loop",
+  "steps.1.line": "Dua sampai sepuluh kali, dalam satu file."
+ },
+ "merge-videos": {
+  "problem.text": "Lima klip, satu video?",
+  "problem.line": "Lima klip yang seharusnya jadi satu video?",
+  "problem.scene.label": "5 klip",
+  "hook.text": "Digabung sesuai urutan Anda",
+  "hook.unit": "video",
+  "hook.line": "Digabung sesuai urutan Anda. Gratis, langsung di browser.",
+  "hook.tag": "Gabung Video · gratis, online",
+  "hook.show.labels": [
+   "3 klip",
+   "Satu film · 0:14.9"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan klip",
+  "steps.0.line": "Masukkan klip Anda. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Atur urutan",
+  "steps.1.line": "Seret sesuai urutan lalu gabungkan."
+ },
+ "normalize-audio": {
+  "problem.text": "Terlalu pelan, lalu terlalu keras?",
+  "problem.line": "Rekaman Anda terlalu pelan di satu bagian, terlalu keras di bagian lain?",
+  "hook.text": "Satu level volume yang rata",
+  "hook.unit": "LUFS",
+  "hook.line": "Satu level volume yang rata. Gratis, langsung di browser.",
+  "hook.tag": "Normalisasi Audio · gratis, online",
+  "hook.show.labels": [
+   "Terlalu pelan · -30 LUFS",
+   "-16 LUFS"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Ratakan",
+  "steps.1.line": "Ke level volume yang dipakai platform."
+ },
+ "photos-to-video": {
+  "problem.text": "Foto yang tak pernah dibuka?",
+  "problem.line": "Satu folder foto yang tak pernah dibuka orang?",
+  "problem.scene.label": "Foto tak pernah dibuka",
+  "hook.text": "Foto jadi film",
+  "hook.line": "Foto jadi film. Gratis, langsung di browser.",
+  "hook.tag": "Video dari Foto · gratis, online",
+  "hook.show.labels": [
+   "4 foto",
+   "Satu film · 0:12.0"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan foto",
+  "steps.0.line": "Masukkan foto Anda. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Tambah lagu",
+  "steps.1.line": "Zoom pelan di tiap foto, dipotong mengikuti lagu."
+ },
+ "remove-audio-from-video": {
+  "problem.text": "Bising latar yang memalukan?",
+  "problem.line": "Ada suara di latar yang tak mau Anda perdengarkan?",
+  "problem.scene.label": "Tak mau terdengar",
+  "hook.text": "Dibisukan, gambar utuh",
+  "hook.line": "Dibisukan, gambar utuh. Gratis, langsung di browser.",
+  "hook.tag": "Hapus Audio dari Video · gratis, online",
+  "hook.show.labels": [
+   "Dengan suara",
+   "Dibisukan"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Buang suaranya",
+  "steps.1.line": "Gambarnya disalin apa adanya."
+ },
+ "remove-background-noise": {
+  "problem.text": "Dengung kipas di tiap take?",
+  "problem.line": "Kipas berdengung di setiap take?",
+  "hook.text": "Suara bicara, tanpa dengung",
+  "hook.unit": "dB",
+  "hook.line": "Suara bicara, tanpa dengung. Gratis, langsung di browser.",
+  "hook.tag": "Hapus Bising Latar · gratis, online",
+  "hook.show.labels": [
+   "Dengan dengung",
+   "Bersih"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Bersihkan",
+  "steps.1.line": "Dengung, angin, dan bising ruangan hilang."
+ },
+ "remove-silence-from-video": {
+  "problem.text": "Jeda merusak video Anda?",
+  "problem.line": "Jeda panjang merusak video bicara Anda?",
+  "problem.scene.label": "Jeda di mana-mana",
+  "hook.text": "Setiap jeda, terpotong",
+  "hook.line": "Setiap jeda, terpotong. Gratis, langsung di browser.",
+  "hook.tag": "Hapus Jeda dari Video · gratis, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:09.1 · −4.0 s"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Potong jeda",
+  "steps.1.line": "Gambar dan suara dipotong bersama."
+ },
+ "remove-video-background": {
+  "problem.text": "Tak punya green screen?",
+  "problem.line": "Tak punya green screen di rumah?",
+  "problem.scene.label": "Tanpa green screen",
+  "hook.text": "Anda, di latar apa pun",
+  "hook.unit": "latar",
+  "hook.line": "Anda, di latar apa pun. Gratis, langsung di browser.",
+  "hook.tag": "Hapus Latar Video · gratis, online",
+  "hook.show.labels": [
+   "Sebelum",
+   "Sesudah"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih latar",
+  "steps.1.line": "Blur, warna, hijau atau gambar."
+ },
+ "resize-video": {
+  "problem.text": "File terlalu besar untuk dikirim?",
+  "problem.line": "File 4K terlalu besar untuk dikirim ke mana pun?",
+  "hook.text": "Lebih kecil, bentuk sama",
+  "hook.line": "Lebih kecil, bentuk sama. Gratis, langsung di browser.",
+  "hook.tag": "Ubah Ukuran Video · gratis, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1280×720 · 6.2 MB · −64%"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih ukuran",
+  "steps.1.line": "4K ke 1080p, 1080p ke 720p."
+ },
+ "reverse-video": {
+  "problem.text": "Mau diputar mundur?",
+  "problem.line": "Mau klip diputar mundur?",
+  "problem.scene.label": "Putar mundur?",
+  "hook.text": "Mundur, dengan satu klik",
+  "hook.line": "Mundur, dengan satu klik. Gratis, langsung di browser.",
+  "hook.tag": "Balik Video · gratis, online",
+  "hook.show.labels": [
+   "Klip",
+   "Dibalik"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Balik",
+  "steps.1.line": "Suaranya ikut dibalik, atau tidak."
+ },
+ "rotate-video": {
+  "problem.text": "Merekam miring?",
+  "problem.line": "Merekamnya miring?",
+  "hook.text": "Tegak, tanpa encode ulang",
+  "hook.line": "Tegak, tanpa encode ulang. Gratis, langsung di browser.",
+  "hook.tag": "Putar Video · gratis, online",
+  "hook.show.labels": [
+   "Miring",
+   "Tegak"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Putar",
+  "steps.1.line": "Putar atau cerminkan, tanpa encode ulang."
+ },
+ "sped-up-slowed-reverb": {
+  "problem.text": "Mau versi sped up?",
+  "problem.line": "Mau versi sped up dari lagu Anda?",
+  "problem.scene.label": "Berjam-jam di editor",
+  "hook.text": "Sped up, atau slowed dan reverb",
+  "hook.line": "Sped up, atau slowed dan reverb. Gratis, langsung di browser.",
+  "hook.tag": "Sped Up & Slowed + Reverb · gratis, online",
+  "hook.show.labels": [
+   "Asli",
+   "Sped up · 1.25×"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan lagu",
+  "steps.0.line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih kecepatan",
+  "steps.1.line": "Sped up, atau diperlambat dengan reverb."
+ },
+ "split-screen-video": {
+  "problem.text": "Dua video, satu frame?",
+  "problem.line": "Dua video yang seharusnya tampil berdampingan?",
+  "problem.scene.label": "2 video, 2 postingan",
+  "hook.text": "Berdampingan, sinkron",
+  "hook.unit": "video",
+  "hook.line": "Berdampingan, sinkron. Gratis, langsung di browser.",
+  "hook.tag": "Split Screen Video · gratis, online",
+  "hook.show.labels": [
+   "2 klip",
+   "Satu frame · 0:04.6"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan klip",
+  "steps.0.line": "Masukkan klip Anda. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih tata letak",
+  "steps.1.line": "Berdampingan atau atas-bawah."
+ },
+ "tiktok-captions": {
+  "problem.text": "Caption seperti kreator besar?",
+  "problem.line": "Mau caption tebal besar seperti para kreator?",
+  "hook.text": "Kata tebal, saat Anda bicara",
+  "hook.line": "Kata tebal, saat Anda bicara. Gratis, langsung di browser.",
+  "hook.tag": "Caption Gaya TikTok · gratis, online",
+  "hook.show.labels": [
+   "Sebelum",
+   "Sesudah"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Ia mendengarkan",
+  "steps.1.line": "Beberapa kata sekaligus, tepat di tengah."
+ },
+ "video-collage": {
+  "problem.text": "Empat klip, satu postingan?",
+  "problem.line": "Empat klip yang mau Anda jadikan satu postingan?",
+  "problem.scene.label": "4 klip, 4 postingan",
+  "hook.text": "Satu frame, empat klip",
+  "hook.unit": "klip",
+  "hook.line": "Satu frame, empat klip. Gratis, langsung di browser.",
+  "hook.tag": "Kolase Video · gratis, online",
+  "hook.show.labels": [
+   "4 klip",
+   "Satu frame · 0:03.8"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan klip",
+  "steps.0.line": "Masukkan klip Anda. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih grid",
+  "steps.1.line": "Dua sampai empat video, diputar bersamaan."
+ },
+ "video-compressor": {
+  "problem.text": "Terlalu besar untuk dikirim?",
+  "problem.line": "Video Anda terlalu besar untuk dikirim?",
+  "hook.text": "Lebih kecil, harganya terlihat",
+  "hook.line": "Lebih kecil, harganya terlihat. Gratis, langsung di browser.",
+  "hook.tag": "Kompres Video · gratis, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1920×1080 · 9.3 MB · −47%"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Kompres",
+  "steps.1.line": "Tanpa batas ukuran, karena tidak ada server."
+ },
+ "video-converter": {
+  "problem.text": "MOV tak bisa diputar?",
+  "problem.line": "File MOV yang tak bisa diputar di mana pun?",
+  "problem.scene.label": "Tak bisa diputar",
+  "hook.text": "Video apa pun, format apa pun",
+  "hook.line": "Video apa pun, format apa pun. Gratis, langsung di browser.",
+  "hook.tag": "Konverter Video · gratis, online",
+  "hook.show.labels": [
+   "MOV · 1.6 MB · tak bisa diputar",
+   "MP4 · 1.2 MB · bisa diputar di mana saja"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih format",
+  "steps.1.line": "MP4, WebM atau MOV, terserah."
+ },
+ "video-editor": {
+  "problem.text": "Editor terlalu berat?",
+  "problem.line": "Pasang editor berat untuk satu video cepat?",
+  "problem.scene.label": "Editor yang berat",
+  "hook.text": "Editor di browser Anda",
+  "hook.unit": "instalan",
+  "hook.line": "Editor di browser Anda. Gratis, langsung di browser.",
+  "hook.tag": "Editor Video Online · gratis, online",
+  "hook.show.labels": [
+   "",
+   "Klip Anda, di timeline"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan klip",
+  "steps.0.line": "Masukkan klip Anda. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Potong dan susun",
+  "steps.1.line": "Klip di timeline, musik, ekspor."
+ },
+ "video-filters": {
+  "problem.text": "Terlalu gelap untuk ditonton?",
+  "problem.line": "Videonya jadi terlalu gelap?",
+  "hook.text": "Lebih terang, lebih hangat",
+  "hook.line": "Lebih terang, lebih hangat, tampilan apa pun. Gratis, langsung di browser.",
+  "hook.tag": "Filter Video · gratis, online",
+  "hook.show.labels": [
+   "Asli",
+   "Dengan filter"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih filter",
+  "steps.1.line": "Dengan pratinjau langsung."
+ },
+ "video-info": {
+  "problem.text": "Isi file ini apa?",
+  "problem.line": "Kenapa file ini tak bisa diunggah?",
+  "problem.scene.label": "Unggah gagal",
+  "hook.text": "Setiap detail sebuah file",
+  "hook.unit": "fps",
+  "hook.line": "Setiap detail sebuah file. Gratis, langsung di browser.",
+  "hook.tag": "Info Video · gratis, online",
+  "hook.show.labels": [
+   "",
+   "Isi file ini"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Masukkan file",
+  "steps.1.line": "Codec, bitrate, frame rate, dalam sedetik."
+ },
+ "video-progress-bar": {
+  "problem.text": "Penonton pergi terlalu cepat?",
+  "problem.line": "Penonton meninggalkan video Anda terlalu cepat?",
+  "problem.scene.label": "Di-swipe",
+  "hook.text": "Bar yang membuat orang terus menonton",
+  "hook.line": "Bar yang membuat orang terus menonton. Gratis, langsung di browser.",
+  "hook.tag": "Progress Bar untuk Video · gratis, online",
+  "hook.show.labels": [
+   "",
+   "Progress bar"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Tambah bar",
+  "steps.1.line": "Terisi saat video berjalan."
+ },
+ "video-speed": {
+  "problem.text": "Terlalu lambat?",
+  "problem.line": "Videonya terasa lambat?",
+  "problem.scene.label": "Terasa lambat",
+  "hook.text": "Lebih cepat, atau lebih lambat",
+  "hook.line": "Lebih cepat, atau lebih lambat. Gratis, langsung di browser.",
+  "hook.tag": "Kecepatan Video · gratis, online",
+  "hook.show.labels": [
+   "Asli",
+   "4× lebih cepat"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih kecepatan",
+  "steps.1.line": "Dari seperempat sampai delapan kali."
+ },
+ "video-splitter": {
+  "problem.text": "Satu video panjang, banyak Shorts?",
+  "problem.line": "Satu video panjang, tapi Anda butuh Shorts?",
+  "problem.scene.label": "Satu video panjang",
+  "hook.text": "Dibagi di pergantian adegan",
+  "hook.unit": "adegan ditemukan",
+  "hook.line": "Dibagi di pergantian adegan. Gratis, langsung di browser.",
+  "hook.tag": "Bagi Video · gratis, online",
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Masukkan videonya",
+  "steps.1.line": "Ia membagi di tempat adegan berganti."
+ },
+ "video-to-frames": {
+  "problem.text": "Butuh gambar diam dari video?",
+  "problem.line": "Anda butuh satu gambar diam dari video?",
+  "problem.scene.label": "Butuh gambar diam",
+  "hook.text": "Setiap frame yang Anda mau",
+  "hook.line": "Setiap frame yang Anda mau. Gratis, langsung di browser.",
+  "hook.tag": "Video ke Frame · gratis, online",
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih rate",
+  "steps.1.line": "Satu per detik, atau sepuluh, semua dalam satu zip."
+ },
+ "video-to-gif": {
+  "problem.text": "Butuh jadi GIF?",
+  "problem.line": "Chat-nya hanya menerima GIF?",
+  "problem.scene.label": "Chat minta GIF",
+  "hook.text": "GIF dari klip apa pun",
+  "hook.line": "GIF dari klip apa pun. Gratis, langsung di browser.",
+  "hook.tag": "Video ke GIF · gratis, online",
+  "hook.show.labels": [
+   "MP4",
+   "GIF"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih momennya",
+  "steps.1.line": "Awal, panjang, frame rate, lebar."
+ },
+ "video-to-mp3": {
+  "problem.text": "Hanya suaranya?",
+  "problem.line": "Anda hanya mau suara dari video itu?",
+  "problem.scene.label": "Hanya suaranya",
+  "hook.text": "Suaranya, jadi MP3",
+  "hook.line": "Suaranya, jadi MP3. Gratis, langsung di browser.",
+  "hook.tag": "Video ke MP3 · gratis, online",
+  "hook.show.labels": [
+   "MP4 · 1.6 MB",
+   "MP3 · 91 KB"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Pilih format",
+  "steps.1.line": "MP3, WAV atau OGG."
+ },
+ "video-trimmer": {
+  "problem.text": "Terlalu panjang?",
+  "problem.line": "Videonya terlalu panjang?",
+  "problem.scene.label": "Terlalu panjang",
+  "hook.text": "Hanya bagian yang Anda mau",
+  "hook.line": "Hanya bagian yang Anda mau. Gratis, langsung di browser.",
+  "hook.tag": "Potong Video · gratis, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:03.2 · −9.9 s"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Geser pegangannya",
+  "steps.1.line": "Pratinjau, simpan, suara tetap sinkron."
+ },
+ "video-volume-booster": {
+  "problem.text": "Tak terdengar apa-apa?",
+  "problem.line": "Videonya terlalu pelan untuk didengar?",
+  "hook.text": "Lebih keras, tanpa pecah",
+  "hook.unit": "dB",
+  "hook.line": "Lebih keras, tanpa pecah. Gratis, langsung di browser.",
+  "hook.tag": "Perbesar Volume Video · gratis, online",
+  "hook.show.labels": [
+   "Terlalu pelan",
+   "Lebih keras"
+  ],
+  "end.text": "Gratis · privat · tanpa unggah",
+  "end.line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "steps.0.text": "Masukkan video",
+  "steps.0.line": "Masukkan video. Tidak keluar dari komputer Anda.",
+  "steps.1.text": "Keraskan",
+  "steps.1.line": "Lebih keras tanpa pecah, gambar utuh."
+ }
+}

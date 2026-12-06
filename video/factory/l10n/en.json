@@ -1,0 +1,810 @@
+{
+ "_trust": [
+  "Free",
+  "Private",
+  "Runs on your computer",
+  "Nothing uploaded",
+  "Works with your AI agent"
+ ],
+ "add-border-to-video": {
+  "problem.text": "Your video gets cropped?",
+  "problem.line": "Instagram keeps cropping your video?",
+  "hook.text": "Whole picture, any shape",
+  "hook.line": "Whole picture, any shape. Free, right in your browser.",
+  "hook.tag": "Add Border to Video · free, online",
+  "hook.show.labels": [
+   "Wide",
+   "Whole, with a border"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Add a border",
+  "steps.1.line": "Pick a colour and the frame keeps the whole picture."
+ },
+ "add-logo-to-video": {
+  "problem.text": "Your logo, by hand?",
+  "problem.line": "Adding your logo to every video by hand?",
+  "problem.scene.label": "Your logo, by hand, again",
+  "hook.text": "Your logo, in a corner",
+  "hook.line": "Your logo, in a corner. Free, right in your browser.",
+  "hook.tag": "Add Logo to Video · free, online",
+  "hook.show.labels": [
+   "Before",
+   "After"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Place your logo",
+  "steps.1.line": "Drop the logo, pick the corner and the size."
+ },
+ "add-music-to-video": {
+  "problem.text": "Silent video, no editor?",
+  "problem.line": "Need a song under a video, but no editor?",
+  "problem.scene.label": "No music",
+  "hook.text": "Music under your video",
+  "hook.unit": "song",
+  "hook.line": "Music under your video. Free, right in your browser.",
+  "hook.tag": "Add Music to Video · free, online",
+  "hook.show.labels": [
+   "Before",
+   "After"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Add the song",
+  "steps.1.line": "Drop a song. It is trimmed and faded out for you."
+ },
+ "add-text-to-video": {
+  "problem.text": "Nobody watches with sound?",
+  "problem.line": "Most people watch with the sound off.",
+  "hook.text": "A caption, readable anywhere",
+  "hook.line": "A caption, readable anywhere. Free, right in your browser.",
+  "hook.tag": "Add Text to Video · free, online",
+  "hook.show.labels": [
+   "Before",
+   "After"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Type your caption",
+  "steps.1.line": "Type it, pick top or bottom, and it stays readable."
+ },
+ "audio-converter": {
+  "problem.text": "Wrong audio format again?",
+  "problem.line": "The app wants MP3 and you have M4A?",
+  "problem.scene.label": "The app wants MP3",
+  "hook.text": "Any audio, any format",
+  "hook.line": "Any audio, any format. Free, right in your browser.",
+  "hook.tag": "Audio Converter · free, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Pick the format",
+  "steps.1.line": "Pick MP3, WAV or OGG and the bitrate."
+ },
+ "audio-cutter": {
+  "problem.text": "Need ten seconds of a song?",
+  "problem.line": "You only need ten seconds of that song?",
+  "problem.scene.label": "You need ten seconds",
+  "hook.text": "Just the part you need",
+  "hook.line": "Just the part you need. Free, right in your browser.",
+  "hook.tag": "Audio Cutter · free, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 704 KB"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Cut the piece",
+  "steps.1.line": "Pick the start and the length, with a soft fade."
+ },
+ "audio-joiner": {
+  "problem.text": "Three recordings, one file?",
+  "problem.line": "Three recordings that should be one file?",
+  "problem.scene.label": "3 recordings",
+  "hook.text": "Joined, in your order",
+  "hook.unit": "file",
+  "hook.line": "Joined, in your order. Free, right in your browser.",
+  "hook.tag": "Audio Joiner · free, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.6 MB"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Join them",
+  "steps.1.line": "Set the order, add a crossfade, save one file."
+ },
+ "audio-to-video": {
+  "problem.text": "YouTube won't take MP3?",
+  "problem.line": "YouTube won't take an MP3 on its own.",
+  "problem.scene.label": "Video only",
+  "hook.text": "Your sound, as a video",
+  "hook.line": "Your sound, as a video. Free, right in your browser.",
+  "hook.tag": "Audio to Video · free, online",
+  "hook.show.labels": [
+   "",
+   "Your sound, as a video"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Make the video",
+  "steps.1.line": "Your sound, a cover and bars that move with it."
+ },
+ "auto-subtitles": {
+  "problem.text": "Typing subtitles by hand?",
+  "problem.line": "Still typing subtitles by hand?",
+  "problem.scene.label": "Typing every word",
+  "hook.text": "Subtitles from speech",
+  "hook.line": "Subtitles from speech. Free, right in your browser.",
+  "hook.tag": "Auto Subtitles · free, online",
+  "hook.show.labels": [
+   "",
+   "Subtitles"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "It listens",
+  "steps.1.line": "Whisper writes every word, right in your browser."
+ },
+ "blur-background-video": {
+  "problem.text": "Horizontal video, vertical feed?",
+  "problem.line": "A horizontal video in a vertical feed?",
+  "hook.text": "Vertical, nothing cut",
+  "hook.line": "Vertical, nothing cut. Free, right in your browser.",
+  "hook.tag": "Blurred Background Video · free, online",
+  "hook.show.labels": [
+   "Wide",
+   "Vertical, blurred fill"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Fill with blur",
+  "steps.1.line": "The blurred copy fills the frame, nothing is cut off."
+ },
+ "boomerang-video": {
+  "problem.text": "Boring clip?",
+  "problem.line": "A clip that is over in a second?",
+  "problem.scene.label": "Over in a second",
+  "hook.text": "Forward, back, again",
+  "hook.line": "Forward, back, again. Free, right in your browser.",
+  "hook.tag": "Boomerang Video Maker · free, online",
+  "hook.show.labels": [
+   "Clip",
+   "Boomerang"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Make the loop",
+  "steps.1.line": "Forward, backward, again, in one click."
+ },
+ "burn-subtitles": {
+  "problem.text": "Subtitles vanish on upload?",
+  "problem.line": "Your subtitles disappear once you upload?",
+  "problem.scene.label": "Subtitles gone",
+  "hook.text": "Captions burned in",
+  "hook.line": "Captions burned in. Free, right in your browser.",
+  "hook.tag": "Add Subtitles to Video · free, online",
+  "hook.show.labels": [
+   "Before",
+   "After"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Burn them in",
+  "steps.1.line": "Drop the video and the subtitle file."
+ },
+ "change-key": {
+  "problem.text": "Song too high to sing?",
+  "problem.line": "The song is too high to sing along?",
+  "problem.scene.label": "Too high to sing",
+  "hook.text": "Same tempo, new key",
+  "hook.line": "Same tempo, new key. Free, right in your browser.",
+  "hook.tag": "Change Key of a Song · free, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Shift the key",
+  "steps.1.line": "Move it up or down, the tempo stays."
+ },
+ "crop-video": {
+  "problem.text": "Landscape video for Reels?",
+  "problem.line": "Your landscape video looks tiny in Reels?",
+  "hook.text": "Cropped for the feed",
+  "hook.line": "Cropped for the feed. Free, right in your browser.",
+  "hook.tag": "Crop Video · free, online",
+  "hook.show.labels": [
+   "Wide",
+   "Cropped"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the frame",
+  "steps.1.line": "Drag the frame to what matters."
+ },
+ "cut-part-of-video": {
+  "problem.text": "One bad moment ruins it?",
+  "problem.line": "One bad moment in the middle ruins the video?",
+  "problem.scene.label": "One bad moment",
+  "hook.text": "Gone, the rest joins up",
+  "hook.line": "Gone, the rest joins up. Free, right in your browser.",
+  "hook.tag": "Remove Part of a Video · free, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:08.3 · −4.8 s"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Cut it out",
+  "steps.1.line": "Mark the part, and the rest joins up."
+ },
+ "fade-video": {
+  "problem.text": "Abrupt start, abrupt end?",
+  "problem.line": "Your video starts and ends too abruptly?",
+  "hook.text": "In from black, out to black",
+  "hook.line": "In from black, out to black. Free, right in your browser.",
+  "hook.tag": "Fade In / Fade Out Video · free, online",
+  "hook.show.labels": [
+   "Abrupt",
+   "Faded"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Add the fades",
+  "steps.1.line": "Picture and sound fade together."
+ },
+ "key-finder": {
+  "problem.text": "Which key is this song?",
+  "problem.line": "Mixing two songs, but which key are they in?",
+  "problem.scene.label": "Guessing by ear",
+  "hook.text": "Key and Camelot code",
+  "hook.line": "Key and Camelot code. Free, right in your browser.",
+  "hook.tag": "Song Key Finder · free, online",
+  "hook.show.labels": [
+   "",
+   "The key, found"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Drop the song",
+  "steps.1.line": "It hears the key and gives the Camelot code."
+ },
+ "loop-video": {
+  "problem.text": "Clip too short?",
+  "problem.line": "Your clip is too short for the post?",
+  "problem.scene.label": "Too short",
+  "hook.text": "Looped, sound included",
+  "hook.line": "Looped, sound included. Free, right in your browser.",
+  "hook.tag": "Loop Video · free, online",
+  "hook.show.labels": [
+   "0:03.8",
+   "0:11.4 · ×3"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Set the loops",
+  "steps.1.line": "Two to ten times, in one file."
+ },
+ "merge-videos": {
+  "problem.text": "Five clips, one video?",
+  "problem.line": "Five clips that should be one video?",
+  "problem.scene.label": "5 clips",
+  "hook.text": "Joined, in your order",
+  "hook.unit": "video",
+  "hook.line": "Joined, in your order. Free, right in your browser.",
+  "hook.tag": "Merge Videos · free, online",
+  "hook.show.labels": [
+   "3 clips",
+   "One film · 0:14.9"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop your clips",
+  "steps.0.line": "Drop your clips in. It never leaves your computer.",
+  "steps.1.text": "Set the order",
+  "steps.1.line": "Drag them in order and join."
+ },
+ "normalize-audio": {
+  "problem.text": "Too quiet, then too loud?",
+  "problem.line": "Your recording is too quiet in one place, too loud in another?",
+  "hook.text": "One even loudness",
+  "hook.unit": "LUFS",
+  "hook.line": "One even loudness. Free, right in your browser.",
+  "hook.tag": "Normalize Audio · free, online",
+  "hook.show.labels": [
+   "Too quiet · -30 LUFS",
+   "-16 LUFS"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Level it",
+  "steps.1.line": "To the loudness the platforms use."
+ },
+ "photos-to-video": {
+  "problem.text": "Photos nobody scrolls through?",
+  "problem.line": "A folder of photos nobody scrolls through?",
+  "problem.scene.label": "Photos nobody opens",
+  "hook.text": "Photos to a film",
+  "hook.line": "Photos to a film. Free, right in your browser.",
+  "hook.tag": "Photos to Video · free, online",
+  "hook.show.labels": [
+   "4 photos",
+   "One film · 0:12.0"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop your photos",
+  "steps.0.line": "Drop your photos in. It never leaves your computer.",
+  "steps.1.text": "Add a song",
+  "steps.1.line": "A slow zoom on every photo, cut to your song."
+ },
+ "remove-audio-from-video": {
+  "problem.text": "Embarrassing background noise?",
+  "problem.line": "Something in the background you don't want heard?",
+  "problem.scene.label": "Don't want that heard",
+  "hook.text": "Muted, picture untouched",
+  "hook.line": "Muted, picture untouched. Free, right in your browser.",
+  "hook.tag": "Remove Audio · free, online",
+  "hook.show.labels": [
+   "With sound",
+   "Muted"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Drop the sound",
+  "steps.1.line": "The picture is copied as it is."
+ },
+ "remove-background-noise": {
+  "problem.text": "Fan hum in every take?",
+  "problem.line": "A fan humming under every take?",
+  "hook.text": "Speech, without the hum",
+  "hook.unit": "dB",
+  "hook.line": "Speech, without the hum. Free, right in your browser.",
+  "hook.tag": "Remove Background Noise · free, online",
+  "hook.show.labels": [
+   "With hum",
+   "Clean"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Clean it",
+  "steps.1.line": "Hum, wind and room noise, gone."
+ },
+ "remove-silence-from-video": {
+  "problem.text": "Pauses kill your video?",
+  "problem.line": "Long pauses killing your talking video?",
+  "problem.scene.label": "Pauses everywhere",
+  "hook.text": "Every pause, cut",
+  "hook.line": "Every pause, cut. Free, right in your browser.",
+  "hook.tag": "Remove Silence from Video · free, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:09.1 · −4.0 s"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Cut the silence",
+  "steps.1.line": "Picture and sound cut together."
+ },
+ "remove-video-background": {
+  "problem.text": "No green screen?",
+  "problem.line": "No green screen at home?",
+  "problem.scene.label": "No green screen",
+  "hook.text": "You, on any background",
+  "hook.unit": "background",
+  "hook.line": "You, on any background. Free, right in your browser.",
+  "hook.tag": "Remove Video Background · free, online",
+  "hook.show.labels": [
+   "Before",
+   "After"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick a background",
+  "steps.1.line": "Blur, a colour, green or a picture."
+ },
+ "resize-video": {
+  "problem.text": "File too big to send?",
+  "problem.line": "A 4K file too big to send anywhere?",
+  "hook.text": "Smaller, same shape",
+  "hook.line": "Smaller, same shape. Free, right in your browser.",
+  "hook.tag": "Resize Video · free, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1280×720 · 6.2 MB · −64%"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the size",
+  "steps.1.line": "4K to 1080p, 1080p to 720p."
+ },
+ "reverse-video": {
+  "problem.text": "Want it backwards?",
+  "problem.line": "Want a clip to play backwards?",
+  "problem.scene.label": "Play it backwards?",
+  "hook.text": "Backwards, in one click",
+  "hook.line": "Backwards, in one click. Free, right in your browser.",
+  "hook.tag": "Reverse Video · free, online",
+  "hook.show.labels": [
+   "Clip",
+   "Reversed"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Reverse it",
+  "steps.1.line": "With the sound reversed too, or not."
+ },
+ "rotate-video": {
+  "problem.text": "Filmed it sideways?",
+  "problem.line": "Filmed it sideways?",
+  "hook.text": "Upright, no re-encode",
+  "hook.line": "Upright, no re-encode. Free, right in your browser.",
+  "hook.tag": "Rotate Video · free, online",
+  "hook.show.labels": [
+   "Sideways",
+   "Upright"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Turn it",
+  "steps.1.line": "Rotate or mirror, nothing is re-encoded."
+ },
+ "sped-up-slowed-reverb": {
+  "problem.text": "Want the sped up version?",
+  "problem.line": "Want the sped up version of your song?",
+  "problem.scene.label": "Hours in an editor",
+  "hook.text": "Sped up, or slowed and reverb",
+  "hook.line": "Sped up, or slowed and reverb. Free, right in your browser.",
+  "hook.tag": "Sped Up & Slowed + Reverb · free, online",
+  "hook.show.labels": [
+   "Original",
+   "Sped up · 1.25×"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a song",
+  "steps.0.line": "Drop a song in. It never leaves your computer.",
+  "steps.1.text": "Pick the speed",
+  "steps.1.line": "Sped up, or slowed with reverb."
+ },
+ "split-screen-video": {
+  "problem.text": "Two videos, one frame?",
+  "problem.line": "Two videos that should play side by side?",
+  "problem.scene.label": "2 videos, 2 posts",
+  "hook.text": "Side by side, in sync",
+  "hook.unit": "videos",
+  "hook.line": "Side by side, in sync. Free, right in your browser.",
+  "hook.tag": "Split Screen Video · free, online",
+  "hook.show.labels": [
+   "2 clips",
+   "One frame · 0:04.6"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop your clips",
+  "steps.0.line": "Drop your clips in. It never leaves your computer.",
+  "steps.1.text": "Pick the layout",
+  "steps.1.line": "Side by side or one above the other."
+ },
+ "tiktok-captions": {
+  "problem.text": "Captions like the big creators?",
+  "problem.line": "Want the big bold captions the creators use?",
+  "hook.text": "Bold words, as you speak",
+  "hook.line": "Bold words, as you speak. Free, right in your browser.",
+  "hook.tag": "TikTok-style Captions · free, online",
+  "hook.show.labels": [
+   "Before",
+   "After"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "It listens",
+  "steps.1.line": "A few words at a time, right in the middle."
+ },
+ "video-collage": {
+  "problem.text": "Four clips, one post?",
+  "problem.line": "Four clips you want in one post?",
+  "problem.scene.label": "4 clips, 4 posts",
+  "hook.text": "One frame, four clips",
+  "hook.unit": "clips",
+  "hook.line": "One frame, four clips. Free, right in your browser.",
+  "hook.tag": "Video Collage Maker · free, online",
+  "hook.show.labels": [
+   "4 clips",
+   "One frame · 0:03.8"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop your clips",
+  "steps.0.line": "Drop your clips in. It never leaves your computer.",
+  "steps.1.text": "Pick the grid",
+  "steps.1.line": "Two to four videos, playing together."
+ },
+ "video-compressor": {
+  "problem.text": "Too big to send?",
+  "problem.line": "Your video is too big to send?",
+  "hook.text": "Smaller, and you see the cost",
+  "hook.line": "Smaller, and you see the cost. Free, right in your browser.",
+  "hook.tag": "Compress Video · free, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1920×1080 · 9.3 MB · −47%"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Compress it",
+  "steps.1.line": "No size limit, because there is no server."
+ },
+ "video-converter": {
+  "problem.text": "MOV won't play?",
+  "problem.line": "A MOV file that won't play anywhere?",
+  "problem.scene.label": "Won't play",
+  "hook.text": "Any video, any format",
+  "hook.line": "Any video, any format. Free, right in your browser.",
+  "hook.tag": "Convert Video · free, online",
+  "hook.show.labels": [
+   "MOV · 1.6 MB · won't play",
+   "MP4 · 1.2 MB · plays everywhere"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the format",
+  "steps.1.line": "MP4, WebM or MOV, either way."
+ },
+ "video-editor": {
+  "problem.text": "Editors are too heavy?",
+  "problem.line": "Installing a heavy editor for one quick video?",
+  "problem.scene.label": "A heavy editor",
+  "hook.text": "An editor in your browser",
+  "hook.unit": "installs",
+  "hook.line": "An editor in your browser. Free, right in your browser.",
+  "hook.tag": "Online Video Editor · free, online",
+  "hook.show.labels": [
+   "",
+   "Your clips, on a timeline"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop your clips",
+  "steps.0.line": "Drop your clips in. It never leaves your computer.",
+  "steps.1.text": "Trim and arrange",
+  "steps.1.line": "Clips on a timeline, music, export."
+ },
+ "video-filters": {
+  "problem.text": "Too dark to watch?",
+  "problem.line": "Your video came out too dark?",
+  "hook.text": "Brighter, warmer, any look",
+  "hook.line": "Brighter, warmer, any look. Free, right in your browser.",
+  "hook.tag": "Video Filters · free, online",
+  "hook.show.labels": [
+   "Original",
+   "Filtered"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick a filter",
+  "steps.1.line": "With a live preview."
+ },
+ "video-info": {
+  "problem.text": "What's in this file?",
+  "problem.line": "Why won't this file upload?",
+  "problem.scene.label": "Upload failed",
+  "hook.text": "Every detail of a file",
+  "hook.unit": "fps",
+  "hook.line": "Every detail of a file. Free, right in your browser.",
+  "hook.tag": "Video Info · free, online",
+  "hook.show.labels": [
+   "",
+   "What's in this file"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Drop the file",
+  "steps.1.line": "Codec, bitrate, frame rate, in a second."
+ },
+ "video-progress-bar": {
+  "problem.text": "People leave too early?",
+  "problem.line": "People leave your video too early?",
+  "problem.scene.label": "Swiped away",
+  "hook.text": "A bar that keeps them watching",
+  "hook.line": "A bar that keeps them watching. Free, right in your browser.",
+  "hook.tag": "Add Progress Bar to Video · free, online",
+  "hook.show.labels": [
+   "",
+   "Progress bar"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Add the bar",
+  "steps.1.line": "It fills as the video plays."
+ },
+ "video-speed": {
+  "problem.text": "Too slow to keep up?",
+  "problem.line": "Your video drags?",
+  "problem.scene.label": "It drags",
+  "hook.text": "Faster, or slower",
+  "hook.line": "Faster, or slower. Free, right in your browser.",
+  "hook.tag": "Video Speed · free, online",
+  "hook.show.labels": [
+   "Original",
+   "4× faster"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the speed",
+  "steps.1.line": "From a quarter to eight times."
+ },
+ "video-splitter": {
+  "problem.text": "Long video, many Shorts?",
+  "problem.line": "One long video, but you need Shorts?",
+  "problem.scene.label": "One long video",
+  "hook.text": "Split on the shot changes",
+  "hook.unit": "shots found",
+  "hook.line": "Split on the shot changes. Free, right in your browser.",
+  "hook.tag": "Video Splitter · free, online",
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Drop the video",
+  "steps.1.line": "It splits where the shots change."
+ },
+ "video-to-frames": {
+  "problem.text": "Need a still from a video?",
+  "problem.line": "You need a still from a video?",
+  "problem.scene.label": "Need a still",
+  "hook.text": "Every frame you want",
+  "hook.line": "Every frame you want. Free, right in your browser.",
+  "hook.tag": "Video to Frames · free, online",
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the rate",
+  "steps.1.line": "One a second, or ten, all in one zip."
+ },
+ "video-to-gif": {
+  "problem.text": "Need it as a GIF?",
+  "problem.line": "The chat only takes GIFs?",
+  "problem.scene.label": "The chat wants a GIF",
+  "hook.text": "A GIF from any clip",
+  "hook.line": "A GIF from any clip. Free, right in your browser.",
+  "hook.tag": "Video to GIF · free, online",
+  "hook.show.labels": [
+   "MP4",
+   "GIF"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the moment",
+  "steps.1.line": "Start, length, frame rate, width."
+ },
+ "video-to-mp3": {
+  "problem.text": "Just the sound?",
+  "problem.line": "You only want the sound of that video?",
+  "problem.scene.label": "Just the sound",
+  "hook.text": "The sound, as MP3",
+  "hook.line": "The sound, as MP3. Free, right in your browser.",
+  "hook.tag": "Video to MP3 · free, online",
+  "hook.show.labels": [
+   "MP4 · 1.6 MB",
+   "MP3 · 91 KB"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Pick the format",
+  "steps.1.line": "MP3, WAV or OGG."
+ },
+ "video-trimmer": {
+  "problem.text": "Too long?",
+  "problem.line": "Your video is too long?",
+  "problem.scene.label": "Too long",
+  "hook.text": "Just the part you want",
+  "hook.line": "Just the part you want. Free, right in your browser.",
+  "hook.tag": "Trim Video · free, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:03.2 · −9.9 s"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Drag the handles",
+  "steps.1.line": "Preview it, save it, sound in sync."
+ },
+ "video-volume-booster": {
+  "problem.text": "Can't hear a thing?",
+  "problem.line": "Your video is too quiet to hear?",
+  "hook.text": "Louder, no crackle",
+  "hook.unit": "dB",
+  "hook.line": "Louder, no crackle. Free, right in your browser.",
+  "hook.tag": "Video Volume Booster · free, online",
+  "hook.show.labels": [
+   "Too quiet",
+   "Louder"
+  ],
+  "end.text": "Free · private · nothing uploaded",
+  "end.line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "steps.0.text": "Drop a video",
+  "steps.0.line": "Drop a video in. It never leaves your computer.",
+  "steps.1.text": "Boost it",
+  "steps.1.line": "Louder without crackle, picture untouched."
+ }
+}

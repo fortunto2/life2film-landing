@@ -1,0 +1,810 @@
+{
+ "_trust": [
+  "Grátis",
+  "Privado",
+  "Roda no seu computador",
+  "Nada é enviado",
+  "Funciona com seu agente de IA"
+ ],
+ "add-border-to-video": {
+  "problem.text": "Seu vídeo é cortado?",
+  "problem.line": "O Instagram vive cortando o seu vídeo?",
+  "hook.text": "Tudo na tela, qualquer forma",
+  "hook.line": "Tudo na tela, qualquer forma. Grátis, direto no navegador.",
+  "hook.tag": "Adicionar borda ao vídeo · grátis, online",
+  "hook.show.labels": [
+   "Largo",
+   "Inteiro, com borda"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Coloque a borda",
+  "steps.1.line": "Escolha uma cor e o quadro mantém a imagem inteira."
+ },
+ "add-logo-to-video": {
+  "problem.text": "Logo na mão?",
+  "problem.line": "Colocando a logo em cada vídeo na mão?",
+  "problem.scene.label": "Sua logo, na mão, de novo",
+  "hook.text": "Sua logo, no canto",
+  "hook.line": "Sua logo, no canto. Grátis, direto no navegador.",
+  "hook.tag": "Colocar logo no vídeo · grátis, online",
+  "hook.show.labels": [
+   "Antes",
+   "Depois"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Posicione a logo",
+  "steps.1.line": "Solte a logo, escolha o canto e o tamanho."
+ },
+ "add-music-to-video": {
+  "problem.text": "Vídeo mudo, sem editor?",
+  "problem.line": "Quer uma música no vídeo, mas sem editor?",
+  "problem.scene.label": "Sem música",
+  "hook.text": "Música no seu vídeo",
+  "hook.unit": "música",
+  "hook.line": "Música no seu vídeo. Grátis, direto no navegador.",
+  "hook.tag": "Colocar música no vídeo · grátis, online",
+  "hook.show.labels": [
+   "Antes",
+   "Depois"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Ponha a música",
+  "steps.1.line": "Solte uma música. Ela é cortada e termina com fade."
+ },
+ "add-text-to-video": {
+  "problem.text": "Ninguém assiste com som?",
+  "problem.line": "A maioria assiste com o som desligado.",
+  "hook.text": "Legenda legível em qualquer lugar",
+  "hook.line": "Legenda legível em qualquer lugar. Grátis, direto no navegador.",
+  "hook.tag": "Colocar texto no vídeo · grátis, online",
+  "hook.show.labels": [
+   "Antes",
+   "Depois"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Digite a legenda",
+  "steps.1.line": "Digite, escolha topo ou rodapé, e fica legível."
+ },
+ "audio-converter": {
+  "problem.text": "Formato de áudio errado de novo?",
+  "problem.line": "O app quer MP3 e você tem M4A?",
+  "problem.scene.label": "O app quer MP3",
+  "hook.text": "Todo áudio, todo formato",
+  "hook.line": "Todo áudio, todo formato. Grátis, direto no navegador.",
+  "hook.tag": "Conversor de áudio · grátis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Escolha o formato",
+  "steps.1.line": "Escolha MP3, WAV ou OGG e o bitrate."
+ },
+ "audio-cutter": {
+  "problem.text": "Só dez segundos da música?",
+  "problem.line": "Você só precisa de dez segundos dessa música?",
+  "problem.scene.label": "Você precisa de dez segundos",
+  "hook.text": "Só o trecho que você precisa",
+  "hook.line": "Só o trecho que você precisa. Grátis, direto no navegador.",
+  "hook.tag": "Cortar áudio · grátis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 704 KB"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Corte o trecho",
+  "steps.1.line": "Escolha o início e a duração, com fade suave."
+ },
+ "audio-joiner": {
+  "problem.text": "Três gravações, um arquivo?",
+  "problem.line": "Três gravações que deveriam ser um arquivo só?",
+  "problem.scene.label": "3 gravações",
+  "hook.text": "Juntos, na sua ordem",
+  "hook.unit": "arquivo",
+  "hook.line": "Juntos, na sua ordem. Grátis, direto no navegador.",
+  "hook.tag": "Juntar áudio · grátis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.6 MB"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Junte tudo",
+  "steps.1.line": "Defina a ordem, adicione crossfade e salve um arquivo."
+ },
+ "audio-to-video": {
+  "problem.text": "O YouTube não aceita MP3?",
+  "problem.line": "O YouTube não aceita um MP3 sozinho.",
+  "problem.scene.label": "Só vídeo",
+  "hook.text": "Seu som, em vídeo",
+  "hook.line": "Seu som, em vídeo. Grátis, direto no navegador.",
+  "hook.tag": "Áudio para vídeo · grátis, online",
+  "hook.show.labels": [
+   "",
+   "Seu som, em vídeo"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Crie o vídeo",
+  "steps.1.line": "Seu som, uma capa e barras que se mexem com ele."
+ },
+ "auto-subtitles": {
+  "problem.text": "Digitando legenda na mão?",
+  "problem.line": "Ainda digitando legenda na mão?",
+  "problem.scene.label": "Digitando cada palavra",
+  "hook.text": "Legendas a partir da fala",
+  "hook.line": "Legendas a partir da fala. Grátis, direto no navegador.",
+  "hook.tag": "Legendas automáticas · grátis, online",
+  "hook.show.labels": [
+   "",
+   "Legendas"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Ele escuta",
+  "steps.1.line": "O Whisper escreve cada palavra, direto no navegador."
+ },
+ "blur-background-video": {
+  "problem.text": "Vídeo horizontal, feed vertical?",
+  "problem.line": "Um vídeo horizontal num feed vertical?",
+  "hook.text": "Vertical, sem cortar nada",
+  "hook.line": "Vertical, sem cortar nada. Grátis, direto no navegador.",
+  "hook.tag": "Vídeo vertical com fundo desfocado · grátis, online",
+  "hook.show.labels": [
+   "Largo",
+   "Vertical, fundo desfocado"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Preencha com blur",
+  "steps.1.line": "A cópia desfocada preenche o quadro, nada é cortado."
+ },
+ "boomerang-video": {
+  "problem.text": "Clipe sem graça?",
+  "problem.line": "Um clipe que acaba em um segundo?",
+  "problem.scene.label": "Acaba em um segundo",
+  "hook.text": "Vai, volta, de novo",
+  "hook.line": "Vai, volta, de novo. Grátis, direto no navegador.",
+  "hook.tag": "Criar boomerang · grátis, online",
+  "hook.show.labels": [
+   "Clipe",
+   "Boomerang"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Faça o loop",
+  "steps.1.line": "Vai, volta, de novo, num clique."
+ },
+ "burn-subtitles": {
+  "problem.text": "A legenda some no upload?",
+  "problem.line": "Sua legenda some quando você faz upload?",
+  "problem.scene.label": "Legenda sumiu",
+  "hook.text": "Legenda no vídeo",
+  "hook.line": "Legenda no vídeo. Grátis, direto no navegador.",
+  "hook.tag": "Colocar legenda no vídeo · grátis, online",
+  "hook.show.labels": [
+   "Antes",
+   "Depois"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Grave no vídeo",
+  "steps.1.line": "Solte o vídeo e o arquivo de legenda."
+ },
+ "change-key": {
+  "problem.text": "Música aguda demais?",
+  "problem.line": "A música é aguda demais para cantar junto?",
+  "problem.scene.label": "Aguda demais para cantar",
+  "hook.text": "Mesmo ritmo, outro tom",
+  "hook.line": "Mesmo ritmo, outro tom. Grátis, direto no navegador.",
+  "hook.tag": "Mudar o tom de uma música · grátis, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Mude o tom",
+  "steps.1.line": "Suba ou desça, o andamento continua."
+ },
+ "crop-video": {
+  "problem.text": "Vídeo horizontal para Reels?",
+  "problem.line": "Seu vídeo horizontal fica pequeno nos Reels?",
+  "hook.text": "Recortado para o feed",
+  "hook.line": "Recortado para o feed. Grátis, direto no navegador.",
+  "hook.tag": "Recortar vídeo · grátis, online",
+  "hook.show.labels": [
+   "Largo",
+   "Recortado"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha o quadro",
+  "steps.1.line": "Arraste o quadro para o que importa."
+ },
+ "cut-part-of-video": {
+  "problem.text": "Um momento ruim estraga tudo?",
+  "problem.line": "Um momento ruim no meio estraga o vídeo?",
+  "problem.scene.label": "Um momento ruim",
+  "hook.text": "Some, e o resto se junta",
+  "hook.line": "Some, e o resto se junta. Grátis, direto no navegador.",
+  "hook.tag": "Remover parte do vídeo · grátis, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:08.3 · −4.8 s"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Corte o trecho",
+  "steps.1.line": "Marque o trecho e o resto se junta."
+ },
+ "fade-video": {
+  "problem.text": "Começo e fim bruscos?",
+  "problem.line": "Seu vídeo começa e termina de forma brusca?",
+  "hook.text": "Entra do preto, sai para o preto",
+  "hook.line": "Entra do preto, sai para o preto. Grátis, direto no navegador.",
+  "hook.tag": "Fade in e fade out em vídeo · grátis, online",
+  "hook.show.labels": [
+   "Brusco",
+   "Com fade"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Adicione os fades",
+  "steps.1.line": "Imagem e som fazem fade juntos."
+ },
+ "key-finder": {
+  "problem.text": "Em que tom é essa música?",
+  "problem.line": "Vai misturar duas músicas, mas em que tom elas estão?",
+  "problem.scene.label": "Adivinhando de ouvido",
+  "hook.text": "Tom e código Camelot",
+  "hook.line": "Tom e código Camelot. Grátis, direto no navegador.",
+  "hook.tag": "Tom da música · grátis, online",
+  "hook.show.labels": [
+   "",
+   "O tom, encontrado"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Solte a música",
+  "steps.1.line": "Ele ouve o tom e dá o código Camelot."
+ },
+ "loop-video": {
+  "problem.text": "Clipe curto demais?",
+  "problem.line": "Seu clipe é curto demais para o post?",
+  "problem.scene.label": "Curto demais",
+  "hook.text": "Em loop, com som",
+  "hook.line": "Em loop, com som. Grátis, direto no navegador.",
+  "hook.tag": "Vídeo em loop · grátis, online",
+  "hook.show.labels": [
+   "0:03.8",
+   "0:11.4 · ×3"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Defina os loops",
+  "steps.1.line": "De duas a dez vezes, num arquivo só."
+ },
+ "merge-videos": {
+  "problem.text": "Cinco clipes, um vídeo?",
+  "problem.line": "Cinco clipes que deveriam ser um vídeo só?",
+  "problem.scene.label": "5 clipes",
+  "hook.text": "Juntos, na sua ordem",
+  "hook.unit": "vídeo",
+  "hook.line": "Juntos, na sua ordem. Grátis, direto no navegador.",
+  "hook.tag": "Juntar vídeos · grátis, online",
+  "hook.show.labels": [
+   "3 clipes",
+   "Um filme · 0:14.9"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte seus clipes",
+  "steps.0.line": "Solte seus clipes aqui. Eles nunca saem do seu computador.",
+  "steps.1.text": "Defina a ordem",
+  "steps.1.line": "Arraste na ordem e junte."
+ },
+ "normalize-audio": {
+  "problem.text": "Baixo, depois alto demais?",
+  "problem.line": "Sua gravação está baixa num trecho e alta em outro?",
+  "hook.text": "Um volume uniforme",
+  "hook.unit": "LUFS",
+  "hook.line": "Um volume uniforme. Grátis, direto no navegador.",
+  "hook.tag": "Normalizar áudio · grátis, online",
+  "hook.show.labels": [
+   "Baixo demais · -30 LUFS",
+   "-16 LUFS"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Nivele",
+  "steps.1.line": "No volume que as plataformas usam."
+ },
+ "photos-to-video": {
+  "problem.text": "Fotos que ninguém vê?",
+  "problem.line": "Uma pasta de fotos que ninguém abre?",
+  "problem.scene.label": "Fotos que ninguém abre",
+  "hook.text": "Fotos viram um filme",
+  "hook.line": "Fotos viram um filme. Grátis, direto no navegador.",
+  "hook.tag": "Vídeo com fotos · grátis, online",
+  "hook.show.labels": [
+   "4 fotos",
+   "Um filme · 0:12.0"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte suas fotos",
+  "steps.0.line": "Solte suas fotos aqui. Elas nunca saem do seu computador.",
+  "steps.1.text": "Ponha uma música",
+  "steps.1.line": "Zoom lento em cada foto, no ritmo da música."
+ },
+ "remove-audio-from-video": {
+  "problem.text": "Ruído de fundo constrangedor?",
+  "problem.line": "Tem algo ao fundo que você não quer que ouçam?",
+  "problem.scene.label": "Ninguém pode ouvir isso",
+  "hook.text": "Sem som, imagem intacta",
+  "hook.line": "Sem som, imagem intacta. Grátis, direto no navegador.",
+  "hook.tag": "Remover áudio do vídeo · grátis, online",
+  "hook.show.labels": [
+   "Com som",
+   "Sem som"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Tire o som",
+  "steps.1.line": "A imagem é copiada como está."
+ },
+ "remove-background-noise": {
+  "problem.text": "Ventilador em toda take?",
+  "problem.line": "Um ventilador zumbindo em todas as takes?",
+  "hook.text": "A fala, sem o zumbido",
+  "hook.unit": "dB",
+  "hook.line": "A fala, sem o zumbido. Grátis, direto no navegador.",
+  "hook.tag": "Remover ruído de fundo · grátis, online",
+  "hook.show.labels": [
+   "Com zumbido",
+   "Limpo"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Limpe",
+  "steps.1.line": "Zumbido, vento e ruído da sala, sumiram."
+ },
+ "remove-silence-from-video": {
+  "problem.text": "Pausas matam o vídeo?",
+  "problem.line": "Pausas longas matando o seu vídeo de fala?",
+  "problem.scene.label": "Pausas por toda parte",
+  "hook.text": "Cada pausa, cortada",
+  "hook.line": "Cada pausa, cortada. Grátis, direto no navegador.",
+  "hook.tag": "Remover silêncios do vídeo · grátis, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:09.1 · −4.0 s"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Corte o silêncio",
+  "steps.1.line": "Imagem e som são cortados juntos."
+ },
+ "remove-video-background": {
+  "problem.text": "Sem tela verde?",
+  "problem.line": "Sem tela verde em casa?",
+  "problem.scene.label": "Sem tela verde",
+  "hook.text": "Você, em qualquer fundo",
+  "hook.unit": "fundo",
+  "hook.line": "Você, em qualquer fundo. Grátis, direto no navegador.",
+  "hook.tag": "Remover fundo do vídeo · grátis, online",
+  "hook.show.labels": [
+   "Antes",
+   "Depois"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha um fundo",
+  "steps.1.line": "Blur, uma cor, verde ou uma imagem."
+ },
+ "resize-video": {
+  "problem.text": "Arquivo grande demais?",
+  "problem.line": "Um arquivo 4K grande demais para enviar?",
+  "hook.text": "Menor, mesmo formato",
+  "hook.line": "Menor, mesmo formato. Grátis, direto no navegador.",
+  "hook.tag": "Redimensionar vídeo · grátis, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1280×720 · 6.2 MB · −64%"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha o tamanho",
+  "steps.1.line": "De 4K para 1080p, de 1080p para 720p."
+ },
+ "reverse-video": {
+  "problem.text": "Quer ao contrário?",
+  "problem.line": "Quer um clipe tocando ao contrário?",
+  "problem.scene.label": "Ao contrário?",
+  "hook.text": "Ao contrário, num clique",
+  "hook.line": "Ao contrário, num clique. Grátis, direto no navegador.",
+  "hook.tag": "Inverter vídeo · grátis, online",
+  "hook.show.labels": [
+   "Clipe",
+   "Invertido"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Inverta",
+  "steps.1.line": "Com o som invertido também, ou não."
+ },
+ "rotate-video": {
+  "problem.text": "Filmou deitado?",
+  "problem.line": "Filmou de lado sem querer?",
+  "hook.text": "Em pé, sem recodificar",
+  "hook.line": "Em pé, sem recodificar. Grátis, direto no navegador.",
+  "hook.tag": "Girar vídeo · grátis, online",
+  "hook.show.labels": [
+   "De lado",
+   "Em pé"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Gire",
+  "steps.1.line": "Gire ou espelhe, sem recodificar."
+ },
+ "sped-up-slowed-reverb": {
+  "problem.text": "Quer a versão sped up?",
+  "problem.line": "Quer a versão sped up da sua música?",
+  "problem.scene.label": "Horas num editor",
+  "hook.text": "Sped up, ou slowed e reverb",
+  "hook.line": "Sped up, ou slowed e reverb. Grátis, direto no navegador.",
+  "hook.tag": "Sped up e slowed + reverb · grátis, online",
+  "hook.show.labels": [
+   "Original",
+   "Sped up · 1.25×"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte a faixa",
+  "steps.0.line": "Solte a música aqui. Ela nunca sai do seu computador.",
+  "steps.1.text": "Escolha o ritmo",
+  "steps.1.line": "Sped up, ou slowed com reverb."
+ },
+ "split-screen-video": {
+  "problem.text": "Dois vídeos, um quadro?",
+  "problem.line": "Dois vídeos que deveriam tocar lado a lado?",
+  "problem.scene.label": "2 vídeos, 2 posts",
+  "hook.text": "Lado a lado, em sincronia",
+  "hook.unit": "vídeos",
+  "hook.line": "Lado a lado, em sincronia. Grátis, direto no navegador.",
+  "hook.tag": "Tela dividida · grátis, online",
+  "hook.show.labels": [
+   "2 clipes",
+   "Um quadro · 0:04.6"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte seus clipes",
+  "steps.0.line": "Solte seus clipes aqui. Eles nunca saem do seu computador.",
+  "steps.1.text": "Escolha o layout",
+  "steps.1.line": "Lado a lado ou um em cima do outro."
+ },
+ "tiktok-captions": {
+  "problem.text": "Legendas como as dos criadores grandes?",
+  "problem.line": "Quer as legendas grandes e fortes que os criadores usam?",
+  "hook.text": "Palavras fortes, ao falar",
+  "hook.line": "Palavras fortes, ao falar. Grátis, direto no navegador.",
+  "hook.tag": "Legendas estilo TikTok · grátis, online",
+  "hook.show.labels": [
+   "Antes",
+   "Depois"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Ele escuta",
+  "steps.1.line": "Poucas palavras por vez, bem no meio."
+ },
+ "video-collage": {
+  "problem.text": "Quatro clipes, um post?",
+  "problem.line": "Quatro clipes que você quer num post só?",
+  "problem.scene.label": "4 clipes, 4 posts",
+  "hook.text": "Um quadro, quatro clipes",
+  "hook.unit": "clipes",
+  "hook.line": "Um quadro, quatro clipes. Grátis, direto no navegador.",
+  "hook.tag": "Colagem de vídeos · grátis, online",
+  "hook.show.labels": [
+   "4 clipes",
+   "Um quadro · 0:03.8"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte seus clipes",
+  "steps.0.line": "Solte seus clipes aqui. Eles nunca saem do seu computador.",
+  "steps.1.text": "Escolha a grade",
+  "steps.1.line": "De dois a quatro vídeos, tocando juntos."
+ },
+ "video-compressor": {
+  "problem.text": "Pesado demais?",
+  "problem.line": "Seu vídeo é grande demais para enviar?",
+  "hook.text": "Menor, e você vê o custo",
+  "hook.line": "Menor, e você vê o custo. Grátis, direto no navegador.",
+  "hook.tag": "Comprimir vídeo · grátis, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1920×1080 · 9.3 MB · −47%"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Comprima",
+  "steps.1.line": "Sem limite de tamanho, porque não há servidor."
+ },
+ "video-converter": {
+  "problem.text": "MOV não abre?",
+  "problem.line": "Um arquivo MOV que não abre em lugar nenhum?",
+  "problem.scene.label": "Não abre",
+  "hook.text": "Todo vídeo, todo formato",
+  "hook.line": "Todo vídeo, todo formato. Grátis, direto no navegador.",
+  "hook.tag": "Converter vídeo · grátis, online",
+  "hook.show.labels": [
+   "MOV · 1.6 MB · não abre",
+   "MP4 · 1.2 MB · abre em tudo"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha o formato",
+  "steps.1.line": "MP4, WebM ou MOV, tanto faz."
+ },
+ "video-editor": {
+  "problem.text": "Editor pesado demais?",
+  "problem.line": "Instalar um editor pesado para um vídeo rápido?",
+  "problem.scene.label": "Um editor pesado",
+  "hook.text": "Um editor no seu navegador",
+  "hook.unit": "instalações",
+  "hook.line": "Um editor no seu navegador. Grátis, direto no navegador.",
+  "hook.tag": "Editor de vídeo · grátis, online",
+  "hook.show.labels": [
+   "",
+   "Seus clipes, numa timeline"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte seus clipes",
+  "steps.0.line": "Solte seus clipes aqui. Eles nunca saem do seu computador.",
+  "steps.1.text": "Corte e organize",
+  "steps.1.line": "Clipes numa timeline, música, exportar."
+ },
+ "video-filters": {
+  "problem.text": "Escuro demais para ver?",
+  "problem.line": "Seu vídeo ficou escuro demais?",
+  "hook.text": "Mais claro, mais quente, seu visual",
+  "hook.line": "Mais claro, mais quente, seu visual. Grátis, direto no navegador.",
+  "hook.tag": "Filtros de vídeo · grátis, online",
+  "hook.show.labels": [
+   "Original",
+   "Filtrado"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha um filtro",
+  "steps.1.line": "Com prévia ao vivo."
+ },
+ "video-info": {
+  "problem.text": "O que tem nesse arquivo?",
+  "problem.line": "Por que esse arquivo não sobe?",
+  "problem.scene.label": "Upload falhou",
+  "hook.text": "Cada detalhe de um arquivo",
+  "hook.unit": "fps",
+  "hook.line": "Cada detalhe de um arquivo. Grátis, direto no navegador.",
+  "hook.tag": "Informações do vídeo · grátis, online",
+  "hook.show.labels": [
+   "",
+   "O que tem no arquivo"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Solte o arquivo",
+  "steps.1.line": "Codec, bitrate, frame rate, em um segundo."
+ },
+ "video-progress-bar": {
+  "problem.text": "Gente sai cedo demais?",
+  "problem.line": "As pessoas saem do seu vídeo cedo demais?",
+  "problem.scene.label": "Passou direto",
+  "hook.text": "Uma barra que prende quem assiste",
+  "hook.line": "Uma barra que prende quem assiste. Grátis, direto no navegador.",
+  "hook.tag": "Barra de progresso para vídeo · grátis, online",
+  "hook.show.labels": [
+   "",
+   "Barra"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Ponha a barra",
+  "steps.1.line": "Ela enche enquanto o vídeo toca."
+ },
+ "video-speed": {
+  "problem.text": "Lento demais?",
+  "problem.line": "Seu vídeo se arrasta?",
+  "problem.scene.label": "Se arrasta",
+  "hook.text": "Mais rápido ou lento",
+  "hook.line": "Mais rápido ou lento. Grátis, direto no navegador.",
+  "hook.tag": "Velocidade do vídeo · grátis, online",
+  "hook.show.labels": [
+   "Original",
+   "4× rápido"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha o ritmo",
+  "steps.1.line": "De um quarto a oito vezes."
+ },
+ "video-splitter": {
+  "problem.text": "Vídeo longo, vários Shorts?",
+  "problem.line": "Um vídeo longo, mas você precisa de Shorts?",
+  "problem.scene.label": "Um vídeo longo",
+  "hook.text": "Dividido nas trocas de cena",
+  "hook.unit": "cenas encontradas",
+  "hook.line": "Dividido nas trocas de cena. Grátis, direto no navegador.",
+  "hook.tag": "Dividir vídeo · grátis, online",
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Solte o vídeo",
+  "steps.1.line": "Ele divide onde as cenas mudam."
+ },
+ "video-to-frames": {
+  "problem.text": "Precisa de uma imagem do vídeo?",
+  "problem.line": "Precisa de uma imagem parada de um vídeo?",
+  "problem.scene.label": "Precisa de uma imagem",
+  "hook.text": "Cada quadro que você quer",
+  "hook.line": "Cada quadro que você quer. Grátis, direto no navegador.",
+  "hook.tag": "Vídeo para imagens · grátis, online",
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha a taxa",
+  "steps.1.line": "Uma por segundo, ou dez, tudo num zip."
+ },
+ "video-to-gif": {
+  "problem.text": "Precisa de um GIF?",
+  "problem.line": "O chat só aceita GIF?",
+  "problem.scene.label": "O chat quer um GIF",
+  "hook.text": "Um GIF de qualquer clipe",
+  "hook.line": "Um GIF de qualquer clipe. Grátis, direto no navegador.",
+  "hook.tag": "Vídeo para GIF · grátis, online",
+  "hook.show.labels": [
+   "MP4",
+   "GIF"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha o momento",
+  "steps.1.line": "Início, duração, frame rate, largura."
+ },
+ "video-to-mp3": {
+  "problem.text": "Só o som?",
+  "problem.line": "Você só quer o som desse vídeo?",
+  "problem.scene.label": "Só o som",
+  "hook.text": "O som, em MP3",
+  "hook.line": "O som, em MP3. Grátis, direto no navegador.",
+  "hook.tag": "Vídeo para MP3 · grátis, online",
+  "hook.show.labels": [
+   "MP4 · 1.6 MB",
+   "MP3 · 91 KB"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Escolha o formato",
+  "steps.1.line": "MP3, WAV ou OGG."
+ },
+ "video-trimmer": {
+  "problem.text": "Muito longo?",
+  "problem.line": "Seu vídeo está longo demais?",
+  "problem.scene.label": "Longo demais",
+  "hook.text": "Só o trecho que você quer",
+  "hook.line": "Só o trecho que você quer. Grátis, direto no navegador.",
+  "hook.tag": "Cortar vídeo · grátis, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:03.2 · −9.9 s"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Arraste as alças",
+  "steps.1.line": "Veja a prévia, salve, com o som em sincronia."
+ },
+ "video-volume-booster": {
+  "problem.text": "Não dá para ouvir nada?",
+  "problem.line": "Seu vídeo está baixo demais para ouvir?",
+  "hook.text": "Mais alto, sem estalos",
+  "hook.unit": "dB",
+  "hook.line": "Mais alto, sem estalos. Grátis, direto no navegador.",
+  "hook.tag": "Aumentar o volume do vídeo · grátis, online",
+  "hook.show.labels": [
+   "Baixo demais",
+   "Mais alto"
+  ],
+  "end.text": "Grátis · privado · sem envio",
+  "end.line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "steps.0.text": "Solte um vídeo",
+  "steps.0.line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+  "steps.1.text": "Aumente",
+  "steps.1.line": "Mais alto, sem estalos, imagem intacta."
+ }
+}

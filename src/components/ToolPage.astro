@@ -43,6 +43,17 @@ const studioHref = localePath(STUDIO_LANGS.includes(lang) ? lang : 'en', '/studi
 // one line in the button: the app's name is already the card's heading
 const studioMore = ({ en: 'See how it works', ru: 'Как это работает', es: 'Cómo funciona', pt: 'Como funciona',
   id: 'Cara kerjanya', tr: 'Nasıl çalışır', ar: 'كيف يعمل' } as Record<string, string>)[lang] ?? 'See how it works';
+// one line each, what the app does (the long pitches made the column taller than a 768 px screen)
+const WHY: Record<string, { phone: string; mac: string }> = {
+  en: { phone: "Turns your day's clips into a film by itself.", mac: 'Finds the best moments and cuts them to music.' },
+  ru: { phone: 'Сам монтирует фильм из видео за день.', mac: 'Находит лучшие моменты и монтирует под музыку.' },
+  es: { phone: 'Convierte los clips de tu día en una película, solo.', mac: 'Encuentra los mejores momentos y los monta con música.' },
+  pt: { phone: 'Transforma os clipes do seu dia em um filme, sozinho.', mac: 'Encontra os melhores momentos e monta com música.' },
+  id: { phone: 'Mengubah klip harianmu jadi film dengan sendirinya.', mac: 'Menemukan momen terbaik dan memotongnya sesuai musik.' },
+  tr: { phone: 'Günün kliplerini kendi kendine filme dönüştürür.', mac: 'En iyi anları bulur ve müziğe göre keser.' },
+  ar: { phone: 'يحوّل مقاطع يومك إلى فيلم بنفسه.', mac: 'يجد أفضل اللحظات ويقطّعها على الموسيقى.' },
+};
+const why = WHY[lang] ?? WHY.en;
 const STUDIO_DMG = 'https://github.com/fortunto2/life2film-landing/releases/latest/download/Life2FilmStudio.dmg';
 const base = TOOL[slug];
 if (!base) throw new Error(`No registry entry for tool "${slug}"`);
@@ -447,6 +458,9 @@ const jsonLd = {
               <img src="/img/app-icon.png" alt="" width="44" height="44" loading="lazy" />
               <span><b>Life2Film</b><small>iPhone · free on the App Store</small></span>
             </div>
+            {/* why a visitor of a one-step tool would want the app: it does the whole edit (6 Dec 2026: a card with
+                a name and a button said nothing about what the app is) */}
+            <p class="apps-why">{why.phone}</p>
             <img class="apps-wheel" src="/img/app-wheel.webp" alt="Life2Film's calendar wheel: a year of clips around one day's film" width="400" height="400" loading="lazy" />
             <a class="store" href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}&mt=8`}
                target="_blank" rel="noopener" data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}`} aria-label={chrome.appCta}>
@@ -459,10 +473,11 @@ const jsonLd = {
               <img src="/img/studio-icon.png" alt="" width="44" height="44" loading="lazy" />
               <span><b>Life2Film Studio</b><small>{chrome.studioNote}</small></span>
             </div>
+            <p class="apps-why">{why.mac}</p>
             <img class="apps-shot mac" src="/img/side-mac.jpg" alt="Life2Film Studio on a Mac: the film, its timeline and notes" width="720" height="379" loading="lazy" />
             {/* to the Studio landing, not the .dmg: a desktop app is a decision, the page answers what it is first */}
             <a class="store mac" href={studioHref} data-sda-event="studio_opened" data-sda-placement={`tool-${slug}`}>
-              <span><small>Free in beta</small>{studioMore}</span>
+              <span>{studioMore}</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </div>
@@ -607,15 +622,15 @@ const jsonLd = {
     .tool-cols section.tool-head { padding-bottom: 40px; }
     /* the side column starts level with the heading, not the page top */
     /* a short laptop screen: the card drops its picture so film + card still fit and stay in view */
-    @media (min-width: 1024px) and (max-height: 860px) { .tool-side .apps-wheel, .tool-side .apps-shot { display: none; } }
+    @media (min-width: 1024px) and (max-height: 940px) { .tool-side .apps-wheel, .tool-side .apps-shot { display: none; } }
 
-    .tool-side .app-pitch { margin-top: 20px; }
+    .tool-side .app-pitch { margin-top: 12px; }
     .apps { padding: 0; overflow: hidden; background: var(--color-surface-raised, rgba(255,255,255,.03)); }
     .apps-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--color-line); }
     .apps-tabs button { padding: 10px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--text-sm);
       color: var(--color-fg-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
     .apps-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-accent); }
-    .apps-panel { display: grid; gap: 12px; padding: 14px; }
+    .apps-panel { display: grid; gap: 10px; padding: 14px; }
     .apps-panel[hidden] { display: none; }
     .apps-head { display: flex; gap: 10px; align-items: center; }
     .apps-head img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
@@ -624,6 +639,7 @@ const jsonLd = {
     .apps-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
     .apps-wheel { display: block; width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 1px var(--color-line), 0 10px 36px rgba(0,242,224,.14); }
     .apps-shot.mac { height: 132px; object-fit: cover; object-position: left top; }
+    .apps-panel .apps-why { font-size: var(--text-xs); line-height: 1.5; color: var(--color-fg-muted); }
     .apps-panel p { margin: 0; font-size: var(--text-sm); line-height: 1.45; color: var(--color-fg-soft); }
     .store { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
       background: #000; color: #fff; border: 1px solid rgba(255,255,255,.35); text-decoration: none; line-height: 1.1; }

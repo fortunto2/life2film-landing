@@ -1,0 +1,810 @@
+{
+  "_trust": [
+    "Gratis",
+    "Privado",
+    "Se ejecuta en tu equipo",
+    "No se sube nada",
+    "Funciona con tu agente de IA"
+  ],
+  "add-border-to-video": {
+    "problem.text": "¿Te recortan el video?",
+    "problem.line": "¿Instagram te sigue recortando el video?",
+    "hook.text": "Imagen completa, todo formato",
+    "hook.line": "Imagen completa, todo formato. Gratis, en tu navegador.",
+    "hook.tag": "Añadir borde al video · gratis, online",
+    "hook.show.labels": [
+      "Ancho",
+      "Completo, con borde"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Añade un borde",
+    "steps.1.line": "Elige un color y el marco conserva toda la imagen."
+  },
+  "add-logo-to-video": {
+    "problem.text": "¿Tu logo, a mano?",
+    "problem.line": "¿Pones tu logo a mano en cada video?",
+    "problem.scene.label": "Tu logo, a mano, otra vez",
+    "hook.text": "Tu logo, en una esquina",
+    "hook.line": "Tu logo, en una esquina. Gratis, en tu navegador.",
+    "hook.tag": "Añadir logo al video · gratis, online",
+    "hook.show.labels": [
+      "Antes",
+      "Después"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Coloca tu logo",
+    "steps.1.line": "Suelta el logo, elige la esquina y el tamaño."
+  },
+  "add-music-to-video": {
+    "problem.text": "¿Video mudo y sin editor?",
+    "problem.line": "¿Quieres una canción en un video pero no tienes editor?",
+    "problem.scene.label": "Sin música",
+    "hook.text": "Música para tu video",
+    "hook.unit": "canción",
+    "hook.line": "Música para tu video. Gratis, en tu navegador.",
+    "hook.tag": "Poner música a un video · gratis, online",
+    "hook.show.labels": [
+      "Antes",
+      "Después"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Añade la canción",
+    "steps.1.line": "Suelta una canción. Se recorta y se desvanece sola."
+  },
+  "add-text-to-video": {
+    "problem.text": "¿Nadie lo ve con sonido?",
+    "problem.line": "La mayoría ve los videos sin sonido.",
+    "hook.text": "Un texto legible en todas partes",
+    "hook.line": "Un texto legible en todas partes. Gratis, en tu navegador.",
+    "hook.tag": "Añadir texto al video · gratis, online",
+    "hook.show.labels": [
+      "Antes",
+      "Después"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Escribe tu texto",
+    "steps.1.line": "Escríbelo, elige arriba o abajo, y se lee bien."
+  },
+  "audio-converter": {
+    "problem.text": "¿Otra vez el formato incorrecto?",
+    "problem.line": "¿La app pide MP3 y tú tienes M4A?",
+    "problem.scene.label": "La app pide MP3",
+    "hook.text": "Todo audio, todo formato",
+    "hook.line": "Todo audio, todo formato. Gratis, en tu navegador.",
+    "hook.tag": "Convertidor de audio · gratis, online",
+    "hook.show.labels": [
+      "M4A · 1.4 MB",
+      "MP3 · 1.4 MB"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige el formato",
+    "steps.1.line": "Elige MP3, WAV u OGG y la tasa de bits."
+  },
+  "audio-cutter": {
+    "problem.text": "¿Diez segundos de una canción?",
+    "problem.line": "¿Solo necesitas diez segundos de esa canción?",
+    "problem.scene.label": "Necesitas diez segundos",
+    "hook.text": "Solo la parte que necesitas",
+    "hook.line": "Solo la parte que necesitas. Gratis, en tu navegador.",
+    "hook.tag": "Cortar audio · gratis, online",
+    "hook.show.labels": [
+      "M4A · 1.4 MB",
+      "MP3 · 704 KB"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Corta el trozo",
+    "steps.1.line": "Elige el inicio y la duración, con fundido suave."
+  },
+  "audio-joiner": {
+    "problem.text": "¿Tres grabaciones, un archivo?",
+    "problem.line": "¿Tres grabaciones que deberían ser un solo archivo?",
+    "problem.scene.label": "3 grabaciones",
+    "hook.text": "Unidos, en tu orden",
+    "hook.unit": "archivo",
+    "hook.line": "Unidos, en tu orden. Gratis, en tu navegador.",
+    "hook.tag": "Unir audio · gratis, online",
+    "hook.show.labels": [
+      "M4A · 1.4 MB",
+      "MP3 · 1.6 MB"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Únelos",
+    "steps.1.line": "Define el orden, añade un fundido y guarda un archivo."
+  },
+  "audio-to-video": {
+    "problem.text": "¿YouTube no acepta MP3?",
+    "problem.line": "YouTube no acepta un MP3 solo.",
+    "problem.scene.label": "Solo video",
+    "hook.text": "Tu sonido, en video",
+    "hook.line": "Tu sonido, en video. Gratis, en tu navegador.",
+    "hook.tag": "Audio a video · gratis, online",
+    "hook.show.labels": [
+      "",
+      "Tu sonido, en video"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Crea el video",
+    "steps.1.line": "Tu sonido, una portada y barras que se mueven con él."
+  },
+  "auto-subtitles": {
+    "problem.text": "¿Subtítulos a mano?",
+    "problem.line": "¿Sigues escribiendo los subtítulos a mano?",
+    "problem.scene.label": "Escribiendo cada palabra",
+    "hook.text": "Subtítulos desde la voz",
+    "hook.line": "Subtítulos desde la voz. Gratis, en tu navegador.",
+    "hook.tag": "Subtítulos automáticos · gratis, online",
+    "hook.show.labels": [
+      "",
+      "Subtítulos"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Escucha",
+    "steps.1.line": "Whisper escribe cada palabra, en tu navegador."
+  },
+  "blur-background-video": {
+    "problem.text": "¿Video horizontal, feed vertical?",
+    "problem.line": "¿Un video horizontal en un feed vertical?",
+    "hook.text": "Vertical, sin cortar nada",
+    "hook.line": "Vertical, sin cortar nada. Gratis, en tu navegador.",
+    "hook.tag": "Video con fondo desenfocado · gratis, online",
+    "hook.show.labels": [
+      "Ancho",
+      "Vertical, fondo desenfocado"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Rellena con blur",
+    "steps.1.line": "La copia desenfocada llena el marco y no se corta nada."
+  },
+  "boomerang-video": {
+    "problem.text": "¿Clip aburrido?",
+    "problem.line": "¿Un clip que dura un segundo?",
+    "problem.scene.label": "Dura un segundo",
+    "hook.text": "Adelante, atrás, otra vez",
+    "hook.line": "Adelante, atrás, otra vez. Gratis, en tu navegador.",
+    "hook.tag": "Crear boomerang · gratis, online",
+    "hook.show.labels": [
+      "Clip",
+      "Boomerang"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Crea el bucle",
+    "steps.1.line": "Adelante, atrás y otra vez, con un clic."
+  },
+  "burn-subtitles": {
+    "problem.text": "¿Subtítulos perdidos al subir?",
+    "problem.line": "¿Tus subtítulos desaparecen al subir el video?",
+    "problem.scene.label": "Subtítulos perdidos",
+    "hook.text": "Subtítulos incrustados",
+    "hook.line": "Subtítulos incrustados. Gratis, en tu navegador.",
+    "hook.tag": "Añadir subtítulos al video · gratis, online",
+    "hook.show.labels": [
+      "Antes",
+      "Después"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Incrústalos",
+    "steps.1.line": "Suelta el video y el archivo de subtítulos."
+  },
+  "change-key": {
+    "problem.text": "¿Muy aguda para cantar?",
+    "problem.line": "¿La canción es muy aguda para cantarla?",
+    "problem.scene.label": "Muy aguda para cantar",
+    "hook.text": "Mismo tempo, otro tono",
+    "hook.line": "Mismo tempo, otro tono. Gratis, en tu navegador.",
+    "hook.tag": "Cambiar el tono de una canción · gratis, online",
+    "hook.show.labels": [
+      "M4A · 1.4 MB",
+      "MP3 · 1.4 MB"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Cambia el tono",
+    "steps.1.line": "Súbela o bájala, el tempo se queda igual."
+  },
+  "crop-video": {
+    "problem.text": "¿Video horizontal para Reels?",
+    "problem.line": "¿Tu video horizontal se ve pequeño en Reels?",
+    "hook.text": "Recortado para el feed",
+    "hook.line": "Recortado para el feed. Gratis, en tu navegador.",
+    "hook.tag": "Recortar video · gratis, online",
+    "hook.show.labels": [
+      "Ancho",
+      "Recortado"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige el encuadre",
+    "steps.1.line": "Arrastra el marco a lo importante."
+  },
+  "cut-part-of-video": {
+    "problem.text": "¿Un mal momento lo arruina?",
+    "problem.line": "¿Un mal momento en medio arruina el video?",
+    "problem.scene.label": "Un mal momento",
+    "hook.text": "Fuera, y el resto se une",
+    "hook.line": "Fuera, y el resto se une. Gratis, en tu navegador.",
+    "hook.tag": "Quitar una parte del video · gratis, online",
+    "hook.show.labels": [
+      "0:13.1",
+      "0:08.3 · −4.8 s"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Córtalo",
+    "steps.1.line": "Marca la parte y el resto se une solo."
+  },
+  "fade-video": {
+    "problem.text": "¿Inicio y final bruscos?",
+    "problem.line": "¿Tu video empieza y termina muy de golpe?",
+    "hook.text": "Entra desde negro, sale a negro",
+    "hook.line": "Entra desde negro, sale a negro. Gratis, en tu navegador.",
+    "hook.tag": "Fundido de entrada y salida · gratis, online",
+    "hook.show.labels": [
+      "Brusco",
+      "Con fundido"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Añade fundidos",
+    "steps.1.line": "Imagen y sonido se desvanecen juntos."
+  },
+  "key-finder": {
+    "problem.text": "¿En qué tono está?",
+    "problem.line": "¿Mezclas dos canciones, pero en qué tono están?",
+    "problem.scene.label": "A oído, adivinando",
+    "hook.text": "Tono y código Camelot",
+    "hook.line": "Tono y código Camelot. Gratis, en tu navegador.",
+    "hook.tag": "Tonalidad de canciones · gratis, online",
+    "hook.show.labels": [
+      "",
+      "El tono, encontrado"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Descubre el tono",
+    "steps.1.line": "Escucha el tono y te da el código Camelot."
+  },
+  "loop-video": {
+    "problem.text": "¿Clip muy corto?",
+    "problem.line": "¿Tu clip es muy corto para el post?",
+    "problem.scene.label": "Muy corto",
+    "hook.text": "En bucle, con sonido",
+    "hook.line": "En bucle, con sonido. Gratis, en tu navegador.",
+    "hook.tag": "Video en bucle · gratis, online",
+    "hook.show.labels": [
+      "0:03.8",
+      "0:11.4 · ×3"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige las vueltas",
+    "steps.1.line": "De dos a diez veces, en un solo archivo."
+  },
+  "merge-videos": {
+    "problem.text": "¿Cinco clips, un video?",
+    "problem.line": "¿Cinco clips que deberían ser un solo video?",
+    "problem.scene.label": "5 clips",
+    "hook.text": "Unidos, en tu orden",
+    "hook.unit": "video",
+    "hook.line": "Unidos, en tu orden. Gratis, en tu navegador.",
+    "hook.tag": "Unir videos · gratis, online",
+    "hook.show.labels": [
+      "3 clips",
+      "Una película · 0:14.9"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta tus clips",
+    "steps.0.line": "Suelta tus clips. Nunca salen de tu equipo.",
+    "steps.1.text": "Define el orden",
+    "steps.1.line": "Arrástralos en orden y únelos."
+  },
+  "normalize-audio": {
+    "problem.text": "¿Muy bajo, luego muy alto?",
+    "problem.line": "¿Tu grabación suena muy bajo en un punto y muy alto en otro?",
+    "hook.text": "Un volumen parejo",
+    "hook.unit": "LUFS",
+    "hook.line": "Un volumen parejo. Gratis, en tu navegador.",
+    "hook.tag": "Normalizar audio · gratis, online",
+    "hook.show.labels": [
+      "Muy bajo · -30 LUFS",
+      "-16 LUFS"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Nivélalo",
+    "steps.1.line": "Al volumen que usan las plataformas."
+  },
+  "photos-to-video": {
+    "problem.text": "¿Fotos que nadie revisa?",
+    "problem.line": "¿Una carpeta de fotos que nadie ve?",
+    "problem.scene.label": "Fotos que nadie abre",
+    "hook.text": "De fotos a película",
+    "hook.line": "De fotos a película. Gratis, en tu navegador.",
+    "hook.tag": "Video con fotos · gratis, online",
+    "hook.show.labels": [
+      "4 fotos",
+      "Una película · 0:12.0"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta tus fotos",
+    "steps.0.line": "Suelta tus fotos. Nunca salen de tu equipo.",
+    "steps.1.text": "Suma una canción",
+    "steps.1.line": "Un zoom lento en cada foto, al ritmo de tu canción."
+  },
+  "remove-audio-from-video": {
+    "problem.text": "¿Ruido de fondo vergonzoso?",
+    "problem.line": "¿Algo de fondo que no quieres que se oiga?",
+    "problem.scene.label": "No quieres que se oiga",
+    "hook.text": "Sin sonido, imagen intacta",
+    "hook.line": "Sin sonido, imagen intacta. Gratis, en tu navegador.",
+    "hook.tag": "Quitar audio del video · gratis, online",
+    "hook.show.labels": [
+      "Con sonido",
+      "Sin sonido"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Quita el sonido",
+    "steps.1.line": "La imagen se copia tal cual."
+  },
+  "remove-background-noise": {
+    "problem.text": "¿Zumbido del ventilador?",
+    "problem.line": "¿Un ventilador zumba en cada toma?",
+    "hook.text": "Voz, sin el zumbido",
+    "hook.unit": "dB",
+    "hook.line": "Voz, sin el zumbido. Gratis, en tu navegador.",
+    "hook.tag": "Quitar el ruido de fondo · gratis, online",
+    "hook.show.labels": [
+      "Con zumbido",
+      "Limpio"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Límpialo",
+    "steps.1.line": "Zumbido, viento y ruido de sala, fuera."
+  },
+  "remove-silence-from-video": {
+    "problem.text": "¿Pausas que arruinan?",
+    "problem.line": "¿Pausas largas arruinan tu video hablado?",
+    "problem.scene.label": "Pausas por todas partes",
+    "hook.text": "Cada pausa, cortada",
+    "hook.line": "Cada pausa, cortada. Gratis, en tu navegador.",
+    "hook.tag": "Quitar silencios del video · gratis, online",
+    "hook.show.labels": [
+      "0:13.1",
+      "0:09.1 · −4.0 s"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Corta el silencio",
+    "steps.1.line": "Imagen y sonido se cortan juntos."
+  },
+  "remove-video-background": {
+    "problem.text": "¿Sin pantalla verde?",
+    "problem.line": "¿No tienes pantalla verde en casa?",
+    "problem.scene.label": "Sin pantalla verde",
+    "hook.text": "Tú, sobre cualquier fondo",
+    "hook.unit": "fondo",
+    "hook.line": "Tú, sobre cualquier fondo. Gratis, en tu navegador.",
+    "hook.tag": "Quitar el fondo del video · gratis, online",
+    "hook.show.labels": [
+      "Antes",
+      "Después"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige un fondo",
+    "steps.1.line": "Desenfoque, un color, verde o una imagen."
+  },
+  "resize-video": {
+    "problem.text": "¿Muy grande para enviar?",
+    "problem.line": "¿Un archivo 4K muy grande para enviarlo?",
+    "hook.text": "Más pequeño, misma forma",
+    "hook.line": "Más pequeño, misma forma. Gratis, en tu navegador.",
+    "hook.tag": "Cambiar tamaño de video · gratis, online",
+    "hook.show.labels": [
+      "1920×1080 · 17.4 MB",
+      "1280×720 · 6.2 MB · −64%"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige el tamaño",
+    "steps.1.line": "De 4K a 1080p, de 1080p a 720p."
+  },
+  "reverse-video": {
+    "problem.text": "¿Lo quieres al revés?",
+    "problem.line": "¿Quieres que un clip se vea al revés?",
+    "problem.scene.label": "¿Reproducirlo al revés?",
+    "hook.text": "Al revés, con un clic",
+    "hook.line": "Al revés, con un clic. Gratis, en tu navegador.",
+    "hook.tag": "Invertir video · gratis, online",
+    "hook.show.labels": [
+      "Clip",
+      "Invertido"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Inviértelo",
+    "steps.1.line": "Con el sonido invertido también, o sin invertir."
+  },
+  "rotate-video": {
+    "problem.text": "¿Lo grabaste de lado?",
+    "problem.line": "¿Lo grabaste de lado?",
+    "hook.text": "Derecho, sin recodificar",
+    "hook.line": "Derecho, sin recodificar. Gratis, en tu navegador.",
+    "hook.tag": "Rotar video · gratis, online",
+    "hook.show.labels": [
+      "De lado",
+      "Derecho"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Gíralo",
+    "steps.1.line": "Rota o voltea, sin recodificar nada."
+  },
+  "sped-up-slowed-reverb": {
+    "problem.text": "¿La versión sped up?",
+    "problem.line": "¿Quieres la versión sped up de tu canción?",
+    "problem.scene.label": "Horas en un editor",
+    "hook.text": "Sped up, o slowed y reverb",
+    "hook.line": "Sped up, o slowed y reverb. Gratis, en tu navegador.",
+    "hook.tag": "Sped up y slowed + reverb · gratis, online",
+    "hook.show.labels": [
+      "Original",
+      "Sped up · 1.25×"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un audio",
+    "steps.0.line": "Suelta un audio. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige la velocidad",
+    "steps.1.line": "Sped up, o slowed con reverb."
+  },
+  "split-screen-video": {
+    "problem.text": "¿Dos videos, un cuadro?",
+    "problem.line": "¿Dos videos que deberían verse lado a lado?",
+    "problem.scene.label": "2 videos, 2 posts",
+    "hook.text": "Lado a lado, sincronizados",
+    "hook.unit": "videos",
+    "hook.line": "Lado a lado, sincronizados. Gratis, en tu navegador.",
+    "hook.tag": "Pantalla dividida · gratis, online",
+    "hook.show.labels": [
+      "2 clips",
+      "Un cuadro · 0:04.6"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta tus clips",
+    "steps.0.line": "Suelta tus clips. Nunca salen de tu equipo.",
+    "steps.1.text": "Elige el diseño",
+    "steps.1.line": "Lado a lado o uno sobre otro."
+  },
+  "tiktok-captions": {
+    "problem.text": "¿Subtítulos como los grandes creadores?",
+    "problem.line": "¿Quieres los subtítulos grandes y en negrita de los creadores?",
+    "hook.text": "Palabras en negrita, al hablar",
+    "hook.line": "Palabras en negrita, al hablar. Gratis, en tu navegador.",
+    "hook.tag": "Subtítulos estilo TikTok · gratis, online",
+    "hook.show.labels": [
+      "Antes",
+      "Después"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Escucha",
+    "steps.1.line": "Pocas palabras a la vez, justo en el centro."
+  },
+  "video-collage": {
+    "problem.text": "¿Cuatro clips, un post?",
+    "problem.line": "¿Cuatro clips que quieres en un solo post?",
+    "problem.scene.label": "4 clips, 4 posts",
+    "hook.text": "Un cuadro, cuatro clips",
+    "hook.unit": "clips",
+    "hook.line": "Un cuadro, cuatro clips. Gratis, en tu navegador.",
+    "hook.tag": "Collage de videos · gratis, online",
+    "hook.show.labels": [
+      "4 clips",
+      "Un cuadro · 0:03.8"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta tus clips",
+    "steps.0.line": "Suelta tus clips. Nunca salen de tu equipo.",
+    "steps.1.text": "Elige la rejilla",
+    "steps.1.line": "De dos a cuatro videos, a la vez."
+  },
+  "video-compressor": {
+    "problem.text": "¿Muy grande para enviar?",
+    "problem.line": "¿Tu video es muy grande para enviarlo?",
+    "hook.text": "Más pequeño, y ves lo que cuesta",
+    "hook.line": "Más pequeño, y ves lo que cuesta. Gratis, en tu navegador.",
+    "hook.tag": "Comprimir video · gratis, online",
+    "hook.show.labels": [
+      "1920×1080 · 17.4 MB",
+      "1920×1080 · 9.3 MB · −47%"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Comprímelo",
+    "steps.1.line": "Sin límite de tamaño, porque no hay servidor."
+  },
+  "video-converter": {
+    "problem.text": "¿Tu MOV no abre?",
+    "problem.line": "¿Un archivo MOV que no se reproduce en ningún lado?",
+    "problem.scene.label": "No se reproduce",
+    "hook.text": "Todo video, todo formato",
+    "hook.line": "Todo video, todo formato. Gratis, en tu navegador.",
+    "hook.tag": "Convertir video · gratis, online",
+    "hook.show.labels": [
+      "MOV · 1.6 MB · no se reproduce",
+      "MP4 · 1.2 MB · se reproduce en todo"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige el formato",
+    "steps.1.line": "MP4, WebM o MOV, como prefieras."
+  },
+  "video-editor": {
+    "problem.text": "¿Editores muy pesados?",
+    "problem.line": "¿Instalar un editor pesado para un video rápido?",
+    "problem.scene.label": "Un editor pesado",
+    "hook.text": "Un editor en tu navegador",
+    "hook.unit": "instalaciones",
+    "hook.line": "Un editor en tu navegador. Gratis, en tu navegador.",
+    "hook.tag": "Editor de video online · gratis, online",
+    "hook.show.labels": [
+      "",
+      "Tus clips, en una línea de tiempo"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta tus clips",
+    "steps.0.line": "Suelta tus clips. Nunca salen de tu equipo.",
+    "steps.1.text": "Recorta y ordena",
+    "steps.1.line": "Clips en una línea de tiempo, música, exportar."
+  },
+  "video-filters": {
+    "problem.text": "¿Muy oscuro para verlo?",
+    "problem.line": "¿Tu video quedó muy oscuro?",
+    "hook.text": "Más luz, más calidez, tu look",
+    "hook.line": "Más luz, más calidez, tu look. Gratis, en tu navegador.",
+    "hook.tag": "Filtros de video · gratis, online",
+    "hook.show.labels": [
+      "Original",
+      "Con filtro"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige un filtro",
+    "steps.1.line": "Con vista previa en vivo."
+  },
+  "video-info": {
+    "problem.text": "¿Qué hay en este archivo?",
+    "problem.line": "¿Por qué no se sube este archivo?",
+    "problem.scene.label": "Falló la subida",
+    "hook.text": "Cada detalle de un archivo",
+    "hook.unit": "fps",
+    "hook.line": "Cada detalle de un archivo. Gratis, en tu navegador.",
+    "hook.tag": "Información del video · gratis, online",
+    "hook.show.labels": [
+      "",
+      "Qué hay en este archivo"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Mira el archivo",
+    "steps.1.line": "Códec, bitrate, fotogramas por segundo, en un segundo."
+  },
+  "video-progress-bar": {
+    "problem.text": "¿Se van muy pronto?",
+    "problem.line": "¿La gente se va de tu video muy pronto?",
+    "problem.scene.label": "Deslizado",
+    "hook.text": "Una barra que los mantiene viendo",
+    "hook.line": "Una barra que los mantiene viendo. Gratis, en tu navegador.",
+    "hook.tag": "Barra de progreso para video · gratis, online",
+    "hook.show.labels": [
+      "",
+      "Barra de progreso"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Añade la barra",
+    "steps.1.line": "Se llena mientras el video avanza."
+  },
+  "video-speed": {
+    "problem.text": "¿Muy lento para seguirlo?",
+    "problem.line": "¿Tu video se arrastra?",
+    "problem.scene.label": "Se arrastra",
+    "hook.text": "Rápido, o lento",
+    "hook.line": "Rápido, o lento. Gratis, en tu navegador.",
+    "hook.tag": "Velocidad del video · gratis, online",
+    "hook.show.labels": [
+      "Original",
+      "4× más rápido"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige la velocidad",
+    "steps.1.line": "De un cuarto a ocho veces."
+  },
+  "video-splitter": {
+    "problem.text": "¿Un video, varios Shorts?",
+    "problem.line": "¿Un video largo, pero necesitas Shorts?",
+    "problem.scene.label": "Un video largo",
+    "hook.text": "Dividido en cada cambio de plano",
+    "hook.unit": "planos encontrados",
+    "hook.line": "Dividido en cada cambio de plano. Gratis, en tu navegador.",
+    "hook.tag": "Dividir video · gratis, online",
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Divídelo",
+    "steps.1.line": "Se divide donde cambian los planos."
+  },
+  "video-to-frames": {
+    "problem.text": "¿Una imagen fija de un video?",
+    "problem.line": "¿Necesitas una imagen fija de un video?",
+    "problem.scene.label": "Necesitas una imagen",
+    "hook.text": "Cada fotograma que quieras",
+    "hook.line": "Cada fotograma que quieras. Gratis, en tu navegador.",
+    "hook.tag": "Video a imágenes · gratis, online",
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige la frecuencia",
+    "steps.1.line": "Una por segundo, o diez, todo en un zip."
+  },
+  "video-to-gif": {
+    "problem.text": "¿Lo quieres en GIF?",
+    "problem.line": "¿El chat solo acepta GIF?",
+    "problem.scene.label": "El chat pide un GIF",
+    "hook.text": "Un GIF de cualquier clip",
+    "hook.line": "Un GIF de cualquier clip. Gratis, en tu navegador.",
+    "hook.tag": "Video a GIF · gratis, online",
+    "hook.show.labels": [
+      "MP4",
+      "GIF"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige el momento",
+    "steps.1.line": "Inicio, duración, fps y ancho."
+  },
+  "video-to-mp3": {
+    "problem.text": "¿Solo el sonido?",
+    "problem.line": "¿Solo quieres el sonido de ese video?",
+    "problem.scene.label": "Solo el sonido",
+    "hook.text": "El sonido, en MP3",
+    "hook.line": "El sonido, en MP3. Gratis, en tu navegador.",
+    "hook.tag": "Video a MP3 · gratis, online",
+    "hook.show.labels": [
+      "MP4 · 1.6 MB",
+      "MP3 · 91 KB"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Elige el formato",
+    "steps.1.line": "MP3, WAV u OGG."
+  },
+  "video-trimmer": {
+    "problem.text": "¿Muy largo?",
+    "problem.line": "¿Tu video es muy largo?",
+    "problem.scene.label": "Muy largo",
+    "hook.text": "Solo la parte que quieres",
+    "hook.line": "Solo la parte que quieres. Gratis, en tu navegador.",
+    "hook.tag": "Cortar video · gratis, online",
+    "hook.show.labels": [
+      "0:13.1",
+      "0:03.2 · −9.9 s"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Arrastra los extremos",
+    "steps.1.line": "Míralo, guárdalo, con el sonido sincronizado."
+  },
+  "video-volume-booster": {
+    "problem.text": "¿No se oye nada?",
+    "problem.line": "¿Tu video suena demasiado bajo?",
+    "hook.text": "Más fuerte, sin ruido",
+    "hook.unit": "dB",
+    "hook.line": "Más fuerte, sin ruido. Gratis, en tu navegador.",
+    "hook.tag": "Subir el volumen del video · gratis, online",
+    "hook.show.labels": [
+      "Muy bajo",
+      "Más fuerte"
+    ],
+    "end.text": "Gratis · privado · sin subir nada",
+    "end.line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+    "steps.0.text": "Suelta un video",
+    "steps.0.line": "Suelta un video. Nunca sale de tu equipo.",
+    "steps.1.text": "Súbelo",
+    "steps.1.line": "Más volumen sin distorsión, imagen intacta."
+  }
+}
