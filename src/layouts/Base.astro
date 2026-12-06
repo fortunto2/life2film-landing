@@ -223,7 +223,9 @@ const jsonLd = {
         {/* Every tool, by group, on every page: the tool pages no longer list them all. */}
         <MenuGroups label="Tools" class="navmenu"
           hub={{ href: localePath(lang, '/tools/'), label: CHROME[lang].allToolsN.replace('{n}', String(TOOLS.length)) }}
-          groups={GROUPS.map((g) => ({ title: HUB[lang].groups[g.id].name, items: byGroup(g.id).map((t) => ({ href: toolPath(lang, t.slug), name: toolName(t.slug, lang, t.name) })) }))} />
+          limit={6} moreLabel={CHROME[lang].allToolsN}
+          groups={GROUPS.map((g) => ({ title: HUB[lang].groups[g.id].name, href: `${localePath(lang, '/tools/')}#${g.id}`,
+            items: byGroup(g.id).map((t) => ({ href: toolPath(lang, t.slug), name: toolName(t.slug, lang, t.name) })) }))} />
         <a href={localePath(lang, '/guides/')}>{GUIDES_UI[lang].nav}</a>
         <a href={'/blog/'}>{t('navBlog')}</a>
       </div>

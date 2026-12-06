@@ -18,6 +18,8 @@ import { TOOL_VIDEOS, TOOL_SHORTS, videoFiles, shortFiles, isoDuration } from '.
 import AgentBlock from './AgentBlock.astro';
 import FaqList from 'superduper-site-kit/astro/Faq.astro';
 import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
+import ToolColumns from 'superduper-site-kit/astro/ToolColumns.astro';
+import ToolShort from 'superduper-site-kit/astro/ToolShort.astro';
 import AgentUse from './AgentUse.astro';
 
 interface Props {
@@ -143,7 +145,7 @@ const jsonLd = {
     {/* One grid for the whole page: the tool, its film and its article on the left, the right column
         (film + app card) sticky beside all of it, so both stay in view while the page scrolls. */}
     <div class="wrap tool-cols">
-    <div class="tool-main">
+    <ToolColumns reserve="520px">
     <section class="tool-head">
       <div class="wrap">
         <a class="back" href={localePath(lang, '/tools/')}>{chrome.allTools}</a>
@@ -337,6 +339,7 @@ const jsonLd = {
       </div>
     </section>
 
+    <div slot="after">
     {film && (
       <section class="film">
         <div class="wrap">
@@ -406,26 +409,9 @@ const jsonLd = {
       </div>
     </section>
     </div>
-        <aside class="tool-side">
+        <div slot="side" class="tool-side">
         {short && (
-          <figure class="short">
-            {/* Plays muted on its own while in view, like a feed; a tap turns the sound on, the corner button
-                pauses. preload none: nothing but the poster is fetched until the film scrolls into view. */}
-            <div class="short-frame">
-              <video id="toolShort" data-slug={slug} muted loop playsinline preload="none" poster={shortSrc.poster} width="540" height="960" aria-label={`How ${slug.replaceAll('-', ' ')} works, ${Math.round(short.seconds)} s`}>
-                <source src={shortSrc.mp4} type="video/mp4" />
-              </video>
-              <button type="button" class="short-sound" aria-pressed="false" aria-label="Sound">
-                <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6" /></svg>
-                <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
-                <span>Tap for sound</span>
-              </button>
-              <button type="button" class="short-pause" aria-label="Pause">
-                <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-                <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
-              </button>
-            </div>
-          </figure>
+          <ToolShort slug={slug} src={shortSrc.mp4} poster={shortSrc.poster} seconds={short.seconds} />
         )}
 
         {/*
@@ -465,50 +451,8 @@ const jsonLd = {
             </a>
           </div>
         </div>
-        {short && (
-          <script>
-            import { track } from '../lib/track';
-            const s = document.getElementById('toolShort') as HTMLVideoElement | null;
-          if (s) {
-            const frame = s.closest('.short-frame') as HTMLElement;
-            const sound = frame.querySelector('.short-sound') as HTMLButtonElement;
-            const pause = frame.querySelector('.short-pause') as HTMLButtonElement;
-            const placement = `tool-${s.dataset.slug}-short`;
-            // stopped by hand stays stopped; reduced motion never starts by itself
-            let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let seen = false;
-            const show = () => frame.toggleAttribute('data-paused', s.paused);
-            s.addEventListener('play', show);
-            s.addEventListener('pause', show);
-            s.addEventListener('playing', () => {
-              if (!seen) { seen = true; track('video_played', { placement }); }
-            });
-            new IntersectionObserver(([e]) => {
-              if (e.isIntersecting && !held) s.play().catch(() => {});
-              else if (!e.isIntersecting && !s.paused) s.pause();
-            }, { threshold: 0.5 }).observe(s);
-            const setSound = (on: boolean) => {
-              s.muted = !on;
-              sound.setAttribute('aria-pressed', String(on));
-              frame.toggleAttribute('data-sound', on);
-              if (on) {
-                track('video_sound_on', { placement });
-                if (s.paused) { held = false; s.currentTime = 0; s.play().catch(() => {}); }
-              }
-            };
-            // a tap on the picture is the feed gesture: sound on (from the start), again: off
-            s.addEventListener('click', () => {
-              if (s.muted) { s.currentTime = 0; setSound(true); } else setSound(false);
-            });
-            sound.addEventListener('click', () => setSound(s.muted));
-            pause.addEventListener('click', () => {
-              if (s.paused) { held = false; s.play().catch(() => {}); } else { held = true; s.pause(); }
-            });
-            show();
-          }
-          </script>
-        )}
-        </aside>
+        </div>
+    </ToolColumns>
     </div>
   </main>
 
@@ -646,31 +590,13 @@ const jsonLd = {
     /* sections inside the grid take its column, not a page width of their own */
     .tool-cols .wrap.wrap { width: auto; margin-inline: 0; padding-inline: 0; }
     /* the page bands of Base (main > section) now sit one level down */
-    .tool-main > section { padding: 84px 0; }
-    .tool-main > section + section { border-top: 1px solid var(--color-line); }
-    .tool-main > .tool-head { padding-bottom: 40px; }
-    @media (max-width: 1023px) {
-      /* phone and tablet: the tool, then the film and the card, then the article */
-      .tool-cols { display: flex; flex-direction: column; }
-      .tool-main { display: contents; }
-      .tool-head { order: 0; } .tool-side { order: 1; margin-bottom: 32px; } .film, .tool-foot { order: 2; }
-    }
-    .tool-side { display: grid; gap: 16px; align-content: start; margin-top: 24px; }
-    .short { margin: 0; }
-    /* the film and the card under it share one width: one column, not two objects */
-    .tool-side { width: min(100%, 300px); margin-inline: auto; }
-    .short-frame { position: relative; border-radius: var(--radius-2xl); overflow: hidden; border: 1px solid var(--color-line); background: #000; }
-    .short video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; cursor: pointer; }
-    .short button { position: absolute; display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
-      color: #fff; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); font: inherit; font-size: var(--text-xs); }
-    .short svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .short .short-pause svg.play { fill: currentColor; }
-    .short-sound { left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; }
-    .short-pause { right: 10px; bottom: 10px; width: 32px; height: 32px; justify-content: center; border-radius: 999px; }
-    .short-sound .on, .short-frame[data-sound] .short-sound .off, .short-frame[data-sound] .short-sound span { display: none; }
-    .short-frame[data-sound] .short-sound .on { display: block; }
-    .short-pause .play, .short-frame[data-paused] .short-pause .pause { display: none; }
-    .short-frame[data-paused] .short-pause .play { display: block; }
+    .tool-cols section.tool-head, .tool-cols section.film, .tool-cols section.tool-foot { padding: 84px 0; }
+    .tool-cols section.film, .tool-cols section.tool-foot { border-top: 1px solid var(--color-line); }
+    .tool-cols section.tool-head { padding-bottom: 40px; }
+    /* the side column starts level with the heading, not the page top */
+    /* a short laptop screen: the card drops its picture so film + card still fit and stay in view */
+    @media (min-width: 1024px) and (max-height: 860px) { .tool-side .apps-wheel, .tool-side .apps-shot { display: none; } }
+
     .tool-side .app-pitch { margin-top: 0; }
     .apps { padding: 0; overflow: hidden; background: var(--color-surface-raised, rgba(255,255,255,.03)); }
     .apps-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--color-line); }
@@ -693,15 +619,6 @@ const jsonLd = {
     .store svg { width: 22px; height: 22px; flex: none; }
     .store span { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
     .store small { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0; }
-    @media (min-width: 1024px) {
-      /* the right column is as wide as a film that fits the screen with the card under it */
-      /* the column is as wide as a film that, with the card under it, fits the screen: sticky needs that */
-      .tool-cols { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, calc((100vh - 460px) * 9 / 16), 290px); gap: 40px; align-items: start; }
-      .tool-side { margin-top: 0; position: sticky; top: 84px; margin-top: 84px; }
-      /* the film and the app card under it fit one screen */
-      .tool-side { min-width: 0; }
-      .tool-side { width: auto; }
-    }
     .to-android {
       padding: 0; border: 0; background: none; cursor: pointer;
       font: inherit; color: inherit; text-decoration: underline;
