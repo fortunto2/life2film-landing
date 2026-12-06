@@ -43,7 +43,7 @@ importers:
         version: 1.5.4
       superduper-site-kit:
         specifier: git+file:///Users/rustam/startups/shared/superduper-site-kit
-        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#7d2247ea57cca1d3575a060258f8ccb062976738(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
+        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#2391410236c67608bd31d9ff223870f8cf7e3e70(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
       superduper-tools:
         specifier: git+file:///Users/rustam/startups/shared/superduper-tools#b36b27db9877fa545d8d597c140123d85e5a2bcd
         version: git+file:///Users/rustam/startups/shared/superduper-tools#b36b27db9877fa545d8d597c140123d85e5a2bcd(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
@@ -2244,8 +2244,8 @@ packages:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#7d2247ea57cca1d3575a060258f8ccb062976738:
-    resolution: {commit: 7d2247ea57cca1d3575a060258f8ccb062976738, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#2391410236c67608bd31d9ff223870f8cf7e3e70:
+    resolution: {commit: 2391410236c67608bd31d9ff223870f8cf7e3e70, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
     version: 0.1.0
     peerDependencies:
       astro: '*'
@@ -5084,7 +5084,7 @@ snapshots:
     dependencies:
       ansi-regex: 6.2.2
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#7d2247ea57cca1d3575a060258f8ccb062976738(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#2391410236c67608bd31d9ff223870f8cf7e3e70(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
     optionalDependencies:
       astro: 6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)
 
