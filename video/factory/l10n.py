@@ -95,6 +95,11 @@ def has_page(slug: str, lang: str) -> bool:
 def write(slug: str, lang: str, tr: dict, trust: list) -> str:
     """briefs/<slug>-<lang>.json and products/<slug>-<lang>.json; returns the film's slug."""
     ls = f"{slug}-{lang}"
+    # a heading over 32 characters (the longest English one) took three lines and ran into the picture
+    # (blur-background-video in ru, 6 Dec 2026)
+    for k in ("problem.text", "hook.text"):
+        if len(tr.get(k, "")) > 32:
+            print(f"  {ls}: {k} is {len(tr[k])} characters, over 32: shorten it in l10n/{lang}.json", flush=True)
     b = copy.deepcopy(F.load(F.VIDEO / "briefs" / f"{slug}.json", {}))
     for k, v in tr.items():
         put(b, k, v)

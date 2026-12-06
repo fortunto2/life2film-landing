@@ -1,810 +1,810 @@
 {
-  "_trust": [
-    "Ücretsiz",
-    "Özel",
-    "Bilgisayarında çalışır",
-    "Yüklenmez",
-    "AI ajanınla çalışır"
+ "_trust": [
+  "Ücretsiz",
+  "Özel",
+  "Bilgisayarında çalışır",
+  "Yüklenmez",
+  "AI ajanınla çalışır"
+ ],
+ "add-border-to-video": {
+  "problem.text": "Videon kırpılıyor mu?",
+  "problem.line": "Instagram videonu sürekli kırpıyor mu?",
+  "hook.text": "Tüm görüntü, her oran",
+  "hook.line": "Tüm görüntü, her oran. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Çerçeve ekle videoya · ücretsiz, online",
+  "hook.show.labels": [
+   "Geniş",
+   "Çerçeveli, tam kare"
   ],
-  "add-border-to-video": {
-    "problem.text": "Videon kırpılıyor mu?",
-    "problem.line": "Instagram videonu sürekli kırpıyor mu?",
-    "hook.text": "Tüm görüntü, her oran",
-    "hook.line": "Tüm görüntü, her oran. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Çerçeve ekle videoya · ücretsiz, online",
-    "hook.show.labels": [
-      "Geniş",
-      "Çerçeveli, tam kare"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Çerçeve ekle",
-    "steps.1.line": "Bir renk seç, görüntünün tamamı kadrajda kalsın."
-  },
-  "add-logo-to-video": {
-    "problem.text": "Logo elle mi eklenir?",
-    "problem.line": "Her videoya logonu elle mi ekliyorsun?",
-    "problem.scene.label": "Yine elle logo",
-    "hook.text": "Logon köşede",
-    "hook.line": "Logon köşede. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoya logo ekle · ücretsiz, online",
-    "hook.show.labels": [
-      "Önce",
-      "Sonra"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Logoyu yerleştir",
-    "steps.1.line": "Logoyu bırak, köşeyi ve boyutu seç."
-  },
-  "add-music-to-video": {
-    "problem.text": "Sessiz video, editör yok mu?",
-    "problem.line": "Videoya şarkı koymak istiyorsun ama editör yok mu?",
-    "problem.scene.label": "Müzik yok",
-    "hook.text": "Videonun altına müzik",
-    "hook.unit": "şarkı",
-    "hook.line": "Videonun altına müzik. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoya müzik ekle · ücretsiz, online",
-    "hook.show.labels": [
-      "Önce",
-      "Sonra"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Şarkıyı ekle",
-    "steps.1.line": "Şarkıyı bırak. Senin için kırpılır ve sona doğru kısılır."
-  },
-  "add-text-to-video": {
-    "problem.text": "Kimse sesli izlemiyor mu?",
-    "problem.line": "Çoğu kişi videoyu sessiz izliyor.",
-    "hook.text": "Her yerde okunan yazı",
-    "hook.line": "Her yerde okunan yazı. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoya yazı ekle · ücretsiz, online",
-    "hook.show.labels": [
-      "Önce",
-      "Sonra"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Yazını yaz",
-    "steps.1.line": "Yaz, üst ya da alt seç, hep okunaklı kalsın."
-  },
-  "audio-converter": {
-    "problem.text": "Yine yanlış ses formatı mı?",
-    "problem.line": "Uygulama MP3 istiyor, sende M4A mı var?",
-    "problem.scene.label": "Uygulama MP3 istiyor",
-    "hook.text": "Her ses, her format",
-    "hook.line": "Her ses, her format. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Ses dönüştürücü · ücretsiz, online",
-    "hook.show.labels": [
-      "M4A · 1.4 MB",
-      "MP3 · 1.4 MB"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Formatı seç",
-    "steps.1.line": "MP3, WAV ya da OGG ve bit hızını seç."
-  },
-  "audio-cutter": {
-    "problem.text": "Şarkıdan on saniye mi lazım?",
-    "problem.line": "O şarkıdan sadece on saniye mi lazım?",
-    "problem.scene.label": "On saniye lazım",
-    "hook.text": "Sadece lazım olan kısım",
-    "hook.line": "Sadece lazım olan kısım. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Ses kes · ücretsiz, online",
-    "hook.show.labels": [
-      "M4A · 1.4 MB",
-      "MP3 · 704 KB"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Parçayı kes",
-    "steps.1.line": "Başlangıcı ve süreyi seç, yumuşak bir kararmayla."
-  },
-  "audio-joiner": {
-    "problem.text": "Üç kayıt, tek dosya?",
-    "problem.line": "Tek dosya olması gereken üç kayıt mı?",
-    "problem.scene.label": "3 kayıt",
-    "hook.text": "Senin sıranla birleşti",
-    "hook.unit": "dosya",
-    "hook.line": "Senin sıranla birleşti. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Ses birleştir · ücretsiz, online",
-    "hook.show.labels": [
-      "M4A · 1.4 MB",
-      "MP3 · 1.6 MB"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Birleştir",
-    "steps.1.line": "Sırayı ayarla, geçiş ekle, tek dosya kaydet."
-  },
-  "audio-to-video": {
-    "problem.text": "YouTube MP3 almıyor mu?",
-    "problem.line": "YouTube tek başına MP3 kabul etmiyor.",
-    "problem.scene.label": "Sadece video",
-    "hook.text": "Sesin, video olarak",
-    "hook.line": "Sesin, video olarak. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Sesten videoya · ücretsiz, online",
-    "hook.show.labels": [
-      "",
-      "Sesin, video olarak"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Videoyu yap",
-    "steps.1.line": "Sesin, bir kapak ve onunla oynayan çubuklar."
-  },
-  "auto-subtitles": {
-    "problem.text": "Altyazıyı elle mi yazıyorsun?",
-    "problem.line": "Hâlâ altyazıyı elle mi yazıyorsun?",
-    "problem.scene.label": "Her kelimeyi yazmak",
-    "hook.text": "Konuşmadan altyazı",
-    "hook.line": "Konuşmadan altyazı. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Otomatik altyazı · ücretsiz, online",
-    "hook.show.labels": [
-      "",
-      "Altyazı"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Dinliyor",
-    "steps.1.line": "Whisper her kelimeyi yazar, tam tarayıcında."
-  },
-  "blur-background-video": {
-    "problem.text": "Yatay video, dikey akış?",
-    "problem.line": "Dikey akışta yatay video mu?",
-    "hook.text": "Dikey, hiçbir şey kesilmez",
-    "hook.line": "Dikey, hiçbir şey kesilmez. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Bulanık arka planlı dikey video · ücretsiz, online",
-    "hook.show.labels": [
-      "Geniş",
-      "Dikey, bulanık dolgu"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Bulanıkla doldur",
-    "steps.1.line": "Bulanık kopya kareyi doldurur, hiçbir yer kesilmez."
-  },
-  "boomerang-video": {
-    "problem.text": "Sıkıcı klip mi?",
-    "problem.line": "Bir saniyede biten bir klip mi?",
-    "problem.scene.label": "Bir saniyede bitti",
-    "hook.text": "İleri, geri, tekrar",
-    "hook.line": "İleri, geri, tekrar. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Boomerang yap · ücretsiz, online",
-    "hook.show.labels": [
-      "Klip",
-      "Boomerang"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Döngüyü yap",
-    "steps.1.line": "İleri, geri, tekrar, tek tıkla."
-  },
-  "burn-subtitles": {
-    "problem.text": "Yüklenince altyazı kayboluyor mu?",
-    "problem.line": "Yükleyince altyazıların mı kayboluyor?",
-    "problem.scene.label": "Altyazı gitti",
-    "hook.text": "Altyazı videoya gömülü",
-    "hook.line": "Altyazı videoya gömülü. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoya altyazı ekle · ücretsiz, online",
-    "hook.show.labels": [
-      "Önce",
-      "Sonra"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Videoya göm",
-    "steps.1.line": "Videoyu ve altyazı dosyasını bırak."
-  },
-  "change-key": {
-    "problem.text": "Söylemek için çok mu tiz?",
-    "problem.line": "Şarkıya eşlik etmek için fazla tiz mi?",
-    "problem.scene.label": "Söylemek için fazla tiz",
-    "hook.text": "Aynı tempo, yeni ton",
-    "hook.line": "Aynı tempo, yeni ton. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Şarkının tonunu değiştir · ücretsiz, online",
-    "hook.show.labels": [
-      "M4A · 1.4 MB",
-      "MP3 · 1.4 MB"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Tonu kaydır",
-    "steps.1.line": "Yukarı ya da aşağı kaydır, tempo aynı kalır."
-  },
-  "crop-video": {
-    "problem.text": "Yatay video Reels'e mi?",
-    "problem.line": "Yatay videon Reels'te küçücük mü görünüyor?",
-    "hook.text": "Akış için kırpıldı",
-    "hook.line": "Akış için kırpıldı. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Kırp video · ücretsiz, online",
-    "hook.show.labels": [
-      "Geniş",
-      "Kırpılmış"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Kareyi seç",
-    "steps.1.line": "Kareyi önemli olan yere sürükle."
-  },
-  "cut-part-of-video": {
-    "problem.text": "Tek an her şeyi bozar mı?",
-    "problem.line": "Ortadaki tek kötü an tüm videoyu mu bozuyor?",
-    "problem.scene.label": "Tek kötü an",
-    "hook.text": "Kısım gitti, gerisi birleşti",
-    "hook.line": "Kısım gitti, gerisi birleşti. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Bir kısmı sil videodan · ücretsiz, online",
-    "hook.show.labels": [
-      "0:13.1",
-      "0:08.3 · −4.8 s"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Kesip çıkar",
-    "steps.1.line": "Kısmı işaretle, geri kalanı birleşsin."
-  },
-  "fade-video": {
-    "problem.text": "Ani başlangıç, ani bitiş?",
-    "problem.line": "Videon çok ani mi başlıyor ve bitiyor?",
-    "hook.text": "Siyahtan gir, siyaha çık",
-    "hook.line": "Siyahtan gir, siyaha çık. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Belirme ve kararma video · ücretsiz, online",
-    "hook.show.labels": [
-      "Ani",
-      "Yumuşak"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Geçişleri ekle",
-    "steps.1.line": "Görüntü ve ses birlikte kararır."
-  },
-  "key-finder": {
-    "problem.text": "Bu şarkı hangi tonda?",
-    "problem.line": "İki şarkıyı karıştırıyorsun ama hangi tonda?",
-    "problem.scene.label": "Kulakla tahmin",
-    "hook.text": "Ton ve Camelot kodu",
-    "hook.line": "Ton ve Camelot kodu. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Şarkı tonu · ücretsiz, online",
-    "hook.show.labels": [
-      "",
-      "Ton bulundu"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Şarkıyı bırak",
-    "steps.1.line": "Tonu dinler ve Camelot kodunu verir."
-  },
-  "loop-video": {
-    "problem.text": "Klip çok mu kısa?",
-    "problem.line": "Klibin paylaşım için fazla mı kısa?",
-    "problem.scene.label": "Çok kısa",
-    "hook.text": "Döngüde, sesiyle birlikte",
-    "hook.line": "Döngüde, sesiyle birlikte. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoyu döngüye al · ücretsiz, online",
-    "hook.show.labels": [
-      "0:03.8",
-      "0:11.4 · ×3"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Döngüyü ayarla",
-    "steps.1.line": "İki ila on kez, tek dosyada."
-  },
-  "merge-videos": {
-    "problem.text": "Beş klip, tek video?",
-    "problem.line": "Tek video olması gereken beş klip mi?",
-    "problem.scene.label": "5 klip",
-    "hook.text": "Senin sıranla birleşti",
-    "hook.unit": "video",
-    "hook.line": "Senin sıranla birleşti. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoları birleştir · ücretsiz, online",
-    "hook.show.labels": [
-      "3 klip",
-      "Tek film · 0:14.9"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Klipleri bırak",
-    "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Sırayı ayarla",
-    "steps.1.line": "Sırayla sürükle ve birleştir."
-  },
-  "normalize-audio": {
-    "problem.text": "Önce kısık, sonra gürültülü?",
-    "problem.line": "Kaydın bir yerde çok kısık, başka yerde çok yüksek mi?",
-    "hook.text": "Tek ses seviyesi",
-    "hook.unit": "LUFS",
-    "hook.line": "Tek ses seviyesi. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Sesi normalleştir · ücretsiz, online",
-    "hook.show.labels": [
-      "Çok kısık · -30 LUFS",
-      "-16 LUFS"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Dengele",
-    "steps.1.line": "Platformların kullandığı ses seviyesine."
-  },
-  "photos-to-video": {
-    "problem.text": "Kimsenin açmadığı fotoğraflar?",
-    "problem.line": "Kimsenin karıştırmadığı bir fotoğraf klasörü mü?",
-    "problem.scene.label": "Kimsenin açmadığı fotoğraflar",
-    "hook.text": "Fotoğraflar film",
-    "hook.line": "Fotoğraflar film. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Fotoğraftan video · ücretsiz, online",
-    "hook.show.labels": [
-      "4 fotoğraf",
-      "Tek film · 0:12.0"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Fotoğrafları bırak",
-    "steps.0.line": "Fotoğrafları buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Şarkı ekle",
-    "steps.1.line": "Her fotoğrafta yavaş yakınlaşma, şarkına göre kesilir."
-  },
-  "remove-audio-from-video": {
-    "problem.text": "Utandıran arka plan sesi?",
-    "problem.line": "Arka planda duyulmasını istemediğin bir şey mi var?",
-    "problem.scene.label": "Duyulmasın",
-    "hook.text": "Sessiz, görüntüye dokunulmadı",
-    "hook.line": "Sessiz, görüntüye dokunulmadı. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Sesi kaldır videodan · ücretsiz, online",
-    "hook.show.labels": [
-      "Sesli",
-      "Sessiz"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Sesi kaldır",
-    "steps.1.line": "Görüntü olduğu gibi kopyalanır."
-  },
-  "remove-background-noise": {
-    "problem.text": "Her çekimde fan sesi?",
-    "problem.line": "Her çekimin altında fan uğultusu mu var?",
-    "hook.text": "Uğultusuz konuşma",
-    "hook.unit": "dB",
-    "hook.line": "Uğultusuz konuşma. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Arka plan gürültüsünü kaldır · ücretsiz, online",
-    "hook.show.labels": [
-      "Uğultulu",
-      "Temiz"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Temizle",
-    "steps.1.line": "Uğultu, rüzgâr ve oda gürültüsü gitti."
-  },
-  "remove-silence-from-video": {
-    "problem.text": "Duraklamalar can sıkar mı?",
-    "problem.line": "Uzun duraklamalar konuşma videonu mu bitiriyor?",
-    "problem.scene.label": "Her yerde duraklama",
-    "hook.text": "Her duraklama gitti",
-    "hook.line": "Her duraklama gitti. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Sessizliği kaldır videodan · ücretsiz, online",
-    "hook.show.labels": [
-      "0:13.1",
-      "0:09.1 · −4.0 s"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Sessizliği kes",
-    "steps.1.line": "Görüntü ve ses birlikte kesilir."
-  },
-  "remove-video-background": {
-    "problem.text": "Yeşil perde yok mu?",
-    "problem.line": "Evde yeşil perde yok mu?",
-    "problem.scene.label": "Yeşil perde yok",
-    "hook.text": "Sen, istediğin arka planda",
-    "hook.unit": "arka plan",
-    "hook.line": "Sen, istediğin arka planda. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video Arka Planını Kaldır · ücretsiz, online",
-    "hook.show.labels": [
-      "Önce",
-      "Sonra"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Arka plan seç",
-    "steps.1.line": "Bulanık, bir renk, yeşil ya da bir resim."
-  },
-  "resize-video": {
-    "problem.text": "Dosya çok mu büyük?",
-    "problem.line": "4K bir dosya hiçbir yere gönderilemeyecek kadar mı büyük?",
-    "hook.text": "Daha küçük, aynı oran",
-    "hook.line": "Daha küçük, aynı oran. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video boyutlandır · ücretsiz, online",
-    "hook.show.labels": [
-      "1920×1080 · 17.4 MB",
-      "1280×720 · 6.2 MB · −64%"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Boyutu seç",
-    "steps.1.line": "4K'dan 1080p'ye, 1080p'den 720p'ye."
-  },
-  "reverse-video": {
-    "problem.text": "Geriye mi oynasın?",
-    "problem.line": "Bir klibin geriye doğru oynamasını mı istiyorsun?",
-    "problem.scene.label": "Geriye mi oynasın?",
-    "hook.text": "Tek tıkla geriye",
-    "hook.line": "Tek tıkla geriye. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videoyu tersine çevir · ücretsiz, online",
-    "hook.show.labels": [
-      "Klip",
-      "Ters"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Ters çevir",
-    "steps.1.line": "Ses de ters çevrilir, istersen çevrilmez."
-  },
-  "rotate-video": {
-    "problem.text": "Yan mı çektin?",
-    "problem.line": "Yan mı çektin?",
-    "hook.text": "Dik, yeniden kodlamadan",
-    "hook.line": "Dik, yeniden kodlamadan. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Döndür video · ücretsiz, online",
-    "hook.show.labels": [
-      "Yan",
-      "Dik"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Çevir",
-    "steps.1.line": "Döndür ya da aynala, hiçbir şey yeniden kodlanmaz."
-  },
-  "sped-up-slowed-reverb": {
-    "problem.text": "Sped up versiyon mu?",
-    "problem.line": "Şarkının hızlandırılmış versiyonunu mu istiyorsun?",
-    "problem.scene.label": "Editörde saatler",
-    "hook.text": "Sped up ya da slowed + reverb",
-    "hook.line": "Sped up ya da slowed + reverb. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Sped up ve slowed + reverb · ücretsiz, online",
-    "hook.show.labels": [
-      "Orijinal",
-      "Sped up · 1.25×"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Şarkıyı bırak",
-    "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Hızı seç",
-    "steps.1.line": "Sped up ya da reverb'li slowed."
-  },
-  "split-screen-video": {
-    "problem.text": "İki video, tek kare?",
-    "problem.line": "Yan yana oynaması gereken iki video mu?",
-    "problem.scene.label": "2 video, 2 paylaşım",
-    "hook.text": "Yan yana, senkron",
-    "hook.unit": "video",
-    "hook.line": "Yan yana, senkron. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Bölünmüş ekran video · ücretsiz, online",
-    "hook.show.labels": [
-      "2 klip",
-      "Tek kare · 0:04.6"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Klipleri bırak",
-    "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Düzeni seç",
-    "steps.1.line": "Yan yana ya da alt alta."
-  },
-  "tiktok-captions": {
-    "problem.text": "Büyük üreticilerdeki gibi altyazı?",
-    "problem.line": "İçerik üreticilerin kullandığı iri, kalın altyazıları mı istiyorsun?",
-    "hook.text": "Konuştukça kalın kelimeler",
-    "hook.line": "Konuştukça kalın kelimeler. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "TikTok tarzı altyazı · ücretsiz, online",
-    "hook.show.labels": [
-      "Önce",
-      "Sonra"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Dinliyor",
-    "steps.1.line": "Her seferinde birkaç kelime, tam ortada."
-  },
-  "video-collage": {
-    "problem.text": "Dört klip, tek paylaşım?",
-    "problem.line": "Tek paylaşımda olmasını istediğin dört klip mi var?",
-    "problem.scene.label": "4 klip, 4 paylaşım",
-    "hook.text": "Tek kare, dört klip",
-    "hook.unit": "klip",
-    "hook.line": "Tek kare, dört klip. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video kolajı · ücretsiz, online",
-    "hook.show.labels": [
-      "4 klip",
-      "Tek kare · 0:03.8"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Klipleri bırak",
-    "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Izgarayı seç",
-    "steps.1.line": "İki ila dört video, birlikte oynar."
-  },
-  "video-compressor": {
-    "problem.text": "Göndermeye büyük mü?",
-    "problem.line": "Videon göndermek için fazla mı büyük?",
-    "hook.text": "Küçük, bedeli de ortada",
-    "hook.line": "Küçük, bedeli de ortada. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video Sıkıştırma · ücretsiz, online",
-    "hook.show.labels": [
-      "1920×1080 · 17.4 MB",
-      "1920×1080 · 9.3 MB · −47%"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Sıkıştır",
-    "steps.1.line": "Boyut sınırı yok, çünkü sunucu yok."
-  },
-  "video-converter": {
-    "problem.text": "MOV oynamıyor mu?",
-    "problem.line": "Hiçbir yerde oynamayan bir MOV dosyası mı?",
-    "problem.scene.label": "Oynamıyor",
-    "hook.text": "Her video, her format",
-    "hook.line": "Her video, her format. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video Dönüştürücü · ücretsiz, online",
-    "hook.show.labels": [
-      "MOV · 1.6 MB · oynamıyor",
-      "MP4 · 1.2 MB · her yerde oynar"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Formatı seç",
-    "steps.1.line": "MP4, WebM ya da MOV, hangisi olursa."
-  },
-  "video-editor": {
-    "problem.text": "Editörler çok mu ağır?",
-    "problem.line": "Tek bir hızlı video için ağır bir editör mü kuracaksın?",
-    "problem.scene.label": "Ağır bir editör",
-    "hook.text": "Tarayıcında bir editör",
-    "hook.unit": "kurulum",
-    "hook.line": "Tarayıcında bir editör. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Online Video Düzenleyici · ücretsiz, online",
-    "hook.show.labels": [
-      "",
-      "Klipler zaman çizelgesinde"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Klipleri bırak",
-    "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Kırp ve diz",
-    "steps.1.line": "Zaman çizelgesinde klipler, müzik, dışa aktarma."
-  },
-  "video-filters": {
-    "problem.text": "Çok mu karanlık?",
-    "problem.line": "Videon çok karanlık mı çıktı?",
-    "hook.text": "Parlak, sıcak, her görünüm",
-    "hook.line": "Parlak, sıcak, her görünüm. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video filtreleri · ücretsiz, online",
-    "hook.show.labels": [
-      "Orijinal",
-      "Filtreli"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Filtre seç",
-    "steps.1.line": "Canlı önizlemeyle."
-  },
-  "video-info": {
-    "problem.text": "Bu dosyada ne var?",
-    "problem.line": "Bu dosya neden yüklenmiyor?",
-    "problem.scene.label": "Yükleme başarısız",
-    "hook.text": "Dosyanın her ayrıntısı",
-    "hook.unit": "fps",
-    "hook.line": "Dosyanın her ayrıntısı. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video bilgisi · ücretsiz, online",
-    "hook.show.labels": [
-      "",
-      "Dosyada ne var"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Dosyayı bırak",
-    "steps.1.line": "Codec, bit hızı, kare hızı, bir saniyede."
-  },
-  "video-progress-bar": {
-    "problem.text": "Erken mi ayrılıyorlar?",
-    "problem.line": "İnsanlar videondan çok erken mi ayrılıyor?",
-    "problem.scene.label": "Kaydırıp geçti",
-    "hook.text": "İzletmeye devam eden çubuk",
-    "hook.line": "İzletmeye devam eden çubuk. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "İlerleme çubuğu video için · ücretsiz, online",
-    "hook.show.labels": [
-      "",
-      "İlerleme çubuğu"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Çubuğu ekle",
-    "steps.1.line": "Video oynadıkça dolar."
-  },
-  "video-speed": {
-    "problem.text": "Çok mu yavaş?",
-    "problem.line": "Videon sürünüyor mu?",
-    "problem.scene.label": "Sürünüyor",
-    "hook.text": "Hızlı ya da yavaş",
-    "hook.line": "Hızlı ya da yavaş. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video hızı · ücretsiz, online",
-    "hook.show.labels": [
-      "Orijinal",
-      "4× hızlı"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Hızı seç",
-    "steps.1.line": "Dörtte birinden sekiz katına kadar."
-  },
-  "video-splitter": {
-    "problem.text": "Uzun video, çok Shorts?",
-    "problem.line": "Tek uzun video var ama Shorts lazım mı?",
-    "problem.scene.label": "Tek uzun video",
-    "hook.text": "Sahne değişimlerinde böl",
-    "hook.unit": "sahne bulundu",
-    "hook.line": "Sahne değişimlerinde böl. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video Bölme · ücretsiz, online",
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Videoyu bırak",
-    "steps.1.line": "Sahnenin değiştiği yerden böler."
-  },
-  "video-to-frames": {
-    "problem.text": "Videodan bir kare mi lazım?",
-    "problem.line": "Videodan bir kare mi lazım?",
-    "problem.scene.label": "Bir kare lazım",
-    "hook.text": "İstediğin her kare",
-    "hook.line": "İstediğin her kare. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videodan Kareler · ücretsiz, online",
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Hızı seç",
-    "steps.1.line": "Saniyede bir ya da on, hepsi tek zip'te."
-  },
-  "video-to-gif": {
-    "problem.text": "GIF olması mı lazım?",
-    "problem.line": "Sohbet sadece GIF mi kabul ediyor?",
-    "problem.scene.label": "Sohbet GIF istiyor",
-    "hook.text": "Her klipten GIF",
-    "hook.line": "Her klipten GIF. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Videodan GIF · ücretsiz, online",
-    "hook.show.labels": [
-      "MP4",
-      "GIF"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Anı seç",
-    "steps.1.line": "Başlangıç, süre, kare hızı, genişlik."
-  },
-  "video-to-mp3": {
-    "problem.text": "Sadece ses mi?",
-    "problem.line": "O videonun sadece sesini mi istiyorsun?",
-    "problem.scene.label": "Sadece ses",
-    "hook.text": "Ses, MP3 olarak",
-    "hook.line": "Ses, MP3 olarak. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video MP3 · ücretsiz, online",
-    "hook.show.labels": [
-      "MP4 · 1.6 MB",
-      "MP3 · 91 KB"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Formatı seç",
-    "steps.1.line": "MP3, WAV ya da OGG."
-  },
-  "video-trimmer": {
-    "problem.text": "Uzun mu?",
-    "problem.line": "Videon çok mu uzun?",
-    "problem.scene.label": "Çok uzun",
-    "hook.text": "Sadece istediğin kısım",
-    "hook.line": "Sadece istediğin kısım. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video Kesme · ücretsiz, online",
-    "hook.show.labels": [
-      "0:13.1",
-      "0:03.2 · −9.9 s"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Tutamaçları sürükle",
-    "steps.1.line": "Önizle, kaydet, ses senkron."
-  },
-  "video-volume-booster": {
-    "problem.text": "Hiç duyulmuyor mu?",
-    "problem.line": "Videonun sesi duyulmayacak kadar mı kısık?",
-    "hook.text": "Yüksek, çıtırtısız",
-    "hook.unit": "dB",
-    "hook.line": "Yüksek, çıtırtısız. Ücretsiz, doğrudan tarayıcında.",
-    "hook.tag": "Video sesini yükselt · ücretsiz, online",
-    "hook.show.labels": [
-      "Çok kısık",
-      "Daha yüksek"
-    ],
-    "end.text": "Ücretsiz · özel · yüklenmez",
-    "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
-    "steps.0.text": "Videoyu bırak",
-    "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
-    "steps.1.text": "Yükselt",
-    "steps.1.line": "Çıtırtısız daha yüksek, görüntüye dokunulmaz."
-  }
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Çerçeve ekle",
+  "steps.1.line": "Bir renk seç, görüntünün tamamı kadrajda kalsın."
+ },
+ "add-logo-to-video": {
+  "problem.text": "Logo elle mi eklenir?",
+  "problem.line": "Her videoya logonu elle mi ekliyorsun?",
+  "problem.scene.label": "Yine elle logo",
+  "hook.text": "Logon köşede",
+  "hook.line": "Logon köşede. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoya logo ekle · ücretsiz, online",
+  "hook.show.labels": [
+   "Önce",
+   "Sonra"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Logoyu yerleştir",
+  "steps.1.line": "Logoyu bırak, köşeyi ve boyutu seç."
+ },
+ "add-music-to-video": {
+  "problem.text": "Sessiz video, editör yok mu?",
+  "problem.line": "Videoya şarkı koymak istiyorsun ama editör yok mu?",
+  "problem.scene.label": "Müzik yok",
+  "hook.text": "Videonun altına müzik",
+  "hook.unit": "şarkı",
+  "hook.line": "Videonun altına müzik. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoya müzik ekle · ücretsiz, online",
+  "hook.show.labels": [
+   "Önce",
+   "Sonra"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Şarkıyı ekle",
+  "steps.1.line": "Şarkıyı bırak. Senin için kırpılır ve sona doğru kısılır."
+ },
+ "add-text-to-video": {
+  "problem.text": "Kimse sesli izlemiyor mu?",
+  "problem.line": "Çoğu kişi videoyu sessiz izliyor.",
+  "hook.text": "Her yerde okunan yazı",
+  "hook.line": "Her yerde okunan yazı. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoya yazı ekle · ücretsiz, online",
+  "hook.show.labels": [
+   "Önce",
+   "Sonra"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Yazını yaz",
+  "steps.1.line": "Yaz, üst ya da alt seç, hep okunaklı kalsın."
+ },
+ "audio-converter": {
+  "problem.text": "Yine yanlış ses formatı mı?",
+  "problem.line": "Uygulama MP3 istiyor, sende M4A mı var?",
+  "problem.scene.label": "Uygulama MP3 istiyor",
+  "hook.text": "Her ses, her format",
+  "hook.line": "Her ses, her format. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Ses dönüştürücü · ücretsiz, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Formatı seç",
+  "steps.1.line": "MP3, WAV ya da OGG ve bit hızını seç."
+ },
+ "audio-cutter": {
+  "problem.text": "Şarkıdan on saniye mi lazım?",
+  "problem.line": "O şarkıdan sadece on saniye mi lazım?",
+  "problem.scene.label": "On saniye lazım",
+  "hook.text": "Sadece lazım olan kısım",
+  "hook.line": "Sadece lazım olan kısım. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Ses kes · ücretsiz, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 704 KB"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Parçayı kes",
+  "steps.1.line": "Başlangıcı ve süreyi seç, yumuşak bir kararmayla."
+ },
+ "audio-joiner": {
+  "problem.text": "Üç kayıt, tek dosya?",
+  "problem.line": "Tek dosya olması gereken üç kayıt mı?",
+  "problem.scene.label": "3 kayıt",
+  "hook.text": "Senin sıranla birleşti",
+  "hook.unit": "dosya",
+  "hook.line": "Senin sıranla birleşti. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Ses birleştir · ücretsiz, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.6 MB"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Birleştir",
+  "steps.1.line": "Sırayı ayarla, geçiş ekle, tek dosya kaydet."
+ },
+ "audio-to-video": {
+  "problem.text": "YouTube MP3 almıyor mu?",
+  "problem.line": "YouTube tek başına MP3 kabul etmiyor.",
+  "problem.scene.label": "Sadece video",
+  "hook.text": "Sesin, video olarak",
+  "hook.line": "Sesin, video olarak. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Sesten videoya · ücretsiz, online",
+  "hook.show.labels": [
+   "",
+   "Sesin, video olarak"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Videoyu yap",
+  "steps.1.line": "Sesin, bir kapak ve onunla oynayan çubuklar."
+ },
+ "auto-subtitles": {
+  "problem.text": "Altyazıyı elle mi yazıyorsun?",
+  "problem.line": "Hâlâ altyazıyı elle mi yazıyorsun?",
+  "problem.scene.label": "Her kelimeyi yazmak",
+  "hook.text": "Konuşmadan altyazı",
+  "hook.line": "Konuşmadan altyazı. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Otomatik altyazı · ücretsiz, online",
+  "hook.show.labels": [
+   "",
+   "Altyazı"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Dinliyor",
+  "steps.1.line": "Whisper her kelimeyi yazar, tam tarayıcında."
+ },
+ "blur-background-video": {
+  "problem.text": "Yatay video, dikey akış?",
+  "problem.line": "Dikey akışta yatay video mu?",
+  "hook.text": "Dikey, hiçbir şey kesilmez",
+  "hook.line": "Dikey, hiçbir şey kesilmez. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Bulanık arka planlı dikey video · ücretsiz, online",
+  "hook.show.labels": [
+   "Geniş",
+   "Dikey, bulanık dolgu"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Bulanıkla doldur",
+  "steps.1.line": "Bulanık kopya kareyi doldurur, hiçbir yer kesilmez."
+ },
+ "boomerang-video": {
+  "problem.text": "Sıkıcı klip mi?",
+  "problem.line": "Bir saniyede biten bir klip mi?",
+  "problem.scene.label": "Bir saniyede bitti",
+  "hook.text": "İleri, geri, tekrar",
+  "hook.line": "İleri, geri, tekrar. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Boomerang yap · ücretsiz, online",
+  "hook.show.labels": [
+   "Klip",
+   "Boomerang"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Döngüyü yap",
+  "steps.1.line": "İleri, geri, tekrar, tek tıkla."
+ },
+ "burn-subtitles": {
+  "problem.text": "Altyazı kayboluyor mu?",
+  "problem.line": "Yükleyince altyazıların mı kayboluyor?",
+  "problem.scene.label": "Altyazı gitti",
+  "hook.text": "Altyazı videoya gömülü",
+  "hook.line": "Altyazı videoya gömülü. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoya altyazı ekle · ücretsiz, online",
+  "hook.show.labels": [
+   "Önce",
+   "Sonra"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Videoya göm",
+  "steps.1.line": "Videoyu ve altyazı dosyasını bırak."
+ },
+ "change-key": {
+  "problem.text": "Söylemek için çok mu tiz?",
+  "problem.line": "Şarkıya eşlik etmek için fazla tiz mi?",
+  "problem.scene.label": "Söylemek için fazla tiz",
+  "hook.text": "Aynı tempo, yeni ton",
+  "hook.line": "Aynı tempo, yeni ton. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Şarkının tonunu değiştir · ücretsiz, online",
+  "hook.show.labels": [
+   "M4A · 1.4 MB",
+   "MP3 · 1.4 MB"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Tonu kaydır",
+  "steps.1.line": "Yukarı ya da aşağı kaydır, tempo aynı kalır."
+ },
+ "crop-video": {
+  "problem.text": "Yatay video Reels'e mi?",
+  "problem.line": "Yatay videon Reels'te küçücük mü görünüyor?",
+  "hook.text": "Akış için kırpıldı",
+  "hook.line": "Akış için kırpıldı. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Kırp video · ücretsiz, online",
+  "hook.show.labels": [
+   "Geniş",
+   "Kırpılmış"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Kareyi seç",
+  "steps.1.line": "Kareyi önemli olan yere sürükle."
+ },
+ "cut-part-of-video": {
+  "problem.text": "Tek an her şeyi bozar mı?",
+  "problem.line": "Ortadaki tek kötü an tüm videoyu mu bozuyor?",
+  "problem.scene.label": "Tek kötü an",
+  "hook.text": "Kısım gitti, gerisi birleşti",
+  "hook.line": "Kısım gitti, gerisi birleşti. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Bir kısmı sil videodan · ücretsiz, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:08.3 · −4.8 s"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Kesip çıkar",
+  "steps.1.line": "Kısmı işaretle, geri kalanı birleşsin."
+ },
+ "fade-video": {
+  "problem.text": "Ani başlangıç, ani bitiş?",
+  "problem.line": "Videon çok ani mi başlıyor ve bitiyor?",
+  "hook.text": "Siyahtan gir, siyaha çık",
+  "hook.line": "Siyahtan gir, siyaha çık. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Belirme ve kararma video · ücretsiz, online",
+  "hook.show.labels": [
+   "Ani",
+   "Yumuşak"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Geçişleri ekle",
+  "steps.1.line": "Görüntü ve ses birlikte kararır."
+ },
+ "key-finder": {
+  "problem.text": "Bu şarkı hangi tonda?",
+  "problem.line": "İki şarkıyı karıştırıyorsun ama hangi tonda?",
+  "problem.scene.label": "Kulakla tahmin",
+  "hook.text": "Ton ve Camelot kodu",
+  "hook.line": "Ton ve Camelot kodu. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Şarkı tonu · ücretsiz, online",
+  "hook.show.labels": [
+   "",
+   "Ton bulundu"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Şarkıyı bırak",
+  "steps.1.line": "Tonu dinler ve Camelot kodunu verir."
+ },
+ "loop-video": {
+  "problem.text": "Klip çok mu kısa?",
+  "problem.line": "Klibin paylaşım için fazla mı kısa?",
+  "problem.scene.label": "Çok kısa",
+  "hook.text": "Döngüde, sesiyle birlikte",
+  "hook.line": "Döngüde, sesiyle birlikte. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoyu döngüye al · ücretsiz, online",
+  "hook.show.labels": [
+   "0:03.8",
+   "0:11.4 · ×3"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Döngüyü ayarla",
+  "steps.1.line": "İki ila on kez, tek dosyada."
+ },
+ "merge-videos": {
+  "problem.text": "Beş klip, tek video?",
+  "problem.line": "Tek video olması gereken beş klip mi?",
+  "problem.scene.label": "5 klip",
+  "hook.text": "Senin sıranla birleşti",
+  "hook.unit": "video",
+  "hook.line": "Senin sıranla birleşti. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoları birleştir · ücretsiz, online",
+  "hook.show.labels": [
+   "3 klip",
+   "Tek film · 0:14.9"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Klipleri bırak",
+  "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Sırayı ayarla",
+  "steps.1.line": "Sırayla sürükle ve birleştir."
+ },
+ "normalize-audio": {
+  "problem.text": "Önce kısık, sonra gürültülü?",
+  "problem.line": "Kaydın bir yerde çok kısık, başka yerde çok yüksek mi?",
+  "hook.text": "Tek ses seviyesi",
+  "hook.unit": "LUFS",
+  "hook.line": "Tek ses seviyesi. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Sesi normalleştir · ücretsiz, online",
+  "hook.show.labels": [
+   "Çok kısık · -30 LUFS",
+   "-16 LUFS"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Dengele",
+  "steps.1.line": "Platformların kullandığı ses seviyesine."
+ },
+ "photos-to-video": {
+  "problem.text": "Kimsenin açmadığı fotoğraflar?",
+  "problem.line": "Kimsenin karıştırmadığı bir fotoğraf klasörü mü?",
+  "problem.scene.label": "Kimsenin açmadığı fotoğraflar",
+  "hook.text": "Fotoğraflar film",
+  "hook.line": "Fotoğraflar film. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Fotoğraftan video · ücretsiz, online",
+  "hook.show.labels": [
+   "4 fotoğraf",
+   "Tek film · 0:12.0"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Fotoğrafları bırak",
+  "steps.0.line": "Fotoğrafları buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Şarkı ekle",
+  "steps.1.line": "Her fotoğrafta yavaş yakınlaşma, şarkına göre kesilir."
+ },
+ "remove-audio-from-video": {
+  "problem.text": "Utandıran arka plan sesi?",
+  "problem.line": "Arka planda duyulmasını istemediğin bir şey mi var?",
+  "problem.scene.label": "Duyulmasın",
+  "hook.text": "Sessiz, görüntüye dokunulmadı",
+  "hook.line": "Sessiz, görüntüye dokunulmadı. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Sesi kaldır videodan · ücretsiz, online",
+  "hook.show.labels": [
+   "Sesli",
+   "Sessiz"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Sesi kaldır",
+  "steps.1.line": "Görüntü olduğu gibi kopyalanır."
+ },
+ "remove-background-noise": {
+  "problem.text": "Her çekimde fan sesi?",
+  "problem.line": "Her çekimin altında fan uğultusu mu var?",
+  "hook.text": "Uğultusuz konuşma",
+  "hook.unit": "dB",
+  "hook.line": "Uğultusuz konuşma. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Arka plan gürültüsünü kaldır · ücretsiz, online",
+  "hook.show.labels": [
+   "Uğultulu",
+   "Temiz"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Temizle",
+  "steps.1.line": "Uğultu, rüzgâr ve oda gürültüsü gitti."
+ },
+ "remove-silence-from-video": {
+  "problem.text": "Duraklamalar can sıkar mı?",
+  "problem.line": "Uzun duraklamalar konuşma videonu mu bitiriyor?",
+  "problem.scene.label": "Her yerde duraklama",
+  "hook.text": "Her duraklama gitti",
+  "hook.line": "Her duraklama gitti. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Sessizliği kaldır videodan · ücretsiz, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:09.1 · −4.0 s"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Sessizliği kes",
+  "steps.1.line": "Görüntü ve ses birlikte kesilir."
+ },
+ "remove-video-background": {
+  "problem.text": "Yeşil perde yok mu?",
+  "problem.line": "Evde yeşil perde yok mu?",
+  "problem.scene.label": "Yeşil perde yok",
+  "hook.text": "Sen, istediğin arka planda",
+  "hook.unit": "arka plan",
+  "hook.line": "Sen, istediğin arka planda. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video Arka Planını Kaldır · ücretsiz, online",
+  "hook.show.labels": [
+   "Önce",
+   "Sonra"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Arka plan seç",
+  "steps.1.line": "Bulanık, bir renk, yeşil ya da bir resim."
+ },
+ "resize-video": {
+  "problem.text": "Dosya çok mu büyük?",
+  "problem.line": "4K bir dosya hiçbir yere gönderilemeyecek kadar mı büyük?",
+  "hook.text": "Daha küçük, aynı oran",
+  "hook.line": "Daha küçük, aynı oran. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video boyutlandır · ücretsiz, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1280×720 · 6.2 MB · −64%"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Boyutu seç",
+  "steps.1.line": "4K'dan 1080p'ye, 1080p'den 720p'ye."
+ },
+ "reverse-video": {
+  "problem.text": "Geriye mi oynasın?",
+  "problem.line": "Bir klibin geriye doğru oynamasını mı istiyorsun?",
+  "problem.scene.label": "Geriye mi oynasın?",
+  "hook.text": "Tek tıkla geriye",
+  "hook.line": "Tek tıkla geriye. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videoyu tersine çevir · ücretsiz, online",
+  "hook.show.labels": [
+   "Klip",
+   "Ters"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Ters çevir",
+  "steps.1.line": "Ses de ters çevrilir, istersen çevrilmez."
+ },
+ "rotate-video": {
+  "problem.text": "Yan mı çektin?",
+  "problem.line": "Yan mı çektin?",
+  "hook.text": "Dik, yeniden kodlamadan",
+  "hook.line": "Dik, yeniden kodlamadan. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Döndür video · ücretsiz, online",
+  "hook.show.labels": [
+   "Yan",
+   "Dik"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Çevir",
+  "steps.1.line": "Döndür ya da aynala, hiçbir şey yeniden kodlanmaz."
+ },
+ "sped-up-slowed-reverb": {
+  "problem.text": "Sped up versiyon mu?",
+  "problem.line": "Şarkının hızlandırılmış versiyonunu mu istiyorsun?",
+  "problem.scene.label": "Editörde saatler",
+  "hook.text": "Sped up ya da slowed + reverb",
+  "hook.line": "Sped up ya da slowed + reverb. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Sped up ve slowed + reverb · ücretsiz, online",
+  "hook.show.labels": [
+   "Orijinal",
+   "Sped up · 1.25×"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Şarkıyı bırak",
+  "steps.0.line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Hızı seç",
+  "steps.1.line": "Sped up ya da reverb'li slowed."
+ },
+ "split-screen-video": {
+  "problem.text": "İki video, tek kare?",
+  "problem.line": "Yan yana oynaması gereken iki video mu?",
+  "problem.scene.label": "2 video, 2 paylaşım",
+  "hook.text": "Yan yana, senkron",
+  "hook.unit": "video",
+  "hook.line": "Yan yana, senkron. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Bölünmüş ekran video · ücretsiz, online",
+  "hook.show.labels": [
+   "2 klip",
+   "Tek kare · 0:04.6"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Klipleri bırak",
+  "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Düzeni seç",
+  "steps.1.line": "Yan yana ya da alt alta."
+ },
+ "tiktok-captions": {
+  "problem.text": "Ünlüler gibi altyazı mı?",
+  "problem.line": "İçerik üreticilerin kullandığı iri, kalın altyazıları mı istiyorsun?",
+  "hook.text": "Konuştukça kalın kelimeler",
+  "hook.line": "Konuştukça kalın kelimeler. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "TikTok tarzı altyazı · ücretsiz, online",
+  "hook.show.labels": [
+   "Önce",
+   "Sonra"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Dinliyor",
+  "steps.1.line": "Her seferinde birkaç kelime, tam ortada."
+ },
+ "video-collage": {
+  "problem.text": "Dört klip, tek paylaşım?",
+  "problem.line": "Tek paylaşımda olmasını istediğin dört klip mi var?",
+  "problem.scene.label": "4 klip, 4 paylaşım",
+  "hook.text": "Tek kare, dört klip",
+  "hook.unit": "klip",
+  "hook.line": "Tek kare, dört klip. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video kolajı · ücretsiz, online",
+  "hook.show.labels": [
+   "4 klip",
+   "Tek kare · 0:03.8"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Klipleri bırak",
+  "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Izgarayı seç",
+  "steps.1.line": "İki ila dört video, birlikte oynar."
+ },
+ "video-compressor": {
+  "problem.text": "Göndermeye büyük mü?",
+  "problem.line": "Videon göndermek için fazla mı büyük?",
+  "hook.text": "Küçük, bedeli de ortada",
+  "hook.line": "Küçük, bedeli de ortada. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video Sıkıştırma · ücretsiz, online",
+  "hook.show.labels": [
+   "1920×1080 · 17.4 MB",
+   "1920×1080 · 9.3 MB · −47%"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Sıkıştır",
+  "steps.1.line": "Boyut sınırı yok, çünkü sunucu yok."
+ },
+ "video-converter": {
+  "problem.text": "MOV oynamıyor mu?",
+  "problem.line": "Hiçbir yerde oynamayan bir MOV dosyası mı?",
+  "problem.scene.label": "Oynamıyor",
+  "hook.text": "Her video, her format",
+  "hook.line": "Her video, her format. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video Dönüştürücü · ücretsiz, online",
+  "hook.show.labels": [
+   "MOV · 1.6 MB · oynamıyor",
+   "MP4 · 1.2 MB · her yerde oynar"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Formatı seç",
+  "steps.1.line": "MP4, WebM ya da MOV, hangisi olursa."
+ },
+ "video-editor": {
+  "problem.text": "Editörler çok mu ağır?",
+  "problem.line": "Tek bir hızlı video için ağır bir editör mü kuracaksın?",
+  "problem.scene.label": "Ağır bir editör",
+  "hook.text": "Tarayıcında bir editör",
+  "hook.unit": "kurulum",
+  "hook.line": "Tarayıcında bir editör. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Online Video Düzenleyici · ücretsiz, online",
+  "hook.show.labels": [
+   "",
+   "Klipler zaman çizelgesinde"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Klipleri bırak",
+  "steps.0.line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Kırp ve diz",
+  "steps.1.line": "Zaman çizelgesinde klipler, müzik, dışa aktarma."
+ },
+ "video-filters": {
+  "problem.text": "Çok mu karanlık?",
+  "problem.line": "Videon çok karanlık mı çıktı?",
+  "hook.text": "Parlak, sıcak, her görünüm",
+  "hook.line": "Parlak, sıcak, her görünüm. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video filtreleri · ücretsiz, online",
+  "hook.show.labels": [
+   "Orijinal",
+   "Filtreli"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Filtre seç",
+  "steps.1.line": "Canlı önizlemeyle."
+ },
+ "video-info": {
+  "problem.text": "Bu dosyada ne var?",
+  "problem.line": "Bu dosya neden yüklenmiyor?",
+  "problem.scene.label": "Yükleme başarısız",
+  "hook.text": "Dosyanın her ayrıntısı",
+  "hook.unit": "fps",
+  "hook.line": "Dosyanın her ayrıntısı. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video bilgisi · ücretsiz, online",
+  "hook.show.labels": [
+   "",
+   "Dosyada ne var"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Dosyayı bırak",
+  "steps.1.line": "Codec, bit hızı, kare hızı, bir saniyede."
+ },
+ "video-progress-bar": {
+  "problem.text": "Erken mi ayrılıyorlar?",
+  "problem.line": "İnsanlar videondan çok erken mi ayrılıyor?",
+  "problem.scene.label": "Kaydırıp geçti",
+  "hook.text": "İzletmeye devam eden çubuk",
+  "hook.line": "İzletmeye devam eden çubuk. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "İlerleme çubuğu video için · ücretsiz, online",
+  "hook.show.labels": [
+   "",
+   "İlerleme çubuğu"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Çubuğu ekle",
+  "steps.1.line": "Video oynadıkça dolar."
+ },
+ "video-speed": {
+  "problem.text": "Çok mu yavaş?",
+  "problem.line": "Videon sürünüyor mu?",
+  "problem.scene.label": "Sürünüyor",
+  "hook.text": "Hızlı ya da yavaş",
+  "hook.line": "Hızlı ya da yavaş. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video hızı · ücretsiz, online",
+  "hook.show.labels": [
+   "Orijinal",
+   "4× hızlı"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Hızı seç",
+  "steps.1.line": "Dörtte birinden sekiz katına kadar."
+ },
+ "video-splitter": {
+  "problem.text": "Uzun video, çok Shorts?",
+  "problem.line": "Tek uzun video var ama Shorts lazım mı?",
+  "problem.scene.label": "Tek uzun video",
+  "hook.text": "Sahne değişimlerinde böl",
+  "hook.unit": "sahne bulundu",
+  "hook.line": "Sahne değişimlerinde böl. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video Bölme · ücretsiz, online",
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Videoyu bırak",
+  "steps.1.line": "Sahnenin değiştiği yerden böler."
+ },
+ "video-to-frames": {
+  "problem.text": "Videodan bir kare mi lazım?",
+  "problem.line": "Videodan bir kare mi lazım?",
+  "problem.scene.label": "Bir kare lazım",
+  "hook.text": "İstediğin her kare",
+  "hook.line": "İstediğin her kare. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videodan Kareler · ücretsiz, online",
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Hızı seç",
+  "steps.1.line": "Saniyede bir ya da on, hepsi tek zip'te."
+ },
+ "video-to-gif": {
+  "problem.text": "GIF olması mı lazım?",
+  "problem.line": "Sohbet sadece GIF mi kabul ediyor?",
+  "problem.scene.label": "Sohbet GIF istiyor",
+  "hook.text": "Her klipten GIF",
+  "hook.line": "Her klipten GIF. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Videodan GIF · ücretsiz, online",
+  "hook.show.labels": [
+   "MP4",
+   "GIF"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Anı seç",
+  "steps.1.line": "Başlangıç, süre, kare hızı, genişlik."
+ },
+ "video-to-mp3": {
+  "problem.text": "Sadece ses mi?",
+  "problem.line": "O videonun sadece sesini mi istiyorsun?",
+  "problem.scene.label": "Sadece ses",
+  "hook.text": "Ses, MP3 olarak",
+  "hook.line": "Ses, MP3 olarak. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video MP3 · ücretsiz, online",
+  "hook.show.labels": [
+   "MP4 · 1.6 MB",
+   "MP3 · 91 KB"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Formatı seç",
+  "steps.1.line": "MP3, WAV ya da OGG."
+ },
+ "video-trimmer": {
+  "problem.text": "Uzun mu?",
+  "problem.line": "Videon çok mu uzun?",
+  "problem.scene.label": "Çok uzun",
+  "hook.text": "Sadece istediğin kısım",
+  "hook.line": "Sadece istediğin kısım. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video Kesme · ücretsiz, online",
+  "hook.show.labels": [
+   "0:13.1",
+   "0:03.2 · −9.9 s"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Tutamaçları sürükle",
+  "steps.1.line": "Önizle, kaydet, ses senkron."
+ },
+ "video-volume-booster": {
+  "problem.text": "Hiç duyulmuyor mu?",
+  "problem.line": "Videonun sesi duyulmayacak kadar mı kısık?",
+  "hook.text": "Yüksek, çıtırtısız",
+  "hook.unit": "dB",
+  "hook.line": "Yüksek, çıtırtısız. Ücretsiz, doğrudan tarayıcında.",
+  "hook.tag": "Video sesini yükselt · ücretsiz, online",
+  "hook.show.labels": [
+   "Çok kısık",
+   "Daha yüksek"
+  ],
+  "end.text": "Ücretsiz · özel · yüklenmez",
+  "end.line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "steps.0.text": "Videoyu bırak",
+  "steps.0.line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+  "steps.1.text": "Yükselt",
+  "steps.1.line": "Çıtırtısız daha yüksek, görüntüye dokunulmaz."
+ }
 }

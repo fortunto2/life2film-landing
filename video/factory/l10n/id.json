@@ -277,7 +277,7 @@
  "fade-video": {
   "problem.text": "Awal dan akhir mendadak?",
   "problem.line": "Video Anda mulai dan berakhir terlalu mendadak?",
-  "hook.text": "Masuk dari hitam, keluar ke hitam",
+  "hook.text": "Dari hitam, ke hitam",
   "hook.line": "Masuk dari hitam, keluar ke hitam. Gratis, langsung di browser.",
   "hook.tag": "Fade In, Fade Out Video · gratis, online",
   "hook.show.labels": [
@@ -347,7 +347,7 @@
   "steps.1.line": "Seret sesuai urutan lalu gabungkan."
  },
  "normalize-audio": {
-  "problem.text": "Terlalu pelan, lalu terlalu keras?",
+  "problem.text": "Pelan, lalu terlalu keras?",
   "problem.line": "Rekaman Anda terlalu pelan di satu bagian, terlalu keras di bagian lain?",
   "hook.text": "Satu level volume yang rata",
   "hook.unit": "LUFS",
@@ -456,7 +456,7 @@
   "steps.1.line": "Blur, warna, hijau atau gambar."
  },
  "resize-video": {
-  "problem.text": "File terlalu besar untuk dikirim?",
+  "problem.text": "File terlalu besar?",
   "problem.line": "File 4K terlalu besar untuk dikirim ke mana pun?",
   "hook.text": "Lebih kecil, bentuk sama",
   "hook.line": "Lebih kecil, bentuk sama. Gratis, langsung di browser.",
@@ -674,7 +674,7 @@
   "problem.text": "Penonton pergi terlalu cepat?",
   "problem.line": "Penonton meninggalkan video Anda terlalu cepat?",
   "problem.scene.label": "Di-swipe",
-  "hook.text": "Bar yang membuat orang terus menonton",
+  "hook.text": "Bar yang menahan penonton",
   "hook.line": "Bar yang membuat orang terus menonton. Gratis, langsung di browser.",
   "hook.tag": "Progress Bar untuk Video · gratis, online",
   "hook.show.labels": [
@@ -707,7 +707,7 @@
   "steps.1.line": "Dari seperempat sampai delapan kali."
  },
  "video-splitter": {
-  "problem.text": "Satu video panjang, banyak Shorts?",
+  "problem.text": "Video panjang, banyak Shorts?",
   "problem.line": "Satu video panjang, tapi Anda butuh Shorts?",
   "problem.scene.label": "Satu video panjang",
   "hook.text": "Dibagi di pergantian adegan",
