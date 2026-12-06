@@ -100,6 +100,14 @@ const filmFiles = videoFiles(slug);
 // tools are too wide, the column on the right holds the film and the app card).
 // every language shows the film; English until a film in that language exists (shortFiles falls back)
 const short = TOOL_SHORTS[slug];
+const shortWords = ({
+  ru: { soundHint: 'Нажмите для звука', downloadLabel: 'Скачать', shareLabel: 'Поделиться' },
+  es: { soundHint: 'Toca para el sonido', downloadLabel: 'Descargar', shareLabel: 'Compartir' },
+  pt: { soundHint: 'Toque para som', downloadLabel: 'Baixar', shareLabel: 'Compartilhar' },
+  id: { soundHint: 'Ketuk untuk suara', downloadLabel: 'Unduh', shareLabel: 'Bagikan' },
+  tr: { soundHint: 'Ses için dokunun', downloadLabel: 'İndir', shareLabel: 'Paylaş' },
+  ar: { soundHint: 'اضغط للصوت', downloadLabel: 'تنزيل', shareLabel: 'مشاركة' },
+} as Record<string, { soundHint: string; downloadLabel: string; shareLabel: string }>)[lang] ?? {};
 const readMore = ({ ru: 'Читать дальше', es: 'Leer más', pt: 'Ler mais', id: 'Baca selengkapnya', tr: 'Devamını oku', ar: 'اقرأ المزيد' } as Record<string, string>)[lang] ?? 'Read more';
 const shortSrc = shortFiles(slug, lang);
 
@@ -411,7 +419,7 @@ const jsonLd = {
     </div>
         <div slot="side" class="tool-side">
         {short && (
-          <ToolShort slug={slug} src={shortSrc.mp4} poster={shortSrc.poster} seconds={short.seconds} />
+          <ToolShort slug={slug} src={shortSrc.mp4} poster={shortSrc.poster} seconds={short.seconds} {...shortWords} />
         )}
 
         {/*

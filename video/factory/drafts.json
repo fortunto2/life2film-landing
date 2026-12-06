@@ -472,7 +472,7 @@
   {
    "kind": "format",
    "file": "clip.mov",
-   "size": "212 MB",
+   "size": "1.6 MB",
    "label": "Won't play"
   }
  ],
@@ -551,15 +551,15 @@
  "video-splitter": [
   "Long video, many Shorts?",
   "One long video, but you need Shorts?",
-  "6",
-  "Shorts",
+  "3",
+  "shots found",
   "Split on the shot changes",
   "Drop the video",
   "It splits where the shots change.",
   "video",
   {
    "kind": "long",
-   "size": "42:10",
+   "size": "0:23",
    "label": "One long video"
   }
  ],
