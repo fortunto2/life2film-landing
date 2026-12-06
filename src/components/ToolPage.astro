@@ -370,10 +370,10 @@ const jsonLd = {
           </video>
         </div>
         <script>
-          import { track } from '../lib/track';
+          import { trackVideo } from 'superduper-site-kit/video-track';
           const v = document.getElementById('toolFilm') as HTMLVideoElement | null;
-          // once per page view: a replay is not a second viewer
-          v?.addEventListener('play', () => track('video_played', { placement: `tool-${v.dataset.slug}-video` }), { once: true });
+          // native controls, no autoplay: every start is a press (how=tap); also completed and paused, once each
+          if (v) trackVideo(v, { placement: `tool-${v.dataset.slug}-video`, auto: false });
         </script>
       </section>
     )}
