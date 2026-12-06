@@ -137,3 +137,16 @@ Calibrated on his comments; they hold for every tool film, marked or not.
 - [ ] `studio publish`: placements → YouTube (yt_upload), Instagram (ig_upload), Telegram; approve window
 - [ ] TikTok developer app (Rustam: account + app registration), then the inbox upload
 - [ ] Move the review page into Studio (`studio review <dir>`) so other projects get it
+
+## Films in the site's languages (`video/factory/l10n.py`, 6 Dec 2026)
+
+A film in ru, es, pt, id, tr or ar is the English brief with its words translated (`l10n/<lang>.json`,
+the shape of `l10n/en.json` from `l10n.py export`). The example (before/after) is the English one's
+files; the tool is filmed again on `/<lang>/tools/<slug>/`, so its buttons speak the language; the same
+Cartesia voice reads the lines (brief `lang`), whisper hears them back for the captions; a chip is
+`{text, icon}` so a translated chip keeps its icon. Made only where the tool has a page in that language.
+
+    python3 video/factory/l10n.py draft ru [slug…]   # out/<slug>-ru-916.mp4
+    python3 video/factory/l10n.py site ru [slug…]    # public/video/tools/<slug>-916-ru.mp4, langs in tool-shorts.json
+
+A new English film or a changed line: `l10n.py export`, translate the new keys, `draft` again.
