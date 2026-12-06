@@ -43,8 +43,10 @@ BEAT = 60 / 128
 CLIP = 6 * BEAT  # 2.81 s per tool
 INTRO = 6 * BEAT
 OUTRO = 10 * BEAT
-GROUND = (0, 0, 35)
-GRAD = [(0, 194, 255), (125, 92, 255), (255, 64, 160), (255, 170, 40)]
+# Colours come from the kit's brand/brands.json (the same file Studio reads); never typed here.
+KIT_BRANDS = Path.home() / "startups/shared/superduper-site-kit/brand/brands.json"
+THEME = next(b for b in json.loads(KIT_BRANDS.read_text())["brands"] if b["id"] == "life2film")["themes"][0]
+C = THEME["colors"]
 TOP, NEW = 12, 4
 
 LANGS = ["en", "ru", "es", "pt", "id", "tr", "ar"]
@@ -153,10 +155,13 @@ CSS = """
 @font-face{font-family:G;src:url('%s')}
 *{margin:0;box-sizing:border-box}
 body{width:%dpx;height:%dpx;font-family:G,'Helvetica Neue','Geeza Pro',sans-serif;color:#fff;overflow:hidden}
-.g{background:linear-gradient(90deg,#00c2ff,#7d5cff,#ff40a0,#ffaa28);-webkit-background-clip:text;color:transparent}
-.soft{color:#aab4ff}
+.g{background:%s;-webkit-background-clip:text;color:transparent}
+.soft{color:%s}
 """
-GROUND_CSS = "background:radial-gradient(ellipse 60% 45% at 50% 50%,#281470 0%,#000023 70%)"
+GROUND_CSS = f"background:radial-gradient(ellipse 60% 45% at 50% 50%,{C['color-line']} 0%,{C['color-surface']} 70%)"
+
+
+FONT_URI = "data:font/ttf;base64," + __import__("base64").b64encode(FONT.read_bytes()).decode()  # about:blank cannot load file://
 
 
 def render(jobs):
@@ -167,7 +172,7 @@ def render(jobs):
         pg = b.new_page()
         for body, w, h, png, clear in jobs:
             pg.set_viewport_size({"width": w, "height": h})
-            pg.set_content(f"<html><style>{CSS % (FONT.as_uri(), w, h)}</style><body>{body}</body></html>")
+            pg.set_content(f"<html><style>{CSS % (FONT_URI, w, h, THEME['gradients']['mark'].replace('120deg', '90deg'), C['color-fg-muted'])}</style><body>{body}</body></html>")
             pg.evaluate("document.fonts.ready")
             pg.screenshot(path=str(png), omit_background=clear)
         b.close()
@@ -190,7 +195,7 @@ def card_html(w, big, W, H, rtl):
 
 def side_html(n, name, is_new, w, rtl):
     tag = w["new"] if is_new else f"#{n}"
-    colr = "#ff40a0" if is_new else "#00c2ff"
+    colr = C["color-brand-pink"] if is_new else C["color-brand-cyan"]
     side = "right:140px;text-align:right" if rtl else "left:140px"
     return (f'<div dir="{"rtl" if rtl else "ltr"}" style="position:absolute;top:320px;{side};width:820px">'
             f'<div style="font-size:90px;font-weight:700;color:{colr}">{tag}</div>'
@@ -224,7 +229,7 @@ def cut(slug, lang, i, n, is_new, w):
     render([(side_html(n, tool_name(slug, lang, c), is_new, w, rtl), 1920, 1080, side, True)])
     h = WORK / f"{lang}-{i:02}-{slug}-169.mp4"
     sh("ffmpeg", "-v", "error", "-y", "-i", str(v), "-i", str(side), "-filter_complex",
-       f"color=c=0x000023:s=1920x1080:r=30:d={CLIP:.4f}[bg];[0:v]scale=-2:1080[p];"
+       f"color=c=0x{C['color-surface'].lstrip('#')}:s=1920x1080:r=30:d={CLIP:.4f}[bg];[0:v]scale=-2:1080[p];"
        "[bg][p]overlay=x=" + ("180" if lang == "ar" else "1920-w-180") + ":y=0[a];[a][1:v]overlay=0:0,format=yuv420p",
        "-t", f"{CLIP:.4f}", "-c:v", "libx264", "-crf", "16", str(h))
     return v, h
