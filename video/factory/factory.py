@@ -16,6 +16,7 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -600,10 +601,14 @@ def cmd_site(slugs: list[str]) -> None:
             print(f"{slug}: no film", flush=True)
             continue
         mp4, poster = pub / f"{slug}-916.mp4", pub / f"{slug}-916-poster.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "31",
-                        "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(mp4)], check=True)
-        # the poster is the example (before/after), not the problem: it is what the film promises
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4.0", "-i", str(src), "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4", str(poster)], check=True)
+        # the engine's web preset (studio web: 960 long side, crf 31, AAC 64k, faststart, refuses > 25 MiB);
+        # the poster at 4 s is the example (before/after), not the problem: it is what the film promises
+        r = subprocess.run([str(STUDIO), "web", "video", f"{slug}-916", "--poster-at", "4.0"], cwd=REPO, capture_output=True, text=True, check=False)
+        if r.returncode != 0:
+            print(f"{slug}: studio web refused: {(r.stderr or r.stdout).strip()[:200]}", flush=True)
+            continue
+        shutil.copyfile(VIDEO / "out/web" / f"{slug}-916.mp4", mp4)
+        shutil.copyfile(VIDEO / "out/web" / f"{slug}-916-poster.jpg", poster)
         secs = round(media_secs(mp4), 1)
         shorts[slug] = {"seconds": secs, "uploaded": shorts.get(slug, {}).get("uploaded", time.strftime("%Y-%m-%d"))}
         print(f"{slug}: {secs}s {mp4.stat().st_size // 1024} KB", flush=True)
