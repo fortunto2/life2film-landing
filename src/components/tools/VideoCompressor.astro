@@ -392,6 +392,10 @@ const { lang = 'en' } = Astro.props;
   function showOutcome() {
     if (!result || !file) return;
     const original = file.size;
+    // Never hand back a file larger than the one given (tester: 149 KB in, 567 KB out, «fits»).
+    const grew = result !== file && result.size > original;
+    const grownTo = result.size;
+    if (grew) result = file;
     const ratio = 1 - result.size / original;
 
     el('was').textContent = formatBytes(original);
@@ -403,7 +407,9 @@ const { lang = 'en' } = Astro.props;
           ? fill(say.larger, { n: Math.round(-ratio * 100) })
           : say.sameSize;
 
-    if (mode === 'size') {
+    if (grew) {
+      el('outcomeNote').textContent = fill(say.keptOriginal, { size: formatBytes(grownTo) });
+    } else if (mode === 'size') {
       const target = targetBytes();
       el('outcomeNote').textContent =
         result.size <= target
@@ -419,7 +425,7 @@ const { lang = 'en' } = Astro.props;
 
   el<HTMLButtonElement>('save').addEventListener('click', () => {
     if (!result || !file) return;
-    saveBlob(result, `${baseName(file.name, 'video')}-compressed.mp4`);
+    saveBlob(result, result === file ? file.name : `${baseName(file.name, 'video')}-compressed.mp4`);
     track('result_saved', { placement: 'result', mode }, { size_mb: Math.round(result.size / 104_857.6) / 10 });
   });
 

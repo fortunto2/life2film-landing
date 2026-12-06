@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { codecPreference } from './encode';
+import { codecPreference, playableAudio } from './encode';
 
 describe('which video codec a container should get', () => {
   // Measured on production, 16 Oct 2026: WebM in, "MP4" out, and the MP4 held VP9. Chrome can
@@ -144,4 +144,17 @@ describe('a codec that passes the probe and fails on the first frame', async () 
     );
     expect(describeAttempt(hardware, {})).toBe('enc/hw');
   });
+});
+
+describe('which sound an MP4 may keep as it is', () => {
+  // Tester, 7 Dec 2026: WebM to MP4 kept Vorbis; QuickTime and iPhone played it silent.
+  test('mp4 and mov keep AAC and MP3 only', () => {
+    for (const c of ['mp4', 'mov'] as const) {
+      expect(playableAudio(c, 'aac')).toBe(true);
+      expect(playableAudio(c, 'mp3')).toBe(true);
+      expect(playableAudio(c, 'opus')).toBe(false);
+      expect(playableAudio(c, 'vorbis')).toBe(false);
+    }
+  });
+  test('webm keeps opus', () => expect(playableAudio('webm', 'opus')).toBe(true));
 });

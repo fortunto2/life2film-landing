@@ -134,10 +134,23 @@ export function withSliceReads(library: Mediabunny): Mediabunny {
   return { ...library, BlobSource: SliceBlobSource };
 }
 
+/**
+ * AAC for every MP4 we write. Firefox and Chromium on Linux have no AAC encoder in WebCodecs, so
+ * mediabunny fell back to Opus-in-MP4, which QuickTime, iPhone and most editors do not play (a
+ * tester's three rounds, 7 Dec 2026: 15 tools). The WASM encoder (FFmpeg's AAC-LC) loads only there.
+ */
+async function withAac(library: Mediabunny): Promise<Mediabunny> {
+  if (!(await library.canEncodeAudio('aac').catch(() => false))) {
+    // Without it the file still saves, with Opus: better than refusing the run.
+    await import('@mediabunny/aac-encoder').then((m) => m.registerAacEncoder(), () => {});
+  }
+  return library;
+}
+
 export function loadMediabunny() {
   // A failed fetch is not cached: a dropped connection used to leave the promise rejected for the
   // life of the page, so every later click failed without trying again.
-  libraryPromise ??= import('mediabunny').then(withSliceReads, (error) => {
+  libraryPromise ??= import('mediabunny').then(withAac).then(withSliceReads, (error) => {
     libraryPromise = null;
     // A deploy renames every chunk, so a page opened before it asks for a file that is gone.
     // Seen 4 times to 19 Nov 2026 as «Failed to fetch dynamically imported module»; retrying cannot help.
@@ -199,6 +212,15 @@ export function codecPreference(container: Container): VideoCodec[] {
  * happily remux it, but QuickTime and Photos will not play it. "MP4" to a person means a file that
  * opens everywhere, so only H.264 and HEVC pass through untouched; anything else is transcoded.
  */
+/**
+ * Sound an MP4 or MOV may carry as it is. Opus and Vorbis are legal there, and Chrome plays them,
+ * but QuickTime, iPhone and most editors do not: a WebM turned into MP4 kept its Vorbis and played
+ * silent (tester, 7 Dec 2026). Anything else is re-encoded to AAC.
+ */
+export function playableAudio(container: Container, codec: string): boolean {
+  return container !== 'mp4' && container !== 'mov' ? true : codec === 'aac' || codec === 'mp3';
+}
+
 export function copyableCodecs(container: Container): VideoCodec[] {
   switch (container) {
     case 'mp4':
@@ -551,9 +573,12 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   // mediabunny transcode AAC into AAC on every "pick a quality" compression: slower, lossy, pointless.
   const audioBitrate = options.container === 'wav' ? undefined : options.audioBitrate;
 
+  const sourceAudio = options.discardAudio ? null : await input.getPrimaryAudioTrack();
+  const audioToAac = Boolean(sourceAudio && !playableAudio(options.container, sourceAudio.codec ?? ''));
   const audio = options.discardAudio
     ? { discard: true as const }
     : {
+        ...(audioToAac && { codec: 'aac' as const }),
         ...(audioBitrate && { bitrate: audioBitrate }),
         ...(options.mono && { numberOfChannels: 1 }),
       };
@@ -601,7 +626,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     canCopyTrim(options, {
       videoCodec: sourceCodec,
       audioCodec: audioTrack?.codec ?? null,
-      audioSupported: (codec) => (format().getSupportedAudioCodecs() as string[]).includes(codec),
+      audioSupported: (codec) =>
+        (format().getSupportedAudioCodecs() as string[]).includes(codec) && playableAudio(options.container, codec),
     });
 
   // What failed, for the next regression to be diagnosable. Codec strings and sizes only.
