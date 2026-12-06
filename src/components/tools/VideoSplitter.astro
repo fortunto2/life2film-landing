@@ -123,6 +123,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
 
 <script>
     import { fileChosen, toolFailed, track } from '../../lib/track';
+    import { keepReadable, newPick } from 'superduper-tools/shell';
     import { toolStrings, el, baseName } from '../../lib/strings';
     import { encode, saveBlob } from '../../lib/encode';
     import { loadEngine } from '../../lib/engine';
@@ -493,14 +494,26 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
 
     // --- input ---
 
+    // A copy in OPFS first: Android Chrome stops letting the page read the picked file minutes later,
+    // and the save step failed with NotReadableError after the cut had worked (superduper-tools shell).
+    let lastPick = '';
+    async function take(file: File, via: 'picker' | 'drop') {
+      if (busy) return;
+      fileChosen(file, via);
+      const pick = (lastPick = newPick());
+      status(say.reading, 0.05);
+      const [kept] = await keepReadable([file], pick);
+      if (pick === lastPick) start(kept);
+    }
+
     fileInput.addEventListener('change', () => {
       const file = fileInput.files?.[0];
-      if (file) { fileChosen(file, 'picker'); start(file); }
+      if (file) void take(file, 'picker');
     });
 
     dropHover(drop);
     drop.addEventListener('drop', (e) => {
       const file = (e as DragEvent).dataTransfer?.files?.[0];
-      if (file) { fileChosen(file, 'drop'); start(file); }
+      if (file) void take(file, 'drop');
     });
 </script>
