@@ -3,4 +3,4 @@ Bring a recording to a standard loudness, or as loud as it goes without clipping
 Try it free: https://life2film.com/tools/normalize-audio/
 Runs in your browser: the file never leaves your computer, nothing is uploaded.
 
-Edited automatically by Life2Film — AI Video Maker · https://life2film.com
+Edited automatically by Life2Film — AI Video Maker · https://life2film.com/tools/normalize-audio/

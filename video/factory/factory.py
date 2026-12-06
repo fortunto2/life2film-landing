@@ -649,7 +649,9 @@ def cmd_youtube(slugs: list[str]) -> None:
         title = f"{yt.get('title', slug)} #shorts"[:100]
         url = f"https://life2film.com/tools/{slug}/"
         desc = (f"{yt.get('description', '')}\n\nTry it free: {url}\nRuns in your browser: the file never leaves your computer, nothing is uploaded.\n\n"
-                "Edited automatically by Life2Film — AI Video Maker · https://life2film.com\n")
+                # the signature links the tool too: with the home page there, half the clicks from a tool
+                # short landed on / instead of the tool it shows (analytics, 30 Nov-6 Dec 2026)
+                f"Edited automatically by Life2Film — AI Video Maker · {url}\n")
         (out / f"{slug}.md").write_text(desc)
         tags = ",".join(yt.get("tags", []) + ["shorts", "life2film"])
         lines.append(f"up {film} --title {json.dumps(title)} --description-file {out / (slug + '.md')} --tags {json.dumps(tags)} --privacy private --playlist 'Life2Film tools' --no-outro 'ends on its own Life2Film end card'")
