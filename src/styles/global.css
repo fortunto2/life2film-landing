@@ -10,37 +10,15 @@
 @import "superduper-site-kit/design/theme.css";
 @source "../../node_modules/superduper-site-kit/astro";
 
-@theme {
-  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
-}
-
-/* The brand. life2film is dark in both schemes, so these are unlayered: they win over the kit's
-   light values and its dark @media alike. */
+/* The brand from the kit, by the brand book: ground #000023, the bright run for the primary action,
+   Space Grotesk (superduper-site-kit/design/brands/life2film.css; decisions in life2film.md there).
+   Change it there: the kit's gallery, Claude Design, the studio's films and this site read the same file. */
+@import "superduper-site-kit/design/brands/life2film.css";
+/* The site's older names, onto the brand's. */
 :root {
-  --color-surface: #050506;
-  --color-surface-raised: #0d0d10;
-  --color-surface-overlay: #08080a;  /* a well inside a card: code, a log, a preview */
-  --color-line: #1c1c22;
-  --color-line-strong: #33333d;     /* a line under the pointer */
-  --color-fg: #f2f2f4;
-  --color-fg-soft: #cfcfd6;         /* reading text: ledes, article paragraphs */
-  --color-fg-muted: #8a8a95;
-  --color-accent: #00f2e0;          /* cyan: the next action and the selected state */
-  --color-accent-hover: #5ff8ec;
-  --color-accent-fg: #000000;
-  --color-warn: #fbbf24;
-  --color-warn-surface: #1c1405;
-  --color-ok: #4ade80;
-  --color-ok-surface: #052e16;
-  --color-bad: #f87171;
-  /* The logo gradient's stops: the gradient and the hero only, never a UI state. */
-  --color-brand-blue: #017aff;
-  --color-brand-pink: #fa3fa5;
-  --color-brand-orange: #ffa61d;
-  --color-brand-yellow: #feff00;
-  --grad: linear-gradient(120deg, var(--color-accent), var(--color-brand-blue) 35%, var(--color-brand-pink) 65%, var(--color-brand-orange) 85%, var(--color-brand-yellow));
+  --grad: var(--grad-action);                       /* the bright run, was the mark's paint */
+  --color-brand-orange: var(--color-brand-amber);
   /* superduper-site-kit components (legal footer, policy) read these. */
   --sdk-muted: var(--color-fg-muted);
   --sdk-border: var(--color-line);
-  color-scheme: dark;
 }
