@@ -133,7 +133,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
     import type { SplitterChrome } from '../../lib/splitter-i18n';
     import { clock } from '../../lib/timeline-export';
     import { modeChangeAction, runToken } from '../../lib/mode-switch';
-    import { dropHover, showStatus as status, hideStatus } from '../../lib/tool-dom';
+    import { dropHover, showStatus as status, hideStatus, onPick } from '../../lib/tool-dom';
 
     const say = toolStrings();
     const sp = JSON.parse(document.getElementById('sp')!.dataset.strings!) as SplitterChrome;
@@ -506,10 +506,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
       if (pick === lastPick) start(kept);
     }
 
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files?.[0];
-      if (file) void take(file, 'picker');
-    });
+    onPick(fileInput, ([file]) => void take(file, 'picker'));
 
     dropHover(drop);
     drop.addEventListener('drop', (e) => {

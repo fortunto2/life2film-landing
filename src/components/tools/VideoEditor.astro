@@ -10,8 +10,8 @@ const { lang = 'en' } = Astro.props;
 
 // One line per language that has this tool translated (see src/lib/tools/<lang>-text.ts).
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { clips: 'Add clips (up to 10)', song: 'Music (optional)', songHint: 'MP3, M4A or WAV, laid under the whole film', play: 'Play', pause: 'Pause', split: 'Split at playhead', del: 'Delete shot', keep: 'Keep the clips’ sound', shape: 'Shape', auto: 'Like the clips', run: 'Export MP4', empty: 'Add clips: each becomes a block. Drag to reorder, drag an edge to trim.', hint: 'Drag a block to move it, its edges to trim. Click the ruler to move the playhead.', render: 'Rendering… {n}%', saved: 'Saved — {shots} shots from {clips} clips, {len}, {size}.', tooMany: 'Up to 10 clips; the rest were left out.', failed: 'Could not export — {msg}', auto2: 'Rather not cut by hand? Let it cut automatically to the beat', none: 'No sound' },
-  ru: { clips: 'Добавьте клипы (до 10)', song: 'Музыка (необязательно)', songHint: 'MP3, M4A или WAV — ляжет под весь фильм', play: 'Играть', pause: 'Пауза', split: 'Разрезать по курсору', del: 'Удалить кусок', keep: 'Оставить звук клипов', shape: 'Формат', auto: 'Как у клипов', run: 'Сохранить MP4', empty: 'Добавьте клипы — каждый станет блоком. Тяните блок, чтобы переставить, край — чтобы обрезать.', hint: 'Тяните блок, чтобы переставить, края — чтобы обрезать. Клик по линейке двигает курсор.', render: 'Собираем… {n}%', saved: 'Сохранено — {shots} кусков из {clips} клипов, {len}, {size}.', tooMany: 'Не больше 10 клипов, остальные не добавлены.', failed: 'Не получилось — {msg}', auto2: 'Не хочется резать руками? Пусть смонтирует само под бит', none: 'Без звука' },
+  en: { clips: 'Add clips (up to 10)', song: 'Music (optional)', songHint: 'MP3, M4A or WAV, laid under the whole film', play: 'Play', pause: 'Pause', split: 'Split at playhead', del: 'Delete shot', keep: 'Keep the clips’ sound', shape: 'Shape', auto: 'Like the clips', run: 'Export MP4', empty: 'Add clips: each becomes a block. Drag to reorder, drag an edge to trim.', hint: 'Drag a block to move it, its edges to trim. Click the ruler to move the playhead.', render: 'Rendering… {n}%', saved: 'Saved — {shots} shots from {clips} clips, {len}, {size}.', tooMany: 'Up to 10 clips; the rest were left out.', failed: 'Could not export — {msg}', auto2: 'Rather not cut by hand? Let it cut automatically to the beat', none: 'No sound', skipped: 'Could not open: {names}. Try MP4 or MOV.' },
+  ru: { clips: 'Добавьте клипы (до 10)', song: 'Музыка (необязательно)', songHint: 'MP3, M4A или WAV — ляжет под весь фильм', play: 'Играть', pause: 'Пауза', split: 'Разрезать по курсору', del: 'Удалить кусок', keep: 'Оставить звук клипов', shape: 'Формат', auto: 'Как у клипов', run: 'Сохранить MP4', empty: 'Добавьте клипы — каждый станет блоком. Тяните блок, чтобы переставить, край — чтобы обрезать.', hint: 'Тяните блок, чтобы переставить, края — чтобы обрезать. Клик по линейке двигает курсор.', render: 'Собираем… {n}%', saved: 'Сохранено — {shots} кусков из {clips} клипов, {len}, {size}.', tooMany: 'Не больше 10 клипов, остальные не добавлены.', failed: 'Не получилось — {msg}', auto2: 'Не хочется резать руками? Пусть смонтирует само под бит', none: 'Без звука', skipped: 'Не удалось открыть: {names}. Попробуйте MP4 или MOV.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -385,11 +385,18 @@ const words = WORDS[lang] ?? WORDS.en!;
       const room = MAX_CLIPS - clips.length;
       void (async () => {
         const loaded: Clip[] = [];
-        for (const f of fs.slice(0, Math.max(0, room))) { const c = await loadClip(f); if (c && c.duration >= MIN_SHOT) loaded.push(c); }
+        const refused: string[] = [];
+        for (const f of fs.slice(0, Math.max(0, room))) {
+          const c = await loadClip(f);
+          if (c && c.duration >= MIN_SHOT) loaded.push(c);
+          else { refused.push(f.name); toolFailed('open', new Error(c ? 'clip too short' : 'video element refused the file'), f); }
+        }
         shots = addClips(shots, loaded.map((c) => c.duration), clips.length);
         clips.push(...loaded);
         draw();
-        status(fs.length > room ? w.tooMany : clips.map((c) => c.file.name).join(', '));
+        // A file the browser cannot open used to vanish from the list without a word (tester, 7 Dec 2026).
+        const said = fs.length > room ? w.tooMany : clips.map((c) => c.file.name).join(', ');
+        status(refused.length ? `${w.skipped.replace('{names}', refused.join(', '))} ${said}` : said);
       })();
     },
     onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },

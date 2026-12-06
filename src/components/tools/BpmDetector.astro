@@ -183,7 +183,7 @@ const res = RESULT[lang];
     import { loadEngine } from '../../lib/engine';
     import { decodeAnyAudio } from '../../lib/audio-io';
     import { clock, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
-    import { dropHover } from '../../lib/tool-dom';
+    import { dropHover, onPick } from '../../lib/tool-dom';
 
     const say = toolStrings();
 
@@ -384,10 +384,7 @@ const res = RESULT[lang];
 
     // --- input ---
 
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files?.[0];
-      if (file) { fileChosen(file, 'picker'); void analyse(file); }
-    });
+    onPick(fileInput, ([file]) => { fileChosen(file, 'picker'); void analyse(file); });
 
     dropHover(drop);
     drop.addEventListener('drop', (e) => {

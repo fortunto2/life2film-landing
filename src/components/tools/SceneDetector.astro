@@ -181,7 +181,7 @@ const tune = TUNE[lang];
     import { openVideo, samplePlan, centerPixel, refineBoundary, type VideoSource } from '../../lib/frames';
     import { detectShots, type ShotInput, type ShotMethod, type ShotOptions } from '../../lib/shots';
     import { clock, timecode, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
-    import { dropHover, showStatus as status, hideStatus } from '../../lib/tool-dom';
+    import { dropHover, showStatus as status, hideStatus, onPick } from '../../lib/tool-dom';
 
 
     const drop = el<HTMLLabelElement>('drop');
@@ -468,10 +468,7 @@ const tune = TUNE[lang];
 
     // --- input ---
 
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files?.[0];
-      if (file) { fileChosen(file, 'picker'); void analyse(file); }
-    });
+    onPick(fileInput, ([file]) => { fileChosen(file, 'picker'); void analyse(file); });
 
     dropHover(drop);
     drop.addEventListener('drop', (e) => {

@@ -8,13 +8,13 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { loops: 'Loops', speed: 'Speed', run: 'Make a boomerang', working: 'Making… {n}%', saved: 'Saved — {len}, {size}.', failed: 'Could not make it — {msg}', note: 'Uses the first 6 seconds; silent, like the original boomerangs.' },
-  ru: { loops: 'Повторов', speed: 'Скорость', run: 'Сделать бумеранг', working: 'Делаем… {n}%', saved: 'Сохранено — {len}, {size}.', failed: 'Не удалось — {msg}', note: 'Берутся первые 6 секунд; без звука, как настоящий бумеранг.' },
-  es: { loops: 'Repeticiones', speed: 'Velocidad', run: 'Crear boomerang', working: 'Creando… {n}%', saved: 'Guardado — {len}, {size}.', failed: 'No se pudo — {msg}', note: 'Usa los primeros 6 segundos; sin sonido.' },
-  pt: { loops: 'Repetições', speed: 'Velocidade', run: 'Criar boomerang', working: 'Criando… {n}%', saved: 'Salvo — {len}, {size}.', failed: 'Não foi possível — {msg}', note: 'Usa os primeiros 6 segundos; sem som.' },
-  id: { loops: 'Pengulangan', speed: 'Kecepatan', run: 'Buat boomerang', working: 'Membuat… {n}%', saved: 'Tersimpan — {len}, {size}.', failed: 'Gagal — {msg}', note: 'Memakai 6 detik pertama; tanpa suara.' },
-  tr: { loops: 'Tekrar', speed: 'Hız', run: 'Boomerang yap', working: 'Hazırlanıyor… %{n}', saved: 'Kaydedildi — {len}, {size}.', failed: 'Yapılamadı — {msg}', note: 'İlk 6 saniye kullanılır; sessiz.' },
-  ar: { loops: 'التكرار', speed: 'السرعة', run: 'اصنع بوميرانغ', working: 'جارٍ الإنشاء… {n}%', saved: 'تم الحفظ — {len}، {size}.', failed: 'تعذّر — {msg}', note: 'تُستخدم أول 6 ثوانٍ؛ بلا صوت.' },
+  en: { loops: 'Loops', speed: 'Speed', run: 'Make a boomerang', working: 'Making… {n}%', saved: 'Saved — {len}, {size}, no sound (a boomerang is silent).', failed: 'Could not make it — {msg}', note: 'Uses the first 6 seconds; silent, like the original boomerangs.' },
+  ru: { loops: 'Повторов', speed: 'Скорость', run: 'Сделать бумеранг', working: 'Делаем… {n}%', saved: 'Сохранено — {len}, {size}, без звука (бумеранг беззвучный).', failed: 'Не удалось — {msg}', note: 'Берутся первые 6 секунд; без звука, как настоящий бумеранг.' },
+  es: { loops: 'Repeticiones', speed: 'Velocidad', run: 'Crear boomerang', working: 'Creando… {n}%', saved: 'Guardado — {len}, {size}, sin sonido.', failed: 'No se pudo — {msg}', note: 'Usa los primeros 6 segundos; sin sonido.' },
+  pt: { loops: 'Repetições', speed: 'Velocidade', run: 'Criar boomerang', working: 'Criando… {n}%', saved: 'Salvo — {len}, {size}, sem som.', failed: 'Não foi possível — {msg}', note: 'Usa os primeiros 6 segundos; sem som.' },
+  id: { loops: 'Pengulangan', speed: 'Kecepatan', run: 'Buat boomerang', working: 'Membuat… {n}%', saved: 'Tersimpan — {len}, {size}, tanpa suara.', failed: 'Gagal — {msg}', note: 'Memakai 6 detik pertama; tanpa suara.' },
+  tr: { loops: 'Tekrar', speed: 'Hız', run: 'Boomerang yap', working: 'Hazırlanıyor… %{n}', saved: 'Kaydedildi — {len}, {size}, sessiz.', failed: 'Yapılamadı — {msg}', note: 'İlk 6 saniye kullanılır; sessiz.' },
+  ar: { loops: 'التكرار', speed: 'السرعة', run: 'اصنع بوميرانغ', working: 'جارٍ الإنشاء… {n}%', saved: 'تم الحفظ — {len}، {size}، بلا صوت.', failed: 'تعذّر — {msg}', note: 'تُستخدم أول 6 ثوانٍ؛ بلا صوت.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---

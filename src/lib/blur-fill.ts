@@ -5,6 +5,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { fitFactor, frameScale, scaled } from './frame-size';
 
 export type Shape = '9:16' | '1:1' | '4:5' | '16:9';
 export const SHAPES: Record<Shape, [number, number]> = { '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '16:9': [1920, 1080] };
@@ -23,17 +24,24 @@ export function cover(sw: number, sh: number, tw: number, th: number): Rect {
   return { x: (tw - sw * s) / 2, y: (th - sh * s) / 2, w: sw * s, h: sh * s };
 }
 
+/** The target shape, shrunk so the source is not enlarged in it (a 640x360 clip gave 1080x1920). */
+export function shapeFor(shape: Shape, sw: number, sh: number): [number, number] {
+  const [w, h] = SHAPES[shape];
+  if (!(sw > 0 && sh > 0)) return [w, h];
+  return scaled(w, h, frameScale(w, h, fitFactor(sw, sh, w, h)));
+}
+
 export async function blurFill(file: File, shape: Shape, onProgress?: (f: number) => void): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
   if (!(await track.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
-  const [w, h] = SHAPES[shape];
-  const codec = await encodableCodec('mp4', { width: w, height: h });
-  if (!codec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
   const sw = track.displayWidth;
   const sh = track.displayHeight;
+  const [w, h] = shapeFor(shape, sw, sh);
+  const codec = await encodableCodec('mp4', { width: w, height: h });
+  if (!codec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
   // The source frame at its own size (rotation applied by drawWithFit), then composed onto the target.
   const src = new OffscreenCanvas(sw, sh);
   const sctx = src.getContext('2d');

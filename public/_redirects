@@ -100,3 +100,11 @@
 /blog/wpautoterms/*                /privacy/  301
 /blog/ru/about/                    /about/    301
 /blog/about-en/                    /about/    301
+
+# The blog and Studio are English only; a typed /ru/blog/ (tester, 7 Dec 2026) landed on 404.
+/ru/blog/*  /blog/:splat  302
+/es/blog/*  /blog/:splat  302
+/pt/blog/*  /blog/:splat  302
+/id/blog/*  /blog/:splat  302
+/tr/blog/*  /blog/:splat  302
+/ar/blog/*  /blog/:splat  302

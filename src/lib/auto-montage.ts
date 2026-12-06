@@ -8,6 +8,7 @@
  * by the mean of their frames → the song's beats (detect_beats at 22.05 kHz mono) → the plan → each
  * shot decoded from its clip at 30 fps onto one canvas, cover-fit → the song under it, faded out.
  */
+import { coverFrame } from './frame-size';
 import { loadMediabunny } from './encode';
 import { openVideo, type OpenedVideo } from './canvas-out';
 import { frameSchedule, renderShots, type Shot } from './render-shots';
@@ -130,7 +131,7 @@ export async function autoMontage(
 
   // Output shape: the majority of the clips, ties portrait (the app's rule).
   const portrait = shape === '9:16' || (shape === 'auto' && opened.filter((c) => c.height > c.width).length * 2 >= opened.length);
-  const [W, H] = portrait ? [720, 1280] : [1280, 720];
+  const [W, H] = portrait ? coverFrame(720, 1280, opened) : coverFrame(1280, 720, opened);
   const { blob } = await renderShots(opened, shots, { W, H, song, onProgress: (f) => onStage('render', f) });
   // the same plan as an edit an editor can open (Premiere, Resolve, Final Cut)
   const cuts: Cut[] = shots.map((s) => ({ file: clips[s.source_id]?.name ?? `clip${s.source_id + 1}`, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));

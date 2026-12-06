@@ -133,7 +133,7 @@ const { lang = 'en' } = Astro.props;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
   import { probe, encode, saveBlob, formatBytes, preciseClock, type QualityName, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import {
     budgetFor, bytesFor, sourceBitrate, reasonableBitrate, aimFor, autoLongEdge,
     encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE,
@@ -431,10 +431,7 @@ const { lang = 'en' } = Astro.props;
 
   // --- input ---
 
-  fileInput.addEventListener('change', () => {
-    const chosen = fileInput.files?.[0];
-    if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
-  });
+  onPick(fileInput, ([chosen]) => { fileChosen(chosen, 'picker'); void open(chosen); });
 
   dropHover(drop);
   drop.addEventListener('drop', (e) => {

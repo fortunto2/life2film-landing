@@ -358,6 +358,16 @@ export async function encodableCodec(container: Container, size?: { width: numbe
 export const FILE_LOST_MESSAGE =
   'The browser lost access to the file while reading it (moved, still syncing from a cloud folder, or on a disk that went away). Copy it to a local folder and choose it again.';
 
+/**
+ * The line shown when a picked file cannot be opened: an empty file says so, and a reason that ends
+ * in a full stop does not get a second one («format..», tester 7 Dec 2026).
+ */
+export function cannotReadMessage(file: File, error: unknown, hint = ''): string {
+  if (file.size === 0) return 'That file is empty (0 bytes). Choose another one.';
+  const reason = error instanceof Error ? error.message.trim().replace(/[.\s]+$/, '') : '';
+  return `${reason ? `Could not read that file — ${reason}.` : 'Could not read that file.'}${hint ? ` ${hint}` : ''}`;
+}
+
 export function isFileLost(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
   return (

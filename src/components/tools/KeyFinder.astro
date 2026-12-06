@@ -44,7 +44,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { chromagram, detectKey, camelot, NOTE_NAMES, type KeyGuess } from '../../lib/key';
   import { el, toolWords } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
 
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
@@ -92,7 +92,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
     }
   }
 
-  fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) { fileChosen(f, 'picker'); void run(f); } });
+  onPick(fileInput, ([f]) => { fileChosen(f, 'picker'); void run(f); });
   dropHover(drop);
   drop.addEventListener('drop', (e) => { const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) { fileChosen(f, 'drop'); void run(f); } });
 </script>
