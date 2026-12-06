@@ -597,6 +597,8 @@ export interface ToolStatus {
   fits: string;
   stillOver: string;
   tryLower: string;
+  /** The re-encode came out larger, so the download is the original. */
+  keptOriginal: string;
 }
 
 export const STATUS: Record<Lang, ToolStatus> = {
@@ -617,6 +619,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: 'Fits {size} with {spare} to spare.',
     stillOver: 'Still {over} over {size} — try a lower resolution.',
     tryLower: 'Try a lower resolution, or keep the original.',
+    keptOriginal: 'Already compressed optimally: a new copy came out {size}, larger, so the download is your original, unchanged.',
   },
   es: {
     reading: 'Leyendo el archivo…',
@@ -635,6 +638,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: 'Cabe en {size} con {spare} de margen.',
     stillOver: 'Todavía {over} por encima de {size}: prueba una resolución menor.',
     tryLower: 'Prueba una resolución menor, o quédate con el original.',
+    keptOriginal: 'Ya está comprimido de forma óptima: una copia nueva salió de {size}, más grande, así que la descarga es tu original, sin cambios.',
   },
   pt: {
     reading: 'Lendo o arquivo…',
@@ -653,6 +657,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: 'Cabe em {size} com {spare} de folga.',
     stillOver: 'Ainda {over} acima de {size}: tente uma resolução menor.',
     tryLower: 'Tente uma resolução menor, ou fique com o original.',
+    keptOriginal: 'Já está comprimido da melhor forma: uma nova cópia saiu com {size}, maior, então o download é o seu original, sem mudanças.',
   },
   id: {
     reading: 'Membaca berkas…',
@@ -671,6 +676,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: 'Muat dalam {size} dengan sisa {spare}.',
     stillOver: 'Masih {over} di atas {size}: coba resolusi lebih rendah.',
     tryLower: 'Coba resolusi lebih rendah, atau pakai yang asli.',
+    keptOriginal: 'Sudah terkompres optimal: salinan baru jadi {size}, lebih besar, jadi yang diunduh adalah berkas asli Anda tanpa perubahan.',
   },
   ar: {
     reading: 'جارٍ قراءة الملف…',
@@ -689,6 +695,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: 'يسع في {size} مع فائض {spare}.',
     stillOver: 'ما زال يتجاوز {size} بمقدار {over}: جرّب دقة أقل.',
     tryLower: 'جرّب دقة أقل، أو أبقِ الملف الأصلي.',
+    keptOriginal: 'مضغوط على النحو الأمثل أصلًا: خرجت النسخة الجديدة بحجم {size}، أي أكبر، لذا التنزيل هو ملفك الأصلي دون تغيير.',
   },
   ru: {
     reading: 'Читаем файл…',
@@ -707,6 +714,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: 'Помещается в {size}, запас {spare}.',
     stillOver: 'Всё ещё на {over} больше {size}: попробуйте меньшее разрешение.',
     tryLower: 'Попробуйте меньшее разрешение или оставьте оригинал.',
+    keptOriginal: 'Уже сжат оптимально: новая копия вышла {size}, больше исходника, поэтому скачается ваш оригинал без изменений.',
   },
   tr: {
     reading: 'Dosya okunuyor…',
@@ -725,6 +733,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     fits: '{size} içine {spare} boşlukla sığıyor.',
     stillOver: '{size} sınırını hâlâ {over} aşıyor: daha düşük bir çözünürlük deneyin.',
     tryLower: 'Daha düşük bir çözünürlük deneyin ya da özgün dosyayı saklayın.',
+    keptOriginal: 'Zaten en iyi şekilde sıkıştırılmış: yeni kopya {size} çıktı, daha büyük, bu yüzden indirilen dosya özgün dosyanızdır, değişmeden.',
   },
 };
 
