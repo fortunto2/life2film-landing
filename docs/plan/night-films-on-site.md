@@ -34,3 +34,10 @@ Not placed (need taste): see the report at the end of the run.
 - [ ] Per-language films; video-splitter measured; video-filters (curves), key-finder (two songs) stronger
 - 6 Dec 03:30: 5 test Shorts on Rust Starman, private (YxXKSyQtzks vE4D-p5hSMA 0pXGPJ0emDk 1BLu33tewx0 f6dVFS7qCk0).
   Rustam: no more uploads to this channel, he will make other channels. Queue paused at 6.
+
+## Languages (6 Dec 2026, 06:20)
+- [x] ru 41 live (redo after the batch: blur-background-video, burn-subtitles, tiktok-captions, sped-up-slowed-reverb: headings shortened)
+- [x] es 41 live (add-logo-to-video-es failed on a page load: redo)
+- [x] pt 42 live
+- [ ] tr, id, ar rendering (`video/factory/logs/l10n-<lang>.log`), then `l10n.py site <lang>`, build, deploy
+- Redo after all: `python3 video/factory/l10n.py draft ru blur-background-video burn-subtitles tiktok-captions sped-up-slowed-reverb`, `draft es add-logo-to-video`, then `site`.
