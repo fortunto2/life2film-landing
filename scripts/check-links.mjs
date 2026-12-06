@@ -35,7 +35,10 @@ for (const f of files) {
   const sheets = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).filter((t) => /\brel="stylesheet"/.test(t)).map((t) => t.match(/\bhref="([^"]+)"/)?.[1] ?? '');
   if (sheets.some((h) => /\/ToolPage\./.test(h))) {
     toolPages++;
-    if (!/\/ToolPage\./.test(sheets.at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
+    // A kit component shared with another page (ToolShort: the hub's trailer) gets its own chunk after
+    // ToolPage.css; its rules are scoped to its own markup, so it cannot win a tie against a tool's rules.
+    const SCOPED = /\/ToolShort\./;
+    if (!/\/ToolPage\./.test(sheets.filter((h) => !SCOPED.test(h)).at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
   }
   if (/<input[^>]*\smultiple="/.test(html)) wrong.push(`a file input with multiple="…": ${f}`);
   // Installable: the page links a manifest that was built, whose scope is this page and whose start_url is inside it.

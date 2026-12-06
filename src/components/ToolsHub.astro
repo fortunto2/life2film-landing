@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { existsSync } from 'node:fs';
+import ToolShort from 'superduper-site-kit/astro/ToolShort.astro';
+import { SHORT_WORDS } from '../lib/short-words';
 import { GROUPS, TOOLS, byGroup } from '../lib/tools';
 import { TRANSLATIONS, toolName, toolPath } from '../lib/tools/index';
 import { ELSEWHERE, HUB } from '../lib/tools-i18n';
@@ -71,19 +73,9 @@ const jsonLd = {
         <h1>{words.heading}</h1>
         <p class="lede">{words.lede}</p>
         {trailer && (
-          <video class="trailer" src={`${trailer}.mp4`} poster={`${trailer}-poster.jpg`} width="960" height="540"
-            autoplay muted loop playsinline controls preload="metadata"
-            data-placement="tools-trailer"></video>
+          <ToolShort slug="life2film-tools-trailer" ratio="169" src={`${trailer}.mp4`} poster={`${trailer}-poster.jpg`}
+            label={words.heading} placement="tools-trailer" class="trailer" {...(SHORT_WORDS[lang] ?? {})} />
         )}
-        <script>
-          // video_played once per page, on the first frame that plays (same event as the tool films)
-          const v = document.querySelector<HTMLVideoElement>('video.trailer');
-          v?.addEventListener('playing', () => {
-            const w = window as unknown as { sda?: ((n: string, p: Record<string, string>) => void) & { q?: unknown[][] } };
-            if (!w.sda) { const stub = ((...a: unknown[]) => { (stub.q ??= []).push(a); }) as NonNullable<typeof w.sda>; w.sda = stub; }
-            try { w.sda('video_played', { placement: 'tools-trailer' }); } catch { /* analytics never breaks a page */ }
-          }, { once: true });
-        </script>
 
         {GROUPS.map((group) => (
           <div class="group" id={group.id}>
@@ -140,8 +132,7 @@ const jsonLd = {
   </main>
 
   <style>
-  .trailer { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; height: auto; margin: 24px 0 40px;
-    border-radius: 16px; background: #000023; }
+  :global(.trailer) { max-width: 960px; margin: 24px 0 40px; }
     h1 { margin-bottom: 14px; }
     .lede { color: var(--color-fg-soft); max-width: 58ch; margin-bottom: 34px; font-size: var(--text-lg); }
     .group { margin-bottom: 44px; }
