@@ -14,8 +14,7 @@
     "/mcp",
     "/api/*",
     "/r/*",
-    "/go/*",
-    "/sda-boom"
+    "/go/*"
   ],
   "exclude": []
 }
