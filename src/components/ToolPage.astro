@@ -38,6 +38,11 @@ const savedSplit = (text: string): [string, string] => {
 // On a computer the App Store button leads nowhere useful; a QR code hands the page to the phone.
 // Its own `ct` so App Store Connect counts installs that came through it.
 const qrSvg = await QRCode.toString(`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}-qr&mt=8`, { type: 'svg', margin: 1, width: 112, color: { dark: '#000000', light: '#ffffff' } });
+const STUDIO_LANGS = ['ru', 'tr'];
+const studioHref = localePath(STUDIO_LANGS.includes(lang) ? lang : 'en', '/studio/');
+// one line in the button: the app's name is already the card's heading
+const studioMore = ({ en: 'See how it works', ru: 'Как это работает', es: 'Cómo funciona', pt: 'Como funciona',
+  id: 'Cara kerjanya', tr: 'Nasıl çalışır', ar: 'كيف يعمل' } as Record<string, string>)[lang] ?? 'See how it works';
 const STUDIO_DMG = 'https://github.com/fortunto2/life2film-landing/releases/latest/download/Life2FilmStudio.dmg';
 const base = TOOL[slug];
 if (!base) throw new Error(`No registry entry for tool "${slug}"`);
@@ -160,10 +165,8 @@ const jsonLd = {
         <a class="back" href={localePath(lang, '/tools/')}>{chrome.allTools}</a>
         <h1>{tool.heading} <span class="gradient-text">{tool.accent}</span></h1>
         <p class="lede">{tool.lede}</p>
-        {chrome.appTop && (
-          <p class="app-top"><a href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}-top&mt=8`} target="_blank" rel="noopener"
-             data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" />{chrome.appTop}</a></p>
-        )}
+        {/* the line «Free tools from Life2Film…» under the lede (placement tool-<slug>-top) was cut 6 Dec 2026:
+            the side card says the same beside the tool, and two offers read as noise */}
 
         <slot name="tool" />
 
@@ -282,7 +285,9 @@ const jsonLd = {
               n.hidden = o !== (mac ? 'mac' : 'phone');
             }
           })();
-          (() => {
+          // this script sits above the side card in the page, so it waits for the parse: run at once it found
+          // no [data-apps], and the iPhone/Mac tabs never got their click handlers (6 Dec 2026)
+          const tabs = () => {
             const box = document.querySelector('[data-apps]');
             if (!box) return;
             const pick = (t) => {
@@ -293,7 +298,8 @@ const jsonLd = {
             const mac = /Macintosh/.test(ua) && navigator.maxTouchPoints === 0;
             pick(mac ? 'mac' : 'phone');
             box.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.tab)));
-          })();
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tabs); else tabs();
         </script>
         <script>
           import { track } from '../lib/track';
@@ -454,9 +460,10 @@ const jsonLd = {
               <span><b>Life2Film Studio</b><small>{chrome.studioNote}</small></span>
             </div>
             <img class="apps-shot mac" src="/img/side-mac.jpg" alt="Life2Film Studio on a Mac: the film, its timeline and notes" width="720" height="379" loading="lazy" />
-            <a class="store mac" href={STUDIO_DMG} data-sda-event="binary_downloaded" data-sda-placement={`tool-${slug}`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-              <span><small>Free in beta</small>Download for Mac</span>
+            {/* to the Studio landing, not the .dmg: a desktop app is a decision, the page answers what it is first */}
+            <a class="store mac" href={studioHref} data-sda-event="studio_opened" data-sda-placement={`tool-${slug}`}>
+              <span><small>Free in beta</small>{studioMore}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </div>
         </div>
@@ -560,10 +567,6 @@ const jsonLd = {
     .app-after { margin-top: 14px; border-color: rgba(0,242,224,.45); color: var(--color-fg); }
     .app-after[hidden], .offer[hidden] { display: none; }
     .offer { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
-    .app-top { margin-top: 10px; font-size: var(--text-sm); }
-    .app-top a { display: inline-flex; gap: 8px; align-items: center; color: var(--color-fg-muted); text-decoration: none; }
-    .app-top a:hover { color: var(--color-fg); }
-    .app-top img { border-radius: var(--radius-md); flex: none; }
     .qr-code { display: block; width: 112px; height: 112px; border-radius: var(--radius-lg); overflow: hidden; flex: none; }
     .qr-code :global(svg) { width: 112px; height: 112px; display: block; }
     .offer.qr { justify-content: flex-start; }
@@ -606,7 +609,7 @@ const jsonLd = {
     /* a short laptop screen: the card drops its picture so film + card still fit and stay in view */
     @media (min-width: 1024px) and (max-height: 860px) { .tool-side .apps-wheel, .tool-side .apps-shot { display: none; } }
 
-    .tool-side .app-pitch { margin-top: 0; }
+    .tool-side .app-pitch { margin-top: 20px; }
     .apps { padding: 0; overflow: hidden; background: var(--color-surface-raised, rgba(255,255,255,.03)); }
     .apps-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--color-line); }
     .apps-tabs button { padding: 10px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--text-sm);

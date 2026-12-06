@@ -106,8 +106,8 @@ rules in `docs/tool-films-factory.md`.
 
 ## The app offer on a tool page (one card at a time)
 
-- Before a result: the line under the heading, the card at the bottom (iPhone app; Studio on a Mac),
-  the footer button. After a result: ONE card (`#appAfter`), picked by device: App Store on iOS, QR +
+- Before a result: the side card (tabs iPhone | Mac: App Store link | the Studio page, not the .dmg),
+  the footer button. The line under the heading (`-top`) was cut 6 Dec 2026: the side card says it. After a result: ONE card (`#appAfter`), picked by device: App Store on iOS, QR +
   «email me the link» (+ a Studio link on a Mac) on a computer, the Android waitlist on Android. The
   bottom card hides while it shows (CSS `~`). Never stack a second offer under the result: two cards
   of two products read as a pile (cut 6 Dec 2026).
