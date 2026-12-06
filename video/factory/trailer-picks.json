@@ -1,0 +1,72 @@
+{
+ "made": "2026-12-06",
+ "window_days": 30,
+ "top": [
+  {
+   "slug": "video-to-frames",
+   "runs": 445
+  },
+  {
+   "slug": "fade-video",
+   "runs": 182
+  },
+  {
+   "slug": "auto-montage",
+   "runs": 159
+  },
+  {
+   "slug": "boomerang-video",
+   "runs": 125
+  },
+  {
+   "slug": "burn-subtitles",
+   "runs": 96
+  },
+  {
+   "slug": "add-border-to-video",
+   "runs": 92
+  },
+  {
+   "slug": "add-music-to-video",
+   "runs": 90
+  },
+  {
+   "slug": "cut-part-of-video",
+   "runs": 53
+  },
+  {
+   "slug": "video-compressor",
+   "runs": 53
+  },
+  {
+   "slug": "audio-joiner",
+   "runs": 45
+  },
+  {
+   "slug": "remove-background-noise",
+   "runs": 41
+  },
+  {
+   "slug": "split-screen-video",
+   "runs": 41
+  }
+ ],
+ "new": [
+  {
+   "slug": "video-editor",
+   "added": "2026-11-20"
+  },
+  {
+   "slug": "remove-video-background",
+   "added": "2026-11-20"
+  },
+  {
+   "slug": "normalize-audio",
+   "added": "2026-11-20"
+  },
+  {
+   "slug": "video-collage",
+   "added": "2026-11-20"
+  }
+ ]
+}

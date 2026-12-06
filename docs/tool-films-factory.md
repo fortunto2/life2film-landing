@@ -150,3 +150,15 @@ Cartesia voice reads the lines (brief `lang`), whisper hears them back for the c
     python3 video/factory/l10n.py site ru [slug…]    # public/video/tools/<slug>-916-ru.mp4, langs in tool-shorts.json
 
 A new English film or a changed line: `l10n.py export`, translate the new keys, `draft` again.
+
+## Trailer of the tools (`video/factory/trailer.py`)
+
+One cut of the tools hub, in every site language, rebuilt from the tool films already rendered:
+`uv run video/factory/trailer.py weekly` = `rank` (top 12 by `tool_run`, 30 days, humans only, plus the
+4 newest tool pages) → `build --lang <l>` for en ru es pt id tr ar (9:16 for Reels/TikTok/Shorts, 16:9
+for YouTube/X and the hub) → `video/factory/weekly/<YYYY-Www>/` with the files and `post.md` (text and
+utm links per language). `site` copies the 16:9 web cut into `public/video/tools/trailer-<lang>-169.mp4`;
+the hub (`ToolsHub.astro`) shows it when the file exists and counts `video_played` as `tools-trailer`.
+Each tool gives its before/after slide (or the last step, when the film has no example) cut to six beats
+of `beat-128`, so every cut is on a beat. Text cards render in Chrome, so Arabic and Cyrillic shape right.
+A language without a tool's film skips that tool. Posting to socials is by hand from `post.md`.

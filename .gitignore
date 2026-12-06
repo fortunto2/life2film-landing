@@ -10,3 +10,4 @@ _work
 
 # MediaPipe wasm (9.5 MB), copied from node_modules by `npm run vendor`
 public/mediapipe/
+video/factory/weekly/
