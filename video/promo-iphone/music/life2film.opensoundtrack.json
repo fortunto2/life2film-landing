@@ -1,0 +1,41 @@
+{
+  "opensoundtrack": "0.1",
+  "summary": "The sound of Life2Film: Ab major, 68 bpm, one theme (the 2015 guitar picking, «Выше и дальше»). Long films open on the 2015 guitar recording; short films start straight on the MIDI theme, replayed in the palette that fits the film.",
+  "kind": "brand",
+  "identity": {
+    "name": "Life2Film",
+    "key_family": { "tonic": "Ab", "mode": "major", "lock": true },
+    "rhythm_cell": [0.25, 0.25, 0.25, 0.25],
+    "palette": {
+      "picking": { "sdsp": { "instrument": "kubyz", "preset": 1 }, "gm": { "program": 25 } },
+      "chords": { "sdsp": { "instrument": "pad", "preset": 2 }, "gm": { "program": 49 } },
+      "bass": { "sdsp": { "instrument": "wave", "preset": 11 }, "gm": { "program": 39 } },
+      "lead": { "sdsp": { "instrument": "wind", "preset": 2 }, "gm": { "program": 74 } },
+      "drums": { "sdsp": { "instrument": "drum", "kit": "kshmr" } }
+    },
+    "loudness": { "web": -14, "social": -14, "broadcast": -23 }
+  },
+  "themes": [
+    {
+      "name": "life2film",
+      "key": "Ab",
+      "mode": "major",
+      "bpm": 68,
+      "motif": [{ "deg": 1, "beats": 0.25 }, { "deg": 5, "beats": 0.25 }, { "deg": 1, "beats": 0.25 }, { "deg": 5, "beats": 0.25 }],
+      "style": "cinematic",
+      "tags": ["warm", "time", "family"]
+    }
+  ],
+  "extensions": {
+    "life2film": {
+      "source": "~/Music/1music/vyshe-i-dalshe/vyshe-guitar-stems-synth-v11.rpp (REAPER, Rustam), read with `soundtrack rpp import`; the picking is [Ab3+C4] Eb3 Ab3 Eb3 in 16ths",
+      "rule": "long film (>= 30 s): the 2015 guitar intro (audio), then the band (music/cut.sh); short film: the MIDI theme from the pre's last bar into the chorus (music/theme.py), one palette per film",
+      "palettes": {
+        "kubyz": "kubyz picking, slow strings, 808, nay lead, drums: the Bashkir colour, family films",
+        "glass": "pluck picking, glass pad, 808, triangle lead, drums: product, UI, tech",
+        "cinema": "pluck picking, Vangelis pad, 808, choir lead, no drums: memories, slow, the tunnel"
+      },
+      "voice": "never in a promo: the voice tracks stay muted"
+    }
+  }
+}
