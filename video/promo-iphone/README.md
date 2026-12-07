@@ -22,3 +22,18 @@ The promo plays «Выше и дальше» (Rustam's REAPER project, the 2015 
 render v11 with the voice tracks muted, then `music/cut.sh <render> assets/music-30s.wav` (bar times
 from `soundtrack rpp import`, OpenSoundtrack, superduper-dsp branch `swarm/done/T30`). Checked: whisper
 hears the lyrics on the same span of the full mix and no words on the cut.
+
+Short films start straight on the theme, played by his own instruments with his own knobs:
+
+```sh
+uv run music/reaper_snapshot.py   # REAPER open on vyshe-i-dalshe.rpp; reads it through the REAPER MCP, renders nothing
+uv run music/theme.py <sdsp-chain> [--from 71.52 --to 101.52] [--only project]
+```
+
+The snapshot (`assets/reaper-snapshot.json`, gitignored: unreleased song, family names) holds every
+theme track's instrument and FX params, levels, the kick that keys the compressors, the master chain,
+regions, the tempo map, envelopes, items (named by chord) and all MIDI notes. `theme.py` renders it
+with sdsp-chain: params as REAPER stores them (normalized → the plugin's range), not factory presets.
+Palettes: `project` (his mix), `kubyz` / `pad` / `wave-sub` (the picking line on another of his
+instruments). Not playable headless and printed as skipped: UADx LA-2A, SuperDuper Space, Piano.
+`reaper_theme.py` is the fallback that renders a copy of the project in REAPER itself.

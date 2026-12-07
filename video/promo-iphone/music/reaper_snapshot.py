@@ -72,13 +72,15 @@ def main() -> None:
         for t in arr["tracks"]
     ]
     snap["project"] = "vyshe-i-dalshe.rpp"
-    for t in snap["tracks"]:
-        for f in t["fx"]:
-            f["params"] = {
-                p[0]: {"norm": round(p[1], 6), "text": p[2]} for p in f["params"]
-            }
+    chains = [t["fx"] for t in snap["tracks"]] + [snap["master"]]
+    for f in (f for fx in chains for f in fx):
+        f["params"] = {
+            p[0]: {"norm": round(p[1], 6), "text": p[2]} for p in f["params"]
+        }
     snap["tracks"].sort(key=lambda t: t["i"])
-    path = HERE.parent / "assets/reaper-snapshot.json"  # gitignored: unreleased song, family names
+    path = (
+        HERE.parent / "assets/reaper-snapshot.json"
+    )  # gitignored: unreleased song, family names
     path.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
     print(path, len(snap["tracks"]), "tracks")
 
