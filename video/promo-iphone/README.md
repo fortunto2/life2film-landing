@@ -37,3 +37,9 @@ with sdsp-chain: params as REAPER stores them (normalized → the plugin's range
 Palettes: `project` (his mix), `kubyz` / `pad` / `wave-sub` (the picking line on another of his
 instruments). Not playable headless and printed as skipped: UADx LA-2A, SuperDuper Space, Piano.
 `reaper_theme.py` is the fallback that renders a copy of the project in REAPER itself.
+
+The same theme as an OpenSoundtrack style (soundtrack 0.2, superduper-dsp main): `uv run
+music/life2film_style.py <sdsp-chain>` writes `assets/life2film.toml` from the snapshot (chords from the
+items, kick and bass rhythms per energy level, his instruments and FX per layer, kick → `pump`, wind
+riser, master); then `soundtrack sketch music/life2film.opensoundtrack.json --form "verse:4,chorus:4"
+--style assets/life2film.toml --out d && soundtrack render d/arrangement.json --style assets/life2film.toml --out r`.

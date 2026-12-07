@@ -61,6 +61,7 @@ PLUGINS = {  # a word in the REAPER FX name → sdsp-chain key
     "Vocoder": "vocoder",
     "Stretch": "stretch",
     "Morph": "morph",
+    "Wind": "wind",
 }
 INSTRUMENTS = {"wave", "kubyz", "pad"}
 KEYED = {"compressor", "soothe"}  # stages his kick sidechain feeds
