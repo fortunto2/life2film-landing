@@ -21,9 +21,17 @@ import collections
 import json
 import math
 
-from theme import SNAP, chain_of, values
+from theme import SNAP, chain_of, is_key_comp, values
 
 OUT = SNAP.parent / "life2film.toml"
+ROOT = {
+    "Ab": 8,
+    "Eb/G": 3,
+    "Fm": 5,
+    "Db": 1,
+    "Cm": 0,
+    "Eb": 3,
+}  # pitch class of the chord root
 DEGREE = {
     "Ab": "I",
     "Eb/G": "V",
@@ -174,9 +182,40 @@ def voice(song, chain, prefix, skipped, keyed):
     v["fx"] = [
         {"plugin": k, "params": p}
         for k, p in stages
-        if not (pump and k == "compressor")
+        if not (pump and is_key_comp(k, p))
     ]
     return v
+
+
+def figure(song, prefix, region):
+    """One bar of a line as [beat, tone, octave] over the bar's chord (tone 0/1/2 = root/third/fifth).
+
+    Octave 0 is the chord root nearest at or below the bar's first note."""
+    a, b = song.region(region)
+    items = song.arr("Аккорды · целый")["items"]
+    notes = song.s["notes"][str(song.track(prefix)["i"])]["notes"]
+    for it in items:
+        if not (a - 0.1 <= it[0] < b) or it[4] not in ROOT:
+            continue
+        bar = sorted(
+            (round((song.beat(s) % 4) * 4) / 4, n)
+            for s, _, n, _ in notes
+            if it[0] - 0.01 <= s < it[0] + it[1] - 0.01
+        )
+        if not bar:
+            continue
+        root = ROOT[it[4]]
+        base = bar[0][1] - (bar[0][1] - root) % 12
+        out = []
+        for beat, n in bar:
+            iv = (n - base) % 12
+            tone = {0: 0, 3: 1, 4: 1, 7: 2}.get(iv)
+            if tone is None:
+                continue
+            octave = (n - base - iv) // 12
+            out.append([beat, tone, octave])
+        return out
+    return []
 
 
 def main():
@@ -234,6 +273,9 @@ def main():
         if lvl == "high":
             L.append("open = [3.5]")  # «Открытый хэт кубыз · и после 4»
         L.append("")
+    arp = figure(song, "Кубыз · перебор", "Припев 1")
+    if arp:
+        L += ["[figures]", f"arp = {toml_value(arp)}  # his picking, one bar", ""]
     L.append("[textures]")
     L += [f"{k} = {toml_value(v)}" for k, v in TEXTURES.items()]
     L.append("")
@@ -246,6 +288,10 @@ def main():
     ]
     for layer, prefix in LAYERS.items():
         v = voice(song, o.chain, prefix, skipped, keyed)
+        if layer == "bass":  # «Саб 808 · под кубыз-басом (те же ноты)»
+            sub = voice(song, o.chain, "Саб 808", skipped, keyed)
+            sub.pop("pump", None)
+            v["also"] = [sub]
         L.append(f"[palette.{layer}.any]")
         L += [f"{k} = {toml_value(x)}" for k, x in v.items()]
         L.append("")
@@ -274,6 +320,15 @@ def main():
         "fx": [{"plugin": k, "params": p} for k, p in r_fx if k != "wind"],
     }
     riser["params"].pop("Preset", None)
+    # his drop build: Space Distance/Spread envelopes rise over the pre and snap back on the chorus
+    follow = {
+        e["name"].split(" / ")[0]: [e["pts"][0][1], max(v for _, v in e["pts"])]
+        for e in song.arr("Нагнетание · ветер")["env"]
+        if "Space" in e["name"] and len(e["pts"]) > 1
+    }
+    for st in riser["fx"]:
+        if st["plugin"] == "space" and follow:
+            st["follow"] = follow
     master = []
     for f in snap["master"]:
         from theme import sdsp_key

@@ -62,9 +62,17 @@ PLUGINS = {  # a word in the REAPER FX name → sdsp-chain key
     "Stretch": "stretch",
     "Morph": "morph",
     "Wind": "wind",
+    "Space": "space",
 }
 INSTRUMENTS = {"wave", "kubyz", "pad"}
 KEYED = {"compressor", "soothe"}  # stages his kick sidechain feeds
+LA2A = {
+    "Threshold": -20.0,
+    "Ratio": 3.0,
+    "Attack": 10.0,
+    "Release": 500.0,
+    "Detector": 1.0,
+}
 
 
 def sdsp_key(fx_name):
@@ -109,13 +117,30 @@ def chain_of(track, chain, skipped):
         if not fx["on"]:
             continue
         key = sdsp_key(fx["name"])
+        if (
+            "LA-2A" in fx["name"]
+        ):  # UADx, not ours: an RMS compressor in its place (studio-harness advice)
+            stages.append(("compressor", dict(LA2A)))
+            skipped.add(f"{track['name'][:24]}: LA-2A → compressor RMS")
+            continue
         if key is None:
             skipped.add(f"{track['name'][:24]}: {fx['name'][:40]}")
         elif key in INSTRUMENTS and inst is None:
             inst = (key, values(chain, key, fx["params"]))
         elif key not in INSTRUMENTS:
-            stages.append((key, values(chain, key, fx["params"])))
+            p = values(chain, key, fx["params"])
+            if (
+                key == "space"
+            ):  # the chain's own Stereo layout; REAPER's layout index differs
+                p.pop("Layout", None)
+                p.pop("Monitor", None)
+            stages.append((key, p))
     return inst, stages
+
+
+def is_key_comp(key, params):
+    """His kick-keyed compressor (Classic detector), not the LA-2A stand-in (RMS)."""
+    return key == "compressor" and params.get("Detector", 0.0) == 0.0
 
 
 def window(notes, a, b):
@@ -172,7 +197,11 @@ def render(chain, snap, name, swap, a, b, skipped):
             "",
         ]
         for key, params in stages:
-            sc = f'"{key_wav}"' if key in KEYED and t["name"] in keyed else '""'
+            sc = (
+                f'"{key_wav}"'
+                if t["name"] in keyed and (key == "soothe" or is_key_comp(key, params))
+                else '""'
+            )
             lines += [
                 "  [[track.stage]]",
                 f'  plugin = "{key}"',
