@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Life2Film motion lab</title>
+<script src="../assets/brand.js"></script>
+<link rel="stylesheet" href="../assets/brand.css" />
+<style>
+  @font-face { font-family: 'Space Grotesk'; src: url(../assets/space-grotesk.ttf); font-weight: 300 700; }
+  body { margin: 0; background: var(--color-surface-overlay); color: var(--color-fg); font-family: 'Space Grotesk', sans-serif; }
+  header { display: flex; gap: 24px; align-items: center; padding: 20px 28px; position: sticky; top: 0; background: var(--color-surface-overlay); z-index: 2; }
+  h1 { font-size: 20px; font-weight: 500; margin: 0; }
+  header label { color: var(--color-fg-muted); font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  input[type=range] { width: 320px; accent-color: var(--color-accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, 360px); gap: 28px; padding: 8px 28px 48px; }
+  figure { margin: 0; cursor: zoom-in; }
+  canvas { width: 360px; height: 640px; border-radius: 20px; display: block; box-shadow: 0 0 0 1px var(--color-line); }
+  figcaption { padding: 12px 4px 0; font-size: 14px; color: var(--color-fg-soft); line-height: 1.4; }
+  figcaption b { color: var(--color-accent); font-size: 18px; margin-right: 6px; }
+  .big { position: fixed; inset: 0; background: #000c; display: none; align-items: center; justify-content: center; z-index: 5; cursor: zoom-out; }
+  .big canvas { width: 540px; height: 960px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Life2Film · motion lab</h1>
+  <label><input type="checkbox" id="pause" /> пауза</label>
+  <label>t <input type="range" id="scrub" min="0" max="10" step="0.033" value="0" /> <span id="tv">0.0</span> c</label>
+  <label>скорость <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1" style="width:120px" /></label>
+</header>
+<div class="grid" id="grid"></div>
+<div class="big" id="big"><canvas id="bigc" width="1080" height="1920"></canvas></div>
+<script src="lab.js"></script>
+<script>
+  const notes = {
+    A: 'Годичные кольца. Кольцо = год (2013→2026), растут из центра, потом годы расходятся конусом; последний год поднимается, на нём встают кадры.',
+    B: 'Стая дней. 5 110 дней жизни летят одной стаей (поле без вихрей-дыр: curl noise), потом каждый садится на своё кольцо-год. Поездки раскрываются в кадры.',
+    C: 'Подсолнух. Дни по золотому углу (филлотаксис): жизнь растёт как семечки. Зум из всей жизни в один день, и он становится кадром.',
+    D: 'Календарь → колесо. 12 страниц-месяцев сворачиваются в колесо приложения; ячейки с видео открываются кадрами, центр — поездка.',
+    E: 'Спираль лет. День = шаг, год = виток; камера поднимается сквозь жизнь, ближние поездки встают кадрами, дальние — точки.',
+    F: 'Живой организм. Кольца дышат и колышутся как клетка; кадры плавают между ними, открываются и закрываются.',
+  };
+  const directions = LAB.directions, LOOP = LAB.L, cards = [];
+  for (const [k, draw] of Object.entries(directions)) {
+    const fig = document.createElement('figure'), c = document.createElement('canvas'); c.width = 720; c.height = 1280;
+    fig.append(c); fig.insertAdjacentHTML('beforeend', `<figcaption><b>${k}</b>${notes[k]}</figcaption>`);
+    fig.onclick = () => { big.style.display = 'flex'; bigKey = k; };
+    document.getElementById('grid').append(fig); cards.push([c.getContext('2d'), draw, 2]);
+  }
+  const big = document.getElementById('big'), bctx = document.getElementById('bigc').getContext('2d'); let bigKey = null;
+  big.onclick = () => { big.style.display = 'none'; bigKey = null; };
+  const pause = document.getElementById('pause'), scrub = document.getElementById('scrub'), speed = document.getElementById('speed'), tv = document.getElementById('tv');
+  let t = 0, last = performance.now();
+  scrub.oninput = () => { pause.checked = true; t = +scrub.value; };
+  function frame(now) {
+    if (!pause.checked) { t = (t + ((now - last) / 1000) * +speed.value) % LOOP; scrub.value = t; }
+    last = now; tv.textContent = t.toFixed(1);
+    for (const [ctx, draw, dpr] of cards) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(ctx, t); }
+    if (bigKey) { bctx.setTransform(3, 0, 0, 3, 0, 0); directions[bigKey](bctx, t); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
