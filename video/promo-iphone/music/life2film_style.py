@@ -21,7 +21,7 @@ import collections
 import json
 import math
 
-from theme import SNAP, chain_of, is_key_comp, values
+from theme import HERE, SNAP, chain_of, is_key_comp, values
 
 OUT = SNAP.parent / "life2film.toml"
 ROOT = {
@@ -32,15 +32,27 @@ ROOT = {
     "Cm": 0,
     "Eb": 3,
 }  # pitch class of the chord root
+# The theme is a pedal: his picking holds Eb3 Ab3 C4 while the bass walks G F Db C,
+# so each chord item is the Ab triad over that bass (a slash degree), not Andrey's Fm/Db.
 DEGREE = {
     "Ab": "I",
-    "Eb/G": "V",
-    "Fm": "vi",
-    "Db": "IV",
-    "Cm": "iii",
-    "Bbm": "ii",
-    "Eb": "V",
+    "Eb/G": "I/7",
+    "Fm": "I/6",
+    "Db": "I/4",
+    "Cm": "I/3",
+    "Bbm": "I/2",
+    "Eb": "I/5",
 }
+SLASH = {
+    "Ab": "Ab",
+    "Eb/G": "Ab/G",
+    "Fm": "Ab/F",
+    "Db": "Ab/Db",
+    "Cm": "Ab/C",
+    "Bbm": "Ab/Bb",
+    "Eb": "Ab/Eb",
+}
+THEME = HERE / "life2film.theme.json"
 LEVELS = {"low": "Проигрыш", "mid": "Куплет 1", "high": "Припев 1"}
 SECTIONS = {  # style section role → his region
     "intro": "Проигрыш",
@@ -232,13 +244,13 @@ def main():
     L = [
         'name = "life2film"',
         (
-            'description = "Life2Film theme (Rustam, «Выше и дальше»): Ab major, I V vi IV, the 2015 picking motif, '
+            'description = "Life2Film theme (Rustam, «Выше и дальше»): Ab major, an Ab pedal over a walking bass (Ab/G Ab/F Ab/Db), the 2015 picking motif, '
             "kubyz bass with an 808 sub, Andrey's pad, kick pump, wind riser into the chorus\""
         ),
         "",
     ]
     L.append("[progressions.major]")
-    L.append('default = [["I", "V", "vi", "IV"]]  # README: «Ab | Eb | Fm | Db»')
+    L.append('default = [["I", "I/7", "I/6", "I/4"]]  # Ab over a walking bass G F Db')
     for role, reg in SECTIONS.items():
         L.append(f"{role} = {toml_value(song.chords(reg))}")
     L += [
@@ -352,6 +364,21 @@ def main():
     ]
     OUT.write_text("\n".join(L))
     print(OUT)
+    a, b = song.region("Припев 1")
+    names = [
+        it[4]
+        for it in song.arr("Аккорды · целый")["items"]
+        if a - 0.1 <= it[0] < b - 0.1 and not it[3]
+    ]
+    theme = {
+        "name": "life2film",
+        "key": "Ab",
+        "mode": "major",
+        "bpm": 68,
+        "chords": [SLASH.get(n, "Ab") for n in names[:8]],
+    }
+    THEME.write_text(json.dumps(theme, ensure_ascii=False) + "\n")
+    print(THEME, theme["chords"])
     for s in sorted(skipped):
         print("skipped:", s)
 
