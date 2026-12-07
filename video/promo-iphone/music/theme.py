@@ -27,22 +27,23 @@ HERE = Path(__file__).parent
 SNAP = HERE.parent / "assets/reaper-snapshot.json"
 OUT = HERE.parent / "assets/theme"
 
+# tracks by the start of their name (as Rustam named them), so a copy with other indexes still works
 THEME = {
-    7: "picking",
-    10: "chords",
-    13: "bass",
-    14: "sub",
-    15: "synth-low",
-    16: "synth-high",
+    "Кубыз · перебор": "picking",
+    "Аккорды Андрея": "chords",
+    "Бас 808": "bass",
+    "Саб 808": "sub",
+    "Синт низ": "synth-low",
+    "Синт верх": "synth-high",
 }
-KICK = 19  # its sends key the compressors and Soothe of the theme tracks
-PICKING = 7
-PALETTES = {
+KICK = "Бочка ·"  # its sends key the compressors and Soothe of the theme tracks
+PICKING = "Кубыз · перебор"
+PALETTES = {  # picking played by this track's instrument
     "project": None,
-    "kubyz": 16,
-    "pad": 10,
-    "wave-sub": 14,
-}  # picking played by this track's instrument
+    "kubyz": "Синт верх",
+    "pad": "Аккорды Андрея",
+    "wave-sub": "Саб 808",
+}
 
 PLUGINS = {  # a word in the REAPER FX name → sdsp-chain key
     "Wave": "wave",
@@ -125,9 +126,18 @@ def window(notes, a, b):
 
 
 def render(chain, snap, name, swap, a, b, skipped):
-    tracks = {t["i"]: t for t in snap["tracks"]}
-    notes = snap["notes"]
-    kick = [s - a for s in notes[str(KICK)]["starts"] if a <= s < b]
+    by_name = {t["name"]: t for t in snap["tracks"]}
+
+    def track(prefix):
+        hits = [t for n, t in by_name.items() if n.startswith(prefix)]
+        if len(hits) != 1:
+            raise SystemExit(f"{len(hits)} tracks start with {prefix!r}")
+        return hits[0]
+
+    def notes(prefix):
+        return snap["notes"].get(str(track(prefix)["i"]), {"notes": [], "starts": []})
+
+    kick = [s - a for s in notes(KICK)["starts"] if a <= s < b]
     key_wav = OUT / "kick-key.wav"
     key_toml = OUT / "kick-key.toml"
     key_toml.write_text(
@@ -135,7 +145,7 @@ def render(chain, snap, name, swap, a, b, skipped):
         f"preset = 0\nnotes = [{', '.join(f'[{s:.4f}, 0.2, 36, 110]' for s in kick)}]\n"
     )
     subprocess.run([chain, str(key_toml)], capture_output=True, check=True)
-    keyed = {s["dst"] for s in tracks[KICK]["sends"]}
+    keyed = {s["dst"] for s in track(KICK)["sends"]}
 
     lines = [
         f'out = "{OUT / f"theme-{name}.wav"}"',
@@ -144,11 +154,11 @@ def render(chain, snap, name, swap, a, b, skipped):
         "",
     ]
     for i, role in THEME.items():
-        t = tracks[i]
+        t = track(i)
         inst, stages = chain_of(t, chain, skipped)
         if i == PICKING and swap is not None:
-            inst = chain_of(tracks[swap], chain, skipped)[0]
-        ns = window(notes[str(i)]["notes"], a, b)
+            inst = chain_of(track(swap), chain, skipped)[0]
+        ns = window(notes(i)["notes"], a, b)
         if not inst or not ns:
             continue
         lines += [
@@ -169,7 +179,7 @@ def render(chain, snap, name, swap, a, b, skipped):
                 f"  params = {toml_table(params)}",
                 "",
             ]
-    kick_gain = 20 * math.log10(tracks[KICK]["vol"])
+    kick_gain = 20 * math.log10(track(KICK)["vol"])
     lines += [
         "[[track]]",
         'name = "kick"',

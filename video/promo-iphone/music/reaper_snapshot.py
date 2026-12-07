@@ -71,7 +71,7 @@ def main() -> None:
         {k: t[k] for k in ("i", "name", "vol", "mute", "depth", "env", "items")}
         for t in arr["tracks"]
     ]
-    snap["project"] = "vyshe-i-dalshe.rpp"
+    snap["project"] = Path(snap["project"]).name
     chains = [t["fx"] for t in snap["tracks"]] + [snap["master"]]
     for f in (f for fx in chains for f in fx):
         f["params"] = {

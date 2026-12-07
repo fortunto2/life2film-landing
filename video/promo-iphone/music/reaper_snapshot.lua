@@ -1,4 +1,4 @@
-local want = {[6]=1,[7]=1,[10]=1,[13]=1,[14]=1,[15]=1,[16]=1,[19]=1}
+
 local function chain(tr, master)
   local fx = {}
   for f = 0, reaper.TrackFX_GetCount(tr) - 1 do
@@ -16,7 +16,7 @@ local function chain(tr, master)
 end
 local _, proj = reaper.EnumProjects(-1)
 local out = {project = proj, tracks = {}, master = chain(reaper.GetMasterTrack(0))}
-for i, _ in pairs(want) do
+for i = 0, reaper.CountTracks(0) - 1 do
   local tr = reaper.GetTrack(0, i)
   local _, name = reaper.GetTrackName(tr)
   local rec = {i=i, name=name, vol=reaper.GetMediaTrackInfo_Value(tr,"D_VOL"), pan=reaper.GetMediaTrackInfo_Value(tr,"D_PAN"), nch=reaper.GetMediaTrackInfo_Value(tr,"I_NCHAN"), fx=chain(tr), sends={}}
