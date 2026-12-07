@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <title>Life2Film · G · time tunnel</title>
 <script src="../assets/brand.js"></script>
+<script src="../assets/life.js"></script>
 <link rel="stylesheet" href="../assets/brand.css" />
 <style>
   @font-face { font-family: 'Space Grotesk'; src: url(../assets/space-grotesk.ttf); font-weight: 300 700; }
@@ -26,8 +27,9 @@
 <div class="frame"><canvas id="c"></canvas><div class="year" id="year"></div><div class="line" id="line"></div><div class="grain"></div></div>
 <script type="module">
   import { createTunnel } from './tunnel.js';
-  const img = new Image(); img.src = '../assets/screens/shot-03.jpg'; await img.decode();
-  const T = createTunnel(document.getElementById('c'), img);
+  await document.fonts.load("500 17px 'Space Grotesk'");
+  const clips = await Promise.all(window.LIFE_CLIPS.map(async (c) => ({ date: c.date, sheet: await (async () => { const i = new Image(); i.src = '../assets/life/' + c.sheet; await i.decode(); return i; })(), n: c.n, cols: c.cols, size: c.size })));
+  const T = createTunnel(document.getElementById('c'), clips);
   const pause = document.getElementById('pause'), scrub = document.getElementById('scrub'), tv = document.getElementById('tv'), yearEl = document.getElementById('year'), lineEl = document.getElementById('line');
   let t = 0, last = performance.now();
   scrub.oninput = () => { pause.checked = true; t = +scrub.value; };

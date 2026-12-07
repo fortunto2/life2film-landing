@@ -20,14 +20,14 @@ const spinOf = (ring, t) => (ring.turns * TAU * ring.direction * t * 3) / R.loop
 const cone = (t) => io(seg(t, 2.8, 5));                  // rings part into a cone (as A)
 const merge = (t) => io(seg(t, 4.6, 6.4));               // rings → one strip
 const fall = (t) => io(seg(t, 6, 11.4));                 // the camera falls in
-const stretch = (t) => Math.exp(lerp(0, Math.log(22), io(seg(t, 5.6, 11.4))));   // the cone becomes a tunnel
+const stretch = (t) => Math.exp(lerp(0, Math.log(14), io(seg(t, 5.6, 11.4))));   // the cone becomes a tunnel
 const tube = (t) => io(seg(t, 5.8, 8.5));                // radii even out: funnel → tunnel
 const wall = (t) => io(seg(t, 5.6, 8));                  // the strip turns from lying flat to being the wall
 const width = (t) => lerp(3, clamp(0.8 * 14 * stretch(t), 10, 150), io(seg(t, 4.8, 8.5)));  // a line → film, as wide as the gap between turns allows
 const radiusAt = (k, t) => { const i = Math.floor(clamp(k, 0, N_RING - 1.001)), f = k - i; const r = lerp(R.rings[i].r, R.rings[Math.min(i + 1, N_RING - 1)].r, f) * SC; return lerp(r, 118 + 22 * (k / (N_RING - 1)), tube(t)); };
 const zAt = (k, t) => (k - (N_RING - 1)) * 14 * lerp(0.15, 1, cone(t)) * stretch(t) + cone(t) * 60;   // newest ring on top
 
-export function createTunnel(canvas, gallery) {
+export function createTunnel(canvas, clips) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(2); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   const scene = new THREE.Scene(), ground = new THREE.Color('#000023');
@@ -49,18 +49,28 @@ export function createTunnel(canvas, gallery) {
     scene.add(m); return m;
   });
 
-  // 2. the film strip: an atlas of frames (the real clips), sprocket holes cut out, wound as one spiral
-  const FR = 16, atlas = document.createElement('canvas'); atlas.width = 256 * FR; atlas.height = 256;
+  // 2. the film strip: an atlas of the life clips (one slot per clip, playing), sprocket holes cut out,
+  // edge print with the clip's date, wound as one spiral. Redrawn at 12 fps from the frame sequences.
+  const FR = clips.length, SLOT = 512, atlas = document.createElement('canvas'); atlas.width = SLOT * FR; atlas.height = SLOT;
   const a = atlas.getContext('2d');
-  a.fillStyle = '#05060a'; a.fillRect(0, 0, atlas.width, 256);
-  for (let f = 0; f < FR; f++) {
-    const x0 = f * 256, c = f % 5, r = Math.floor(f / 5) % 4, sx = 3 + c * 123.5, sy = 257 + r * 216 + 20;
-    a.save(); a.beginPath(); a.roundRect(x0 + 18, 40, 220, 176, 10); a.clip(); a.drawImage(gallery, sx, sy, 119, 95, x0 + 18, 40, 220, 176); a.restore();
+  let atlasFrame = -1;
+  function drawAtlas(fi) {
+    if (fi === atlasFrame) return false; atlasFrame = fi;
+    a.globalCompositeOperation = 'source-over'; a.clearRect(0, 0, atlas.width, SLOT);
+    a.fillStyle = '#05060a'; a.fillRect(0, 0, atlas.width, SLOT);
+    clips.forEach((clip, f) => {
+      const x0 = f * SLOT, i = fi % clip.n, ww = 472, wh = 384, wx = x0 + 20, wy = 64, S = clip.size;
+      const sx = (i % clip.cols) * S, sy = Math.floor(i / clip.cols) * S, k = Math.max(ww / S, wh / S), sw = ww / k, sh = wh / k;
+      a.save(); a.beginPath(); a.roundRect(wx, wy, ww, wh, 14); a.clip(); a.drawImage(clip.sheet, sx + (S - sw) / 2, sy + (S - sh) / 2, sw, sh, wx, wy, ww, wh); a.restore();
+      a.fillStyle = 'rgba(255,183,0,0.75)'; a.font = "500 17px 'Space Grotesk', sans-serif"; a.fillText(`LIFE2FILM  ${clip.date.replace(/-/g, ' · ')}`, x0 + 24, SLOT - 20);
+    });
     a.globalCompositeOperation = 'destination-out';
-    for (let h = 0; h < 6; h++) for (const y of [10, 226]) { a.beginPath(); a.roundRect(x0 + 10 + h * 42, y, 22, 20, 5); a.fill(); }
+    for (let f = 0; f < FR; f++) for (let h = 0; h < 8; h++) for (const y of [16, SLOT - 46]) { a.beginPath(); a.roundRect(f * SLOT + 14 + h * 62, y, 30, 30, 7); a.fill(); }
     a.globalCompositeOperation = 'source-over';
+    return true;
   }
-  const tex = new THREE.CanvasTexture(atlas); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = 8;
+  drawAtlas(0);
+  const tex = new THREE.CanvasTexture(atlas); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const NS = N_RING * 150, TURNS = N_RING;
   const mkStrip = (mat) => { const g = new THREE.BufferGeometry(), idx = []; g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((NS + 1) * 2 * 3), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((NS + 1) * 2 * 2), 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array((NS + 1) * 2 * 3), 3)); for (let j = 0; j < NS; j++) { const v = j * 2; idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2); } g.setIndex(idx); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; scene.add(m); return m; };
   const film = mkStrip(new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }));
@@ -82,6 +92,7 @@ export function createTunnel(canvas, gallery) {
   scene.add(light);
   const C = new THREE.Vector3(), W = new THREE.Vector3();
   function render(t) {
+    if (drawAtlas(Math.floor(t * 12))) tex.needsUpdate = true;
     // rings: grow from the centre, a year at a time, spin by the spec, part into a cone, then hand over to the strip
     ringMeshes.forEach((m, i) => {
       const n = m.geometry.index.count, grow = out(seg(t, 0.15 + i * 0.16, 0.75 + i * 0.16));
@@ -98,12 +109,13 @@ export function createTunnel(canvas, gallery) {
       C.set(r * Math.cos(th), r * Math.sin(th), zAt(k, t));
       W.set(Math.cos(th) * (1 - wk), Math.sin(th) * (1 - wk), wk).normalize();
       if (j) arc += Math.hypot(C.x - px, C.y - py, C.z - pz); px = C.x; py = C.y; pz = C.z;
-      const u = arc / Math.max(wd, 1) / FR, bright = lerp(0.35, 1, k / (N_RING - 1)), ring = R.rings[Math.round(k)], col = paintAt(ring, C.x / SC, C.y / SC);
+      const u = -arc / Math.max(wd, 1) / FR,   // negative: seen from inside the tunnel, the film reads the right way round
+         bright = lerp(0.55, 1, k / (N_RING - 1)), ring = R.rings[Math.round(k)], col = paintAt(ring, C.x / SC, C.y / SC);
       for (let s = 0; s < 2; s++) {
         const o = (s ? 0.5 : -0.5) * wd, b = (j * 2 + s);
         fp.set([C.x + W.x * o, C.y + W.y * o, C.z + W.z * o], b * 3); fu.set([u, s], b * 2); fc.set([bright, bright, bright], b * 3);
         rails.forEach((rm, side) => {
-          const ro = (side ? 0.5 : -0.5) * wd + (s ? 1 : -1) * 1.6 + (side ? 1.6 : -1.6);
+          const ro = (side ? 0.5 : -0.5) * wd + (s ? 1 : -1) * 1.0 + (side ? 1.0 : -1.0);
           rm.geometry.attributes.position.array.set([C.x + W.x * ro, C.y + W.y * ro, C.z + W.z * ro], b * 3);
           rm.geometry.attributes.color.array.set(col, b * 3);
         });
@@ -118,8 +130,8 @@ export function createTunnel(canvas, gallery) {
     camera.position.set(0, -Math.sin(tilt) * D, Math.cos(tilt) * D + zc + cone(t) * 30);
     camera.up.set(0, 1, 0); camera.lookAt(0, 0, lerp(0, zAt(kc - 2, t) - zAt(N_RING - 1, t), io(seg(t, 6, 7.5))) + (1 - seg(t, 6, 7.5)) * 0);
     camera.rotation.z += t * 0.08 * fall(t);
-    scene.fog.near = lerp(900, 120, seg(t, 6, 9)); scene.fog.far = lerp(2400, 900, seg(t, 6, 9));
-    light.position.set(0, 0, zAt(-0.6, t)); const lo = seg(t, 7, 9); light.material.opacity = lo; light.scale.setScalar(lerp(60, 520, io(seg(t, 9.5, 11.6))) * (0.3 + 0.7 * lo));
+    scene.fog.near = lerp(900, 380, seg(t, 6, 9)); scene.fog.far = lerp(2400, 3200, seg(t, 6, 9));   // far turns stay visible: the tunnel recedes to the light
+    light.position.set(0, 0, zAt(-0.6, t)); const lo = seg(t, 7, 9); light.material.opacity = lo; light.scale.setScalar(lerp(90, 700, io(seg(t, 10.6, 11.9))) * (0.3 + 0.7 * lo));
     renderer.toneMappingExposure = 1;
     renderer.render(scene, camera);
     // the year we are passing (for the type layer)
