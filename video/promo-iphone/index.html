@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/brand.js"></script>
+<script src="wheel.js"></script>
+<link rel="stylesheet" href="assets/brand.css" />
+<style>
+  /* Storyboard and why: docs/promo-apple-style.md. Colours/font: the kit's brand.css; rings: rings.json. */
+  @font-face { font-family: 'Space Grotesk'; src: url(assets/space-grotesk.ttf); font-weight: 300 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--color-surface); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Space Grotesk', sans-serif; color: var(--color-fg); }
+  .stage { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 46%; }
+  .world { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .anchor { position: absolute; left: 540px; top: 900px; width: 0; height: 0; transform-style: preserve-3d; }
+  .screen { position: absolute; left: 0; top: 0; width: 520px; height: 1074px; margin: -537px 0 0 -260px; opacity: 0;
+    border-radius: 64px; overflow: hidden; background: #000; box-shadow: 0 60px 140px #000a, 0 0 0 2px #ffffff14; }
+  .screen img, .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bubble { position: absolute; left: 0; top: 0; width: 640px; margin-left: -320px; padding: 34px 40px; opacity: 0;
+    border-radius: 44px; background: color-mix(in srgb, var(--color-surface-raised) 82%, transparent);
+    box-shadow: 0 40px 100px #000c, inset 0 0 0 2px var(--color-line-strong);
+    font-size: 50px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .bubble .caret { display: inline-block; width: 4px; height: 52px; margin-left: 4px; vertical-align: -8px; background: var(--color-accent); }
+  .glow { position: absolute; left: 540px; top: 900px; width: 1500px; height: 1500px; margin: -750px 0 0 -750px;
+    background: radial-gradient(circle, var(--color-glow) 0%, transparent 60%); }
+  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+  .line { position: absolute; left: 60px; right: 60px; top: 1580px; text-align: center; font-size: 76px; font-weight: 500; letter-spacing: -0.035em; opacity: 0; }
+  .line.top { top: 170px; }
+  .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; opacity: 0; }
+  .end img { width: 400px; }
+  .end .word { font-size: 64px; font-weight: 500; letter-spacing: .32em; margin: -8px 0 40px .32em; }
+  .end .store { font-size: 46px; font-weight: 500; padding: 26px 56px; border-radius: 999px; background: var(--grad-action); color: var(--color-accent-fg); }
+  .end .url { font-size: 36px; color: var(--color-fg-muted); letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+  <div class="glow clip" id="glow" data-start="0" data-duration="30" data-track-index="0"></div>
+  <div class="stage clip" data-start="0" data-duration="30" data-track-index="1">
+    <div class="world" id="world"><div class="anchor" id="wheel"></div></div>
+    <div class="world" id="front"><div class="anchor">
+      <!-- the app's screens; a screen recording replaces the still when it exists (see README) -->
+      <div class="screen" id="s1"><img src="assets/screens/shot-01.jpg" alt="" /></div>
+      <div class="screen" id="s2"><img src="assets/screens/shot-03.jpg" alt="" /></div>
+      <div class="screen" id="s3"><img src="assets/screens/shot-02.jpg" alt="" /></div>
+      <div class="screen" id="s4"><img src="assets/screens/shot-04.jpg" alt="" /></div>
+      <div class="bubble" id="b1"><span class="t" data-text="Two minutes, keep the beach."></span><span class="caret"></span></div>
+      <div class="bubble" id="b2"><span class="t" data-text="Shorter. More sunsets."></span><span class="caret"></span></div>
+    </div></div>
+  </div>
+  <div class="line clip" id="l1" data-start="0" data-duration="30" data-track-index="2">Your year, in rings.</div>
+  <div class="line top clip" id="l2" data-start="0" data-duration="30" data-track-index="3">Spin to a trip.</div>
+  <div class="line top clip" id="l3" data-start="0" data-duration="30" data-track-index="4">Every clip from that week.</div>
+  <div class="line top clip" id="l4" data-start="0" data-duration="30" data-track-index="5">Say what you want.</div>
+  <div class="line top clip" id="l5" data-start="0" data-duration="30" data-track-index="6">Your film. On your iPhone.</div>
+  <div class="line top clip" id="l6" data-start="0" data-duration="30" data-track-index="7">Not quite? Ask again.</div>
+  <div class="end clip" id="end" data-start="0" data-duration="30" data-track-index="8">
+    <img src="assets/mark.svg" alt="" />
+    <div class="word">LIFE2FILM</div>
+    <div class="store">Download on the App Store</div>
+    <div class="url">life2film.com</div>
+  </div>
+  <div class="grain clip" data-start="0" data-duration="30" data-track-index="9"></div>
+</div>
+<script>
+  const D = 30, SPEED = 2;                       // SPEED: integer multiple of the spec's loop (no seam)
+  const io = 'power3.inOut', out = 'power3.out'; // long symmetric moves, soft landings: no bounce
+  const tl = gsap.timeline({ paused: true });
+  const layers = buildWheel(document.getElementById('wheel'), 880);
+  layers.forEach(({ svg, ring }) => tl.fromTo(svg, { rotation: 0 }, { rotation: ringDegrees(ring, D, SPEED), duration: D, ease: 'none' }, 0));
+
+  const lineIn = (id, t, hold) => {
+    tl.fromTo(id, { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: out }, t);
+    tl.to(id, { opacity: 0, filter: 'blur(10px)', duration: 0.5, ease: 'power2.in' }, t + hold);
+  };
+  const typeIn = (id, t, cps) => {                // letter by letter, as typed
+    const el = document.querySelector(id + ' .t'), text = el.dataset.text, o = { n: 0 };
+    tl.to(o, { n: text.length, duration: text.length / cps, ease: 'none', onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, t);
+  };
+
+  // 1. 0-4 s. The wheel face-on, breathing in; the hook line.
+  tl.fromTo('#wheel', { scale: 0.86 }, { scale: 1, duration: 4, ease: 'power2.out' }, 0);
+  lineIn('#l1', 0.4, 3.0);
+  // 2. 3.6-7.4 s. The camera tilts; the 14 rings part into layers (a cone), far ones out of focus.
+  tl.to('#world', { rotationX: 58, rotationZ: -18, y: 120, duration: 3.0, ease: io }, 3.6);
+  layers.forEach(({ layer }, i) => {
+    tl.to(layer, { z: (i - 6) * 52, duration: 2.6, ease: io }, 4.0 + i * 0.04);
+    tl.to(layer, { filter: `blur(${(Math.abs(i - 8) * 0.5).toFixed(1)}px)`, duration: 2.0, ease: io }, 4.6);
+  });
+  // 3. 6.8-11 s. The calendar screen rises out of the centre and stands up.
+  tl.fromTo('#s1', { z: -900, y: 260, rotationX: 70, scale: 0.4, opacity: 0, filter: 'blur(12px)' },
+                   { z: 0, y: -40, rotationX: 6, scale: 0.92, opacity: 1, filter: 'blur(0px)', duration: 2.2, ease: out }, 6.8);
+  tl.to('#world', { y: 560, opacity: 0.5, duration: 2.2, ease: io }, 6.9);
+  lineIn('#l2', 7.6, 2.9);
+  // 4. 10.6-15 s. The calendar steps back and aside; the gallery comes forward: two layers in depth.
+  tl.to('#s1', { x: -300, z: -520, rotationY: 24, rotationX: 0, filter: 'blur(4px)', opacity: 0.7, duration: 1.6, ease: io }, 10.6);
+  tl.fromTo('#s2', { x: 420, z: -400, rotationY: -30, opacity: 0 }, { x: 40, z: 0, y: -40, rotationY: -8, scale: 0.92, opacity: 1, duration: 1.8, ease: io }, 10.8);
+  lineIn('#l3', 11.6, 2.8);
+  // 5. 14.6-19 s. The montage screen; the request floats out of it as its own layer, typed.
+  tl.to('#s1', { opacity: 0, duration: 0.8 }, 14.6);
+  tl.to('#s2', { x: -320, z: -560, rotationY: 22, filter: 'blur(4px)', opacity: 0.6, duration: 1.6, ease: io }, 14.6);
+  tl.fromTo('#s3', { x: 420, z: -400, rotationY: -30, opacity: 0 }, { x: 30, z: 0, y: -40, rotationY: -6, scale: 0.92, opacity: 1, duration: 1.8, ease: io }, 14.8);
+  tl.fromTo('#b1', { z: 0, y: 120, opacity: 0, scale: 0.9 }, { z: 360, y: 240, x: 40, opacity: 1, scale: 1, duration: 1.2, ease: out }, 15.8);
+  typeIn('#b1', 16.4, 14);
+  lineIn('#l4', 15.2, 3.2);
+  // 6. 18.8-23.4 s. The cut plays: the player comes forward, everything else falls back.
+  tl.to(['#s2', '#b1'], { opacity: 0, z: -700, duration: 1.2, ease: io }, 18.8);
+  tl.to('#s3', { x: -300, z: -560, rotationY: 22, filter: 'blur(4px)', opacity: 0.5, duration: 1.6, ease: io }, 18.8);
+  tl.fromTo('#s4', { z: -900, rotationX: 30, opacity: 0 }, { z: 120, x: 0, y: -40, rotationX: 0, scale: 1, opacity: 1, duration: 2.0, ease: io }, 19.0);
+  tl.to('#s4 img', { scale: 1.06, duration: 4, ease: 'none' }, 19.6);   // slow push-in, as if playing
+  lineIn('#l5', 19.8, 3.0);
+  // 7. 23-26.6 s. A re-cut: ask again, the film turns over to a new version.
+  tl.fromTo('#b2', { z: 300, y: 260, opacity: 0, scale: 0.9 }, { z: 420, y: 300, opacity: 1, scale: 1, duration: 0.9, ease: out }, 23.0);
+  typeIn('#b2', 23.4, 14);
+  tl.to('#s4', { rotationY: 180, duration: 0.6, ease: 'power2.in' }, 25.0);
+  tl.to('#s4', { rotationY: 360, duration: 0.6, ease: 'power2.out' }, 25.6);
+  lineIn('#l6', 23.2, 3.0);
+  // 8. 26.4-30 s. Everything returns into the wheel; the wheel closes flat around the logo.
+  tl.to(['#s3', '#s4', '#b2'], { z: -1400, y: 260, opacity: 0, scale: 0.3, duration: 1.4, ease: 'power3.in' }, 26.4);
+  tl.to('#world', { rotationX: 0, rotationZ: 0, y: -80, opacity: 0.2, duration: 2.0, ease: io }, 26.6);
+  layers.forEach(({ layer }) => tl.to(layer, { z: 0, filter: 'blur(0px)', duration: 1.8, ease: io }, 26.7));
+  tl.fromTo('#end', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.2, ease: out }, 27.6);
+
+  window.__timelines['main'] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
