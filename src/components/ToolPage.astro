@@ -175,7 +175,7 @@ const jsonLd = {
             side card sits under the tool and its film, where few scroll. */}
         {chrome.appTop && (
           <p class="app-top"><a href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}-top&mt=8`} target="_blank" rel="noopener"
-             data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" />{chrome.appTop}</a></p>
+             data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" /><span>{chrome.appTop}</span></a></p>
         )}
 
         <slot name="tool" />
@@ -500,10 +500,14 @@ const jsonLd = {
     .tool-head .back:hover { color: var(--color-fg); }
     .tool-head h1 { margin: 14px 0 12px; }
     .tool-head .lede { color: var(--color-fg-soft); max-width: 60ch; margin-bottom: 30px; font-size: var(--text-lg); }
-    .tool-head .app-top { margin: -16px 0 24px; font-size: var(--text-sm); }
-    .app-top a { display: inline-flex; gap: 8px; align-items: center; color: var(--color-fg-muted); text-decoration: none; }
-    .app-top a:hover { color: var(--color-fg); }
-    .app-top img { border-radius: var(--radius-md); flex: none; }
+    /* A link, not a banner (Rustam, 7 Dec: a highlighted box gets banner blindness): its own line under
+       the lede, the icon on the first line of text, an accent arrow that moves on hover. */
+    .tool-head .app-top { margin: -12px 0 28px; max-width: 72ch; font-size: var(--text-sm); line-height: 1.5; }
+    .app-top a { display: inline-flex; gap: 10px; align-items: flex-start; color: var(--color-fg-muted); text-decoration: none; }
+    .app-top span::after { content: '→'; display: inline-block; margin-left: 6px; color: var(--color-accent); transition: transform var(--duration-small) var(--ease-out); }
+    .app-top a:hover { color: var(--color-fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line-strong); }
+    .app-top a:hover span::after { transform: translateX(3px); }
+    .app-top img { border-radius: var(--radius-md); flex: none; margin-top: 1px; }
 
     .tool { border: 1px solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-surface-raised); padding: 22px; }
     /* `.controls` and `.control` set display, which beats the browser's own [hidden] rule: every
