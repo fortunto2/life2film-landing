@@ -170,8 +170,13 @@ const jsonLd = {
         <a class="back" href={localePath(lang, '/tools/')}>{chrome.allTools}</a>
         <h1>{tool.heading} <span class="gradient-text">{tool.accent}</span></h1>
         <p class="lede">{tool.lede}</p>
-        {/* the line «Free tools from Life2Film…» under the lede (placement tool-<slug>-top) was cut 6 Dec 2026:
-            the side card says the same beside the tool, and two offers read as noise */}
+        {/* Back 7 Dec 2026: cut 6 Dec («the side card says it»), store opens from tool pages fell from ~3 a day to 0.
+            This line was the biggest door (tool-<slug>-top, 15 of ~45 opens in the 14 days before); on a phone the
+            side card sits under the tool and its film, where few scroll. */}
+        {chrome.appTop && (
+          <p class="app-top"><a href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=tool-${slug}-top&mt=8`} target="_blank" rel="noopener"
+             data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" />{chrome.appTop}</a></p>
+        )}
 
         <slot name="tool" />
 
@@ -495,6 +500,10 @@ const jsonLd = {
     .tool-head .back:hover { color: var(--color-fg); }
     .tool-head h1 { margin: 14px 0 12px; }
     .tool-head .lede { color: var(--color-fg-soft); max-width: 60ch; margin-bottom: 30px; font-size: var(--text-lg); }
+    .tool-head .app-top { margin: -16px 0 24px; font-size: var(--text-sm); }
+    .app-top a { display: inline-flex; gap: 8px; align-items: center; color: var(--color-fg-muted); text-decoration: none; }
+    .app-top a:hover { color: var(--color-fg); }
+    .app-top img { border-radius: var(--radius-md); flex: none; }
 
     .tool { border: 1px solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-surface-raised); padding: 22px; }
     /* `.controls` and `.control` set display, which beats the browser's own [hidden] rule: every
