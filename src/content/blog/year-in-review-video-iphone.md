@@ -8,8 +8,7 @@ source: wiki/year-in-review-video-iphone.md
 **How do you make a year in review video on iPhone?** Pick the year's best clips, put them in order
 or to one song, and export a vertical or a wide film. Apple Photos can make a Memory from an album
 by date; Life2Film, an iPhone app, picks the moments by what is in them and cuts the whole year
-month by month on the phone, with nothing uploaded. Its 15-second version is free. *Updated 20 Nov
-2026.*
+month by month on your iPhone, without uploading your videos.
 
 By December a phone holds a year: a few hundred clips, most never watched twice. A year in review
 video is the one piece of editing almost everyone wants to have done and almost nobody does,
