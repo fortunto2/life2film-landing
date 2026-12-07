@@ -18,8 +18,11 @@ Until `soundtrack style-from-snapshot` exists (superduper-dsp v0.2c) this script
 import argparse
 import bisect
 import collections
+import functools
 import json
 import math
+import re
+import subprocess
 
 from theme import HERE, SNAP, chain_of, is_key_comp, values
 
@@ -53,16 +56,18 @@ SLASH = {
     "Eb": "Ab/Eb",
 }
 THEME = HERE / "life2film.theme.json"
-LEVELS = {"low": "Проигрыш", "mid": "Куплет 1", "high": "Припев 1"}
-SECTIONS = {  # style section role → his region
-    "intro": "Проигрыш",
-    "verse": "Куплет 1",
-    "build": "Пре 1",
-    "chorus": "Припев 1",
-    "drop": "Припев 1",
-    "hook": "Припев 1",
-    "reveal": "Припев 2",
-    "outro": "Финал",
+# Regions are read through soundtrack's vocab (`soundtrack vocab`): «Припев 1 · …» is (chorus, 1).
+# What the style takes from where is said in role ids, never in his region names.
+LEVELS = {"low": ("interlude", 1), "mid": ("verse", 1), "high": ("chorus", 1)}
+SECTIONS = {  # style section role → the song's (role, number) it is drawn from
+    "intro": ("interlude", 1),  # his Интро is the 2015 guitar, not the theme
+    "verse": ("verse", 1),
+    "build": ("pre", 1),
+    "chorus": ("chorus", 1),
+    "drop": ("chorus", 1),
+    "hook": ("chorus", 1),
+    "reveal": ("chorus", 2),
+    "outro": ("final", 1),
 }
 LAYERS = {  # style layer → his track (start of its name)
     "arp": "Кубыз · перебор",
@@ -107,12 +112,33 @@ def toml_value(v):
     return repr(round(float(v), 4))
 
 
+@functools.cache
+def vocab_names():
+    """Every name a role goes by (ru, en, aliases), lower case → role id."""
+    roles = json.loads(
+        subprocess.run(
+            ["soundtrack", "vocab"], capture_output=True, check=True, text=True
+        ).stdout
+    )["roles"]
+    return {
+        n.lower(): r["id"]
+        for r in roles
+        for n in (r["id"], r["ru"], r["en"], *r["aliases"])
+    }
+
+
+def parse_region(name):
+    """«Припев 1 · любой комментарий» → ("chorus", 1); a name vocab does not know → (None, 0)."""
+    m = re.match(r"\s*(.+?)(?:\s+(\d+))?\s*(?:·|$)", name)
+    return (vocab_names().get(m[1].lower()), int(m[2] or 1)) if m else (None, 0)
+
+
 class Song:
     def __init__(self, snap):
         self.s = snap
         self.beats = [p[0] for p in snap["tempo"]]  # one tempo point per beat
         self.downbeat = (
-            self.beat_raw(self.region("Куплет 1")[0]) % 4
+            self.beat_raw(self.region(("verse", 1))[0]) % 4
         )  # regions start on bar lines
 
     def beat_raw(self, t):
@@ -123,8 +149,11 @@ class Song:
     def beat(self, t):
         return self.beat_raw(t) - self.downbeat
 
-    def region(self, prefix):
-        return next((a, b) for a, b, n in self.s["regions"] if n.startswith(prefix))
+    def region(self, section):
+        """(start, end) of the song's section, a (role id, number) from vocab."""
+        return next(
+            (a, b) for a, b, n in self.s["regions"] if parse_region(n) == section
+        )
 
     def track(self, prefix):
         return next(t for t in self.s["tracks"] if t["name"].startswith(prefix))
@@ -269,7 +298,7 @@ def main():
         "approach = false",
         "",
         "[melody]",
-        f"rhythms = {toml_value(song.melody_rhythms('Синт верх', 'Припев 1') or [[1.0, 1.0, 1.0, 1.0]])}",
+        f"rhythms = {toml_value(song.melody_rhythms('Синт верх', ('chorus', 1)) or [[1.0, 1.0, 1.0, 1.0]])}",
         "",
     ]
     hats = {
@@ -285,7 +314,7 @@ def main():
         if lvl == "high":
             L.append("open = [3.5]")  # «Открытый хэт кубыз · и после 4»
         L.append("")
-    arp = figure(song, "Кубыз · перебор", "Припев 1")
+    arp = figure(song, "Кубыз · перебор", ("chorus", 1))
     if arp:
         L += ["[figures]", f"arp = {toml_value(arp)}  # his picking, one bar", ""]
     L.append("[textures]")
@@ -364,7 +393,7 @@ def main():
     ]
     OUT.write_text("\n".join(L))
     print(OUT)
-    a, b = song.region("Припев 1")
+    a, b = song.region(("chorus", 1))
     names = [
         it[4]
         for it in song.arr("Аккорды · целый")["items"]
