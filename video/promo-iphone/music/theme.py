@@ -11,7 +11,10 @@ bars is cut and rendered once per palette with sdsp-chain (SuperDuper instrument
 uv run theme.py <score.mid> <sdsp-chain> <out-dir> [--from 75.07 --to 92.75]
 """
 
-import argparse, pathlib, subprocess
+import argparse
+import pathlib
+import subprocess
+
 import mido
 
 ROLES = {  # role → a word in the project's track name (Russian, as Rustam named them)
@@ -148,7 +151,9 @@ def main():
         ]
         cfg = out / f"theme-{pal}.toml"
         cfg.write_text("\n".join(toml))
-        r = subprocess.run([o.chain, str(cfg)], capture_output=True, text=True)
+        r = subprocess.run(
+            [o.chain, str(cfg)], check=False, capture_output=True, text=True
+        )
         print(
             pal,
             "ok" if r.returncode == 0 else "FAILED",
