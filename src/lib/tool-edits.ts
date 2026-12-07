@@ -326,13 +326,14 @@ Reference implementation: https://life2film.com/tools/video-to-gif/`,
     featureList: [
       'MP3, M4A, WAV, OGG or the sound of another video as the music',
       'The song starts at its drop, found on the beat (or wherever you set it), fade-out of 0–4 s',
+      'Keep the video\'s own sound under the song at 30%, 60% or 100%',
       'The picture is copied untouched: same quality, quick',
       'Runs fully client-side: no upload, no watermark',
     ],
     faq: [
       {
-        q: 'Does it keep the original sound of the video?',
-        a: 'No: the music replaces it. To keep only the video\'s own sound, there is nothing to do; to remove it without adding music, use the remove-audio tool on this site.',
+        q: 'Can I keep the video\'s original sound under the music?',
+        a: 'Yes. By default the music replaces it; set «Video\'s own sound» to 30%, 60% or 100% and voices stay under the song. Where the song ends before the video, the video\'s own sound carries on.',
       },
       {
         q: 'What if the song is shorter than the video?',
