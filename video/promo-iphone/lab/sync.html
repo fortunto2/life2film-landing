@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Life2Film · машина времени на музыке</title>
+<script src="../assets/brand.js"></script>
+<script src="../assets/life.js"></script>
+<link rel="stylesheet" href="../assets/brand.css" />
+<style>
+  @font-face { font-family: 'Space Grotesk'; src: url(../assets/space-grotesk.ttf); font-weight: 300 700; }
+  body { margin: 0; background: var(--color-surface-overlay); color: var(--color-fg); font-family: 'Space Grotesk', sans-serif; display: flex; flex-direction: column; align-items: center; }
+  header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; padding: 14px; color: var(--color-fg-muted); font-size: 14px; max-width: 1100px; }
+  header b { color: var(--color-accent); }
+  .v { cursor: pointer; padding: 6px 12px; border-radius: 999px; box-shadow: 0 0 0 1px var(--color-line); }
+  .v.on { color: var(--color-fg); box-shadow: 0 0 0 2px var(--color-accent); }
+  input[type=range] { width: 300px; accent-color: var(--color-accent); }
+  .frame { position: relative; width: 540px; height: 960px; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px var(--color-line); }
+  canvas { width: 540px; height: 960px; display: block; }
+  .hud { font-variant-numeric: tabular-nums; min-width: 230px; }
+  .note { max-width: 760px; color: var(--color-fg-muted); font-size: 14px; line-height: 1.5; padding: 10px 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="v on" data-v="H">H · матрёшка времени</span><span class="v" data-v="I">I · циферблат</span><span class="v" data-v="J">J · спираль</span>
+  <select id="pick">
+    <option value="piano">рояль (стиль piano-warm): интро → куплет → нагнетание → припев</option>
+    <option value="style-drop">стиль life2film: нагнетание 2 → припев 6</option>
+    <option value="theme-project">твой микс: райзер → дроп → припев</option>
+  </select>
+  <button id="play">▶︎ играть</button>
+  <input type="range" id="scrub" min="0" max="30" step="0.02" value="0" /><span class="hud" id="hud"></span>
+  <a href="./" style="color:var(--color-accent)">← лаба</a>
+</header>
+<audio id="track" preload="auto"></audio>
+<div class="frame"><canvas id="c" width="1080" height="1920"></canvas></div>
+<p class="note">Картинка идёт по часам музыки: такты, секции и энергия читаются из grid.json трека, поэтому другая музыка сама
+  перестроит тайминг. Центр кадра не двигается, всё движение вокруг него. Год = кольцо логотипа (2013…2026); календарь года рисуется так же, как в приложении;
+  в кадрах твои ролики своего года (там, где ролика за год нет, берётся ближайший).</p>
+<script type="module">
+  import { VARIANTS, clock, life } from './sync.js';
+  await document.fonts.load("500 40px 'Space Grotesk'");
+  const clips = await Promise.all(window.LIFE_CLIPS.map(async (c) => { const i = new Image(); i.src = '../assets/life/' + c.sheet; await i.decode(); return { ...c, sheet: i }; }));
+  const L = life(clips), ctx = document.getElementById('c').getContext('2d');
+  const track = document.getElementById('track'), scrub = document.getElementById('scrub'), hud = document.getElementById('hud');
+  let v = 'H', k = null, t = 0;
+  async function load(name) {
+    const g = await (await fetch(`../assets/theme/${name}.grid.json`)).json();
+    k = clock(g); scrub.max = g.length_s; track.src = `../assets/theme/${name}.wav`; t = 0;
+  }
+  document.querySelectorAll('.v').forEach((el) => (el.onclick = () => { document.querySelectorAll('.v').forEach((x) => x.classList.toggle('on', x === el)); v = el.dataset.v; }));
+  document.getElementById('pick').onchange = (e) => { track.pause(); load(e.target.value); };
+  document.getElementById('play').onclick = () => { if (track.paused) { track.currentTime = t; track.play(); } else track.pause(); };
+  scrub.oninput = () => { track.pause(); t = +scrub.value; };
+  await load('piano');
+  window.renderAt = (s, variant = v) => { const c = k(s); VARIANTS[variant](ctx, c, L); return c; };   // for frame checks
+  (function loop() {
+    if (!track.paused) t = track.currentTime;
+    const c = window.renderAt(t);
+    scrub.value = t;
+    hud.textContent = `${t.toFixed(2)} с · такт ${c.barI + 1}.${c.beatI + 1} · ${c.sec.role} · энергия ${c.energy}`;
+    requestAnimationFrame(loop);
+  })();
+</script>
+</body>
+</html>
