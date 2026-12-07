@@ -23,7 +23,8 @@
 <body>
 <header><b>G</b> туннель времени · <label><input type="checkbox" id="pause" /> пауза</label>
   <label>t <input type="range" id="scrub" min="0" max="12" step="0.033" value="0" /> <span id="tv">0.0</span> c</label>
-  <a href="./" style="color:var(--color-accent)">← все варианты</a></header>
+  <label><input type="checkbox" id="music" /> ♪ «Выше и дальше» без голоса</label> <a href="./" style="color:var(--color-accent)">← все варианты</a></header>
+<audio id="track" src="../assets/music-30s.wav" preload="auto"></audio>
 <div class="frame"><canvas id="c"></canvas><div class="year" id="year"></div><div class="line" id="line"></div><div class="grain"></div></div>
 <script type="module">
   import { createTunnel } from './tunnel.js';
@@ -32,12 +33,16 @@
   const T = createTunnel(document.getElementById('c'), clips);
   const pause = document.getElementById('pause'), scrub = document.getElementById('scrub'), tv = document.getElementById('tv'), yearEl = document.getElementById('year'), lineEl = document.getElementById('line');
   let t = 0, last = performance.now();
-  scrub.oninput = () => { pause.checked = true; t = +scrub.value; };
+  const music = document.getElementById('music'), track = document.getElementById('track');
+  // the music is the clock when it plays: the picture follows the track, wrapped to the loop
+  music.onchange = () => { if (music.checked) { track.currentTime = t; track.play(); } else track.pause(); };
+  scrub.oninput = () => { pause.checked = true; t = +scrub.value; track.pause(); music.checked = false; };
   const show = (el, text, a) => { el.textContent = text; el.style.opacity = a; el.style.filter = `blur(${(1 - a) * 8}px)`; };
   const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   window.renderAt = (tt) => { t = tt; return T.render(tt); };
   function frame(now) {
-    if (!pause.checked) { t = (t + (now - last) / 1000) % T.L; scrub.value = t; }
+    if (music.checked && !track.paused) { t = track.currentTime % T.L; scrub.value = t; }
+    else if (!pause.checked) { t = (t + (now - last) / 1000) % T.L; scrub.value = t; }
     last = now; tv.textContent = t.toFixed(1);
     const s = T.render(t);
     show(yearEl, String(s.year), Math.min(seg(t, 0.3, 0.8), 1 - seg(t, 2.6, 3)) || seg(t, 6.6, 7.2) * (1 - seg(t, 11.3, 11.7)));

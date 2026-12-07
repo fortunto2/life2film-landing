@@ -15,3 +15,10 @@ npx -y hyperframes@0.9.94 render -q standard -o renders/promo.mp4   # 30 s ≈ 5
   (`kCMIOHardwarePropertyAllowScreenCaptureDevices`); plain `ffmpeg -f avfoundation` never lists it.
   Then `ffmpeg -i rec/wheel.mov -an -c:v libx264 -crf 16 -vf scale=780:-2 rec/wheel.mp4`, and swap the
   beat's `<img>` for `<video class="clip" src="assets/screens/wheel.mp4" muted data-start=… data-duration=… data-track-index=…>`.
+
+## Music
+
+The promo plays «Выше и дальше» (Rustam's REAPER project, the 2015 Life2Film guitar theme) without voice:
+render v11 with the voice tracks muted, then `music/cut.sh <render> assets/music-30s.wav` (bar times
+from `soundtrack rpp import`, OpenSoundtrack, superduper-dsp branch `swarm/done/T30`). Checked: whisper
+hears the lyrics on the same span of the full mix and no words on the cut.
