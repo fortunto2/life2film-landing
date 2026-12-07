@@ -56,7 +56,7 @@ SLASH = {
     "Eb": "Ab/Eb",
 }
 THEME = HERE / "life2film.theme.json"
-# Regions are read through soundtrack's vocab (`soundtrack vocab`, after RU below): «Припев 1 · …» is (chorus, 1).
+# Regions are read through soundtrack's vocab (`soundtrack vocab`): «Chorus 1 · …» is (chorus, 1).
 # What the style takes from where is said in role ids, never in his region names.
 LEVELS = {"low": ("interlude", 1), "mid": ("verse", 1), "high": ("chorus", 1)}
 SECTIONS = {  # style section role → the song's (role, number) it is drawn from
@@ -112,24 +112,6 @@ def toml_value(v):
     return repr(round(float(v), 4))
 
 
-# His project names regions in Russian; vocab is English only. This is the boundary
-# between his words and the domain's: the first word of a region → its vocab name.
-RU = {
-    "Интро": "Intro",
-    "Проигрыш": "Interlude",
-    "Куплет": "Verse",
-    "Пре": "Pre-chorus",
-    "Нагнетание": "Build",
-    "Припев": "Chorus",
-    "Дроп": "Drop",
-    "Брейк": "Break",
-    "Диалог": "Dialogue",
-    "Бридж": "Bridge",
-    "Финал": "Final chorus",
-    "Аутро": "Outro",
-}
-
-
 @functools.cache
 def vocab_names():
     """Every name a role goes by (ru, en, aliases), lower case → role id."""
@@ -144,11 +126,11 @@ def vocab_names():
 
 
 def parse_region(name):
-    """«Припев 1 · любой комментарий» → ("chorus", 1); a name vocab does not know → (None, 0)."""
+    """«Chorus 1 · any note» → ("chorus", 1); a name vocab does not know → (None, 0)."""
     m = re.match(r"\s*(.+?)(?:\s+(\d+))?\s*(?:·|$)", name)
     if not m:
         return (None, 0)
-    return (vocab_names().get(RU.get(m[1], m[1]).lower()), int(m[2] or 1))
+    return (vocab_names().get(m[1].lower()), int(m[2] or 1))
 
 
 class Song:
@@ -388,6 +370,8 @@ def main():
     for st in riser["fx"]:
         if st["plugin"] == "space" and follow:
             st["follow"] = follow
+            # the snapshot reads these at REAPER's cursor; the envelope's start is the value
+            st["params"].update({k: v[0] for k, v in follow.items() if k in st["params"]})
     master = []
     for f in snap["master"]:
         from theme import sdsp_key
