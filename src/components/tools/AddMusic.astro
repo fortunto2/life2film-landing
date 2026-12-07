@@ -8,13 +8,13 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { video: 'The video', music: 'The music (MP3, M4A, WAV…)', pickMusic: 'Choose music', start: 'Music starts at, s', fade: 'Fade out at the end', run: 'Add music', saved: 'Saved — {size}. The picture is copied untouched.', short: 'Saved — {size}. The music ran out at {at}; the rest is silent.', failed: 'Could not add the music — {msg}', needMusic: 'Choose the music first.' },
-  ru: { video: 'Видео', music: 'Музыка (MP3, M4A, WAV…)', pickMusic: 'Выбрать музыку', start: 'Музыка с секунды', fade: 'Затухание в конце', run: 'Добавить музыку', saved: 'Сохранено — {size}. Картинка скопирована без изменений.', short: 'Сохранено — {size}. Музыка закончилась на {at}, дальше тишина.', failed: 'Не удалось добавить музыку — {msg}', needMusic: 'Сначала выберите музыку.' },
-  es: { video: 'El video', music: 'La música (MP3, M4A, WAV…)', pickMusic: 'Elegir música', start: 'La música empieza en, s', fade: 'Fundido al final', run: 'Añadir música', saved: 'Guardado — {size}. La imagen se copió intacta.', short: 'Guardado — {size}. La música se acabó en {at}; el resto queda en silencio.', failed: 'No se pudo añadir la música — {msg}', needMusic: 'Elige primero la música.' },
-  pt: { video: 'O vídeo', music: 'A música (MP3, M4A, WAV…)', pickMusic: 'Escolher música', start: 'A música começa em, s', fade: 'Fade no final', run: 'Adicionar música', saved: 'Salvo — {size}. A imagem foi copiada intacta.', short: 'Salvo — {size}. A música acabou em {at}; o resto fica em silêncio.', failed: 'Não foi possível adicionar a música — {msg}', needMusic: 'Escolha a música primeiro.' },
-  id: { video: 'Video', music: 'Musik (MP3, M4A, WAV…)', pickMusic: 'Pilih musik', start: 'Musik mulai dari, dtk', fade: 'Fade-out di akhir', run: 'Tambah musik', saved: 'Tersimpan — {size}. Gambar disalin utuh.', short: 'Tersimpan — {size}. Musik habis di {at}; sisanya hening.', failed: 'Gagal menambah musik — {msg}', needMusic: 'Pilih musik dulu.' },
-  tr: { video: 'Video', music: 'Müzik (MP3, M4A, WAV…)', pickMusic: 'Müzik seç', start: 'Müzik başlangıcı, sn', fade: 'Sonda kısılma', run: 'Müzik ekle', saved: 'Kaydedildi — {size}. Görüntü olduğu gibi kopyalandı.', short: 'Kaydedildi — {size}. Müzik {at} noktasında bitti; kalanı sessiz.', failed: 'Müzik eklenemedi — {msg}', needMusic: 'Önce müziği seçin.' },
-  ar: { video: 'الفيديو', music: 'الموسيقى (MP3، M4A، WAV…)', pickMusic: 'اختر الموسيقى', start: 'تبدأ الموسيقى من الثانية', fade: 'تلاشٍ في النهاية', run: 'أضف الموسيقى', saved: 'تم الحفظ — {size}. نُسخت الصورة كما هي.', short: 'تم الحفظ — {size}. انتهت الموسيقى عند {at}، والباقي صامت.', failed: 'تعذّرت إضافة الموسيقى — {msg}', needMusic: 'اختر الموسيقى أولًا.' },
+  en: { video: 'The video', music: 'The music (MP3, M4A, WAV…)', pickMusic: 'Choose music', start: 'Music starts at, s', fade: 'Fade out at the end', run: 'Add music', saved: 'Saved — {size}. The picture is copied untouched.', short: 'Saved — {size}. The music ran out at {at}; the rest is silent.', failed: 'Could not add the music — {msg}', needMusic: 'Choose the music first.', cueing: 'Finding where the song kicks in…', cued: 'Starts at the drop, {at}, on a bar line. Set 0 to play it from the top.', noDrop: 'This song has no clear drop, so it plays from the top.' },
+  ru: { video: 'Видео', music: 'Музыка (MP3, M4A, WAV…)', pickMusic: 'Выбрать музыку', start: 'Музыка с секунды', fade: 'Затухание в конце', run: 'Добавить музыку', saved: 'Сохранено — {size}. Картинка скопирована без изменений.', short: 'Сохранено — {size}. Музыка закончилась на {at}, дальше тишина.', failed: 'Не удалось добавить музыку — {msg}', needMusic: 'Сначала выберите музыку.', cueing: 'Ищу, где песня раскачивается…', cued: 'Старт с дропа, {at}, ровно на такт. Поставьте 0, чтобы играла с начала.', noDrop: 'Явного дропа у песни нет, играет с начала.' },
+  es: { video: 'El video', music: 'La música (MP3, M4A, WAV…)', pickMusic: 'Elegir música', start: 'La música empieza en, s', fade: 'Fundido al final', run: 'Añadir música', saved: 'Guardado — {size}. La imagen se copió intacta.', short: 'Guardado — {size}. La música se acabó en {at}; el resto queda en silencio.', failed: 'No se pudo añadir la música — {msg}', needMusic: 'Elige primero la música.', cueing: 'Buscando dónde arranca la canción…', cued: 'Empieza en el drop, {at}, sobre el compás. Pon 0 para que suene desde el principio.', noDrop: 'Esta canción no tiene un drop claro, suena desde el principio.' },
+  pt: { video: 'O vídeo', music: 'A música (MP3, M4A, WAV…)', pickMusic: 'Escolher música', start: 'A música começa em, s', fade: 'Fade no final', run: 'Adicionar música', saved: 'Salvo — {size}. A imagem foi copiada intacta.', short: 'Salvo — {size}. A música acabou em {at}; o resto fica em silêncio.', failed: 'Não foi possível adicionar a música — {msg}', needMusic: 'Escolha a música primeiro.', cueing: 'Procurando onde a música explode…', cued: 'Começa no drop, {at}, no tempo do compasso. Ponha 0 para tocar do início.', noDrop: 'Esta música não tem um drop claro, toca do início.' },
+  id: { video: 'Video', music: 'Musik (MP3, M4A, WAV…)', pickMusic: 'Pilih musik', start: 'Musik mulai dari, dtk', fade: 'Fade-out di akhir', run: 'Tambah musik', saved: 'Tersimpan — {size}. Gambar disalin utuh.', short: 'Tersimpan — {size}. Musik habis di {at}; sisanya hening.', failed: 'Gagal menambah musik — {msg}', needMusic: 'Pilih musik dulu.', cueing: 'Mencari bagian lagu yang mulai naik…', cued: 'Mulai dari drop, {at}, tepat di birama. Isi 0 agar diputar dari awal.', noDrop: 'Lagu ini tidak punya drop yang jelas, diputar dari awal.' },
+  tr: { video: 'Video', music: 'Müzik (MP3, M4A, WAV…)', pickMusic: 'Müzik seç', start: 'Müzik başlangıcı, sn', fade: 'Sonda kısılma', run: 'Müzik ekle', saved: 'Kaydedildi — {size}. Görüntü olduğu gibi kopyalandı.', short: 'Kaydedildi — {size}. Müzik {at} noktasında bitti; kalanı sessiz.', failed: 'Müzik eklenemedi — {msg}', needMusic: 'Önce müziği seçin.', cueing: 'Şarkının açıldığı yer aranıyor…', cued: 'Drop noktasından başlıyor, {at}, ölçü başında. Baştan çalması için 0 yazın.', noDrop: 'Bu şarkıda belirgin bir drop yok, baştan çalıyor.' },
+  ar: { video: 'الفيديو', music: 'الموسيقى (MP3، M4A، WAV…)', pickMusic: 'اختر الموسيقى', start: 'تبدأ الموسيقى من الثانية', fade: 'تلاشٍ في النهاية', run: 'أضف الموسيقى', saved: 'تم الحفظ — {size}. نُسخت الصورة كما هي.', short: 'تم الحفظ — {size}. انتهت الموسيقى عند {at}، والباقي صامت.', failed: 'تعذّرت إضافة الموسيقى — {msg}', needMusic: 'اختر الموسيقى أولًا.', cueing: 'جارٍ البحث عن لحظة انطلاق الأغنية…', cued: 'تبدأ من الذروة، {at}، على بداية المازورة. اكتب 0 لتبدأ من أولها.', noDrop: 'لا ذروة واضحة في هذه الأغنية، فتبدأ من أولها.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -32,6 +32,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       <label class="control"><span class="muted">{words.start}</span><input type="number" id="mstart" min="0" step="0.5" value="0" /></label>
       <label class="control"><span class="muted">{words.fade}</span>
         <select id="fade"><option value="0">0 s</option><option value="1">1 s</option><option value="2" selected>2 s</option><option value="4">4 s</option></select></label>
+      <p class="muted cue" id="cue" hidden></p>
       <span class="spacer"></span>
       <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
     </div>
@@ -42,6 +43,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 <style>
   .control input[type=number] { width: 90px; }
   .control input[type=file] { max-width: 240px; }
+  .cue { flex-basis: 100%; margin: 0; font-size: 0.9em; }
 </style>
 
 <script>
@@ -51,14 +53,65 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { probe, saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { addMusic } from '../../lib/add-music';
   import { hideStatus } from '../../lib/tool-dom';
+  import { loadEngine } from '../../lib/engine';
+  import { decodeAnyAudio } from '../../lib/audio-io';
+  import { beatEnergies, firstDrop } from '../../lib/music-cue';
 
   const say = toolStrings();
   const w = toolWords();
+
+  let videoSeconds = 0;
+
+  async function toMono(buffer: AudioBuffer, rate = 22050): Promise<Float32Array> {
+    const offline = new OfflineAudioContext(1, Math.ceil(buffer.duration * rate), rate);
+    const source = offline.createBufferSource();
+    source.buffer = buffer;
+    source.connect(offline.destination);
+    source.start();
+    return (await offline.startRendering()).getChannelData(0);
+  }
+
+  /**
+   * The song starts at its first drop, as in the Life2Film app (`music_cue::first_drop`): a short clip
+   * with the music from 0:00 is over before the intro is. The field stays editable; 0 plays from the top.
+   */
+  let cueRun = 0;
+  async function cue(music: File) {
+    const run = ++cueRun;
+    const note = el('cue');
+    note.hidden = false;
+    note.textContent = w.cueing;
+    const ctx = new AudioContext();
+    try {
+      const buffer = await decodeAnyAudio(music, ctx);
+      const engine = await loadEngine();
+      const rate = 22050;
+      const mono = await toMono(buffer, rate);
+      const parsed = JSON.parse(engine.detect_beats(mono, rate, null)) as { beats?: number[]; downbeats?: number[]; bpm?: number };
+      const beats = parsed.beats ?? [];
+      const at = firstDrop(parsed.downbeats ?? [], beats, beatEnergies(mono, rate, beats), buffer.duration, videoSeconds);
+      if (run !== cueRun) return;
+      el<HTMLInputElement>('mstart').value = at === null ? '0' : String(Math.round(at * 100) / 100);
+      note.textContent = at === null ? w.noDrop : w.cued.replace('{at}', preciseClock(at));
+      track('music_cued', { placement: 'add-music', found: at === null ? 'none' : 'drop' }, { at_s: Math.round(at ?? 0), bpm: Math.round(parsed.bpm ?? 0) });
+    } catch {
+      // The cue is a convenience: a song this browser cannot decode here may still go through the muxer.
+      if (run === cueRun) note.hidden = true;
+    } finally {
+      void ctx.close();
+    }
+  }
+
+  el<HTMLInputElement>('music').addEventListener('change', (e) => {
+    const music = (e.target as HTMLInputElement).files?.[0];
+    if (music) void cue(music);
+  });
 
   async function open(chosen: File, status: StatusFn) {
     try {
       status(say.reading);
       const info = await probe(chosen);
+      videoSeconds = info.duration || 0;
       if (!info.width) throw new Error('That file has no video track.');
       el('editor').hidden = false;
       hideStatus();
