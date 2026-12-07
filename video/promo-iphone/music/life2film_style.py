@@ -56,13 +56,13 @@ SLASH = {
     "Eb": "Ab/Eb",
 }
 THEME = HERE / "life2film.theme.json"
-# Regions are read through soundtrack's vocab (`soundtrack vocab`): «Припев 1 · …» is (chorus, 1).
+# Regions are read through soundtrack's vocab (`soundtrack vocab`, after RU below): «Припев 1 · …» is (chorus, 1).
 # What the style takes from where is said in role ids, never in his region names.
 LEVELS = {"low": ("interlude", 1), "mid": ("verse", 1), "high": ("chorus", 1)}
 SECTIONS = {  # style section role → the song's (role, number) it is drawn from
     "intro": ("interlude", 1),  # his Интро is the 2015 guitar, not the theme
     "verse": ("verse", 1),
-    "build": ("pre", 1),
+    "pre": ("pre", 1),  # build plays like pre (vocab plays_like)
     "chorus": ("chorus", 1),
     "drop": ("chorus", 1),
     "hook": ("chorus", 1),
@@ -79,7 +79,7 @@ LAYERS = {  # style layer → his track (start of its name)
 TEXTURES = {
     "intro": ["arp"],
     "verse": ["arp", "counter"],
-    "build": ["arp"],
+    "pre": ["arp"],  # build plays like pre
     "chorus": ["arp", "counter"],
     "drop": ["arp", "counter"],
     "hook": ["arp"],
@@ -112,6 +112,24 @@ def toml_value(v):
     return repr(round(float(v), 4))
 
 
+# His project names regions in Russian; vocab is English only. This is the boundary
+# between his words and the domain's: the first word of a region → its vocab name.
+RU = {
+    "Интро": "Intro",
+    "Проигрыш": "Interlude",
+    "Куплет": "Verse",
+    "Пре": "Pre-chorus",
+    "Нагнетание": "Build",
+    "Припев": "Chorus",
+    "Дроп": "Drop",
+    "Брейк": "Break",
+    "Диалог": "Dialogue",
+    "Бридж": "Bridge",
+    "Финал": "Final chorus",
+    "Аутро": "Outro",
+}
+
+
 @functools.cache
 def vocab_names():
     """Every name a role goes by (ru, en, aliases), lower case → role id."""
@@ -121,16 +139,16 @@ def vocab_names():
         ).stdout
     )["roles"]
     return {
-        n.lower(): r["id"]
-        for r in roles
-        for n in (r["id"], r["ru"], r["en"], *r["aliases"])
+        n.lower(): r["id"] for r in roles for n in (r["id"], r["en"], *r["aliases"])
     }
 
 
 def parse_region(name):
     """«Припев 1 · любой комментарий» → ("chorus", 1); a name vocab does not know → (None, 0)."""
     m = re.match(r"\s*(.+?)(?:\s+(\d+))?\s*(?:·|$)", name)
-    return (vocab_names().get(m[1].lower()), int(m[2] or 1)) if m else (None, 0)
+    if not m:
+        return (None, 0)
+    return (vocab_names().get(RU.get(m[1], m[1]).lower()), int(m[2] or 1))
 
 
 class Song:
@@ -285,7 +303,7 @@ def main():
     L += [
         "",
         "[cadences]",
-        'major = [["V", "I"]]',
+        'major = [["I/7", "I"]]  # the pedal resolves Ab/G → Ab, no Eb',
         "",
         "[borrowed]",
         "major = []",
