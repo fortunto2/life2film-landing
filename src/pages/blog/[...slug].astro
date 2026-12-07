@@ -9,6 +9,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
 const { Content } = await render(post);
+const isYearReview = post.id === 'year-in-review-video-iphone';
+const yearReviewTop = 'blog-year-review-top';
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -51,6 +53,15 @@ const article = {
           <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
           {post.data.updated && <> · updated {fmt(post.data.updated)}</>}
         </p>
+        {isYearReview && (
+          <aside class="app-end app-top" aria-label="Make a year-in-review film">
+            <img src="/img/app-icon.png" alt="" width="40" height="40" />
+            <span><strong>Turn your 2026 into a film.</strong> Life2Film picks highlights month by month, on your iPhone. Your videos stay on your phone.</span>
+            <a class="ghost primary" href={`https://apps.apple.com/app/id6761656888?pt=128499174&ct=${yearReviewTop}&mt=8`}
+               target="_blank" rel="noopener" data-sda-event="app_store_opened"
+               data-sda-placement={yearReviewTop}>Get Life2Film for iPhone</a>
+          </aside>
+        )}
         <Content />
         <aside class="app-end">
           <img src="/img/app-icon.png" alt="" width="48" height="48" />
@@ -75,6 +86,7 @@ const article = {
   .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
   .back:hover { color: var(--color-fg); }
   .app-end { display: flex; gap: 14px; align-items: center; margin-top: 40px; padding: 16px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-2xl); }
+  .app-top { margin: 0 0 24px; }
   .app-end span { flex: 1; color: var(--color-fg-soft); font-size: var(--text-sm); }
   @media (max-width: 560px) { .app-end { flex-wrap: wrap; } }
   h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 10px; }
