@@ -17,6 +17,7 @@ the same .riv can be drawn by the iOS app through RiveRuntime.
 """
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -28,33 +29,18 @@ FPS = 60
 LOOP_SECONDS = 200              # one loop; every ring makes a whole number of turns in it
 DURATION = LOOP_SECONDS * FPS
 
-# (radius, dash "on off" or None, dash offset) — CalendarWheel.astro's `rings`, /10.
-RINGS = [
-    (20.0, None, 0),
-    (29.2, (50, 8), 0),
-    (38.0, (40, 8), 0),
-    (46.4, (40, 10), 0),
-    (55.4, (40, 12), 10),
-    (65.2, (60, 14), 20),
-    (75.3, (70, 16), 0),
-    (86.2, (80, 18), 40),
-    (98.1, (100, 20), 50),
-    (110.8, (150, 22), 60),
-    (123.0, (150, 24), 70),
-    (137.0, (200, 26), 0),
-    (151.0, (300, 28), 30),
-    (165.0, (150, 30), 0),
-]
-PAINT = ["p2", "p2", "p2", "p1", "p1", "p1", "p1", "p1", "p1", "p1", "p1", "p3", "p1", "p3"]
+# The rings, their paints and their motion come from the one spec every engine reads (web, Rive,
+# SwiftUI, SuperDuper Studio): superduper-site-kit brand/life2film/motion/rings.json. Never retype them
+# here; change the spec in the kit.
+SPEC = json.loads((HERE / "../../node_modules/superduper-site-kit/brand/life2film/motion/rings.json").resolve().read_text())
+assert SPEC["size"] == SIZE and SPEC["stroke"] == STROKE and SPEC["loopSeconds"] == LOOP_SECONDS
+RINGS = [(r["r"], tuple(r["dash"]) if r["dash"] else None, r["dashOffset"]) for r in SPEC["rings"]]
+PAINT = [r["paint"] for r in SPEC["rings"]]
+TURNS = [(r["turns"], r["direction"]) for r in SPEC["rings"]]
+def _stops(kind: str) -> list[tuple[float, str]]:
+    return [(p, "FF" + c.lstrip("#").upper()) for p, c in SPEC["paints"][kind]["stops"]]
+P1, P2, P3 = _stops("p1"), _stops("p2"), _stops("p3")
 
-# The three gradients, as (position, AARRGGBB).
-P1 = [(0.0, "FF00F2E0"), (0.2, "FF017AFF"), (0.5, "FFFA3FA5"), (0.9, "FFFFA61D"), (1.0, "FFFEFF00")]
-P2 = [(0.0, "FF00F2E0"), (0.1, "FF017AFF"), (0.5, "FFFA3FA5"), (0.9, "FFFFA61D"), (1.0, "FFFEFF00")]
-P3 = [
-    (0.0566, "FF00F2E0"), (0.1288, "FF0076FE"), (0.1902, "FFF54AB2"), (0.2730, "FFFEED07"),
-    (0.3503, "FFF340A8"), (0.4327, "FF0075FC"), (0.5337, "FF00F2E0"), (0.6448, "FF0077FF"),
-    (0.7371, "FFFF3EA3"), (0.8072, "FFFEFF00"), (0.8907, "FFEC42AA"), (1.0, "FF00F2E0"),
-]
 
 # ids — one namespace for the whole document
 ARTBOARD, MACHINE, LAYER = "0:2", "0:3", "0:4"
@@ -68,12 +54,10 @@ BOOL_KEY = 634                  # BindablePropertyBoolean.propertyValue (state-m
 
 
 def gradient(kind: str, r: float) -> str:
-    if kind == "p1":
-        a, b, stops = (0.8 * r, -0.8 * r), (-0.6 * r, 0.8 * r), P1
-    elif kind == "p2":
-        a, b, stops = (r, -r), (-r, r), P2
-    else:
-        a, b, stops = (-r, 0.0), (r, 0.0), P3
+    paint = SPEC["paints"][kind]           # endpoints in units of the ring's radius
+    a = (paint["from"][0] * r, paint["from"][1] * r)
+    b = (paint["to"][0] * r, paint["to"][1] * r)
+    stops = {"p1": P1, "p2": P2, "p3": P3}[kind]
     inner = "".join(
         f'\n          <GradientStop colorValue="{c}" position="{p}"/>' for p, c in stops
     )
@@ -116,8 +100,7 @@ def centre_mark() -> str:
 def spin_keys() -> str:
     out = []
     for i, rid in enumerate(ring_id):
-        turns = 4 + (i % 5)                       # whole turns per loop: no jump at the seam
-        direction = -1 if i % 3 == 2 else 1
+        turns, direction = TURNS[i]               # whole turns per loop: no jump at the seam
         end = direction * 2 * math.pi * turns
         out.append(
             f"""      <KeyedObject objectId="{rid}">
