@@ -28,4 +28,6 @@ if (existsSync(rec)) for (const f of readdirSync(rec).filter((f) => f.endsWith('
   copyFileSync(join(rec, f), join(out, 'screens', f));
 if (!existsSync(join(out, 'gsap.min.js')))
   execFileSync('curl', ['-sSfL', '-o', join(out, 'gsap.min.js'), 'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js']);
+if (!existsSync(join(out, 'three.module.min.js')))
+  execFileSync('curl', ['-sSfL', '-o', join(out, 'three.module.min.js'), 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js']);
 console.log('assets ready:', readdirSync(out).join(' '));
