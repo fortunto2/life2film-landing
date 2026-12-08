@@ -51,6 +51,13 @@ const article = {
           <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
           {post.data.updated && <> · updated {fmt(post.data.updated)}</>}
         </p>
+        {post.data.tool && (
+          <aside class="app-end tool-top">
+            <span>{post.data.tool.line}</span>
+            <a class="btn btn-action btn-lg" href={post.data.tool.href}
+               data-sda-event="cta_click" data-sda-placement={`blog-${post.id}-tool`}>{post.data.tool.label}</a>
+          </aside>
+        )}
         <Content />
         <aside class="app-end">
           <img src="/img/app-icon.png" alt="" width="48" height="48" />
@@ -75,6 +82,9 @@ const article = {
   .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
   .back:hover { color: var(--color-fg); }
   .app-end { display: flex; gap: 14px; align-items: center; margin-top: 40px; padding: 16px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-2xl); }
+  .tool-top { margin: 0 0 34px; border-color: var(--color-accent); flex-direction: column; align-items: stretch; }
+  .tool-top span { color: var(--color-fg); font-size: var(--text-base); }
+  article .tool-top a.btn { color: var(--color-accent-fg); text-decoration: none; text-align: center; }
   .app-end span { flex: 1; color: var(--color-fg-soft); font-size: var(--text-sm); }
   @media (max-width: 560px) { .app-end { flex-wrap: wrap; } }
   h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 10px; }

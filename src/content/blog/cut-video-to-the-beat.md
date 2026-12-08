@@ -1,7 +1,12 @@
 ---
-title: Cut video to the beat automatically, free in the browser (or by hand)
-description: "Which tools cut video to the beat for you, with links: a free browser auto-montage that needs no upload, CapCut, Filmora, GoPro Quik. Plus how to place cuts on downbeats by hand."
+title: "Beat cut: cut your video to the beat, free in the browser"
+description: "Beat cut online: drop up to 10 clips and a song, get a montage cut on the beat, nothing uploaded. Plus CapCut, Filmora, GoPro Quik compared, and how to cut to the beat by hand."
 date: 2026-07-31
+updated: 2026-12-08
+tool:
+  href: /tools/auto-montage/
+  label: Cut to the beat now
+  line: "Beat cut in one step: drop your clips and a song, the free auto montage cuts the best moments onto the beat. Runs in the browser, nothing uploaded."
 source: wiki/cut-video-to-the-beat.md
 ---
 
