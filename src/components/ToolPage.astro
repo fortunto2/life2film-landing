@@ -562,7 +562,7 @@ const jsonLd = {
     }
     .ghost:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-accent); }
     .ghost:disabled { opacity: .45; cursor: default; }
-    .ghost.primary { border-color: rgba(0,242,224,.4); color: var(--color-accent); }
+    .ghost.primary { border-color: color-mix(in srgb, var(--color-accent) 40%, transparent); color: var(--color-accent); }
 
     .status { margin-top: 18px; }
     .status.err .statustext { color: var(--color-brand-pink); }
