@@ -59,6 +59,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { autoMontage } from '../../lib/auto-montage';
@@ -99,7 +100,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   mountTool({
     multiple: true,
     onFiles: (fs, via, status) => { fs.slice(0, 1).forEach((f) => fileChosen(f, via)); showClips(fs.slice(0, 10)); status(w.picked.replace('{n}', String(Math.min(fs.length, 10)))); },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ files, status }) => {
       if (!song) { status(w.needSong, 0, true); return; }
       const clips = files.slice(0, 10);

@@ -43,6 +43,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { transcribe, type ModelSize } from '../../lib/transcribe';
@@ -53,7 +54,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const per = Number(el<HTMLSelectElement>('per').value);
       const model = el<HTMLSelectElement>('model').value as ModelSize;

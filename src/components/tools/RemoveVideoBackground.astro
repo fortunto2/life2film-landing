@@ -40,6 +40,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { replaceBackground, type Backdrop } from '../../lib/video-background';
@@ -56,7 +57,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
 
   mountTool({
     onFiles: ([f], via) => fileChosen(f, via),
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ files: [file], status }) => {
       let backdrop: Backdrop;
       if (kind.value === 'blur') backdrop = { kind: 'blur', radius: 18 };

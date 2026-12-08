@@ -46,6 +46,7 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { filterVideo, filterOf, PRESETS, type Look } from '../../lib/video-filter';
@@ -75,7 +76,7 @@ const presets = ['none', 'brighten', 'bw', 'vivid', 'warm', 'cool', 'vintage'];
       show();
       status(f.name);
     },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const blob = await filterVideo(file, look(), (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(blob, `${baseName(file.name)}-${preset}.mp4`);

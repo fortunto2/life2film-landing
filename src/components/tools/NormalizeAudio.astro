@@ -35,6 +35,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { normalize, type NormalizeMode } from '../../lib/normalize';
@@ -44,7 +45,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const mode = el<HTMLSelectElement>('mode').value as NormalizeMode;
       const fmt = el<HTMLSelectElement>('fmt').value as 'mp3' | 'wav';

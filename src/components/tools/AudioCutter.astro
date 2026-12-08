@@ -49,6 +49,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { cutAudio } from '../../lib/audio-cut';
@@ -73,7 +74,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   mountTool({
     onFiles: ([f], via) => { fileChosen(f, via); open(f); },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const start = Number(el<HTMLInputElement>('a').value) || 0;
       const end = Number(el<HTMLInputElement>('b').value) || 0;

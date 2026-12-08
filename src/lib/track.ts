@@ -20,6 +20,8 @@
  *                  who changed their mind, someone whose browser failed, and a lost event
  */
 
+import { explainFailure } from './failure-text';
+
 type Props = Record<string, string>;
 type Metrics = Record<string, number>;
 type Sda = ((name: string, props?: Props, metrics?: Metrics) => void) & { q?: unknown[] };
@@ -126,8 +128,17 @@ export function noteSource(facts: string): void {
   sourceFacts = facts.slice(0, 120);
 }
 
-export function toolFailed(stage: 'open' | 'analyse' | 'run' | 'save', error: unknown, file?: File | null): void {
-  const props: Props = { stage, reason: failureReason(error, file?.name) };
+type Stage = 'open' | 'analyse' | 'run' | 'save';
+
+export function toolFailed(stage: Stage, error: unknown, file?: File | null): void {
+  track('tool_failed', toolFailedProps(stage, error, file));
+}
+
+/** The props of a failure: the sentence the person read as `reason`, the raw exception in `cfg`. */
+export function toolFailedProps(stage: Stage, error: unknown, file?: File | null): Props {
+  const raw = failureReason(error, file?.name);
+  const sentence = explainFailure(error);
+  const props: Props = { stage, reason: sentence ? sentence.slice(0, MAX_REASON) : raw };
   if (typeof navigator !== 'undefined') props.ua = browserOf(navigator.userAgent);
   // The encoder attaches what it tried and what the file held (codec strings, sizes); see `describeFailure`.
   const context = error instanceof Error ? (error as Error & { context?: unknown }).context : undefined;
@@ -136,5 +147,10 @@ export function toolFailed(stage: 'open' | 'analyse' | 'run' | 'save', error: un
   } else if (sourceFacts) {
     props.cfg = `src=${sourceFacts}`;
   }
-  track('tool_failed', props);
+  if (sentence) props.cfg = `${props.cfg ? `${props.cfg} | ` : ''}${raw}`.slice(0, 200);
+  // Whether the run read the shell's OPFS copy or the original as picked (the copy failed or was skipped).
+  // The mark is superduper-tools' `KEPT_COPY` (Symbol.for), read here without importing the shell.
+  const kept = file ? (file as File & Record<symbol, unknown>)[Symbol.for('superduper-tools.keptCopy')] === true : false;
+  if (file) props.cfg = `copy=${kept ? 'opfs' : 'orig'} ${props.cfg ?? ''}`.trim().slice(0, 200);
+  return props;
 }

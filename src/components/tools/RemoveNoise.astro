@@ -47,6 +47,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { denoise } from '../../lib/denoise';
@@ -59,7 +60,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       status(w.working, 0.02);
       const r = await denoise(file, { strength: Number(strength.value), format: el<HTMLSelectElement>('format').value as 'mp3' | 'wav', onProgress: (f) => status(w.working, f) });
