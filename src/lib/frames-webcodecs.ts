@@ -95,7 +95,19 @@ export function refusalMessage(head: string, lost: boolean, size: number): strin
   if (head.startsWith('riff:AVI')) return 'This is an AVI file, and browsers cannot open AVI. Convert it to MP4 (H.264) first, then choose it again.';
   if (head === 'mpeg-ps') return 'This is an MPEG file (.mpg, .vob), and browsers cannot open that container. Convert it to MP4 (H.264) first, then choose it again.';
   if (size < 500_000) return 'That file is under 0.5 MB and has no picture in it: it looks cut off or is only a link to a video in the cloud. Download the whole video to the device and choose it again.';
+  if (size >= 2e9 && (head.startsWith('ftyp:') || head.startsWith('box:'))) return bigMp4Message(size);
   return undecodableMessage(null);
+}
+
+/**
+ * 8 Dec 2026 (analytics-loop h023): «Try MP4 (H.264) or WebM» went to people whose file already was
+ * an MP4: 4.3, 4.7 and 7.3 GB, `ftyp:isom`/`iso4`, Windows Chrome, splitter, 2 people in 3 days,
+ * one retried three times. The container opens, its track list (moov) does not. In a long
+ * recording that list is written last, so a recording stopped by a crash or a full disk has none.
+ */
+export function bigMp4Message(size: number): string {
+  const gb = (size / 1e9).toFixed(1);
+  return `This is an MP4 of ${gb} GB, and the browser could not read its list of tracks. A long recording writes that list last, so if it was stopped by a crash or a full disk, it was never written and no program can open the file as it is. If the video plays in a player, cut a shorter piece of it there (under 2 GB) and choose that.`;
 }
 
 export async function openVideoWebCodecs(file: File): Promise<VideoSource> {
@@ -105,11 +117,16 @@ export async function openVideoWebCodecs(file: File): Promise<VideoSource> {
     .getFormat()
     .then((f) => f.name)
     .catch((e: unknown) => `unread:${e instanceof Error ? e.name : 'Error'}`);
-  const track = await input.getPrimaryVideoTrack().catch(() => null);
+  // The error is kept for `cfg`: swallowed, it left «no track» without a cause (8 Dec 2026, files of 4-7 GB).
+  let trackError = 'none';
+  const track = await input.getPrimaryVideoTrack().catch((e: unknown) => {
+    trackError = e instanceof Error ? `${e.name}:${e.message.slice(0, 60)}` : 'Error';
+    return null;
+  });
   if (!track) {
     const { head, lost } = await readHead(file);
     // `context` is what `toolFailed` sends as `cfg`.
-    const context = `${fileShape(file)} format=${format} head=${head}`;
+    const context = `${fileShape(file)} format=${format} head=${head} track=${trackError}`;
     const message = refusalMessage(head, lost, file.size);
     throw Object.assign(new Error(message), { context });
   }
