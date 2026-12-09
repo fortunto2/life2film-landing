@@ -122,3 +122,9 @@
 /guides/        /blog/        301
 /:lang/guides   /:lang/blog/  301
 /:lang/guides/  /:lang/blog/  301
+
+# 2026-12-10: GSC still shows /ru/tools/split-video/ (an old name of the splitter), and it was a 404.
+/tools/split-video      /tools/video-splitter/     301
+/tools/split-video/     /tools/video-splitter/     301
+/:lang/tools/split-video   /:lang/tools/video-splitter/  301
+/:lang/tools/split-video/  /:lang/tools/video-splitter/  301
