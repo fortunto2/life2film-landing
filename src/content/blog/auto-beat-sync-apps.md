@@ -1,9 +1,34 @@
 ---
-title: "Auto beat sync: how CapCut, Filmora and the automatic apps place cuts on the music"
-description: What auto beat sync actually detects, how to use it in CapCut and Filmora, why the markers still need fixing by hand, and which apps do the whole cut for you.
+title: "Which tools cut video to the beat automatically? 8 tools, with links"
+description: "Tools that cut video clips to the beat of music automatically: CapCut Auto Cut, Filmora Auto Beat Sync, GoPro Quik, Life2Film, a free browser auto montage, and the editors that only mark beats (Final Cut Pro, Premiere with BeatEdit). What each does, where it runs, reference links."
 date: 2026-10-17
+updated: 2026-12-09
+tool:
+  href: /tools/auto-montage/
+  label: Cut my clips to the beat
+  line: "Try it now: drop up to 10 clips and a song, the free auto montage picks the moments and cuts them on the beat. Runs in the browser, nothing uploaded."
 source: wiki/auto-beat-sync-apps.md
 ---
+
+**Short answer.** Two kinds of tools exist. *Whole-cut* tools pick the moments of your clips and
+place every cut on a beat for you: CapCut **Auto Cut** (Beat Sync mode), Filmora **Auto Beat Sync**,
+**GoPro Quik**, **Life2Film** (iPhone) and the free **[auto montage](/tools/auto-montage/)** in the
+browser. *Beat-marker* tools only find the beats and snap your edits to them: Final Cut Pro
+**Beat Detection**, **BeatEdit** for Premiere Pro, and the free **[BPM detector](/tools/bpm-detector/)**,
+which exports the beat grid for any editor. Official links for each are at the end. *Updated 9 Dec 2026.*
+
+| Tool | Cuts for you | Runs on | Uploads footage |
+|---|---|---|---|
+| [Auto montage](/tools/auto-montage/), free | yes, up to 10 clips | browser | no |
+| [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-beat-tools&mt=8) | yes, a day or a trip | iPhone | no |
+| CapCut Auto Cut | yes | phone, desktop | — |
+| Filmora Auto Beat Sync | yes | Windows, Mac | — |
+| GoPro Quik | yes, clips you pick | phone | optional cloud |
+| Final Cut Pro | no, beat grid | Mac, iPad | no |
+| BeatEdit (Premiere) | rough cut | plugin | no |
+| [BPM detector](/tools/bpm-detector/), free | no, beat export | browser | no |
+
+— : depends on the app and its settings; read its privacy terms.
 
 Every editor now has a button that promises to put your cuts on the beat. They all do roughly the
 same thing underneath, and they all stop at the same point. Knowing where that point is saves an
@@ -37,9 +62,15 @@ Filmora's **Auto Beat Sync** takes a set of clips and a track, detects beats, an
 with a choice of how many beats per cut. The same caveats: good on steady music, a starting point
 afterwards.
 
+## Final Cut Pro
+
+Since Final Cut Pro 12 (Mac and iPad), **Beat Detection** draws a beat grid over a music clip:
+Clip > Enable Beat Detection, or Option-B. Beats, bars and song parts become grid lines that edits
+snap to. It finds the beats; choosing the clips and the seconds is still yours.
+
 ## Premiere Pro and Resolve
 
-Neither places beat markers for you out of the box. People use a plugin, or export a beat grid from
+Neither places beat markers for you out of the box. People use a plugin (BeatEdit for Premiere Pro also builds a rough cut on the beat), or export a beat grid from
 a detector and import it as markers. If that is your workflow, the free
 [BPM detector](/tools/bpm-detector/) on this site analyses a track in the browser and exports every
 beat as EDL (Resolve, Premiere), FCPXML (Final Cut), OTIO, Audacity labels or CSV. Nothing is
@@ -78,3 +109,14 @@ why an edit that ignores the downbeat reads as amateur.
 If you would rather describe the cut in words and let an assistant do the timeline work, the
 [step-by-step guide to editing video with an AI agent](/guides/edit-video-with-ai-agents/) shows
 how to get a beat-matched cut from a folder of clips.
+
+
+## Reference links
+
+- CapCut: [What is Auto Cut](https://www.capcut.com/help/auto-cut-in-capcut), [how to use Auto Cut](https://www.capcut.com/help/how-to-use-auto-cut), [why Auto Cut is missing](https://www.capcut.com/help/auto-cut-not-working)
+- Filmora: [Auto Beat Sync user guide](https://filmora.wondershare.com/guide/auto-beat-sync.html) ([Mac](https://filmora.wondershare.com/guide-mac/auto-beat-sync.html))
+- Final Cut Pro: [Edit to the beat (Mac)](https://support.apple.com/guide/final-cut-pro/ver65b55a2b7/mac), [Edit to the beat (iPad)](https://support.apple.com/guide/final-cut-pro-ipad/dev84d1418d6/ipados)
+- Premiere Pro: [BeatEdit 2 for Premiere Pro](https://aescripts.com/beatedit-for-premiere-pro/)
+- GoPro Quik: [Quik on the App Store](https://apps.apple.com/app/id561350520)
+- Life2Film: [on the App Store](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-beat-tools&mt=8)
+- In the browser, free, nothing uploaded: [auto montage](/tools/auto-montage/), [BPM detector](/tools/bpm-detector/)
