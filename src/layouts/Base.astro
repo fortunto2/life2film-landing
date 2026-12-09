@@ -288,6 +288,8 @@ const jsonLd = {
 
   <script>
     import { initPwa } from '../lib/pwa-client';
+    import { reloadOnStaleChunk } from '../lib/stale-chunk';
+    reloadOnStaleChunk();
     if (import.meta.env.PROD) initPwa();
   </script>
 
