@@ -1,0 +1,10 @@
+---
+import ArticlesHub from '../../../components/ArticlesHub.astro';
+import { languages, defaultLang, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).filter((l) => l !== defaultLang).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+---
+<ArticlesHub lang={lang} />

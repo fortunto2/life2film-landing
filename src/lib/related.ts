@@ -227,6 +227,6 @@ export function relatedForTool(slug: string, lang: Lang): { heading: string; lin
 export function homeNote(lang: Lang, onHub = false): string | null {
   const c = COPY[lang];
   if (!c) return null;
-  if (onHub) return c.hubNote(toolPath(lang, 'video-to-frames'), localePath(lang, '/guides/'));
-  return c.homeNote(localePath(lang, '/tools/'), toolPath(lang, 'video-to-frames'), localePath(lang, '/guides/'));
+  if (onHub) return c.hubNote(toolPath(lang, 'video-to-frames'), localePath(lang, '/blog/'));
+  return c.homeNote(localePath(lang, '/tools/'), toolPath(lang, 'video-to-frames'), localePath(lang, '/blog/'));
 }

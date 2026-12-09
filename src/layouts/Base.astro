@@ -7,7 +7,6 @@ import LegalFooter from 'superduper-site-kit/astro/LegalFooter.astro';
 import { languageNames, languages, localePath, rtl, useTranslations, type Lang } from '../i18n';
 import { brandLd, orgLd } from 'superduper-site-kit/seo';
 import { ORG_ID } from 'superduper-site-kit/company';
-import { GUIDES_UI } from '../lib/guides-ui';
 import { studioRelease } from '../lib/studio-release';
 import { installHint } from 'superduper-tools/pwa';
 import MenuGroups from 'superduper-site-kit/astro/MenuGroups.astro';
@@ -238,8 +237,8 @@ const jsonLd = {
           limit={6} moreLabel={CHROME[lang].allToolsN}
           groups={GROUPS.map((g) => ({ title: HUB[lang].groups[g.id].name, href: `${localePath(lang, '/tools/')}#${g.id}`,
             items: byGroup(g.id).map((t) => ({ href: toolPath(lang, t.slug), name: toolName(t.slug, lang, t.name) })) }))} />
-        <a href={localePath(lang, '/guides/')}>{GUIDES_UI[lang].nav}</a>
-        <a href={'/blog/'}>{t('navBlog')}</a>
+        {/* One home for the articles (Rustam, 2026-12-10): blog posts and guides together. */}
+        <a href={localePath(lang, '/blog/')}>{t('navBlog')}</a>
       </div>
       {/*
         The switcher follows the locale list too. It used to render regardless, so every English-only
@@ -456,6 +455,16 @@ const jsonLd = {
   .card p { color: var(--color-fg-muted); font-size: var(--text-sm); }
 
   .prose { max-width: 68ch; }
+  /* An article (blog post, guide) with its tools: the text on the left, the tools in a right column
+     on a wide screen; on a phone the tools sit between the title and the text (ArticleTools). */
+  .article-layout { display: grid; grid-template-areas: 'head' 'side' 'body'; row-gap: calc(var(--spacing) * 2); }
+  .article-head { grid-area: head; }
+  .article-layout > .article-tools { grid-area: side; margin-bottom: calc(var(--spacing) * 6); }
+  .article-body { grid-area: body; }
+  @media (min-width: 1000px) {
+    .article-layout { grid-template-columns: minmax(0, 68ch) minmax(0, 1fr); grid-template-areas: 'head side' 'body side'; column-gap: calc(var(--spacing) * 12); }
+    .article-layout > .article-tools { align-self: start; margin-bottom: 0; }
+  }
   .prose h2 { margin: 36px 0 12px; font-size: var(--text-2xl); }
   .prose p, .prose li { color: var(--color-fg-soft); margin-bottom: 12px; }
   .prose a { color: var(--color-accent); }

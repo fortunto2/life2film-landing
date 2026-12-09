@@ -108,3 +108,10 @@
 /id/blog/*  /blog/:splat  302
 /tr/blog/*  /blog/:splat  302
 /ar/blog/*  /blog/:splat  302
+
+# 2026-12-10: the guide hubs merged into one article home (/blog/, /<lang>/blog/). Guide pages
+# themselves stay at /guides/<slug>/ and /<lang>/guides/<slug>/.
+/guides         /blog/        301
+/guides/        /blog/        301
+/:lang/guides   /:lang/blog/  301
+/:lang/guides/  /:lang/blog/  301

@@ -2,20 +2,25 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { GUIDES_UI, guidePath, localesOf, type Guide } from '../lib/guides';
-import { localePath, type Lang } from '../i18n';
+import { localePath, ui as chromeUi, type Lang } from '../i18n';
 import { articleLd, personLd } from 'superduper-site-kit/seo';
 import RelatedElsewhere from 'superduper-site-kit/astro/RelatedElsewhere.astro';
+import ArticleTools from './ArticleTools.astro';
+import { articleOf } from '../lib/articles';
 
 interface Props { guide: Guide; lang: Lang; slug: string }
 const { guide, lang, slug } = Astro.props;
 const { Content } = await render(guide);
 const ui = GUIDES_UI[lang];
 const locales = await localesOf(slug);
+const listed = articleOf(`guides/${slug}`);
+if (!listed) throw new Error(`guides/${slug} is not in ARTICLES (lib/articles.ts)`);
 
 const fmt = (d: Date) =>
   d.toLocaleDateString(lang === 'ar' ? 'ar' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
 const url = `https://life2film.com${guidePath(lang, slug)}`;
-const hub = `https://life2film.com${localePath(lang, '/guides/')}`;
+const hubName = chromeUi[lang].navBlog;
+const hub = `https://life2film.com${localePath(lang, '/blog/')}`;
 
 // Article, Person and BreadcrumbList only. No HowTo and no Product: neither earns a rich result here.
 // Author and publisher are the shared ids (rustman.org/#me, superduperai.co/#org).
@@ -36,7 +41,7 @@ const schema = [
     '@id': `${url}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: ui.home, item: `https://life2film.com${localePath(lang, '/')}` },
-      { '@type': 'ListItem', position: 2, name: ui.nav, item: hub },
+      { '@type': 'ListItem', position: 2, name: hubName, item: hub },
       { '@type': 'ListItem', position: 3, name: guide.data.title, item: url },
     ],
   },
@@ -52,17 +57,22 @@ const schema = [
 >
   <main>
     <section>
-      <article class="wrap prose">
-        <a class="back" href={localePath(lang, '/guides/')}>← {ui.nav}</a>
+      <div class="wrap article-layout">
+      <header class="article-head">
+        <a class="back" href={localePath(lang, '/blog/')}>← {hubName}</a>
         <h1>{guide.data.title}</h1>
         <p class="muted meta">
           <time datetime={guide.data.date.toISOString()}>{fmt(guide.data.date)}</time>
           {guide.data.updated && <> · {fmt(guide.data.updated)}</>}
           · <a href={`${guidePath(lang, slug).replace(/\/$/, '')}.md`}>markdown</a>
         </p>
+      </header>
+      <ArticleTools slugs={listed.tools} lang={lang} placement={`guide-${slug}-tool`} />
+      <article class="prose article-body">
         <Content />
         <RelatedElsewhere url={`https://life2film.com/guides/${slug}/`} site="https://life2film.com" lang={lang} />
       </article>
+      </div>
     </section>
   </main>
 </Base>
@@ -70,7 +80,7 @@ const schema = [
 <style>
   .back { display: inline-block; margin-bottom: 20px; color: var(--color-fg-muted); text-decoration: none; font-size: var(--text-sm); }
   .back:hover { color: var(--color-fg); }
-  h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 10px; }
+  h1 { font-size: clamp(var(--text-3xl), 4.5vw, var(--text-4xl)); margin-bottom: 10px; }
   .meta { font-size: var(--text-sm); margin-bottom: 34px; }
   .meta a { color: var(--color-fg-muted); }
 

@@ -1,0 +1,150 @@
+---
+/**
+ * The one home for every article: blog posts (English) and guides (every locale that has them),
+ * grouped by topic, with the tools they lead to on top. Served at /blog/ and /<lang>/blog/; the old
+ * guide hubs redirect here (public/_redirects). Topics and tools come from lib/articles.ts.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
+import { ARTICLES, HUB_UI, TOPICS, type Topic } from '../lib/articles';
+import { GUIDES_UI, guidePath, guidesFor } from '../lib/guides';
+import { TOOLS } from '../lib/tools';
+import { TRANSLATIONS, toolName, toolPath } from '../lib/tools/index';
+import { languages, localePath, ui as chromeUi, type Lang } from '../i18n';
+import elsewhere from '../data/elsewhere.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = HUB_UI[lang];
+const name = chromeUi[lang].navBlog;
+
+const posts = await getCollection('blog', ({ data }: CollectionEntry<'blog'>) => !data.draft);
+const guides = await guidesFor(lang);
+type Card = { href: string; title: string; description: string; date?: Date };
+const cardsOf = (topic: Topic, withPosts: boolean, withGuides: boolean): Card[] =>
+  ARTICLES.filter((a) => a.topic === topic).flatMap((a): Card[] => {
+    const [kind, id] = a.key.split('/');
+    if (kind === 'blog' && withPosts) {
+      const p = posts.find((x: CollectionEntry<'blog'>) => x.id === id);
+      return p ? [{ href: `/blog/${id}/`, title: p.data.title, description: p.data.description, date: p.data.updated ?? p.data.date }] : [];
+    }
+    if (kind === 'guides' && withGuides) {
+      const g = guides.find((x) => x.id === `${lang}/${id}`);
+      return g ? [{ href: guidePath(lang, id), title: g.data.title, description: g.data.description }] : [];
+    }
+    return [];
+  });
+// English: every topic, posts and guides together. Another locale: its own guides first, then the
+// English posts under one «In English» heading, so a reader knows before the click.
+const own = TOPICS.map((t) => ({ ...t, cards: cardsOf(t.id, lang === 'en', true) })).filter((t) => t.cards.length);
+const english = lang === 'en' ? [] : TOPICS.map((t) => ({ ...t, cards: cardsOf(t.id, true, false) })).filter((t) => t.cards.length);
+
+// The tools the articles lead to most often, so the hub shows them before any article.
+const counts = new Map<string, number>();
+for (const a of ARTICLES) a.tools.forEach((s, i) => counts.set(s, (counts.get(s) ?? 0) + (i === 0 ? 3 : 1)));
+const topTools = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([slug]) => {
+  const t = TOOLS.find((x) => x.slug === slug)!;
+  return {
+    href: toolPath(lang, slug),
+    name: toolName(slug, lang, t.name),
+    blurb: TRANSLATIONS[lang]?.[slug]?.blurb ?? t.blurb,
+    attrs: { 'data-sda-event': 'cta_click', 'data-sda-placement': 'blog-hub-tool' },
+  };
+});
+
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const locales = (Object.keys(languages) as Lang[]);
+const hub = `https://life2film.com${localePath(lang, '/blog/')}`;
+const schema = [
+  { '@type': 'CollectionPage', '@id': `${hub}#page`, name: ui.title, description: ui.desc, inLanguage: lang, isPartOf: { '@id': 'https://life2film.com/#website' } },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${hub}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Life2Film', item: `https://life2film.com${localePath(lang, '/')}` },
+      { '@type': 'ListItem', position: 2, name, item: hub },
+    ],
+  },
+];
+---
+<Base lang={lang} title={ui.title} description={ui.desc} basePath="/blog" locales={locales} schema={schema}>
+  <main>
+    <section>
+      <div class="wrap">
+        <h1>{name}</h1>
+        <p class="lede">{ui.lede}</p>
+
+        <LinkCards heading={ui.tools} items={topTools} class="hub-tools"
+          all={{ href: localePath(lang, '/tools/'), label: ui.toolsAll.replace('{n}', String(TOOLS.length)) }} />
+
+        {own.map((t) => (
+          <section class="topic" id={t.id}>
+            <h2>{t.id === 'agents' && lang !== 'en' ? GUIDES_UI[lang].agents : t.name}</h2>
+            {lang === 'en' && <p class="muted note">{t.note}</p>}
+            <div class="posts">
+              {t.cards.map((c) => (
+                <a class="post" href={c.href}>
+                  {c.date && <time class="muted" datetime={c.date.toISOString()}>{fmt(c.date)}</time>}
+                  <h3>{c.title}</h3>
+                  <p>{c.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        {english.length > 0 && <h2 class="english">{ui.inEnglish}</h2>}
+        {english.map((t) => (
+          <section class="topic" id={t.id} lang="en">
+            <h2>{t.name}</h2>
+            <div class="posts">
+              {t.cards.map((c) => (
+                <a class="post" href={c.href}>
+                  <h3>{c.title}</h3>
+                  <p>{c.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        {lang === 'en' && elsewhere.length > 0 && (
+          <section class="topic">
+            <h2>{ui.elsewhere}</h2>
+            <div class="posts">
+              {elsewhere.map((c) => (
+                <a class="post" href={c.url}>
+                  <span class="muted site">{c.site}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  h1 { font-size: clamp(var(--text-4xl), 5vw, var(--text-5xl)); margin-bottom: calc(var(--spacing) * 3); }
+  .lede { font-size: var(--text-lg); color: var(--color-fg-soft); max-width: 58ch; }
+  :global(.hub-tools) { margin-top: calc(var(--spacing) * 10); }
+  .topic { margin-top: calc(var(--spacing) * 12); }
+  .topic h2, .english { font-size: var(--text-2xl); margin-bottom: calc(var(--spacing) * 1); }
+  .english { margin-top: calc(var(--spacing) * 16); color: var(--color-fg-muted); }
+  .note { font-size: var(--text-sm); }
+  .posts { display: grid; gap: calc(var(--spacing) * 4); margin-top: calc(var(--spacing) * 5); }
+  @media (min-width: 760px) { .posts { grid-template-columns: 1fr 1fr; } }
+  .post {
+    display: block; padding: calc(var(--spacing) * 5); border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-line); background: var(--color-surface-raised);
+    text-decoration: none; transition: border-color 0.15s ease;
+  }
+  .post:hover { border-color: var(--color-accent); }
+  .post time, .post .site { font-size: var(--text-xs); letter-spacing: 0.02em; }
+  .post h3 { margin: calc(var(--spacing) * 2) 0; font-size: var(--text-lg); color: var(--color-fg); }
+  .post p { color: var(--color-fg-muted); font-size: var(--text-sm); margin: 0; }
+</style>

@@ -10,6 +10,9 @@ import { relatedForTool } from '../lib/related';
 import { HOWTO } from '../lib/tool-howto';
 import { SHORT_WORDS } from '../lib/short-words';
 import { TOOL_VIDEOS, TOOL_SHORTS, videoFiles, shortFiles, isoDuration } from '../lib/tool-videos';
+import { getCollection } from 'astro:content';
+import { articlesAbout } from '../lib/articles';
+import { guidePath } from '../lib/guides';
 // AI-NOTE: keep these two LAST. Astro orders a page's stylesheets by the import positions on the path
 // to each style; ToolPage.css (this file's global rules + these two components' styles) must load
 // AFTER the tool's own CSS, because `.tool select`, `.tool input[type=text]` here tie on specificity
@@ -104,11 +107,29 @@ const similar = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 6).map(
   const o = others.find((x) => x.slug === t.slug)!;
   return { href: toolPath(lang, t.slug), name: o.name, blurb: o.blurb };
 });
-/** The article's own links (a guide, the frames tool...) and the one further reading, as cards. */
+/*
+ * The articles that name this tool (lib/articles.ts, the one map of articles and tools), then the
+ * article's own links. A guide in this language; blog posts on English pages only (they are English).
+ */
+const blogPosts = await getCollection('blog', ({ data }) => !data.draft);
+const guideEntries = await getCollection('guides', ({ data }) => !data.draft);
+const articleCards = articlesAbout(slug).flatMap((a) => {
+  const [kind, id] = a.key.split('/');
+  const attrs = { 'data-sda-event': 'cta_click', 'data-sda-placement': `tool-${slug}-read` };
+  if (kind === 'blog' && lang === 'en') {
+    const p = blogPosts.find((x) => x.id === id);
+    return p ? [{ href: `/blog/${id}/`, name: p.data.title, blurb: p.data.description, attrs }] : [];
+  }
+  if (kind === 'guides') {
+    const g = guideEntries.find((x) => x.id === `${lang}/${id}`);
+    return g ? [{ href: guidePath(lang, id), name: g.data.title, blurb: g.data.description, attrs }] : [];
+  }
+  return [];
+});
 const reading = [
-  ...(lang === 'en' && base.reading ? [{ href: base.reading.href, name: base.reading.title, blurb: base.reading.note }] : []),
+  ...articleCards,
   ...(related?.links ?? []).map((l) => ({ href: l.href, name: l.text })),
-];
+].filter((c, i, all) => all.findIndex((x) => x.href === c.href) === i);
 const howTo = lang === 'en' ? HOWTO[slug] : undefined;
 // The tool's demo film (English voice): English pages only, below the tool and the offers.
 const film = lang === 'en' ? TOOL_VIDEOS[slug] : undefined;
@@ -430,7 +451,8 @@ const jsonLd = {
         <LinkCards heading={chrome.similar} items={similar} class="block-gap"
           all={{ href: localePath(lang, '/tools/'), label: chrome.allToolsN.replace('{n}', String(TOOLS.length)) }} />
 
-        <LinkCards heading={related?.heading ?? 'Further reading'} items={reading} class="block-gap" />
+        <LinkCards heading={related?.heading ?? chrome.reading} items={reading} class="block-gap"
+          all={{ href: localePath(lang, '/blog/'), label: chrome.allArticles }} />
       </div>
     </section>
     </div>

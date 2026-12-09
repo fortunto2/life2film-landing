@@ -10,9 +10,6 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
-    // A working tool card above the article: a post read by people who want the thing done
-    // (GSC 8 Dec 2026: «beat cut» 180+ impressions, 0 clicks on cut-video-to-the-beat).
-    tool: z.object({ href: z.string(), label: z.string(), line: z.string() }).optional(),
   }),
 });
 

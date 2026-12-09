@@ -3,13 +3,8 @@ import { localePath, type Lang } from '../i18n';
 
 export { GUIDES_UI } from './guides-ui';
 
-/** The pillar first, then the spokes. Same slugs in every locale. */
-export const GUIDE_SLUGS = [
-  'edit-video-with-ai-agents',
-  'edit-video-with-claude-code',
-  'edit-video-with-chatgpt-codex',
-] as const;
-export type GuideSlug = (typeof GUIDE_SLUGS)[number];
+import { GUIDE_SLUGS } from './articles';
+export { GUIDE_SLUGS, type GuideSlug } from './articles';
 
 export type Guide = CollectionEntry<'guides'>;
 
