@@ -101,13 +101,20 @@
 /blog/ru/about/                    /about/    301
 /blog/about-en/                    /about/    301
 
-# The blog and Studio are English only; a typed /ru/blog/ (tester, 7 Dec 2026) landed on 404.
-/ru/blog/*  /blog/:splat  302
-/es/blog/*  /blog/:splat  302
-/pt/blog/*  /blog/:splat  302
-/id/blog/*  /blog/:splat  302
-/tr/blog/*  /blog/:splat  302
-/ar/blog/*  /blog/:splat  302
+# The blog posts are English only; a typed /ru/blog/<post>/ (tester, 7 Dec 2026) landed on 404.
+# 2026-12-10: /<lang>/blog/ itself is a page now (the article hub), so only a post path redirects.
+/ru/blog/:slug   /blog/:slug/  302
+/ru/blog/:slug/  /blog/:slug/  302
+/es/blog/:slug   /blog/:slug/  302
+/es/blog/:slug/  /blog/:slug/  302
+/pt/blog/:slug   /blog/:slug/  302
+/pt/blog/:slug/  /blog/:slug/  302
+/id/blog/:slug   /blog/:slug/  302
+/id/blog/:slug/  /blog/:slug/  302
+/tr/blog/:slug   /blog/:slug/  302
+/tr/blog/:slug/  /blog/:slug/  302
+/ar/blog/:slug   /blog/:slug/  302
+/ar/blog/:slug/  /blog/:slug/  302
 
 # 2026-12-10: the guide hubs merged into one article home (/blog/, /<lang>/blog/). Guide pages
 # themselves stay at /guides/<slug>/ and /<lang>/guides/<slug>/.

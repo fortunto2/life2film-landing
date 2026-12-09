@@ -296,7 +296,7 @@ const jsonLd = {
     // One-tap Copy on every code block (guides, blog, engine, install lines) and the copy event.
     // Blocks that carry their own button are skipped via `.agentblock` / data-no-copy.
     import { initCopyButtons } from 'superduper-tools/shell';
-    initCopyButtons({ selector: 'pre:not(.agentblock pre)', css: '.sd-codecopy{margin:0}.sd-codecopy>pre{margin:0}' });
+    initCopyButtons({ selector: 'pre:not(.agentblock pre)', css: '.sd-codecopy{margin:0;--sd-copy-fg:var(--color-fg);--sd-copy-bg:var(--color-surface-raised);--sd-copy-bd:var(--color-line-strong);--sd-copy-accent:var(--color-accent)}.sd-codecopy>.sd-copy-btn{font-size:var(--text-xs)}.sd-codecopy>pre{margin:0}' });
   </script>
 
   <footer>
