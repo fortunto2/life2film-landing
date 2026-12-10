@@ -1,5 +1,6 @@
 import type { VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
+import { withDequeueEvent } from './decoder-dequeue';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -150,6 +151,7 @@ async function withAac(library: Mediabunny): Promise<Mediabunny> {
 export function loadMediabunny() {
   // A failed fetch is not cached: a dropped connection used to leave the promise rejected for the
   // life of the page, so every later click failed without trying again.
+  withDequeueEvent(globalThis as unknown as Record<string, unknown>);
   libraryPromise ??= import('mediabunny').then(withAac).then(withSliceReads, (error) => {
     libraryPromise = null;
     // A deploy renames every chunk, so a page opened before it asks for a file that is gone.
