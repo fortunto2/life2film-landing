@@ -490,6 +490,12 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
       });
     }
 
+    // Phones open on equal parts: on non-Russian pages (scenes by default) phones got a result
+    // 12 of 27 times in 14 days to 10 Dec 2026, against 55 of 72 on the Russian page (parts), and
+    // a phone's scene analysis took 52-172 s to its first result. Scenes stay one tap away.
+    const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+    if (phone && mode() === 'scenes') el<HTMLSelectElement>('mode').value = 'parts';
+
     syncModeUI();
 
     // --- input ---
