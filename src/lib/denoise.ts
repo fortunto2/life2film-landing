@@ -19,24 +19,65 @@ export const FRAME = 480;
  */
 export const LATENCY = 2 * FRAME;
 
+/** Frames per slice in `denoiseChannelSliced`: 2 s of sound, so the progress bar moves every ~0.1-0.5 s. */
+export const SLICE = 200;
+
 /**
  * Clean one channel. `x` in −1..1 at 48 kHz. Returns the same length, aligned with the input, as
  * `strength` × clean + (1 − strength) × original.
  */
 export function denoiseChannel(x: Float32Array, st: FrameDenoiser, strength = 1, latency = LATENCY): Float32Array {
-  const frames = Math.ceil((x.length + latency) / FRAME);
-  const wet = new Float32Array(frames * FRAME);
-  const buf = new Float32Array(FRAME);
-  for (let k = 0; k < frames; k++) {
-    buf.fill(0);
-    const from = k * FRAME;
-    for (let i = 0; i < FRAME && from + i < x.length; i++) buf[i] = x[from + i] * 32768;
-    st.processFrame(buf);
-    for (let i = 0; i < FRAME; i++) wet[from + i] = buf[i] / 32768;
+  const c = new ChannelCleaner(x, st, latency);
+  c.run(c.frames);
+  return c.mix(strength);
+}
+
+/**
+ * The same as `denoiseChannel`, in slices of `SLICE` frames with a yield to the page between them
+ * and `onFrac(0..1)` after each, so a long recording does not freeze the tab or its progress bar.
+ */
+export async function denoiseChannelSliced(
+  x: Float32Array, st: FrameDenoiser, strength = 1, onFrac?: (f: number) => void, latency = LATENCY,
+): Promise<Float32Array> {
+  const c = new ChannelCleaner(x, st, latency);
+  while (c.next < c.frames) {
+    c.run(Math.min(c.frames, c.next + SLICE));
+    onFrac?.(c.next / c.frames);
+    await new Promise((r) => setTimeout(r, 0));
   }
-  const out = new Float32Array(x.length);
-  for (let i = 0; i < x.length; i++) out[i] = strength * wet[i + latency] + (1 - strength) * x[i];
-  return out;
+  return c.mix(strength);
+}
+
+class ChannelCleaner {
+  readonly frames: number;
+  next = 0;
+  private readonly wet: Float32Array;
+  private readonly buf = new Float32Array(FRAME);
+
+  constructor(private readonly x: Float32Array, private readonly st: FrameDenoiser, private readonly latency: number) {
+    this.frames = Math.ceil((x.length + latency) / FRAME);
+    this.wet = new Float32Array(this.frames * FRAME);
+  }
+
+  /** Clean frames from `next` up to `until`. */
+  run(until: number): void {
+    const { x, buf, wet } = this;
+    for (let k = this.next; k < until; k++) {
+      buf.fill(0);
+      const from = k * FRAME;
+      for (let i = 0; i < FRAME && from + i < x.length; i++) buf[i] = x[from + i] * 32768;
+      this.st.processFrame(buf);
+      for (let i = 0; i < FRAME; i++) wet[from + i] = buf[i] / 32768;
+    }
+    this.next = until;
+  }
+
+  mix(strength: number): Float32Array {
+    const { x, wet, latency } = this;
+    const out = new Float32Array(x.length);
+    for (let i = 0; i < x.length; i++) out[i] = strength * wet[i + latency] + (1 - strength) * x[i];
+    return out;
+  }
 }
 
 export interface DenoiseOptions {
@@ -71,12 +112,10 @@ export async function denoise(file: File, o: DenoiseOptions): Promise<{ blob: Bl
   let vad = 0;
   let vadN = 0;
   for (let c = 0; c < channels; c++) {
-    await new Promise((r) => setTimeout(r, 0));
     const st = rn.createDenoiseState();
     const probe: FrameDenoiser = { processFrame: (f) => { const v = st.processFrame(f); vad += v; vadN++; return v; } };
-    clean.push(denoiseChannel(at48.getChannelData(c), probe, o.strength));
+    clean.push(await denoiseChannelSliced(at48.getChannelData(c), probe, o.strength, (f) => o.onProgress?.(0.1 + ((c + f) / channels) * 0.6)));
     st.destroy();
-    o.onProgress?.(0.1 + ((c + 1) / channels) * 0.6);
   }
 
   const { PieceSink } = await import('./sink');

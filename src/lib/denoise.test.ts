@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRAME, denoiseChannel, type FrameDenoiser } from './denoise';
+import { FRAME, SLICE, denoiseChannel, denoiseChannelSliced, type FrameDenoiser } from './denoise';
 
 /** A fake with RNNoise's timing: it returns the frame from two calls ago, scaled by `gain`. */
 function delayed(gain: number): FrameDenoiser & { calls: number; maxIn: number } {
@@ -39,5 +39,16 @@ describe('denoiseChannel', () => {
     const x = ramp(FRAME * 4);
     const y = denoiseChannel(x, delayed(0), 0.75); // a «denoiser» that silences everything
     for (let i = 0; i < x.length; i += 53) expect(y[i]).toBeCloseTo(0.25 * x[i], 4);
+  });
+});
+
+describe('denoiseChannelSliced', () => {
+  it('matches denoiseChannel sample for sample and reports progress up to 1', async () => {
+    const x = Float32Array.from({ length: SLICE * FRAME * 2 + 123 }, (_, i) => Math.sin(i / 7) * 0.3);
+    const fracs: number[] = [];
+    const y = await denoiseChannelSliced(x, delayed(2), 0.6, (f) => fracs.push(f));
+    expect(Array.from(y)).toEqual(Array.from(denoiseChannel(x, delayed(2), 0.6)));
+    expect(fracs.length).toBe(3);
+    expect(fracs[fracs.length - 1]).toBe(1);
   });
 });
