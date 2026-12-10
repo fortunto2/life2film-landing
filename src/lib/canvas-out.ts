@@ -7,7 +7,7 @@ import type { AudioBufferSource, CanvasSource, Input, InputAudioTrack, InputVide
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { RATE } from './audio-io';
-import { noteSource } from './track';
+import { noteSource, sourceFacts } from './source-facts';
 
 export const FPS = 30;
 
@@ -36,11 +36,6 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
   const codec = (await video.getCodecParameterString().catch(() => null)) ?? video.codec ?? '?';
   noteSource(sourceFacts(codec, width, height, duration, track?.codec ?? null));
   return { input, video, audio, duration, width, height };
-}
-
-/** One line about a source for `tool_failed`: codec, size, whole seconds, sound codec. No name, no content. */
-export function sourceFacts(codec: string, width: number, height: number, duration: number, audio: string | null): string {
-  return `${codec} ${width}x${height} ${Math.round(duration)}s${audio ? ` a=${audio}` : ''}`;
 }
 
 export interface CanvasMp4 {

@@ -6,6 +6,7 @@
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { fitFactor, frameScale, scaled } from './frame-size';
+import { noteInput } from './source-facts';
 
 export type Shape = '9:16' | '1:1' | '4:5' | '16:9';
 export const SHAPES: Record<Shape, [number, number]> = { '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '16:9': [1920, 1080] };
@@ -34,6 +35,7 @@ export function shapeFor(shape: Shape, sw: number, sh: number): [number, number]
 export async function blurFill(file: File, shape: Shape, onProgress?: (f: number) => void): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
   if (!(await track.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');

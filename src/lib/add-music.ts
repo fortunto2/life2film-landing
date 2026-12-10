@@ -7,6 +7,7 @@
 import { PieceSink } from './sink';
 import { loadMediabunny } from './encode';
 import { AudioPuller, mixInto, type PcmChunk } from './audio-mix';
+import { noteInput } from './source-facts';
 
 async function* ownBuffers(wrapped: AsyncIterable<{ buffer: AudioBuffer }>): AsyncGenerator<PcmChunk> {
   for await (const { buffer } of wrapped) yield buffer;
@@ -40,6 +41,7 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   } = mb;
 
   const vin = new Input({ source: new BlobSource(video), formats: ALL_FORMATS });
+  noteInput(vin);
   const min = new Input({ source: new BlobSource(music), formats: ALL_FORMATS });
   const vtrack = await vin.getPrimaryVideoTrack();
   if (!vtrack) throw new Error('That video file has no picture.');

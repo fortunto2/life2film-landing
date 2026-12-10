@@ -1,6 +1,7 @@
 import type { VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
+import { noteInput } from './source-facts';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -168,6 +169,7 @@ export function loadMediabunny() {
 export async function probe(file: File): Promise<Probe> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
 
   const [duration, videoTrack, audioTrack] = await Promise.all([
     input.computeDuration(),
@@ -405,6 +407,7 @@ async function copyTrimmed(
 ): Promise<{ buffer: PieceSink; startedEarly: number }> {
   const { Input, Output, StreamTarget, BlobSource, ALL_FORMATS, EncodedPacketSink, EncodedVideoPacketSource, EncodedAudioPacketSource } = library;
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const sink = new PieceSink();
   const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
   const video = await input.getPrimaryVideoTrack();
@@ -501,6 +504,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
 
   // Only for reading what the file holds; each attempt opens its own.
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
 
   const dropVideo = options.discardVideo || isAudioOnly(options.container);
 
@@ -598,6 +602,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   const run = async (attempt: Attempt) => {
     // A fresh input and output per attempt: a failed conversion leaves both half-consumed.
     const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+    noteInput(input);
     const sink = new PieceSink();
     const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
     const video = videoFor(attempt);

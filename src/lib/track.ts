@@ -21,6 +21,9 @@
  */
 
 import { explainFailure } from './failure-text';
+import { lastSource } from './source-facts';
+
+export { noteSource } from './source-facts';
 
 type Props = Record<string, string>;
 type Metrics = Record<string, number>;
@@ -118,16 +121,6 @@ export function browserOf(userAgent: string): string {
   return `${browser} / ${os}`;
 }
 
-/**
- * What the last opened source held (codec string, size, seconds, sound), for a failure that carries no
- * `context` of its own: the canvas renderers (boomerang, border, fade, split screen) decode outside the
- * encoder, and their «Decoder failure» reached us with no codec at all (6 Dec 2026).
- */
-let sourceFacts = '';
-export function noteSource(facts: string): void {
-  sourceFacts = facts.slice(0, 120);
-}
-
 type Stage = 'open' | 'analyse' | 'run' | 'save';
 
 export function toolFailed(stage: Stage, error: unknown, file?: File | null): void {
@@ -144,8 +137,8 @@ export function toolFailedProps(stage: Stage, error: unknown, file?: File | null
   const context = error instanceof Error ? (error as Error & { context?: unknown }).context : undefined;
   if (typeof context === 'string') {
     props.cfg = (file?.name ? context.split(file.name).join('<file>') : context).slice(0, 200);
-  } else if (sourceFacts) {
-    props.cfg = `src=${sourceFacts}`;
+  } else if (lastSource()) {
+    props.cfg = `src=${lastSource()}`;
   }
   if (sentence) props.cfg = `${props.cfg ? `${props.cfg} | ` : ''}${raw}`.slice(0, 200);
   // Whether the run read the shell's OPFS copy or the original as picked (the copy failed or was skipped).

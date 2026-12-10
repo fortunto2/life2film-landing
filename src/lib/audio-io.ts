@@ -4,6 +4,7 @@
  */
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from './encode';
+import { noteInput } from './source-facts';
 
 export const RATE = 48_000;
 
@@ -117,6 +118,7 @@ export function isVideoFile(file: { type: string; name: string }): boolean {
 async function demuxBuffer(file: File): Promise<AudioBuffer | null> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const pcm = await trackStereo(await input.getPrimaryAudioTrack(), await input.computeDuration());
   if (!pcm || !pcm[0].length) return null;
   const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });

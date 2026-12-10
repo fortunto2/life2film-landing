@@ -4,6 +4,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { noteInput } from './source-facts';
 
 export type Corner = 'tl' | 'tr' | 'bl' | 'br' | 'c';
 
@@ -34,6 +35,7 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
     throw new Error(`${logo.name}: this browser cannot open that image. PNG, JPG, WebP and SVG work.`);
   });
   const input = new Input({ source: new BlobSource(video), formats: ALL_FORMATS });
+  noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
   if (!(await track.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');

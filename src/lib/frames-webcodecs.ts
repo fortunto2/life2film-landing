@@ -11,6 +11,7 @@
  */
 import type { Frame, VideoSource } from './frames';
 import { isFileLost, loadMediabunny } from './encode';
+import { noteInput } from './source-facts';
 
 const CODEC_NAMES: Record<string, string> = {
   hevc: 'HEVC (H.265)',
@@ -113,6 +114,7 @@ export function bigMp4Message(size: number): string {
 export async function openVideoWebCodecs(file: File): Promise<VideoSource> {
   const { Input, BlobSource, ALL_FORMATS, CanvasSink } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const format = await input
     .getFormat()
     .then((f) => f.name)
