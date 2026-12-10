@@ -8,13 +8,13 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { loops: 'Loops', speed: 'Speed', run: 'Make a boomerang', working: 'Making… {n}%', saved: 'Saved — {len}, {size}, no sound (a boomerang is silent).', failed: 'Could not make it — {msg}', note: 'Uses the first 6 seconds; silent, like the original boomerangs.' },
-  ru: { loops: 'Повторов', speed: 'Скорость', run: 'Сделать бумеранг', working: 'Делаем… {n}%', saved: 'Сохранено — {len}, {size}, без звука (бумеранг беззвучный).', failed: 'Не удалось — {msg}', note: 'Берутся первые 6 секунд; без звука, как настоящий бумеранг.' },
-  es: { loops: 'Repeticiones', speed: 'Velocidad', run: 'Crear boomerang', working: 'Creando… {n}%', saved: 'Guardado — {len}, {size}, sin sonido.', failed: 'No se pudo — {msg}', note: 'Usa los primeros 6 segundos; sin sonido.' },
-  pt: { loops: 'Repetições', speed: 'Velocidade', run: 'Criar boomerang', working: 'Criando… {n}%', saved: 'Salvo — {len}, {size}, sem som.', failed: 'Não foi possível — {msg}', note: 'Usa os primeiros 6 segundos; sem som.' },
-  id: { loops: 'Pengulangan', speed: 'Kecepatan', run: 'Buat boomerang', working: 'Membuat… {n}%', saved: 'Tersimpan — {len}, {size}, tanpa suara.', failed: 'Gagal — {msg}', note: 'Memakai 6 detik pertama; tanpa suara.' },
-  tr: { loops: 'Tekrar', speed: 'Hız', run: 'Boomerang yap', working: 'Hazırlanıyor… %{n}', saved: 'Kaydedildi — {len}, {size}, sessiz.', failed: 'Yapılamadı — {msg}', note: 'İlk 6 saniye kullanılır; sessiz.' },
-  ar: { loops: 'التكرار', speed: 'السرعة', run: 'اصنع بوميرانغ', working: 'جارٍ الإنشاء… {n}%', saved: 'تم الحفظ — {len}، {size}، بلا صوت.', failed: 'تعذّر — {msg}', note: 'تُستخدم أول 6 ثوانٍ؛ بلا صوت.' },
+  en: { start: 'Start at, s', loops: 'Loops', speed: 'Speed', run: 'Make a boomerang', working: 'Making… {n}%', saved: 'Saved — {len}, {size}, no sound (a boomerang is silent).', failed: 'Could not make it — {msg}', note: 'Takes 6 seconds from where you set the start; silent, like the original boomerangs.' },
+  ru: { start: 'Начало, с', loops: 'Повторов', speed: 'Скорость', run: 'Сделать бумеранг', working: 'Делаем… {n}%', saved: 'Сохранено — {len}, {size}, без звука (бумеранг беззвучный).', failed: 'Не удалось — {msg}', note: 'Берутся 6 секунд с выбранного начала; без звука, как настоящий бумеранг.' },
+  es: { start: 'Inicio, s', loops: 'Repeticiones', speed: 'Velocidad', run: 'Crear boomerang', working: 'Creando… {n}%', saved: 'Guardado — {len}, {size}, sin sonido.', failed: 'No se pudo — {msg}', note: 'Usa 6 segundos desde el inicio que elijas; sin sonido.' },
+  pt: { start: 'Início, s', loops: 'Repetições', speed: 'Velocidade', run: 'Criar boomerang', working: 'Criando… {n}%', saved: 'Salvo — {len}, {size}, sem som.', failed: 'Não foi possível — {msg}', note: 'Usa 6 segundos a partir do início escolhido; sem som.' },
+  id: { start: 'Mulai, dtk', loops: 'Pengulangan', speed: 'Kecepatan', run: 'Buat boomerang', working: 'Membuat… {n}%', saved: 'Tersimpan — {len}, {size}, tanpa suara.', failed: 'Gagal — {msg}', note: 'Memakai 6 detik dari titik mulai pilihanmu; tanpa suara.' },
+  tr: { start: 'Başlangıç, sn', loops: 'Tekrar', speed: 'Hız', run: 'Boomerang yap', working: 'Hazırlanıyor… %{n}', saved: 'Kaydedildi — {len}, {size}, sessiz.', failed: 'Yapılamadı — {msg}', note: 'Seçtiğiniz başlangıçtan itibaren 6 saniye kullanılır; sessiz.' },
+  ar: { start: 'البداية، ث', loops: 'التكرار', speed: 'السرعة', run: 'اصنع بوميرانغ', working: 'جارٍ الإنشاء… {n}%', saved: 'تم الحفظ — {len}، {size}، بلا صوت.', failed: 'تعذّر — {msg}', note: 'تُستخدم 6 ثوانٍ من البداية التي تختارها؛ بلا صوت.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -23,6 +23,8 @@ const words = WORDS[lang] ?? WORDS.en!;
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">
+    <label class="control"><span class="muted">{words.start}</span>
+      <input id="start" type="number" min="0" step="0.5" value="0" inputmode="decimal" /></label>
     <label class="control"><span class="muted">{words.loops}</span>
       <select id="loops">{[1, 2, 3, 4, 5].map((n) => <option value={n} selected={n === 3}>{n}</option>)}</select></label>
     <label class="control"><span class="muted">{words.speed}</span>
@@ -54,9 +56,10 @@ const words = WORDS[lang] ?? WORDS.en!;
     run: async ({ file, status }) => {
       const loops = Number(el<HTMLSelectElement>('loops').value);
       const speed = Number(el<HTMLSelectElement>('speed').value);
-      const { blob, duration } = await boomerang(file, loops, speed, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
+      const start = Number(el<HTMLInputElement>('start').value.replace(',', '.')) || 0;
+      const { blob, duration } = await boomerang(file, loops, speed, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f), start);
       saveBlob(blob, `${baseName(file.name)}-boomerang.mp4`);
-      track('result_saved', { placement: 'result' }, { seconds: Math.round(duration), loops, speed });
+      track('result_saved', { placement: 'result' }, { seconds: Math.round(duration), loops, speed, start });
       status(w.saved.replace('{len}', preciseClock(duration)).replace('{size}', formatBytes(blob.size)), 1);
     },
   });

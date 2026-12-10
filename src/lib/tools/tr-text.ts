@@ -413,7 +413,7 @@ export const trText: ToolTranslations = {
     searchPhrase: 'Videodan boomerang online',
     title: 'Boomerang Yap Online Ücretsiz — her videodan, yükleme yok',
     description:
-      'Herhangi bir videodan online ve ücretsiz boomerang yapın: ilk saniyeler ileri sonra geri, 1–5 kez, 1x–2x. Tarayıcıda, yükleme yok.',
+      'Herhangi bir videodan online ve ücretsiz boomerang yapın: seçtiğiniz yerden 6 saniye ileri sonra geri, 1–5 kez, 1x–2x. Tarayıcıda, yükleme yok.',
     heading: 'Boomerang',
     accent: 'yap',
     lede: 'İleri, geri, yeniden.',
@@ -421,7 +421,7 @@ export const trText: ToolTranslations = {
     featureList: [
       'Duraksamadan ileri ve geri',
       '1–5 tekrar, 1x–2x',
-      'İlk 6 saniye',
+      'Videonun istediğiniz 6 saniyesi',
       'Yükleme ve filigran yok',
     ],
     faq: [

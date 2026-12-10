@@ -413,7 +413,7 @@ export const idText: ToolTranslations = {
     searchPhrase: 'Boomerang dari video online',
     title: 'Buat Boomerang Online Gratis — dari video apa pun, tanpa unggah',
     description:
-      'Buat boomerang dari video apa pun secara online dan gratis: detik pertama maju lalu mundur, 1–5 kali, 1x–2x. Di browser, tanpa unggah.',
+      'Buat boomerang dari video apa pun secara online dan gratis: 6 detik dari titik pilihanmu maju lalu mundur, 1–5 kali, 1x–2x. Di browser, tanpa unggah.',
     heading: 'Buat',
     accent: 'boomerang',
     lede: 'Maju, mundur, lagi.',
@@ -421,7 +421,7 @@ export const idText: ToolTranslations = {
     featureList: [
       'Maju dan mundur tanpa jeda',
       '1–5 pengulangan, 1x–2x',
-      '6 detik pertama',
+      '6 detik mana pun dari video',
       'Tanpa unggah dan watermark',
     ],
     faq: [

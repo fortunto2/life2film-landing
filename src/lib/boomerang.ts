@@ -19,15 +19,26 @@ export function boomerangTimes(len: number, loops: number, speed: number): numbe
   return Array.from({ length: loops }, () => one).flat();
 }
 
-export async function boomerang(file: File, loops: number, speed: number, onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
+/**
+ * The stretch of the source a boomerang uses: up to MAX_SOURCE seconds from `start`. A start past
+ * the end slides back so the window still holds MAX_SOURCE seconds (or the whole clip if shorter).
+ */
+export function boomerangWindow(duration: number, start: number): { from: number; len: number } {
+  const len = Math.min(MAX_SOURCE, duration);
+  const wanted = Number.isFinite(start) ? Math.max(0, start) : 0;
+  const from = Math.round(Math.min(wanted, duration - len) * 1000) / 1000;
+  return { from, len };
+}
+
+export async function boomerang(file: File, loops: number, speed: number, onProgress?: (f: number) => void, start = 0): Promise<{ blob: Blob; duration: number }> {
   const { CanvasSink } = await loadMediabunny();
   const { video, duration, width, height } = await openVideo(file);
-  const len = Math.min(MAX_SOURCE, duration);
+  const { from, len } = boomerangWindow(duration, start);
   const out = await canvasMp4(width, height, false);
   const { ctx, vsource } = out;
 
   // Decoded afresh on every loop: caching a cycle's frames would hold ~8 MB per 1080p frame.
-  const cycle = boomerangTimes(len, 1, speed);
+  const cycle = boomerangTimes(len, 1, speed).map((t) => Math.round((t + from) * 1000) / 1000);
   const total = cycle.length * loops;
   let k = 0;
   for (let l = 0; l < loops; l++) {

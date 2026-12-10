@@ -413,7 +413,7 @@ export const ptText: ToolTranslations = {
     searchPhrase: 'Boomerang a partir de vídeo online',
     title: 'Criar boomerang online grátis — de qualquer vídeo, sem upload',
     description:
-      'Crie um boomerang de qualquer vídeo online e grátis: os primeiros segundos para frente e para trás, de 1 a 5 vezes, a 1x–2x. No navegador, sem upload.',
+      'Crie um boomerang de qualquer vídeo online e grátis: 6 segundos a partir de onde você escolher, para frente e para trás, de 1 a 5 vezes, a 1x–2x. No navegador, sem upload.',
     heading: 'Criar',
     accent: 'boomerang',
     lede: 'Para frente, para trás, de novo.',
@@ -421,7 +421,7 @@ export const ptText: ToolTranslations = {
     featureList: [
       'Para frente e para trás sem pausa',
       '1 a 5 repetições, 1x a 2x',
-      'Primeiros 6 segundos',
+      'Quaisquer 6 segundos do vídeo',
       'Sem upload nem marca d’água',
     ],
     faq: [

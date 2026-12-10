@@ -637,21 +637,21 @@ export const TEXT_TOOLS: Tool[] = [
 
     searchPhrase: 'Boomerang Video Maker Online',
     title: 'Boomerang Video Maker Online Free | from any video, no upload',
-    description: 'Make a boomerang from any video online for free: the first seconds play forward, then backward, looped 1 to 5 times at 1x to 2x speed. Runs in your browser; nothing is uploaded, no watermark.',
+    description: 'Make a boomerang from any video online for free: pick where it starts, and 6 seconds play forward, then backward, looped 1 to 5 times at 1x to 2x speed. Runs in your browser; nothing is uploaded, no watermark.',
     heading: 'Boomerang',
     accent: 'video maker',
     lede: 'Forward, back, again, from a clip you already have. The video stays on your device.',
     featureList: [
       'Forward then backward, with no stall at the turn',
       '1 to 5 loops, 1x, 1.5x or 2x',
-      'Uses the first 6 seconds of the clip',
+      'Any 6 seconds of the clip: you set where they start',
       'Silent MP4, ready for Stories and Reels',
       'Nothing uploaded, no watermark',
     ],
     faq: [
       {
         q: 'Which part of the clip is used?',
-        a: 'The first 6 seconds. To use another moment, cut it out first with Video Trimmer.',
+        a: 'Six seconds from the start you set (0 by default). Type the second where the moment begins, for example 12.5; a start too close to the end slides back so you still get 6 seconds.',
       },
       {
         q: 'Why is there no sound?',
@@ -666,7 +666,7 @@ export const TEXT_TOOLS: Tool[] = [
       { q: "How do I make it longer?", a: "Raise the loops (up to 5) or lower the speed to 1x. To make a short boomerang play for a whole Story, run it once here, then repeat the result with Loop Video on this site." },
     ],
 
-    summary: 'Forward-then-backward loop (boomerang) from the first 6 s of a clip, in the browser.',
+    summary: 'Forward-then-backward loop (boomerang) from any 6 s of a clip (start set by the user), in the browser.',
     facts: ['A seamless boomerang skips the two turnaround frames, so the motion never pauses.'],
     agentJob: 'Making a boomerang from a video, locally',
   },
