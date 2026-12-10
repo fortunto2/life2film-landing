@@ -14,7 +14,11 @@ export const GUIDE_SLUGS = [
   'edit-video-with-ai-agents',
   'edit-video-with-claude-code',
   'edit-video-with-chatgpt-codex',
+  // Russian only: the English reader has blog/year-in-review-video-iphone (2026-12-10 site experiment).
+  'year-in-review-video',
 ] as const;
+/** The agent guides: the pillar and its spokes, under the agents topic. */
+const AGENT_GUIDES: GuideSlug[] = ['edit-video-with-ai-agents', 'edit-video-with-claude-code', 'edit-video-with-chatgpt-codex'];
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 export type Topic = 'life-films' | 'beat' | 'agents' | 'how-it-works';
@@ -47,7 +51,8 @@ export const ARTICLES: Article[] = [
   { key: 'blog/auto-beat-sync-apps', topic: 'beat', tools: ['auto-montage', 'bpm-detector', 'tap-tempo', 'scene-detector'] },
   { key: 'blog/automatic-montage-tools', topic: 'beat', tools: ['auto-montage', 'scene-detector', 'video-splitter', 'merge-videos'] },
   { key: 'blog/gopro-quik-alternative-iphone', topic: 'beat', tools: ['auto-montage', 'video-speed', 'add-music-to-video', 'merge-videos'] },
-  ...GUIDE_SLUGS.map((slug) => ({ key: `guides/${slug}`, topic: 'agents' as Topic, tools: AGENT_TOOLS })),
+  { key: 'guides/year-in-review-video', topic: 'life-films', tools: ['auto-montage', 'photos-to-video', 'bpm-detector'] },
+  ...AGENT_GUIDES.map((slug) => ({ key: `guides/${slug}`, topic: 'agents' as Topic, tools: AGENT_TOOLS })),
   { key: 'blog/life2film-presets', topic: 'how-it-works', tools: ['auto-montage', 'video-splitter', 'auto-subtitles'] },
   { key: 'blog/where-your-footage-goes', topic: 'how-it-works', tools: ['video-compressor', 'video-info', 'video-converter', 'auto-montage'] },
 ];
