@@ -47,21 +47,51 @@ export async function trackStereo(
   const { AudioBufferSink } = await loadMediabunny();
   const off = new OfflineAudioContext(2, Math.max(1, Math.round(duration * RATE)), RATE);
   const into = chain ? chain(off) : off.destination;
-  let at = 0, any = false;
-  for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(track).buffers(from, from + duration))) {
+  const play = (buffer: AudioBuffer, when: number, offset = 0) => {
     const s = off.createBufferSource();
     s.buffer = buffer;
     s.connect(into);
-    // From 0, buffers are laid end to end (as every renderer here always did); from a later point,
-    // by their timestamps, since the first one decoded usually starts before `from`.
+    s.start(when, offset);
+  };
+  const decoded: AudioBuffer[] = [];
+  for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(track).buffers(from, from + duration))) {
+    // From a later point, buffers go by their timestamps, since the first one decoded usually starts before `from`.
     if (from > 0) {
       const p = placeBuffer(timestamp, from);
-      if (p.offset < buffer.duration) s.start(p.when, p.offset);
-    } else s.start(at);
-    at += buffer.duration;
-    any = true;
+      if (p.offset < buffer.duration) play(buffer, p.when, p.offset);
+    }
+    decoded.push(buffer);
   }
-  if (!any) return null;
+  if (!decoded.length) return null;
+  // From 0, buffers are laid end to end (as every renderer here always did), joined into ONE source:
+  // one node per AAC frame (~8,400 for 3 minutes) made startRendering take 52 of the 68 s that
+  // remove-background-noise needed for a 3-min MP4 (10 Dec 2026), and people left at a frozen bar.
+  if (from === 0) for (const b of joined(decoded)) play(b.buffer, b.when);
+  return finish(off);
+}
+
+/** Runs of buffers with one rate and channel count, each copied into a single AudioBuffer placed end to end. */
+function joined(list: AudioBuffer[]): Array<{ buffer: AudioBuffer; when: number }> {
+  const out: Array<{ buffer: AudioBuffer; when: number }> = [];
+  let at = 0;
+  for (let i = 0; i < list.length; ) {
+    const { sampleRate, numberOfChannels } = list[i];
+    let j = i, length = 0;
+    while (j < list.length && list[j].sampleRate === sampleRate && list[j].numberOfChannels === numberOfChannels) length += list[j++].length;
+    const buffer = new AudioBuffer({ length, numberOfChannels, sampleRate });
+    for (let c = 0; c < numberOfChannels; c++) {
+      const dst = buffer.getChannelData(c);
+      let o = 0;
+      for (let k = i; k < j; k++) { dst.set(list[k].getChannelData(c), o); o += list[k].length; }
+    }
+    out.push({ buffer, when: at });
+    at += buffer.duration;
+    i = j;
+  }
+  return out;
+}
+
+async function finish(off: OfflineAudioContext): Promise<[Float32Array, Float32Array]> {
   const r = await off.startRendering();
   return [r.getChannelData(0), r.getChannelData(1)];
 }
