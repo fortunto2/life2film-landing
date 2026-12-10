@@ -104,6 +104,21 @@ async function songBeats(p: Planner, song: File): Promise<{ beats: number[]; bpm
   return { beats: r.beats, bpm: r.bpm, duration: raw.duration };
 }
 
+/**
+ * The clips and the song from what the person gave. An audio file dropped among the clips is the
+ * song; with no song at all the montage is cut to the sound of the largest clip instead of refusing
+ * (25 Nov-9 Dec 2026: 5 of 11 people who pressed Make and got nothing had added no song).
+ */
+export function pickSong(files: File[], song: File | null): { clips: File[]; song: File | null; source: 'picked' | 'dropped' | 'own' } {
+  const isAudio = (f: File) => f.type.startsWith('audio/') || /\.(mp3|m4a|wav|aac|ogg|flac)$/i.test(f.name);
+  const clips = files.filter((f) => !isAudio(f)).slice(0, 10);
+  if (song) return { clips, song, source: 'picked' };
+  const dropped = files.find(isAudio);
+  if (dropped) return { clips, song: dropped, source: 'dropped' };
+  const largest = clips.reduce<File | null>((a, b) => (!a || b.size > a.size ? b : a), null);
+  return { clips, song: largest, source: 'own' };
+}
+
 export interface MontageResult { blob: Blob; duration: number; shots: number; clipsUsed: number; bpm: number; cuts: Cut[] }
 
 export async function autoMontage(
