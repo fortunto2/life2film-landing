@@ -95,6 +95,31 @@ const jsonLd = {
 
     <section>
       <div class="wrap">
+        <h2>No install: straight from a CDN</h2>
+        <p class="pairnote muted">
+          Every release on npm is mirrored by jsDelivr and unpkg within minutes, free, with no
+          account on their side or ours. A plain HTML page can load the engine with one import; the
+          WebAssembly file comes from the same address. <code>@0.3</code> follows fixes in 0.3.x,
+          <code>@0.3.0</code> stays exactly as it is.
+        </p>
+        <pre><code>{`<script type="module">
+  import init, { detect_beats } from
+    'https://cdn.jsdelivr.net/npm/life2film-engine@0.3/va_wasm.js';
+
+  await init(); // fetches va_wasm_bg.wasm from the same CDN folder
+
+  // mono f32 PCM, e.g. from AudioContext.decodeAudioData
+  const { bpm, beats } = JSON.parse(detect_beats(pcm, 22050, null));
+</script>`}</code></pre>
+        <p class="muted small">
+          Checked in Chrome on this site: the import, the WebAssembly and a beat grid every 0.5 s on
+          a click track. Mirror: <code>https://unpkg.com/life2film-engine@0.3/va_wasm.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
         <div class="skillhead">
           <div>
             <h2>Skill for coding agents</h2>

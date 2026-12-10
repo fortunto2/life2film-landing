@@ -140,6 +140,8 @@ package (currently ${ENGINE_VERSION}):
 npm i life2film-engine
 \`\`\`
 
+No install: \`import init from 'https://cdn.jsdelivr.net/npm/life2film-engine@0.3/va_wasm.js'\` in a module script, then \`await init()\` (jsDelivr and unpkg mirror every npm release).
+
 Three exports: \`detect_beats\`, \`detect_scenes_slick\` and \`score_frame\`. It analyses; it does not decode or encode — pair it with
 [mediabunny](https://mediabunny.dev) (MIT) for that, which is what these tool pages do.
 
