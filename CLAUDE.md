@@ -137,6 +137,11 @@ with a fixture made by ffmpeg, and measure the output (ffprobe, volumedetect, fr
 "it saved a file". Then the same on prod after deploy. Mutations are reverted by copy + sha256,
 never `git checkout`.
 
+A tool page maps to its component through its page file (`src/pages/tools/<slug>.astro` imports it),
+never through the slug's words: `blur-background-video` is `RemoveVideoBackground`. A failure path is
+benched by swapping a WebCodecs class in `add_init_script`, clicking `#run` (tools fire `tool_failed`
+only after it) and reading `window.sda` calls: `_work/blur-ctx/bench.py` is the pattern.
+
 A change to a component's imports or shared markup: build before and after and diff the HTML of every
 page (hashes of `/_astro/*` masked). Astro orders a page's stylesheets by import positions, so an
 added import can move a tool's CSS past `ToolPage.css` and flip rules that tie on specificity
