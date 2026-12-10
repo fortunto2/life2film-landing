@@ -139,7 +139,13 @@ export async function autoMontage(
   onStage('music', 0);
   const music = await songBeats(p, song);
   const ask = Math.min(target, music.duration);
-  const plan = JSON.parse(p.beat_sync_timeline(JSON.stringify({ segments, beats: music.beats, profile: 'music-video', target_duration: ask }))) as { shots?: Shot[]; total_duration?: number; error?: string };
+  type Plan = { shots?: Shot[]; total_duration?: number; error?: string };
+  const planFor = (segs: Segment[]) => JSON.parse(p.beat_sync_timeline(JSON.stringify({ segments: segs, beats: music.beats, profile: 'music-video', target_duration: ask }))) as Plan;
+  let plan = planFor(segments);
+  // AI-NOTE: dim or flat clips score under the garbage line in every segment and the planner keeps
+  // nothing (7 Dec 2026: 3 phone runs on 15-18 s clips ended so). The person chose these clips, so
+  // the second ask cuts from the best of them instead of refusing.
+  if (!plan.shots?.length && segments.length) plan = planFor(segments.map((g) => ({ ...g, is_garbage: false })));
   if (plan.error || !plan.shots?.length) throw new Error(plan.error ?? 'The planner found nothing worth keeping. Try brighter or longer clips.');
   const shots = plan.shots.map((s) => ({ ...s, source_id: clipOf(s, opened.length) }));
   const duration = plan.total_duration ?? ask;
