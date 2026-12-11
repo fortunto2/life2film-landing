@@ -124,3 +124,10 @@ file in the browser. Mark those times in your editor, or skip the marking and us
 
 On it for picture changes; one or two frames early when the shot carries a motion that should hit
 the beat, because the eye registers the cut a little after it happens.
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Beat-sync cutting: cut on the beat, not on every beat](https://superduperai.co/library/beat-sync-cut-not-every-beat/)
+- [Beat times and downbeats from a song in Node, with life2film-engine](https://superduperai.co/library/beat-times-and-downbeats-from-a-song-with-node/)

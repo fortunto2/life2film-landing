@@ -120,3 +120,9 @@ how to get a beat-matched cut from a folder of clips.
 - GoPro Quik: [Quik on the App Store](https://apps.apple.com/app/id561350520)
 - Life2Film: [on the App Store](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-beat-tools&mt=8)
 - In the browser, free, nothing uploaded: [auto montage](/tools/auto-montage/), [BPM detector](/tools/bpm-detector/)
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Beat-sync cutting: cut on the beat, not on every beat](https://superduperai.co/library/beat-sync-cut-not-every-beat/)
