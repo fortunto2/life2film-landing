@@ -46,10 +46,10 @@ importers:
         version: 1.5.4
       superduper-site-kit:
         specifier: git+file:///Users/rustam/startups/shared/superduper-site-kit
-        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#a261c51e9eb9c67f44de66a39f55612f946140ce(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
+        version: git+file:///Users/rustam/startups/shared/superduper-site-kit#04268c4389927abcaaf6cba68650b77af82f7e65(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
       superduper-tools:
-        specifier: git+file:///Users/rustam/startups/shared/superduper-tools#04b321641693a475e9c90799911c1e4dd692e9f0
-        version: git+file:///Users/rustam/startups/shared/superduper-tools#04b321641693a475e9c90799911c1e4dd692e9f0(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
+        specifier: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534
+        version: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -2252,8 +2252,8 @@ packages:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#a261c51e9eb9c67f44de66a39f55612f946140ce:
-    resolution: {commit: a261c51e9eb9c67f44de66a39f55612f946140ce, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#04268c4389927abcaaf6cba68650b77af82f7e65:
+    resolution: {commit: 04268c4389927abcaaf6cba68650b77af82f7e65, repo: file:///Users/rustam/startups/shared/superduper-site-kit, type: git}
     version: 0.1.0
     hasBin: true
     peerDependencies:
@@ -2262,8 +2262,8 @@ packages:
       astro:
         optional: true
 
-  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#04b321641693a475e9c90799911c1e4dd692e9f0:
-    resolution: {commit: 04b321641693a475e9c90799911c1e4dd692e9f0, repo: file:///Users/rustam/startups/shared/superduper-tools, type: git}
+  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534:
+    resolution: {commit: c62f534, repo: file:///Users/rustam/startups/shared/superduper-tools, type: git}
     version: 0.1.1
     peerDependencies:
       astro: '>=5.0.0'
@@ -5097,11 +5097,11 @@ snapshots:
     dependencies:
       ansi-regex: 6.2.2
 
-  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#a261c51e9eb9c67f44de66a39f55612f946140ce(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
+  superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#04268c4389927abcaaf6cba68650b77af82f7e65(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
     optionalDependencies:
       astro: 6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)
 
-  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#04b321641693a475e9c90799911c1e4dd692e9f0(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
+  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
     optionalDependencies:
       astro: 6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)
 
