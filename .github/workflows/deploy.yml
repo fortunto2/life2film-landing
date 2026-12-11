@@ -8,6 +8,10 @@ on:
     types: [published]
   workflow_dispatch:
 
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,6 +29,13 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+
+      # package.json and the lockfile point at the local checkouts of the private kit repos
+      # (file:///Users/.../shared/<repo>); CI rewrites that prefix to authenticated HTTPS.
+      - name: Private git deps over HTTPS
+        run: git config --global url."https://x-access-token:${SDK_READ_TOKEN}@github.com/fortunto2/".insteadOf "file:///Users/rustam/startups/shared/"
+        env:
+          SDK_READ_TOKEN: ${{ secrets.SDK_READ_TOKEN }}
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm vitest run
