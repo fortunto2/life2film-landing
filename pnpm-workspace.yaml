@@ -3,6 +3,8 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+  onnxruntime-node: false
+  protobufjs: false
   # Our own shared package, a git dependency that builds itself on install. pnpm 11 matches a git
   # dependency only by its full spec with the commit, so this line changes when the package moves.
   superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534d0e157223de338c8e7855447eb90f9e5d: true
