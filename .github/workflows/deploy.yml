@@ -28,7 +28,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
       # package.json and the lockfile point at the local checkouts of the private kit repos
       # (file:///Users/.../shared/<repo>); CI rewrites that prefix to authenticated HTTPS.
