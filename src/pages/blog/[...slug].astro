@@ -1,8 +1,9 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleTools from '../../components/ArticleTools.astro';
 import { articleOf } from '../../lib/articles';
+import { md } from '../../lib/md';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }: CollectionEntry<'blog'>) => !data.draft);
@@ -10,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
-const { Content } = await render(post);
+const body = md.render(post.body ?? '');
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -59,7 +60,7 @@ const article = {
       </header>
       <ArticleTools slugs={listed.tools} lang="en" placement={`blog-${post.id}-tool`} />
       <article class="prose article-body">
-        <Content />
+        <Fragment set:html={body} />
         <aside class="app-end">
           <img src="/img/app-icon.png" alt="" width="48" height="48" />
           <span><strong>Life2Film for iPhone</strong> picks the best moments of a day and cuts them to the music, on the phone. No account, nothing uploaded.</span>

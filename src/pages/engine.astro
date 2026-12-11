@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CodeBlock from 'superduper-site-kit/astro/CodeBlock.astro';
 import { ENGINE_VERSION } from '../lib/skill';
 
 const title = 'life2film-engine — on-device video analysis as a package';
@@ -102,7 +103,7 @@ const jsonLd = {
           WebAssembly file comes from the same address. <code>@0.3</code> follows fixes in 0.3.x,
           <code>@0.3.0</code> stays exactly as it is.
         </p>
-        <pre><code>{`<script type="module">
+        <CodeBlock lang="html" title="index.html" code={`<script type="module">
   import init, { detect_beats } from
     'https://cdn.jsdelivr.net/npm/life2film-engine@0.3/va_wasm.js';
 
@@ -110,7 +111,7 @@ const jsonLd = {
 
   // mono f32 PCM, e.g. from AudioContext.decodeAudioData
   const { bpm, beats } = JSON.parse(detect_beats(pcm, 22050, null));
-</script>`}</code></pre>
+</script>`} />
         <p class="muted small">
           Checked in Chrome on this site: the import, the WebAssembly and a beat grid every 0.5 s on
           a click track. Mirror: <code>https://unpkg.com/life2film-engine@0.3/va_wasm.js</code>.
@@ -165,7 +166,7 @@ const jsonLd = {
           <div class="pairstep">
             <span class="num">1</span>
             <h3>Analyse</h3>
-            <pre><code>{`import init, { detect_beats } from 'life2film-engine';
+            <CodeBlock lang="js" title="analyse.mjs" code={`import init, { detect_beats } from 'life2film-engine';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
@@ -178,13 +179,13 @@ await init({
 
 // mono f32 PCM at 22050 Hz
 const { bpm, beats } = JSON.parse(detect_beats(pcm, 22050, null));
-writeFileSync('beats.json', JSON.stringify({ bpm, beats, duration }));`}</code></pre>
+writeFileSync('beats.json', JSON.stringify({ bpm, beats, duration }));`} />
           </div>
 
           <div class="pairstep">
             <span class="num">2</span>
             <h3>Render</h3>
-            <pre><code>{`import { useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
+            <CodeBlock lang="tsx" title="BeatFlash.tsx" code={`import { useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
 
 export const BeatFlash = ({ beats, bpm }) => {
   const { fps } = useVideoConfig();
@@ -200,7 +201,7 @@ export const BeatFlash = ({ beats, bpm }) => {
   });
 
   return <Circle scale={1 + pulse * 0.35} glow={pulse} />;
-};`}</code></pre>
+};`} />
           </div>
         </div>
 
@@ -332,13 +333,6 @@ export const BeatFlash = ({ beats, bpm }) => {
       font-size: var(--text-xs); color: var(--color-fg-muted); font-family: ui-monospace, monospace;
     }
     .pairstep h3 { margin-bottom: 12px; }
-    .pairstep pre {
-      margin: 0; padding: 14px; border-radius: var(--radius-xl); overflow-x: auto;
-      background: var(--color-surface-overlay); border: 1px solid var(--color-line);
-    }
-    .pairstep code {
-      font-family: ui-monospace, monospace; font-size: var(--text-xs); line-height: 1.6; color: var(--color-fg-soft);
-    }
     .verified { max-width: 74ch; font-size: var(--text-sm); margin-top: 20px; }
     .verified code { background: var(--color-surface-overlay); padding: 2px 6px; border-radius: var(--radius-md); font-size: var(--text-xs); }
   </style>

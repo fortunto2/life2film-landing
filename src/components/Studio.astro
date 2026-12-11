@@ -1,4 +1,5 @@
 ---
+import CodeRow from 'superduper-site-kit/astro/CodeRow.astro';
 import { useStudio } from '../studio-i18n';
 import type { Lang } from '../i18n';
 import { releaseDay, studioRelease } from '../lib/studio-release';
@@ -56,7 +57,7 @@ const MCP = 'claude mcp add --scope user studio -- "/Applications/Life2Film Stud
     <div class="wrap prose">
       <h2>{s('installTitle')}</h2>
       <p>{s('installBrew')}</p>
-      <pre><code>brew install --cask fortunto2/tap/life2film-studio</code></pre>
+      <CodeRow code="brew install --cask fortunto2/tap/life2film-studio" event="code_copied" placement="studio-brew" />
       <p>{s('installDmg')}</p>
     </div>
   </section>
@@ -115,7 +116,7 @@ const MCP = 'claude mcp add --scope user studio -- "/Applications/Life2Film Stud
     <div class="wrap prose">
       <h2>{s('agentTitle')}</h2>
       <p>{s('agentBody')}</p>
-      <pre><code>{MCP}</code></pre>
+      <CodeRow code={MCP} event="code_copied" placement="studio-mcp" />
       <p>{s('agentAfter')}</p>
       <figure class="shot">
         <img src="/img/studio-agent.jpg" alt={s('shotAgent')} width="2000" height="1054" loading="lazy" decoding="async" />
@@ -178,9 +179,6 @@ const MCP = 'claude mcp add --scope user studio -- "/Applications/Life2Film Stud
     background: var(--color-surface-overlay); border: 1px solid var(--color-line); color: var(--color-fg-soft);
   }
 
-  pre {
-    background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: var(--radius-xl);
-    padding: 16px 18px; overflow-x: auto; margin: 12px 0 18px;
-  }
-  pre code { background: none; padding: 0; font-size: var(--text-sm); color: var(--color-accent); }
+  /* Commands are the kit's CodeRow / CodeBlock; this keeps the old breathing room around a row. */
+  :global(.code-row) { margin: 12px 0 18px; }
 </style>

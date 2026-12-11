@@ -1,6 +1,7 @@
 ---
 import { CHROME } from '../lib/tools-i18n';
 import type { Lang } from '../i18n';
+import CodeBlock from 'superduper-site-kit/astro/CodeBlock.astro';
 
 /**
  * The "take this with you" block.
@@ -42,13 +43,11 @@ const chrome = CHROME[lang];
   </div>
 
   <div class="panel" data-panel="code">
-    <button class="copy" type="button" data-copy="code">{chrome.copy}</button>
-    <pre><code set:text={code} /></pre>
+    <CodeBlock code={code} lang="js" copy={chrome.copy} kind="command" placement="agentblock" />
   </div>
 
   <div class="panel" data-panel="prompt" hidden>
-    <button class="copy" type="button" data-copy="prompt">{chrome.copy}</button>
-    <pre><code set:text={prompt} /></pre>
+    <CodeBlock code={prompt} title="prompt" copy={chrome.copy} kind="prompt" placement="agentblock" />
   </div>
 
   <p class="foot muted">
@@ -71,31 +70,14 @@ const chrome = CHROME[lang];
   .tab:hover { color: var(--color-fg); }
   .tab.on { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 45%, transparent); background: color-mix(in srgb, var(--color-accent) 5%, transparent); }
 
-  .panel { position: relative; }
-  .copy {
-    position: absolute; top: 10px; right: 10px; z-index: 1;
-    padding: 5px 14px; min-height: 44px; border-radius: var(--radius-lg); font: inherit; font-size: var(--text-xs); cursor: pointer;
-    color: var(--color-fg-muted); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
-  }
-  .copy:hover { color: var(--color-accent); border-color: var(--color-accent); }
-  .copy.done { color: var(--color-accent); }
-
-  pre {
-    margin: 0; padding: 16px; overflow-x: auto;
-    border-radius: var(--radius-xl); background: var(--color-surface-overlay); border: 1px solid var(--color-line);
-  }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: var(--text-xs); line-height: 1.65; color: var(--color-fg-soft); white-space: pre;
-  }
+  /* The panels are the kit's code frame (CodeBlock): no frame or copy button of their own. */
+  .panel :global(.code-block) { margin-block: 0; }
 
   .foot { margin-top: 14px; font-size: var(--text-xs); }
   .foot code { font-size: var(--text-xs); background: var(--color-surface-overlay); padding: 2px 5px; border-radius: var(--radius-sm); }
 </style>
 
 <script>
-  import { wireCopyButton } from 'superduper-tools/shell';
-
   for (const block of document.querySelectorAll<HTMLElement>('.agentblock')) {
     const tabs = block.querySelectorAll<HTMLButtonElement>('.tab');
     const panels = block.querySelectorAll<HTMLElement>('.panel');
@@ -105,11 +87,6 @@ const chrome = CHROME[lang];
         for (const other of tabs) other.classList.toggle('on', other === tab);
         for (const panel of panels) panel.hidden = panel.dataset.panel !== tab.dataset.panel;
       });
-    }
-
-    for (const button of block.querySelectorAll<HTMLButtonElement>('.copy')) {
-      const code = () => block.querySelector(`.panel[data-panel="${button.dataset.copy}"] code`);
-      wireCopyButton(button, () => code()?.textContent ?? '', { label: 'Copy', kind: button.dataset.copy === 'prompt' ? 'prompt' : 'command', placement: 'agentblock', select: code() });
     }
   }
 </script>

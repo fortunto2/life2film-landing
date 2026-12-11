@@ -1,5 +1,4 @@
 ---
-import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { GUIDES_UI, guidePath, localesOf, type Guide } from '../lib/guides';
 import { localePath, ui as chromeUi, type Lang } from '../i18n';
@@ -7,10 +6,11 @@ import { articleLd, personLd } from 'superduper-site-kit/seo';
 import RelatedElsewhere from 'superduper-site-kit/astro/RelatedElsewhere.astro';
 import ArticleTools from './ArticleTools.astro';
 import { articleOf } from '../lib/articles';
+import { md } from '../lib/md';
 
 interface Props { guide: Guide; lang: Lang; slug: string }
 const { guide, lang, slug } = Astro.props;
-const { Content } = await render(guide);
+const body = md.render(guide.body ?? '');
 const ui = GUIDES_UI[lang];
 const locales = await localesOf(slug);
 const listed = articleOf(`guides/${slug}`);
@@ -69,7 +69,7 @@ const schema = [
       </header>
       <ArticleTools slugs={listed.tools} lang={lang} placement={`guide-${slug}-tool`} />
       <article class="prose article-body">
-        <Content />
+        <Fragment set:html={body} />
         <RelatedElsewhere url={`https://life2film.com/guides/${slug}/`} site="https://life2film.com" lang={lang} />
       </article>
       </div>

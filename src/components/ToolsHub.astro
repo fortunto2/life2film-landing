@@ -1,4 +1,5 @@
 ---
+import CodeRow from 'superduper-site-kit/astro/CodeRow.astro';
 import Base from '../layouts/Base.astro';
 import { existsSync } from 'node:fs';
 import ToolShort from 'superduper-site-kit/astro/ToolShort.astro';
@@ -120,7 +121,7 @@ const jsonLd = {
 
         <h2>{words.engineTitle}</h2>
         <p>{words.engineBody}</p>
-        <pre class="install"><code>npm i life2film-engine</code></pre>
+        <CodeRow code="npm i life2film-engine" event="code_copied" placement="tools-hub-install" />
         <p>
           <Fragment set:html={words.licenceNote} />
         </p>
@@ -147,10 +148,6 @@ const jsonLd = {
     a.tool:hover { border-color: var(--color-accent); transform: translateY(-2px); }
     .tool h3 { margin-top: 4px; }
     .go { margin-top: auto; padding-top: 10px; font-size: var(--text-sm); color: var(--color-accent); }
-    .install {
-      margin: 14px 0; padding: 14px 16px; border-radius: var(--radius-xl);
-      background: var(--color-surface-overlay); border: 1px solid var(--color-line); overflow-x: auto;
-    }
-    .install code { font-family: ui-monospace, monospace; font-size: var(--text-sm); color: var(--color-accent); }
+    :global(.code-row) { margin: 14px 0; }
   </style>
 </Base>

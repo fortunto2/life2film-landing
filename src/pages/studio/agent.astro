@@ -1,4 +1,6 @@
 ---
+import CodeBlock from 'superduper-site-kit/astro/CodeBlock.astro';
+import CodeRow from 'superduper-site-kit/astro/CodeRow.astro';
 import Base from '../../layouts/Base.astro';
 const MCP = 'claude mcp add --scope user studio -- "/Applications/Life2Film Studio.app/Contents/MacOS/studio-cli" mcp';
 const INSTALL = 'curl -fsSL https://claude.ai/install.sh | bash';
@@ -46,7 +48,7 @@ const tools = [
           <a href="/studio/">download</a> (older builds have no door inside), and the agent. For Claude Code,
           from Anthropic's own installer:
         </p>
-        <pre><code>{INSTALL}</code></pre>
+        <CodeRow code={INSTALL} event="code_copied" placement="studio-agent-install" />
         <p>Then run <code>claude</code> once and sign in. Any other MCP host works too; see step 1.</p>
 
         <h2>1. Register the door</h2>
@@ -55,17 +57,17 @@ const tools = [
           and Claude Code starts it when a conversation needs it. <code>--scope user</code> makes it
           reachable from every folder; without it the door exists only in the folder you ran the command in.
         </p>
-        <pre><code>{MCP}</code></pre>
+        <CodeRow code={MCP} event="code_copied" placement="studio-agent-mcp" />
         <p>Check with <code>claude mcp list</code>: <code>studio</code> should say it is connected.</p>
         <p>With any other MCP host, the same program with the one argument <code>mcp</code>:</p>
-        <pre><code>{JSON_CFG}</code></pre>
+        <CodeBlock code={JSON_CFG} lang="json" title="mcp config" placement="studio-agent-json" />
 
         <h2>2. Add the skill</h2>
         <p>
           The skill tells the agent how to work here: the order to read a film in, how pieces are named,
           what to check before asking you. It ships inside the app:
         </p>
-        <pre><code>{SKILL}</code></pre>
+        <CodeBlock code={SKILL} lang="bash" kind="command" placement="studio-agent-skill" />
         <p>
           Or read it here: <a href="/studio/skill/SKILL.md">SKILL.md</a>. The server also hands every agent
           its instructions on connect, plus three guides as MCP resources
@@ -126,11 +128,8 @@ const tools = [
   .hero { padding-top: 56px; }
   h1 { font-size: clamp(34px, 5vw, 48px); margin: 10px 0 18px; }
   .lede { font-size: var(--text-lg); color: var(--color-fg-soft); max-width: 66ch; }
-  pre {
-    background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: var(--radius-xl);
-    padding: 16px 18px; overflow-x: auto; margin: 12px 0 18px;
-  }
-  pre code { background: none; padding: 0; font-size: var(--text-xs); color: var(--color-accent); }
+  /* Commands are the kit's CodeRow / CodeBlock; this keeps the old breathing room around a row. */
+  :global(.code-row) { margin: 12px 0 18px; }
   .tools { display: grid; gap: 8px; margin: 14px 0 8px; }
   .row { display: grid; grid-template-columns: minmax(150px, 190px) 1fr; gap: 14px; align-items: baseline;
          padding: 10px 14px; background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: var(--radius-xl); }
