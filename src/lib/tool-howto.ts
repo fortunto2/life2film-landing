@@ -67,12 +67,12 @@ export const HOWTO: Record<string, HowTo> = {
   'boomerang-video': {
     heading: "How to make a boomerang from a video",
     steps: [
-      "Choose a clip with movement in it: a jump, a toast, hair in the wind, a wave hitting rocks. Only the first 6 seconds are used.",
+      "Choose a clip with movement in it: a jump, a toast, hair in the wind, a wave hitting rocks. Set where the moment starts; the 6 seconds from there are used.",
       "Set the loops (1 to 5) and the speed: 1x, 1.5x or 2x. 1.5x is the default and looks like most boomerangs people know.",
       "Press Make a boomerang and save the MP4. It plays forward, then backward, with no pause at the turn.",
     ],
     sections: [
-      { h: "Turning a video you already have into a boomerang", p: "Instagram's Boomerang only works when you shoot inside the app. A video already on your phone or computer has to go through something like this page. If the good moment is in the middle of the clip, <a href=\"/tools/video-trimmer/\">trim it out first</a> so it starts within the first 6 seconds. Short movement works best: one or two seconds of motion played forward and back reads as a boomerang, six seconds reads as a rewind." },
+      { h: "Turning a video you already have into a boomerang", p: "Instagram's Boomerang only works when you shoot inside the app. A video already on your phone or computer has to go through something like this page. If the good moment is in the middle of the clip, set the start field to it; for a moment longer than 6 seconds, <a href=\"/tools/video-trimmer/\">trim it out first</a>. Short movement works best: one or two seconds of motion played forward and back reads as a boomerang, six seconds reads as a rewind." },
       { h: "Similar effects", p: "<a href=\"/tools/reverse-video/\">Reverse Video</a> plays the clip backward once. <a href=\"/tools/loop-video/\">Loop Video</a> repeats it forward without the turn. <a href=\"/tools/video-to-gif/\">Video to GIF</a> fits a chat or a web page better than Stories. A boomerang is silent; to put a song under it, <a href=\"/tools/add-music-to-video/\">add music</a> afterwards." },
     ],
   },
@@ -86,6 +86,18 @@ export const HOWTO: Record<string, HowTo> = {
     sections: [
       { h: "A border, or bars around the video?", p: "A border keeps the video's size and puts a frame inside it. If what you need is to fit a horizontal video into a vertical 9:16 post, that is a different job: <a href=\"/tools/resize-video/\">resize the video</a> to the new shape, or <a href=\"/tools/blur-background-video/\">fill the bars with a blurred copy</a> of the picture." },
       { h: "Finishing the look", p: "A thin white border makes a video read like a print, which is why it is common on feed posts. Add <a href=\"/tools/add-text-to-video/\">a caption or title</a>, <a href=\"/tools/add-logo-to-video/\">your logo</a>, or <a href=\"/tools/fade-video/\">a fade at both ends</a> after the border." },
+    ],
+  },
+  'video-speed': {
+    heading: "How to speed up or slow down a video",
+    steps: [
+      "Choose the video. MP4, MOV and WebM open in any recent browser; the file is read by your browser, not uploaded.",
+      "Pick the speed: 1.25x to 8x to speed it up, 0.75x to 0.25x for slow motion.",
+      "Keep the sound (it plays faster or slower with the picture, its pitch moving like a tape) or drop it, then save the MP4.",
+    ],
+    sections: [
+      { h: "Speed-up or a real timelapse?", p: "8x turns a minute into 7.5 seconds, which is right for a walk, a cooking clip or a drive. A sunset, clouds, a city at night or the stars need hours squeezed into seconds, and a phone video of that is huge and grainy in the dark. A timelapse app shoots one photo every few seconds instead: <a href=\"https://analytics.superduperai.co/go/starlapse/xp-l2f-video-speed\" data-sda-placement=\"xp-l2f-video-speed\">Starlapse</a> is our free iPhone app for that, and it makes star trails too." },
+      { h: "After changing the speed", p: "A sped-up clip with its sound dropped is a good base for music: <a href=\"/tools/add-music-to-video/\">add a song</a> under it. To play the moment forward and back, <a href=\"/tools/boomerang-video/\">make a boomerang</a>; to play it backward once, <a href=\"/tools/reverse-video/\">reverse it</a>." },
     ],
   },
 };
