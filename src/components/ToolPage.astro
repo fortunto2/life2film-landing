@@ -296,6 +296,31 @@ const jsonLd = {
           addEventListener('tool:shown', () => { const n = document.getElementById('appAfter'); if (n) n.hidden = false; });
           addEventListener('tool:saved', () => { const n = document.getElementById('appAfter'); if (n) { n.hidden = false; n.dataset.saved = '1'; } });
         </script>
+        <script is:inline>
+          (() => {
+            // `tool_ready`: the chosen file opened and the Run button is on screen. A pick followed by
+            // silence was 237 of 485 lost (visitor, tool) pairs in 14 days (run-loop#36, 2026-12-11), and
+            // without this event "opened, then left before Run" and "the open hung" look the same.
+            // `wait_ms` is the time from the pick to the button; a button that is always shown sends ~0.
+            const run = document.querySelector('[data-sda-event="tool_run"]');
+            if (!run) return;
+            const shown = () => (run.checkVisibility ? run.checkVisibility() : run.offsetParent !== null);
+            let poll = 0;
+            addEventListener('tool:started', (e) => {
+              if (e.detail !== 'file_chosen') return;
+              clearInterval(poll);
+              const t0 = Date.now();
+              poll = setInterval(() => {
+                const wait = Date.now() - t0;
+                if (wait > 120000) return clearInterval(poll);
+                if (!shown()) return;
+                clearInterval(poll);
+                try { if (window.sda) window.sda('tool_ready', { placement: 'controls' }, { wait_ms: wait }); } catch { /* analytics never breaks a tool */ }
+              }, 250);
+            });
+            addEventListener('tool:failed', () => clearInterval(poll));
+          })();
+        </script>
 
         <p class="privacy-note muted">
 {chrome.privacyNote}
