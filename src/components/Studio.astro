@@ -1,5 +1,6 @@
 ---
 import CodeRow from 'superduper-site-kit/astro/CodeRow.astro';
+import YouTubeFilm from './YouTubeFilm.astro';
 import { useStudio } from '../studio-i18n';
 import type { Lang } from '../i18n';
 import { releaseDay, studioRelease } from '../lib/studio-release';
@@ -11,6 +12,8 @@ const release = await studioRelease();
 const DMG = 'https://github.com/fortunto2/life2film-landing/releases/latest/download/Life2FilmStudio.dmg';
 const RELEASES = 'https://github.com/fortunto2/life2film-landing/releases';
 // The iPhone app; `ct` names this page in App Analytics' downloads by campaign.
+// The promo on the Life2Film channel (life2film-10k#35).
+const PROMO = 'nBeK4TDLtns';
 const PHONE = 'https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-studio&mt=8';
 
 const steps = [
@@ -47,8 +50,8 @@ const MCP = 'claude mcp add --scope user studio -- "/Applications/Life2Film Stud
       </p>
 
       <figure class="shot">
-        <img src="/img/studio.jpg" alt={s('shotCaption')} width="2000" height="1054" loading="lazy" decoding="async" />
-        <figcaption>{s('shotCaption')}</figcaption>
+        <YouTubeFilm video={PROMO} poster="/img/studio-promo.jpg" label={s('filmPlay')} width={1600} height={900} />
+        <figcaption>{s('filmCaption')}</figcaption>
       </figure>
     </div>
   </section>
