@@ -48,8 +48,8 @@ importers:
         specifier: git+file:///Users/rustam/startups/shared/superduper-site-kit
         version: git+file:///Users/rustam/startups/shared/superduper-site-kit#04268c4389927abcaaf6cba68650b77af82f7e65(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
       superduper-tools:
-        specifier: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534
-        version: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
+        specifier: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534d0e157223de338c8e7855447eb90f9e5d
+        version: git+file:///Users/rustam/startups/shared/superduper-tools#c62f534d0e157223de338c8e7855447eb90f9e5d(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0))
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -2262,8 +2262,8 @@ packages:
       astro:
         optional: true
 
-  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534:
-    resolution: {commit: c62f534, repo: file:///Users/rustam/startups/shared/superduper-tools, type: git}
+  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534d0e157223de338c8e7855447eb90f9e5d:
+    resolution: {commit: c62f534d0e157223de338c8e7855447eb90f9e5d, repo: file:///Users/rustam/startups/shared/superduper-tools, type: git}
     version: 0.1.1
     peerDependencies:
       astro: '>=5.0.0'
@@ -5101,7 +5101,7 @@ snapshots:
     optionalDependencies:
       astro: 6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)
 
-  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
+  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#c62f534d0e157223de338c8e7855447eb90f9e5d(astro@6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)):
     optionalDependencies:
       astro: 6.4.8(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.62.3)(yaml@2.9.0)
 
