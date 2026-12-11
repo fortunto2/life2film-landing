@@ -37,7 +37,9 @@ jobs:
         env:
           SDK_READ_TOKEN: ${{ secrets.SDK_READ_TOKEN }}
 
-      - run: pnpm install --frozen-lockfile
+      # The kit builds itself on install in a temp dir inside pnpm's store; the default store sits under
+      # node_modules/.bin on the runner, where TypeScript skips the sources and the d.ts build fails.
+      - run: pnpm install --frozen-lockfile --store-dir "$RUNNER_TEMP/pnpm-store"
       - run: pnpm vitest run
       - run: pnpm build
         env:
