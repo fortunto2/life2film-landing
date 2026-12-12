@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { explainFailure, FORMAT_REFUSED_MESSAGE } from './failure-text';
+import { explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE } from './failure-text';
 import { FILE_LOST_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
@@ -10,6 +10,11 @@ describe('explainFailure', () => {
   test('a file that went away and a format browsers cannot open get a sentence', () => {
     expect(explainFailure(lost)).toBe(FILE_LOST_MESSAGE);
     expect(explainFailure(err('UnsupportedInputFormatError', 'Input has an unsupported or unrecognizable format.'))).toBe(FORMAT_REFUSED_MESSAGE);
+  });
+  test('a long file the browser has no memory for gets a sentence', () => {
+    expect(explainFailure(err('NotSupportedError', "Failed to construct 'AudioBuffer': createBuffer(2, 44441600, 48000) failed."))).toBe(OUT_OF_MEMORY_MESSAGE);
+    expect(explainFailure(err('RangeError', 'Array buffer allocation failed'))).toBe(OUT_OF_MEMORY_MESSAGE);
+    expect(explainFailure(err('RangeError', 'Invalid array length'))).toBeNull();
   });
   test('errors that already speak are left alone', () => {
     expect(explainFailure(new Error('The timeline is empty.'))).toBeNull();
