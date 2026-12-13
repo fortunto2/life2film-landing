@@ -859,11 +859,12 @@ export const ru: ToolTranslations = {
 
   'bpm-detector': {
     searchPhrase: 'Определить BPM онлайн',
-    // 20 Nov 2026: «определить бпм» + «узнать бпм» = 2,756 impressions in 28 days at position 6–7 and
-    // ~1% CTR. People type БПМ in Cyrillic; the title said only BPM. Read the CTR again from 4 Dec.
-    title: 'Определить БПМ песни онлайн: узнать BPM трека бесплатно',
+    // 13 Dec 2026 (analytics-loop h036): back to the pre-20-Nov title. With «БПМ» in the title (20 Nov) the
+    // page fell from 52-67 clicks/week at CTR ~2.5%, position 6.5 to 3-9 clicks, CTR ~0.5%, position 8-9,
+    // while the whole site tripled. Read clicks of this page again from 27 Dec.
+    title: 'Определить BPM онлайн: узнать темп песни за секунды',
     description:
-      'Узнать БПМ (BPM) песни онлайн за секунды: темп трека и время каждой доли. Бесплатно, без загрузки файла и регистрации, прямо в браузере.',
+      'Определить BPM (бпм) трека онлайн за секунды: темп песни и время каждой доли. Файл не покидает устройство, без загрузки и регистрации.',
     heading: 'Определить',
     accent: 'BPM песни',
     lede: 'Бросьте трек. Получите темп и точное время каждой доли — посчитано на вашей машине, без загрузки куда-либо.',
