@@ -549,4 +549,26 @@ export const ptText: ToolTranslations = {
       },
     ],
   },
+  'auto-montage': {
+    searchPhrase: 'Editar vídeo no ritmo da música automaticamente online',
+    title: 'Editar vídeo no ritmo da música online grátis: clipes + música, sem upload',
+    description:
+      'Editor de vídeo automático online e grátis: solte até 10 clipes e uma música, e os melhores momentos são cortados nas batidas. O mesmo motor do app Life2Film, no seu navegador; nada é enviado.',
+    heading: 'Montagem automática',
+    accent: 'no ritmo',
+    lede: 'Seus clipes e uma música. O motor assiste a cada clipe, encontra as batidas e coloca os melhores momentos nelas.',
+    blurb: 'Clipes e uma música na entrada, os melhores momentos no ritmo na saída. O motor do Life2Film no navegador.',
+    featureList: [
+      'Até 10 clipes e uma música, 15 s, 30 s ou 1 min',
+      'Cada clipe avaliado quadro a quadro: nitidez, exposição, cor, composição',
+      'Os cortes caem nas batidas que o motor encontra na música',
+      '9:16 ou 16:9 conforme seus clipes; sem upload e sem marca d’água',
+    ],
+    faq: [
+      { q: 'Como ele escolhe os momentos?', a: 'Avalia cada clipe (nitidez, exposição, cor, composição, ruído), fica com os melhores trechos e os coloca nas batidas da sua música, do mesmo jeito que o app Life2Film no iPhone.' },
+      { q: 'Meu vídeo é enviado?', a: 'Não. O motor é WebAssembly e roda nesta aba; os clipes e a música não saem do seu dispositivo.' },
+      { q: 'Qual a diferença para adicionar música a um vídeo?', a: 'Adicionar música coloca uma faixa sob um vídeo já editado. Aqui a edição é feita sozinha: o motor escolhe quais momentos ficam e onde cada um começa, para que os cortes sigam a música.' },
+      { q: 'Dá para fazer mais longo ou em 4K?', a: 'No navegador, até um minuto em 720p. O app Life2Film para iPhone e Mac faz filmes completos em 4K, com títulos e fotos.' },
+    ],
+  },
 };

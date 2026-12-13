@@ -549,4 +549,26 @@ export const trText: ToolTranslations = {
       },
     ],
   },
+  'auto-montage': {
+    searchPhrase: 'Müziğin ritmine göre otomatik video montajı online',
+    title: 'Müziğe göre otomatik video montajı online ücretsiz: klipler + şarkı, yükleme yok',
+    description:
+      'Ücretsiz online otomatik video editörü: 10 klibe kadar ve bir şarkı bırakın, en iyi anlar müziğin vuruşlarına göre kesilsin. Life2Film uygulamasıyla aynı motor, tarayıcınızda çalışır; hiçbir şey yüklenmez.',
+    heading: 'Otomatik montaj',
+    accent: 'ritme göre',
+    lede: 'Klipleriniz ve bir şarkı. Motor her klibi izler, vuruşları bulur ve en iyi anları onların üzerine yerleştirir.',
+    blurb: 'Girişte klipler ve şarkı, çıkışta ritme göre kesilmiş en iyi anlar. Life2Film motoru tarayıcınızda.',
+    featureList: [
+      '10 klibe kadar ve bir şarkı; 15 sn, 30 sn veya 1 dk',
+      'Her klip kare kare puanlanır: netlik, pozlama, renk, kompozisyon',
+      'Kesmeler, motorun şarkıda bulduğu vuruşlara düşer',
+      'Kliplerinize göre 9:16 veya 16:9; yükleme yok, filigran yok',
+    ],
+    faq: [
+      { q: 'Anları nasıl seçiyor?', a: 'Her klibi puanlar (netlik, pozlama, renk, kompozisyon, gürültü), en iyi bölümleri tutar ve şarkınızın vuruşlarına yerleştirir; iPhone’daki Life2Film uygulaması da aynısını yapar.' },
+      { q: 'Videom bir yere yükleniyor mu?', a: 'Hayır. Motor bu sekmede çalışan WebAssembly’dir; klipler ve şarkı cihazınızdan çıkmaz.' },
+      { q: 'Videoya müzik eklemekten farkı ne?', a: 'Müzik eklemek, zaten kurgulanmış bir videonun altına parça koyar. Burada kurgu kendiliğinden yapılır: motor hangi anların kalacağını ve her birinin nerede başlayacağını seçer, kesmeler müziği takip eder.' },
+      { q: 'Daha uzun ya da 4K olabilir mi?', a: 'Tarayıcıda 720p’de bir dakikaya kadar. iPhone ve Mac için Life2Film uygulaması 4K, başlıklı ve fotoğraflı tam filmler yapar.' },
+    ],
+  },
 };
