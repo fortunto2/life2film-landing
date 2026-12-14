@@ -122,7 +122,12 @@ rules in `docs/tool-films-factory.md`.
 - `POST /api/phone-link` (functions/api/phone-link.js, lib `phone-link.ts`): one email through
   Mailroom with `life2film.com/go/mail-<tool>`; limits 1/address/day, 3/network/day, 300/site/day;
   over a limit it answers as if sent. Secrets on Pages: `MAILROOM_KEY` (sending key, news.life2film.com),
-  `LINK_SALT`. Every mail this site sends carries Mailroom tag `source=life2film`.
+  `LINK_SALT`, `TURNSTILE_SECRET`.
+- Every form that makes us send mail (`/api/waitlist`, `/api/phone-link`) sends a Turnstile token
+  (`turnstile-client.ts`) that the Function verifies before storing or mailing (`turnstile.ts`: fails
+  closed, our hostname + the form's action); the waitlist also takes 3 posts per network an hour. These
+  Functions post to Mailroom with an API key that skips Mailroom's own captcha: never add a mail-sending
+  form without both (the waitlist was bombed 13-14 Dec 2026). Every mail this site sends carries Mailroom tag `source=life2film`.
 
 ## A second session in this repo
 
