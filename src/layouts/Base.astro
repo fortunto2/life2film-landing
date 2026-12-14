@@ -1,4 +1,5 @@
 ---
+import { feedLangs } from '../lib/feeds';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
 import fontLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -56,6 +57,7 @@ const cardOf = localePath(lang === 'ar' ? 'en' : lang, basePath);
 const image = Astro.props.image ?? `/og${cardOf === '/' ? '/home' : cardOf.replace(/\/$/, '')}.jpg`;
 
 const SITE = 'https://life2film.com';
+const feed = (await feedLangs()).includes(lang) ? localePath(lang, '/rss.xml').replace(/\/$/, '') : null;
 
 const alternates = locales ?? (Object.keys(languages) as Lang[]);
 const t = useTranslations(lang);
@@ -179,6 +181,7 @@ const jsonLd = {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={`${SITE}${image}`} />
   <link rel="canonical" href={`${SITE}${localePath(lang, basePath)}`} />
+  {feed && <link rel="alternate" type="application/rss+xml" title="Life2Film" href={feed} />}
   {alternates.length > 1 && (
     <>
       {alternates.map((code) => (
