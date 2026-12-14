@@ -7,7 +7,7 @@
 //
 // The `website` field is a honeypot: a bot that fills it gets a 204 and nothing stored.
 // Parsing lives in src/lib/waitlist.ts (tested there).
-import { parseSignup, mailroomSource, deliverable } from '../../src/lib/waitlist';
+import { parseSignup, mailroomSource, mayConfirm, confirmationHourKey } from '../../src/lib/waitlist';
 
 // reason -> Mailroom sign-up form (mailroom.life2film.com, Contacts > Sign-up forms), posted
 // through the API with a sending key kept to news.life2film.com (secret MAILROOM_KEY, Mailroom >
@@ -61,9 +61,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // A copy goes to Mailroom's sign-up form for that platform: it sends the double opt-in, and
   // the confirmed address lands in the "Waitlist <platform>" segment, ready for the launch email.
   // Best effort: the KV row above is the record, a Mailroom outage must not lose the sign-up.
+  // Once per address and list, and at most CONFIRMATIONS_PER_HOUR an hour: this door skips
+  // Mailroom's own captcha and IP limit, so without a cap a bot makes us mail strangers (13-14 Dec
+  // 2026). Over the cap the row above is still kept; only the email waits for a quieter hour.
   const form = MAILROOM_FORMS[reason];
-  // A test address (example.com and the other reserved domains) is stored but gets no confirmation.
-  if (form && deliverable(email) && env.MAILROOM_KEY) {
+  const hourKey = confirmationHourKey(new Date());
+  const sentThisHour = Number(await env.WAITLIST.get(hourKey)) || 0;
+  if (form && env.MAILROOM_KEY && mayConfirm(email, reason, prior, sentThisHour)) {
+    await env.WAITLIST.put(hourKey, String(sentThisHour + 1), { expirationTtl: 7200 });
     const copy = fetch(`https://mailroom.life2film.com/api/signup-forms/${form}/signups`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${env.MAILROOM_KEY}` },

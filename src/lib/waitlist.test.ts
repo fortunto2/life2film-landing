@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { deliverable, deviceOf, mailroomSource, parseSignup } from './waitlist';
+import {
+  CONFIRMATIONS_PER_HOUR,
+  confirmationHourKey,
+  deliverable,
+  deviceOf,
+  mailroomSource,
+  mayConfirm,
+  parseSignup,
+} from './waitlist';
 
 const ok = (data: Record<string, unknown>) => {
   const r = parseSignup(data);
@@ -61,5 +69,22 @@ describe('deviceOf', () => {
     expect(deviceOf(DROID, 5)).toBe('android');
     expect(deviceOf(IPHONE, 5)).toBe('ios');
     expect(deviceOf('Mozilla/5.0 (X11; Linux x86_64)', 0)).toBe('linux');
+  });
+});
+
+describe('mayConfirm', () => {
+  it('emails a new address once per list', () => {
+    expect(mayConfirm('a@gmail.com', 'android', null, 0)).toBe(true);
+    expect(mayConfirm('a@gmail.com', 'android', { reason: 'android' }, 0)).toBe(false);
+    expect(mayConfirm('a@gmail.com', 'studio', { reason: 'android' }, 0)).toBe(true);
+  });
+  it('stops at the hourly cap and for undeliverable addresses', () => {
+    expect(mayConfirm('a@gmail.com', 'android', null, CONFIRMATIONS_PER_HOUR - 1)).toBe(true);
+    expect(mayConfirm('a@gmail.com', 'android', null, CONFIRMATIONS_PER_HOUR)).toBe(false);
+    expect(mayConfirm('a@example.com', 'android', null, 0)).toBe(false);
+  });
+  it('counts per UTC hour', () => {
+    expect(confirmationHourKey(new Date('2026-12-14T19:59:59Z'))).toBe('confirm:2026-12-14T19');
+    expect(confirmationHourKey(new Date('2026-12-14T20:00:00Z'))).toBe('confirm:2026-12-14T20');
   });
 });
