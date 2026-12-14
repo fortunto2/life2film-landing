@@ -124,8 +124,10 @@ rules in `docs/tool-films-factory.md`.
   over a limit it answers as if sent. Secrets on Pages: `MAILROOM_KEY` (sending key, news.life2film.com),
   `LINK_SALT`, `TURNSTILE_SECRET`.
 - Every form that makes us send mail (`/api/waitlist`, `/api/phone-link`) sends a Turnstile token
-  (`turnstile-client.ts`) that the Function verifies before storing or mailing (`turnstile.ts`: fails
-  closed, our hostname + the form's action); the waitlist also takes 3 posts per network an hour. These
+  (`superduper-site-kit/turnstile-client`) that the Function verifies before storing or mailing
+  (`superduper-site-kit/turnstile`: fails closed, our hostnames from `src/lib/turnstile.ts` + the form's
+  action); the waitlist also takes 3 posts per network an hour. `site-mail-gate` in build and deploy
+  refuses a mail-sending file under functions/ or src/lib without `verifyTurnstile`. These
   Functions post to Mailroom with an API key that skips Mailroom's own captcha: never add a mail-sending
   form without both (the waitlist was bombed 13-14 Dec 2026). Every mail this site sends carries Mailroom tag `source=life2film`.
 

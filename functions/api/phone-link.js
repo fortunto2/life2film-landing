@@ -10,9 +10,10 @@
 // The limits keep the form from mailing strangers: an address gets one letter a day, a network
 // three, the site 300. Over a limit the visitor is told it was sent: the honeypot rule, a script
 // learns nothing from the answer. Before the limits: a Turnstile token verified with Cloudflare
-// (src/lib/turnstile.ts); without one the answer is 400 and nothing is sent.
+// (superduper-site-kit/turnstile); without one the answer is 400 and nothing is sent.
 import { LIMITS, ctFor, letterFor, parseLinkRequest } from '../../src/lib/phone-link';
-import { sha256, tokenOf, verifyTurnstile } from '../../src/lib/turnstile';
+import { sha256, tokenOf, verifyTurnstile } from 'superduper-site-kit/turnstile';
+import { TURNSTILE_HOSTS } from '../../src/lib/turnstile';
 
 const done = (wantsJson, request) =>
   wantsJson
@@ -33,7 +34,9 @@ export async function onRequestPost({ request, env }) {
   if (!env.WAITLIST || !env.MAILROOM_KEY || !env.LINK_SALT) return new Response('not configured', { status: 503 });
   const { email, tool, lang } = parsed.request;
   const ip = request.headers.get('cf-connecting-ip') || '';
-  const check = await verifyTurnstile(env.TURNSTILE_SECRET, tokenOf(data), ip, 'phone-link');
+  const check = await verifyTurnstile({
+    secret: env.TURNSTILE_SECRET, token: tokenOf(data), ip, action: 'phone-link', hosts: TURNSTILE_HOSTS,
+  });
   if (!check.ok) {
     console.warn(`phone-link: turnstile refused (${check.why})`);
     return wantsJson

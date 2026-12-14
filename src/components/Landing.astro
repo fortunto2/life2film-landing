@@ -219,7 +219,7 @@ const feats = [
 </main>
 
 <script>
-  import { turnstileFor } from '../lib/turnstile-client';
+  import { turnstileFor } from 'superduper-site-kit/turnstile-client';
 
   // The shared analytics snippet counts clicks on [data-sda-event] and offers no JS call,
   // so a non-click event is reported by clicking an empty marker element once.
@@ -228,7 +228,7 @@ const feats = [
 
   const form = document.querySelector<HTMLFormElement>('.waitform');
   if (form) {
-    const captcha = turnstileFor(form, 'waitlist');
+    const captcha = turnstileFor(form, { action: 'waitlist' });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = form.querySelector<HTMLElement>('.waitmsg');

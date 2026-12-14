@@ -1,75 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PER_NETWORK_HOUR, networkHourKey, tokenOf, verdict, verifyTurnstile } from './turnstile';
-// Pages Functions in plain JS, tested through their handlers.
+import { PER_NETWORK_HOUR } from './turnstile';
+// Pages Functions in plain JS, tested through their handlers. The checks themselves are tested in
+// superduper-site-kit (src/turnstile.test.ts); here: that both Functions refuse before they act.
 import { onRequestPost as waitlistPost } from '../../functions/api/waitlist.js';
 import { onRequestPost as phoneLinkPost } from '../../functions/api/phone-link.js';
 
 const noop = () => {};
 const good = { success: true, hostname: 'life2film.com', action: 'waitlist' };
-
-describe('tokenOf', () => {
-  it('reads our field or Turnstile own, refuses empty and oversized', () => {
-    expect(tokenOf({ turnstile: 'abc' })).toBe('abc');
-    expect(tokenOf({ 'cf-turnstile-response': 'xyz' })).toBe('xyz');
-    expect(tokenOf({})).toBe('');
-    expect(tokenOf({ turnstile: 42 })).toBe('');
-    expect(tokenOf({ turnstile: 'a'.repeat(2049) })).toBe('');
-  });
-});
-
-describe('verdict', () => {
-  it('passes our hostnames with the right action', () => {
-    expect(verdict(good, 'waitlist').ok).toBe(true);
-    expect(verdict({ ...good, hostname: 'www.life2film.com' }, 'waitlist').ok).toBe(true);
-    expect(verdict({ ...good, hostname: 'abc123.life2film-site.pages.dev' }, 'waitlist').ok).toBe(true);
-  });
-  it('refuses a token solved on the other site sharing the widget, or for the other form', () => {
-    expect(verdict({ ...good, hostname: 'superduperai.co' }, 'waitlist')).toMatchObject({ ok: false });
-    expect(verdict({ ...good, hostname: 'evil-life2film.com' }, 'waitlist')).toMatchObject({ ok: false });
-    expect(verdict(good, 'phone-link')).toMatchObject({ ok: false, why: 'action waitlist' });
-  });
-  it('refuses a failure and says why', () => {
-    expect(verdict({ success: false, 'error-codes': ['timeout-or-duplicate'] }, 'waitlist')).toEqual({
-      ok: false, why: 'timeout-or-duplicate',
-    });
-  });
-});
-
-describe('verifyTurnstile', () => {
-  const answer = (body: unknown) => vi.fn(async () => new Response(JSON.stringify(body)));
-
-  it('fails closed without a secret or a token, never calling Cloudflare', async () => {
-    const f = answer(good);
-    expect((await verifyTurnstile(undefined, 't', '1.2.3.4', 'waitlist', f)).ok).toBe(false);
-    expect((await verifyTurnstile('s', '', '1.2.3.4', 'waitlist', f)).ok).toBe(false);
-    expect(f).not.toHaveBeenCalled();
-  });
-  it('sends secret, token and ip to siteverify and reads the answer', async () => {
-    const f = answer(good);
-    expect((await verifyTurnstile('s3cret', 'tok', '1.2.3.4', 'waitlist', f)).ok).toBe(true);
-    const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify');
-    const body = init.body as FormData;
-    expect([body.get('secret'), body.get('response'), body.get('remoteip')]).toEqual(['s3cret', 'tok', '1.2.3.4']);
-  });
-  it('fails closed when Cloudflare is unreachable', async () => {
-    const f = vi.fn(async () => { throw new Error('down'); });
-    expect((await verifyTurnstile('s', 't', '', 'waitlist', f)).ok).toBe(false);
-  });
-});
-
-describe('networkHourKey', () => {
-  const at = new Date('2026-12-14T19:30:00Z');
-  it('keeps no IP and changes with the hour, the day and the salt', async () => {
-    const k = await networkHourKey('wl', 'salt', '203.0.113.7', at);
-    expect(k).toMatch(/^wlnet:[0-9a-f]{64}:19$/);
-    expect(k).not.toContain('203.0.113.7');
-    expect(await networkHourKey('wl', 'salt', '203.0.113.7', new Date('2026-12-14T19:59:00Z'))).toBe(k);
-    expect(await networkHourKey('wl', 'salt', '203.0.113.7', new Date('2026-12-14T20:00:00Z'))).not.toBe(k);
-    expect(await networkHourKey('wl', 'salt', '203.0.113.7', new Date('2026-12-15T19:30:00Z'))).not.toBe(k);
-    expect(await networkHourKey('wl', 'other', '203.0.113.7', at)).not.toBe(k);
-  });
-});
 
 /** The Functions, end to end with a KV in memory and fetch stubbed: what a bot can make us do. */
 describe('the mail-sending Functions', () => {

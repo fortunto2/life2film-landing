@@ -10,9 +10,10 @@
 // one = 400) and at most PER_NETWORK_HOUR posts per network an hour (429), counted under a salted
 // daily hash of the IP (LINK_SALT), never the IP. A post without JavaScript has no token: it is sent
 // back to the form at #waitlist-retry, where CSS shows the "try again" line.
-// Parsing lives in src/lib/waitlist.ts, the checks in src/lib/turnstile.ts (both tested there).
+// Parsing lives in src/lib/waitlist.ts; the checks are superduper-site-kit/turnstile (tested there).
 import { parseSignup, mailroomSource, mayConfirm, confirmationHourKey } from '../../src/lib/waitlist';
-import { PER_NETWORK_HOUR, networkHourKey, sha256, tokenOf, verifyTurnstile } from '../../src/lib/turnstile';
+import { networkHourKey, sha256, tokenOf, verifyTurnstile } from 'superduper-site-kit/turnstile';
+import { PER_NETWORK_HOUR, TURNSTILE_HOSTS } from '../../src/lib/turnstile';
 
 // reason -> Mailroom sign-up form (mailroom.life2film.com, Contacts > Sign-up forms), posted
 // through the API with a sending key kept to news.life2film.com (secret MAILROOM_KEY, Mailroom >
@@ -40,7 +41,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.WAITLIST || !env.LINK_SALT) return new Response('waitlist not configured', { status: 503 });
 
   const ip = request.headers.get('cf-connecting-ip') || '';
-  const check = await verifyTurnstile(env.TURNSTILE_SECRET, tokenOf(data), ip, 'waitlist');
+  const check = await verifyTurnstile({
+    secret: env.TURNSTILE_SECRET, token: tokenOf(data), ip, action: 'waitlist', hosts: TURNSTILE_HOSTS,
+  });
   if (!check.ok) {
     console.warn(`waitlist: turnstile refused (${check.why})`);
     return refuse(400, 'captcha');
