@@ -26,7 +26,8 @@ function loadTurnstile(): Promise<void> {
 export function turnstileFor(form: HTMLFormElement, action: TurnstileAction) {
   let widget: string | null = null;
   let pending: ((t: string) => void) | null = null;
-  const settle = (t: string) => { pending?.(t); pending = null; };
+  let timer = 0;
+  const settle = (t: string) => { clearTimeout(timer); pending?.(t); pending = null; };
 
   const prepare = async () => {
     if (widget !== null) return;
@@ -39,6 +40,9 @@ export function turnstileFor(form: HTMLFormElement, action: TurnstileAction) {
       callback: (t: string) => settle(t),
       'error-callback': () => settle(''),
       'expired-callback': () => settle(''),
+      // A visible checkbox waits for the person, however long they take: the 30 s limit is for a
+      // challenge that never answers, not for a human reading the box (it cut people off before).
+      'before-interactive-callback': () => clearTimeout(timer),
     });
   };
   form.addEventListener('focusin', () => { prepare().catch(() => {}); }, { once: true });
@@ -53,7 +57,7 @@ export function turnstileFor(form: HTMLFormElement, action: TurnstileAction) {
       return new Promise((resolve) => {
         pending = resolve;
         w.turnstile!.execute(widget!);
-        setTimeout(() => { if (pending === resolve) settle(''); }, 30000);
+        timer = window.setTimeout(() => { if (pending === resolve) settle(''); }, 30000);
       });
     },
     reset() {
