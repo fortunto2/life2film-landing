@@ -57,8 +57,11 @@ export function deliverable(email: string): boolean {
  * Confirmation emails a form may send in one UTC hour. The waitlist was bombed on 13-14 Dec 2026
  * (59 confirmations to strangers in a night, none confirmed): an honest list gets a few a day, so
  * five an hour never stops a person and caps what a bot can make us send.
+ * Zero = paused (Rustam, 2026-12-14): the bot kept hitting the cap every hour (5/h, ~57 mails to
+ * strangers by 20:00 UTC), so no confirmation goes out until the form has Turnstile. Sign-ups are
+ * still stored in KV and can be confirmed later.
  */
-export const CONFIRMATIONS_PER_HOUR = 5;
+export const CONFIRMATIONS_PER_HOUR = 0;
 
 /** The KV counter of confirmation emails for the UTC hour of `now`. */
 export function confirmationHourKey(now: Date): string {
@@ -74,10 +77,11 @@ export function mayConfirm(
   reason: Reason,
   prior: { reason?: string } | null,
   sentThisHour: number,
+  cap = CONFIRMATIONS_PER_HOUR,
 ): boolean {
   if (prior && prior.reason === reason) return false;
   if (!deliverable(email)) return false;
-  return sentThisHour < CONFIRMATIONS_PER_HOUR;
+  return sentThisHour < cap;
 }
 
 /** Which device a user agent is, for the after-save card. Mirrors the inline script in ToolPage.astro. */

@@ -74,13 +74,17 @@ describe('deviceOf', () => {
 
 describe('mayConfirm', () => {
   it('emails a new address once per list', () => {
-    expect(mayConfirm('a@gmail.com', 'android', null, 0)).toBe(true);
-    expect(mayConfirm('a@gmail.com', 'android', { reason: 'android' }, 0)).toBe(false);
-    expect(mayConfirm('a@gmail.com', 'studio', { reason: 'android' }, 0)).toBe(true);
+    expect(mayConfirm('a@gmail.com', 'android', null, 0, 5)).toBe(true);
+    expect(mayConfirm('a@gmail.com', 'android', { reason: 'android' }, 0, 5)).toBe(false);
+    expect(mayConfirm('a@gmail.com', 'studio', { reason: 'android' }, 0, 5)).toBe(true);
   });
   it('stops at the hourly cap and for undeliverable addresses', () => {
-    expect(mayConfirm('a@gmail.com', 'android', null, CONFIRMATIONS_PER_HOUR - 1)).toBe(true);
-    expect(mayConfirm('a@gmail.com', 'android', null, CONFIRMATIONS_PER_HOUR)).toBe(false);
+    expect(mayConfirm('a@gmail.com', 'android', null, 4, 5)).toBe(true);
+    expect(mayConfirm('a@gmail.com', 'android', null, 5, 5)).toBe(false);
+  });
+  it('sends nothing while paused (cap 0, until the form has Turnstile)', () => {
+    expect(CONFIRMATIONS_PER_HOUR).toBe(0);
+    expect(mayConfirm('a@gmail.com', 'android', null, 0)).toBe(false);
     expect(mayConfirm('a@example.com', 'android', null, 0)).toBe(false);
   });
   it('counts per UTC hour', () => {
