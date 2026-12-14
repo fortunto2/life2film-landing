@@ -392,6 +392,7 @@ const jsonLd = {
         <script>
           import { track } from '../lib/track';
           import { deviceOf } from '../lib/waitlist';
+          import { turnstileFor } from '../lib/turnstile-client';
 
           // The card after a result, one offer per device: the App Store on an iPhone or iPad, the QR on a
           // computer with «email me the link» under it (and a Studio link on a Mac), and the
@@ -414,6 +415,8 @@ const jsonLd = {
             const studio = card.querySelector<HTMLElement>('.mac-only');
             if (studio) studio.hidden = device !== 'mac';
             card.querySelectorAll<HTMLFormElement>('form.email-offer').forEach((form) => {
+              // Both forms make us send an email, so both carry a Turnstile token (data-kind is its action).
+              const captcha = turnstileFor(form, form.dataset.kind === 'phone-link' ? 'phone-link' : 'waitlist');
               form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const msg = form.querySelector<HTMLElement>('.email-msg');
@@ -421,10 +424,12 @@ const jsonLd = {
                 const input = form.querySelector<HTMLInputElement>('input[type="email"]');
                 if (button) button.disabled = true;
                 try {
+                  const turnstile = await captcha.token();
+                  if (!turnstile) throw new Error('captcha');
                   const res = await fetch(form.action, {
                     method: 'POST',
                     headers: { 'content-type': 'application/json', accept: 'application/json' },
-                    body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+                    body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), turnstile }),
                   });
                   if (!res.ok) throw new Error(String(res.status));
                   if (msg) msg.textContent = form.dataset.done ?? '';
@@ -434,6 +439,7 @@ const jsonLd = {
                 } catch {
                   if (msg) msg.textContent = form.dataset.fail ?? '';
                   if (button) button.disabled = false;
+                  captcha.reset();
                 }
               });
             });

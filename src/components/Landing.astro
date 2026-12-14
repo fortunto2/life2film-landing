@@ -208,6 +208,9 @@ const feats = [
           <button type="submit" class="btn">{t('waitSend')}</button>
         </div>
         <p class="waitmsg muted small" role="status" aria-live="polite"></p>
+        {/* Without JavaScript there is no Turnstile token: the Function sends the post back here
+            with #waitlist-retry, and CSS (:target) shows this line. */}
+        <p class="waitretry muted small" id="waitlist-retry">{t('waitFail')}</p>
         <i class="sda-mark" data-sda-event="waitlist_sent" data-sda-placement="site-wait" aria-hidden="true"></i>
       </form>
     </div>
@@ -216,6 +219,8 @@ const feats = [
 </main>
 
 <script>
+  import { turnstileFor } from '../lib/turnstile-client';
+
   // The shared analytics snippet counts clicks on [data-sda-event] and offers no JS call,
   // so a non-click event is reported by clicking an empty marker element once.
   const count = (event: string) =>
@@ -223,6 +228,7 @@ const feats = [
 
   const form = document.querySelector<HTMLFormElement>('.waitform');
   if (form) {
+    const captcha = turnstileFor(form, 'waitlist');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = form.querySelector<HTMLElement>('.waitmsg');
@@ -230,10 +236,12 @@ const feats = [
       const data = Object.fromEntries(new FormData(form).entries());
       if (button) button.disabled = true;
       try {
+        const turnstile = await captcha.token();
+        if (!turnstile) throw new Error('captcha');
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify({ ...data, turnstile }),
         });
         if (!res.ok) throw new Error(String(res.status));
         if (msg) msg.textContent = form.dataset.done ?? '';
@@ -242,6 +250,7 @@ const feats = [
       } catch {
         if (msg) msg.textContent = form.dataset.fail ?? '';
         if (button) button.disabled = false;
+        captcha.reset();
       }
     });
   }
@@ -345,6 +354,8 @@ const feats = [
 
   .waitwrap { max-width: 62ch; }
   .waitwrap .muted { margin: 16px 0 24px; }
+  .waitretry { display: none; }
+  .waitretry:target { display: block; }
   /* Honeypot: clipped in place. `left: -9999px` became 10 000 px of sideways scroll on /ar/. */
   .hp, .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;

@@ -6,20 +6,19 @@
 // cookie, no user agent. GET answers the counts and nothing about any address.
 //
 // The `website` field is a honeypot: a bot that fills it gets a 204 and nothing stored.
-// Parsing lives in src/lib/waitlist.ts (tested there).
+// Before anything is stored or mailed: a Turnstile token verified with Cloudflare (no token or a bad
+// one = 400) and at most PER_NETWORK_HOUR posts per network an hour (429), counted under a salted
+// daily hash of the IP (LINK_SALT), never the IP. A post without JavaScript has no token: it is sent
+// back to the form at #waitlist-retry, where CSS shows the "try again" line.
+// Parsing lives in src/lib/waitlist.ts, the checks in src/lib/turnstile.ts (both tested there).
 import { parseSignup, mailroomSource, mayConfirm, confirmationHourKey } from '../../src/lib/waitlist';
+import { PER_NETWORK_HOUR, networkHourKey, sha256, tokenOf, verifyTurnstile } from '../../src/lib/turnstile';
 
 // reason -> Mailroom sign-up form (mailroom.life2film.com, Contacts > Sign-up forms), posted
 // through the API with a sending key kept to news.life2film.com (secret MAILROOM_KEY, Mailroom >
 // API keys > "life2film-site waitlist"): that door skips Mailroom's Turnstile and its per-IP
 // limit, which would count every visitor's sign-up against this Function's one address.
 const MAILROOM_FORMS = { android: 'frm_waitlistAndroid', studio: 'frm_waitlistWindows' };
-
-async function sha256(text) {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
 
 export async function onRequestPost({ request, env, waitUntil }) {
   const type = request.headers.get('content-type') || '';
@@ -28,12 +27,28 @@ export async function onRequestPost({ request, env, waitUntil }) {
     ? await request.json().catch(() => ({}))
     : Object.fromEntries((await request.formData()).entries());
 
+  const refuse = (status, why) =>
+    wantsJson
+      ? new Response(why, { status })
+      : Response.redirect(`${(request.headers.get('referer') || '/').split('#')[0]}#waitlist-retry`, 303);
+
   const parsed = parseSignup(data);
   if (!parsed.ok) {
-    return parsed.status === 204 ? new Response(null, { status: 204 }) : new Response(parsed.error, { status: 400 });
+    return parsed.status === 204 ? new Response(null, { status: 204 }) : refuse(400, parsed.error);
   }
   const { email, reason, platform, tool, lang } = parsed.signup;
-  if (!env.WAITLIST) return new Response('waitlist store not bound', { status: 503 });
+  if (!env.WAITLIST || !env.LINK_SALT) return new Response('waitlist not configured', { status: 503 });
+
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const check = await verifyTurnstile(env.TURNSTILE_SECRET, tokenOf(data), ip, 'waitlist');
+  if (!check.ok) {
+    console.warn(`waitlist: turnstile refused (${check.why})`);
+    return refuse(400, 'captcha');
+  }
+  const netKey = await networkHourKey('wl', env.LINK_SALT, ip, new Date());
+  const fromNetwork = Number(await env.WAITLIST.get(netKey)) || 0;
+  if (fromNetwork >= PER_NETWORK_HOUR) return refuse(429, 'too many sign-ups from this network, try in an hour');
+  await env.WAITLIST.put(netKey, String(fromNetwork + 1), { expirationTtl: 7200 });
 
   // Where the sign-up came from: utm_* of the page the form sat on (the referer), so an email
   // campaign's clicks are counted to the end. Only the five utm keys, nothing about the visitor.

@@ -9,14 +9,10 @@
 //   linkday:<YYYY-MM-DD>           sends from the whole site today (expires in two days)
 // The limits keep the form from mailing strangers: an address gets one letter a day, a network
 // three, the site 300. Over a limit the visitor is told it was sent: the honeypot rule, a script
-// learns nothing from the answer.
+// learns nothing from the answer. Before the limits: a Turnstile token verified with Cloudflare
+// (src/lib/turnstile.ts); without one the answer is 400 and nothing is sent.
 import { LIMITS, ctFor, letterFor, parseLinkRequest } from '../../src/lib/phone-link';
-
-async function sha256(text) {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
+import { sha256, tokenOf, verifyTurnstile } from '../../src/lib/turnstile';
 
 const done = (wantsJson, request) =>
   wantsJson
@@ -36,6 +32,14 @@ export async function onRequestPost({ request, env }) {
   }
   if (!env.WAITLIST || !env.MAILROOM_KEY || !env.LINK_SALT) return new Response('not configured', { status: 503 });
   const { email, tool, lang } = parsed.request;
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const check = await verifyTurnstile(env.TURNSTILE_SECRET, tokenOf(data), ip, 'phone-link');
+  if (!check.ok) {
+    console.warn(`phone-link: turnstile refused (${check.why})`);
+    return wantsJson
+      ? new Response('captcha', { status: 400 })
+      : Response.redirect(`${(request.headers.get('referer') || '/').split('#')[0]}#phone-link-retry`, 303);
+  }
 
   const now = new Date();
   const day = now.toISOString().slice(0, 10);
@@ -43,7 +47,6 @@ export async function onRequestPost({ request, env }) {
   const prior = await env.WAITLIST.get(key, 'json');
   if (prior?.last && now.getTime() - Date.parse(prior.last) < LIMITS.perAddressHours * 3600e3) return done(wantsJson, request);
 
-  const ip = request.headers.get('cf-connecting-ip') || '';
   const netKey = `linknet:${await sha256(`${env.LINK_SALT}|${ip}|${day}`)}`;
   const siteKey = `linkday:${day}`;
   const [net, site] = await Promise.all([env.WAITLIST.get(netKey), env.WAITLIST.get(siteKey)]);
