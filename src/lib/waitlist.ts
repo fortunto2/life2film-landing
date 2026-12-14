@@ -57,11 +57,10 @@ export function deliverable(email: string): boolean {
  * Confirmation emails a form may send in one UTC hour. The waitlist was bombed on 13-14 Dec 2026
  * (59 confirmations to strangers in a night, none confirmed): an honest list gets a few a day, so
  * five an hour never stops a person and caps what a bot can make us send.
- * Zero = paused (Rustam, 2026-12-14): the bot kept hitting the cap every hour (5/h, ~57 mails to
- * strangers by 20:00 UTC), so no confirmation goes out until the form has Turnstile. Sign-ups are
- * still stored in KV and can be confirmed later.
+ * Paused (0) on 14 Dec 2026 while the bot hit the cap every hour; back to 5 the same night, once
+ * the form had Turnstile verified on the server and a per-network hourly limit (turnstile.ts).
  */
-export const CONFIRMATIONS_PER_HOUR = 0;
+export const CONFIRMATIONS_PER_HOUR = 5;
 
 /** The KV counter of confirmation emails for the UTC hour of `now`. */
 export function confirmationHourKey(now: Date): string {

@@ -82,9 +82,10 @@ describe('mayConfirm', () => {
     expect(mayConfirm('a@gmail.com', 'android', null, 4, 5)).toBe(true);
     expect(mayConfirm('a@gmail.com', 'android', null, 5, 5)).toBe(false);
   });
-  it('sends nothing while paused (cap 0, until the form has Turnstile)', () => {
-    expect(CONFIRMATIONS_PER_HOUR).toBe(0);
-    expect(mayConfirm('a@gmail.com', 'android', null, 0)).toBe(false);
+  it('defaults to five an hour, and a cap of 0 pauses every confirmation', () => {
+    expect(CONFIRMATIONS_PER_HOUR).toBe(5);
+    expect(mayConfirm('a@gmail.com', 'android', null, 0)).toBe(true);
+    expect(mayConfirm('a@gmail.com', 'android', null, 0, 0)).toBe(false);
     expect(mayConfirm('a@example.com', 'android', null, 0)).toBe(false);
   });
   it('counts per UTC hour', () => {
