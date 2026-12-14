@@ -30,8 +30,25 @@ export function isOutOfMemory(error: unknown): boolean {
   );
 }
 
+/**
+ * «QuotaExceededError» covers two different walls, both reached people raw in the 7 days to 14 Dec
+ * 2026: the browser's storage for the result is full (video-splitter, 1920x1080, «exceed its storage
+ * quota») and the device has no free hardware encoder (scene-detector, «ran out of platform encoders»).
+ */
+export const STORAGE_FULL_MESSAGE =
+  'There is not enough free space on this device for the browser to hold the result. Free some disk space, or save fewer or shorter parts at a time.';
+export const ENCODERS_BUSY_MESSAGE =
+  "This device's video encoder is busy (another tab or app is using it). Close other video tabs and apps, then try again.";
+
+export function explainQuota(error: unknown): string | null {
+  if (!(error instanceof Error) || error.name !== 'QuotaExceededError') return null;
+  return /encoder/i.test(error.message) ? ENCODERS_BUSY_MESSAGE : STORAGE_FULL_MESSAGE;
+}
+
 export function explainFailure(error: unknown): string | null {
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
+  const quota = explainQuota(error);
+  if (quota) return quota;
   if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;
   if (isOutOfMemory(error)) return OUT_OF_MEMORY_MESSAGE;
   return null;

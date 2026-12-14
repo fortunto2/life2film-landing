@@ -2,6 +2,7 @@ import type { VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
+import { explainFailure } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -385,8 +386,8 @@ function describeFailure(error: unknown, tried: string[]): Error {
   const raw = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
   const out = isCodecRefusal(error)
     ? new Error(CODEC_REFUSED_MESSAGE, { cause: error })
-    : isFileLost(error)
-      ? new Error(FILE_LOST_MESSAGE, { cause: error })
+    : explainFailure(error)
+      ? new Error(explainFailure(error) as string, { cause: error })
       : error instanceof Error
         ? error
         : new Error(raw);

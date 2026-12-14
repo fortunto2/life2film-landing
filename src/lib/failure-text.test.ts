@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE } from './failure-text';
+import { ENCODERS_BUSY_MESSAGE, explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
 import { FILE_LOST_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
@@ -15,6 +15,11 @@ describe('explainFailure', () => {
     expect(explainFailure(err('NotSupportedError', "Failed to construct 'AudioBuffer': createBuffer(2, 44441600, 48000) failed."))).toBe(OUT_OF_MEMORY_MESSAGE);
     expect(explainFailure(err('RangeError', 'Array buffer allocation failed'))).toBe(OUT_OF_MEMORY_MESSAGE);
     expect(explainFailure(err('RangeError', 'Invalid array length'))).toBeNull();
+  });
+  test('a full disk and a busy hardware encoder are told apart', () => {
+    expect(explainFailure(err('QuotaExceededError', 'The operation failed because it would cause the application to exceed its storage quota.'))).toBe(STORAGE_FULL_MESSAGE);
+    expect(explainFailure(err('QuotaExceededError', 'The system ran out of platform encoders.'))).toBe(ENCODERS_BUSY_MESSAGE);
+    expect(explainFailure(err('UnknownError', 'The operation failed for an unknown transient reason (e.g. out of memory).'))).toBe(OUT_OF_MEMORY_MESSAGE);
   });
   test('errors that already speak are left alone', () => {
     expect(explainFailure(new Error('The timeline is empty.'))).toBeNull();
