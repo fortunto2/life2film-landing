@@ -4,7 +4,7 @@
  * output (/agent-index.json and the .md twins), list_tools describes the browser tools. The browser
  * tools run in the visitor's browser and cannot be called from here. Protocol: superduper-site-kit/agent-mcp.
  */
-import { countMcp } from './_count';
+import { countMcp } from 'superduper-site-kit/mcp-events';
 import { createMcpHandler, loadJson, loadMarkdown, scoreDoc, type McpTool } from 'superduper-site-kit/agent-mcp';
 
 type Env = { ASSETS: { fetch(r: Request): Promise<Response> } };
@@ -149,6 +149,6 @@ const handler = createMcpHandler<Env>({
 });
 
 export const onRequest = async (ctx: Parameters<typeof handler>[0] & { waitUntil(p: Promise<unknown>): void }) => {
-  if (ctx.request.method === 'POST') countMcp(await ctx.request.clone().text().catch(() => ''), (p) => ctx.waitUntil(p));
+  countMcp('life2film', ctx.request, tools, p => ctx.waitUntil(p));
   return handler(ctx);
 };
