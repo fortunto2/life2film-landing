@@ -316,6 +316,20 @@ const res = RESULT[lang];
     }
 
     let busy = false;
+    if ('modelContext' in document || 'modelContext' in navigator) {
+      void import('superduper-site-kit/webmcp').then(({ registerLocalTool, z }) => {
+        registerLocalTool('beat_cut_points',
+          'Plan cuts every N beats from audio already analyzed on this page. Times in seconds. Ask the user to pick a track first. No media is returned.',
+          z.strictObject({ every: z.number().int().min(1).max(64).default(4), offset: z.number().int().min(0).default(0) }),
+          ({ every, offset }) => {
+            if (busy || resultEl.hidden || !audioBuffer || !beats.length) return null;
+            const times = beats.filter((_, i) => i % every === 0);
+            return { bpm, durationSeconds: audioBuffer.duration, every, total: times.length, offset,
+              cutSeconds: times.slice(offset, offset + 200) };
+          });
+      });
+    }
+
 
     async function analyse(file: File) {
       if (busy) return;

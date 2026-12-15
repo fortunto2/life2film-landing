@@ -228,6 +228,18 @@ const tune = TUNE[lang];
     let measured: Measured | null = null;
     // Bumped by every detection; a thumbnail loop from an older one stops when it sees a newer number.
     let generation = 0;
+    if ('modelContext' in document || 'modelContext' in navigator) {
+      void import('superduper-site-kit/webmcp').then(({ registerLocalTool, z }) => {
+        registerLocalTool('scene_cut_list',
+          'List detected shots from the video the user analyzed on this page. Returns start and end in seconds and a score, in groups of 100. No frames or media.',
+          z.strictObject({ offset: z.number().int().min(0).default(0) }),
+          ({ offset }) => resultEl.hidden || !shots.length ? null : {
+            durationSeconds: videoDuration, total: shots.length, offset,
+            shots: shots.slice(offset, offset + 100).map(({ start, end, score }) => ({ start, end, score })),
+          });
+      });
+    }
+
 
     const TXT = JSON.parse(el('sceneI18n').dataset.strings ?? '{}') as Record<string, string>;
     const T = (key: string, vars: Record<string, string> = {}) =>
