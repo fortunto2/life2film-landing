@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { creatorForm } from '../lib/creator-form.js';
+import CreatorForm from 'superduper-site-kit/astro/CreatorForm.astro';
+---
+<Base lang="en" basePath="/creators" locales={["en"]} title="Paid creator collaborations | Life2Film" description="Apply to make short videos for Life2Film or publish sponsored posts on your channel.">
+  <CreatorForm signup={creatorForm} brand="Life2Film" example="Show how you turn camera roll clips into a short film on your iPhone." />
+</Base>

@@ -20,6 +20,10 @@ const HEAD = `# Life2Film
 > AI video montage that runs on the device. Point it at videos already in your camera roll and it
 > finds the moments worth keeping, cuts them to the beat of a track, and never uploads the footage.
 
+## Paid creator collaborations
+
+- [Apply or subscribe to creator briefs](https://life2film.com/creators/) for short video production or sponsored posts. Creators submit a public sample and an idea themselves. Email briefs require confirmation.
+
 Two products, one engine:
 
 - **Life2Film** — iPhone app. Analysis runs on the phone using Apple's Vision framework, a compact
