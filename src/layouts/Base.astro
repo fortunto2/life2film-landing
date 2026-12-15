@@ -223,6 +223,12 @@ const jsonLd = {
       </script>
     </>
   )}
+  <script>
+    if ('modelContext' in document || 'modelContext' in navigator) {
+      void import('superduper-site-kit/webmcp').then(({ registerPublicTools }) =>
+        registerPublicTools(['search_guides', 'get_guide', 'list_tools', 'get_tool']));
+    }
+  </script>
 </head>
 <body>
   <div class="glow" aria-hidden="true"></div>
