@@ -144,6 +144,8 @@ const short = TOOL_SHORTS[slug];
 const shortWords = SHORT_WORDS[lang] ?? {};
 const readMore = ({ ru: 'Читать дальше', es: 'Leer más', pt: 'Ler mais', id: 'Baca selengkapnya', tr: 'Devamını oku', ar: 'اقرأ المزيد' } as Record<string, string>)[lang] ?? 'Read more';
 const shortSrc = shortFiles(slug, lang);
+const voiceLang = short?.langs?.includes(lang) ? lang : 'en';
+const seconds = short?.lang_seconds?.[voiceLang] ?? short?.seconds;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -166,6 +168,17 @@ const jsonLd = {
         acceptedAnswer: { '@type': 'Answer', text: a },
       })),
     },
+    ...(short ? [{
+      '@type': 'VideoObject',
+      name: tool.title,
+      description: tool.description,
+      inLanguage: voiceLang,
+      thumbnailUrl: `https://life2film.com${shortSrc.poster}`,
+      contentUrl: `https://life2film.com${shortSrc.mp4}`,
+      uploadDate: short.lang_at?.[voiceLang] ?? short.uploaded,
+      duration: `PT${seconds}S`,
+      publisher: { '@id': 'https://life2film.com/#org' },
+    }] : []),
     ...(film ? [{
       '@type': 'VideoObject',
       name: `${base.appName}: how it works`,
@@ -521,7 +534,7 @@ const jsonLd = {
     </div>
         <div slot="side" class="tool-side">
         {short && (
-          <ToolShort slug={slug} src={shortSrc.mp4} poster={shortSrc.poster} seconds={short.seconds} {...shortWords} />
+          <ToolShort slug={slug} src={shortSrc.mp4} poster={shortSrc.poster} seconds={seconds} {...shortWords} />
         )}
 
         {/*

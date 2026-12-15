@@ -615,7 +615,7 @@ def cmd_site(slugs: list[str]) -> None:
         shutil.copyfile(VIDEO / "out/web" / f"{slug}-916.mp4", mp4)
         shutil.copyfile(VIDEO / "out/web" / f"{slug}-916-poster.jpg", poster)
         secs = round(media_secs(mp4), 1)
-        shorts[slug] = {"seconds": secs, "uploaded": shorts.get(slug, {}).get("uploaded", time.strftime("%Y-%m-%d"))}
+        shorts[slug] = {**shorts.get(slug, {}), "seconds": secs, "uploaded": shorts.get(slug, {}).get("uploaded", time.strftime("%Y-%m-%d"))}
         print(f"{slug}: {secs}s {mp4.stat().st_size // 1024} KB", flush=True)
     listed.write_text(json.dumps(dict(sorted(shorts.items())), indent=1) + "\n")
     # the registry remembers when and where each film went up: the next session reads the tool's

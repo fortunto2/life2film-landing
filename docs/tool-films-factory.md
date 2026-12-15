@@ -133,7 +133,7 @@ Calibrated on his comments; they hold for every tool film, marked or not.
 - [ ] Batch: 45 drafts (running), then fix the ones that failed
 - [ ] Rustam reviews the drafts → finals for the approved ones
 - [ ] `factory.py site <slug>`: approved 16:9 film + poster into `public/video/tools`, deploy
-- [ ] Manual scenarios for the 4 recorders
+- [x] Manual scenarios for the three recorders and Tap Tempo
 - [ ] `studio publish`: placements → YouTube (yt_upload), Instagram (ig_upload), Telegram; approve window
 - [ ] TikTok developer app (Rustam: account + app registration), then the inbox upload
 - [ ] Move the review page into Studio (`studio review <dir>`) so other projects get it
@@ -162,3 +162,27 @@ the hub (`ToolsHub.astro`) shows it when the file exists and counts `video_playe
 Each tool gives its before/after slide (or the last step, when the film has no example) cut to six beats
 of `beat-128`, so every cut is on a beat. Text cards render in Chrome, so Arabic and Cyrillic shape right.
 A language without a tool's film skips that tool. Posting to socials is by hand from `post.md`.
+
+## Recording inputs and tap tempo (16 Dec 2026)
+
+The three recorders and Tap Tempo use the same Studio rings, numbered web cards, score and final URL as the BPM film. The capture uses Chrome with virtual inputs only. The screen stream replays the local Tap Tempo example, the camera stream is a procedural color wheel and the mic plays an original synthesized sentence. Each recorder saves through the real tool. The voice film plays the resulting WAV. Eight taps 500 ms apart produce 120 BPM.
+
+From the repository root, after building the site, use the cached Solo Factory VoxCPM2 model, Chrome, the kit browser and the Studio build used by factory.py. Use a fresh ignored staging directory. Run the capture in this order because the screen input uses the Tap Tempo frames.
+
+```sh
+mkdir -p _work/studio/assets _work/studio/out video/out
+cp -R video/brands video/products video/creatives video/PROJECT.md _work/studio/
+python3 video/factory/manual-voice.py
+node video/factory/manual-capture.mjs tap-tempo screen-recorder webcam-recorder voice-recorder
+for slug in tap-tempo screen-recorder webcam-recorder voice-recorder; do
+  python3 video/factory/manual-render.py "$slug" || break
+done
+```
+
+The local WAV cache is keyed by tool and line number. Remove the changed take before rerecording. Check the three downloads with ffprobe. Review each web cut, poster, captions, sound and URL before committing. The original Auto Montage, Scene Detector and BPM Finder projects also have vertical creatives. Their horizontal films remain available on English pages.
+
+## Search and share metadata
+
+Each short's player, og:video and VideoObject must resolve to the same file. Use the actual spoken language, duration and first publication date in tool-shorts.json, including lang_seconds and lang_at for dubbed files. Preserve those fields when replacing the English cut. Keep the JPEG poster at a stable crawlable URL and use it as thumbnailUrl. The OG integration generates a separate landscape share image.
+
+The tool is the main content of these pages. Google requires a dedicated viewing experience for video search features. See [video best practices](https://developers.google.com/search/docs/appearance/video) and [VideoObject properties](https://developers.google.com/search/docs/appearance/structured-data/video). A rebuild must preserve the original publication date.

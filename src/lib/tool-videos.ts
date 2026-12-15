@@ -43,6 +43,8 @@ export const TOOL_VIDEOS: Record<string, ToolVideo> = {
  * at their frames: `public/video/tools/<slug>-916.mp4` and `<slug>-916-poster.jpg` (540x960).
  */
 export interface ToolShort {
+  lang_at?: Record<string, string>;
+  lang_seconds?: Record<string, number>;
   /** Length, seconds. */
   seconds: number;
   /** When the file was published on this site, YYYY-MM-DD. */

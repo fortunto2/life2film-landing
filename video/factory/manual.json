@@ -1,0 +1,34 @@
+{
+  "tap-tempo": [
+    ["Lost the beat?", "Need the tempo of a song without the file?"],
+    ["120 BPM", "Eight taps give us a hundred and twenty beats per minute."],
+    ["Tap along", "Open Tap Tempo and tap the button with the music."],
+    ["Use the space bar", "On a keyboard, press the space bar on each beat."],
+    ["Start over", "Hit start over to measure another song."],
+    ["Tap Tempo", "Try it free on Life to Film."]
+  ],
+  "screen-recorder": [
+    ["Typing every step?", "Explaining a shortcut in a long message?"],
+    ["Show it instead", "Send a short recording of the steps instead."],
+    ["Choose a tab", "Open Screen Recorder and choose the tab you want to share."],
+    ["Walk through it", "Here we're showing how to tap along to a beat."],
+    ["Stop and save", "Stop the recording and save the video on your computer."],
+    ["Screen Recorder", "Record your screen for free on Life to Film."]
+  ],
+  "webcam-recorder": [
+    ["Another meeting?", "Need to show your team a quick demo?"],
+    ["Send a clip", "Here's a short camera recording you can share."],
+    ["Check the preview", "Open Webcam Recorder, allow camera access and check the framing."],
+    ["Start recording", "Pick a resolution and press start recording."],
+    ["Stop and save", "When you're done, stop and save the clip on your device."],
+    ["Webcam Recorder", "Try it free on Life to Film."]
+  ],
+  "voice-recorder": [
+    ["An idea to remember?", "Got an idea you want to remember?"],
+    ["A voice note", "Meet me by the station at six."],
+    ["Choose WAV", "Open Voice Recorder and choose a wave file or an MP3."],
+    ["Watch the level", "Allow microphone access and watch the level as you speak."],
+    ["Listen back", "Stop to save your file, then play it back."],
+    ["Voice Recorder", "Record a voice note free on Life to Film."]
+  ]
+}
