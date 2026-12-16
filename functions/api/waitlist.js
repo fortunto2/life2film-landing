@@ -21,6 +21,16 @@ import { PER_NETWORK_HOUR, TURNSTILE_HOSTS } from '../../src/lib/turnstile';
 // limit, which would count every visitor's sign-up against this Function's one address.
 const MAILROOM_FORMS = { android: 'frm_waitlistAndroid', studio: 'frm_waitlistWindows' };
 
+// Form posts may omit Referer. Workers require an absolute Location.
+function returnToForm(request, hash) {
+  const home = new URL('/', request.url);
+  const ref = request.headers.get('referer');
+  const page = ref && URL.canParse(ref) ? new URL(ref) : home;
+  const back = page.origin === home.origin && !page.username && !page.password ? page : home;
+  back.hash = hash;
+  return Response.redirect(back.href, 303);
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   const type = request.headers.get('content-type') || '';
   const wantsJson = type.includes('application/json');
@@ -31,7 +41,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const refuse = (status, why) =>
     wantsJson
       ? new Response(why, { status })
-      : Response.redirect(`${(request.headers.get('referer') || '/').split('#')[0]}#waitlist-retry`, 303);
+      : returnToForm(request, 'waitlist-retry');
 
   const parsed = parseSignup(data);
   if (!parsed.ok) {
@@ -98,8 +108,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   if (wantsJson) return new Response(null, { status: 204 });
-  const back = (request.headers.get('referer') || '/').split('#')[0];
-  return Response.redirect(`${back}#waitlist`, 303);
+  return returnToForm(request, 'waitlist');
 }
 
 export async function onRequestGet({ env }) {
