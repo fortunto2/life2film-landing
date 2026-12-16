@@ -44,196 +44,364 @@
   "lastmod": "2026-12-15"
  },
  "/ar/tools/": {
-  "hash": "c62fd8a23e158be4",
-  "lastmod": "2026-12-15"
+  "hash": "8932c815b17d5b4c",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/add-border-to-video/": {
-  "hash": "fcac7bba8b4921f8",
-  "lastmod": "2026-12-15"
+  "hash": "f37002fa47ba7889",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/add-logo-to-video/": {
-  "hash": "6693114cfaeeefdc",
-  "lastmod": "2026-12-15"
+  "hash": "ea6827be2d24a14e",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/add-music-to-video/": {
-  "hash": "8ebb2958db2c6204",
-  "lastmod": "2026-12-15"
+  "hash": "3a651de826732b01",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/add-text-to-video/": {
-  "hash": "b478bf6b359c7883",
-  "lastmod": "2026-12-15"
+  "hash": "9d080e4228545ff8",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/audio-converter/": {
-  "hash": "704705a67ac99125",
-  "lastmod": "2026-12-15"
+  "hash": "69f8a0929c58b369",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/audio-cutter/": {
-  "hash": "595e6238494bcb3c",
-  "lastmod": "2026-12-15"
+  "hash": "f73c55560c3e7daa",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/audio-joiner/": {
-  "hash": "5592c49905f1ecbb",
-  "lastmod": "2026-12-15"
+  "hash": "758e601cf6438bbe",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/audio-to-video/": {
-  "hash": "8d76c54ad5e1214b",
-  "lastmod": "2026-12-15"
+  "hash": "56f3dc25fb572951",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/auto-subtitles/": {
-  "hash": "26ad231f24117cec",
-  "lastmod": "2026-12-15"
+  "hash": "47ebe19777f62a28",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/blur-background-video/": {
-  "hash": "ae5e931638f17ffb",
-  "lastmod": "2026-12-15"
+  "hash": "1de413e290ec46c3",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/boomerang-video/": {
-  "hash": "6bf1a25c61ef301f",
-  "lastmod": "2026-12-15"
+  "hash": "3abc6bb0f4b3c1f0",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/bpm-detector/": {
-  "hash": "e02ccce8e60afe41",
-  "lastmod": "2026-12-15"
+  "hash": "d78793657b3119af",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/burn-subtitles/": {
-  "hash": "1a8520b5df7b98aa",
-  "lastmod": "2026-12-15"
+  "hash": "2a29241263e10f80",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/change-key/": {
-  "hash": "97f9dfefe0720643",
-  "lastmod": "2026-12-15"
+  "hash": "1e914092f7e670f2",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/crop-video/": {
-  "hash": "b48fd29c38395dba",
-  "lastmod": "2026-12-15"
+  "hash": "7607d536abf64a7a",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/cut-part-of-video/": {
-  "hash": "60093c21bf2d9c1f",
-  "lastmod": "2026-12-15"
+  "hash": "9ac9aa3ed0506f01",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/fade-video/": {
-  "hash": "90304589006b384d",
-  "lastmod": "2026-12-15"
+  "hash": "ec94b9e1f8a794fc",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/key-finder/": {
-  "hash": "9f18391420ea51c2",
-  "lastmod": "2026-12-15"
+  "hash": "acf0584d04eed47e",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/loop-video/": {
-  "hash": "875b3cd5e1ded17a",
-  "lastmod": "2026-12-15"
+  "hash": "3121996bf85c7968",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/merge-videos/": {
-  "hash": "90d05c521e65c9fe",
-  "lastmod": "2026-12-15"
+  "hash": "dbcd3e1196082300",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/normalize-audio/": {
-  "hash": "f9544131543f26e1",
-  "lastmod": "2026-12-15"
+  "hash": "c7f32aae592a048c",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/photos-to-video/": {
-  "hash": "27ad5852deadac7e",
-  "lastmod": "2026-12-15"
+  "hash": "e36ecfdbbbb5f9e2",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/remove-audio-from-video/": {
-  "hash": "220fe043190fd181",
-  "lastmod": "2026-12-15"
+  "hash": "3d05012b88a0ad2e",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/remove-background-noise/": {
-  "hash": "0189fb7f80138ee9",
-  "lastmod": "2026-12-15"
+  "hash": "1b582e0ad4704c53",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/remove-silence-from-video/": {
-  "hash": "9c84942312036430",
-  "lastmod": "2026-12-15"
+  "hash": "ad152c40ee24953e",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/resize-video/": {
-  "hash": "912f3d85950ba13a",
-  "lastmod": "2026-12-15"
+  "hash": "8b063149a32b517f",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/reverse-video/": {
-  "hash": "8cf35e87a1ce6333",
-  "lastmod": "2026-12-15"
+  "hash": "035cdcff01567f7c",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/rotate-video/": {
-  "hash": "5099893579edfa9d",
-  "lastmod": "2026-12-15"
+  "hash": "ea8206f8c22f049c",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/scene-detector/": {
-  "hash": "d04ee13ec0d9d0a2",
-  "lastmod": "2026-12-15"
+  "hash": "ca9a09e4979e83b3",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/screen-recorder/": {
-  "hash": "70533d9a0ddec0e3",
-  "lastmod": "2026-12-15"
+  "hash": "ed4ee715754dca20",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/sped-up-slowed-reverb/": {
-  "hash": "19216bacfb182fec",
-  "lastmod": "2026-12-15"
+  "hash": "3a3a9655a673861b",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/split-screen-video/": {
-  "hash": "508cc42ed5832c5a",
-  "lastmod": "2026-12-15"
+  "hash": "cc124e33a9a8bcda",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/tiktok-captions/": {
-  "hash": "cd127d5993b0b716",
-  "lastmod": "2026-12-15"
+  "hash": "3599388e3468ff90",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-collage/": {
-  "hash": "8aba363954b328a6",
-  "lastmod": "2026-12-15"
+  "hash": "c7a4b694d12fe74b",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-compressor/": {
-  "hash": "bc433968d24fee06",
-  "lastmod": "2026-12-15"
+  "hash": "1df4de01e7b930a9",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-converter/": {
-  "hash": "c9c3a7e2d544cd8d",
-  "lastmod": "2026-12-15"
+  "hash": "9c3b525c94910389",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-filters/": {
-  "hash": "10af893198ca29f0",
-  "lastmod": "2026-12-15"
+  "hash": "2825ab908c7fc8de",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-info/": {
-  "hash": "8853cc3633da5194",
-  "lastmod": "2026-12-15"
+  "hash": "231aae5e09f07b70",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-progress-bar/": {
-  "hash": "162a130a8d994832",
-  "lastmod": "2026-12-15"
+  "hash": "755e9bc1c648daab",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-speed/": {
-  "hash": "01bcd6cec5317c4d",
-  "lastmod": "2026-12-15"
+  "hash": "852c98c3aaee3c56",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-splitter/": {
-  "hash": "35b0ad466cd00fbf",
-  "lastmod": "2026-12-15"
+  "hash": "26c947a5b36bfabf",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-to-gif/": {
-  "hash": "3442e153b35b321c",
-  "lastmod": "2026-12-15"
+  "hash": "15dbe17194d06fd3",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-to-mp3/": {
-  "hash": "b1ac8b80fa55a6d7",
-  "lastmod": "2026-12-15"
+  "hash": "fe6f254cb7187174",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-trimmer/": {
-  "hash": "b28d0a1550f546b7",
-  "lastmod": "2026-12-15"
+  "hash": "6d661a683e749965",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/video-volume-booster/": {
-  "hash": "114b416a8dad4a83",
-  "lastmod": "2026-12-15"
+  "hash": "cbdfc108e165a73d",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/voice-recorder/": {
-  "hash": "be0659800d59d472",
-  "lastmod": "2026-12-15"
+  "hash": "cb793d3a619e7a2f",
+  "lastmod": "2026-12-16"
  },
  "/ar/tools/webcam-recorder/": {
-  "hash": "657680c37fc01e35",
-  "lastmod": "2026-12-15"
+  "hash": "729bccb8adfc97e2",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/add-border-to-video/": {
+  "hash": "00eaae09d8d8f156",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/add-logo-to-video/": {
+  "hash": "eb002021dec3be86",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/add-music-to-video/": {
+  "hash": "d88e65543d8dad5e",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/add-text-to-video/": {
+  "hash": "1e95b02dde7e8d71",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/audio-converter/": {
+  "hash": "97e548c402a0471e",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/audio-cutter/": {
+  "hash": "afe1fe04569d8d83",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/audio-joiner/": {
+  "hash": "29148ba4376c9d92",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/audio-to-video/": {
+  "hash": "d3544c04ff910644",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/auto-subtitles/": {
+  "hash": "1a87e7f60a8a9d3a",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/blur-background-video/": {
+  "hash": "0324c445b14574d2",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/boomerang-video/": {
+  "hash": "898a1f8d84f15f6b",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/burn-subtitles/": {
+  "hash": "f9df9ca441f4dd64",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/change-key/": {
+  "hash": "acce7e2873de9fbe",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/crop-video/": {
+  "hash": "3fd195c7efc5e59e",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/cut-part-of-video/": {
+  "hash": "26767b44cd9b01a0",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/fade-video/": {
+  "hash": "8c3b637c804b07b1",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/key-finder/": {
+  "hash": "07dd406201137f41",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/loop-video/": {
+  "hash": "c33da61f8e350a4c",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/merge-videos/": {
+  "hash": "7cf51671e506ad87",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/normalize-audio/": {
+  "hash": "312ce9f5454a0c51",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/photos-to-video/": {
+  "hash": "72d5bf2bc18d26b3",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/remove-audio-from-video/": {
+  "hash": "65c251bce429528c",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/remove-background-noise/": {
+  "hash": "b04d71fb70a0ca9b",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/remove-silence-from-video/": {
+  "hash": "f98197ef19fe5c86",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/resize-video/": {
+  "hash": "072a890c409a8ff8",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/reverse-video/": {
+  "hash": "904d837997dee4aa",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/rotate-video/": {
+  "hash": "43896cbf1502b0e1",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/sped-up-slowed-reverb/": {
+  "hash": "38efe9ea105fa1d7",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/split-screen-video/": {
+  "hash": "d7d4633b01d314d2",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/tiktok-captions/": {
+  "hash": "9cd73a7db1096100",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-collage/": {
+  "hash": "5fd4af9d83c74de9",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-compressor/": {
+  "hash": "997890437ba4c1b9",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-converter/": {
+  "hash": "38bbd6f536125f6b",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-filters/": {
+  "hash": "4955123271fa6c7f",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-info/": {
+  "hash": "9ddb20090cf040c9",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-progress-bar/": {
+  "hash": "9940358cc6adc55a",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-speed/": {
+  "hash": "0c4118638ef0c7af",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-splitter/": {
+  "hash": "b04a321e0f445aaa",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-to-gif/": {
+  "hash": "8595273954004d64",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-to-mp3/": {
+  "hash": "4a5308b10ed79733",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-trimmer/": {
+  "hash": "948b301157dafe00",
+  "lastmod": "2026-12-16"
+ },
+ "/ar/watch/video-volume-booster/": {
+  "hash": "fe0d1af74c9a20a2",
+  "lastmod": "2026-12-16"
  },
  "/blog/": {
   "hash": "973e7321c26176eb",
@@ -336,200 +504,368 @@
   "lastmod": "2026-12-15"
  },
  "/es/tools/": {
-  "hash": "0ae04039269011da",
-  "lastmod": "2026-12-15"
+  "hash": "51f26c60019b0e9e",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/add-border-to-video/": {
-  "hash": "2c14b68ef6363dee",
-  "lastmod": "2026-12-15"
+  "hash": "f25af4b4bfb2a680",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/add-logo-to-video/": {
-  "hash": "0a173c10c651b909",
-  "lastmod": "2026-12-15"
+  "hash": "ed3e1866212ff1a6",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/add-music-to-video/": {
-  "hash": "bb3dcfd329904c16",
-  "lastmod": "2026-12-15"
+  "hash": "900e267e95af44ff",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/add-text-to-video/": {
-  "hash": "ed56925305300b81",
-  "lastmod": "2026-12-15"
+  "hash": "6badfc1ddf198c84",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/audio-converter/": {
-  "hash": "dc1fabe5f1b9a44d",
-  "lastmod": "2026-12-15"
+  "hash": "74b39a0b7a614ca8",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/audio-cutter/": {
-  "hash": "8d4fee218fd59843",
-  "lastmod": "2026-12-15"
+  "hash": "2fcf661411581d53",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/audio-joiner/": {
-  "hash": "a93a6651caa39ac1",
-  "lastmod": "2026-12-15"
+  "hash": "3938df6268791c78",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/audio-to-video/": {
-  "hash": "c82127997ca1d832",
-  "lastmod": "2026-12-15"
+  "hash": "62e0ecaa97c5716e",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/auto-montage/": {
-  "hash": "02ca093e34be9b4f",
-  "lastmod": "2026-12-15"
+  "hash": "8432f268d3b3f3dd",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/auto-subtitles/": {
-  "hash": "29d845902f7e9223",
-  "lastmod": "2026-12-15"
+  "hash": "810fc6e01b4929dc",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/blur-background-video/": {
-  "hash": "d9d04d2c30c95193",
-  "lastmod": "2026-12-15"
+  "hash": "2123b6e0a2d08a6a",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/boomerang-video/": {
-  "hash": "2dafaaee894db02d",
-  "lastmod": "2026-12-15"
+  "hash": "7ee6868eb4b3bdd4",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/bpm-detector/": {
-  "hash": "23d655645010996b",
-  "lastmod": "2026-12-15"
+  "hash": "36609944ae32db19",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/burn-subtitles/": {
-  "hash": "70a0fdf5ba3b74eb",
-  "lastmod": "2026-12-15"
+  "hash": "33c6fc60416ed8af",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/change-key/": {
-  "hash": "24e4458f0d7f0b48",
-  "lastmod": "2026-12-15"
+  "hash": "84532ade80b7a26a",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/crop-video/": {
-  "hash": "08d82c3a60ef0353",
-  "lastmod": "2026-12-15"
+  "hash": "7c69f6141ef2e4ee",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/cut-part-of-video/": {
-  "hash": "ec43622167542159",
-  "lastmod": "2026-12-15"
+  "hash": "ee7a55ae94a9ad2a",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/fade-video/": {
-  "hash": "7cabf1d6c1917cf6",
-  "lastmod": "2026-12-15"
+  "hash": "e2e8b8a1a82db8c6",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/key-finder/": {
-  "hash": "3a8bf581ae7bcec5",
-  "lastmod": "2026-12-15"
+  "hash": "c4e22ae6c775bf20",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/loop-video/": {
-  "hash": "00cc018320f4549d",
-  "lastmod": "2026-12-15"
+  "hash": "28a26a6c7e22274c",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/merge-videos/": {
-  "hash": "51fc82ffa919914f",
-  "lastmod": "2026-12-15"
+  "hash": "43032d70efd51465",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/normalize-audio/": {
-  "hash": "3fd15f28964857eb",
-  "lastmod": "2026-12-15"
+  "hash": "8ed5744b0149d876",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/photos-to-video/": {
-  "hash": "ed60e640b1f18d35",
-  "lastmod": "2026-12-15"
+  "hash": "522bc773ce6153bf",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/remove-audio-from-video/": {
-  "hash": "1cedb2a59c22e67a",
-  "lastmod": "2026-12-15"
+  "hash": "d1eccfc569f39b12",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/remove-background-noise/": {
-  "hash": "5593eefe4b29b823",
-  "lastmod": "2026-12-15"
+  "hash": "18bd96cac59b03b0",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/remove-silence-from-video/": {
-  "hash": "82107ea51e746c4c",
-  "lastmod": "2026-12-15"
+  "hash": "5537257786e0a68e",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/resize-video/": {
-  "hash": "ea76d07c9de78ac2",
-  "lastmod": "2026-12-15"
+  "hash": "0efd9ef8f1c9bdb8",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/reverse-video/": {
-  "hash": "6320b6fa2943461f",
-  "lastmod": "2026-12-15"
+  "hash": "2b150c285cb174c4",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/rotate-video/": {
-  "hash": "76d26cfc8b301c8e",
-  "lastmod": "2026-12-15"
+  "hash": "291cefd7fd5e6f7d",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/scene-detector/": {
-  "hash": "0b542189a2b364a2",
-  "lastmod": "2026-12-15"
+  "hash": "d3b8650e8021f631",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/screen-recorder/": {
-  "hash": "a4e9938e7c5c555d",
-  "lastmod": "2026-12-15"
+  "hash": "ae1654193af08639",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/sped-up-slowed-reverb/": {
-  "hash": "cfd41379bc68f610",
-  "lastmod": "2026-12-15"
+  "hash": "0a7201d91b02c146",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/split-screen-video/": {
-  "hash": "68be3eb067035c36",
-  "lastmod": "2026-12-15"
+  "hash": "e3ad4ab3e85cfbc5",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/tiktok-captions/": {
-  "hash": "92131b441b487676",
-  "lastmod": "2026-12-15"
+  "hash": "4064335891203421",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-collage/": {
-  "hash": "706a5e290b4e32de",
-  "lastmod": "2026-12-15"
+  "hash": "037c64fcea1745fb",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-compressor/": {
-  "hash": "5161829f4c6b636d",
-  "lastmod": "2026-12-15"
+  "hash": "b7ac04a5bc4eb624",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-converter/": {
-  "hash": "61b7eea5044e64e3",
-  "lastmod": "2026-12-15"
+  "hash": "26e73da1fdeddd2f",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-filters/": {
-  "hash": "76dede8b494f78f4",
-  "lastmod": "2026-12-15"
+  "hash": "3f38e16235008506",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-info/": {
-  "hash": "9c1c5a8cdac813d7",
-  "lastmod": "2026-12-15"
+  "hash": "a67cc52b3829dba2",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-progress-bar/": {
-  "hash": "31e6e3a3a075e29f",
-  "lastmod": "2026-12-15"
+  "hash": "65f9aa9e9d0e9151",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-speed/": {
-  "hash": "76c1d631a96eb131",
-  "lastmod": "2026-12-15"
+  "hash": "b895bd1c2e0d340d",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-splitter/": {
-  "hash": "03e11020892bdd37",
-  "lastmod": "2026-12-15"
+  "hash": "87eaa0d31e506240",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-to-gif/": {
-  "hash": "e883d1358a0534fa",
-  "lastmod": "2026-12-15"
+  "hash": "8bfbf69f3f05a67b",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-to-mp3/": {
-  "hash": "35e241839606ba5a",
-  "lastmod": "2026-12-15"
+  "hash": "1ee8aec46f53210b",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-trimmer/": {
-  "hash": "6341adb4af6593fe",
-  "lastmod": "2026-12-15"
+  "hash": "8099c92e409032e8",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/video-volume-booster/": {
-  "hash": "96224e9af462d021",
-  "lastmod": "2026-12-15"
+  "hash": "a2d7bc62f93dd864",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/voice-recorder/": {
-  "hash": "e3acc798f6401aa9",
-  "lastmod": "2026-12-15"
+  "hash": "d39b716eb11ffa6a",
+  "lastmod": "2026-12-16"
  },
  "/es/tools/webcam-recorder/": {
-  "hash": "50ac71bde71854a2",
-  "lastmod": "2026-12-15"
+  "hash": "32197880aaad4eed",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/add-border-to-video/": {
+  "hash": "b3ade96a615cdcb7",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/add-logo-to-video/": {
+  "hash": "bfb1a0f39c0a2b0a",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/add-music-to-video/": {
+  "hash": "2c4b4d510990958b",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/add-text-to-video/": {
+  "hash": "20c2d5cfc6332bd3",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/audio-converter/": {
+  "hash": "768b00efc7b5fff9",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/audio-cutter/": {
+  "hash": "6f36b5ad79652fac",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/audio-joiner/": {
+  "hash": "e8c0e26b74f9e34d",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/audio-to-video/": {
+  "hash": "0e1e3274f2381de6",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/auto-subtitles/": {
+  "hash": "7c15ac3720263c84",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/blur-background-video/": {
+  "hash": "8c9038969a6f1b92",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/boomerang-video/": {
+  "hash": "d3f58ee41bb8f1c4",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/burn-subtitles/": {
+  "hash": "3f726c43d5aeba86",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/change-key/": {
+  "hash": "d00a2f5e4d0b5f0d",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/crop-video/": {
+  "hash": "2efb61d2964ae44f",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/cut-part-of-video/": {
+  "hash": "a7b877cc66c0e041",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/fade-video/": {
+  "hash": "c6e192a75abecdd5",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/key-finder/": {
+  "hash": "1fdb224c769c65b3",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/loop-video/": {
+  "hash": "72f97d7405bcdd0e",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/merge-videos/": {
+  "hash": "a548b3507e5c918c",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/normalize-audio/": {
+  "hash": "98c7b814a97680af",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/photos-to-video/": {
+  "hash": "8e7de8ee4f700909",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/remove-audio-from-video/": {
+  "hash": "5b04ffa8eccc95de",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/remove-background-noise/": {
+  "hash": "8a60e57cbd008e39",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/remove-silence-from-video/": {
+  "hash": "925e991678a740f2",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/resize-video/": {
+  "hash": "cce65ed95209c5a3",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/reverse-video/": {
+  "hash": "b19d00434075a17b",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/rotate-video/": {
+  "hash": "19d746eae957c4b7",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/sped-up-slowed-reverb/": {
+  "hash": "08353c66b13b4210",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/split-screen-video/": {
+  "hash": "ca4b4d543e7d4a62",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/tiktok-captions/": {
+  "hash": "2e89bac43ee69188",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-collage/": {
+  "hash": "2cca069be5ad234c",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-compressor/": {
+  "hash": "fab71a3a413d0327",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-converter/": {
+  "hash": "d347e2b068f5e821",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-filters/": {
+  "hash": "4582aa04aa692f37",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-info/": {
+  "hash": "2f0714f45d42ecac",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-progress-bar/": {
+  "hash": "bbe73fcfb335d6a6",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-speed/": {
+  "hash": "1266381f134dc2f9",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-splitter/": {
+  "hash": "1f7eaf2088390894",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-to-gif/": {
+  "hash": "3dae7dd5ff63468e",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-to-mp3/": {
+  "hash": "167b281823320251",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-trimmer/": {
+  "hash": "2943f97f8f339330",
+  "lastmod": "2026-12-16"
+ },
+ "/es/watch/video-volume-booster/": {
+  "hash": "6d4b33571e119c45",
+  "lastmod": "2026-12-16"
  },
  "/guides/edit-video-with-ai-agents/": {
   "hash": "3d4b682bc0426156",
@@ -576,196 +912,364 @@
   "lastmod": "2026-12-15"
  },
  "/id/tools/": {
-  "hash": "def97f5ab4bcc558",
-  "lastmod": "2026-12-15"
+  "hash": "bab2ee078899e147",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/add-border-to-video/": {
-  "hash": "cfbd92cd355d68af",
-  "lastmod": "2026-12-15"
+  "hash": "3ee0b44916c75861",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/add-logo-to-video/": {
-  "hash": "3a25db15719f0486",
-  "lastmod": "2026-12-15"
+  "hash": "07e5505a572e9b53",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/add-music-to-video/": {
-  "hash": "33eaf9237e69b500",
-  "lastmod": "2026-12-15"
+  "hash": "2c504f30068ca12f",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/add-text-to-video/": {
-  "hash": "80ad93fe0ac72ff0",
-  "lastmod": "2026-12-15"
+  "hash": "9aa58ab2fb9e5731",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/audio-converter/": {
-  "hash": "689cc138595f3cb4",
-  "lastmod": "2026-12-15"
+  "hash": "8d9a3d80f7d0e12b",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/audio-cutter/": {
-  "hash": "2c241262d6de7582",
-  "lastmod": "2026-12-15"
+  "hash": "87019075ff949fa4",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/audio-joiner/": {
-  "hash": "f1e4c4814adb3e80",
-  "lastmod": "2026-12-15"
+  "hash": "a19c2f5f84c25a28",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/audio-to-video/": {
-  "hash": "f73ad4eeba956bf3",
-  "lastmod": "2026-12-15"
+  "hash": "5c3c526cdc66fd67",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/auto-subtitles/": {
-  "hash": "88ade0d85a835232",
-  "lastmod": "2026-12-15"
+  "hash": "10d0306a48c7020e",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/blur-background-video/": {
-  "hash": "aa11579571e48f15",
-  "lastmod": "2026-12-15"
+  "hash": "95793b8a3d373fd2",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/boomerang-video/": {
-  "hash": "4522767af404998f",
-  "lastmod": "2026-12-15"
+  "hash": "0d0f08b72612fc83",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/bpm-detector/": {
-  "hash": "06dc7069cf551aea",
-  "lastmod": "2026-12-15"
+  "hash": "1e499f69c3d55726",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/burn-subtitles/": {
-  "hash": "8d6f593c20c4c438",
-  "lastmod": "2026-12-15"
+  "hash": "5b327d7226f45df1",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/change-key/": {
-  "hash": "7c57b77c71eea878",
-  "lastmod": "2026-12-15"
+  "hash": "9a33d7c7e07b07f2",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/crop-video/": {
-  "hash": "300072ed735afa42",
-  "lastmod": "2026-12-15"
+  "hash": "117a3d6dfa298662",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/cut-part-of-video/": {
-  "hash": "210aafdb65274f2a",
-  "lastmod": "2026-12-15"
+  "hash": "693664b324944276",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/fade-video/": {
-  "hash": "3af9f8e7252cd168",
-  "lastmod": "2026-12-15"
+  "hash": "dc74bcdef14d7472",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/key-finder/": {
-  "hash": "713e473f49733d23",
-  "lastmod": "2026-12-15"
+  "hash": "5bd19a87a75113d8",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/loop-video/": {
-  "hash": "bf8bae25c232fbc5",
-  "lastmod": "2026-12-15"
+  "hash": "6a145ac4db008ee7",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/merge-videos/": {
-  "hash": "0aaa0bc6f23a0f8b",
-  "lastmod": "2026-12-15"
+  "hash": "3f69a2d03e02a4e1",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/normalize-audio/": {
-  "hash": "ffbf6ee76bce98ce",
-  "lastmod": "2026-12-15"
+  "hash": "be5ec129f0af6c31",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/photos-to-video/": {
-  "hash": "9ad89def914008fb",
-  "lastmod": "2026-12-15"
+  "hash": "9f4205106fafac7a",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/remove-audio-from-video/": {
-  "hash": "ab9a9868d7408c4d",
-  "lastmod": "2026-12-15"
+  "hash": "172d803c5b5d0479",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/remove-background-noise/": {
-  "hash": "0354def0abe802e5",
-  "lastmod": "2026-12-15"
+  "hash": "7d15dd22d49ea715",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/remove-silence-from-video/": {
-  "hash": "39866f2ced654f75",
-  "lastmod": "2026-12-15"
+  "hash": "606fa0ee0c677c43",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/resize-video/": {
-  "hash": "613487f2e40314d2",
-  "lastmod": "2026-12-15"
+  "hash": "a65f29e4cf882a10",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/reverse-video/": {
-  "hash": "f68f31f0de83d83d",
-  "lastmod": "2026-12-15"
+  "hash": "d38d5401921c3678",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/rotate-video/": {
-  "hash": "940b50c863ae1852",
-  "lastmod": "2026-12-15"
+  "hash": "104afdcf46b89479",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/scene-detector/": {
-  "hash": "390d2b0fcf4aa003",
-  "lastmod": "2026-12-15"
+  "hash": "a2fc161eb061e7d5",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/screen-recorder/": {
-  "hash": "3ab030ef4a92f151",
-  "lastmod": "2026-12-15"
+  "hash": "28a7f5e270d6d8b1",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/sped-up-slowed-reverb/": {
-  "hash": "d38b7a91f355d44d",
-  "lastmod": "2026-12-15"
+  "hash": "adf1b17cac38c630",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/split-screen-video/": {
-  "hash": "88f1b89ab9f6a20f",
-  "lastmod": "2026-12-15"
+  "hash": "2aee0470a5b5bdaf",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/tiktok-captions/": {
-  "hash": "f3e4305831b93ede",
-  "lastmod": "2026-12-15"
+  "hash": "691ae889295c41f0",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-collage/": {
-  "hash": "b3110087a550db83",
-  "lastmod": "2026-12-15"
+  "hash": "752d0d58b958d3c3",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-compressor/": {
-  "hash": "5357eed41b4b6119",
-  "lastmod": "2026-12-15"
+  "hash": "a59e741273aaa617",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-converter/": {
-  "hash": "55469bdb8968e1b3",
-  "lastmod": "2026-12-15"
+  "hash": "505f1fb99540f30f",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-filters/": {
-  "hash": "47af231f9c60cca9",
-  "lastmod": "2026-12-15"
+  "hash": "b9a17fd5a6417d2d",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-info/": {
-  "hash": "2e1edf996054d7da",
-  "lastmod": "2026-12-15"
+  "hash": "2b5b6689058968d3",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-progress-bar/": {
-  "hash": "b0f67c79dc87d08a",
-  "lastmod": "2026-12-15"
+  "hash": "2e7143cd5026875c",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-speed/": {
-  "hash": "314d589ec15fa496",
-  "lastmod": "2026-12-15"
+  "hash": "cac0ed54e52b40e2",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-splitter/": {
-  "hash": "44b7aca37c42f6cc",
-  "lastmod": "2026-12-15"
+  "hash": "4a38b7d41034cc6c",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-to-gif/": {
-  "hash": "603c8224e1824402",
-  "lastmod": "2026-12-15"
+  "hash": "af8736669b1931c6",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-to-mp3/": {
-  "hash": "5bc43112423bea22",
-  "lastmod": "2026-12-15"
+  "hash": "365da3fd5c31b5ff",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-trimmer/": {
-  "hash": "c87a0a35768a7125",
-  "lastmod": "2026-12-15"
+  "hash": "118b69853bf30c24",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/video-volume-booster/": {
-  "hash": "273e1b697a468939",
-  "lastmod": "2026-12-15"
+  "hash": "d12c4c50af862ecb",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/voice-recorder/": {
-  "hash": "fe4743d6fdc4582c",
-  "lastmod": "2026-12-15"
+  "hash": "ebb526c20cc6c506",
+  "lastmod": "2026-12-16"
  },
  "/id/tools/webcam-recorder/": {
-  "hash": "25ce46d0aa3f70c9",
-  "lastmod": "2026-12-15"
+  "hash": "1e38903d09d2d4f6",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/add-border-to-video/": {
+  "hash": "5c96951119024c99",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/add-logo-to-video/": {
+  "hash": "b731ac95cf272eed",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/add-music-to-video/": {
+  "hash": "1af3971daf542e49",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/add-text-to-video/": {
+  "hash": "14afdf0186ab8e13",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/audio-converter/": {
+  "hash": "e165d5f34df5840f",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/audio-cutter/": {
+  "hash": "9a7455407b908fdf",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/audio-joiner/": {
+  "hash": "db8a9f7f25f43032",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/audio-to-video/": {
+  "hash": "da480582a944594e",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/auto-subtitles/": {
+  "hash": "7566f8bb31e7724f",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/blur-background-video/": {
+  "hash": "697e8a367cb01e20",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/boomerang-video/": {
+  "hash": "54410018d0756ac5",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/burn-subtitles/": {
+  "hash": "1c722f3c4ef80844",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/change-key/": {
+  "hash": "ee85d7dfaade53d8",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/crop-video/": {
+  "hash": "c149bcdf4335bb6a",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/cut-part-of-video/": {
+  "hash": "c1ab35a39eaaac1c",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/fade-video/": {
+  "hash": "e86ad480df6dc6ef",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/key-finder/": {
+  "hash": "f4c2b1fdf4a6d4c8",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/loop-video/": {
+  "hash": "425242f2c9c2b197",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/merge-videos/": {
+  "hash": "a808aae1e130b8c7",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/normalize-audio/": {
+  "hash": "0fe1bd563168269d",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/photos-to-video/": {
+  "hash": "14b2fea02e8b2e31",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/remove-audio-from-video/": {
+  "hash": "c299ea5a196abc9b",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/remove-background-noise/": {
+  "hash": "1c2ef7ce8c2957be",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/remove-silence-from-video/": {
+  "hash": "01fa03aea61b993b",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/resize-video/": {
+  "hash": "d23f910313f58401",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/reverse-video/": {
+  "hash": "f725e683298633fe",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/rotate-video/": {
+  "hash": "4f471c25780cfb5d",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/sped-up-slowed-reverb/": {
+  "hash": "d98aeb7efeaf70d8",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/split-screen-video/": {
+  "hash": "bb5848025f2c9f72",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/tiktok-captions/": {
+  "hash": "c8513ed51a3a0928",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-collage/": {
+  "hash": "35025fefbdf9df1d",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-compressor/": {
+  "hash": "96601d75dcae7103",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-converter/": {
+  "hash": "49141ef6032a422d",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-filters/": {
+  "hash": "f94653a3abeb1fab",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-info/": {
+  "hash": "1c97e4dc65cb186e",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-progress-bar/": {
+  "hash": "180161de3a5c2718",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-speed/": {
+  "hash": "881bba6a892cd806",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-splitter/": {
+  "hash": "980d288b5efc7a70",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-to-gif/": {
+  "hash": "1414b99c1f56932e",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-to-mp3/": {
+  "hash": "d771511fc15e5a14",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-trimmer/": {
+  "hash": "f7ea70a3eb51f5bd",
+  "lastmod": "2026-12-16"
+ },
+ "/id/watch/video-volume-booster/": {
+  "hash": "7e974b468939d329",
+  "lastmod": "2026-12-16"
  },
  "/privacy/": {
   "hash": "067c37d269913536",
@@ -808,200 +1312,368 @@
   "lastmod": "2026-12-15"
  },
  "/pt/tools/": {
-  "hash": "2bc2af4444be33cb",
-  "lastmod": "2026-12-15"
+  "hash": "f4fbde811edcfaa4",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/add-border-to-video/": {
-  "hash": "40104528fcde50ff",
-  "lastmod": "2026-12-15"
+  "hash": "37d3937701ea81ab",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/add-logo-to-video/": {
-  "hash": "e2640f9a01b19309",
-  "lastmod": "2026-12-15"
+  "hash": "51decfc20a150016",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/add-music-to-video/": {
-  "hash": "f7aaaf188e28f43c",
-  "lastmod": "2026-12-15"
+  "hash": "ea6ee826acfc07de",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/add-text-to-video/": {
-  "hash": "f6606dc27f4b0300",
-  "lastmod": "2026-12-15"
+  "hash": "d249b592790c26fe",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/audio-converter/": {
-  "hash": "e3eab1a4fc5ae646",
-  "lastmod": "2026-12-15"
+  "hash": "4fe33dc5e087985a",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/audio-cutter/": {
-  "hash": "f2378ecfb5b8b8fa",
-  "lastmod": "2026-12-15"
+  "hash": "715d0d03b9568b10",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/audio-joiner/": {
-  "hash": "6b8d0c9fb1a59da9",
-  "lastmod": "2026-12-15"
+  "hash": "d76aeaff18176145",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/audio-to-video/": {
-  "hash": "a1d4ad6fc3c53365",
-  "lastmod": "2026-12-15"
+  "hash": "9a3f305aa982f1f1",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/auto-montage/": {
-  "hash": "b0f08fdf9c17cb0f",
-  "lastmod": "2026-12-15"
+  "hash": "a55094002394b85a",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/auto-subtitles/": {
-  "hash": "bc66af4095b6f1bd",
-  "lastmod": "2026-12-15"
+  "hash": "7e2d162bc39d07c4",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/blur-background-video/": {
-  "hash": "ec404f3967d49bb8",
-  "lastmod": "2026-12-15"
+  "hash": "0444f5531188fdeb",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/boomerang-video/": {
-  "hash": "d4b797d5cfe911ad",
-  "lastmod": "2026-12-15"
+  "hash": "257a7193c746d621",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/bpm-detector/": {
-  "hash": "22a10a668d97778a",
-  "lastmod": "2026-12-15"
+  "hash": "55b3b37ecf951cb1",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/burn-subtitles/": {
-  "hash": "fa312e27de61033b",
-  "lastmod": "2026-12-15"
+  "hash": "70d5b170e2d7ae23",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/change-key/": {
-  "hash": "ce2f8c72d319b3e7",
-  "lastmod": "2026-12-15"
+  "hash": "5ddc0a11900c0d3e",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/crop-video/": {
-  "hash": "f54c40bfc6a6bfb7",
-  "lastmod": "2026-12-15"
+  "hash": "bf81a8b84f3785f9",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/cut-part-of-video/": {
-  "hash": "66875ae0b90e868a",
-  "lastmod": "2026-12-15"
+  "hash": "1f2dc8bc968392fd",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/fade-video/": {
-  "hash": "b0e3a65a5a64390f",
-  "lastmod": "2026-12-15"
+  "hash": "90281b0931355337",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/key-finder/": {
-  "hash": "091a60eacfcbf5e2",
-  "lastmod": "2026-12-15"
+  "hash": "eb56526cd7a8c9b0",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/loop-video/": {
-  "hash": "b3a22f326cd60369",
-  "lastmod": "2026-12-15"
+  "hash": "d70f86399798962e",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/merge-videos/": {
-  "hash": "379571695c705b40",
-  "lastmod": "2026-12-15"
+  "hash": "ca169cc92cee4f58",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/normalize-audio/": {
-  "hash": "f74ff072be6427a9",
-  "lastmod": "2026-12-15"
+  "hash": "7cfef7d34894cc81",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/photos-to-video/": {
-  "hash": "4e4dbe381df4a8a3",
-  "lastmod": "2026-12-15"
+  "hash": "99d645ef0f97e97b",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/remove-audio-from-video/": {
-  "hash": "a4e66de133b88676",
-  "lastmod": "2026-12-15"
+  "hash": "42f6d7369a90ae5a",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/remove-background-noise/": {
-  "hash": "0f728cd49f75687f",
-  "lastmod": "2026-12-15"
+  "hash": "62b4e1b00bcb65f7",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/remove-silence-from-video/": {
-  "hash": "9f97e265d5f7865f",
-  "lastmod": "2026-12-15"
+  "hash": "1bfbb5b3e98d9d24",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/resize-video/": {
-  "hash": "9191d35fd31bdba7",
-  "lastmod": "2026-12-15"
+  "hash": "a0172309f7b37fd2",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/reverse-video/": {
-  "hash": "8cbcc893867fe701",
-  "lastmod": "2026-12-15"
+  "hash": "8e9d352d19db2cc0",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/rotate-video/": {
-  "hash": "9f4064953bd6b5c0",
-  "lastmod": "2026-12-15"
+  "hash": "62d0e93d494f4c17",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/scene-detector/": {
-  "hash": "7385e7e3e7639ea0",
-  "lastmod": "2026-12-15"
+  "hash": "8559f3bdb222948e",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/screen-recorder/": {
-  "hash": "1d368e5df895df62",
-  "lastmod": "2026-12-15"
+  "hash": "44729225cd763922",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/sped-up-slowed-reverb/": {
-  "hash": "9a336dcd27d320f0",
-  "lastmod": "2026-12-15"
+  "hash": "2463838babc1bd14",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/split-screen-video/": {
-  "hash": "c3618977ec61d4c2",
-  "lastmod": "2026-12-15"
+  "hash": "e0d44c067b8138a2",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/tiktok-captions/": {
-  "hash": "e8049d19b5892c6e",
-  "lastmod": "2026-12-15"
+  "hash": "93a572ce968908cd",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-collage/": {
-  "hash": "53bd3573cb672e6b",
-  "lastmod": "2026-12-15"
+  "hash": "8dc8daa372946bc7",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-compressor/": {
-  "hash": "0aa4066af0327e2c",
-  "lastmod": "2026-12-15"
+  "hash": "53ee744a10fcd3d2",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-converter/": {
-  "hash": "40c7e72c63f05c1a",
-  "lastmod": "2026-12-15"
+  "hash": "75bc553d990af0a4",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-filters/": {
-  "hash": "f3ed82cd66a0e6fc",
-  "lastmod": "2026-12-15"
+  "hash": "0d4e0e0b1ed09256",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-info/": {
-  "hash": "aa3e85a9d5e13add",
-  "lastmod": "2026-12-15"
+  "hash": "442202905ca32131",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-progress-bar/": {
-  "hash": "00b6c184f222a4d6",
-  "lastmod": "2026-12-15"
+  "hash": "863f48a96fa378de",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-speed/": {
-  "hash": "7494f8350a0dc2c6",
-  "lastmod": "2026-12-15"
+  "hash": "efecfd410e9fdf67",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-splitter/": {
-  "hash": "6fe943eb089fae4e",
-  "lastmod": "2026-12-15"
+  "hash": "563788906ffaeb2a",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-to-gif/": {
-  "hash": "c7c3e3685b9dd075",
-  "lastmod": "2026-12-15"
+  "hash": "8f95a1e6d1d1a932",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-to-mp3/": {
-  "hash": "e93f17402b0c50cd",
-  "lastmod": "2026-12-15"
+  "hash": "de30e1be23b6a739",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-trimmer/": {
-  "hash": "c9d50e8b5cc1a9f9",
-  "lastmod": "2026-12-15"
+  "hash": "e444befbecba13c3",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/video-volume-booster/": {
-  "hash": "3d90ee74bed24088",
-  "lastmod": "2026-12-15"
+  "hash": "312256b2437adac5",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/voice-recorder/": {
-  "hash": "f91562896ea63a9f",
-  "lastmod": "2026-12-15"
+  "hash": "560138431d3b21a5",
+  "lastmod": "2026-12-16"
  },
  "/pt/tools/webcam-recorder/": {
-  "hash": "a353afd5c67edb12",
-  "lastmod": "2026-12-15"
+  "hash": "396c6f5d0be04521",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/add-border-to-video/": {
+  "hash": "bbcde4546c4dd1b4",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/add-logo-to-video/": {
+  "hash": "2499c88c5e3c2a3e",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/add-music-to-video/": {
+  "hash": "e1683723a52ae394",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/add-text-to-video/": {
+  "hash": "c3a918c22741a482",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/audio-converter/": {
+  "hash": "1058d04366624ba5",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/audio-cutter/": {
+  "hash": "90541a0e39440331",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/audio-joiner/": {
+  "hash": "709e9a8e380469ff",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/audio-to-video/": {
+  "hash": "82ffa62225f70934",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/auto-subtitles/": {
+  "hash": "bf7a23758f658987",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/blur-background-video/": {
+  "hash": "6a4118338a17b07e",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/boomerang-video/": {
+  "hash": "d2d822fd3c442dcd",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/burn-subtitles/": {
+  "hash": "4d0d4d9e1450079b",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/change-key/": {
+  "hash": "3bbf49a39a05aeae",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/crop-video/": {
+  "hash": "4ba5e2c06ed158f6",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/cut-part-of-video/": {
+  "hash": "1ddc0c038a1efafd",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/fade-video/": {
+  "hash": "57760d246d558b22",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/key-finder/": {
+  "hash": "fcb74a8320754c0b",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/loop-video/": {
+  "hash": "787c8c9058f3218a",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/merge-videos/": {
+  "hash": "d7140c4e57d1d1a9",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/normalize-audio/": {
+  "hash": "90c3fd19dcd643ae",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/photos-to-video/": {
+  "hash": "1ffc3dd8dd434167",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/remove-audio-from-video/": {
+  "hash": "810a64bbfcfcd744",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/remove-background-noise/": {
+  "hash": "554f6c31e3cceeb4",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/remove-silence-from-video/": {
+  "hash": "7ba5003b819886d0",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/resize-video/": {
+  "hash": "e6abd2392acfe8ce",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/reverse-video/": {
+  "hash": "55a0f96ac7804ac1",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/rotate-video/": {
+  "hash": "070424f67f9d26a1",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/sped-up-slowed-reverb/": {
+  "hash": "c53529f2b23f8d67",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/split-screen-video/": {
+  "hash": "2e287feff91f9710",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/tiktok-captions/": {
+  "hash": "979e582de4a48c31",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-collage/": {
+  "hash": "0992021150f5121d",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-compressor/": {
+  "hash": "8a02a2a63c421c63",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-converter/": {
+  "hash": "2205b99832b8b3e4",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-filters/": {
+  "hash": "83d1d598a0e55075",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-info/": {
+  "hash": "b8b0d23336cfd04a",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-progress-bar/": {
+  "hash": "35407c4f7a8b77d1",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-speed/": {
+  "hash": "b0827591e7f9ec93",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-splitter/": {
+  "hash": "63d3d59bf20d7c3a",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-to-gif/": {
+  "hash": "1ffba680aeb9de89",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-to-mp3/": {
+  "hash": "cd3fc3903fde6fa8",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-trimmer/": {
+  "hash": "9cdad3ce6b4cf724",
+  "lastmod": "2026-12-16"
+ },
+ "/pt/watch/video-volume-booster/": {
+  "hash": "c683785f848bb726",
+  "lastmod": "2026-12-16"
  },
  "/ru/": {
   "hash": "946fd3a6b987385e",
@@ -1048,216 +1720,396 @@
   "lastmod": "2026-12-15"
  },
  "/ru/tools/": {
-  "hash": "625b5fe89cebb83e",
-  "lastmod": "2026-12-15"
+  "hash": "67b44adea562df42",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/add-border-to-video/": {
-  "hash": "9162af48e9a0e5ac",
-  "lastmod": "2026-12-15"
+  "hash": "3fb08c11d7a42a70",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/add-logo-to-video/": {
-  "hash": "3c270a702e3920cb",
-  "lastmod": "2026-12-15"
+  "hash": "817d0a76f55ebd10",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/add-music-to-video/": {
-  "hash": "695ee2d8cc6fca8b",
-  "lastmod": "2026-12-15"
+  "hash": "e742a48756f8d1da",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/add-text-to-video/": {
-  "hash": "f06abd3ea2bb2b47",
-  "lastmod": "2026-12-15"
+  "hash": "cb4bbd94ce016e12",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/audio-converter/": {
-  "hash": "6752f1dc9f32379c",
-  "lastmod": "2026-12-15"
+  "hash": "d787c9b4e7aa26dd",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/audio-cutter/": {
-  "hash": "7d8fbb18a8e8a60e",
-  "lastmod": "2026-12-15"
+  "hash": "a3584745ebc5803b",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/audio-joiner/": {
-  "hash": "ef41e21f6b260e9a",
-  "lastmod": "2026-12-15"
+  "hash": "63df63a104602222",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/audio-to-video/": {
-  "hash": "6758bff84b07bf9f",
-  "lastmod": "2026-12-15"
+  "hash": "d9c0cb32884e91e6",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/auto-montage/": {
-  "hash": "cdac526d97fc3f2b",
-  "lastmod": "2026-12-15"
+  "hash": "f3e517a355e7bccd",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/auto-subtitles/": {
-  "hash": "0cb5205ec828af2f",
-  "lastmod": "2026-12-15"
+  "hash": "e1feacd18c84dc04",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/blur-background-video/": {
-  "hash": "a965a287034b812e",
-  "lastmod": "2026-12-15"
+  "hash": "1728875186dd1753",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/boomerang-video/": {
-  "hash": "09df54cfcf34ae44",
-  "lastmod": "2026-12-15"
+  "hash": "550b236af3c505bc",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/bpm-detector/": {
-  "hash": "b4debe9ae9aba082",
-  "lastmod": "2026-12-15"
+  "hash": "175426674f6a04be",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/burn-subtitles/": {
-  "hash": "ad89dd143debbf04",
-  "lastmod": "2026-12-15"
+  "hash": "d329ef25ee2cbbb7",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/change-key/": {
-  "hash": "5a1120e19b36986f",
-  "lastmod": "2026-12-15"
+  "hash": "72e8b7cafccb090f",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/crop-video/": {
-  "hash": "12da028203c2e6fc",
-  "lastmod": "2026-12-15"
+  "hash": "ab957b72a9dd5607",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/cut-part-of-video/": {
-  "hash": "050eb8bf7f0cbc26",
-  "lastmod": "2026-12-15"
+  "hash": "b15ad7758e5191f3",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/fade-video/": {
-  "hash": "54511a27b4c5e891",
-  "lastmod": "2026-12-15"
+  "hash": "d4ddecdd2facb7f4",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/key-finder/": {
-  "hash": "417b3c5b1cd5d908",
-  "lastmod": "2026-12-15"
+  "hash": "f7c8513b4bc77418",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/loop-video/": {
-  "hash": "17ab112df26b875d",
-  "lastmod": "2026-12-15"
+  "hash": "0f95b1ec06016ca5",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/merge-videos/": {
-  "hash": "eb1f301f7c59d0a0",
-  "lastmod": "2026-12-15"
+  "hash": "da1523d73ae1cf47",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/normalize-audio/": {
-  "hash": "fd1112f74d0c626b",
-  "lastmod": "2026-12-15"
+  "hash": "e500b7cba3b1430f",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/photos-to-video/": {
-  "hash": "6d4fb7a048318c23",
-  "lastmod": "2026-12-15"
+  "hash": "76162dc60868423b",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/remove-audio-from-video/": {
-  "hash": "693f02cbb646054f",
-  "lastmod": "2026-12-15"
+  "hash": "6a4f19da33ccbf37",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/remove-background-noise/": {
-  "hash": "db774c62523a640b",
-  "lastmod": "2026-12-15"
+  "hash": "d6da2649895d4324",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/remove-silence-from-video/": {
-  "hash": "8b5a8fdf0d9e86ca",
-  "lastmod": "2026-12-15"
+  "hash": "25261cf5f3f0c1a7",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/remove-video-background/": {
-  "hash": "197074e14459ae63",
-  "lastmod": "2026-12-15"
+  "hash": "fd7838f30931cc68",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/resize-video/": {
-  "hash": "2decaf2aaf890009",
-  "lastmod": "2026-12-15"
+  "hash": "ddb4b3b0d5677355",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/reverse-video/": {
-  "hash": "bd2cf0605982d1dc",
-  "lastmod": "2026-12-15"
+  "hash": "49fc55aa06c860d6",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/rotate-video/": {
-  "hash": "e4e4500be8d9d2e5",
-  "lastmod": "2026-12-15"
+  "hash": "514a732aa712b420",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/scene-detector/": {
-  "hash": "596d156ba666af4c",
-  "lastmod": "2026-12-15"
+  "hash": "fa1eb59a59ba6285",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/screen-recorder/": {
-  "hash": "cf053ad44a94f574",
-  "lastmod": "2026-12-15"
+  "hash": "3f4b92d9a62d4721",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/sped-up-slowed-reverb/": {
-  "hash": "a0b5e71db9634cb5",
-  "lastmod": "2026-12-15"
+  "hash": "11d729526754c507",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/split-screen-video/": {
-  "hash": "77e02c962dc75834",
-  "lastmod": "2026-12-15"
+  "hash": "793b3f0e4554146b",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/tap-tempo/": {
-  "hash": "bfcba1274a5cf718",
-  "lastmod": "2026-12-15"
+  "hash": "aba1f741e1300083",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/tiktok-captions/": {
-  "hash": "984183e7483306c9",
-  "lastmod": "2026-12-15"
+  "hash": "c005b894c13246f3",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-collage/": {
-  "hash": "c095fdba78f448f2",
-  "lastmod": "2026-12-15"
+  "hash": "cca48202f846ad2f",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-compressor/": {
-  "hash": "310943570bfc5f4a",
-  "lastmod": "2026-12-15"
+  "hash": "e77cb2b06001d803",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-converter/": {
-  "hash": "75ed43b67ebfde18",
-  "lastmod": "2026-12-15"
+  "hash": "d10969e0a89fc303",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-editor/": {
-  "hash": "6f8351e9d0ffd5b3",
-  "lastmod": "2026-12-15"
+  "hash": "6ea17fb2a225ded1",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-filters/": {
-  "hash": "b6f5277b32c90670",
-  "lastmod": "2026-12-15"
+  "hash": "38fe803a019f9e53",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-info/": {
-  "hash": "75449428d1302ffb",
-  "lastmod": "2026-12-15"
+  "hash": "a58e96edc95f6d3e",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-progress-bar/": {
-  "hash": "c77b8d2e814fcc52",
-  "lastmod": "2026-12-15"
+  "hash": "c5ba598e0c169be6",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-speed/": {
-  "hash": "c69168c6a0642a61",
-  "lastmod": "2026-12-15"
+  "hash": "3a9586e95938d668",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-splitter/": {
-  "hash": "6db6fc39ed2c7fff",
-  "lastmod": "2026-12-15"
+  "hash": "a309b8cdc062f47f",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-to-frames/": {
-  "hash": "8f9d44514af8929f",
-  "lastmod": "2026-12-15"
+  "hash": "bc2c8357f54d762e",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-to-gif/": {
-  "hash": "2786df12a9c2e4d6",
-  "lastmod": "2026-12-15"
+  "hash": "6d3208305f470382",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-to-mp3/": {
-  "hash": "7286dd2f91cf3d1c",
-  "lastmod": "2026-12-15"
+  "hash": "f0addf115f190200",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-trimmer/": {
-  "hash": "f295ffffb31188ff",
-  "lastmod": "2026-12-15"
+  "hash": "986d085596ee602d",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/video-volume-booster/": {
-  "hash": "75ca6334018cb036",
-  "lastmod": "2026-12-15"
+  "hash": "a08a3badc3c3c12c",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/voice-recorder/": {
-  "hash": "eb99f41ecd478e73",
-  "lastmod": "2026-12-15"
+  "hash": "ddf78994a72561a5",
+  "lastmod": "2026-12-16"
  },
  "/ru/tools/webcam-recorder/": {
-  "hash": "de5b964b05752e7e",
-  "lastmod": "2026-12-15"
+  "hash": "f49bbe42f3a54655",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/add-border-to-video/": {
+  "hash": "c81fbf0168f74cd1",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/add-logo-to-video/": {
+  "hash": "ab34f9af4d61a25e",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/add-music-to-video/": {
+  "hash": "1ef13db9511c823a",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/add-text-to-video/": {
+  "hash": "67b6cf027f189ee4",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/audio-converter/": {
+  "hash": "0b6094ef957cdad2",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/audio-cutter/": {
+  "hash": "edb7ad6efe75dec9",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/audio-joiner/": {
+  "hash": "382efd69ae60b43e",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/audio-to-video/": {
+  "hash": "5c62f130d05ffe4e",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/auto-subtitles/": {
+  "hash": "d62e3e0e117f001a",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/blur-background-video/": {
+  "hash": "79810b3c99827d68",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/boomerang-video/": {
+  "hash": "b99aacb7f3599961",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/burn-subtitles/": {
+  "hash": "6240198b5a2c798c",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/change-key/": {
+  "hash": "3d1e005fd1c6731f",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/crop-video/": {
+  "hash": "07b896668027547b",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/cut-part-of-video/": {
+  "hash": "2018190c0c20da64",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/fade-video/": {
+  "hash": "0458b8991c90902a",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/key-finder/": {
+  "hash": "5278dc1ff3bcb606",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/loop-video/": {
+  "hash": "7daba945360d6227",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/merge-videos/": {
+  "hash": "1acbeca92a3fc4c7",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/normalize-audio/": {
+  "hash": "245b1e836d6183df",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/photos-to-video/": {
+  "hash": "fb9ed62548a0a326",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/remove-audio-from-video/": {
+  "hash": "41fea75f05d17cf7",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/remove-background-noise/": {
+  "hash": "e575509720ef7c3d",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/remove-silence-from-video/": {
+  "hash": "5cfec813194cbeb2",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/remove-video-background/": {
+  "hash": "cc86cbc019ada226",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/resize-video/": {
+  "hash": "9dfd1471bb7a13e0",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/reverse-video/": {
+  "hash": "a00cff0f39ac50ef",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/rotate-video/": {
+  "hash": "65f76ee2d2a09ff2",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/sped-up-slowed-reverb/": {
+  "hash": "42300df5d5f0678e",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/split-screen-video/": {
+  "hash": "2d2b59c389c37ac6",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/tiktok-captions/": {
+  "hash": "e2c8f2ab85608265",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-collage/": {
+  "hash": "a1b79b2dfa10479c",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-compressor/": {
+  "hash": "9329de798c7f8508",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-converter/": {
+  "hash": "e22402bf3bb1399e",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-editor/": {
+  "hash": "55083e25b725d3b9",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-filters/": {
+  "hash": "103225e258e87bcf",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-info/": {
+  "hash": "453f20d79fe4d296",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-progress-bar/": {
+  "hash": "3c7943166998be95",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-speed/": {
+  "hash": "692ced07684a8238",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-splitter/": {
+  "hash": "799dc2a4d286c2c6",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-to-frames/": {
+  "hash": "30c7a68924445c45",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-to-gif/": {
+  "hash": "052895457351e195",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-to-mp3/": {
+  "hash": "7fc73821d1c7f504",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-trimmer/": {
+  "hash": "c01eeb5c2dc03c29",
+  "lastmod": "2026-12-16"
+ },
+ "/ru/watch/video-volume-booster/": {
+  "hash": "972c8774870f7f0d",
+  "lastmod": "2026-12-16"
  },
  "/studio/": {
   "hash": "1def4e6342e6cfff",
@@ -1272,216 +2124,216 @@
   "lastmod": "2026-12-15"
  },
  "/tools/": {
-  "hash": "640fc16f4df9e741",
-  "lastmod": "2026-12-15"
+  "hash": "c67aa4ed65000ab0",
+  "lastmod": "2026-12-16"
  },
  "/tools/add-border-to-video/": {
-  "hash": "ce94d19c05073f3e",
-  "lastmod": "2026-12-15"
+  "hash": "b1f61500c6bfde56",
+  "lastmod": "2026-12-16"
  },
  "/tools/add-logo-to-video/": {
-  "hash": "24947ce573ac5919",
-  "lastmod": "2026-12-15"
+  "hash": "9dbe5205f8ae6e35",
+  "lastmod": "2026-12-16"
  },
  "/tools/add-music-to-video/": {
-  "hash": "dd3426624584becf",
-  "lastmod": "2026-12-15"
+  "hash": "ae086264a7556160",
+  "lastmod": "2026-12-16"
  },
  "/tools/add-text-to-video/": {
-  "hash": "1be1902416ccd966",
-  "lastmod": "2026-12-15"
+  "hash": "c2be4bd4dfd4c4c1",
+  "lastmod": "2026-12-16"
  },
  "/tools/audio-converter/": {
-  "hash": "f829c987868f3e9c",
-  "lastmod": "2026-12-15"
+  "hash": "754dc7c7e680b629",
+  "lastmod": "2026-12-16"
  },
  "/tools/audio-cutter/": {
-  "hash": "f8074945feb00846",
-  "lastmod": "2026-12-15"
+  "hash": "9307546bb8fe2e04",
+  "lastmod": "2026-12-16"
  },
  "/tools/audio-joiner/": {
-  "hash": "732f546c42912e0b",
-  "lastmod": "2026-12-15"
+  "hash": "9a5909ed9cfe7a1b",
+  "lastmod": "2026-12-16"
  },
  "/tools/audio-to-video/": {
-  "hash": "50f8e08ec4d0ed5f",
-  "lastmod": "2026-12-15"
+  "hash": "3962b4dd961899e8",
+  "lastmod": "2026-12-16"
  },
  "/tools/auto-montage/": {
-  "hash": "780ae77b33c25f35",
-  "lastmod": "2026-12-15"
+  "hash": "e7650aa12198d56f",
+  "lastmod": "2026-12-16"
  },
  "/tools/auto-subtitles/": {
-  "hash": "dffc1de8d71f457f",
-  "lastmod": "2026-12-15"
+  "hash": "8932f2caa0a27cd2",
+  "lastmod": "2026-12-16"
  },
  "/tools/blur-background-video/": {
-  "hash": "1ad48d9609277ce9",
-  "lastmod": "2026-12-15"
+  "hash": "076e1695d1994086",
+  "lastmod": "2026-12-16"
  },
  "/tools/boomerang-video/": {
-  "hash": "2b8e1649b20c15f0",
-  "lastmod": "2026-12-15"
+  "hash": "0d789e728087af37",
+  "lastmod": "2026-12-16"
  },
  "/tools/bpm-detector/": {
-  "hash": "64ce61c53a5ad8d7",
-  "lastmod": "2026-12-15"
+  "hash": "f3b7877e96f0acf0",
+  "lastmod": "2026-12-16"
  },
  "/tools/burn-subtitles/": {
-  "hash": "345ace706632a122",
-  "lastmod": "2026-12-15"
+  "hash": "ab4ba801fd19f4da",
+  "lastmod": "2026-12-16"
  },
  "/tools/change-key/": {
-  "hash": "a6c29dc96d428ebb",
-  "lastmod": "2026-12-15"
+  "hash": "5057238d96d8453c",
+  "lastmod": "2026-12-16"
  },
  "/tools/crop-video/": {
-  "hash": "1cb4d500c2ad2a22",
-  "lastmod": "2026-12-15"
+  "hash": "474a1861c88e2391",
+  "lastmod": "2026-12-16"
  },
  "/tools/cut-part-of-video/": {
-  "hash": "3b84019e1ac20a2e",
-  "lastmod": "2026-12-15"
+  "hash": "b87ef747e4fa5b0a",
+  "lastmod": "2026-12-16"
  },
  "/tools/fade-video/": {
-  "hash": "f81bda3f50c27938",
-  "lastmod": "2026-12-15"
+  "hash": "82d3e00b22be20bc",
+  "lastmod": "2026-12-16"
  },
  "/tools/key-finder/": {
-  "hash": "39a3855ccce8057a",
-  "lastmod": "2026-12-15"
+  "hash": "27dd3c4b5d24b604",
+  "lastmod": "2026-12-16"
  },
  "/tools/loop-video/": {
-  "hash": "e95858e7f1c1ad3b",
-  "lastmod": "2026-12-15"
+  "hash": "6253753e54ac612a",
+  "lastmod": "2026-12-16"
  },
  "/tools/merge-videos/": {
-  "hash": "f8fbf8412ac6ab14",
-  "lastmod": "2026-12-15"
+  "hash": "7f7476f0a1d4f18a",
+  "lastmod": "2026-12-16"
  },
  "/tools/normalize-audio/": {
-  "hash": "43b78ae4ae0f2e6d",
-  "lastmod": "2026-12-15"
+  "hash": "1981e8824ff3da2d",
+  "lastmod": "2026-12-16"
  },
  "/tools/photos-to-video/": {
-  "hash": "63eeeb2dc58b6c40",
-  "lastmod": "2026-12-15"
+  "hash": "57b78dbe1e7e4d77",
+  "lastmod": "2026-12-16"
  },
  "/tools/remove-audio-from-video/": {
-  "hash": "c4113af842109923",
-  "lastmod": "2026-12-15"
+  "hash": "e12517a1f2e5bb19",
+  "lastmod": "2026-12-16"
  },
  "/tools/remove-background-noise/": {
-  "hash": "c901ff9a2ba7aae7",
-  "lastmod": "2026-12-15"
+  "hash": "4c950bc6ae9fe7f3",
+  "lastmod": "2026-12-16"
  },
  "/tools/remove-silence-from-video/": {
-  "hash": "e8489bd0af304c30",
-  "lastmod": "2026-12-15"
+  "hash": "b19d8ee5413f19c5",
+  "lastmod": "2026-12-16"
  },
  "/tools/remove-video-background/": {
-  "hash": "4eed7beaa226e217",
-  "lastmod": "2026-12-15"
+  "hash": "53edbc4f6dbab0c3",
+  "lastmod": "2026-12-16"
  },
  "/tools/resize-video/": {
-  "hash": "f59dd0b491f7fc2f",
-  "lastmod": "2026-12-15"
+  "hash": "d7d7b09f4fb86438",
+  "lastmod": "2026-12-16"
  },
  "/tools/reverse-video/": {
-  "hash": "bd21465c61d584d4",
-  "lastmod": "2026-12-15"
+  "hash": "c4710d6dc8222cab",
+  "lastmod": "2026-12-16"
  },
  "/tools/rotate-video/": {
-  "hash": "3a162499d010212d",
-  "lastmod": "2026-12-15"
+  "hash": "f5c0e233451ef7dc",
+  "lastmod": "2026-12-16"
  },
  "/tools/scene-detector/": {
-  "hash": "932d9ae965b17e45",
-  "lastmod": "2026-12-15"
+  "hash": "085bcbb1820a2f84",
+  "lastmod": "2026-12-16"
  },
  "/tools/screen-recorder/": {
-  "hash": "6ca8817265e5db96",
-  "lastmod": "2026-12-15"
+  "hash": "e54c60ed5a9e4d46",
+  "lastmod": "2026-12-16"
  },
  "/tools/sped-up-slowed-reverb/": {
-  "hash": "71d5c15c5e705535",
-  "lastmod": "2026-12-15"
+  "hash": "5e9a244fe25951ba",
+  "lastmod": "2026-12-16"
  },
  "/tools/split-screen-video/": {
-  "hash": "dc9e5d366e63086d",
-  "lastmod": "2026-12-15"
+  "hash": "8d9620511398daa1",
+  "lastmod": "2026-12-16"
  },
  "/tools/tap-tempo/": {
-  "hash": "9f4a6f2f7e09776a",
-  "lastmod": "2026-12-15"
+  "hash": "8e5d69c2a355bbf4",
+  "lastmod": "2026-12-16"
  },
  "/tools/tiktok-captions/": {
-  "hash": "9db86825d5bb88a2",
-  "lastmod": "2026-12-15"
+  "hash": "d79248078ff37ee0",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-collage/": {
-  "hash": "ee67a81b17b028d1",
-  "lastmod": "2026-12-15"
+  "hash": "c7c0a97008591810",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-compressor/": {
-  "hash": "ccfebed722a37cc2",
-  "lastmod": "2026-12-15"
+  "hash": "2c786a0af03e9f53",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-converter/": {
-  "hash": "0a1ebefc750bedd4",
-  "lastmod": "2026-12-15"
+  "hash": "1b0720c1cd0f7969",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-editor/": {
-  "hash": "273d7244f8e20508",
-  "lastmod": "2026-12-15"
+  "hash": "aac96a08c8da2bb6",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-filters/": {
-  "hash": "3d1fa53ca409be20",
-  "lastmod": "2026-12-15"
+  "hash": "06e7632936dd8ab1",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-info/": {
-  "hash": "cb5bc9ae2df27a9d",
-  "lastmod": "2026-12-15"
+  "hash": "ff91d6d9b7f4496e",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-progress-bar/": {
-  "hash": "90e5d8874ffb0638",
-  "lastmod": "2026-12-15"
+  "hash": "7a4a5ce4905ffd31",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-speed/": {
-  "hash": "5762c85e692ecb02",
-  "lastmod": "2026-12-15"
+  "hash": "afaec050f0ce5e95",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-splitter/": {
-  "hash": "f4d5bc0e2727a3f2",
-  "lastmod": "2026-12-15"
+  "hash": "1a1764503619211d",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-to-frames/": {
-  "hash": "8cbd37f14f7dcd37",
-  "lastmod": "2026-12-15"
+  "hash": "b38de4791fbd81d8",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-to-gif/": {
-  "hash": "bb4c00c4d000b1f1",
-  "lastmod": "2026-12-15"
+  "hash": "1e8541b24c6b571b",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-to-mp3/": {
-  "hash": "9f2b7a64c3692ac5",
-  "lastmod": "2026-12-15"
+  "hash": "0f4bf1a1ba9126f5",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-trimmer/": {
-  "hash": "87bfcd25c56c0ed7",
-  "lastmod": "2026-12-15"
+  "hash": "0895bcaf8dae44e9",
+  "lastmod": "2026-12-16"
  },
  "/tools/video-volume-booster/": {
-  "hash": "eea39a6a21ca1529",
-  "lastmod": "2026-12-15"
+  "hash": "618c87ea55d9b454",
+  "lastmod": "2026-12-16"
  },
  "/tools/voice-recorder/": {
-  "hash": "2151d50215562cf7",
-  "lastmod": "2026-12-15"
+  "hash": "e808241d58eca4d0",
+  "lastmod": "2026-12-16"
  },
  "/tools/webcam-recorder/": {
-  "hash": "fb95b5baa75fcf96",
-  "lastmod": "2026-12-15"
+  "hash": "b438b0bd91990c5f",
+  "lastmod": "2026-12-16"
  },
  "/tr/": {
   "hash": "162b8644a4194012",
@@ -1528,199 +2380,575 @@
   "lastmod": "2026-12-15"
  },
  "/tr/tools/": {
-  "hash": "0c949dd8176a959a",
-  "lastmod": "2026-12-15"
+  "hash": "d80f1cef85d573d3",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/add-border-to-video/": {
-  "hash": "1d111a86cf85f412",
-  "lastmod": "2026-12-15"
+  "hash": "2a6cfa64578f431d",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/add-logo-to-video/": {
-  "hash": "3f9f933d485b9ec7",
-  "lastmod": "2026-12-15"
+  "hash": "a52aa775f8179f47",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/add-music-to-video/": {
-  "hash": "c273ee6b5932f9eb",
-  "lastmod": "2026-12-15"
+  "hash": "780bbe2e35d431f2",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/add-text-to-video/": {
-  "hash": "415c410e986de7f2",
-  "lastmod": "2026-12-15"
+  "hash": "254286f8d6e6a7f5",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/audio-converter/": {
-  "hash": "b22dd92fd7ea2644",
-  "lastmod": "2026-12-15"
+  "hash": "37dfd20f6bed7455",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/audio-cutter/": {
-  "hash": "94c4637d32f60382",
-  "lastmod": "2026-12-15"
+  "hash": "4d2f9fd96d7096ca",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/audio-joiner/": {
-  "hash": "bb35a86ec0d983b1",
-  "lastmod": "2026-12-15"
+  "hash": "b5c447915bdfd835",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/audio-to-video/": {
-  "hash": "92fa8400e143276e",
-  "lastmod": "2026-12-15"
+  "hash": "d27a5c4025da8c58",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/auto-montage/": {
-  "hash": "847ff854578b02d4",
-  "lastmod": "2026-12-15"
+  "hash": "37a21aa621fa6711",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/auto-subtitles/": {
-  "hash": "d2d2c60d93a1bcad",
-  "lastmod": "2026-12-15"
+  "hash": "44e2d0b22f5472c4",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/blur-background-video/": {
-  "hash": "e9894824b34356ad",
-  "lastmod": "2026-12-15"
+  "hash": "a06d2e7bda8d100c",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/boomerang-video/": {
-  "hash": "93b8b4922fb5e459",
-  "lastmod": "2026-12-15"
+  "hash": "cc95ab2e450cee79",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/bpm-detector/": {
-  "hash": "ca1dd939591dd880",
-  "lastmod": "2026-12-15"
+  "hash": "5ae0f0c9ec615d32",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/burn-subtitles/": {
-  "hash": "57611956ce08bee2",
-  "lastmod": "2026-12-15"
+  "hash": "227b0fb879526442",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/change-key/": {
-  "hash": "c38740c58d66a79d",
-  "lastmod": "2026-12-15"
+  "hash": "58c6a3d557313411",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/crop-video/": {
-  "hash": "ef120dab8ce77a3c",
-  "lastmod": "2026-12-15"
+  "hash": "7c39a94b13fece4d",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/cut-part-of-video/": {
-  "hash": "4119c6c7f0704151",
-  "lastmod": "2026-12-15"
+  "hash": "ee5caf80dc33549c",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/fade-video/": {
-  "hash": "f7544713aef3405d",
-  "lastmod": "2026-12-15"
+  "hash": "4960aecc6e1777ca",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/key-finder/": {
-  "hash": "fcf89500b51ffed6",
-  "lastmod": "2026-12-15"
+  "hash": "aa6ed1a4798c251a",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/loop-video/": {
-  "hash": "c968ffb10cb357a9",
-  "lastmod": "2026-12-15"
+  "hash": "635e58b68b188fb9",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/merge-videos/": {
-  "hash": "c11e28a0d1b3da34",
-  "lastmod": "2026-12-15"
+  "hash": "e53e510e2f36aec2",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/normalize-audio/": {
-  "hash": "8d575f3a9977356a",
-  "lastmod": "2026-12-15"
+  "hash": "bcda23890fcff037",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/photos-to-video/": {
-  "hash": "87cd7b8b23f623b1",
-  "lastmod": "2026-12-15"
+  "hash": "c64ff907467707a1",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/remove-audio-from-video/": {
-  "hash": "9eef58b485834973",
-  "lastmod": "2026-12-15"
+  "hash": "cbd5f83f335c3e5d",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/remove-background-noise/": {
-  "hash": "9c9d06c72721c506",
-  "lastmod": "2026-12-15"
+  "hash": "079635f98357209e",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/remove-silence-from-video/": {
-  "hash": "800e9528240276be",
-  "lastmod": "2026-12-15"
+  "hash": "486067b003f19754",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/resize-video/": {
-  "hash": "adc2866ae673e2d7",
-  "lastmod": "2026-12-15"
+  "hash": "a7cb53206cc2d87a",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/reverse-video/": {
-  "hash": "56836e4bfcdc2b2c",
-  "lastmod": "2026-12-15"
+  "hash": "3bf053a426b6203c",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/rotate-video/": {
-  "hash": "0ff80d3624a26839",
-  "lastmod": "2026-12-15"
+  "hash": "8388114bbb9001d8",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/scene-detector/": {
-  "hash": "c2f68098049f9bd4",
-  "lastmod": "2026-12-15"
+  "hash": "0f4bd4b5cdc4c6d0",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/screen-recorder/": {
-  "hash": "1511ff0d38f49f6e",
-  "lastmod": "2026-12-15"
+  "hash": "d3193c7e743c768d",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/sped-up-slowed-reverb/": {
-  "hash": "a8939e5d1a3578f5",
-  "lastmod": "2026-12-15"
+  "hash": "e4558e88bdc78f0e",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/split-screen-video/": {
-  "hash": "31e9e747c4101aab",
-  "lastmod": "2026-12-15"
+  "hash": "5d9651c8a24fdef8",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/tiktok-captions/": {
-  "hash": "56927a9f10a2e1c4",
-  "lastmod": "2026-12-15"
+  "hash": "1b7615e1324db77a",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-collage/": {
-  "hash": "1c5ce9bd3d77c194",
-  "lastmod": "2026-12-15"
+  "hash": "2df701b5af18d1b5",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-compressor/": {
-  "hash": "a5acd50d4bd41291",
-  "lastmod": "2026-12-15"
+  "hash": "815f499966894e17",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-converter/": {
-  "hash": "6051e6c54fe4eda5",
-  "lastmod": "2026-12-15"
+  "hash": "01517203e5bdaf1f",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-filters/": {
-  "hash": "c137eb95a78b20dd",
-  "lastmod": "2026-12-15"
+  "hash": "14dcf200ee3da698",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-info/": {
-  "hash": "ebb2be6124638500",
-  "lastmod": "2026-12-15"
+  "hash": "4383c1961af2a8e6",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-progress-bar/": {
-  "hash": "0f295268c6426889",
-  "lastmod": "2026-12-15"
+  "hash": "7667354bbb10585d",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-speed/": {
-  "hash": "79281d6a396794a6",
-  "lastmod": "2026-12-15"
+  "hash": "7b89b8b38cff4ee1",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-splitter/": {
-  "hash": "eb15616293456787",
-  "lastmod": "2026-12-15"
+  "hash": "e517b91db07d9d94",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-to-gif/": {
-  "hash": "d80663b37a3a7a87",
-  "lastmod": "2026-12-15"
+  "hash": "0811422f3c39f15f",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-to-mp3/": {
-  "hash": "912b6735caa9638f",
-  "lastmod": "2026-12-15"
+  "hash": "551f38996b3eac47",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-trimmer/": {
-  "hash": "7707dc0706e55134",
-  "lastmod": "2026-12-15"
+  "hash": "ccb5079690236ec2",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/video-volume-booster/": {
-  "hash": "665d9749feca8348",
-  "lastmod": "2026-12-15"
+  "hash": "695ae59ca70a8bb3",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/voice-recorder/": {
-  "hash": "834f576ec6b53ed2",
-  "lastmod": "2026-12-15"
+  "hash": "54e7e4707802799f",
+  "lastmod": "2026-12-16"
  },
  "/tr/tools/webcam-recorder/": {
-  "hash": "81e17458fe4f79f2",
-  "lastmod": "2026-12-15"
+  "hash": "a50852d7f206c950",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/add-border-to-video/": {
+  "hash": "08d7a6a30471cdd8",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/add-logo-to-video/": {
+  "hash": "5cda248a614cc453",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/add-music-to-video/": {
+  "hash": "c2c1d932cec6778b",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/add-text-to-video/": {
+  "hash": "9ff6fb2c91352ae2",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/audio-converter/": {
+  "hash": "9f6f697365e77e50",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/audio-cutter/": {
+  "hash": "e7a74f8b812c4220",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/audio-joiner/": {
+  "hash": "b76ded75ad7e8772",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/audio-to-video/": {
+  "hash": "efad826bfa0db546",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/auto-subtitles/": {
+  "hash": "c41d32fba9b0f4d7",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/blur-background-video/": {
+  "hash": "f5c838c785487bb3",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/boomerang-video/": {
+  "hash": "02d1a4b24556a339",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/burn-subtitles/": {
+  "hash": "8387a807e5793083",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/change-key/": {
+  "hash": "ab6b38072b768f62",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/crop-video/": {
+  "hash": "fa87743dd686ede1",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/cut-part-of-video/": {
+  "hash": "19c4041c95e761af",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/fade-video/": {
+  "hash": "81bf9b61edac4559",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/key-finder/": {
+  "hash": "f0ba0212d531405a",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/loop-video/": {
+  "hash": "077ca624c2d5507e",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/merge-videos/": {
+  "hash": "465dec3cb8629636",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/normalize-audio/": {
+  "hash": "8866a7a1fa4f4687",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/photos-to-video/": {
+  "hash": "990ae4fee8c9e159",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/remove-audio-from-video/": {
+  "hash": "252f3fd348d04e95",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/remove-background-noise/": {
+  "hash": "3f6d1b3f4e6b4bfe",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/remove-silence-from-video/": {
+  "hash": "8bff9019b1a46619",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/resize-video/": {
+  "hash": "d253e29579a82880",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/reverse-video/": {
+  "hash": "3012bacdf8011e46",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/rotate-video/": {
+  "hash": "a5b7a68bd883fe2b",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/sped-up-slowed-reverb/": {
+  "hash": "3919ed8627550f2d",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/split-screen-video/": {
+  "hash": "a2293dc5c432fee3",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/tiktok-captions/": {
+  "hash": "e504ccbac630c89c",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-collage/": {
+  "hash": "9c0f13b1f9ef257d",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-compressor/": {
+  "hash": "54b53f7c17c8701e",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-converter/": {
+  "hash": "3ca1570db36fdcd5",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-filters/": {
+  "hash": "b1ddbb0cfe95366b",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-info/": {
+  "hash": "cafc18d77a3ee884",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-progress-bar/": {
+  "hash": "244ac9bfef099d08",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-speed/": {
+  "hash": "577a4c9ba5fea795",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-splitter/": {
+  "hash": "2da11b15449e7c6b",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-to-gif/": {
+  "hash": "67c2890397096ae7",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-to-mp3/": {
+  "hash": "e82101275c1d802d",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-trimmer/": {
+  "hash": "98952c8b1c8409ea",
+  "lastmod": "2026-12-16"
+ },
+ "/tr/watch/video-volume-booster/": {
+  "hash": "bce97f74d0371fb5",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/add-border-to-video/": {
+  "hash": "f14d51be9453fe82",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/add-logo-to-video/": {
+  "hash": "13391c31106bc5ea",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/add-music-to-video/": {
+  "hash": "819ab519e5413807",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/add-text-to-video/": {
+  "hash": "aa1d433f9854ba5f",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/audio-converter/": {
+  "hash": "6696a5aad39fe9cf",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/audio-cutter/": {
+  "hash": "96b5cd2fdaeba38a",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/audio-joiner/": {
+  "hash": "8b1237110156cb86",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/audio-to-video/": {
+  "hash": "a146a104c8f36637",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/auto-montage/": {
+  "hash": "26cd7533c07d4d87",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/auto-subtitles/": {
+  "hash": "2ac6fc5ed4321b4e",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/blur-background-video/": {
+  "hash": "99cdda98928a31c2",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/boomerang-video/": {
+  "hash": "d477f468d3dd05fb",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/bpm-detector/": {
+  "hash": "9279581732172957",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/burn-subtitles/": {
+  "hash": "2bb3228cca6f23db",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/change-key/": {
+  "hash": "742b3ab4092c8b66",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/crop-video/": {
+  "hash": "df226b257b2411d3",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/cut-part-of-video/": {
+  "hash": "92835794f1a0a0c8",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/fade-video/": {
+  "hash": "3bf248b97d628e76",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/key-finder/": {
+  "hash": "128a5abc55e053b4",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/loop-video/": {
+  "hash": "1b80b794a3e1b3f4",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/merge-videos/": {
+  "hash": "612dbf2a8f545f86",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/normalize-audio/": {
+  "hash": "a44b355f9cca2719",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/photos-to-video/": {
+  "hash": "f7eedb8b6c033192",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/remove-audio-from-video/": {
+  "hash": "f01225c6befd2d6c",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/remove-background-noise/": {
+  "hash": "f9afa6b373fb1afb",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/remove-silence-from-video/": {
+  "hash": "df998895020a28f3",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/remove-video-background/": {
+  "hash": "b436d1e945e102ca",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/resize-video/": {
+  "hash": "4cb69394dbab782b",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/reverse-video/": {
+  "hash": "163515370ca5d457",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/rotate-video/": {
+  "hash": "6c27903cdec6716d",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/scene-detector/": {
+  "hash": "cb814325f7fa8711",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/screen-recorder/": {
+  "hash": "d47538fd72fb9b68",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/sped-up-slowed-reverb/": {
+  "hash": "25f77c8954bbaded",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/split-screen-video/": {
+  "hash": "6c41c71f59a93d31",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/tap-tempo/": {
+  "hash": "16713d72bf15d328",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/tiktok-captions/": {
+  "hash": "ece759466e5dfe77",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-collage/": {
+  "hash": "d501763ce6c87a6a",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-compressor/": {
+  "hash": "39474f899aff77a0",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-converter/": {
+  "hash": "11e35876bdc2d0e6",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-editor/": {
+  "hash": "5f1b9e27a347be68",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-filters/": {
+  "hash": "905950e832680ce6",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-info/": {
+  "hash": "cae5b944c3edc5e6",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-progress-bar/": {
+  "hash": "31defb29a8cfb98c",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-speed/": {
+  "hash": "2830a45d7788ade1",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-splitter/": {
+  "hash": "12297a3c5b6ec039",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-to-frames/": {
+  "hash": "676eb142b5b01870",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-to-gif/": {
+  "hash": "3e2cd34d40060407",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-to-mp3/": {
+  "hash": "084e055201a9eae6",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-trimmer/": {
+  "hash": "9050eb698fe336ed",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/video-volume-booster/": {
+  "hash": "f1edbd0c36d988bc",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/voice-recorder/": {
+  "hash": "237f9716b9734719",
+  "lastmod": "2026-12-16"
+ },
+ "/watch/webcam-recorder/": {
+  "hash": "32c966836e0a7430",
+  "lastmod": "2026-12-16"
  }
 }

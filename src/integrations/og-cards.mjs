@@ -67,6 +67,12 @@ const FILMS = join(ROOT, 'public/video/tools');
 
 function pictureOf(path) {
   const p = bare(path);
+  const watch = p.match(/^\/watch\/([a-z0-9-]+)\/$/);
+  if (watch) {
+    const lang = path.slice(0, -p.length).replaceAll('/', '');
+    const poster = watch[1] + '-916' + (lang ? '-' + lang : '') + '-poster.jpg';
+    return { film: join(FILMS, poster), label: 'Life2Film' };
+  }
   const tool = p.match(/^\/tools\/([a-z0-9-]+)\/$/);
   if (tool && existsSync(join(FILMS, `${tool[1]}-916-poster.jpg`))) return { film: join(FILMS, `${tool[1]}-916-poster.jpg`), label: 'Life2Film tools' };
   for (const [re, pick] of PICTURES) {

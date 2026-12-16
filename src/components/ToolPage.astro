@@ -23,6 +23,8 @@ import AgentBlock from './AgentBlock.astro';
 import FaqList from 'superduper-site-kit/astro/Faq.astro';
 import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
 import ToolColumns from 'superduper-site-kit/astro/ToolColumns.astro';
+import { filmLabels } from 'superduper-site-kit/seo';
+import { watchPath } from '../lib/watch';
 import ToolShort from 'superduper-site-kit/astro/ToolShort.astro';
 import AgentUse from './AgentUse.astro';
 
@@ -535,6 +537,7 @@ const jsonLd = {
         <div slot="side" class="tool-side">
         {short && (
           <ToolShort slug={slug} src={shortSrc.mp4} poster={shortSrc.poster} seconds={seconds} {...shortWords} />
+          <a href={watchPath(slug, voiceLang)}>{(filmLabels[lang] ?? filmLabels.en)[0]} ↗</a>
         )}
 
         {/*

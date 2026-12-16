@@ -2,6 +2,8 @@
 import CodeRow from 'superduper-site-kit/astro/CodeRow.astro';
 import Base from '../layouts/Base.astro';
 import { existsSync } from 'node:fs';
+import { filmLabels } from 'superduper-site-kit/seo';
+import { watchPath, videos } from '../lib/watch';
 import ToolShort from 'superduper-site-kit/astro/ToolShort.astro';
 import { SHORT_WORDS } from '../lib/short-words';
 import { GROUPS, TOOLS, byGroup } from '../lib/tools';
@@ -73,6 +75,7 @@ const jsonLd = {
       <div class="wrap">
         <h1>{words.heading}</h1>
         <p class="lede">{words.lede}</p>
+        <a href={videos.find(item => item.lang === lang)?.video.url ?? watchPath(videos[0].slug)}>{(filmLabels[lang] ?? filmLabels.en)[0]} ↗</a>
         {trailer && (
           <ToolShort slug="life2film-tools-trailer" ratio="169" src={`${trailer}.mp4`} poster={`${trailer}-poster.jpg`}
             label={words.heading} placement="tools-trailer" class="trailer" {...(SHORT_WORDS[lang] ?? {})} />

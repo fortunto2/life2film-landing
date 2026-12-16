@@ -4,6 +4,12 @@ Track started 5 Dec 2026 (Rustam). ~30 s per tool (never over 60), hook in the f
 working, end card with the URL. Job: traffic from YouTube to the tool page. On the page the video sits
 below the tool and the app offers; the page works without it.
 
+## Watch pages
+
+The portrait player links to `/watch/<slug>/` or `/<language>/watch/<slug>/` for a dubbed film. The audio determines the watch URL. Link fallback players to the English page. Only actual dubs appear as translated alternatives. Keep the tool and watch pages self-canonical. The player, VideoObject and `/video-sitemap.xml` use the same media URLs. The video sitemap lists only local watch pages.
+
+The shared kit builds the English sequence from both catalogs. When either catalog changes, ship the new film with the tool and sync the superduper-tools revision on both sites. Check that every next link has a reciprocal previous link across domains. Keep each dubbed feed in its own language.
+
 ## Where things live (course correction, 5 Dec: the engine is SuperDuperAI Studio)
 
 - Engine: `~/startups/active/superduperai-studio` (crate `production`, CLI `studio`), worktree
