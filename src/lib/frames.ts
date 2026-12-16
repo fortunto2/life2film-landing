@@ -37,7 +37,7 @@ function toRGB24(rgba: Uint8ClampedArray): Uint8Array {
   return rgb;
 }
 
-function seek(video: HTMLVideoElement, seconds: number): Promise<void> {
+export function seek(video: HTMLVideoElement, seconds: number): Promise<void> {
   return new Promise((resolve, reject) => {
     // A seek past the last frame never fires `seeked` on some browsers, so it is clamped.
     const target = Math.max(0, Math.min(seconds, video.duration - 0.02));

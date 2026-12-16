@@ -2,6 +2,7 @@
  * A boomerang: the clip forward, then backward, repeated, silent, optionally sped up. In the browser.
  */
 import { loadMediabunny } from './encode';
+import { seek } from './frames';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 /** Longest stretch of the source used: a boomerang is a moment. */
 export const MAX_SOURCE = 6;
@@ -41,12 +42,42 @@ export async function boomerang(file: File, loops: number, speed: number, onProg
   const cycle = boomerangTimes(len, 1, speed).map((t) => Math.round((t + from) * 1000) / 1000);
   const total = cycle.length * loops;
   let k = 0;
-  for (let l = 0; l < loops; l++) {
-    for await (const wrapped of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(cycle)) {
-      if (wrapped) ctx.drawImage(wrapped.canvas as OffscreenCanvas, 0, 0, width, height);
-      await vsource.add(k / FPS, 1 / FPS);
-      if (k % 15 === 0) onProgress?.(Math.min(0.95, k / total));
-      k++;
+  async function writeFrame() {
+    await vsource.add(k / FPS, 1 / FPS);
+    if (k % 15 === 0) onProgress?.(Math.min(0.95, k / total));
+    k++;
+  }
+  try {
+    for (let l = 0; l < loops; l++) {
+      for await (const wrapped of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(cycle)) {
+        if (wrapped) ctx.drawImage(wrapped.canvas as OffscreenCanvas, 0, 0, width, height);
+        await writeFrame();
+      }
+    }
+  } catch (error) {
+    if (!(error instanceof Error) || !/decoder failure|decoding error/i.test(error.message)) throw error;
+    // Safari can play an AVC file even when WebCodecs refuses it. Keep frames already encoded.
+    const player = document.createElement('video');
+    const url = URL.createObjectURL(file);
+    try {
+      player.muted = true;
+      player.playsInline = true;
+      player.preload = 'auto';
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => reject(error), 10000);
+        player.onloadeddata = () => { clearTimeout(timer); resolve(); };
+        player.onerror = () => { clearTimeout(timer); reject(error); };
+        player.src = url;
+      });
+      while (k < total) {
+        await seek(player, cycle[k % cycle.length]);
+        ctx.drawImage(player, 0, 0, width, height);
+        await writeFrame();
+      }
+    } finally {
+      player.removeAttribute('src');
+      player.load();
+      URL.revokeObjectURL(url);
     }
   }
   vsource.close();
