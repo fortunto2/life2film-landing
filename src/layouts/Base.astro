@@ -38,6 +38,9 @@ interface Props {
    * Canonical is a property of the URL a page is built at, never of whether siblings exist.
    */
   locales?: Lang[];
+  /** Keep the page out of the index while its links still count (`noindex, follow`). astro.config.mjs
+   *  leaves such pages out of the sitemap; today that is the localized watch pages (src/lib/watch.ts). */
+  noindex?: boolean;
   /**
    * Extra schema.org nodes for this page, appended to the site-wide graph.
    *
@@ -191,6 +194,7 @@ const jsonLd = {
   <meta name="twitter:image" content={`${SITE}${image}`} />
   <link rel="canonical" href={`${SITE}${localePath(lang, basePath)}`} />
   {feed && <link rel="alternate" type="application/rss+xml" title="Life2Film" href={feed} />}
+  {Astro.props.noindex && <meta name="robots" content="noindex, follow" />}
   {alternates.length > 1 && (
     <>
       {alternates.map((code) => (

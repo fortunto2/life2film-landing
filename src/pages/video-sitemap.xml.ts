@@ -1,4 +1,4 @@
 import { videoSitemap } from 'superduper-site-kit/seo';
-import { videos } from '../lib/watch';
+import { indexedWatch, videos } from '../lib/watch';
 
-export const GET = () => videoSitemap(videos.map(({ video }) => video));
+export const GET = () => videoSitemap(videos.filter(({ lang }) => indexedWatch(lang)).map(({ video }) => video));

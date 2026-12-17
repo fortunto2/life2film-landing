@@ -29,3 +29,13 @@ export const videos = TOOLS.filter(t => TOOL_SHORTS[t.slug]).flatMap(tool => {
     return { slug, lang, locales, name, seconds, files, toolUrl: toolPath(lang, slug), video };
   });
 });
+
+/**
+ * Which watch pages Google may index: the English ones only.
+ * Rustam, 2026-12-17: 307 watch pages were too many. A dubbed film already plays, with its
+ * VideoObject, on the localized tool page, so a localized watch page only competed with that page
+ * on the same query, with ~30 words of its own. Those pages stay for the player's feed: noindex,
+ * outside both sitemaps (astro.config.mjs filter, video-sitemap.xml.ts) and without hreflang.
+ * The English 52 are the cross-site feed (read 31 Dec).
+ */
+export const indexedWatch = (lang: Lang) => lang === 'en';

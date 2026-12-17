@@ -22,6 +22,8 @@ export default defineConfig({
   integrations: [
     ogCards(),
     sitemap({
+      // Localized watch pages are noindex (src/lib/watch.ts, indexedWatch): not in the sitemap either.
+      filter: (page) => !/\/(es|pt|id|ar|ru|tr)\/watch\//.test(new URL(page).pathname),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', es: 'es', pt: 'pt', id: 'id', ar: 'ar', ru: 'ru', tr: 'tr' },

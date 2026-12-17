@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import WatchFeed from 'superduper-site-kit/astro/WatchFeed.astro';
 import { englishFilms, filmNav, watchLd } from 'superduper-site-kit/seo';
 import { hostedBy } from 'superduper-tools/registry';
-import { videos, watchPath } from '../../../lib/watch';
+import { indexedWatch, videos, watchPath } from '../../../lib/watch';
 import { SHORT_WORDS } from '../../../lib/short-words';
 
 export function getStaticPaths() {
@@ -19,7 +19,7 @@ export function getStaticPaths() {
 }
 const { lang, slug, locales, files, video, toolUrl, nav } = Astro.props;
 ---
-<Base lang={lang} locales={locales} basePath={watchPath(slug)} title={video.name}
+<Base lang={lang} locales={indexedWatch(lang) ? ['en'] : [lang]} noindex={!indexedWatch(lang)} basePath={watchPath(slug)} title={video.name}
   description={video.description} schema={[watchLd(video)]}
   video={{ src: files.mp4, poster: files.poster, width: 540, height: 960 }}>
   <main>

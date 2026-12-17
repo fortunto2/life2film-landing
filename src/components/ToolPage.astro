@@ -23,6 +23,7 @@ import AgentBlock from './AgentBlock.astro';
 import FaqList from 'superduper-site-kit/astro/Faq.astro';
 import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
 import ToolColumns from 'superduper-site-kit/astro/ToolColumns.astro';
+import { videoUploadDate } from 'superduper-site-kit/seo';
 import { filmLabels } from 'superduper-site-kit/seo';
 import { watchPath } from '../lib/watch';
 import ToolShort from 'superduper-site-kit/astro/ToolShort.astro';
@@ -177,7 +178,7 @@ const jsonLd = {
       inLanguage: voiceLang,
       thumbnailUrl: `https://life2film.com${shortSrc.poster}`,
       contentUrl: `https://life2film.com${shortSrc.mp4}`,
-      uploadDate: short.lang_at?.[voiceLang] ?? short.uploaded,
+      uploadDate: videoUploadDate(short.lang_at?.[voiceLang] ?? short.uploaded),
       duration: `PT${seconds}S`,
       publisher: { '@id': 'https://life2film.com/#org' },
     }] : []),
@@ -187,7 +188,7 @@ const jsonLd = {
       description: film.description,
       thumbnailUrl: `https://life2film.com${filmFiles.poster}`,
       contentUrl: `https://life2film.com${filmFiles.mp4}`,
-      uploadDate: film.uploaded,
+      uploadDate: videoUploadDate(film.uploaded),
       duration: isoDuration(film.seconds),
       publisher: { '@id': 'https://life2film.com/#org' },
     }] : []),
