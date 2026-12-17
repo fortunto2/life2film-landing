@@ -144,6 +144,15 @@ const jsonLd = {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {/*
+    Some visitors' browsers fail every /_astro/ script on the first load (30 people in 14 d to
+    17 Dec 2026, RU, PK, BY, KZ and more; 6 of 30 chose a file), so the tool never starts. A retry
+    inside the page cannot help: the browser keeps a failed module for the document's lifetime.
+    One reload per path per minute does (bench _work/asset-bench: 0/2 tools alive -> 2/2; a
+    permanent block reloads once, no loop). Inline, because a bundled script would fail with the rest.
+    The 300 ms delay lets the analytics error beacon leave first. run-loop#47.
+  */}
+  <script is:inline>(function(){var K='sd-asset-reload';addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!/\/_astro\//.test(t.src||''))return;var p=location.pathname,n=Date.now(),l=null;try{l=sessionStorage.getItem(K)}catch(_){return}if(l){var i=l.lastIndexOf('|');if(l.slice(0,i)===p&&n-l.slice(i+1)<6e4)return}try{sessionStorage.setItem(K,p+'|'+n)}catch(_){return}setTimeout(function(){location.reload()},300)},true)})();</script>
   <!-- Safari on iPhone shows its own "Open / Get" banner for the app. `ct` makes those installs
        visible in App Store Connect as site-banner, beside site-hero and tool-<slug>. -->
   <meta name="apple-itunes-app" content="app-id=6761656888, affiliate-data=pt=128499174&ct=site-banner" />
