@@ -40,7 +40,7 @@ From 1 December to Christmas Eve, open the year in the calendar. Under the year 
 
 The one-minute version is free. Two and three minutes are in Pro. If it kept too much of one day, tell it in plain words, «more of the kids, less of the beach», and it cuts again.
 
-From Christmas Day the row changes to the holiday itself: a film of the holiday's own days, to music, free like every ordinary film. That is the second video, and our [Christmas montage post](/blog/christmas-video-montage/) is about it.
+From Christmas Day the row changes to the holiday itself: a film of the holiday's own days, to music, free like every ordinary film. That is the second video, and our [Christmas montage post](/blog/christmas-video-montage/) is about it. For the same year sent as a card, with a QR code for the paper one, see [video Christmas card](/blog/video-christmas-card/).
 
 ## When to send it
 

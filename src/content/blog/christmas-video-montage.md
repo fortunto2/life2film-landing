@@ -76,3 +76,5 @@ you ask for vertical.
 
 If the holiday film is part of a year-end set, the [year in review video](/blog/year-in-review-video-iphone/)
 post covers that, and [what each Life2Film preset does](/blog/life2film-presets/) explains which one to pick here.
+Eight more films for the family, from the year for the grandparents to a [video Christmas card](/blog/video-christmas-card/),
+are in [family Christmas video ideas](/blog/family-christmas-video-ideas/).
