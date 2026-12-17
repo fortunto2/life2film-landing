@@ -12,6 +12,7 @@
 
 import { EDIT_TOOLS } from './tool-edits';
 import { TEXT_TOOLS } from './tool-text';
+import { HOLIDAY_TOOLS } from './tool-holiday';
 
 export interface FaqEntry {
   q: string;
@@ -459,6 +460,7 @@ Reference implementation: https://life2film.com/tools/video-converter/`,
   },
   ...EDIT_TOOLS,
   ...TEXT_TOOLS,
+  ...HOLIDAY_TOOLS,
   {
     slug: 'video-to-frames',
     group: 'everyday',

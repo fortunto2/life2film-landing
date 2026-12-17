@@ -1,0 +1,251 @@
+---
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
+import type { Lang } from '../../i18n';
+import { localePath } from '../../i18n';
+import tracks from '../../lib/christmas-tracks.json';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+
+const WORDS: Partial<Record<Lang, Record<string, string>>> = {
+  en: { hint: 'photos and clips — JPG, PNG, HEIC, MP4, MOV', add: 'Add more', title: 'Title on the first shot', end: 'Line on the last shot', song: 'Music', own: 'My own song…', shape: 'Shape', auto: 'Like the photos', run: 'Make the video', up: 'Move up', down: 'Move down', remove: 'Remove', count: '{n} photos and clips, in this order', music: 'Finding the beats in the song…', render: 'Cutting to the music… {n}%', sound: 'Adding the music…', saved: 'Saved — {shots} shots cut to the music, {len}, {size}.', some: 'The song fits {n} of them: the rest were left out.', none: 'Add at least one photo or clip.', needSong: 'Choose your song file, or pick one of ours.', failed: 'Could not make it — {msg}', guide: 'Ideas for a Christmas video, and the year film the app makes', preview: 'The first shot, as it will look' },
+  ru: { hint: 'фото и видео — JPG, PNG, HEIC, MP4, MOV', add: 'Добавить ещё', title: 'Надпись на первом кадре', end: 'Строка в конце', song: 'Музыка', own: 'Своя песня…', shape: 'Формат', auto: 'Как у фото', run: 'Сделать видео', up: 'Выше', down: 'Ниже', remove: 'Убрать', count: 'Фото и видео: {n}, в этом порядке', music: 'Ищем доли в песне…', render: 'Режем под музыку… {n}%', sound: 'Кладём музыку…', saved: 'Сохранено — {shots} кадров под музыку, {len}, {size}.', some: 'В песню влезло {n}, остальные не вошли.', none: 'Добавьте хотя бы одно фото или видео.', needSong: 'Выберите файл своей песни или одну из наших.', failed: 'Не получилось — {msg}', guide: 'Как снять новогодний ролик и какой фильм года соберёт приложение', preview: 'Первый кадр, как он будет выглядеть' },
+  es: { hint: 'fotos y clips — JPG, PNG, HEIC, MP4, MOV', add: 'Añadir más', title: 'Título en la primera toma', end: 'Línea en la última toma', song: 'Música', own: 'Mi propia canción…', shape: 'Formato', auto: 'Como las fotos', run: 'Crear el video', up: 'Subir', down: 'Bajar', remove: 'Quitar', count: '{n} fotos y clips, en este orden', music: 'Buscando los beats de la canción…', render: 'Cortando con la música… {n}%', sound: 'Añadiendo la música…', saved: 'Guardado — {shots} tomas al ritmo de la música, {len}, {size}.', some: 'La canción da para {n}: el resto quedó fuera.', none: 'Añade al menos una foto o un clip.', needSong: 'Elige tu canción o una de las nuestras.', failed: 'No se pudo — {msg}', guide: 'Ideas para un video de Navidad y la película del año que hace la app', preview: 'La primera toma, tal como se verá' },
+  pt: { hint: 'fotos e clipes — JPG, PNG, HEIC, MP4, MOV', add: 'Adicionar mais', title: 'Título na primeira cena', end: 'Frase na última cena', song: 'Música', own: 'Minha música…', shape: 'Formato', auto: 'Como as fotos', run: 'Criar o vídeo', up: 'Subir', down: 'Descer', remove: 'Remover', count: '{n} fotos e clipes, nesta ordem', music: 'Encontrando as batidas da música…', render: 'Cortando no ritmo… {n}%', sound: 'Adicionando a música…', saved: 'Salvo — {shots} cenas no ritmo da música, {len}, {size}.', some: 'A música comporta {n}: o resto ficou de fora.', none: 'Adicione pelo menos uma foto ou clipe.', needSong: 'Escolha sua música ou uma das nossas.', failed: 'Não foi possível — {msg}', guide: 'Ideias para um vídeo de Natal e o filme do ano que o app faz', preview: 'A primeira cena, como vai ficar' },
+  tr: { hint: 'fotoğraflar ve klipler — JPG, PNG, HEIC, MP4, MOV', add: 'Daha ekle', title: 'İlk karedeki başlık', end: 'Son karedeki satır', song: 'Müzik', own: 'Kendi şarkım…', shape: 'Biçim', auto: 'Fotoğraflar gibi', run: 'Videoyu yap', up: 'Yukarı', down: 'Aşağı', remove: 'Kaldır', count: '{n} fotoğraf ve klip, bu sırayla', music: 'Şarkının vuruşları bulunuyor…', render: 'Müziğe göre kesiliyor… %{n}', sound: 'Müzik ekleniyor…', saved: 'Kaydedildi — müziğe göre {shots} kare, {len}, {size}.', some: 'Şarkıya {n} tanesi sığdı, kalanlar dışarıda kaldı.', none: 'En az bir fotoğraf veya klip ekleyin.', needSong: 'Kendi şarkınızı ya da bizimkilerden birini seçin.', failed: 'Yapılamadı — {msg}', guide: 'Yılbaşı videosu fikirleri ve uygulamanın yaptığı yıl filmi', preview: 'İlk kare, böyle görünecek' },
+};
+const words = WORDS[lang] ?? WORDS.en!;
+// The guide that fits the locale's holiday: Christmas where it is the big one, the New Year in ru and tr.
+const guide = lang === 'ru' || lang === 'tr' ? localePath(lang, '/guides/new-year-video/') : ['en', 'es', 'pt'].includes(lang) ? localePath(lang, '/guides/christmas-greeting-video/') : null;
+const trackName = (t: (typeof tracks)[number]) => (t.title as Record<string, string>)[lang] ?? t.title.en;
+---
+
+<div class="tool" slot="tool" data-film="subject">
+  <ToolStrings lang={lang} words={words} />
+  <div id="hv" data-lang={lang} hidden></div>
+  <ToolDrop lang={lang} accept="image/*,video/*,audio/*" multiple formats={words.hint} />
+  <div id="editor" hidden>
+    <div class="stage">
+      <canvas id="preview" width="540" height="960" aria-label={words.preview}></canvas>
+      <div class="side">
+        <label class="field-row"><span class="muted">{words.title}</span><input type="text" id="title" maxlength="60" /></label>
+        <label class="field-row"><span class="muted">{words.end}</span><input type="text" id="endLine" maxlength="60" /></label>
+        <div class="controls">
+          <label class="control"><span class="muted">{words.song}</span>
+            <select id="track">
+              {tracks.map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t)}</option>)}
+              <option value="own">{words.own}</option>
+            </select></label>
+          <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" hidden />
+          <label class="control"><span class="muted">{words.shape}</span>
+            <select id="shape"><option value="auto" selected>{words.auto}</option><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></label>
+        </div>
+        <p class="muted small" id="songName" hidden></p>
+      </div>
+    </div>
+    <p class="muted small" id="count"></p>
+    <ol class="items" id="items"></ol>
+    <div class="controls">
+      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="image/*,video/*" multiple hidden /></label>
+      <span class="spacer"></span>
+      <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
+    </div>
+  </div>
+  <ToolStatus />
+  {guide && <p class="muted small" data-film="skip"><a class="link" href={guide}>{words.guide} →</a></p>}
+</div>
+
+<style>
+  .stage { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  #preview { width: 180px; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-line); background: var(--color-surface-overlay); }
+  .side { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
+  .side .controls { margin-top: 4px; }
+  .field-row { display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); }
+  .field-row input { width: 100%; box-sizing: border-box; }
+  .small { font-size: var(--text-xs); }
+  .items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .items :global(li) { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface-overlay); aspect-ratio: 3 / 4; }
+  .items :global(li img), .items :global(li video) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .items :global(.acts) { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; padding: 4px; background: linear-gradient(transparent, var(--color-surface)); }
+  .items :global(.acts button) { background: var(--color-surface-raised); border: 1px solid var(--color-line-strong); color: var(--color-fg); border-radius: var(--radius-md); padding: 0 8px; cursor: pointer; font-size: var(--text-sm); line-height: 1.6; }
+  .items :global(.acts button:disabled) { opacity: 0.35; cursor: default; }
+  .items :global(.n) { position: absolute; top: 4px; left: 6px; font-size: var(--text-xs); color: var(--color-fg); text-shadow: 0 1px 2px var(--color-surface); }
+  label.ghost { cursor: pointer; }
+  .link { color: var(--color-accent); text-decoration: none; font-weight: 500; }
+  .link:hover { text-decoration: underline; }
+  @media (max-width: 480px) { #preview { width: 132px; } }
+</style>
+
+<script>
+  import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { el, toolWords } from '../../lib/strings';
+  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { explainFailure } from '../../lib/failure-text';
+  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type Shape } from '../../lib/holiday-video-maker';
+  import tracks from '../../lib/christmas-tracks.json';
+  import type { Lang } from '../../i18n';
+
+  const w = toolWords();
+  const lang = (el('hv').dataset.lang ?? 'en') as Lang;
+  const drop = el<HTMLLabelElement>('drop');
+  const words = greeting(lang, new Date());
+  el<HTMLInputElement>('title').value = words.title;
+  el<HTMLInputElement>('endLine').value = words.end;
+
+  let items: File[] = [];
+  let urls: string[] = [];
+  let own: File | null = null;
+  let busy = false;
+
+  // --- the preview: the first item under the title, drawn by the same function as the render ---
+  const preview = el<HTMLCanvasElement>('preview');
+  let firstPicture: CanvasImageSource | null = null;
+  let firstSize = { width: 9, height: 16 };
+  function drawPreview() {
+    const shape = el<HTMLSelectElement>('shape').value as Shape;
+    const [rw, rh] = shape === '16:9' ? [16, 9] : shape === '1:1' ? [1, 1] : shape === '9:16' ? [9, 16] : firstSize.height >= firstSize.width ? [9, 16] : [16, 9];
+    const W = 540, H = Math.round((540 * rh) / rw);
+    preview.width = W; preview.height = H;
+    const ctx = preview.getContext('2d')!;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+    if (firstPicture) {
+      const s = Math.max(W / firstSize.width, H / firstSize.height);
+      ctx.drawImage(firstPicture, (W - firstSize.width * s) / 2, (H - firstSize.height * s) / 2, firstSize.width * s, firstSize.height * s);
+    }
+    drawLine(ctx, el<HTMLInputElement>('title').value, W, H, 'title', 1);
+  }
+  async function loadFirst() {
+    const f = items[0];
+    firstPicture = null;
+    if (!f) return;
+    if (isPhoto(f)) {
+      const b = await createImageBitmap(f).catch(() => null);
+      if (b && items[0] === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
+    } else {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.src = `${URL.createObjectURL(f)}#t=1`;
+      await new Promise((r) => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); });
+      if (v.videoWidth && items[0] === f) { firstPicture = v; firstSize = { width: v.videoWidth, height: v.videoHeight }; }
+    }
+    drawPreview();
+  }
+
+  // --- the list: thumbnails in film order, each movable and removable ---
+  function render() {
+    const list = el('items');
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    urls = items.map((f) => URL.createObjectURL(f));
+    list.replaceChildren(...items.map((f, i) => {
+      const li = document.createElement('li');
+      const pic = isPhoto(f) ? Object.assign(document.createElement('img'), { src: urls[i], alt: '' }) : Object.assign(document.createElement('video'), { src: `${urls[i]}#t=1`, muted: true, playsInline: true, preload: 'metadata' });
+      const n = Object.assign(document.createElement('span'), { className: 'n', textContent: String(i + 1) });
+      const acts = Object.assign(document.createElement('div'), { className: 'acts' });
+      const mk = (label: string, text: string, act: () => void, off = false) => {
+        const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text, title: label, disabled: off });
+        b.setAttribute('aria-label', label);
+        b.addEventListener('click', () => { act(); render(); if (i <= 1) void loadFirst(); });
+        return b;
+      };
+      acts.append(
+        mk(w.up, '←', () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; }, i === 0),
+        mk(w.remove, '×', () => { items.splice(i, 1); }),
+        mk(w.down, '→', () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; }, i === items.length - 1),
+      );
+      li.append(pic, n, acts);
+      return li;
+    }));
+    el('count').textContent = w.count.replace('{n}', String(items.length));
+    el('editor').hidden = items.length === 0;
+  }
+
+  function setOwn(f: File) {
+    own = f;
+    el<HTMLSelectElement>('track').value = 'own';
+    el('songName').textContent = f.name;
+    el('songName').hidden = false;
+    fileChosen(f, 'picker');
+  }
+
+  function addFiles(list: FileList | null | undefined, how: 'picker' | 'drop') {
+    const all = [...(list ?? [])];
+    const song = all.find(isSong);
+    if (song) setOwn(song);
+    const chosen = all.filter((f) => isPhoto(f) || isClip(f));
+    if (!chosen.length) return;
+    fileChosen(chosen[0], how);
+    const wasEmpty = items.length === 0;
+    items.push(...chosen);
+    hideStatus();
+    render();
+    if (wasEmpty) void loadFirst();
+  }
+
+  el<HTMLSelectElement>('track').addEventListener('change', (e) => {
+    if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
+  });
+  el<HTMLInputElement>('song').addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    const f = input.files?.[0];
+    if (f) setOwn(f);
+    input.value = '';
+  });
+  el('title').addEventListener('input', drawPreview);
+  el('shape').addEventListener('change', drawPreview);
+  for (const id of ['file', 'more']) {
+    el<HTMLInputElement>(id).addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      addFiles(input.files, 'picker');
+      input.value = '';
+    });
+  }
+  dropHover(drop);
+  drop.addEventListener('drop', (e) => addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
+
+  async function songFile(): Promise<{ file: File; ours: boolean; id: string } | null> {
+    const id = el<HTMLSelectElement>('track').value;
+    if (id === 'own') return own ? { file: own, ours: false, id: 'own' } : null;
+    const t = tracks.find((x) => x.id === id) ?? tracks[0];
+    const r = await fetch(t.file);
+    if (!r.ok) throw new Error(`The music did not load (${r.status}). Check the connection and try again.`);
+    return { file: new File([await r.blob()], `${t.id}.m4a`, { type: 'audio/mp4' }), ours: true, id: t.id };
+  }
+
+  el<HTMLButtonElement>('run').addEventListener('click', async () => {
+    if (busy) return;
+    if (!items.length) { status(w.none, 1, true); toolFailed('run', new Error('no items')); return; }
+    busy = true;
+    el<HTMLButtonElement>('run').disabled = true;
+    try {
+      const song = await songFile();
+      if (!song) { status(w.needSong, 1, true); toolFailed('run', new Error('no song')); return; }
+      const shape = el<HTMLSelectElement>('shape').value as Shape;
+      const pct = (f: number) => String(Math.round(f * 100));
+      const r = await makeHolidayVideo(items, song.file, {
+        title: el<HTMLInputElement>('title').value,
+        end: el<HTMLInputElement>('endLine').value,
+        shape,
+        songIsOurs: song.ours,
+        onStage: (stage, f) => {
+          if (stage === 'music') status(w.music, 0.02);
+          else if (stage === 'render') status(w.render.replace('{n}', pct(f)), 0.05 + f * 0.85);
+          else status(w.sound, 0.93);
+        },
+      });
+      saveBlob(r.blob, 'life2film-holiday.mp4');
+      const photos = items.slice(0, r.used).filter(isPhoto).length;
+      track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), song: song.id, title: String(el<HTMLInputElement>('title').value !== words.title) }, { shots: r.shots, photos, clips: r.used - photos, seconds: Math.round(r.duration), size_mb: Math.round(r.blob.size / 104_857.6) / 10 });
+      const left = Math.min(items.length, MAX_SHOTS) > r.used || items.length > MAX_SHOTS;
+      status(w.saved.replace('{shots}', String(r.shots)).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)) + (left ? ` ${w.some.replace('{n}', String(r.used))}` : ''), 1);
+    } catch (error) {
+      toolFailed('run', error, items[0]);
+      status(w.failed.replace('{msg}', explainFailure(error) ?? (error instanceof Error ? error.message : String(error))), 1, true);
+    } finally {
+      busy = false;
+      el<HTMLButtonElement>('run').disabled = false;
+    }
+  });
+</script>

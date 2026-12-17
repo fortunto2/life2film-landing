@@ -100,4 +100,17 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "After changing the speed", p: "A sped-up clip with its sound dropped is a good base for music: <a href=\"/tools/add-music-to-video/\">add a song</a> under it. To play the moment forward and back, <a href=\"/tools/boomerang-video/\">make a boomerang</a>; to play it backward once, <a href=\"/tools/reverse-video/\">reverse it</a>." },
     ],
   },
+  'holiday-video-maker': {
+    heading: "How to make a Christmas video from photos",
+    steps: [
+      "Drop your photos and clips on the box, or choose them. JPG, PNG, HEIC (in Safari) and phone videos all go in together; nothing is uploaded.",
+      "Put them in order: the arrows under each one move it, the cross removes it. The first one carries the title, so make it a good one.",
+      "Check the title and the end line in the preview. It says Merry Christmas until 26 December and Happy New Year after; write anything you like instead.",
+      "Pick a track: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night, or My own song. Then press Make the video and save the MP4.",
+    ],
+    sections: [
+      { h: "Music you can post", p: "The four tracks are our own recordings of public-domain melodies, released under CC0, so Instagram, TikTok and YouTube have nothing to claim and you owe no credit. A pop song from your library is fine for WhatsApp or a TV at the party; on a public post the network may mute it." },
+      { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
+    ],
+  },
 };
