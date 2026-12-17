@@ -4,7 +4,7 @@ description: "Uma retrospectiva do ano com os vídeos que já estão no seu iPho
 date: 2026-12-11
 ---
 
-**Como fazer um vídeo retrospectiva do ano?** Escolha os melhores vídeos do ano, coloque em ordem ou monte sobre uma música e salve um vídeo vertical ou horizontal. À mão é uma noite de trabalho. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-year-review-pt&mt=8) para iPhone é um minuto: o app assiste a todos os vídeos do ano, escolhe os momentos pelo que acontece na imagem e corta o filme na batida da música no próprio celular, sem enviar nada. A versão de 15 segundos é grátis.
+**Como fazer um vídeo retrospectiva do ano?** Escolha os melhores vídeos do ano, coloque em ordem ou monte sobre uma música e salve um vídeo vertical ou horizontal. À mão é uma noite de trabalho. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-year-review-pt&mt=8) para iPhone é um minuto: o app assiste a todos os vídeos do ano, escolhe os momentos pelo que acontece na imagem e corta o filme na batida da música no próprio celular, sem enviar nada. Um filme do seu ano é grátis.
 
 Em dezembro o celular guarda um ano inteiro: centenas de vídeos que quase ninguém viu de novo. Quase todo mundo quer uma retrospectiva do ano e poucos fazem, porque escolher dois minutos de seis horas é todo o trabalho. Esse vídeo tem três formas, e cada uma tem sua função.
 
@@ -44,4 +44,4 @@ Os modelos dos editores dão a moldura, mas quem escolhe os vídeos é você, e 
 
 Todas as retrospectivas automáticas que você já viu são montadas no servidor de outra empresa, com a galeria enviada para lá. O Life2Film analisa os vídeos no próprio iPhone: o que você gravou no ano fica no celular, não precisa de conta e funciona até no avião.
 
-<p><a href="https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-year-review-pt&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-year-review-pt"><strong>Fazer a retrospectiva do ano no Life2Film</strong></a> · iPhone, 15 segundos grátis</p>
+<p><a href="https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-year-review-pt&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-year-review-pt"><strong>Fazer a retrospectiva do ano no Life2Film</strong></a> · iPhone, um filme do seu ano grátis</p>

@@ -4,7 +4,7 @@ description: "How to make a Christmas slideshow on iPhone from the photos, Live 
 date: 2026-12-17
 ---
 
-**How do you make a Christmas slideshow on iPhone?** Choose thirty to sixty photos and clips from the year, keep them in date order, give each photo two to three seconds, lay one Christmas song under them and title it. Photos' own Memories can do a rough version; [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-christmas-slideshow&mt=8) does the picking for you: from 1 to 24 December a **Merry Christmas** row cuts the whole year, with your people in it, to the beat of a song, on the phone. One minute is free.
+**How do you make a Christmas slideshow on iPhone?** Choose thirty to sixty photos and clips from the year, keep them in date order, give each photo two to three seconds, lay one Christmas song under them and title it. Photos' own Memories can do a rough version; [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-christmas-slideshow&mt=8) does the picking for you: from 1 to 24 December a **Merry Christmas** row cuts the whole year, with your people in it, to the beat of a song, on the phone. A film of your year is free.
 
 Most «Christmas slideshow templates» are snowflakes, frames and a font. The part that takes the evening is not the template, it is choosing sixty moments out of two thousand photos. A slideshow nobody wants to sit through is usually one that kept too many.
 
@@ -35,10 +35,10 @@ From 1 December the year film leads the calendar, and under it sits **Merry Chri
 - stills are held for a few seconds, clips and Live Photos play as clips, and the cuts land on the beat;
 - the months appear on screen in the order you lived them, under a Merry Christmas title.
 
-The calendar has a filter for **Photos**, **Live Photos**, **Videos** or all of them: if your year is mostly stills, switch to Photos and the film becomes a slideshow. A minute is free; two and three minutes are in Pro. If it picked too much of one trip, tell it in plain words and it cuts again.
+The calendar has a filter for **Photos**, **Live Photos**, **Videos** or all of them: if your year is mostly stills, switch to Photos and the film becomes a slideshow. A film of your year is free; longer versions are in Pro. If it picked too much of one trip, tell it in plain words and it cuts again.
 
 ## Where the photos go
 
 Online slideshow makers upload your year to their servers before they make anything. Life2Film analyses the photos on the iPhone itself and needs no account. For the version you send to family, see [video Christmas card](/blog/video-christmas-card/); for the film of Christmas Day itself, [Christmas video montage](/blog/christmas-video-montage/).
 
-<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-christmas-slideshow&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-christmas-slideshow"><strong>Make your Christmas slideshow in Life2Film</strong></a> · iPhone, one minute free</p>
+<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-christmas-slideshow&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-christmas-slideshow"><strong>Make your Christmas slideshow in Life2Film</strong></a> · iPhone, a film of your year free</p>

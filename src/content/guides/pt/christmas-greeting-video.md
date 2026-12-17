@@ -4,7 +4,7 @@ description: "Mande o ano para a família antes do Natal: um filme de um minuto 
 date: 2026-12-17
 ---
 
-**Como fazer um vídeo de Feliz Natal?** Escolha um ou dois bons vídeos de cada mês do ano, deixe-os na ordem em que foram gravados, coloque uma música por baixo e dê o título «Feliz Natal». À mão é uma noite de trabalho. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-pt&mt=8) para iPhone é um toque: de 1 a 24 de dezembro aparece a linha **Feliz Natal** logo abaixo do filme do ano, e ela monta o ano com as pessoas que aparecem nele, com música, no próprio celular, sem enviar nada. O filme de um minuto é grátis.
+**Como fazer um vídeo de Feliz Natal?** Escolha um ou dois bons vídeos de cada mês do ano, deixe-os na ordem em que foram gravados, coloque uma música por baixo e dê o título «Feliz Natal». À mão é uma noite de trabalho. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-pt&mt=8) para iPhone é um toque: de 1 a 24 de dezembro aparece a linha **Feliz Natal** logo abaixo do filme do ano, e ela monta o ano com as pessoas que aparecem nele, com música, no próprio celular, sem enviar nada. Um filme do seu ano é grátis.
 
 Um cartão de Natal diz que a família está bem. Um minuto do ano mostra: as crianças um número maior, a viagem, o apartamento novo, o cachorro. É o filme que os avós assistem três vezes e encaminham para a tia. E é um filme diferente do que se faz no próprio dia de Natal; misturar os dois é o que transforma tantas mensagens de Natal numa apresentação de fotos de dezembro.
 
@@ -38,7 +38,7 @@ De 1 de dezembro até a véspera de Natal, abra o ano no calendário. Abaixo do 
 - mantém a ordem de gravação, mostra o mês na tela quando ele muda e dá ao filme o título Feliz Natal;
 - corta na batida da música e deixa o filme na vertical ou na horizontal conforme o que você mais gravou.
 
-A versão de um minuto é grátis. Dois e três minutos estão no Pro. Se ele ficou com muito de um dia só, diga com palavras normais, «mais das crianças, menos da praia», e ele monta de novo.
+Um filme do seu ano é grátis; versões mais longas estão no Pro. Se ele ficou com muito de um dia só, diga com palavras normais, «mais das crianças, menos da praia», e ele monta de novo.
 
 A partir do dia de Natal a linha passa à própria festa: um filme dos dias de festa, com música, grátis como qualquer filme comum. Esse é o segundo vídeo.
 
@@ -58,4 +58,4 @@ Para WhatsApp e TV deixe a sua própria música no arquivo. Para Instagram ou Ti
 
 Os vídeos automáticos de festas dos serviços de nuvem são montados no servidor de outra empresa, a partir da biblioteca que você enviou para lá. O Life2Film analisa os vídeos no próprio iPhone: o ano fica no celular e não precisa de conta.
 
-<p><a href="https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-pt&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-christmas-greeting-pt"><strong>Faça a sua mensagem de Natal no Life2Film</strong></a> · iPhone, um minuto grátis</p>
+<p><a href="https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-pt&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-christmas-greeting-pt"><strong>Faça a sua mensagem de Natal no Life2Film</strong></a> · iPhone, um filme do seu ano grátis</p>

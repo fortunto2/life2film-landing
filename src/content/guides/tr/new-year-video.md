@@ -4,7 +4,7 @@ description: "iPhone'unuzda zaten duran videolardan yılbaşı videosu: aileye g
 date: 2026-12-12
 ---
 
-**Yılbaşı videosu nasıl yapılır?** Yılın her ayından bir iki iyi video alın, çekildikleri sıraya koyun, tek bir şarkıya kurgulayın ve «Mutlu yıllar» yazın. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr&mt=8) ile bir dakika: uygulama yılın videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser, hiçbir şey yüklemeden. Bir dakikalık video ücretsiz.
+**Yılbaşı videosu nasıl yapılır?** Yılın her ayından bir iki iyi video alın, çekildikleri sıraya koyun, tek bir şarkıya kurgulayın ve «Mutlu yıllar» yazın. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr&mt=8) ile bir dakika: uygulama yılın videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser, hiçbir şey yüklemeden. Yılınızın filmi ücretsiz.
 
 Yılbaşı videosu iki türlüdür ve çoğu zaman karıştırılır. Birincisini bayramdan önce gönderirsiniz: ailenin yılı bir dakikada, WhatsApp'ta anneanneye iletilen, sofrada televizyonda izlenen video. İkincisi sonra yapılır: kutlamanın kendisi, ağaç, havai fişek, misafirler. Malzeme farklı, kurallar da.
 
@@ -17,7 +17,7 @@ Bu, yılın özeti, ama bir alıcısı var. Aileniz her kesmesi vuruşta bir kli
 - **Üç dakika değil, bir dakika.** Bir dakikayı herkes sonuna kadar izler, videonun iletildiği kişiler de. Uzun sürümü kendinize saklayın.
 - **Tek şarkı, uzun giriş yok.** İlk kesme ilk iki saniyede gelsin, yoksa küçük ekranda video donmuş gibi görünür.
 
-Life2Film'de 1 Aralık'tan itibaren yıl ve ay listesinde, ilk satırın hemen altında **Mutlu yıllar** satırı durur: yılın tamamından çekim sırasıyla aile kurgusu, aylar yazılı, başlık hazır. Bir dakikalık sürüm ücretsiz, iki ve üç dakika Pro'da. Uygulama anları bütün aylara dağıtır, en çok çektiğiniz tek bir yaz tatiliyle videoyu doldurmaz.
+Life2Film'de 1 Aralık'tan itibaren yıl ve ay listesinde, ilk satırın hemen altında **Mutlu yıllar** satırı durur: yılın tamamından çekim sırasıyla aile kurgusu, aylar yazılı, başlık hazır. Yılınızın filmi ücretsiz, daha uzun sürümler Pro'da. Uygulama anları bütün aylara dağıtır, en çok çektiğiniz tek bir yaz tatiliyle videoyu doldurmaz.
 
 ## 2. Müzikli kutlama: 1 Ocak'tan sonraki video
 
@@ -25,7 +25,7 @@ Life2Film'de 1 Aralık'tan itibaren yıl ve ay listesinde, ilk satırın hemen a
 
 Elle: cepte ve ışıksız karanlıkta çekilenleri ayıklayın, her an için üç beş saniye bırakın, en parlak kareyi (geri sayım, havai fişek, hediyelerin açılışı) şarkının yükseldiği yere koyun. Dikey çekilen videoları dikey bir videoda toplayın, yoksa ekranın yarısı siyah kalır.
 
-Life2Film'de 1-10 Ocak arasında ay ve gün listesinde kutlama günlerinin videosu belirir: yalnızca bayramda çekilenler, müzikle, «Mutlu yıllar» başlığı altında, gün yazılarıyla. Her sıradan kurgu gibi ücretsizdir, uzunluğu 30, 60 ya da 120 saniye. Aralık boyunca da her günün **Yılbaşı** hazır ayarı vardır: aynı aile kurgusu, tek bir akşamın videosu için, örneğin iş yerindeki kutlama ya da okul gösterisi.
+Life2Film'de 1-10 Ocak arasında ay ve gün listesinde kutlama günlerinin videosu belirir: yalnızca bayramda çekilenler, müzikle, «Mutlu yıllar» başlığı altında, gün yazılarıyla. Her sıradan kurgu gibi ücretsizdir. Aralık boyunca da her günün **Yılbaşı** hazır ayarı vardır: aynı aile kurgusu, tek bir akşamın videosu için, örneğin iş yerindeki kutlama ya da okul gösterisi.
 
 ## Yılbaşı videosu için müzik
 
@@ -45,4 +45,4 @@ Hepsi aynı galeriden yapılır, hiçbir şeyi kopyalamak ya da yüklemek gerekm
 
 Bulut servislerindeki otomatik yılbaşı videoları, oraya yüklenen galeriden başka birinin sunucusunda kurgulanır. Life2Film videoları iPhone'un kendisinde analiz eder: yılın çekimleri telefonda kalır, hesap gerekmez.
 
-<p><a href="https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-tr"><strong>Yılbaşı videosunu Life2Film'de yap</strong></a> · iPhone, bir dakika ücretsiz</p>
+<p><a href="https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-tr"><strong>Yılbaşı videosunu Life2Film'de yap</strong></a> · iPhone, yılınızın filmi ücretsiz</p>

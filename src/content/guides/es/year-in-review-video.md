@@ -4,7 +4,7 @@ description: "Un video resumen del año con los clips que ya tienes en el iPhone
 date: 2026-12-11
 ---
 
-**¿Cómo se hace un video resumen del año?** Elige los mejores clips del año, ordénalos por fecha o móntalos sobre una canción y guarda un video vertical u horizontal. A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-year-review-es&mt=8) para iPhone es un minuto: la app mira todos los clips del año, elige los momentos por lo que pasa en la imagen y corta la película al ritmo de la música en el propio teléfono, sin subir nada. La versión de 15 segundos es gratis.
+**¿Cómo se hace un video resumen del año?** Elige los mejores clips del año, ordénalos por fecha o móntalos sobre una canción y guarda un video vertical u horizontal. A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-year-review-es&mt=8) para iPhone es un minuto: la app mira todos los clips del año, elige los momentos por lo que pasa en la imagen y corta la película al ritmo de la música en el propio teléfono, sin subir nada. Una película de tu año es gratis.
 
 En diciembre el teléfono guarda un año entero: cientos de clips que casi nadie ha vuelto a ver. Casi todo el mundo quiere un resumen del año y muy pocos lo hacen, porque elegir dos minutos de seis horas es todo el trabajo. Un video así tiene tres formas, cada una con su función.
 
@@ -44,4 +44,4 @@ Las plantillas de los editores ponen el marco, pero los clips los eliges tú, y 
 
 Todos los resúmenes automáticos del año que has visto se montan en el servidor de otro, con la fototeca subida allí. Life2Film analiza los clips en el propio iPhone: lo grabado en el año se queda en el teléfono, no hace falta cuenta y funciona incluso en un avión.
 
-<p><a href="https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-year-review-es&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-year-review-es"><strong>Hacer el video resumen del año en Life2Film</strong></a> · iPhone, 15 segundos gratis</p>
+<p><a href="https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-year-review-es&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-year-review-es"><strong>Hacer el video resumen del año en Life2Film</strong></a> · iPhone, una película de tu año gratis</p>

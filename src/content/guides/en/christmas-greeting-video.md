@@ -4,7 +4,7 @@ description: "Send your family the year before Christmas: a one-minute film of t
 date: 2026-12-17
 ---
 
-**How do you make a Christmas greeting video?** Take one or two good clips from every month of the year, keep them in the order you shot them, lay one song under them and title it «Merry Christmas». By hand that is an evening. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-en&mt=8) for iPhone it is one tap: from 1 to 24 December a **Merry Christmas** row sits under the year film, and it cuts the year with the people in it, to music, on the phone, with nothing uploaded. The one-minute film is free.
+**How do you make a Christmas greeting video?** Take one or two good clips from every month of the year, keep them in the order you shot them, lay one song under them and title it «Merry Christmas». By hand that is an evening. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-en&mt=8) for iPhone it is one tap: from 1 to 24 December a **Merry Christmas** row sits under the year film, and it cuts the year with the people in it, to music, on the phone, with nothing uploaded. A film of your year is free.
 
 A Christmas card says the family is well. A minute of the year shows it: the kids a size bigger, the trip, the new flat, the dog. It is the film grandparents watch three times and forward to an aunt. It is also a different film from the one you make on the day itself, and mixing the two is why most greetings end up as a slideshow of December.
 
@@ -38,7 +38,7 @@ From 1 December to Christmas Eve, open the year in the calendar. Under the year 
 - keeps the shooting order, puts the month on screen when it changes, and titles the film Merry Christmas;
 - cuts on the beat of the song, and makes the film vertical or horizontal by what you mostly shot.
 
-The one-minute version is free. Two and three minutes are in Pro. If it kept too much of one day, tell it in plain words, «more of the kids, less of the beach», and it cuts again.
+A film of your year is free; longer versions are in Pro. If it kept too much of one day, tell it in plain words, «more of the kids, less of the beach», and it cuts again.
 
 From Christmas Day the row changes to the holiday itself: a film of the holiday's own days, to music, free like every ordinary film. That is the second video, and our [Christmas montage post](/blog/christmas-video-montage/) is about it. For the same year sent as a card, with a QR code for the paper one, see [video Christmas card](/blog/video-christmas-card/).
 
@@ -58,4 +58,4 @@ For WhatsApp, iMessage and the TV keep your own song in the file. For Instagram 
 
 Automatic holiday videos in cloud services are cut on someone else's server from a library you uploaded there. Life2Film analyses the clips on the iPhone itself: the year stays on the phone, and there is no account.
 
-<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-en&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-christmas-greeting-en"><strong>Make your Christmas greeting in Life2Film</strong></a> · iPhone, one minute free</p>
+<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-en&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-christmas-greeting-en"><strong>Make your Christmas greeting in Life2Film</strong></a> · iPhone, a film of your year free</p>

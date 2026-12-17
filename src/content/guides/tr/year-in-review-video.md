@@ -4,7 +4,7 @@ description: "iPhone'unuzdaki videolardan yılın özeti: müzikli iki dakika, s
 date: 2026-12-11
 ---
 
-**Yılın özeti videosu nasıl yapılır?** Yılın en iyi videolarını seçin, tarih sırasına koyun ya da tek bir şarkıya kurgulayın ve dikey veya yatay bir video olarak kaydedin. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8) ile bir dakika: uygulama yılın bütün videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser, hiçbir şey yüklemeden. 15 saniyelik sürüm ücretsiz.
+**Yılın özeti videosu nasıl yapılır?** Yılın en iyi videolarını seçin, tarih sırasına koyun ya da tek bir şarkıya kurgulayın ve dikey veya yatay bir video olarak kaydedin. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8) ile bir dakika: uygulama yılın bütün videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser, hiçbir şey yüklemeden. Yılınızın filmi ücretsiz.
 
 Aralık geldiğinde telefonda koca bir yıl durur: neredeyse kimsenin tekrar izlemediği yüzlerce video. Yılın özetini hemen herkes ister, yapan azdır, çünkü altı saatten iki dakika seçmek işin ta kendisidir. Böyle bir videonun üç biçimi var ve her birinin kendi işi var.
 
@@ -44,4 +44,4 @@ Düzenleyicilerdeki şablonlar çerçeveyi verir, videoları yine siz seçersini
 
 Gördüğünüz bütün otomatik yıl özetleri, galerinin yüklendiği başka birinin sunucusunda kurgulanır. Life2Film videoları iPhone'un kendisinde analiz eder: yıl boyunca çektikleriniz telefonda kalır, hesap gerekmez ve uçakta bile çalışır.
 
-<p><a href="https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-year-review-tr"><strong>Yılın özetini Life2Film'de yap</strong></a> · iPhone, 15 saniye ücretsiz</p>
+<p><a href="https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-year-review-tr"><strong>Yılın özetini Life2Film'de yap</strong></a> · iPhone, yılınızın filmi ücretsiz</p>

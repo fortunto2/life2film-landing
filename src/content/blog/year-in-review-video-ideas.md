@@ -4,7 +4,7 @@ description: "Ten year in review video ideas for families, couples, travellers a
 date: 2026-12-17
 ---
 
-**What makes a good year in review video?** An idea that gives the year a shape: one clip per month, one second a day, the people of the year, the trips. A template only adds fonts; the shape is what people remember. Below are ten shapes that work, each made from clips already on your phone. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8) for iPhone, the year film leads the calendar from 1 December to 15 January and cuts any of them on the phone, to music, without uploading. One minute is free.
+**What makes a good year in review video?** An idea that gives the year a shape: one clip per month, one second a day, the people of the year, the trips. A template only adds fonts; the shape is what people remember. Below are ten shapes that work, each made from clips already on your phone. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8) for iPhone, the year film leads the calendar from 1 December to 15 January and cuts any of them on the phone, to music, without uploading. A film of your year is free.
 
 ## 1. Month by month
 
@@ -50,4 +50,4 @@ A minute of the year with your names at the end, sent to everyone who gets your 
 
 The by-hand method for the three classic shapes (the recap, the chronicle, the reel) is in [how to make a year in review video on iPhone](/blog/year-in-review-video-iphone/). The slow part is always the same: choosing two minutes out of a year. Life2Film does that part on the phone, by what is in each clip (faces, motion, sharpness), and lets you correct it in plain words.
 
-<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-year-review-ideas"><strong>Make your year film in Life2Film</strong></a> · iPhone, one minute free</p>
+<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-year-review-ideas"><strong>Make your year film in Life2Film</strong></a> · iPhone, a film of your year free</p>

@@ -8,7 +8,7 @@ date: 2026-12-17
 
 ## 1. The year, for the grandparents
 
-**One minute, before the 20th.** The film people forward. Every month in it, in order, faces over views, «Merry Christmas» on top. In Life2Film: the **Merry Christmas** row under the year film, 1 to 24 December. Free at one minute. The [Christmas greeting guide](/guides/christmas-greeting-video/) has the by-hand version.
+**One minute, before the 20th.** The film people forward. Every month in it, in order, faces over views, «Merry Christmas» on top. In Life2Film: the **Merry Christmas** row under the year film, 1 to 24 December. A film of your year is free. The [Christmas greeting guide](/guides/christmas-greeting-video/) has the by-hand version.
 
 ## 2. A video Christmas card
 
@@ -46,4 +46,4 @@ If you make only one, make the first: the year for the grandparents, a minute lo
 
 Every film here is made on the iPhone: Life2Film reads your library on the phone, needs no account and uploads nothing. A year of your family stays in your pocket.
 
-<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-family-christmas-ideas&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-family-christmas-ideas"><strong>Make your family's Christmas film in Life2Film</strong></a> · iPhone, one minute free</p>
+<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-family-christmas-ideas&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-family-christmas-ideas"><strong>Make your family's Christmas film in Life2Film</strong></a> · iPhone, a film of your year free</p>
