@@ -45,6 +45,19 @@ export function explainQuota(error: unknown): string | null {
   return /encoder/i.test(error.message) ? ENCODERS_BUSY_MESSAGE : STORAGE_FULL_MESSAGE;
 }
 
+/**
+ * What to try when this browser cannot decode a video. «Chrome or Edge usually can» was told to people
+ * already in Chrome: fade-video, Chrome 158/159 on Windows, H.264 files of 4 minutes, 5 events in the
+ * 5 days to 17 Dec 2026, and boomerang on Chrome 142 / Linux. A Chromium browser (Chrome, Edge, Opera,
+ * Yandex: «Chrome/» in the user agent; Chrome on iOS says «CriOS» and is Safari inside) gets what it
+ * can still change: the browser version, its hardware acceleration, the file's codec.
+ */
+export function decodeElsewhereHint(userAgent: string): string {
+  return /Chrome\//.test(userAgent)
+    ? 'Update the browser and check that hardware acceleration is on in its settings, or convert the file to MP4 (H.264) and choose it again.'
+    : 'Chrome or Edge usually can.';
+}
+
 export function explainFailure(error: unknown): string | null {
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   const quota = explainQuota(error);

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { ENCODERS_BUSY_MESSAGE, explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
+import { decodeElsewhereHint, ENCODERS_BUSY_MESSAGE, explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
 import { FILE_LOST_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
@@ -24,6 +24,21 @@ describe('explainFailure', () => {
   test('errors that already speak are left alone', () => {
     expect(explainFailure(new Error('The timeline is empty.'))).toBeNull();
     expect(explainFailure(err('EncodingError', 'Decoder failure'))).toBeNull();
+  });
+});
+
+describe('decodeElsewhereHint', () => {
+  const chrome = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+  const safari = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
+  const chromeIos = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0 Mobile/15E148 Safari/604.1';
+  test('a person already in a Chromium browser is not sent to Chrome', () => {
+    expect(decodeElsewhereHint(chrome)).not.toMatch(/Chrome or Edge/);
+    expect(decodeElsewhereHint(chrome)).toMatch(/hardware acceleration/);
+  });
+  test('Safari, Firefox and Chrome on iOS (Safari inside) are pointed to Chrome or Edge', () => {
+    expect(decodeElsewhereHint(safari)).toBe('Chrome or Edge usually can.');
+    expect(decodeElsewhereHint(chromeIos)).toBe('Chrome or Edge usually can.');
+    expect(decodeElsewhereHint('')).toBe('Chrome or Edge usually can.');
   });
 });
 
