@@ -3,9 +3,12 @@ import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
+import { TRACKS, trackName } from '../../lib/christmas-tracks';
 
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
+// `tracks`: the Christmas page (add-christmas-music-to-video) puts our own recordings in front of the
+// file picker. Without it this renders exactly the add-music page (its layout is under an A/B, read 28 Dec).
+interface Props { lang?: Lang; tracks?: boolean }
+const { lang = 'en', tracks = false } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   en: { video: 'The video', music: 'The music (MP3, M4A, WAV…)', pickMusic: 'Choose music', start: 'Music starts at, s', fade: 'Fade out at the end', run: 'Add music', saved: 'Saved — {size}. The picture is copied untouched.', short: 'Saved — {size}. The music ran out at {at}; the rest is silent.', failed: 'Could not add the music — {msg}', needMusic: 'Choose the music first.', cueing: 'Finding where the song kicks in…', cued: 'Starts at the drop, {at}, on a bar line. Set 0 to play it from the top.', noDrop: 'This song has no clear drop, so it plays from the top.', own: "Video's own sound", shortOwn: "Saved — {size}. The music ran out at {at}; after that, the video's own sound.", noOwn: "The video has no sound of its own, so only the music is there." },
@@ -16,7 +19,12 @@ const WORDS: Partial<Record<Lang, Record<string, string>>> = {
   tr: { video: 'Video', music: 'Müzik (MP3, M4A, WAV…)', pickMusic: 'Müzik seç', start: 'Müzik başlangıcı, sn', fade: 'Sonda kısılma', run: 'Müzik ekle', saved: 'Kaydedildi — {size}. Görüntü olduğu gibi kopyalandı.', short: 'Kaydedildi — {size}. Müzik {at} noktasında bitti; kalanı sessiz.', failed: 'Müzik eklenemedi — {msg}', needMusic: 'Önce müziği seçin.', cueing: 'Şarkının açıldığı yer aranıyor…', cued: 'Drop noktasından başlıyor, {at}, ölçü başında. Baştan çalması için 0 yazın.', noDrop: 'Bu şarkıda belirgin bir drop yok, baştan çalıyor.', own: "Videonun kendi sesi", shortOwn: "Kaydedildi — {size}. Müzik {at} noktasında bitti; sonrası videonun kendi sesi.", noOwn: "Videonun kendi sesi yok; yalnızca müzik var." },
   ar: { video: 'الفيديو', music: 'الموسيقى (MP3، M4A، WAV…)', pickMusic: 'اختر الموسيقى', start: 'تبدأ الموسيقى من الثانية', fade: 'تلاشٍ في النهاية', run: 'أضف الموسيقى', saved: 'تم الحفظ — {size}. نُسخت الصورة كما هي.', short: 'تم الحفظ — {size}. انتهت الموسيقى عند {at}، والباقي صامت.', failed: 'تعذّرت إضافة الموسيقى — {msg}', needMusic: 'اختر الموسيقى أولًا.', cueing: 'جارٍ البحث عن لحظة انطلاق الأغنية…', cued: 'تبدأ من الذروة، {at}، على بداية المازورة. اكتب 0 لتبدأ من أولها.', noDrop: 'لا ذروة واضحة في هذه الأغنية، فتبدأ من أولها.', own: "صوت الفيديو الأصلي", shortOwn: "تم الحفظ — {size}. انتهت الموسيقى عند {at}، وبعدها صوت الفيديو نفسه.", noOwn: "لا صوت للفيديو نفسه، لذلك فيه الموسيقى فقط." },
 };
-const words = WORDS[lang] ?? WORDS.en!;
+// The picker's words, merged only on the Christmas page so the add-music page's markup stays as it was.
+const XMAS: Partial<Record<Lang, Record<string, string>>> = {
+  en: { track: 'Christmas music', ownSong: 'My own song…', ours: 'Our recording, free to post anywhere (CC0). It starts on its first bar.' },
+  ru: { track: 'Новогодняя музыка', ownSong: 'Своя песня…', ours: 'Наша запись, можно выкладывать куда угодно (CC0). Играет с первого такта.' },
+};
+const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.en!) } : (WORDS[lang] ?? WORDS.en!);
 ---
 
 <div class="tool" slot="tool" data-film="subject">
@@ -25,7 +33,11 @@ const words = WORDS[lang] ?? WORDS.en!;
   <div id="editor" hidden>
     <div class="facts" id="facts"></div>
     <div class="controls">
-      <label class="control">
+      {tracks && (
+        <label class="control"><span class="muted">{words.track}</span>
+          <select id="track">{TRACKS.map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t, lang)}</option>)}<option value="own">{words.ownSong}</option></select></label>
+      )}
+      <label class="control" hidden={tracks || undefined}>
         <span class="muted">{words.music}</span>
         <input type="file" id="music" accept="audio/*,video/*" />
       </label>
@@ -59,6 +71,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { loadEngine } from '../../lib/engine';
   import { decodeAnyAudio } from '../../lib/audio-io';
   import { beatEnergies, firstDrop } from '../../lib/music-cue';
+  import { fetchTrack } from '../../lib/christmas-tracks';
 
   const say = toolStrings();
   const w = toolWords();
@@ -105,6 +118,23 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   }
 
+  // The Christmas page: one of our tracks, or the person's own song through the file picker.
+  const picker = document.getElementById('track') as HTMLSelectElement | null;
+  const ourTrack = () => (picker && picker.value !== 'own' ? picker.value : null);
+  function showPicked() {
+    if (!picker) return;
+    const own = !ourTrack();
+    (el('music').closest('label') as HTMLElement).hidden = !own;
+    const note = el('cue');
+    if (own) { note.hidden = true; const f = el<HTMLInputElement>('music').files?.[0]; if (f) void cue(f); return; }
+    cueRun++;
+    el<HTMLInputElement>('mstart').value = '0';
+    note.hidden = false;
+    note.textContent = w.ours;
+  }
+  picker?.addEventListener('change', showPicked);
+  showPicked();
+
   el<HTMLInputElement>('music').addEventListener('change', (e) => {
     const music = (e.target as HTMLInputElement).files?.[0];
     if (music) void cue(music);
@@ -129,7 +159,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     onFiles: ([f], via, status) => { fileChosen(f, via); void open(f, status); },
     onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
-      const music = el<HTMLInputElement>('music').files?.[0];
+      const picked = ourTrack();
+      const music = picked ? await fetchTrack(picked) : el<HTMLInputElement>('music').files?.[0];
       if (!music) { status(w.needMusic, 1); return; }
       status(fill(say.working, { n: 0 }), 0);
       const result = await addMusic(file, music, {
@@ -140,7 +171,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       });
       saveBlob(result.blob, `${baseName(file.name, 'video')}-music.${result.extension}`);
       const keepOwn = Number(el<HTMLSelectElement>('own').value) || 0;
-      track('result_saved', { placement: 'result', format: result.extension, own: result.keptOwn ? String(keepOwn) : '0' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
+      track('result_saved', { placement: 'result', format: result.extension, own: result.keptOwn ? String(keepOwn) : '0', ...(picker ? { track: picked ?? 'own' } : {}) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       const size = formatBytes(result.blob.size);
       const short = result.covered < result.duration - 0.5;
       const text = short

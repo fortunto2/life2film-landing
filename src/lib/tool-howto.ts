@@ -109,8 +109,20 @@ export const HOWTO: Record<string, HowTo> = {
       "Pick a track: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night, or My own song. Then press Make the video and save the MP4.",
     ],
     sections: [
-      { h: "Music you can post", p: "The four tracks are our own recordings of public-domain melodies, released under CC0, so Instagram, TikTok and YouTube have nothing to claim and you owe no credit. A pop song from your library is fine for WhatsApp or a TV at the party; on a public post the network may mute it." },
+      { h: "Music you can post", p: "The four tracks are our own recordings of public-domain melodies, released under CC0, so Instagram, TikTok and YouTube have nothing to claim and you owe no credit. A pop song from your library is fine for WhatsApp or a TV at the party; on a public post the network may mute it. To put one of them under a video you already have, use <a href=\"/tools/add-christmas-music-to-video/\">Add Christmas Music to Video</a>." },
       { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
+    ],
+  },
+  'add-christmas-music-to-video': {
+    heading: "How to add Christmas music to a video",
+    steps: [
+      "Choose the video: a clip from the party, the tree, the kids opening presents. MP4, MOV and WebM from a phone all work.",
+      "Pick a carol: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night. Or pick My own song and choose a file.",
+      "Keep the video's own sound at 30% if people talk in it, set the fade-out, and press Add music. The MP4 is saved to your device.",
+    ],
+    sections: [
+      { h: "Why these tracks are safe to post", p: "A carol's melody is free, but most recordings of it are not: a label owns the performance, and Instagram, TikTok and YouTube match it and mute or claim the video. Ours are arranged and recorded by us, with our own synthesizers and no samples, and released under CC0. The <a href=\"/audio/christmas/SOURCES.md\">source list</a> names each melody and its year." },
+      { h: "From one clip to a greeting", p: "For a greeting made of several photos and clips, cut to the beat of the same carols with a title on the first shot, use the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> covers what to put in it." },
     ],
   },
 };

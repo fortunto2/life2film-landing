@@ -4,7 +4,7 @@ import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 import { localePath } from '../../i18n';
-import tracks from '../../lib/christmas-tracks.json';
+import { TRACKS, trackName } from '../../lib/christmas-tracks';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -19,7 +19,6 @@ const WORDS: Partial<Record<Lang, Record<string, string>>> = {
 const words = WORDS[lang] ?? WORDS.en!;
 // The guide that fits the locale's holiday: Christmas where it is the big one, the New Year in ru and tr.
 const guide = lang === 'ru' || lang === 'tr' ? localePath(lang, '/guides/new-year-video/') : ['en', 'es', 'pt'].includes(lang) ? localePath(lang, '/guides/christmas-greeting-video/') : null;
-const trackName = (t: (typeof tracks)[number]) => (t.title as Record<string, string>)[lang] ?? t.title.en;
 ---
 
 <div class="tool" slot="tool" data-film="subject">
@@ -35,7 +34,7 @@ const trackName = (t: (typeof tracks)[number]) => (t.title as Record<string, str
         <div class="controls">
           <label class="control"><span class="muted">{words.song}</span>
             <select id="track">
-              {tracks.map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t)}</option>)}
+              {TRACKS.map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t, lang)}</option>)}
               <option value="own">{words.own}</option>
             </select></label>
           <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" hidden />
@@ -85,7 +84,7 @@ const trackName = (t: (typeof tracks)[number]) => (t.title as Record<string, str
   import { explainFailure } from '../../lib/failure-text';
   import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
   import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type Shape } from '../../lib/holiday-video-maker';
-  import tracks from '../../lib/christmas-tracks.json';
+  import { fetchTrack } from '../../lib/christmas-tracks';
   import type { Lang } from '../../i18n';
 
   const w = toolWords();
@@ -208,10 +207,7 @@ const trackName = (t: (typeof tracks)[number]) => (t.title as Record<string, str
   async function songFile(): Promise<{ file: File; ours: boolean; id: string } | null> {
     const id = el<HTMLSelectElement>('track').value;
     if (id === 'own') return own ? { file: own, ours: false, id: 'own' } : null;
-    const t = tracks.find((x) => x.id === id) ?? tracks[0];
-    const r = await fetch(t.file);
-    if (!r.ok) throw new Error(`The music did not load (${r.status}). Check the connection and try again.`);
-    return { file: new File([await r.blob()], `${t.id}.m4a`, { type: 'audio/mp4' }), ours: true, id: t.id };
+    return { file: await fetchTrack(id), ours: true, id };
   }
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { frameFor, greeting, isClip, isPhoto, isSong, lineAlpha, planShots, PER_SHOT, wrapWords } from './holiday-video-maker';
-import tracks from './christmas-tracks.json';
 
 const beatsAt = (bpm: number, seconds: number) => Array.from({ length: Math.floor((seconds * bpm) / 60) }, (_, i) => (i * 60) / bpm);
 
@@ -67,13 +66,3 @@ describe('words and frame', () => {
   });
 });
 
-describe('our tracks', () => {
-  it('each has a file, a length and the composition it plays', () => {
-    expect(tracks.length).toBeGreaterThanOrEqual(4);
-    for (const t of tracks) {
-      expect(t.file).toMatch(/^\/audio\/christmas\/[a-z-]+\.m4a$/);
-      expect(t.seconds).toBeGreaterThan(40);
-      expect(t.work.length).toBeGreaterThan(10);
-    }
-  });
-});

@@ -64,4 +64,60 @@ export const HOLIDAY_TOOLS: Tool[] = [
     ],
     agentJob: 'Making a holiday greeting video from photos, clips and a song, locally',
   },
+  {
+    // 17 Dec 2026, Rustam: a seasonal sibling of add-music-to-video (the site's best GSC tool page). Autocomplete:
+    // «add christmas music to video (online) free», «how to add christmas music to iphone video»; ru «новогодняя
+    // музыка для видео без авторских прав», «наложить новогоднюю музыку на видео». Same component and engine as
+    // add-music, with our own recordings in front of the file picker; the add-music page itself is unchanged.
+    slug: 'add-christmas-music-to-video',
+    group: 'audio',
+    after: 'beat',
+    name: 'Add Christmas Music to Video',
+    appName: 'Add Christmas Music to Video',
+    blurb: 'Jingle Bells, Silent Night and two more carols, recorded by us and free to post, under your video.',
+
+    searchPhrase: 'Add Christmas Music to Video Online Free',
+    title: 'Add Christmas Music to Video Online Free | carols you can post',
+    description: 'Add Christmas music to a video online, free: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night, our own recordings you can post anywhere, or your own song. In your browser, no upload.',
+    heading: 'Add Christmas music',
+    accent: 'to video',
+    lede: 'Pick a carol, keep your video’s own sound under it if you like, save the MP4. The video stays on your device.',
+    featureList: [
+      'Four carols recorded by us, CC0: no credit, no copyright claim',
+      'Or your own song, started at its first drop',
+      'Keep the video’s own voices under the music at 30, 60 or 100%',
+      'The picture is copied as it is, not re-encoded',
+      'Fade-out of 0 to 4 seconds at the end',
+      'Nothing uploaded, no watermark',
+    ],
+    faq: [
+      {
+        q: 'Will Instagram, TikTok or YouTube mute this music?',
+        a: 'No. The four tracks are public-domain melodies (Jingle Bells, 1857; Silent Night, 1818; two traditional carols) in arrangements we wrote and recorded with our own synthesizers, released under CC0. There is no label and no Content ID claim behind them, and you owe no credit. A pop recording of the same carol is a different thing: that performance is copyrighted, and the platforms do match it.',
+      },
+      {
+        q: 'How do I add Christmas music to an iPhone video?',
+        a: 'Open this page in Safari on the iPhone, tap the box and choose the video from Photos, pick a carol and tap Add music. The MP4 lands in Downloads; from the Files app, Share → Save Video puts it back in Photos. Nothing is uploaded on the way.',
+      },
+      {
+        q: 'How long are the tracks?',
+        a: 'Jingle Bells 74 seconds at 120 BPM, We Wish You a Merry Christmas 59 s at 138 BPM, Deck the Halls 79 s at 112 BPM, Silent Night 62 s at 84 BPM. A longer video goes on with its own sound, or in silence, after the music ends.',
+      },
+      {
+        q: 'Can I keep the people talking in my video?',
+        a: 'Yes. Set «Video’s own sound» to 30% for voices under the music, 60% or 100% when the voices matter more. Where the music ends, the video’s own sound carries on alone.',
+      },
+      {
+        q: 'Is the video uploaded?',
+        a: 'No. Only our music file is downloaded to your browser; your video is read and written on your device.',
+      },
+    ],
+
+    summary: 'Add Christmas music to a video in the browser: four public-domain carols recorded by us (CC0) or the user’s own song, picture copied without re-encoding, own sound kept under the music at 0-100%.',
+    facts: [
+      'Tracks: Jingle Bells 74 s / 120 BPM, We Wish You a Merry Christmas 59 s / 138 BPM, Deck the Halls 79 s / 112 BPM, Silent Night 62 s / 84 BPM; AAC 160 kb/s, -14 LUFS.',
+      'Same engine as add-music-to-video: the picture is copied packet for packet, a user’s song is cued at its first drop.',
+    ],
+    agentJob: 'Putting a copyright-free Christmas track under a video, locally',
+  },
 ];
