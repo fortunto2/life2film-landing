@@ -120,4 +120,59 @@ export const HOLIDAY_TOOLS: Tool[] = [
     ],
     agentJob: 'Putting a copyright-free Christmas track under a video, locally',
   },
+  {
+    // 17 Dec 2026, Rustam: the cheapest of the three holiday tools. Autocomplete: «add snow to video online
+    // free», ru «добавить снег на видео онлайн», and «добавить снег на фото (онлайн)» searched even more,
+    // so a photo goes in too and comes out as a short clip in the snow. A redraw.ts decoration.
+    slug: 'add-snow-to-video',
+    group: 'create',
+    after: 'photos',
+    name: 'Add Snow to Video',
+    appName: 'Add Snow to Video',
+    blurb: 'Falling snow over a video or a photo: light, steady or a blizzard, with a live preview.',
+
+    searchPhrase: 'Add Snow to Video Online Free',
+    title: 'Add Snow to Video Online Free | falling snow effect, no upload',
+    description: 'Add snow to a video online for free: falling snowflakes, light to a blizzard, small or large, for the whole clip or its first seconds, previewed live. A photo becomes a snowy clip. In your browser, no upload.',
+    heading: 'Add snow',
+    accent: 'to video',
+    lede: 'Falling snow over your clip or photo, previewed as it plays. The file stays on your device.',
+    featureList: [
+      'Light snow, steady snowfall or a blizzard',
+      'Near flakes larger and faster than far ones, each swaying on its own',
+      'For the whole video, the first 3 or 5 seconds, or starting at 2 seconds',
+      'A photo becomes an 8-second clip in the snow',
+      'The video keeps its size and sound',
+      'Nothing uploaded, no watermark',
+    ],
+    faq: [
+      {
+        q: 'Does the preview show what I will get?',
+        a: 'Yes. The preview draws the snow with the same function as the export, from the same seeded flakes, so the saved MP4 has the snow you watched. Change the amount, the flake size or the timing and the preview follows at once.',
+      },
+      {
+        q: 'Can I add snow to a photo?',
+        a: 'Yes. Drop a JPG, PNG or WebP (HEIC in Safari) and you get an 8-second MP4 of the photo with snow falling over it, the photo’s own shape kept, up to 1920 px on the long edge. Send it as a card, or put a carol under it with Add Christmas Music to Video.',
+      },
+      {
+        q: 'How much snow is «Blizzard»?',
+        a: 'Light is 110 flakes on a 1080x1920 frame, Steady 240, Blizzard 480; other sizes get the same density for their area. Snow that starts or stops comes in over 0.7 s, flake by flake, rather than appearing all at once.',
+      },
+      {
+        q: 'Does it change the video’s quality or sound?',
+        a: 'Every frame is redrawn with the snow on top and encoded again at high quality, at the video’s own size. The sound is copied over as it is.',
+      },
+      {
+        q: 'Is the file uploaded?',
+        a: 'No. Your browser draws the snow and encodes the MP4 on your device.',
+      },
+    ],
+
+    summary: 'Falling snow over a video or photo in the browser: 110/240/480 flakes per 1080x1920 frame, three flake sizes, parallax and sway, whole clip or a time window, photo to an 8 s MP4.',
+    facts: [
+      'Flakes are a pure function of time (seeded), so the live preview and the export draw the same snow.',
+      'Near flakes fall at up to 28% of the frame height a second, far ones at 9%; a snow window ramps in or out over 0.7 s.',
+    ],
+    agentJob: 'Adding a falling snow effect to a video or a photo, locally',
+  },
 ];

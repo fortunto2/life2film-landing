@@ -125,4 +125,16 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "From one clip to a greeting", p: "For a greeting made of several photos and clips, cut to the beat of the same carols with a title on the first shot, use the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> covers what to put in it." },
     ],
   },
+  'add-snow-to-video': {
+    heading: "How to add snow to a video",
+    steps: [
+      "Drop a video or a photo on the box. The preview starts at once, with snow falling over it.",
+      "Set the snow: Light, Steady or Blizzard; small, medium or large flakes; for the whole video, its first 3 or 5 seconds, or starting at 2 seconds.",
+      "Press Add snow and save the MP4. A video keeps its size and sound; a photo becomes an 8-second clip.",
+    ],
+    sections: [
+      { h: "Snow that looks like snow", p: "Real snow is mostly small far flakes with a few big close ones drifting faster, and no two fall in step. The flakes here are drawn that way: size, speed and brightness follow the flake's depth, and each sways on its own phase. Large flakes over a dark street or a window at night read best; on a bright white sky, pick Large and Blizzard so the flakes still show." },
+      { h: "Making a winter card", p: "A snowy photo or clip is half a Christmas card. Put a carol under it with <a href=\"/tools/add-christmas-music-to-video/\">Add Christmas Music to Video</a>, or join several photos and clips into a greeting cut to the music with the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>." },
+    ],
+  },
 };
