@@ -7,7 +7,9 @@ import { indexedWatch, videos, watchPath } from '../../../lib/watch';
 import { SHORT_WORDS } from '../../../lib/short-words';
 
 export function getStaticPaths() {
-  const english = englishFilms(hostedBy);
+  // AI-NOTE: englishFilms lists every life2film tool in the registry, film or not; a tool shipped
+  // before its film (holiday-video-maker, 17 Dec 2026) put a /watch/ link to a page that is never built.
+  const english = englishFilms(hostedBy).filter((f) => f.brand !== 'Life2Film' || videos.some((v) => v.video.url === f.url));
   return videos.map(({ lang, slug, locales, files, toolUrl, video }) => {
     const feed = lang === 'en' ? english : videos.filter(item => item.lang === lang)
       .map(item => ({ url: item.video.url, name: item.name, brand: 'Life2Film' }));
