@@ -5,6 +5,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { noteInput } from './source-facts';
 
 export interface SpeedResult {
   blob: Blob;
@@ -25,6 +26,7 @@ export async function changeSpeed(
   } = await loadMediabunny();
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
   if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');

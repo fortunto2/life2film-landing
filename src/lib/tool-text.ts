@@ -34,7 +34,7 @@ export const TEXT_TOOLS: Tool[] = [
       },
       {
         q: 'How long does it take?',
-        a: 'The first run downloads the model (about 80 MB for the fast one), which is most of the wait on a short clip; after that it is cached. Transcription itself is faster with WebGPU (recent Chrome or Edge) than on the CPU.',
+        a: 'The first run downloads the model (about 100 MB for the fast one, shared by every speech tool on the site), which is most of the wait on a short clip; after that it is cached. Transcription itself is faster with WebGPU (recent Chrome or Edge) than on the CPU.',
       },
       {
         q: 'Is my video uploaded?',
@@ -497,7 +497,7 @@ export const TEXT_TOOLS: Tool[] = [
       },
       {
         q: 'How long does it take?',
-        a: 'The first run downloads the speech model (about 80 MB for the fast one); then recognition plus drawing every frame, faster with WebGPU in recent Chrome or Edge.',
+        a: 'The first run downloads the speech model (about 100 MB for the fast one, shared by every speech tool on the site); then recognition plus drawing every frame, faster with WebGPU in recent Chrome or Edge.',
       },
       {
         q: 'Is the video uploaded?',
@@ -637,21 +637,21 @@ export const TEXT_TOOLS: Tool[] = [
 
     searchPhrase: 'Boomerang Video Maker Online',
     title: 'Boomerang Video Maker Online Free | from any video, no upload',
-    description: 'Make a boomerang from any video online for free: the first seconds play forward, then backward, looped 1 to 5 times at 1x to 2x speed. Runs in your browser; nothing is uploaded, no watermark.',
+    description: 'Make a boomerang from any video online for free: pick where it starts, and 6 seconds play forward, then backward, looped 1 to 5 times at 1x to 2x speed. Runs in your browser; nothing is uploaded, no watermark.',
     heading: 'Boomerang',
     accent: 'video maker',
     lede: 'Forward, back, again, from a clip you already have. The video stays on your device.',
     featureList: [
       'Forward then backward, with no stall at the turn',
       '1 to 5 loops, 1x, 1.5x or 2x',
-      'Uses the first 6 seconds of the clip',
+      'Any 6 seconds of the clip: you set where they start',
       'Silent MP4, ready for Stories and Reels',
       'Nothing uploaded, no watermark',
     ],
     faq: [
       {
         q: 'Which part of the clip is used?',
-        a: 'The first 6 seconds. To use another moment, cut it out first with Video Trimmer.',
+        a: 'Six seconds from the start you set (0 by default). Type the second where the moment begins, for example 12.5; a start too close to the end slides back so you still get 6 seconds.',
       },
       {
         q: 'Why is there no sound?',
@@ -666,7 +666,7 @@ export const TEXT_TOOLS: Tool[] = [
       { q: "How do I make it longer?", a: "Raise the loops (up to 5) or lower the speed to 1x. To make a short boomerang play for a whole Story, run it once here, then repeat the result with Loop Video on this site." },
     ],
 
-    summary: 'Forward-then-backward loop (boomerang) from the first 6 s of a clip, in the browser.',
+    summary: 'Forward-then-backward loop (boomerang) from any 6 s of a clip (start set by the user), in the browser.',
     facts: ['A seamless boomerang skips the two turnaround frames, so the motion never pauses.'],
     agentJob: 'Making a boomerang from a video, locally',
   },
@@ -789,8 +789,8 @@ export const TEXT_TOOLS: Tool[] = [
     blurb: 'Bring a recording to a standard loudness, or as loud as it goes without clipping.',
 
     searchPhrase: 'Normalize Audio Online',
-    title: 'Normalize Audio Online Free | louder without clipping, MP3 or WAV',
-    description: 'Normalize an audio file online for free: bring a voice note, podcast or song to a standard loudness (-16 dB) or to the loudest it can be without clipping, saved as MP3 or WAV. Runs in your browser; nothing is uploaded.',
+    title: 'Audio Normalization Online Free | normalize to -16 dB, no clipping',
+    description: 'Audio normalization online, free: bring a voice note, podcast or song to a standard loudness (-16 dB) or to the loudest it can be without clipping, saved as MP3 or WAV. Runs in your browser; nothing is uploaded.',
     heading: 'Normalize',
     accent: 'audio',
     lede: 'One level for every recording. The file stays on your device.',
@@ -802,6 +802,10 @@ export const TEXT_TOOLS: Tool[] = [
       'Nothing uploaded',
     ],
     faq: [
+      {
+        q: 'What is audio normalization?',
+        a: 'Changing the volume of a whole recording by one amount so it reaches a target level: a standard loudness (-16 dB here) or the loudest peak just under clipping. The sound inside is not compressed or reshaped.',
+      },
       {
         q: 'Why did it not get louder?',
         a: 'Its loudest moment is already near the top; raising it further would clip. A compressor would be needed, which this does not do.',

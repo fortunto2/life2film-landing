@@ -1,6 +1,7 @@
 /** Make a recording as loud as it can be without clipping, or bring it to a common loudness. */
 import { loadMediabunny } from './encode';
 import { cutAudio } from './audio-cut';
+import { noteInput } from './source-facts';
 
 export type NormalizeMode = 'peak' | 'loud';
 const PEAK_CEILING = 10 ** (-1 / 20); // -1 dBFS
@@ -22,6 +23,7 @@ export const toDb = (x: number) => 20 * Math.log10(x);
 export async function measure(file: File): Promise<{ peak: number; rms: number; duration: number }> {
   const { Input, BlobSource, ALL_FORMATS, AudioBufferSink } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const track = await input.getPrimaryAudioTrack();
   if (!track) throw new Error('That file has no sound.');
   if (!(await track.canDecode())) throw new Error('This browser cannot decode that audio. Try MP3, M4A or WAV.');

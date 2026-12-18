@@ -1,5 +1,8 @@
 import type { VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
+import { withDequeueEvent } from './decoder-dequeue';
+import { noteInput } from './source-facts';
+import { explainFailure } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -150,6 +153,7 @@ async function withAac(library: Mediabunny): Promise<Mediabunny> {
 export function loadMediabunny() {
   // A failed fetch is not cached: a dropped connection used to leave the promise rejected for the
   // life of the page, so every later click failed without trying again.
+  withDequeueEvent(globalThis as unknown as Record<string, unknown>);
   libraryPromise ??= import('mediabunny').then(withAac).then(withSliceReads, (error) => {
     libraryPromise = null;
     // A deploy renames every chunk, so a page opened before it asks for a file that is gone.
@@ -166,6 +170,7 @@ export function loadMediabunny() {
 export async function probe(file: File): Promise<Probe> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
 
   const [duration, videoTrack, audioTrack] = await Promise.all([
     input.computeDuration(),
@@ -358,6 +363,16 @@ export async function encodableCodec(container: Container, size?: { width: numbe
 export const FILE_LOST_MESSAGE =
   'The browser lost access to the file while reading it (moved, still syncing from a cloud folder, or on a disk that went away). Copy it to a local folder and choose it again.';
 
+/**
+ * The line shown when a picked file cannot be opened: an empty file says so, and a reason that ends
+ * in a full stop does not get a second one («format..», tester 7 Dec 2026).
+ */
+export function cannotReadMessage(file: File, error: unknown, hint = ''): string {
+  if (file.size === 0) return 'That file is empty (0 bytes). Choose another one.';
+  const reason = error instanceof Error ? error.message.trim().replace(/[.\s]+$/, '') : '';
+  return `${reason ? `Could not read that file — ${reason}.` : 'Could not read that file.'}${hint ? ` ${hint}` : ''}`;
+}
+
 export function isFileLost(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
   return (
@@ -371,8 +386,8 @@ function describeFailure(error: unknown, tried: string[]): Error {
   const raw = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
   const out = isCodecRefusal(error)
     ? new Error(CODEC_REFUSED_MESSAGE, { cause: error })
-    : isFileLost(error)
-      ? new Error(FILE_LOST_MESSAGE, { cause: error })
+    : explainFailure(error)
+      ? new Error(explainFailure(error) as string, { cause: error })
       : error instanceof Error
         ? error
         : new Error(raw);
@@ -393,6 +408,7 @@ async function copyTrimmed(
 ): Promise<{ buffer: PieceSink; startedEarly: number }> {
   const { Input, Output, StreamTarget, BlobSource, ALL_FORMATS, EncodedPacketSink, EncodedVideoPacketSource, EncodedAudioPacketSource } = library;
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const sink = new PieceSink();
   const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
   const video = await input.getPrimaryVideoTrack();
@@ -489,6 +505,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
 
   // Only for reading what the file holds; each attempt opens its own.
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
 
   const dropVideo = options.discardVideo || isAudioOnly(options.container);
 
@@ -586,6 +603,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   const run = async (attempt: Attempt) => {
     // A fresh input and output per attempt: a failed conversion leaves both half-consumed.
     const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+    noteInput(input);
     const sink = new PieceSink();
     const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
     const video = videoFor(attempt);

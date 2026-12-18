@@ -1,7 +1,8 @@
 ---
-title: Cut video to the beat automatically, free in the browser (or by hand)
-description: "Which tools cut video to the beat for you, with links: a free browser auto-montage that needs no upload, CapCut, Filmora, GoPro Quik. Plus how to place cuts on downbeats by hand."
+title: "Beat cut: cut your video to the beat, free in the browser"
+description: "Beat cut online: drop up to 10 clips and a song, get a montage cut on the beat, nothing uploaded. Plus CapCut, Filmora, GoPro Quik compared, and how to cut to the beat by hand."
 date: 2026-07-31
+updated: 2026-12-08
 source: wiki/cut-video-to-the-beat.md
 ---
 
@@ -123,3 +124,10 @@ file in the browser. Mark those times in your editor, or skip the marking and us
 
 On it for picture changes; one or two frames early when the shot carries a motion that should hit
 the beat, because the eye registers the cut a little after it happens.
+
+## Ready to copy
+
+The same methods as prompts and skills in the SuperDuperAI library:
+
+- [Beat-sync cutting: cut on the beat, not on every beat](https://superduperai.co/library/beat-sync-cut-not-every-beat/)
+- [Beat times and downbeats from a song in Node, with life2film-engine](https://superduperai.co/library/beat-times-and-downbeats-from-a-song-with-node/)

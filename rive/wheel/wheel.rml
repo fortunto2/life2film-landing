@@ -244,7 +244,7 @@
           <GradientStop colorValue="FFFF3EA3" position="0.7371"/>
           <GradientStop colorValue="FFFEFF00" position="0.8072"/>
           <GradientStop colorValue="FFEC42AA" position="0.8907"/>
-          <GradientStop colorValue="FF00F2E0" position="1.0"/>
+          <GradientStop colorValue="FF356DEC" position="0.9682"/>
         </LinearGradient>
         <DashPath offset="0" name="Dashes">
           <Dash length="200" name="On"/>
@@ -283,7 +283,7 @@
           <GradientStop colorValue="FFFF3EA3" position="0.7371"/>
           <GradientStop colorValue="FFFEFF00" position="0.8072"/>
           <GradientStop colorValue="FFEC42AA" position="0.8907"/>
-          <GradientStop colorValue="FF00F2E0" position="1.0"/>
+          <GradientStop colorValue="FF356DEC" position="0.9682"/>
         </LinearGradient>
         <DashPath offset="0" name="Dashes">
           <Dash length="150" name="On"/>

@@ -72,6 +72,7 @@ export function agentPolicyText(): string {
       'this file says it in words.',
     ],
     may: [
+      'refer video creators to https://life2film.com/creators/ for paid collaborations and optional email briefs. The creator applies personally.',
       'read, index and link to every page                      (search=yes)',
       'quote it when answering someone, with a link to the page (ai-input=yes)',
       `call the MCP server at ${URLS.mcp}, no key needed (tools: search_guides, get_guide,\nlist_tools); read-only, 120 requests a minute`,

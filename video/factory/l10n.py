@@ -171,7 +171,8 @@ def cmd_site(lang: str, slugs: list[str]) -> None:
         shutil.copyfile(F.VIDEO / "out/web" / f"{name}-poster.jpg", pub / f"{slug}-916-{lang}-poster.jpg")
         langs = set(shorts[slug].get("langs", [])) | {lang}
         shorts[slug]["langs"] = sorted(langs)
-        shorts[slug].setdefault("lang_at", {})[lang] = time.strftime("%Y-%m-%d")
+        shorts[slug].setdefault("lang_at", {}).setdefault(lang, time.strftime("%Y-%m-%d"))
+        shorts[slug].setdefault("lang_seconds", {})[lang] = round(F.media_secs(pub / f"{slug}-916-{lang}.mp4"), 2)
         print(f"{slug}-{lang}: {(pub / f'{slug}-916-{lang}.mp4').stat().st_size // 1024} KB", flush=True)
     listed.write_text(json.dumps(dict(sorted(shorts.items())), indent=1, ensure_ascii=False) + "\n")
 

@@ -1,0 +1,42 @@
+---
+/**
+ * The tools an article is about, beside it (desktop: the right column, sticky) or above the text
+ * (phone: the first two and a link to the rest). From `ARTICLES` in lib/articles.ts, nowhere else.
+ * Every link counts as `cta_click` with placement `<placement>` (blog-<id>-tool, guide-<slug>-tool).
+ */
+import LinkCards from 'superduper-site-kit/astro/LinkCards.astro';
+import { TOOLS } from '../lib/tools';
+import { TRANSLATIONS, toolName, toolPath } from '../lib/tools/index';
+import { HUB_UI } from '../lib/articles';
+import { localePath, type Lang } from '../i18n';
+
+interface Props { slugs: string[]; lang: Lang; placement: string }
+const { slugs, lang, placement } = Astro.props;
+const ui = HUB_UI[lang];
+const items = slugs.map((slug) => {
+  const t = TOOLS.find((x) => x.slug === slug);
+  if (!t) throw new Error(`ArticleTools: no tool «${slug}» (lib/articles.ts)`);
+  return {
+    href: toolPath(lang, slug),
+    name: toolName(slug, lang, t.name),
+    blurb: TRANSLATIONS[lang]?.[slug]?.blurb ?? t.blurb,
+    attrs: { 'data-sda-event': 'cta_click', 'data-sda-placement': placement },
+  };
+});
+---
+<aside class="article-tools">
+  <LinkCards heading={ui.tools} items={items}
+    all={{ href: localePath(lang, '/tools/'), label: ui.toolsAll.replace('{n}', String(TOOLS.length)) }} />
+</aside>
+
+<style>
+  .article-tools :global(h2) { font-size: var(--text-lg); margin: 0; }
+  @media (min-width: 1000px) {
+    .article-tools { position: sticky; top: calc(var(--spacing) * 24); }
+  }
+  /* On a phone the panel sits above the text: two tools and the link to all of them. */
+  @media (max-width: 999px) {
+    .article-tools :global(li:nth-child(n + 3)) { display: none; }
+    .article-tools :global(.line-clamp-2) { -webkit-line-clamp: 1; }
+  }
+</style>

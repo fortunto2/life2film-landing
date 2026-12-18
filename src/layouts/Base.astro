@@ -1,4 +1,5 @@
 ---
+import { feedLangs } from '../lib/feeds';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
 import fontLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -7,7 +8,6 @@ import LegalFooter from 'superduper-site-kit/astro/LegalFooter.astro';
 import { languageNames, languages, localePath, rtl, useTranslations, type Lang } from '../i18n';
 import { brandLd, orgLd } from 'superduper-site-kit/seo';
 import { ORG_ID } from 'superduper-site-kit/company';
-import { GUIDES_UI } from '../lib/guides-ui';
 import { studioRelease } from '../lib/studio-release';
 import { installHint } from 'superduper-tools/pwa';
 import MenuGroups from 'superduper-site-kit/astro/MenuGroups.astro';
@@ -38,6 +38,9 @@ interface Props {
    * Canonical is a property of the URL a page is built at, never of whether siblings exist.
    */
   locales?: Lang[];
+  /** Keep the page out of the index while its links still count (`noindex, follow`). astro.config.mjs
+   *  leaves such pages out of the sitemap; today that is the localized watch pages (src/lib/watch.ts). */
+  noindex?: boolean;
   /**
    * Extra schema.org nodes for this page, appended to the site-wide graph.
    *
@@ -57,6 +60,7 @@ const cardOf = localePath(lang === 'ar' ? 'en' : lang, basePath);
 const image = Astro.props.image ?? `/og${cardOf === '/' ? '/home' : cardOf.replace(/\/$/, '')}.jpg`;
 
 const SITE = 'https://life2film.com';
+const feed = (await feedLangs()).includes(lang) ? localePath(lang, '/rss.xml').replace(/\/$/, '') : null;
 
 const alternates = locales ?? (Object.keys(languages) as Lang[]);
 const t = useTranslations(lang);
@@ -143,6 +147,15 @@ const jsonLd = {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {/*
+    Some visitors' browsers fail every /_astro/ script on the first load (30 people in 14 d to
+    17 Dec 2026, RU, PK, BY, KZ and more; 6 of 30 chose a file), so the tool never starts. A retry
+    inside the page cannot help: the browser keeps a failed module for the document's lifetime.
+    One reload per path per minute does (bench _work/asset-bench: 0/2 tools alive -> 2/2; a
+    permanent block reloads once, no loop). Inline, because a bundled script would fail with the rest.
+    The 300 ms delay lets the analytics error beacon leave first. run-loop#47.
+  */}
+  <script is:inline>(function(){var K='sd-asset-reload';addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!/\/_astro\//.test(t.src||''))return;var p=location.pathname,n=Date.now(),l=null;try{l=sessionStorage.getItem(K)}catch(_){return}if(l){var i=l.lastIndexOf('|');if(l.slice(0,i)===p&&n-l.slice(i+1)<6e4)return}try{sessionStorage.setItem(K,p+'|'+n)}catch(_){return}setTimeout(function(){location.reload()},300)},true)})();</script>
   <!-- Safari on iPhone shows its own "Open / Get" banner for the app. `ct` makes those installs
        visible in App Store Connect as site-banner, beside site-hero and tool-<slug>. -->
   <meta name="apple-itunes-app" content="app-id=6761656888, affiliate-data=pt=128499174&ct=site-banner" />
@@ -180,12 +193,16 @@ const jsonLd = {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={`${SITE}${image}`} />
   <link rel="canonical" href={`${SITE}${localePath(lang, basePath)}`} />
+  {feed && <link rel="alternate" type="application/rss+xml" title="Life2Film" href={feed} />}
+  {Astro.props.noindex && <meta name="robots" content="noindex, follow" />}
   {alternates.length > 1 && (
     <>
       {alternates.map((code) => (
         <link rel="alternate" hreflang={code} href={`${SITE}${localePath(code, basePath)}`} />
       ))}
-      <link rel="alternate" hreflang="x-default" href={`${SITE}${localePath('en', basePath)}`} />
+      {alternates.includes('en') && (
+        <link rel="alternate" hreflang="x-default" href={`${SITE}${localePath('en', basePath)}`} />
+      )}
     </>
   )}
   <meta name="theme-color" content="#000023" />
@@ -219,6 +236,12 @@ const jsonLd = {
       </script>
     </>
   )}
+  <script>
+    if ('modelContext' in document || 'modelContext' in navigator) {
+      void import('superduper-site-kit/webmcp').then(({ registerPublicTools }) =>
+        registerPublicTools(['search_guides', 'get_guide', 'list_tools', 'get_tool']));
+    }
+  </script>
 </head>
 <body>
   <div class="glow" aria-hidden="true"></div>
@@ -238,8 +261,8 @@ const jsonLd = {
           limit={6} moreLabel={CHROME[lang].allToolsN}
           groups={GROUPS.map((g) => ({ title: HUB[lang].groups[g.id].name, href: `${localePath(lang, '/tools/')}#${g.id}`,
             items: byGroup(g.id).map((t) => ({ href: toolPath(lang, t.slug), name: toolName(t.slug, lang, t.name) })) }))} />
-        <a href={localePath(lang, '/guides/')}>{GUIDES_UI[lang].nav}</a>
-        <a href={'/blog/'}>{t('navBlog')}</a>
+        {/* One home for the articles (Rustam, 2026-12-10): blog posts and guides together. */}
+        <a href={localePath(lang, '/blog/')}>{t('navBlog')}</a>
       </div>
       {/*
         The switcher follows the locale list too. It used to render regardless, so every English-only
@@ -288,20 +311,23 @@ const jsonLd = {
 
   <script>
     import { initPwa } from '../lib/pwa-client';
+    import { reloadOnStaleChunk } from '../lib/stale-chunk';
+    reloadOnStaleChunk();
     if (import.meta.env.PROD) initPwa();
   </script>
 
   <script>
     // One-tap Copy on every code block (guides, blog, engine, install lines) and the copy event.
-    // Blocks that carry their own button are skipped via `.agentblock` / data-no-copy.
+    // The kit's code frame (CodeBlock, markdown fences) brings its button in its header; data-no-copy skips a block.
     import { initCopyButtons } from 'superduper-tools/shell';
-    initCopyButtons({ selector: 'pre:not(.agentblock pre)', css: '.sd-codecopy{margin:0}.sd-codecopy>pre{margin:0}' });
+    initCopyButtons({ selector: 'pre', css: '.sd-codecopy{margin:0;--sd-copy-fg:var(--color-fg);--sd-copy-bg:var(--color-surface-raised);--sd-copy-bd:var(--color-line-strong);--sd-copy-accent:var(--color-accent)}.sd-codecopy>.sd-copy-btn{font-size:var(--text-xs)}.sd-codecopy>pre{margin:0}' });
   </script>
 
   <footer>
     <div class="wrap footrow">
       <span>{t('footerTag')}</span>
       <div class="footlinks">
+        <a href="/creators/">For creators</a>
         <a href={localePath(lang, '/privacy')}>{t('navPrivacy')}</a>
         <a href={localePath(lang, '/support')}>{t('navSupport')}</a>
         <a href="/engine/">Engine</a>
@@ -352,7 +378,7 @@ const jsonLd = {
 
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(5, 5, 6, 0.72);
+    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-line);
   }
@@ -415,8 +441,8 @@ const jsonLd = {
   main { position: relative; z-index: 1; }
 
   h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
-  h1 { font-size: clamp(40px, 7vw, 68px); font-weight: 700; }
-  h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 700; }
+  h1 { font-size: clamp(var(--text-4xl), 7vw, var(--text-7xl)); font-weight: 700; }
+  h2 { font-size: clamp(var(--text-3xl), 4vw, var(--text-4xl)); font-weight: 700; }
   h3 { font-size: var(--text-lg); font-weight: 700; }
   p { margin: 0; }
   .muted { color: var(--color-fg-muted); }
@@ -454,6 +480,16 @@ const jsonLd = {
   .card p { color: var(--color-fg-muted); font-size: var(--text-sm); }
 
   .prose { max-width: 68ch; }
+  /* An article (blog post, guide) with its tools: the text on the left, the tools in a right column
+     on a wide screen; on a phone the tools sit between the title and the text (ArticleTools). */
+  .article-layout { display: grid; grid-template-areas: 'head' 'side' 'body'; row-gap: calc(var(--spacing) * 2); }
+  .article-head { grid-area: head; }
+  .article-layout > .article-tools { grid-area: side; margin-bottom: calc(var(--spacing) * 6); }
+  .article-body { grid-area: body; }
+  @media (min-width: 1000px) {
+    .article-layout { grid-template-columns: minmax(0, 68ch) minmax(0, 1fr); grid-template-areas: 'head side' 'body side'; column-gap: calc(var(--spacing) * 12); }
+    .article-layout > .article-tools { align-self: start; margin-bottom: 0; }
+  }
   .prose h2 { margin: 36px 0 12px; font-size: var(--text-2xl); }
   .prose p, .prose li { color: var(--color-fg-soft); margin-bottom: 12px; }
   .prose a { color: var(--color-accent); }

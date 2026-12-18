@@ -67,7 +67,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -197,10 +197,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
     }
   });
 
-  fileInput.addEventListener('change', () => {
-    const chosen = fileInput.files?.[0];
-    if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
-  });
+  onPick(fileInput, ([chosen]) => { fileChosen(chosen, 'picker'); void open(chosen); });
 
   dropHover(drop);
   drop.addEventListener('drop', (e) => {

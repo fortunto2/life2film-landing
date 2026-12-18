@@ -20,6 +20,10 @@ const HEAD = `# Life2Film
 > AI video montage that runs on the device. Point it at videos already in your camera roll and it
 > finds the moments worth keeping, cuts them to the beat of a track, and never uploads the footage.
 
+## Paid creator collaborations
+
+- [Apply or subscribe to creator briefs](https://life2film.com/creators/) for short video production or sponsored posts. Creators submit a public sample and an idea themselves. Email briefs require confirmation.
+
 Two products, one engine:
 
 - **Life2Film** — iPhone app. Analysis runs on the phone using Apple's Vision framework, a compact
@@ -43,15 +47,14 @@ What makes it different from other video editors:
 ## Pages
 
 - [Home](https://life2film.com/): what the app does, in three steps
-- [About](https://life2film.com/about): why it exists, the film-made-of-films idea
-- [Studio](https://life2film.com/studio): the Mac timeline editor — what it does, what is new, install
+- [About](https://life2film.com/about/): why it exists, the film-made-of-films idea
+- [Studio](https://life2film.com/studio/): the Mac timeline editor — what it does, what is new, install
 - [Studio agent guide](https://life2film.com/studio/agent/): connecting an agent, the twelve tools, the working loop
-- [Privacy](https://life2film.com/privacy): what stays on device, what can leave, and when
+- [Privacy](https://life2film.com/privacy/): what stays on device, what can leave, and when
 - [Engine](https://life2film.com/engine/): the analysis engine as an npm package, with a skill for
   coding agents
-- [Support](https://life2film.com/support): contact and common questions
-- [Guides](https://life2film.com/guides/): how to edit video by talking to an AI assistant (Claude Code, ChatGPT desktop with Codex), for non-programmers. Also in /es, /pt, /id, /ar, /ru, /tr. Each guide has a markdown twin: append \`.md\` to its address
-- [Blog](https://life2film.com/blog): notes on the topics below
+- [Support](https://life2film.com/support/): contact and common questions
+- [Blog and guides](https://life2film.com/blog/): every article in one place, by topic, each with the free tools it is about. The guides (editing video by talking to an AI assistant: Claude Code, ChatGPT desktop with Codex) are also in /es, /pt, /id, /ar, /ru, /tr (/<lang>/blog/). Each guide has a markdown twin: append \`.md\` to its address
 
 The site is also available in Spanish, Portuguese, Indonesian, Arabic, Russian and Turkish (/es, /pt, /id, /ar, /ru, /tr); ${['en', ...Object.keys(TRANSLATIONS)].join(', ')} for the tools; the engine page is English only. Blog posts are English only. The guides exist in all seven languages.
 
@@ -140,6 +143,8 @@ package (currently ${ENGINE_VERSION}):
 \`\`\`
 npm i life2film-engine
 \`\`\`
+
+No install: \`import init from 'https://cdn.jsdelivr.net/npm/life2film-engine@0.3/va_wasm.js'\` in a module script, then \`await init()\` (jsDelivr and unpkg mirror every npm release).
 
 Three exports: \`detect_beats\`, \`detect_scenes_slick\` and \`score_frame\`. It analyses; it does not decode or encode — pair it with
 [mediabunny](https://mediabunny.dev) (MIT) for that, which is what these tool pages do.

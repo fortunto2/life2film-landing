@@ -64,10 +64,11 @@ const { lang = 'en' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, encodableCodec, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container,
+    cannotReadMessage,
   } from '../../lib/encode';
 
   const say = toolStrings();
@@ -111,10 +112,14 @@ const { lang = 'en' } = Astro.props;
   }
 
   async function open(chosen: File) {
-    file = chosen;
+    // The previous file's facts and Convert button stay out of reach until this one opens: a broken
+    // pick after a good one used to leave Convert armed with the old file (tester, 7 Dec 2026).
+    file = null;
+    el('editor').hidden = true;
     try {
       status(say.reading);
       const info = await probe(chosen);
+      file = chosen;
 
       el('editor').hidden = false;
       hideStatus();
@@ -127,13 +132,7 @@ const { lang = 'en' } = Astro.props;
       await checkSupport(el<HTMLSelectElement>('container').value as Container);
     } catch (error) {
       toolFailed('open', error, chosen);
-      status(
-        error instanceof Error
-          ? `Could not read that file — ${error.message}. Browsers cannot open ProRes or raw camera formats.`
-          : 'Could not read that file.',
-        1,
-        true,
-      );
+      status(cannotReadMessage(chosen, error, 'Browsers cannot open ProRes or raw camera formats.'), 1, true);
     }
   }
 
@@ -178,10 +177,7 @@ const { lang = 'en' } = Astro.props;
     }
   });
 
-  fileInput.addEventListener('change', () => {
-    const chosen = fileInput.files?.[0];
-    if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
-  });
+  onPick(fileInput, ([chosen]) => { fileChosen(chosen, 'picker'); void open(chosen); });
 
   dropHover(drop);
   drop.addEventListener('drop', (e) => {

@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "npm run -s vendor && astro dev",
     "vendor": "mkdir -p public/mediapipe && cp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_* public/mediapipe/",
-    "build": "npm run -s vendor && node scripts/design-gate.mjs && astro check && astro build && site-links dist --origin https://life2film.com --ignore '^/cdn-cgi/' && site-email-off dist && site-lastmod dist --manifest lastmod.json --changed .lastmod-changed.txt",
+    "build": "npm run -s vendor && node scripts/design-gate.mjs && site-mail-gate functions src/lib && astro check && astro build && site-links dist --origin https://life2film.com --ignore '^/cdn-cgi/' && site-email-off dist && site-lastmod dist --manifest lastmod.json --changed .lastmod-changed.txt",
     "preview": "astro preview",
-    "deploy": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} STUDIO_RELEASE_REQUIRED=1 npm run -s vendor && GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} STUDIO_RELEASE_REQUIRED=1 astro build && site-email-off dist && site-lastmod dist --manifest lastmod.json --changed .lastmod-changed.txt && node scripts/check-links.mjs && wrangler pages deploy dist --project-name=life2film-site --branch=production",
+    "deploy": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} STUDIO_RELEASE_REQUIRED=1 npm run -s vendor && node scripts/design-gate.mjs && site-mail-gate functions src/lib && GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null)} STUDIO_RELEASE_REQUIRED=1 astro build && site-email-off dist && site-lastmod dist --manifest lastmod.json --changed .lastmod-changed.txt && node scripts/check-links.mjs && wrangler pages deploy dist --project-name=life2film-site --branch=production",
     "test": "vitest run",
     "check": "astro check && vitest run",
     "check:links": "node scripts/check-links.mjs",
@@ -31,7 +31,7 @@
     "mediabunny": "^1.66.2",
     "qrcode": "1.5.4",
     "superduper-site-kit": "git+file:///Users/rustam/startups/shared/superduper-site-kit",
-    "superduper-tools": "git+file:///Users/rustam/startups/shared/superduper-tools#b36b27db9877fa545d8d597c140123d85e5a2bcd"
+    "superduper-tools": "git+file:///Users/rustam/startups/shared/superduper-tools#539252ed0792a1c440f8cc40ba87c35ed31b6a20"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

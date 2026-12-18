@@ -73,3 +73,19 @@ describe('captionPx', () => {
     expect(captionPx(720, 1280, 'xl')).toBeGreaterThan(captionPx(720, 1280, 'l'));
   });
 });
+
+describe('one speech model per size for the whole site', () => {
+  // Two repos for subtitles and captions meant two downloads (tester, 7 Dec 2026).
+  it('both tools load the timestamped export', async () => {
+    const { MODELS } = await import('./transcribe');
+    expect(MODELS.base).toMatch(/_timestamped$/);
+    expect(MODELS.small).toMatch(/_timestamped$/);
+  });
+  it('half-precision weights where the GPU has f16 shaders, q8 on the CPU', async () => {
+    const { gpuDtype } = await import('./transcribe');
+    const gpu = (f16: boolean) => ({ features: { has: (f: string) => f16 && f === 'shader-f16' } });
+    expect(gpuDtype(gpu(true))).toEqual({ encoder_model: 'fp16', decoder_model_merged: 'q4f16' });
+    expect(gpuDtype(gpu(false))).toEqual({ encoder_model: 'fp32', decoder_model_merged: 'q4' });
+    expect(gpuDtype(null)).toBe('q8');
+  });
+});

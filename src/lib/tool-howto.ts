@@ -67,12 +67,12 @@ export const HOWTO: Record<string, HowTo> = {
   'boomerang-video': {
     heading: "How to make a boomerang from a video",
     steps: [
-      "Choose a clip with movement in it: a jump, a toast, hair in the wind, a wave hitting rocks. Only the first 6 seconds are used.",
+      "Choose a clip with movement in it: a jump, a toast, hair in the wind, a wave hitting rocks. Set where the moment starts; the 6 seconds from there are used.",
       "Set the loops (1 to 5) and the speed: 1x, 1.5x or 2x. 1.5x is the default and looks like most boomerangs people know.",
       "Press Make a boomerang and save the MP4. It plays forward, then backward, with no pause at the turn.",
     ],
     sections: [
-      { h: "Turning a video you already have into a boomerang", p: "Instagram's Boomerang only works when you shoot inside the app. A video already on your phone or computer has to go through something like this page. If the good moment is in the middle of the clip, <a href=\"/tools/video-trimmer/\">trim it out first</a> so it starts within the first 6 seconds. Short movement works best: one or two seconds of motion played forward and back reads as a boomerang, six seconds reads as a rewind." },
+      { h: "Turning a video you already have into a boomerang", p: "Instagram's Boomerang only works when you shoot inside the app. A video already on your phone or computer has to go through something like this page. If the good moment is in the middle of the clip, set the start field to it; for a moment longer than 6 seconds, <a href=\"/tools/video-trimmer/\">trim it out first</a>. Short movement works best: one or two seconds of motion played forward and back reads as a boomerang, six seconds reads as a rewind." },
       { h: "Similar effects", p: "<a href=\"/tools/reverse-video/\">Reverse Video</a> plays the clip backward once. <a href=\"/tools/loop-video/\">Loop Video</a> repeats it forward without the turn. <a href=\"/tools/video-to-gif/\">Video to GIF</a> fits a chat or a web page better than Stories. A boomerang is silent; to put a song under it, <a href=\"/tools/add-music-to-video/\">add music</a> afterwards." },
     ],
   },
@@ -86,6 +86,55 @@ export const HOWTO: Record<string, HowTo> = {
     sections: [
       { h: "A border, or bars around the video?", p: "A border keeps the video's size and puts a frame inside it. If what you need is to fit a horizontal video into a vertical 9:16 post, that is a different job: <a href=\"/tools/resize-video/\">resize the video</a> to the new shape, or <a href=\"/tools/blur-background-video/\">fill the bars with a blurred copy</a> of the picture." },
       { h: "Finishing the look", p: "A thin white border makes a video read like a print, which is why it is common on feed posts. Add <a href=\"/tools/add-text-to-video/\">a caption or title</a>, <a href=\"/tools/add-logo-to-video/\">your logo</a>, or <a href=\"/tools/fade-video/\">a fade at both ends</a> after the border." },
+    ],
+  },
+  'video-speed': {
+    heading: "How to speed up or slow down a video",
+    steps: [
+      "Choose the video. MP4, MOV and WebM open in any recent browser; the file is read by your browser, not uploaded.",
+      "Pick the speed: 1.25x to 8x to speed it up, 0.75x to 0.25x for slow motion.",
+      "Keep the sound (it plays faster or slower with the picture, its pitch moving like a tape) or drop it, then save the MP4.",
+    ],
+    sections: [
+      { h: "Speed-up or a real timelapse?", p: "8x turns a minute into 7.5 seconds, which is right for a walk, a cooking clip or a drive. A sunset, clouds, a city at night or the stars need hours squeezed into seconds, and a phone video of that is huge and grainy in the dark. A timelapse app shoots one photo every few seconds instead: <a href=\"https://analytics.superduperai.co/go/starlapse/xp-l2f-video-speed\" data-sda-placement=\"xp-l2f-video-speed\">Starlapse</a> is our free iPhone app for that, and it makes star trails too." },
+      { h: "After changing the speed", p: "A sped-up clip with its sound dropped is a good base for music: <a href=\"/tools/add-music-to-video/\">add a song</a> under it. To play the moment forward and back, <a href=\"/tools/boomerang-video/\">make a boomerang</a>; to play it backward once, <a href=\"/tools/reverse-video/\">reverse it</a>." },
+    ],
+  },
+  'holiday-video-maker': {
+    heading: "How to make a Christmas video from photos",
+    steps: [
+      "Drop your photos and clips on the box, or choose them. JPG, PNG, HEIC (in Safari) and phone videos all go in together; nothing is uploaded.",
+      "Put them in order: the arrows under each one move it, the cross removes it. The first one carries the title, so make it a good one.",
+      "Check the title and the end line in the preview. It says Merry Christmas until 26 December and Happy New Year after; write anything you like instead.",
+      "Pick a track: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night, or My own song. Then press Make the video and save the MP4.",
+    ],
+    sections: [
+      { h: "Music you can post", p: "The four tracks are our own recordings of public-domain melodies, released under CC0, so Instagram, TikTok and YouTube have nothing to claim and you owe no credit. A pop song from your library is fine for WhatsApp or a TV at the party; on a public post the network may mute it. To put one of them under a video you already have, use <a href=\"/tools/add-christmas-music-to-video/\">Add Christmas Music to Video</a>." },
+      { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
+    ],
+  },
+  'add-christmas-music-to-video': {
+    heading: "How to add Christmas music to a video",
+    steps: [
+      "Choose the video: a clip from the party, the tree, the kids opening presents. MP4, MOV and WebM from a phone all work.",
+      "Pick a carol: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night. Or pick My own song and choose a file.",
+      "Keep the video's own sound at 30% if people talk in it, set the fade-out, and press Add music. The MP4 is saved to your device.",
+    ],
+    sections: [
+      { h: "Why these tracks are safe to post", p: "A carol's melody is free, but most recordings of it are not: a label owns the performance, and Instagram, TikTok and YouTube match it and mute or claim the video. Ours are arranged and recorded by us, with our own synthesizers and no samples, and released under CC0. The <a href=\"/audio/christmas/SOURCES.md\">source list</a> names each melody and its year." },
+      { h: "From one clip to a greeting", p: "For a greeting made of several photos and clips, cut to the beat of the same carols with a title on the first shot, use the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> covers what to put in it." },
+    ],
+  },
+  'add-snow-to-video': {
+    heading: "How to add snow to a video",
+    steps: [
+      "Drop a video or a photo on the box. The preview starts at once, with snow falling over it.",
+      "Set the snow: Light, Steady or Blizzard; small, medium or large flakes; for the whole video, its first 3 or 5 seconds, or starting at 2 seconds.",
+      "Press Add snow and save the MP4. A video keeps its size and sound; a photo becomes an 8-second clip.",
+    ],
+    sections: [
+      { h: "Snow that looks like snow", p: "Real snow is mostly small far flakes with a few big close ones drifting faster, and no two fall in step. The flakes here are drawn that way: size, speed and brightness follow the flake's depth, and each sways on its own phase. Large flakes over a dark street or a window at night read best; on a bright white sky, pick Large and Blizzard so the flakes still show." },
+      { h: "Making a winter card", p: "A snowy photo or clip is half a Christmas card. Put a carol under it with <a href=\"/tools/add-christmas-music-to-video/\">Add Christmas Music to Video</a>, or join several photos and clips into a greeting cut to the music with the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>." },
     ],
   },
 };

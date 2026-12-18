@@ -64,6 +64,9 @@ rules in `docs/tool-films-factory.md`.
   `src/lib/tool-dom.ts`: `showStatus`, `hideStatus`, `dropHover` for the tools not on `mountTool` (24 of 51; three cannot move, see Pitfalls).
 - `toolLangPaths(slug)` is the whole `getStaticPaths` of a locale page; `Tool.starts` / `Tool.after`
   in the registry tell `ToolPage` when the wait offer starts and which app line fits.
+- A YouTube film on a page is `src/components/YouTubeFilm.astro` (our poster, the iframe only on press).
+  A style for a node a script creates needs `:global(...)`: Astro's scoped rule never reaches it
+  (the iframe on /about played at 300x150 until 12 Dec 2026).
 - `toolName(slug, lang, fallback)` for a tool's name in a language; never rebuild heading+accent.
 - vitest cannot load the package's code (pnpm keeps it in a directory with `#`): tests import its
   types and read its JSON only.
@@ -106,6 +109,13 @@ rules in `docs/tool-films-factory.md`.
 - `MobileApplication` in `Base.astro` is the iOS app entity, correct on every page; the tool's own
   node is `WebApplication`. HowTo markup: not used (no rich result since 2023).
 - Honest growth only: no review asks, no doorway pages, comparisons only on checkable facts.
+- Search Console from a script: use the URL-prefix property `https://life2film.com/`; the
+  `sc-domain:life2film.com` property answers 403 to the service account (run-loop tick 34, 2026-12-17).
+- No title, description or H1 change while a Google core update rolls out (Search Status
+  Dashboard): pages at positions 8-11 flip between pages 1 and 2 on their own, so a bet read in that
+  window measures the update. The December 2026 update (2 Dec to ~23 Dec, spam update from 8 Dec) cut
+  site impressions 3755 -> 2156 a day, mostly queries at positions 4-20 (/tools/video-to-frames/
+  'video to frames' at 10.6 -> 12.8, 39 -> 6 impressions a day). Read losses after it ends.
 
 ## The app offer on a tool page (one card at a time)
 
@@ -119,7 +129,14 @@ rules in `docs/tool-films-factory.md`.
 - `POST /api/phone-link` (functions/api/phone-link.js, lib `phone-link.ts`): one email through
   Mailroom with `life2film.com/go/mail-<tool>`; limits 1/address/day, 3/network/day, 300/site/day;
   over a limit it answers as if sent. Secrets on Pages: `MAILROOM_KEY` (sending key, news.life2film.com),
-  `LINK_SALT`. Every mail this site sends carries Mailroom tag `source=life2film`.
+  `LINK_SALT`, `TURNSTILE_SECRET`.
+- Every form that makes us send mail (`/api/waitlist`, `/api/phone-link`) sends a Turnstile token
+  (`superduper-site-kit/turnstile-client`) that the Function verifies before storing or mailing
+  (`superduper-site-kit/turnstile`: fails closed, our hostnames from `src/lib/turnstile.ts` + the form's
+  action); the waitlist also takes 3 posts per network an hour. `site-mail-gate` in build and deploy
+  refuses a mail-sending file under functions/ or src/lib without `verifyTurnstile`. These
+  Functions post to Mailroom with an API key that skips Mailroom's own captcha: never add a mail-sending
+  form without both (the waitlist was bombed 13-14 Dec 2026). Every mail this site sends carries Mailroom tag `source=life2film`.
 
 ## A second session in this repo
 
@@ -136,6 +153,11 @@ Walk the tool in real Chrome (Playwright `chromium.launch({ channel: 'chrome' })
 with a fixture made by ffmpeg, and measure the output (ffprobe, volumedetect, frame checks) — not
 "it saved a file". Then the same on prod after deploy. Mutations are reverted by copy + sha256,
 never `git checkout`.
+
+A tool page maps to its component through its page file (`src/pages/tools/<slug>.astro` imports it),
+never through the slug's words: `blur-background-video` is `RemoveVideoBackground`. A failure path is
+benched by swapping a WebCodecs class in `add_init_script`, clicking `#run` (tools fire `tool_failed`
+only after it) and reading `window.sda` calls: `_work/blur-ctx/bench.py` is the pattern.
 
 A change to a component's imports or shared markup: build before and after and diff the HTML of every
 page (hashes of `/_astro/*` masked). Astro orders a page's stylesheets by import positions, so an

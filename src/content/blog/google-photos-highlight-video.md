@@ -1,6 +1,6 @@
 ---
-title: Google Photos highlight video stuck processing? Make one, change the music, fix it
-description: The steps to create a highlight video in Google Photos on the web and in the app, how to change the music and the clips, why it says still processing or will not save, and what to use when you want control.
+title: Google Photos stuck on Processing video? Fixes, and how to make a highlight video
+description: Why Google Photos says Processing video or Your video will be ready soon and never finishes, the fixes that work, then how to create a highlight video from an album, change its music and clips, and what to use when you want control.
 date: 2026-10-17
 source: wiki/google-photos-highlight-video.md
 ---
@@ -35,13 +35,13 @@ library or, in the app, from your own music. Drag clips to reorder; the **More**
 clip removes it. Save again when done.
 [Google's help page](https://support.google.com/photos/answer/6128862) lists the current menus.
 
-## Still processing, not saving
+## Processing video, "Your video will be ready soon", not saving
 
 A highlight video is rendered on Google's servers, not on your phone. Three consequences follow:
 
 - The clips must be **backed up** first. A video that lives only on the device is not available to
   the renderer, and the creation waits for the upload to finish.
-- "Still processing" is a queue, not an error. It usually clears in minutes; on a slow connection or
+- "Processing video", "Still processing" and "Your video will be ready soon" are a queue, not an error. It usually clears in minutes; on a slow connection or
   a large library it can take longer. Closing the app does not cancel it.
 - If it never saves, the usual fixes are the boring ones: update the app, check that backup is on
   and complete for those items, and try from the web, which shows errors the app hides.

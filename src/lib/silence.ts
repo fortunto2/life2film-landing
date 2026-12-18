@@ -6,6 +6,7 @@
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { RATE, pushStereo, trackStereo } from './audio-io';
+import { noteInput } from './source-facts';
 
 export const WINDOW = 0.02;
 
@@ -58,6 +59,7 @@ export const fromDb = (db: number) => 10 ** (db / 20);
 async function decodeStereo(file: File): Promise<[Float32Array, Float32Array]> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const pcm = await trackStereo(await input.getPrimaryAudioTrack(), await input.computeDuration());
   if (!pcm) throw new Error('This browser cannot decode the sound of that file. MP4 and MOV usually work.');
   return pcm;

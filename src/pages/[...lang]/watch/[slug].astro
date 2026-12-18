@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import WatchFeed from 'superduper-site-kit/astro/WatchFeed.astro';
+import { englishFilms, filmNav, watchLd } from 'superduper-site-kit/seo';
+import { hostedBy } from 'superduper-tools/registry';
+import { indexedWatch, videos, watchPath } from '../../../lib/watch';
+import { SHORT_WORDS } from '../../../lib/short-words';
+
+export function getStaticPaths() {
+  // AI-NOTE: englishFilms lists every life2film tool in the registry, film or not; a tool shipped
+  // before its film (holiday-video-maker, 17 Dec 2026) put a /watch/ link to a page that is never built.
+  const english = englishFilms(hostedBy).filter((f) => f.brand !== 'Life2Film' || videos.some((v) => v.video.url === f.url));
+  return videos.map(({ lang, slug, locales, files, toolUrl, video }) => {
+    const feed = lang === 'en' ? english : videos.filter(item => item.lang === lang)
+      .map(item => ({ url: item.video.url, name: item.name, brand: 'Life2Film' }));
+    return {
+      params: { lang: lang === 'en' ? undefined : lang, slug },
+      props: { lang, slug, locales, files, toolUrl, video, nav: filmNav(feed, video.url) },
+    };
+  });
+}
+const { lang, slug, locales, files, video, toolUrl, nav } = Astro.props;
+---
+<Base lang={lang} locales={indexedWatch(lang) ? ['en'] : [lang]} noindex={!indexedWatch(lang)} basePath={watchPath(slug)} title={video.name}
+  description={video.description} schema={[watchLd(video)]}
+  video={{ src: files.mp4, poster: files.poster, width: 540, height: 960 }}>
+  <main>
+    <WatchFeed {slug} {video} {toolUrl} {nav} words={SHORT_WORDS[lang]} />
+  </main>
+</Base>

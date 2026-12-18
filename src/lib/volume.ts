@@ -5,6 +5,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny } from './encode';
+import { noteInput } from './source-facts';
 
 /** `auto` raises the loudest peak to just under full scale (at most 8x). */
 export type Gain = number | 'auto';
@@ -23,6 +24,7 @@ export async function changeVolume(
 ): Promise<{ blob: Blob; ext: string; factor: number }> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioBufferSink } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const audio = await input.getPrimaryAudioTrack();
   if (!audio) throw new Error('That file has no sound to make louder.');
   if (!(await audio.canDecode())) throw new Error('This browser cannot decode that sound. Chrome or Edge usually can.');

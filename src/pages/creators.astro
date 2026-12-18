@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { creatorForm } from '../lib/creator-form.js';
+import CreatorForm from 'superduper-site-kit/astro/CreatorForm.astro';
+---
+<Base lang="en" basePath="/creators" locales={["en"]} title="Become a Life2Film ambassador" description="Apply for paid iPhone video projects. Show how you turn everyday clips into a film with Life2Film.">
+  <CreatorForm signup={creatorForm} brand="Life2Film" headline="Become a Life2Film ambassador"
+    intro="We’re looking for creators who edit on iPhone. Make a paid short video showing how you turn moments from your camera roll into a film you’d send to a friend.">
+    <h2>Our first brief · A weekend in 30 seconds</h2>
+    <p>Imagine you’ve just come home with 40 clips from a trip. Your friends keep asking for the video. What would you send them?</p>
+    <p><strong>Open with the raw clips.</strong> A train pulling away, a street musician, the view from your window. A birthday or a day with your dog works just as well.</p>
+    <p><strong>Show your screen.</strong> Pick your clips in <a href="https://apps.apple.com/app/id6761656888">Life2Film for iPhone</a>. The app finds moments and cuts them to music on your phone. Show one editing choice you made and why.</p>
+    <p><strong>Play the result.</strong> Leave a few seconds for viewers to see the finished film. Aim for a vertical video of 15–45 seconds for Reels, TikTok or Shorts. Use your own footage and your own voice.</p>
+    <h2>Who gets invited?</h2>
+    <p>Include your public profile in the idea field below. We review your videos for pacing, storytelling and how clearly you explain an edit. A screen recording with a voiceover works too.</p>
+    <p>If we approve your profile for a project, we’ll send a personal invitation by email. For sponsored posts we’ll also agree on a tracking link. You can find your link and QR code in Settings → Share Life2Film. Sharing the app or subscribing to briefs doesn’t make you an ambassador.</p>
+  </CreatorForm>
+</Base>

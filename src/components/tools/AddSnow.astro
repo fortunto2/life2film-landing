@@ -1,0 +1,105 @@
+---
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
+import type { Lang } from '../../i18n';
+import { toolPath } from '../../lib/tools/index';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+
+const WORDS: Partial<Record<Lang, Record<string, string>>> = {
+  en: { hint: 'a video (MP4, MOV, WebM) or a photo (JPG, PNG, HEIC)', density: 'Snow', light: 'Light', medium: 'Steady', heavy: 'Blizzard', size: 'Flakes', small: 'Small', big: 'Large', when: 'When', all: 'The whole video', first3: 'First 3 s, then stops', first5: 'First 5 s, then stops', after2: 'Starts at 2 s', run: 'Add snow', working: 'Drawing the snow… {n}%', saved: 'Saved — {size}, {len}.', photo: 'Saved — your photo in the snow, {len}, {size}.', failed: 'Could not add the snow — {msg}', music: 'Next: put a Christmas carol under it' },
+  ru: { hint: 'видео (MP4, MOV, WebM) или фото (JPG, PNG, HEIC)', density: 'Снег', light: 'Лёгкий', medium: 'Ровный', heavy: 'Метель', size: 'Снежинки', small: 'Мелкие', big: 'Крупные', when: 'Когда', all: 'Всё видео', first3: 'Первые 3 с, потом стихает', first5: 'Первые 5 с, потом стихает', after2: 'Начинается с 2 с', run: 'Добавить снег', working: 'Рисуем снег… {n}%', saved: 'Сохранено — {size}, {len}.', photo: 'Сохранено — ваше фото под снегом, {len}, {size}.', failed: 'Не получилось добавить снег — {msg}', music: 'Дальше: наложить новогоднюю музыку' },
+};
+const words = WORDS[lang] ?? WORDS.en!;
+---
+
+<div class="tool" slot="tool" data-film="subject">
+  <ToolStrings lang={lang} words={words} />
+  <ToolDrop lang={lang} accept="video/*,image/*" formats={words.hint} />
+  <div class="stage" id="stage" hidden>
+    <video id="pv" muted playsinline loop hidden></video>
+    <img id="pi" alt="" hidden />
+    <canvas id="snow" aria-hidden="true"></canvas>
+  </div>
+  <div class="controls">
+    <label class="control"><span class="muted">{words.density}</span>
+      <select id="density"><option value="light">{words.light}</option><option value="medium" selected>{words.medium}</option><option value="heavy">{words.heavy}</option></select></label>
+    <label class="control"><span class="muted">{words.size}</span>
+      <select id="size"><option value="small">{words.small}</option><option value="medium" selected>{words.medium}</option><option value="large">{words.big}</option></select></label>
+    <label class="control"><span class="muted">{words.when}</span>
+      <select id="when"><option value="all" selected>{words.all}</option><option value="first3">{words.first3}</option><option value="first5">{words.first5}</option><option value="after2">{words.after2}</option></select></label>
+    <span class="spacer"></span>
+    <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
+  </div>
+  <ToolStatus />
+  <p class="muted small" data-film="skip"><a class="link" href={toolPath(lang, 'add-christmas-music-to-video')}>{words.music} →</a></p>
+</div>
+
+<style>
+  .stage { position: relative; width: fit-content; max-width: 100%; margin: 14px auto 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface-overlay); }
+  .stage video, .stage img { display: block; max-width: 100%; max-height: 420px; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .small { font-size: var(--text-xs); }
+  .link { color: var(--color-accent); text-decoration: none; font-weight: 500; }
+  .link:hover { text-decoration: underline; }
+</style>
+
+<script>
+  import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
+  import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { el, toolWords, baseName } from '../../lib/strings';
+  import { addSnow, drawSnow, isPhotoFile, PHOTO_SECONDS, type Density, type FlakeSize, type SnowOptions, type When } from '../../lib/snow';
+
+  const w = toolWords();
+  const opts = (): SnowOptions => ({
+    density: el<HTMLSelectElement>('density').value as Density,
+    size: el<HTMLSelectElement>('size').value as FlakeSize,
+    when: el<HTMLSelectElement>('when').value as When,
+  });
+
+  // --- the live preview: the same snow as the render, drawn over the playing video or the photo ---
+  const video = el<HTMLVideoElement>('pv'), img = el<HTMLImageElement>('pi'), canvas = el<HTMLCanvasElement>('snow');
+  let url = '';
+  let photo = false;
+  let since = 0;
+  function show(f: File) {
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(f);
+    photo = isPhotoFile(f);
+    video.hidden = photo; img.hidden = !photo;
+    if (photo) { video.removeAttribute('src'); video.load(); img.src = url; }
+    else { video.src = url; void video.play().catch(() => {}); }
+    since = performance.now();
+    el('stage').hidden = false;
+  }
+  function frame() {
+    requestAnimationFrame(frame);
+    if (el('stage').hidden) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
+    if (!W || !H) return;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const ctx = canvas.getContext('2d')!;
+    ctx.clearRect(0, 0, W, H);
+    const duration = photo ? PHOTO_SECONDS : video.duration || 10;
+    const t = photo ? ((performance.now() - since) / 1000) % PHOTO_SECONDS : video.currentTime;
+    drawSnow(ctx, t, duration, W, H, opts());
+  }
+  requestAnimationFrame(frame);
+
+  mountTool({
+    onFiles: ([f], via, status) => { fileChosen(f, via); show(f); status(f.name); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
+    run: async ({ file, status }) => {
+      const o = opts();
+      const r = await addSnow(file, o, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
+      saveBlob(r.blob, `${baseName(file.name, r.photo ? 'photo' : 'video')}-snow.mp4`);
+      track('result_saved', { placement: 'result', kind: r.photo ? 'photo' : 'video', density: o.density, size: o.size, when: o.when }, { seconds: Math.round(r.duration), size_mb: Math.round(r.blob.size / 104_857.6) / 10 });
+      status((r.photo ? w.photo : w.saved).replace('{size}', formatBytes(r.blob.size)).replace('{len}', preciseClock(r.duration)), 1);
+    },
+  });
+</script>

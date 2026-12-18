@@ -285,7 +285,7 @@ export const tr: ToolTranslations = {
     faq: [
       {
         q: 'Videonun orijinal sesi kalır mı?',
-        a: 'Hayır: müzik onun yerini alır.',
+        a: 'İsterseniz. Varsayılan olarak müzik onun yerini alır; «Videonun kendi sesi» için %30, %60 veya %100 seçin, sesler müziğin altında kalır.',
       },
       {
         q: 'Şarkı videodan kısaysa?',

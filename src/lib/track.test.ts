@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { fileFacts, failureReason, noteSource, toolFailed, track } from './track';
+import { noteInput } from './source-facts';
 
 type Call = [string, Record<string, string>?, Record<string, number>?];
 const host = globalThis as unknown as { window?: { sda?: unknown } };
@@ -19,6 +20,19 @@ describe('track', () => {
     const own = Object.assign(new Error('x'), { context: 'enc/hw | x' });
     toolFailed('run', own);
     expect(calls.at(-1)?.[1]?.cfg).toBe('enc/hw | x');
+  });
+
+  test('a tool that opens its own input notes it, so its failure carries the codec', async () => {
+    const video = { codec: 'avc', displayWidth: 1080, displayHeight: 1920, getCodecParameterString: async () => 'avc1.640028' };
+    const input = { getPrimaryVideoTrack: async () => video, getPrimaryAudioTrack: async () => ({ codec: 'aac' }), computeDuration: async () => 12.4 };
+    noteInput(input as never);
+    await new Promise((r) => setTimeout(r, 0));
+    toolFailed('run', new DOMException('Decoder failure', 'EncodingError'));
+    expect(calls.at(-1)?.[1]?.cfg).toBe('src=avc1.640028 1080x1920 12s a=aac');
+    const broken = { getPrimaryVideoTrack: async () => { throw new Error('unreadable'); } };
+    noteInput(broken as never);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(calls.at(-1)?.[1]?.cfg).toBe('src=avc1.640028 1080x1920 12s a=aac');
   });
 
   test('hands the event to the snippet', () => {

@@ -39,6 +39,9 @@ export interface ToolChrome {
   similar: string;
   /** The link to the hub beside it; {n} is the number of tools. */
   allToolsN: string;
+  /** The articles about a tool, under it (lib/articles.ts), and the link to all of them. */
+  reading: string;
+  allArticles: string;
   privacyNote: string;
   questions: string;
   buildIntoProject: string;
@@ -89,6 +92,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'The other tools',
     similar: 'Tools like this',
     allToolsN: 'All {n} tools →',
+    reading: 'Further reading',
+    allArticles: 'All articles →',
     privacyNote:
       'Your file is read and re-encoded by your own browser. No request carries it anywhere — this page has no upload endpoint to send it to.',
     questions: 'Questions',
@@ -123,6 +128,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
       'auto-montage': 'Saved. The Life2Film app does this with your whole camera roll, in 4K, with titles and photos, on iPhone.',
       'video-editor': 'Saved. Next time skip the timeline: the Life2Film app edits your whole camera roll by itself, cut to music, on iPhone.',
       'remove-video-background': 'Saved. Life2Film turns your clips into a finished film cut to music, on your iPhone.',
+      'add-christmas-music-to-video': 'Saved. Life2Film on iPhone cuts your clips to a track by itself, and from 1 to 24 December its Merry Christmas row turns the whole year into a greeting film.',
+      'add-snow-to-video': 'Saved. Life2Film on iPhone turns a winter’s photos and clips into one film cut to music, by itself, with nothing uploaded.',
+      'holiday-video-maker': 'Saved. Life2Film on iPhone cuts your whole year into a film by itself: from 1 to 24 December a Merry Christmas row sits under the year film, ready in one tap.',
     },
     qrNote: 'On your computer? Scan to open Life2Film on your iPhone.',
   },
@@ -136,6 +144,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'Las demás herramientas',
     similar: 'Herramientas parecidas',
     allToolsN: 'Las {n} herramientas →',
+    reading: 'Para leer más',
+    allArticles: 'Todos los artículos →',
     privacyNote:
       'Tu navegador lee y recodifica el archivo. Ninguna petición lo envía a ninguna parte: esta página no tiene servidor al que subirlo.',
     questions: 'Preguntas',
@@ -160,6 +170,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "No se pudo enviar. Inténtalo de nuevo en un minuto.",
     appAfterBeat: 'Guardado. Life2Film monta solo los vídeos de tu iPhone al ritmo de una canción como esta: tú eliges la canción, él elige los momentos.',
     appAfterPhotos: 'Guardado. Life2Film hace esto solo con las fotos y los vídeos de tu iPhone juntos: tú eliges la canción, él elige los momentos y corta al ritmo.',
+    appAfterBy: {
+      'holiday-video-maker': 'Guardado. Life2Film en el iPhone monta solo todo tu año en una película: del 1 al 24 de diciembre una fila de Feliz Navidad espera bajo la película del año, lista en un toque.',
+    },
   },
   pt: {
     appTop: 'Ferramentas grátis do Life2Film, o app de iPhone que transforma seu dia em um filme sozinho.',
@@ -171,6 +184,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'As outras ferramentas',
     similar: 'Ferramentas parecidas',
     allToolsN: 'Todas as {n} ferramentas →',
+    reading: 'Leia também',
+    allArticles: 'Todos os artigos →',
     privacyNote:
       'O seu navegador lê e recodifica o ficheiro. Nenhum pedido o envia para lado nenhum — esta página não tem servidor para onde o enviar.',
     questions: 'Perguntas',
@@ -195,6 +210,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "Não foi possível enviar. Tente de novo em um minuto.",
     appAfterBeat: 'Salvo. O Life2Film monta sozinho os vídeos do seu iPhone no ritmo de uma música como esta: você escolhe a música, ele escolhe os momentos.',
     appAfterPhotos: 'Salvo. O Life2Film faz isso sozinho com as fotos e os vídeos do seu iPhone juntos: você escolhe a música, ele escolhe os momentos e corta no ritmo.',
+    appAfterBy: {
+      'holiday-video-maker': 'Salvo. O Life2Film no iPhone monta sozinho o seu ano inteiro num filme: de 1 a 24 de dezembro uma linha de Feliz Natal espera sob o filme do ano, pronta num toque.',
+    },
   },
   id: {
     appTop: 'Alat gratis dari Life2Film, aplikasi iPhone yang mengubah harimu menjadi film dengan sendirinya.',
@@ -206,6 +224,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'Alat lainnya',
     similar: 'Alat serupa',
     allToolsN: 'Semua {n} alat →',
+    reading: 'Bacaan lanjutan',
+    allArticles: 'Semua artikel →',
     privacyNote:
       'Peramban Anda yang membaca dan mengodekan ulang berkas. Tidak ada permintaan yang mengirimnya ke mana pun — halaman ini tidak punya server tujuan unggah.',
     questions: 'Pertanyaan',
@@ -241,6 +261,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'الأدوات الأخرى',
     similar: 'أدوات مشابهة',
     allToolsN: 'كل الأدوات ({n}) ←',
+    reading: 'للقراءة',
+    allArticles: 'كل المقالات ←',
     privacyNote:
       'متصفحك هو الذي يقرأ الملف ويعيد ترميزه. لا يُرسَل في أي طلب إلى أي مكان — فهذه الصفحة لا تملك خادمًا يُرفع إليه.',
     questions: 'أسئلة',
@@ -276,6 +298,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'Другие инструменты',
     similar: 'Похожие инструменты',
     allToolsN: 'Все инструменты ({n}) →',
+    reading: 'Почитать',
+    allArticles: 'Все статьи →',
     privacyNote:
       'Файл читает и перекодирует ваш собственный браузер. Ни один запрос никуда его не отправляет — у этой страницы просто нет сервера, куда его загружать.',
     questions: 'Вопросы',
@@ -310,6 +334,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
       'auto-montage': 'Сохранено. Приложение Life2Film делает такой монтаж из всей галереи, в 4K, с титрами и фото, на iPhone.',
       'video-editor': 'Сохранено. В следующий раз без таймлайна: приложение Life2Film само монтирует всю галерею под музыку, на iPhone.',
       'remove-video-background': 'Сохранено. Life2Film превращает ваши клипы в готовый фильм под музыку на iPhone.',
+      'add-christmas-music-to-video': 'Сохранено. Life2Film на iPhone сам режет ролики под музыку, а в декабре под фильмом года ждёт «С Новым годом»: весь год семьи в одном ролике.',
+      'add-snow-to-video': 'Сохранено. Life2Film на iPhone сам собирает из зимних фото и роликов фильм под музыку, ничего не загружая.',
+      'holiday-video-maker': 'Сохранено. Life2Film на iPhone сам собирает фильм из всего года: в декабре под фильмом года стоит «С Новым годом», семейная нарезка года под музыку в одно касание.',
     },
     qrNote: 'Вы за компьютером? Наведите камеру телефона — Life2Film откроется на iPhone.',
   },
@@ -323,6 +350,8 @@ export const CHROME: Record<Lang, ToolChrome> = {
     otherTools: 'Diğer araçlar',
     similar: 'Benzer araçlar',
     allToolsN: 'Tüm araçlar ({n}) →',
+    reading: 'Okumaya devam',
+    allArticles: 'Tüm yazılar →',
     privacyNote:
       'Dosyayı sizin tarayıcınız okur ve yeniden kodlar. Hiçbir istek onu bir yere göndermez — bu sayfanın yükleme yapacağı bir sunucu yok.',
     questions: 'Sorular',
@@ -347,6 +376,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "Gönderilemedi. Bir dakika sonra tekrar deneyin.",
     appAfterBeat: 'Kaydedildi. Life2Film iPhone videolarınızı böyle bir şarkının ritmine göre kendisi keser: şarkıyı siz seçersiniz, anları o seçer.',
     appAfterPhotos: 'Kaydedildi. Life2Film bunu iPhone’unuzdaki fotoğraf ve videolardan birlikte kendisi yapar: şarkıyı siz seçersiniz, anları o seçer ve ritme göre keser.',
+    appAfterBy: {
+      'holiday-video-maker': 'Kaydedildi. iPhone’daki Life2Film bütün yılınızı kendiliğinden tek bir filme dönüştürür: aralıkta yıl filminin altında bir «Mutlu Yıllar» satırı tek dokunuşla hazır bekler.',
+    },
   },
 };
 

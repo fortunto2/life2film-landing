@@ -37,7 +37,8 @@ for (const f of files) {
     toolPages++;
     // A kit component shared with another page (ToolShort: the hub's trailer) gets its own chunk after
     // ToolPage.css; its rules are scoped to its own markup, so it cannot win a tie against a tool's rules.
-    const SCOPED = /\/ToolShort\./;
+    // CodeRow (2026-12-11): shared with the hub and Studio since code blocks moved to the kit; .code-row only.
+    const SCOPED = /\/(ToolShort|CodeRow)\./;
     if (!/\/ToolPage\./.test(sheets.filter((h) => !SCOPED.test(h)).at(-1))) wrong.push(`ToolPage.css is not the last stylesheet: ${f}`);
   }
   if (/<input[^>]*\smultiple="/.test(html)) wrong.push(`a file input with multiple="…": ${f}`);

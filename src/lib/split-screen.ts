@@ -7,6 +7,7 @@ import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { cover, type Rect } from './blur-fill';
+import { coverFactor, frameScale, scaled } from './frame-size';
 
 export type Layout = 'side' | 'stack' | 'pip';
 export type SoundFrom = 'a' | 'b' | 'both';
@@ -64,11 +65,26 @@ export function collage(files: File[], onProgress?: (f: number) => void) {
   return compose(list, gridCells(list.length), [0], onProgress);
 }
 
+/** The frame and its cells shrunk so the sharpest clip is not enlarged in its cell (`frameScale`). */
+export function shrinkToSources(
+  frame: { width: number; height: number; cells: Rect[] },
+  clips: { width: number; height: number }[],
+): { width: number; height: number; cells: Rect[] } {
+  const factors = clips.flatMap((c, i) => (c.width > 0 && c.height > 0 && frame.cells[i] ? [coverFactor(c.width, c.height, frame.cells[i].w, frame.cells[i].h)] : []));
+  if (!factors.length) return frame;
+  const k = frameScale(frame.width, frame.height, Math.min(...factors));
+  if (k === 1) return frame;
+  const [width, height] = scaled(frame.width, frame.height, k);
+  const sx = width / frame.width, sy = height / frame.height;
+  return { width, height, cells: frame.cells.map((r) => ({ x: r.x * sx, y: r.y * sy, w: r.w * sx, h: r.h * sy })) };
+}
+
 /** Draw each clip into its cell (cropped to cover) for as long as the shortest; mix the chosen sounds. */
 async function compose(files: File[], frame: { width: number; height: number; cells: Rect[] }, soundFrom: number[], onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
   const { CanvasSink } = await loadMediabunny();
   const clips = await Promise.all(files.map((f) => openVideo(f, true)));
   const duration = Math.min(...clips.map((c) => c.duration));
+  frame = shrinkToSources(frame, clips);
   const { width, height } = frame;
   const out = await canvasMp4(width, height, true);
   const { ctx, vsource, asource } = out;

@@ -413,7 +413,7 @@ export const ptText: ToolTranslations = {
     searchPhrase: 'Boomerang a partir de vídeo online',
     title: 'Criar boomerang online grátis — de qualquer vídeo, sem upload',
     description:
-      'Crie um boomerang de qualquer vídeo online e grátis: os primeiros segundos para frente e para trás, de 1 a 5 vezes, a 1x–2x. No navegador, sem upload.',
+      'Crie um boomerang de qualquer vídeo online e grátis: 6 segundos a partir de onde você escolher, para frente e para trás, de 1 a 5 vezes, a 1x–2x. No navegador, sem upload.',
     heading: 'Criar',
     accent: 'boomerang',
     lede: 'Para frente, para trás, de novo.',
@@ -421,7 +421,7 @@ export const ptText: ToolTranslations = {
     featureList: [
       'Para frente e para trás sem pausa',
       '1 a 5 repetições, 1x a 2x',
-      'Primeiros 6 segundos',
+      'Quaisquer 6 segundos do vídeo',
       'Sem upload nem marca d’água',
     ],
     faq: [
@@ -547,6 +547,54 @@ export const ptText: ToolTranslations = {
         q: 'O vídeo é enviado?',
         a: 'Não.',
       },
+    ],
+  },
+  'auto-montage': {
+    searchPhrase: 'Editar vídeo no ritmo da música automaticamente online',
+    title: 'Editar vídeo no ritmo da música online grátis: clipes + música, sem upload',
+    description:
+      'Editor de vídeo automático online e grátis: solte até 10 clipes e uma música, e os melhores momentos são cortados nas batidas. O mesmo motor do app Life2Film, no seu navegador; nada é enviado.',
+    heading: 'Montagem automática',
+    accent: 'no ritmo',
+    lede: 'Seus clipes e uma música. O motor assiste a cada clipe, encontra as batidas e coloca os melhores momentos nelas.',
+    blurb: 'Clipes e uma música na entrada, os melhores momentos no ritmo na saída. O motor do Life2Film no navegador.',
+    featureList: [
+      'Até 10 clipes e uma música, 15 s, 30 s ou 1 min',
+      'Cada clipe avaliado quadro a quadro: nitidez, exposição, cor, composição',
+      'Os cortes caem nas batidas que o motor encontra na música',
+      '9:16 ou 16:9 conforme seus clipes; sem upload e sem marca d’água',
+    ],
+    faq: [
+      { q: 'Como ele escolhe os momentos?', a: 'Avalia cada clipe (nitidez, exposição, cor, composição, ruído), fica com os melhores trechos e os coloca nas batidas da sua música, do mesmo jeito que o app Life2Film no iPhone.' },
+      { q: 'Meu vídeo é enviado?', a: 'Não. O motor é WebAssembly e roda nesta aba; os clipes e a música não saem do seu dispositivo.' },
+      { q: 'Qual a diferença para adicionar música a um vídeo?', a: 'Adicionar música coloca uma faixa sob um vídeo já editado. Aqui a edição é feita sozinha: o motor escolhe quais momentos ficam e onde cada um começa, para que os cortes sigam a música.' },
+      { q: 'Dá para fazer mais longo ou em 4K?', a: 'No navegador, até um minuto em 720p. O app Life2Film para iPhone e Mac faz filmes completos em 4K, com títulos e fotos.' },
+    ],
+  },
+  'holiday-video-maker': {
+    searchPhrase: 'Fazer vídeo de Natal com fotos e música grátis online',
+    title: 'Vídeo de Natal com fotos e música grátis online | sem enviar nada',
+    description:
+      'Faça um vídeo de Natal grátis e online: adicione fotos e clipes, escolha uma música natalina ou a sua, escreva sua mensagem e baixe um MP4 cortado no ritmo da música. Funciona no seu navegador; nada é enviado e não há marca d’água.',
+    heading: 'Vídeo de Natal',
+    accent: 'com fotos e música',
+    lede: 'Fotos e clipes de entrada, uma mensagem de Natal no ritmo da música de saída. Seus arquivos ficam no seu aparelho.',
+    blurb: 'Fotos e clipes num vídeo de mensagem cortado no ritmo de uma música de Natal, com seu título na primeira cena.',
+    featureList: [
+      'Fotos e clipes juntos, na ordem que você escolher',
+      'Cada corte cai numa batida da música',
+      'Quatro músicas de Natal gravadas por nós, livres para postar em qualquer lugar, ou a sua própria',
+      'Seu título na primeira cena e uma frase na última, com prévia enquanto você digita',
+      '9:16 para Stories e WhatsApp, 16:9 para a TV, ou 1:1',
+      'Nada enviado, sem marca d’água, sem cadastro',
+    ],
+    faq: [
+      { q: 'Posso postar o vídeo com a música de vocês no Instagram, TikTok ou YouTube?', a: 'Sim. Jingle Bells, We Wish You a Merry Christmas, Deck the Halls e Noite Feliz são melodias em domínio público; os arranjos e as gravações são nossos, feitos com nossos próprios sintetizadores, e os liberamos sob CC0. Não precisa dar crédito e nenhuma plataforma vai reivindicá-los. Uma música da sua biblioteca é diferente: uma rede social pode silenciá-la.' },
+      { q: 'Qual a duração do vídeo?', a: 'Cerca de 2,2 segundos por foto ou clipe; a primeira cena dura o dobro sob o título e a última um pouco mais sob a frase final: 10 fotos dão um vídeo de uns 26 segundos. Até 30 cenas; a música define o limite, então numa música curta entram as primeiras que couberem.' },
+      { q: 'Onde ficam os cortes?', a: 'Nas batidas. A página encontra as batidas da música com o mesmo motor do app Life2Film e leva cada corte para a batida mais próxima. A sua própria música começa no primeiro drop, para o vídeo não se gastar na introdução.' },
+      { q: 'O que aparece escrito no vídeo?', a: 'Feliz Natal até 26 de dezembro e Feliz Ano Novo com o ano que chega depois disso. As duas frases podem ser reescritas, em qualquer idioma.' },
+      { q: 'Que parte de um clipe é usada?', a: 'O meio, onde um vídeo de celular costuma estar estável. Um clipe mais curto que a sua cena se repete. Os clipes entram sem o próprio som, sob a música.' },
+      { q: 'Alguma coisa é enviada?', a: 'Não. Seu navegador decodifica as fotos e os clipes, desenha cada quadro e codifica o MP4. Só o nosso arquivo de música é baixado, uma vez, quando você faz o vídeo com ele.' },
     ],
   },
 };

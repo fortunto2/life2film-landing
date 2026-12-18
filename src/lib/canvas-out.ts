@@ -7,7 +7,8 @@ import type { AudioBufferSource, CanvasSource, Input, InputAudioTrack, InputVide
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { RATE } from './audio-io';
-import { noteSource } from './track';
+import { noteSource, sourceFacts } from './source-facts';
+import { decodeElsewhereHint } from './failure-text';
 
 export const FPS = 30;
 
@@ -28,7 +29,7 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error(named ? `${file.name}: no picture.` : 'That file has no picture.');
-  if (!(await video.canDecode())) throw new Error(`${named ? `${file.name}: this browser cannot decode it.` : 'This browser cannot decode that video.'} Chrome or Edge usually can.`);
+  if (!(await video.canDecode())) throw new Error(`${named ? `${file.name}: this browser cannot decode it.` : 'This browser cannot decode that video.'} ${decodeElsewhereHint(typeof navigator === 'undefined' ? '' : navigator.userAgent)}`);
   const track = await input.getPrimaryAudioTrack();
   const audio = track && (await track.canDecode().catch(() => false)) ? track : null;
   const width = video.displayWidth - (video.displayWidth % 2), height = video.displayHeight - (video.displayHeight % 2);
@@ -36,11 +37,6 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
   const codec = (await video.getCodecParameterString().catch(() => null)) ?? video.codec ?? '?';
   noteSource(sourceFacts(codec, width, height, duration, track?.codec ?? null));
   return { input, video, audio, duration, width, height };
-}
-
-/** One line about a source for `tool_failed`: codec, size, whole seconds, sound codec. No name, no content. */
-export function sourceFacts(codec: string, width: number, height: number, duration: number, audio: string | null): string {
-  return `${codec} ${width}x${height} ${Math.round(duration)}s${audio ? ` a=${audio}` : ''}`;
 }
 
 export interface CanvasMp4 {

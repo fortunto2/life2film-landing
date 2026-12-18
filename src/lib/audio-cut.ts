@@ -5,6 +5,7 @@
 import { mp3Rate, Resampler } from './resample';
 import { PieceSink } from './sink';
 import { loadMediabunny } from './encode';
+import { noteInput } from './source-facts';
 
 export interface CutOptions {
   start: number;
@@ -26,6 +27,7 @@ export async function cutAudio(file: File, o: CutOptions): Promise<{ blob: Blob;
   }
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const track = await input.getPrimaryAudioTrack();
   if (!track) throw new Error('That file has no sound.');
   if (!(await track.canDecode())) throw new Error('This browser cannot decode that audio. Try MP3, M4A or WAV.');

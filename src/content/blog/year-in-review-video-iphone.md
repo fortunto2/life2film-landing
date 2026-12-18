@@ -74,3 +74,4 @@ no account, and it works on a plane. [How that compares](/blog/where-your-footag
 
 For the holiday cut of the same footage, see [Christmas video montage from your phone](/blog/christmas-video-montage/),
 and for the options in each preset, [what each Life2Film preset does](/blog/life2film-presets/).
+Looking for a different shape for the year? Ten of them are in [year in review video ideas](/blog/year-in-review-video-ideas/).

@@ -20,6 +20,11 @@
  *                  who changed their mind, someone whose browser failed, and a lost event
  */
 
+import { explainFailure } from './failure-text';
+import { lastSource } from './source-facts';
+
+export { noteSource } from './source-facts';
+
 type Props = Record<string, string>;
 type Metrics = Record<string, number>;
 type Sda = ((name: string, props?: Props, metrics?: Metrics) => void) & { q?: unknown[] };
@@ -116,25 +121,29 @@ export function browserOf(userAgent: string): string {
   return `${browser} / ${os}`;
 }
 
-/**
- * What the last opened source held (codec string, size, seconds, sound), for a failure that carries no
- * `context` of its own: the canvas renderers (boomerang, border, fade, split screen) decode outside the
- * encoder, and their «Decoder failure» reached us with no codec at all (6 Dec 2026).
- */
-let sourceFacts = '';
-export function noteSource(facts: string): void {
-  sourceFacts = facts.slice(0, 120);
+type Stage = 'open' | 'analyse' | 'run' | 'save';
+
+export function toolFailed(stage: Stage, error: unknown, file?: File | null): void {
+  track('tool_failed', toolFailedProps(stage, error, file));
 }
 
-export function toolFailed(stage: 'open' | 'analyse' | 'run' | 'save', error: unknown, file?: File | null): void {
-  const props: Props = { stage, reason: failureReason(error, file?.name) };
+/** The props of a failure: the sentence the person read as `reason`, the raw exception in `cfg`. */
+export function toolFailedProps(stage: Stage, error: unknown, file?: File | null): Props {
+  const raw = failureReason(error, file?.name);
+  const sentence = explainFailure(error);
+  const props: Props = { stage, reason: sentence ? sentence.slice(0, MAX_REASON) : raw };
   if (typeof navigator !== 'undefined') props.ua = browserOf(navigator.userAgent);
   // The encoder attaches what it tried and what the file held (codec strings, sizes); see `describeFailure`.
   const context = error instanceof Error ? (error as Error & { context?: unknown }).context : undefined;
   if (typeof context === 'string') {
     props.cfg = (file?.name ? context.split(file.name).join('<file>') : context).slice(0, 200);
-  } else if (sourceFacts) {
-    props.cfg = `src=${sourceFacts}`;
+  } else if (lastSource()) {
+    props.cfg = `src=${lastSource()}`;
   }
-  track('tool_failed', props);
+  if (sentence) props.cfg = `${props.cfg ? `${props.cfg} | ` : ''}${raw}`.slice(0, 200);
+  // Whether the run read the shell's OPFS copy or the original as picked (the copy failed or was skipped).
+  // The mark is superduper-tools' `KEPT_COPY` (Symbol.for), read here without importing the shell.
+  const kept = file ? (file as File & Record<symbol, unknown>)[Symbol.for('superduper-tools.keptCopy')] === true : false;
+  if (file) props.cfg = `copy=${kept ? 'opfs' : 'orig'} ${props.cfg ?? ''}`.trim().slice(0, 200);
+  return props;
 }

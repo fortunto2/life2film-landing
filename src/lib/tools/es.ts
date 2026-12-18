@@ -288,7 +288,7 @@ export const es: ToolTranslations = {
     faq: [
       {
         q: '¿Se conserva el sonido original?',
-        a: 'No: la música lo sustituye.',
+        a: 'Si quieres. Por defecto la música lo sustituye; en «Sonido propio del video» elige 30%, 60% o 100% y las voces quedan bajo la música.',
       },
       {
         q: '¿Y si la canción es más corta que el video?',

@@ -285,7 +285,7 @@ export const id: ToolTranslations = {
     faq: [
       {
         q: 'Apakah suara asli video tetap ada?',
-        a: 'Tidak: musik menggantikannya.',
+        a: 'Bisa. Secara bawaan musik menggantikannya; di «Suara asli video» pilih 30%, 60% atau 100%, dan suara tetap terdengar di bawah musik.',
       },
       {
         q: 'Bagaimana jika lagu lebih pendek dari video?',

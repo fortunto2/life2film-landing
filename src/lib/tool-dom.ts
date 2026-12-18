@@ -35,3 +35,19 @@ export function dropHover(drop: HTMLElement): void {
   for (const type of ['dragenter', 'dragover']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
   for (const type of ['dragleave', 'drop']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.remove('over'); });
 }
+
+/**
+ * Hand each pick of `input` to `take`, then clear the input. Cleared, so the same file can be picked
+ * again (a browser fires no change for an unchanged value). A file picked before this script ran is
+ * taken too: the input works from first paint, the listener came seconds later on a slow page, and
+ * the first pick was lost on 8+ tools (tester, 7 Dec 2026).
+ */
+export function onPick(input: HTMLInputElement, take: (files: File[]) => void): void {
+  const fire = () => {
+    const files = Array.from(input.files ?? []);
+    input.value = '';
+    if (files.length) take(files);
+  };
+  input.addEventListener('change', fire);
+  if (input.files?.length) queueMicrotask(fire);
+}

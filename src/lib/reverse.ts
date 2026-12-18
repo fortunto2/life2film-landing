@@ -7,6 +7,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { noteInput } from './source-facts';
 
 export const REVERSE_LIMIT = 300;
 /** Frames held at once: 12 at 1920x1080 is ~100 MB of canvases. */
@@ -40,6 +41,7 @@ export async function reverseVideo(
   } = await loadMediabunny();
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
   if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "jingle-bells",
+    "title": {
+      "en": "Jingle Bells",
+      "ru": "Jingle Bells (Бубенцы)"
+    },
+    "file": "/audio/christmas/jingle-bells.m4a",
+    "mood": "upbeat",
+    "bpm": 120,
+    "seconds": 74.0,
+    "work": "Jingle Bells, James Lord Pierpont, published 1857"
+  },
+  {
+    "id": "we-wish-you-a-merry-christmas",
+    "title": {
+      "en": "We Wish You a Merry Christmas",
+      "ru": "We Wish You a Merry Christmas"
+    },
+    "file": "/audio/christmas/we-wish-you-a-merry-christmas.m4a",
+    "mood": "upbeat",
+    "bpm": 138,
+    "seconds": 59.4,
+    "work": "We Wish You a Merry Christmas, traditional English carol (16th century West Country)"
+  },
+  {
+    "id": "deck-the-halls",
+    "title": {
+      "en": "Deck the Halls",
+      "ru": "Deck the Halls"
+    },
+    "file": "/audio/christmas/deck-the-halls.m4a",
+    "mood": "bright",
+    "bpm": 112,
+    "seconds": 79.1,
+    "work": "Deck the Halls, traditional Welsh melody (Nos Galan, 16th century)"
+  },
+  {
+    "id": "silent-night",
+    "title": {
+      "en": "Silent Night",
+      "ru": "Тихая ночь (Silent Night)"
+    },
+    "file": "/audio/christmas/silent-night.m4a",
+    "mood": "calm",
+    "bpm": 84,
+    "seconds": 62.0,
+    "work": "Stille Nacht (Silent Night), Franz Xaver Gruber, 1818"
+  }
+]

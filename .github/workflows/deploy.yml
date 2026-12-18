@@ -8,6 +8,10 @@ on:
     types: [published]
   workflow_dispatch:
 
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -19,13 +23,22 @@ jobs:
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
+      # package.json and the lockfile point at the local checkouts of the private kit repos
+      # (file:///Users/.../shared/<repo>); CI rewrites that prefix to authenticated HTTPS.
+      - name: Private git deps over HTTPS
+        run: git config --global url."https://x-access-token:${SDK_READ_TOKEN}@github.com/fortunto2/".insteadOf "file:///Users/rustam/startups/shared/"
+        env:
+          SDK_READ_TOKEN: ${{ secrets.SDK_READ_TOKEN }}
+
+      # The kit builds itself on install in a temp dir inside pnpm's store; the default store sits under
+      # node_modules/.bin on the runner, where TypeScript skips the sources and the d.ts build fails.
+      - run: pnpm config set store-dir "$RUNNER_TEMP/pnpm-store" --global
       - run: pnpm install --frozen-lockfile
       - run: pnpm vitest run
       - run: pnpm build
@@ -33,8 +46,8 @@ jobs:
           STUDIO_RELEASE_REQUIRED: 1
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=life2film-site --branch=production
+      # wrangler-action runs `pnpm add wrangler`, which trips pnpm 11's build gate; npx avoids pnpm.
+      - run: npx --yes wrangler@4 pages deploy dist --project-name=life2film-site --branch=production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

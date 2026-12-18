@@ -1,0 +1,68 @@
+import { FILE_LOST_MESSAGE, isFileLost } from './encode';
+
+/**
+ * The sentence a person reads for a failure the browser words as a bare exception, or null when the
+ * error already speaks for itself. Tools built on the encoder get this from `describeFailure`; the
+ * canvas tools (fade, editor, border, boomerang, ...) hand their errors straight to the shell, and
+ * «NotFoundError: A requested file or directory could not be found» reached people raw: 18 events in
+ * 7 days to 8 Dec 2026, most from one person on /pt/tools/fade-video/ who ran a file again ~30 s after
+ * saving its result, by when the original had moved. AVI picked into a canvas tool read as
+ * «UnsupportedInputFormatError» the same way.
+ */
+export const FORMAT_REFUSED_MESSAGE =
+  'Browsers cannot open this kind of file (AVI, MPEG, WMV and some camera formats). Convert it to MP4 (H.264) first, then choose it again.';
+
+/**
+ * The browser could not get memory for the whole sound or picture of a long file. Seen raw as
+ * «NotSupportedError: Failed to construct 'AudioBuffer': createBuffer(2, 44441600, 48000) failed»
+ * (fade-video, 926 s) and «RangeError: Array buffer allocation failed» (audio-joiner, 280 s, Chrome 109)
+ * in the 4 days to 12 Dec 2026.
+ */
+export const OUT_OF_MEMORY_MESSAGE =
+  'This file is too long for the memory this browser gives one tab. Close other tabs and try again, or cut it into shorter parts first with the Video Splitter (life2film.com/tools/video-splitter/).';
+
+export function isOutOfMemory(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return (
+    (error.name === 'RangeError' && /array buffer allocation failed/i.test(error.message)) ||
+    /createBuffer\([^)]*\) failed/i.test(error.message) ||
+    /out of memory/i.test(error.message)
+  );
+}
+
+/**
+ * «QuotaExceededError» covers two different walls, both reached people raw in the 7 days to 14 Dec
+ * 2026: the browser's storage for the result is full (video-splitter, 1920x1080, «exceed its storage
+ * quota») and the device has no free hardware encoder (scene-detector, «ran out of platform encoders»).
+ */
+export const STORAGE_FULL_MESSAGE =
+  'There is not enough free space on this device for the browser to hold the result. Free some disk space, or save fewer or shorter parts at a time.';
+export const ENCODERS_BUSY_MESSAGE =
+  "This device's video encoder is busy (another tab or app is using it). Close other video tabs and apps, then try again.";
+
+export function explainQuota(error: unknown): string | null {
+  if (!(error instanceof Error) || error.name !== 'QuotaExceededError') return null;
+  return /encoder/i.test(error.message) ? ENCODERS_BUSY_MESSAGE : STORAGE_FULL_MESSAGE;
+}
+
+/**
+ * What to try when this browser cannot decode a video. «Chrome or Edge usually can» was told to people
+ * already in Chrome: fade-video, Chrome 158/159 on Windows, H.264 files of 4 minutes, 5 events in the
+ * 5 days to 17 Dec 2026, and boomerang on Chrome 142 / Linux. A Chromium browser (Chrome, Edge, Opera,
+ * Yandex: «Chrome/» in the user agent; Chrome on iOS says «CriOS» and is Safari inside) gets what it
+ * can still change: the browser version, its hardware acceleration, the file's codec.
+ */
+export function decodeElsewhereHint(userAgent: string): string {
+  return /Chrome\//.test(userAgent)
+    ? 'Update the browser and check that hardware acceleration is on in its settings, or convert the file to MP4 (H.264) and choose it again.'
+    : 'Chrome or Edge usually can.';
+}
+
+export function explainFailure(error: unknown): string | null {
+  if (isFileLost(error)) return FILE_LOST_MESSAGE;
+  const quota = explainQuota(error);
+  if (quota) return quota;
+  if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;
+  if (isOutOfMemory(error)) return OUT_OF_MEMORY_MESSAGE;
+  return null;
+}

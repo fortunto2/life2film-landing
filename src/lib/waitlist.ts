@@ -53,6 +53,36 @@ export function deliverable(email: string): boolean {
   return !UNDELIVERABLE.test(email);
 }
 
+/**
+ * Confirmation emails a form may send in one UTC hour. The waitlist was bombed on 13-14 Dec 2026
+ * (59 confirmations to strangers in a night, none confirmed): an honest list gets a few a day, so
+ * five an hour never stops a person and caps what a bot can make us send.
+ * Paused (0) on 14 Dec 2026 while the bot hit the cap every hour; back to 5 the same night, once
+ * the form had Turnstile verified on the server and a per-network hourly limit (turnstile.ts).
+ */
+export const CONFIRMATIONS_PER_HOUR = 5;
+
+/** The KV counter of confirmation emails for the UTC hour of `now`. */
+export function confirmationHourKey(now: Date): string {
+  return `confirm:${now.toISOString().slice(0, 13)}`;
+}
+
+/**
+ * Whether this sign-up may make Mailroom email the address: once per address and list (a repeat
+ * sign-up sends nothing), only to a deliverable address, and only while the hour's cap has room.
+ */
+export function mayConfirm(
+  email: string,
+  reason: Reason,
+  prior: { reason?: string } | null,
+  sentThisHour: number,
+  cap = CONFIRMATIONS_PER_HOUR,
+): boolean {
+  if (prior && prior.reason === reason) return false;
+  if (!deliverable(email)) return false;
+  return sentThisHour < cap;
+}
+
 /** Which device a user agent is, for the after-save card. Mirrors the inline script in ToolPage.astro. */
 export function deviceOf(userAgent: string, touchPoints: number): Platform | 'ios' {
   if (/Android/i.test(userAgent)) return 'android';

@@ -5,6 +5,7 @@
  */
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { noteInput } from './source-facts';
 
 export interface Cue {
   start: number;
@@ -89,6 +90,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   if (!cues.length) throw new Error('No subtitles found in that file. SRT and VTT are supported.');
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
   if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');

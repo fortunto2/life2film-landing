@@ -413,7 +413,7 @@ export const esText: ToolTranslations = {
     searchPhrase: 'Boomerang con un video online',
     title: 'Crear boomerang online gratis — de cualquier video, sin subir',
     description:
-      'Crea un boomerang de cualquier video online y gratis: los primeros segundos hacia adelante y atrás, de 1 a 5 veces, a 1x–2x. En tu navegador, sin subir.',
+      'Crea un boomerang de cualquier video online y gratis: 6 segundos desde donde elijas, hacia adelante y atrás, de 1 a 5 veces, a 1x–2x. En tu navegador, sin subir.',
     heading: 'Crear',
     accent: 'boomerang',
     lede: 'Adelante, atrás, otra vez.',
@@ -421,7 +421,7 @@ export const esText: ToolTranslations = {
     featureList: [
       'Adelante y atrás sin pausa',
       '1 a 5 repeticiones, 1x a 2x',
-      'Primeros 6 segundos',
+      'Cualquier tramo de 6 segundos',
       'Sin subidas ni marca de agua',
     ],
     faq: [
@@ -547,6 +547,54 @@ export const esText: ToolTranslations = {
         q: '¿Se sube el video?',
         a: 'No.',
       },
+    ],
+  },
+  'auto-montage': {
+    searchPhrase: 'Editar video al ritmo de la música automáticamente online',
+    title: 'Editar video al ritmo de la música online gratis: clips + canción, sin subir nada',
+    description:
+      'Editor de video automático online y gratis: suelta hasta 10 clips y una canción, y los mejores momentos quedan cortados sobre los beats de la música. El mismo motor que la app Life2Film, en tu navegador; no se sube nada.',
+    heading: 'Montaje automático',
+    accent: 'al ritmo',
+    lede: 'Tus clips y una canción. El motor mira cada clip, encuentra los beats y pone los mejores momentos sobre ellos.',
+    blurb: 'Clips y una canción de entrada, los mejores momentos al ritmo de salida. El motor de Life2Film en tu navegador.',
+    featureList: [
+      'Hasta 10 clips y una canción, 15 s, 30 s o 1 min',
+      'Cada clip se puntúa fotograma a fotograma: nitidez, exposición, color, composición',
+      'Los cortes caen en los beats que el motor encuentra en la canción',
+      '9:16 o 16:9 según tus clips; sin subir nada y sin marca de agua',
+    ],
+    faq: [
+      { q: '¿Cómo elige los momentos?', a: 'Puntúa cada clip (nitidez, exposición, color, composición, ruido), se queda con los mejores tramos y los coloca sobre los beats de tu canción, igual que la app Life2Film en el iPhone.' },
+      { q: '¿Se sube mi video?', a: 'No. El motor es WebAssembly y funciona en esta pestaña; los clips y la canción no salen de tu dispositivo.' },
+      { q: '¿En qué se diferencia de añadir música a un video?', a: 'Añadir música pone una pista bajo un video ya montado. Aquí el montaje se hace solo: el motor elige qué momentos quedan y dónde empieza cada uno, para que los cortes sigan la música.' },
+      { q: '¿Puedo hacerlo más largo o en 4K?', a: 'En el navegador, hasta un minuto en 720p. La app Life2Film para iPhone y Mac hace películas completas en 4K, con títulos y fotos.' },
+    ],
+  },
+  'holiday-video-maker': {
+    searchPhrase: 'Hacer un video de Navidad con fotos y música gratis online',
+    title: 'Video de Navidad con fotos y música gratis online | sin subir nada',
+    description:
+      'Crea un video de Navidad gratis y online: añade fotos y clips, elige un villancico o tu propia canción, escribe tu felicitación y descarga un MP4 cortado al ritmo de la música. Funciona en tu navegador; no se sube nada y no hay marca de agua.',
+    heading: 'Video de Navidad',
+    accent: 'con fotos y música',
+    lede: 'Fotos y clips de entrada, una felicitación al ritmo de la música de salida. Tus archivos no salen de tu dispositivo.',
+    blurb: 'Fotos y clips en un video de felicitación cortado al ritmo de un villancico, con tu título en la primera toma.',
+    featureList: [
+      'Fotos y clips juntos, en el orden que elijas',
+      'Cada corte cae en un beat de la canción',
+      'Cuatro villancicos grabados por nosotros, libres para publicar en cualquier sitio, o tu propia canción',
+      'Tu título en la primera toma y una línea en la última, con vista previa mientras escribes',
+      '9:16 para Stories y WhatsApp, 16:9 para la tele, o 1:1',
+      'Sin subir nada, sin marca de agua, sin registro',
+    ],
+    faq: [
+      { q: '¿Puedo publicar el video con vuestra música en Instagram, TikTok o YouTube?', a: 'Sí. Jingle Bells, We Wish You a Merry Christmas, Deck the Halls y Noche de paz son melodías de dominio público; los arreglos y las grabaciones son nuestros, hechos con nuestros propios sintetizadores, y los publicamos bajo CC0. No hace falta citar a nadie y ninguna plataforma los reclamará. Una canción de tu biblioteca es otra cosa: una red social puede silenciarla.' },
+      { q: '¿Cuánto dura el video?', a: 'Unos 2,2 segundos por foto o clip; la primera toma dura el doble bajo el título y la última un poco más bajo la línea final: 10 fotos dan un video de unos 26 segundos. Hasta 30 tomas; la canción marca el límite, así que en una canción corta entran las primeras que caben.' },
+      { q: '¿Dónde van los cortes?', a: 'En los beats. La página encuentra los beats de la canción con el mismo motor que la app Life2Film y lleva cada corte al beat más cercano. Tu propia canción empieza en su primer drop, para que el video no se gaste en la intro.' },
+      { q: '¿Qué dice el video?', a: 'Feliz Navidad hasta el 26 de diciembre y Feliz Año Nuevo con el año que llega después. Las dos líneas se pueden reescribir, en cualquier idioma.' },
+      { q: '¿Qué parte de un clip se usa?', a: 'La del medio, donde un video del móvil suele estar estable. Un clip más corto que su toma se repite. Los clips suenan sin su audio, bajo la canción.' },
+      { q: '¿Se sube algo?', a: 'No. Tu navegador decodifica las fotos y los clips, dibuja cada fotograma y codifica el MP4. Solo se descarga nuestro archivo de música, una vez, cuando haces el video con él.' },
     ],
   },
 };

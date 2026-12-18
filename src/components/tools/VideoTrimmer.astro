@@ -139,10 +139,11 @@ const { lang = 'en' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track as report } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import {
     probe, encodeDetailed, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
+    cannotReadMessage,
   } from '../../lib/encode';
   import {
     budgetFor, encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE, aimFor, autoLongEdge, sourceBitrate,
@@ -276,10 +277,15 @@ const { lang = 'en' } = Astro.props;
   }
 
   async function open(chosen: File) {
-    file = chosen;
+    // Nothing of the previous file stays usable while this one opens or after it fails (tester, 7 Dec 2026).
+    file = null;
+    info = null;
+    el('editor').hidden = true;
     try {
       status(say.reading);
-      info = await probe(chosen);
+      const probed = await probe(chosen);
+      file = chosen;
+      info = probed;
 
       duration = info.duration;
       inPoint = 0;
@@ -301,13 +307,7 @@ const { lang = 'en' } = Astro.props;
       draw();
     } catch (error) {
       toolFailed('open', error, chosen);
-      status(
-        error instanceof Error
-          ? `Could not read that file — ${error.message}`
-          : 'Could not read that file.',
-        1,
-        true,
-      );
+      status(cannotReadMessage(chosen, error), 1, true);
     }
   }
 
@@ -531,10 +531,7 @@ const { lang = 'en' } = Astro.props;
 
   // --- input ---
 
-  fileInput.addEventListener('change', () => {
-    const chosen = fileInput.files?.[0];
-    if (chosen) { fileChosen(chosen, 'picker'); void open(chosen); }
-  });
+  onPick(fileInput, ([chosen]) => { fileChosen(chosen, 'picker'); void open(chosen); });
 
   dropHover(drop);
   drop.addEventListener('drop', (e) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileShape, headSignature, refusalMessage, undecodableMessage, FILE_UNREADABLE_MESSAGE } from './frames-webcodecs';
+import { bigMp4Message, fileShape, headSignature, refusalMessage, undecodableMessage, FILE_UNREADABLE_MESSAGE } from './frames-webcodecs';
 
 describe('fileShape', () => {
   it('names the kind of file, never the file', () => {
@@ -44,6 +44,16 @@ describe('refusalMessage', () => {
   it('says a tiny MP4 is cut off, a big unknown one stays the generic message', () => {
     expect(refusalMessage('ftyp:isom', false, 300_000)).toMatch(/under 0.5 MB/);
     expect(refusalMessage('ftyp:isom', false, 50e6)).toBe(undecodableMessage(null));
+  });
+
+  it('does not tell someone with a 4 GB MP4 to try MP4', () => {
+    const msg = refusalMessage('ftyp:isom', false, 4311e6);
+    expect(msg).toBe(bigMp4Message(4311e6));
+    expect(msg).toMatch(/MP4 of 4\.3 GB/);
+    expect(msg).not.toMatch(/Try MP4/);
+    expect(refusalMessage('box:moov', false, 7314e6)).toMatch(/7\.3 GB/);
+    expect(refusalMessage('ftyp:isom', false, 1.9e9)).toBe(undecodableMessage(null));
+    expect(refusalMessage('riff:AVI ', false, 3175e6)).toMatch(/AVI/);
   });
 
   it('keeps the older cases: lost file, empty file, saved web page', () => {

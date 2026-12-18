@@ -43,7 +43,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { audioToVideo, type Shape } from '../../lib/audio-to-video';
   import { el, toolWords, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, onPick } from '../../lib/tool-dom';
 
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
@@ -84,8 +84,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   });
 
-  el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files, 'picker'));
-  el<HTMLInputElement>('image').addEventListener('change', (e) => take((e.target as HTMLInputElement).files, 'picker'));
+  onPick(el<HTMLInputElement>('file'), (fs) => take(fs, 'picker'));
+  onPick(el<HTMLInputElement>('image'), (fs) => take(fs, 'picker'));
   dropHover(drop);
   drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files, 'drop'));
 </script>

@@ -3,6 +3,7 @@
  * same shot renderer as the auto montage, 720p, cover-fit, with an optional song and the clips' own
  * sound. The page's preview is plain <video> elements; only this is exact.
  */
+import { coverFrame } from './frame-size';
 import { openVideo, type OpenedVideo } from './canvas-out';
 import { renderShots, type Shot } from './render-shots';
 import { offsets, type TimelineShot } from './timeline';
@@ -15,10 +16,13 @@ export function toRenderShots(shots: TimelineShot[]): Shot[] {
   return shots.map((s, i) => ({ trim_start: s.start, trim_end: s.end, output_start: at[i], speed: 1, segment_id: s.id, source_id: s.clip + 1 }));
 }
 
-/** 720p frame size: the majority of the clips used, ties portrait (the app's rule), or the picked shape. */
+/**
+ * 720p frame size: the majority of the clips used, ties portrait (the app's rule), or the picked
+ * shape; smaller when even the sharpest clip would be enlarged (`coverFrame`).
+ */
 export function frameSize(shape: EditorShape, sizes: { width: number; height: number }[]): [number, number] {
   const portrait = shape === '9:16' || (shape === 'auto' && sizes.filter((c) => c.height > c.width).length * 2 >= sizes.length);
-  return portrait ? [720, 1280] : [1280, 720];
+  return portrait ? coverFrame(720, 1280, sizes) : coverFrame(1280, 720, sizes);
 }
 
 export interface EditorExport { blob: Blob; duration: number; shots: number; clipsUsed: number }

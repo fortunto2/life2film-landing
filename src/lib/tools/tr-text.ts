@@ -413,7 +413,7 @@ export const trText: ToolTranslations = {
     searchPhrase: 'Videodan boomerang online',
     title: 'Boomerang Yap Online Ücretsiz — her videodan, yükleme yok',
     description:
-      'Herhangi bir videodan online ve ücretsiz boomerang yapın: ilk saniyeler ileri sonra geri, 1–5 kez, 1x–2x. Tarayıcıda, yükleme yok.',
+      'Herhangi bir videodan online ve ücretsiz boomerang yapın: seçtiğiniz yerden 6 saniye ileri sonra geri, 1–5 kez, 1x–2x. Tarayıcıda, yükleme yok.',
     heading: 'Boomerang',
     accent: 'yap',
     lede: 'İleri, geri, yeniden.',
@@ -421,7 +421,7 @@ export const trText: ToolTranslations = {
     featureList: [
       'Duraksamadan ileri ve geri',
       '1–5 tekrar, 1x–2x',
-      'İlk 6 saniye',
+      'Videonun istediğiniz 6 saniyesi',
       'Yükleme ve filigran yok',
     ],
     faq: [
@@ -547,6 +547,54 @@ export const trText: ToolTranslations = {
         q: 'Video yükleniyor mu?',
         a: 'Hayır.',
       },
+    ],
+  },
+  'auto-montage': {
+    searchPhrase: 'Müziğin ritmine göre otomatik video montajı online',
+    title: 'Müziğe göre otomatik video montajı online ücretsiz: klipler + şarkı, yükleme yok',
+    description:
+      'Ücretsiz online otomatik video editörü: 10 klibe kadar ve bir şarkı bırakın, en iyi anlar müziğin vuruşlarına göre kesilsin. Life2Film uygulamasıyla aynı motor, tarayıcınızda çalışır; hiçbir şey yüklenmez.',
+    heading: 'Otomatik montaj',
+    accent: 'ritme göre',
+    lede: 'Klipleriniz ve bir şarkı. Motor her klibi izler, vuruşları bulur ve en iyi anları onların üzerine yerleştirir.',
+    blurb: 'Girişte klipler ve şarkı, çıkışta ritme göre kesilmiş en iyi anlar. Life2Film motoru tarayıcınızda.',
+    featureList: [
+      '10 klibe kadar ve bir şarkı; 15 sn, 30 sn veya 1 dk',
+      'Her klip kare kare puanlanır: netlik, pozlama, renk, kompozisyon',
+      'Kesmeler, motorun şarkıda bulduğu vuruşlara düşer',
+      'Kliplerinize göre 9:16 veya 16:9; yükleme yok, filigran yok',
+    ],
+    faq: [
+      { q: 'Anları nasıl seçiyor?', a: 'Her klibi puanlar (netlik, pozlama, renk, kompozisyon, gürültü), en iyi bölümleri tutar ve şarkınızın vuruşlarına yerleştirir; iPhone’daki Life2Film uygulaması da aynısını yapar.' },
+      { q: 'Videom bir yere yükleniyor mu?', a: 'Hayır. Motor bu sekmede çalışan WebAssembly’dir; klipler ve şarkı cihazınızdan çıkmaz.' },
+      { q: 'Videoya müzik eklemekten farkı ne?', a: 'Müzik eklemek, zaten kurgulanmış bir videonun altına parça koyar. Burada kurgu kendiliğinden yapılır: motor hangi anların kalacağını ve her birinin nerede başlayacağını seçer, kesmeler müziği takip eder.' },
+      { q: 'Daha uzun ya da 4K olabilir mi?', a: 'Tarayıcıda 720p’de bir dakikaya kadar. iPhone ve Mac için Life2Film uygulaması 4K, başlıklı ve fotoğraflı tam filmler yapar.' },
+    ],
+  },
+  'holiday-video-maker': {
+    searchPhrase: 'Fotoğraflardan müzikli yılbaşı videosu yapma, ücretsiz',
+    title: 'Yılbaşı videosu yap: fotoğraf ve müzikle, ücretsiz online | yükleme yok',
+    description:
+      'Ücretsiz ve online yılbaşı videosu yapın: fotoğraf ve klip ekleyin, bir yılbaşı şarkısı ya da kendi şarkınızı seçin, tebriğinizi yazın ve müziğin ritmine göre kesilmiş bir MP4 indirin. Tarayıcınızda çalışır; hiçbir şey yüklenmez, filigran yok.',
+    heading: 'Yılbaşı videosu',
+    accent: 'fotoğraf ve müzikle',
+    lede: 'Fotoğraflar ve klipler girer, müziğe göre kesilmiş bir yılbaşı tebriği çıkar. Dosyalarınız cihazınızda kalır.',
+    blurb: 'Fotoğraf ve klipleri bir yılbaşı şarkısının ritmine göre kesilmiş tebrik videosuna çevirir, ilk karede sizin başlığınızla.',
+    featureList: [
+      'Fotoğraflar ve klipler bir arada, sizin belirlediğiniz sırayla',
+      'Her kesme şarkının bir vuruşuna düşer',
+      'Bizim kaydettiğimiz dört yılbaşı şarkısı, her yerde paylaşılabilir; ya da kendi şarkınız',
+      'İlk karede başlığınız, sonda bir satır; yazarken önizleme',
+      'Hikâyeler ve WhatsApp için 9:16, televizyon için 16:9 ya da 1:1',
+      'Yükleme yok, filigran yok, kayıt yok',
+    ],
+    faq: [
+      { q: 'Videoyu sizin müziğinizle Instagram, TikTok veya YouTube’a koyabilir miyim?', a: 'Evet. Jingle Bells, We Wish You a Merry Christmas, Deck the Halls ve Silent Night kamu malı melodilerdir; düzenlemeler ve kayıtlar bize ait, kendi sentezleyicilerimizle yapıldı ve CC0 ile yayınlıyoruz. Kaynak göstermek gerekmez, hiçbir platform hak iddia etmez. Kendi kütüphanenizden bir şarkı farklıdır: bir sosyal ağ onu susturabilir.' },
+      { q: 'Video ne kadar uzun olur?', a: 'Fotoğraf veya klip başına yaklaşık 2,2 saniye; ilk kare başlığın altında iki kat, son kare kapanış satırının altında biraz daha uzun kalır: 10 fotoğraf yaklaşık 26 saniyelik bir video yapar. En fazla 30 kare; sınırı şarkı belirler, kısa bir şarkıya sığan ilk kareler girer.' },
+      { q: 'Kesmeler nereye düşer?', a: 'Vuruşlara. Sayfa şarkının vuruşlarını Life2Film uygulamasıyla aynı motorla bulur ve her kesmeyi en yakın vuruşa taşır. Kendi şarkınız ilk yükselişinden (drop) başlar, böylece video girişte harcanmaz.' },
+      { q: 'Videoda ne yazar?', a: 'Gelen yılla birlikte «Mutlu Yıllar», bütün sezon boyunca. İki satırı da istediğiniz gibi, istediğiniz dilde yeniden yazabilirsiniz.' },
+      { q: 'Bir klipin hangi kısmı kullanılır?', a: 'Ortası; telefonla çekilen bir video orada genelde sabittir. Karesinden kısa bir klip tekrar eder. Klipler kendi sesleri olmadan, şarkının altında oynar.' },
+      { q: 'Bir şey yükleniyor mu?', a: 'Hayır. Tarayıcınız fotoğrafları ve klipleri çözer, her kareyi çizer ve MP4’ü kodlar. Yalnızca bizim müzik dosyamız, onu seçtiğinizde bir kez indirilir.' },
     ],
   },
 };

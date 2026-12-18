@@ -8,6 +8,7 @@
  * by the mean of their frames → the song's beats (detect_beats at 22.05 kHz mono) → the plan → each
  * shot decoded from its clip at 30 fps onto one canvas, cover-fit → the song under it, faded out.
  */
+import { coverFrame } from './frame-size';
 import { loadMediabunny } from './encode';
 import { openVideo, type OpenedVideo } from './canvas-out';
 import { frameSchedule, renderShots, type Shot } from './render-shots';
@@ -103,6 +104,21 @@ async function songBeats(p: Planner, song: File): Promise<{ beats: number[]; bpm
   return { beats: r.beats, bpm: r.bpm, duration: raw.duration };
 }
 
+/**
+ * The clips and the song from what the person gave. An audio file dropped among the clips is the
+ * song; with no song at all the montage is cut to the sound of the largest clip instead of refusing
+ * (25 Nov-9 Dec 2026: 5 of 11 people who pressed Make and got nothing had added no song).
+ */
+export function pickSong(files: File[], song: File | null): { clips: File[]; song: File | null; source: 'picked' | 'dropped' | 'own' } {
+  const isAudio = (f: File) => f.type.startsWith('audio/') || /\.(mp3|m4a|wav|aac|ogg|flac)$/i.test(f.name);
+  const clips = files.filter((f) => !isAudio(f)).slice(0, 10);
+  if (song) return { clips, song, source: 'picked' };
+  const dropped = files.find(isAudio);
+  if (dropped) return { clips, song: dropped, source: 'dropped' };
+  const largest = clips.reduce<File | null>((a, b) => (!a || b.size > a.size ? b : a), null);
+  return { clips, song: largest, source: 'own' };
+}
+
 export interface MontageResult { blob: Blob; duration: number; shots: number; clipsUsed: number; bpm: number; cuts: Cut[] }
 
 export async function autoMontage(
@@ -123,14 +139,20 @@ export async function autoMontage(
   onStage('music', 0);
   const music = await songBeats(p, song);
   const ask = Math.min(target, music.duration);
-  const plan = JSON.parse(p.beat_sync_timeline(JSON.stringify({ segments, beats: music.beats, profile: 'music-video', target_duration: ask }))) as { shots?: Shot[]; total_duration?: number; error?: string };
+  type Plan = { shots?: Shot[]; total_duration?: number; error?: string };
+  const planFor = (segs: Segment[]) => JSON.parse(p.beat_sync_timeline(JSON.stringify({ segments: segs, beats: music.beats, profile: 'music-video', target_duration: ask }))) as Plan;
+  let plan = planFor(segments);
+  // AI-NOTE: dim or flat clips score under the garbage line in every segment and the planner keeps
+  // nothing (7 Dec 2026: 3 phone runs on 15-18 s clips ended so). The person chose these clips, so
+  // the second ask cuts from the best of them instead of refusing.
+  if (!plan.shots?.length && segments.length) plan = planFor(segments.map((g) => ({ ...g, is_garbage: false })));
   if (plan.error || !plan.shots?.length) throw new Error(plan.error ?? 'The planner found nothing worth keeping. Try brighter or longer clips.');
   const shots = plan.shots.map((s) => ({ ...s, source_id: clipOf(s, opened.length) }));
   const duration = plan.total_duration ?? ask;
 
   // Output shape: the majority of the clips, ties portrait (the app's rule).
   const portrait = shape === '9:16' || (shape === 'auto' && opened.filter((c) => c.height > c.width).length * 2 >= opened.length);
-  const [W, H] = portrait ? [720, 1280] : [1280, 720];
+  const [W, H] = portrait ? coverFrame(720, 1280, opened) : coverFrame(1280, 720, opened);
   const { blob } = await renderShots(opened, shots, { W, H, song, onProgress: (f) => onStage('render', f) });
   // the same plan as an edit an editor can open (Premiere, Resolve, Final Cut)
   const cuts: Cut[] = shots.map((s) => ({ file: clips[s.source_id]?.name ?? `clip${s.source_id + 1}`, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));

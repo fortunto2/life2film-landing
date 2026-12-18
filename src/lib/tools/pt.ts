@@ -289,7 +289,7 @@ export const pt: ToolTranslations = {
     faq: [
       {
         q: 'O som original do vídeo continua?',
-        a: 'Não: a música o substitui.',
+        a: 'Se você quiser. Por padrão a música o substitui; em «Som original do vídeo» escolha 30%, 60% ou 100% e as vozes ficam sob a música.',
       },
       {
         q: 'E se a música for mais curta que o vídeo?',

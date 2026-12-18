@@ -181,7 +181,7 @@ const tune = TUNE[lang];
     import { openVideo, samplePlan, centerPixel, refineBoundary, type VideoSource } from '../../lib/frames';
     import { detectShots, type ShotInput, type ShotMethod, type ShotOptions } from '../../lib/shots';
     import { clock, timecode, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
-    import { dropHover, showStatus as status, hideStatus } from '../../lib/tool-dom';
+    import { dropHover, showStatus as status, hideStatus, onPick } from '../../lib/tool-dom';
 
 
     const drop = el<HTMLLabelElement>('drop');
@@ -228,6 +228,18 @@ const tune = TUNE[lang];
     let measured: Measured | null = null;
     // Bumped by every detection; a thumbnail loop from an older one stops when it sees a newer number.
     let generation = 0;
+    if ('modelContext' in document || 'modelContext' in navigator) {
+      void import('superduper-site-kit/webmcp').then(({ registerLocalTool, z }) => {
+        registerLocalTool('scene_cut_list',
+          'List detected shots from the video the user analyzed on this page. Returns start and end in seconds and a score, in groups of 100. No frames or media.',
+          z.strictObject({ offset: z.number().int().min(0).default(0) }),
+          ({ offset }) => resultEl.hidden || !shots.length ? null : {
+            durationSeconds: videoDuration, total: shots.length, offset,
+            shots: shots.slice(offset, offset + 100).map(({ start, end, score }) => ({ start, end, score })),
+          });
+      });
+    }
+
 
     const TXT = JSON.parse(el('sceneI18n').dataset.strings ?? '{}') as Record<string, string>;
     const T = (key: string, vars: Record<string, string> = {}) =>
@@ -468,10 +480,7 @@ const tune = TUNE[lang];
 
     // --- input ---
 
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files?.[0];
-      if (file) { fileChosen(file, 'picker'); void analyse(file); }
-    });
+    onPick(fileInput, ([file]) => { fileChosen(file, 'picker'); void analyse(file); });
 
     dropHover(drop);
     drop.addEventListener('drop', (e) => {

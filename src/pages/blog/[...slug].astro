@@ -1,6 +1,9 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArticleTools from '../../components/ArticleTools.astro';
+import { articleOf } from '../../lib/articles';
+import { md } from '../../lib/md';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }: CollectionEntry<'blog'>) => !data.draft);
@@ -8,11 +11,13 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
-const { Content } = await render(post);
+const body = md.render(post.body ?? '');
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const url = `https://life2film.com/blog/${post.id}/`;
+const listed = articleOf(`blog/${post.id}`);
+if (!listed) throw new Error(`blog/${post.id} is not in ARTICLES (lib/articles.ts): give it a topic and its tools`);
 
 /*
  * Without this a post carried only the site-wide graph, which says the page is a
@@ -44,14 +49,18 @@ const article = {
 >
   <main>
     <section>
-      <article class="wrap prose">
+      <div class="wrap article-layout">
+      <header class="article-head">
         <a class="back" href="/blog/">← Blog</a>
         <h1>{post.data.title}</h1>
         <p class="muted meta">
           <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
           {post.data.updated && <> · updated {fmt(post.data.updated)}</>}
         </p>
-        <Content />
+      </header>
+      <ArticleTools slugs={listed.tools} lang="en" placement={`blog-${post.id}-tool`} />
+      <article class="prose article-body">
+        <Fragment set:html={body} />
         <aside class="app-end">
           <img src="/img/app-icon.png" alt="" width="48" height="48" />
           <span><strong>Life2Film for iPhone</strong> picks the best moments of a day and cuts them to the music, on the phone. No account, nothing uploaded.</span>
@@ -59,6 +68,7 @@ const article = {
              data-sda-event="app_store_opened" data-sda-placement={`blog-${post.id}-end`}>Get the app</a>
         </aside>
       </article>
+      </div>
       <script is:inline define:vars={{ slug: post.id }}>
         // Links written in the markdown carry no tracking attributes; until 20 Nov 2026 every App Store
         // click from an article was invisible, and the blog read as converting nobody.
@@ -77,7 +87,7 @@ const article = {
   .app-end { display: flex; gap: 14px; align-items: center; margin-top: 40px; padding: 16px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-2xl); }
   .app-end span { flex: 1; color: var(--color-fg-soft); font-size: var(--text-sm); }
   @media (max-width: 560px) { .app-end { flex-wrap: wrap; } }
-  h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 10px; }
+  h1 { font-size: clamp(var(--text-3xl), 4.5vw, var(--text-4xl)); margin-bottom: 10px; }
   .meta { font-size: var(--text-sm); margin-bottom: 34px; }
 
   article :global(h2) { margin: 40px 0 14px; font-size: var(--text-2xl); }

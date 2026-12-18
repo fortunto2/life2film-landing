@@ -43,6 +43,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { cutSection, parseClock } from '../../lib/cut-section';
@@ -65,7 +66,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       preview.hidden = false;
       status(f.name);
     },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const from = parseClock(el<HTMLInputElement>('from').value);
       const to = parseClock(el<HTMLInputElement>('to').value);

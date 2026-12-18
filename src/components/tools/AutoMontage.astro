@@ -3,14 +3,17 @@ import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
-import { localePath } from '../../i18n';
+import { toolPath } from '../../lib/tools/index';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { clips: 'Your clips (up to 10)', song: 'The song', songHint: 'MP3, M4A or WAV — the cuts land on its beats', length: 'Length', shape: 'Shape', auto: 'Like the clips', run: 'Make the montage', engine: 'Loading the montage engine (1.3 MB, once)…', analyze: 'Watching the clips… {n}%', music: 'Finding the beats…', render: 'Cutting to the beat… {n}%', saved: 'Saved — {shots} cuts from {clips} clips at {bpm} BPM, {len}, {size}.', needSong: 'Add a song first.', failed: 'Could not make it — {msg}', app: 'Want it in 4K, with titles and your photos? The Life2Film app does the same montage on your iPhone.', editor: 'Rather put the shots in order yourself? Open the video editor', picked: '{n} clips ready', edit: 'Finish it in your editor', editSave: 'Download the edit' },
-  ru: { clips: 'Ваши клипы (до 10)', song: 'Песня', songHint: 'MP3, M4A или WAV — склейки встанут на её доли', length: 'Длина', shape: 'Формат', auto: 'Как у клипов', run: 'Смонтировать', engine: 'Загружаем движок монтажа (1,3 МБ, один раз)…', analyze: 'Смотрим клипы… {n}%', music: 'Ищем доли в песне…', render: 'Режем под бит… {n}%', saved: 'Сохранено — {shots} склеек из {clips} клипов, {bpm} BPM, {len}, {size}.', needSong: 'Сначала добавьте песню.', failed: 'Не получилось — {msg}', app: 'Нужно в 4K, с титрами и фото? Приложение Life2Film делает тот же монтаж на iPhone.', editor: 'Хотите расставить куски сами? Откройте видеоредактор', picked: 'Клипов: {n}', edit: 'Доделать в своём редакторе', editSave: 'Скачать монтаж' },
+  en: { clips: 'Your clips (up to 10)', song: 'The song', songHint: 'MP3, M4A or WAV — the cuts land on its beats. None? The sound of your clips', length: 'Length', shape: 'Shape', auto: 'Like the clips', run: 'Make the montage', engine: 'Loading the montage engine (1.3 MB, once)…', analyze: 'Watching the clips… {n}%', music: 'Finding the beats…', render: 'Cutting to the beat… {n}%', saved: 'Saved — {shots} cuts from {clips} clips at {bpm} BPM, {len}, {size}.', needSong: 'Add a song first.', failed: 'Could not make it — {msg}', app: 'Want it in 4K, with titles and your photos? The Life2Film app does the same montage on your iPhone.', editor: 'Rather put the shots in order yourself? Open the video editor', picked: '{n} clips ready', edit: 'Finish it in your editor', editSave: 'Download the edit' },
+  ru: { clips: 'Ваши клипы (до 10)', song: 'Песня', songHint: 'MP3, M4A или WAV — склейки встанут на её доли. Нет песни? Возьмём звук клипов', length: 'Длина', shape: 'Формат', auto: 'Как у клипов', run: 'Смонтировать', engine: 'Загружаем движок монтажа (1,3 МБ, один раз)…', analyze: 'Смотрим клипы… {n}%', music: 'Ищем доли в песне…', render: 'Режем под бит… {n}%', saved: 'Сохранено — {shots} склеек из {clips} клипов, {bpm} BPM, {len}, {size}.', needSong: 'Сначала добавьте песню.', failed: 'Не получилось — {msg}', app: 'Нужно в 4K, с титрами и фото? Приложение Life2Film делает тот же монтаж на iPhone.', editor: 'Хотите расставить куски сами? Откройте видеоредактор', picked: 'Клипов: {n}', edit: 'Доделать в своём редакторе', editSave: 'Скачать монтаж' },
+  es: { clips: 'Tus clips (hasta 10)', song: 'La canción', songHint: 'MP3, M4A o WAV: los cortes caen en sus beats. ¿Sin canción? El sonido de tus clips', length: 'Duración', shape: 'Formato', auto: 'Como los clips', run: 'Hacer el montaje', engine: 'Cargando el motor de montaje (1,3 MB, una vez)…', analyze: 'Mirando los clips… {n}%', music: 'Buscando los beats…', render: 'Cortando al ritmo… {n}%', saved: 'Guardado: {shots} cortes de {clips} clips a {bpm} BPM, {len}, {size}.', needSong: 'Primero añade una canción.', failed: 'No se pudo hacer: {msg}', app: '¿Lo quieres en 4K, con títulos y tus fotos? La app Life2Film hace el mismo montaje en tu iPhone.', editor: '¿Prefieres ordenar las tomas tú? Abre el editor de video', picked: '{n} clips listos', edit: 'Termínalo en tu editor', editSave: 'Descargar la edición' },
+  pt: { clips: 'Seus clipes (até 10)', song: 'A música', songHint: 'MP3, M4A ou WAV: os cortes caem nas batidas. Sem música? O som dos seus clipes', length: 'Duração', shape: 'Formato', auto: 'Como os clipes', run: 'Fazer a montagem', engine: 'Carregando o motor de montagem (1,3 MB, uma vez)…', analyze: 'Assistindo aos clipes… {n}%', music: 'Encontrando as batidas…', render: 'Cortando no ritmo… {n}%', saved: 'Salvo: {shots} cortes de {clips} clipes a {bpm} BPM, {len}, {size}.', needSong: 'Adicione uma música primeiro.', failed: 'Não foi possível: {msg}', app: 'Quer em 4K, com títulos e suas fotos? O app Life2Film faz a mesma montagem no seu iPhone.', editor: 'Prefere ordenar as cenas você mesmo? Abra o editor de vídeo', picked: '{n} clipes prontos', edit: 'Termine no seu editor', editSave: 'Baixar a edição' },
+  tr: { clips: 'Klipleriniz (en fazla 10)', song: 'Şarkı', songHint: 'MP3, M4A veya WAV: kesmeler vuruşlarına düşer. Şarkı yok mu? Kliplerin kendi sesi', length: 'Süre', shape: 'Format', auto: 'Klipler gibi', run: 'Montajı yap', engine: 'Montaj motoru yükleniyor (1,3 MB, bir kez)…', analyze: 'Klipler izleniyor… %{n}', music: 'Vuruşlar bulunuyor…', render: 'Ritme göre kesiliyor… %{n}', saved: 'Kaydedildi: {clips} klipten {shots} kesme, {bpm} BPM, {len}, {size}.', needSong: 'Önce bir şarkı ekleyin.', failed: 'Yapılamadı: {msg}', app: '4K, başlıklar ve fotoğraflarınızla mı istiyorsunuz? Life2Film uygulaması aynı montajı iPhone’unuzda yapar.', editor: 'Çekimleri kendiniz mi sıralamak istersiniz? Video editörünü açın', picked: '{n} klip hazır', edit: 'Kendi editörünüzde bitirin', editSave: 'Kurguyu indir' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -43,7 +46,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <button id="editSave" type="button" class="ghost" data-sda-event="edit_export" data-sda-placement="result">{words.editSave}</button>
   </div>
   <p class="muted small">{words.app}</p>
-  <p class="muted small"><a class="link" href={localePath(lang, '/tools/video-editor/')}>{words.editor} →</a></p>
+  <p class="muted small"><a class="link" href={toolPath(lang, 'video-editor')}>{words.editor} →</a></p>
 </div>
 
 <style>
@@ -59,9 +62,10 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
-  import { autoMontage } from '../../lib/auto-montage';
+  import { autoMontage, pickSong } from '../../lib/auto-montage';
   import { el, toolWords } from '../../lib/strings';
   import { renderEdit, EDIT_EXTENSION, type Cut, type EditFormat } from '../../lib/edit-export';
   import { download } from '../../lib/timeline-export';
@@ -99,23 +103,23 @@ const words = WORDS[lang] ?? WORDS.en!;
   mountTool({
     multiple: true,
     onFiles: (fs, via, status) => { fs.slice(0, 1).forEach((f) => fileChosen(f, via)); showClips(fs.slice(0, 10)); status(w.picked.replace('{n}', String(Math.min(fs.length, 10)))); },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', messageOf(error)); },
+    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ files, status }) => {
-      if (!song) { status(w.needSong, 0, true); return; }
-      const clips = files.slice(0, 10);
+      const { clips, song: music, source } = pickSong(files, song);
+      if (!clips.length || !music) { status(w.needSong, 0, true); return; }
       const target = Number(el<HTMLSelectElement>('target').value);
       const shape = el<HTMLSelectElement>('shape').value as 'auto' | '9:16' | '16:9';
       const pct = (f: number) => String(Math.round(f * 100));
-      const r = await autoMontage(clips, song, target, shape, (stage, f) => {
+      const r = await autoMontage(clips, music, target, shape, (stage, f) => {
         if (stage === 'engine') status(w.engine, 0.02);
         else if (stage === 'analyze') status(w.analyze.replace('{n}', pct(f)), 0.05 + f * 0.4);
         else if (stage === 'music') status(w.music, 0.47);
         else status(w.render.replace('{n}', pct(f)), 0.5 + f * 0.48);
       });
       saveBlob(r.blob, 'life2film-montage.mp4');
-      last = { cuts: r.cuts, duration: r.duration, song: song.name };
+      last = { cuts: r.cuts, duration: r.duration, song: music.name };
       el('edit').hidden = false;
-      track('result_saved', { placement: 'result', shape }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration), bpm: Math.round(r.bpm) });
+      track('result_saved', { placement: 'result', shape, song: source }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration), bpm: Math.round(r.bpm) });
       status(w.saved.replace('{shots}', String(r.shots)).replace('{clips}', String(r.clipsUsed)).replace('{bpm}', String(Math.round(r.bpm))).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);
     },
   });
