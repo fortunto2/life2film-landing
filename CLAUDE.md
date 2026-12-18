@@ -111,6 +111,11 @@ rules in `docs/tool-films-factory.md`.
 - Honest growth only: no review asks, no doorway pages, comparisons only on checkable facts.
 - Search Console from a script: use the URL-prefix property `https://life2film.com/`; the
   `sc-domain:life2film.com` property answers 403 to the service account (run-loop tick 34, 2026-12-17).
+- No title, description or H1 change while a Google core update rolls out (Search Status
+  Dashboard): pages at positions 8-11 flip between pages 1 and 2 on their own, so a bet read in that
+  window measures the update. The December 2026 update (2 Dec to ~23 Dec, spam update from 8 Dec) cut
+  site impressions 3755 -> 2156 a day, mostly queries at positions 4-20 (/tools/video-to-frames/
+  'video to frames' at 10.6 -> 12.8, 39 -> 6 impressions a day). Read losses after it ends.
 
 ## The app offer on a tool page (one card at a time)
 
