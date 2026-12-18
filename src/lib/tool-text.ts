@@ -789,8 +789,8 @@ export const TEXT_TOOLS: Tool[] = [
     blurb: 'Bring a recording to a standard loudness, or as loud as it goes without clipping.',
 
     searchPhrase: 'Normalize Audio Online',
-    title: 'Normalize Audio Online Free | louder without clipping, MP3 or WAV',
-    description: 'Normalize an audio file online for free: bring a voice note, podcast or song to a standard loudness (-16 dB) or to the loudest it can be without clipping, saved as MP3 or WAV. Runs in your browser; nothing is uploaded.',
+    title: 'Audio Normalization Online Free | normalize to -16 dB, no clipping',
+    description: 'Audio normalization online, free: bring a voice note, podcast or song to a standard loudness (-16 dB) or to the loudest it can be without clipping, saved as MP3 or WAV. Runs in your browser; nothing is uploaded.',
     heading: 'Normalize',
     accent: 'audio',
     lede: 'One level for every recording. The file stays on your device.',
@@ -802,6 +802,10 @@ export const TEXT_TOOLS: Tool[] = [
       'Nothing uploaded',
     ],
     faq: [
+      {
+        q: 'What is audio normalization?',
+        a: 'Changing the volume of a whole recording by one amount so it reaches a target level: a standard loudness (-16 dB here) or the loudest peak just under clipping. The sound inside is not compressed or reshaped.',
+      },
       {
         q: 'Why did it not get louder?',
         a: 'Its loudest moment is already near the top; raising it further would clip. A compressor would be needed, which this does not do.',
