@@ -1,0 +1,85 @@
+{
+ "name": "Christmas and New Year Video Maker",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/tools/holiday-video-maker/",
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/tools/holiday-video-maker/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/year/m01.jpg",
+        "assets/fixtures/year/m02.jpg",
+        "assets/fixtures/year/m03.jpg",
+        "assets/fixtures/year/m04.jpg",
+        "assets/fixtures/year/m05.jpg",
+        "assets/fixtures/year/m06.jpg",
+        "assets/fixtures/year/m07.jpg",
+        "assets/fixtures/year/m08.jpg",
+        "assets/fixtures/year/m09.jpg",
+        "assets/fixtures/year/m10.jpg",
+        "assets/fixtures/year/m11.jpg",
+        "assets/fixtures/year/m12.jpg"
+       ]
+      },
+      {
+       "wait": 1800,
+       "mark": "edit"
+      },
+      {
+       "type": "#title",
+       "text": "My 2026"
+      },
+      {
+       "type": "#endLine",
+       "text": "Happy New Year 2027"
+      },
+      {
+       "wait": 900,
+       "mark": "run"
+      },
+      {
+       "download": "#run",
+       "save": "assets/fixtures/out/holiday-video-maker.bin",
+       "timeout": 120000,
+       "optional": true
+      },
+      {
+       "settle": 120000,
+       "mark": "saved"
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/holiday-video-maker/",
+ "voice": "lib:voices/draft-samantha",
+ "formats": [
+  "9:16",
+  "16:9"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Твой год потерялся в телефоне?",
+  "line": "Двенадцать месяцев фото, и до января уже никто не долистает.",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "Год, который никто не листает",
+   "pics": [
+    "assets/fixtures/year/m01.jpg",
+    "assets/fixtures/year/m04.jpg",
+    "assets/fixtures/year/m07.jpg",
+    "assets/fixtures/year/m10.jpg",
+    "assets/fixtures/year/m12.jpg"
+   ]
+  }
+ },
+ "hook": {
+  "text": "Твой 2026 за 30 секунд",
+  "value": "12",
+  "unit": "месяцев",
+  "line": "Твой 2026 за тридцать секунд. С января по декабрь, каждая склейка в бит.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/year/all.jpg",
+   "after": "assets/fixtures/out/holiday-video-maker-ru.mp4",
+   "labels": [
+    "12 фото",
+    "Один фильм"
+   ],
+   "row": true
+  }
+ },
+ "steps": [
+  {
+   "line": "Закинь двенадцать фото, по одному на месяц.",
+   "text": "12 месяцев",
+   "icon": "drop",
+   "from": "drop",
+   "to": "edit"
+  },
+  {
+   "line": "Напиши заголовок и последнюю строку: С Новым 2027 годом.",
+   "text": "Твой заголовок",
+   "icon": "spark",
+   "from": "edit",
+   "to": "run"
+  },
+  {
+   "line": "Одно касание, и год нарезан под музыку.",
+   "text": "Нарезка под музыку",
+   "icon": "music",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно в браузере на life2film.com. Или пусть приложение Life2Film на iPhone само соберёт фильм твоего года.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "trust": [
+  "Бесплатно",
+  "Приватно",
+  "Ничего не загружается",
+  "Приложение на iPhone соберёт само"
+ ],
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Твой 2026 в одном видео: фильм года онлайн, бесплатно",
+  "description": "Двенадцать фото в видео-итоги года под музыку, бесплатно, в браузере. С Новым 2027 годом!",
+  "tags": [
+   "year in review video",
+   "2026 recap",
+   "new year video",
+   "free",
+   "no upload"
+  ],
+  "links": [
+   "https://life2film.com/ru/tools/holiday-video-maker/"
+  ]
+ },
+ "lang": "ru"
+}

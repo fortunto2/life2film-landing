@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tools/holiday-video-maker/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16",
+  "16:9"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Your year, lost in your phone?",
+  "line": "Twelve months of photos, and nobody will ever scroll back to January.",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "A year nobody scrolls",
+   "pics": [
+    "assets/fixtures/year/m01.jpg",
+    "assets/fixtures/year/m04.jpg",
+    "assets/fixtures/year/m07.jpg",
+    "assets/fixtures/year/m10.jpg",
+    "assets/fixtures/year/m12.jpg"
+   ]
+  }
+ },
+ "hook": {
+  "text": "Your 2026 in 30 seconds",
+  "value": "12",
+  "unit": "months",
+  "line": "Your 2026 in thirty seconds. January to December, every cut on the beat.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/year/all.jpg",
+   "after": "assets/fixtures/out/holiday-video-maker.mp4",
+   "labels": [
+    "12 photos",
+    "One film"
+   ],
+   "row": true
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop twelve photos, one for every month.",
+   "text": "Drop 12 months",
+   "icon": "drop",
+   "from": "drop",
+   "to": "edit"
+  },
+  {
+   "line": "Write your title and the last line: Happy New Year 2027.",
+   "text": "Add your title",
+   "icon": "spark",
+   "from": "edit",
+   "to": "run"
+  },
+  {
+   "line": "One tap, and the year is cut to the music.",
+   "text": "Cut to the music",
+   "icon": "music",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free in your browser at life2film.com. Or let the Life2Film iPhone app make your year film by itself.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "trust": [
+  "Free",
+  "Private",
+  "Nothing uploaded",
+  "iPhone app makes it for you"
+ ],
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Your 2026 in one video: free year recap maker",
+  "description": "Turn twelve photos into a year-in-review video cut to music, free, in your browser. Happy New Year 2027.",
+  "tags": [
+   "year in review video",
+   "2026 recap",
+   "new year video",
+   "free",
+   "no upload"
+  ],
+  "links": [
+   "https://life2film.com/tools/holiday-video-maker/"
+  ]
+ }
+}
