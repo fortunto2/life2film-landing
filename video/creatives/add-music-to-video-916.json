@@ -1,0 +1,464 @@
+{
+  "title": "Add Music to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-music-to-video",
+  "format": "9:16",
+  "hook": "Music under your video +1 song",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Silent video, no editor?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "muted",
+        "label": "No music"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Music under your video",
+      "value": "+1",
+      "unit": "song",
+      "beat0": 0.0,
+      "tag": "Add Music to Video · free, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/add-music-to-video.mp4",
+        "labels": [
+          "Before",
+          "After"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-run-916.mp4",
+      "from": 1.308,
+      "to": 3.763,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-run-916.mp4",
+      "from": 3.763,
+      "to": 6.475,
+      "step": 2,
+      "text": "Add the song",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/add-music-to-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+1",
+            "sub": "song"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Need",
+          0.0,
+          0.28
+        ],
+        [
+          "a",
+          0.28,
+          0.4
+        ],
+        [
+          "song",
+          0.4,
+          0.62
+        ],
+        [
+          "under",
+          0.62,
+          0.92
+        ],
+        [
+          "a",
+          0.92,
+          1.06
+        ],
+        [
+          "video,",
+          1.06,
+          1.36
+        ],
+        [
+          "but",
+          1.48,
+          1.78
+        ],
+        [
+          "no",
+          1.78,
+          1.94
+        ],
+        [
+          "editor?",
+          1.94,
+          2.26
+        ],
+        [
+          "Drop",
+          8.94,
+          9.5
+        ],
+        [
+          "a",
+          9.5,
+          9.68
+        ],
+        [
+          "video",
+          9.68,
+          9.9
+        ],
+        [
+          "in.",
+          9.9,
+          10.18
+        ],
+        [
+          "It",
+          10.34,
+          10.62
+        ],
+        [
+          "never",
+          10.62,
+          10.96
+        ],
+        [
+          "leaves",
+          10.96,
+          11.28
+        ],
+        [
+          "your",
+          11.28,
+          11.46
+        ],
+        [
+          "computer.",
+          11.46,
+          11.76
+        ],
+        [
+          "Drop",
+          12.36,
+          12.92
+        ],
+        [
+          "a",
+          12.92,
+          13.02
+        ],
+        [
+          "song.",
+          13.02,
+          13.26
+        ],
+        [
+          "It",
+          13.5,
+          13.8
+        ],
+        [
+          "is",
+          13.8,
+          13.9
+        ],
+        [
+          "trimmed",
+          13.9,
+          14.28
+        ],
+        [
+          "and",
+          14.28,
+          14.6
+        ],
+        [
+          "faded",
+          14.6,
+          14.94
+        ],
+        [
+          "out",
+          14.94,
+          15.16
+        ],
+        [
+          "for",
+          15.16,
+          15.36
+        ],
+        [
+          "you.",
+          15.36,
+          15.54
+        ],
+        [
+          "Free",
+          16.08,
+          16.64
+        ],
+        [
+          "and",
+          16.64,
+          16.96
+        ],
+        [
+          "private.",
+          16.96,
+          17.36
+        ],
+        [
+          "It",
+          17.6,
+          17.9
+        ],
+        [
+          "runs",
+          17.9,
+          18.08
+        ],
+        [
+          "on",
+          18.08,
+          18.24
+        ],
+        [
+          "your",
+          18.24,
+          18.34
+        ],
+        [
+          "computer",
+          18.34,
+          18.72
+        ],
+        [
+          "and",
+          18.72,
+          19.08
+        ],
+        [
+          "nothing",
+          19.08,
+          19.42
+        ],
+        [
+          "is",
+          19.42,
+          19.62
+        ],
+        [
+          "uploaded.",
+          19.62,
+          19.88
+        ]
+      ],
+      "from": 9.1,
+      "to": 16.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-music-to-video-voice.wav",
+      "text": "Need a song under a video, but no editor? Music under your video. Free, right in your browser. Drop a video in. It never leaves your computer. Drop a song. It is trimmed and faded out for you. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.85,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/add-music-to-video-hear-before.wav",
+        "at": 3.5,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/add-music-to-video-hear-after.wav",
+        "at": 6.25,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.35,
+        8.75
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "add-music-to-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-music-to-video-916.mp4",
+  "poster": "out/add-music-to-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2dd642b5411d8e15e3b7c29bdf87b3f3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 79.4,
+      "centroid_shift": 874.303,
+      "why": "heard: 79.4 dB apart, centroid 87430.3%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -91.0,
+          "bands": [
+            -91.0,
+            -91.0,
+            -91.0
+          ],
+          "centroid": 1.0,
+          "seconds": 2.4
+        },
+        "after": {
+          "db": -11.6,
+          "bands": [
+            -19.8,
+            -44.7,
+            -49.4
+          ],
+          "centroid": 875.303053982301,
+          "seconds": 2.4
+        }
+      }
+    }
+  }
+}

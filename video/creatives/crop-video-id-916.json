@@ -1,0 +1,446 @@
+{
+  "title": "Crop Video: free, online, in your browser — tool demo 9:16",
+  "product": "crop-video-id",
+  "format": "9:16",
+  "hook": "Dipotong untuk feed 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Video lebar untuk Reels?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Kecil di feed"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dipotong untuk feed",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Crop Video · gratis, online",
+      "at": 0.35,
+      "dur": 3.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/crop-video.mp4",
+        "labels": [
+          "Lebar",
+          "Dipotong"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.351,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-id-run-916.mp4",
+      "from": 3.351,
+      "to": 8.198,
+      "step": 2,
+      "text": "Pilih framenya",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/crop-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Video",
+          0.0,
+          0.34
+        ],
+        [
+          "lebar",
+          0.34,
+          0.74
+        ],
+        [
+          "Anda",
+          0.74,
+          0.94
+        ],
+        [
+          "tampak",
+          0.94,
+          1.48
+        ],
+        [
+          "kecil",
+          1.48,
+          1.82
+        ],
+        [
+          "di",
+          1.82,
+          1.92
+        ],
+        [
+          "Reels?",
+          1.92,
+          2.22
+        ],
+        [
+          "Dipotong",
+          2.96,
+          3.56
+        ],
+        [
+          "untuk",
+          3.56,
+          3.74
+        ],
+        [
+          "feed.",
+          3.74,
+          3.96
+        ],
+        [
+          "Gratis.",
+          4.24,
+          4.84
+        ],
+        [
+          "Langsung",
+          4.84,
+          5.36
+        ],
+        [
+          "di",
+          5.36,
+          5.44
+        ],
+        [
+          "browser.",
+          5.44,
+          5.64
+        ],
+        [
+          "Masukkan",
+          6.48,
+          7.08
+        ],
+        [
+          "video.",
+          7.08,
+          7.3
+        ],
+        [
+          "Tidak",
+          7.58,
+          8.0
+        ],
+        [
+          "keluar",
+          8.0,
+          8.24
+        ],
+        [
+          "dari",
+          8.24,
+          8.6
+        ],
+        [
+          "komputer",
+          8.6,
+          8.98
+        ],
+        [
+          "Anda.",
+          8.98,
+          9.2
+        ],
+        [
+          "Geser",
+          10.1,
+          10.7
+        ],
+        [
+          "frame",
+          10.7,
+          10.94
+        ],
+        [
+          "ke",
+          10.94,
+          11.2
+        ],
+        [
+          "bagian",
+          11.2,
+          11.68
+        ],
+        [
+          "yang",
+          11.68,
+          11.84
+        ],
+        [
+          "penting.",
+          11.84,
+          12.36
+        ],
+        [
+          "Gratis",
+          13.2,
+          13.8
+        ],
+        [
+          "dan",
+          13.8,
+          13.96
+        ],
+        [
+          "privat.",
+          13.96,
+          14.34
+        ],
+        [
+          "Jalan",
+          14.7,
+          15.18
+        ],
+        [
+          "di",
+          15.18,
+          15.3
+        ],
+        [
+          "komputer",
+          15.3,
+          15.62
+        ],
+        [
+          "Anda.",
+          15.62,
+          15.84
+        ],
+        [
+          "Tidak",
+          16.0,
+          16.5
+        ],
+        [
+          "ada",
+          16.5,
+          16.64
+        ],
+        [
+          "yang",
+          16.64,
+          16.8
+        ],
+        [
+          "diunggah.",
+          16.8,
+          17.24
+        ]
+      ],
+      "from": 6.5,
+      "to": 13.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/crop-video-id-voice.wav",
+      "text": "Video lebar Anda tampak kecil di Reels? Dipotong untuk feed. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Geser frame ke bagian yang penting. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "crop-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/crop-video-id-916.mp4",
+  "poster": "out/crop-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "161e7529eba0b74d0916155589b8ad93"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

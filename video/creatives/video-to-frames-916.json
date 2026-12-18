@@ -1,0 +1,437 @@
+{
+  "title": "Video to Frames: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-frames",
+  "format": "9:16",
+  "hook": "Every frame you want JPG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Need a still from a video?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Need a still"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Every frame you want",
+      "value": "JPG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video to Frames · free, online",
+      "at": 0.35,
+      "dur": 3.5,
+      "mark": true,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-frames-run-916.mp4",
+      "from": 1.321,
+      "to": 3.577,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-frames-run-916.mp4",
+      "from": 3.577,
+      "to": 96.219,
+      "step": 2,
+      "text": "Pick the rate",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-to-frames",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "glyph": {
+            "text": "JPG",
+            "sub": ""
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 5.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "You",
+          0.0,
+          0.26
+        ],
+        [
+          "need",
+          0.26,
+          0.4
+        ],
+        [
+          "a",
+          0.4,
+          0.5
+        ],
+        [
+          "still",
+          0.5,
+          0.76
+        ],
+        [
+          "from",
+          0.76,
+          0.98
+        ],
+        [
+          "a",
+          0.98,
+          1.12
+        ],
+        [
+          "video?",
+          1.12,
+          1.36
+        ],
+        [
+          "Every",
+          2.22,
+          2.74
+        ],
+        [
+          "frame",
+          2.74,
+          3.04
+        ],
+        [
+          "you",
+          3.04,
+          3.2
+        ],
+        [
+          "want,",
+          3.2,
+          3.42
+        ],
+        [
+          "free,",
+          3.56,
+          3.92
+        ],
+        [
+          "right",
+          4.1,
+          4.54
+        ],
+        [
+          "in",
+          4.54,
+          4.7
+        ],
+        [
+          "your",
+          4.7,
+          4.8
+        ],
+        [
+          "browser.",
+          4.8,
+          5.1
+        ],
+        [
+          "Drop",
+          5.74,
+          6.26
+        ],
+        [
+          "a",
+          6.26,
+          6.38
+        ],
+        [
+          "video",
+          6.38,
+          6.62
+        ],
+        [
+          "in,",
+          6.62,
+          6.9
+        ],
+        [
+          "it",
+          7.04,
+          7.32
+        ],
+        [
+          "never",
+          7.32,
+          7.68
+        ],
+        [
+          "leaves",
+          7.68,
+          7.98
+        ],
+        [
+          "your",
+          7.98,
+          8.16
+        ],
+        [
+          "computer.",
+          8.16,
+          8.46
+        ],
+        [
+          "One",
+          9.16,
+          9.68
+        ],
+        [
+          "a",
+          9.68,
+          9.94
+        ],
+        [
+          "second",
+          9.94,
+          10.22
+        ],
+        [
+          "or",
+          10.22,
+          10.7
+        ],
+        [
+          "ten,",
+          10.7,
+          11.0
+        ],
+        [
+          "all",
+          11.24,
+          11.48
+        ],
+        [
+          "in",
+          11.48,
+          11.66
+        ],
+        [
+          "one",
+          11.66,
+          11.84
+        ],
+        [
+          "zip.",
+          11.84,
+          12.1
+        ],
+        [
+          "Free",
+          12.64,
+          13.16
+        ],
+        [
+          "and",
+          13.16,
+          13.46
+        ],
+        [
+          "private.",
+          13.46,
+          13.88
+        ],
+        [
+          "It",
+          14.08,
+          14.4
+        ],
+        [
+          "runs",
+          14.4,
+          14.58
+        ],
+        [
+          "on",
+          14.58,
+          14.74
+        ],
+        [
+          "your",
+          14.74,
+          14.84
+        ],
+        [
+          "computer",
+          14.84,
+          15.24
+        ],
+        [
+          "and",
+          15.24,
+          15.56
+        ],
+        [
+          "nothing",
+          15.56,
+          15.92
+        ],
+        [
+          "is",
+          15.92,
+          16.12
+        ],
+        [
+          "uploaded.",
+          16.12,
+          16.38
+        ]
+      ],
+      "from": 5.800000000000001,
+      "to": 12.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-frames-voice.wav",
+      "text": "You need a still from a video? Every frame you want. Free, right in your browser. Drop a video in. It never leaves your computer. One a second, or ten, all in one zip. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-frames-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-frames-916.mp4",
+  "poster": "out/video-to-frames-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f5fa2512b408f904cdbd947f48f8fb74"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "no example on this film",
+      "measured": {
+        "kind": "none"
+      }
+    }
+  }
+}

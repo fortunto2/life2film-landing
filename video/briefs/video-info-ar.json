@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/video-info/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "ماذا في هذا الملف؟",
+  "line": "لماذا لا يُرفع هذا الملف؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "96 MB",
+   "label": "فشل الرفع"
+  }
+ },
+ "hook": {
+  "text": "كل تفاصيل الملف",
+  "value": "30",
+  "unit": "fps",
+  "line": "كل تفاصيل الملف. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-info-ar.png",
+   "labels": [
+    "",
+    "ماذا في هذا الملف"
+   ]
+  },
+  "tag": "معلومات الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "الترميز ومعدل البت ومعدل الإطارات، في ثانية.",
+   "text": "أفلت الملف",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Info: free, online, in your browser",
+  "description": "Bitrate, codec, frame rate, resolution and audio details of any video or audio file.",
+  "tags": [
+   "video info",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

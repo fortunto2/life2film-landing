@@ -1,0 +1,415 @@
+{
+  "title": "Add Music to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-music-to-video-ar",
+  "format": "9:16",
+  "hook": "موسيقى تحت فيديوك +1 أغنية",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "فيديو صامت بلا محرر؟",
+      "dur": 3.2,
+      "scene": {
+        "kind": "muted",
+        "label": "بلا موسيقى"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "موسيقى تحت فيديوك",
+      "value": "+1",
+      "unit": "أغنية",
+      "beat0": 0.0,
+      "tag": "إضافة موسيقى إلى الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/add-music-to-video.mp4",
+        "labels": [
+          "قبل",
+          "بعد"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-ar-run-916.mp4",
+      "from": 1.308,
+      "to": 3.782,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-ar-run-916.mp4",
+      "from": 3.782,
+      "to": 6.503,
+      "step": 2,
+      "text": "أضف الأغنية",
+      "dur": 4.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/add-music-to-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+1",
+            "sub": "أغنية"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تريد",
+          0.0,
+          0.46
+        ],
+        [
+          "أغنية",
+          0.46,
+          0.74
+        ],
+        [
+          "تحت",
+          0.74,
+          1.0
+        ],
+        [
+          "الفيديو",
+          1.0,
+          1.54
+        ],
+        [
+          "بلا",
+          1.54,
+          2.18
+        ],
+        [
+          "محرر؟",
+          2.18,
+          2.76
+        ],
+        [
+          "أفلت",
+          8.82,
+          9.82
+        ],
+        [
+          "فيديو",
+          9.82,
+          10.14
+        ],
+        [
+          "هنا",
+          10.14,
+          10.28
+        ],
+        [
+          "لا",
+          10.28,
+          10.84
+        ],
+        [
+          "يغادر",
+          10.84,
+          11.4
+        ],
+        [
+          "جهازك",
+          11.4,
+          11.84
+        ],
+        [
+          "أبداً.",
+          11.84,
+          12.3
+        ],
+        [
+          "أفلت",
+          12.82,
+          13.32
+        ],
+        [
+          "أغنية",
+          13.32,
+          13.78
+        ],
+        [
+          "ونقصها",
+          13.78,
+          14.56
+        ],
+        [
+          "ونخفض",
+          14.56,
+          15.4
+        ],
+        [
+          "صوتها",
+          15.4,
+          15.92
+        ],
+        [
+          "تدريجياً",
+          15.92,
+          16.66
+        ],
+        [
+          "لك.",
+          16.66,
+          17.04
+        ],
+        [
+          "مجاني",
+          17.78,
+          18.28
+        ],
+        [
+          "وخاص،",
+          18.28,
+          18.84
+        ],
+        [
+          "يعمل",
+          18.84,
+          19.34
+        ],
+        [
+          "على",
+          19.34,
+          19.42
+        ],
+        [
+          "جهازك",
+          19.42,
+          19.98
+        ],
+        [
+          "ولا",
+          19.98,
+          20.54
+        ],
+        [
+          "شيء",
+          20.54,
+          20.86
+        ],
+        [
+          "يرفع.",
+          20.86,
+          21.14
+        ]
+      ],
+      "from": 9.3,
+      "to": 17.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-music-to-video-ar-voice.wav",
+      "text": "تريد أغنية تحت الفيديو، بلا محرر؟ موسيقى تحت فيديوك. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. أفلت أغنية، ونقصّها ونخفّض صوتها تدريجيًا لك. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.150000000000002,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/add-music-to-video-ar-hear-before.wav",
+        "at": 3.7,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/add-music-to-video-ar-hear-after.wav",
+        "at": 6.449999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.5500000000000003,
+        8.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "add-music-to-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-music-to-video-ar-916.mp4",
+  "poster": "out/add-music-to-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ea9fd7376bc79fbec38eb16213247903"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

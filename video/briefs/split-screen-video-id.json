@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/split-screen-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Dua video, satu frame?",
+  "line": "Dua video yang seharusnya tampil berdampingan?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "2 video, 2 postingan"
+  }
+ },
+ "hook": {
+  "text": "Berdampingan, sinkron",
+  "value": "2",
+  "unit": "video",
+  "line": "Berdampingan, sinkron. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip3.mp4",
+   "after": "assets/fixtures/out/split-screen-video.mp4",
+   "labels": [
+    "2 klip",
+    "Satu frame · 0:04.6"
+   ]
+  },
+  "tag": "Split Screen Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan klip Anda. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan klip",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Berdampingan atau atas-bawah.",
+   "text": "Pilih tata letak",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Split Screen Video: free, online, in your browser",
+  "description": "Put two videos side by side or one above the other, playing together.",
+  "tags": [
+   "split screen video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

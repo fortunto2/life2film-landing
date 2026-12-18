@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/video-speed/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "بطيء جدًا؟",
+  "line": "فيديوك بطيء؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "12:05",
+   "label": "بطيء"
+  }
+ },
+ "hook": {
+  "text": "أسرع، أو أبطأ",
+  "value": "2×",
+  "unit": "",
+  "line": "أسرع، أو أبطأ. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/shots.mp4",
+   "after": "assets/fixtures/out/video-speed.mp4",
+   "labels": [
+    "الأصل",
+    "أسرع 4×"
+   ]
+  },
+  "tag": "سرعة الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "من الربع إلى ثمانية أضعاف.",
+   "text": "اختر السرعة",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Speed: free, online, in your browser",
+  "description": "Speed a video up to 8× or slow it down to 0.25×, with or without its sound.",
+  "tags": [
+   "video speed",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

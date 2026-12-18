@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-boomerang-video-ru-run-916.mp4",
+  "rights": "own",
+  "product": "boomerang-video-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/boomerang-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.309,
+      "run": 3.357,
+      "saved": 11.017,
+      "end": 12.619
+    },
+    "downloads": {
+      "assets/fixtures/out/boomerang-video-ru.bin": 10.404
+    }
+  },
+  "kind": "asset",
+  "id": "capture-boomerang-video-ru-run-916"
+}

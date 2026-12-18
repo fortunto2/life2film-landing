@@ -1,0 +1,74 @@
+{
+ "name": "Remove Part of a Video",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/id/tools/cut-part-of-video/",
+ "draft": true,
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/id/tools/cut-part-of-video/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/talk.mp4"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "type": "#from",
+       "text": "4.6"
+      },
+      {
+       "type": "#to",
+       "text": "9.4"
+      },
+      {
+       "wait": 600,
+       "mark": "run"
+      },
+      {
+       "download": "#run",
+       "save": "assets/fixtures/out/cut-part-of-video-id.bin",
+       "timeout": 90000,
+       "optional": true
+      },
+      {
+       "settle": 90000,
+       "mark": "saved"
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

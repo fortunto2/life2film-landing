@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-sped-up-slowed-reverb-run-169.mp4",
+  "rights": "own",
+  "product": "sped-up-slowed-reverb",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/sped-up-slowed-reverb/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.914,
+      "run": 3.734,
+      "saved": 5.027,
+      "end": 6.628
+    },
+    "downloads": {
+      "assets/fixtures/out/sped-up-slowed-reverb.bin": 5.027
+    }
+  },
+  "kind": "asset",
+  "id": "capture-sped-up-slowed-reverb-run-169"
+}

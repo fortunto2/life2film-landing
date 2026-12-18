@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-audio-converter-id-run-916.mp4",
+  "rights": "own",
+  "product": "audio-converter-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/audio-converter/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 3.377,
+      "saved": 5.149,
+      "end": 6.751
+    },
+    "downloads": {
+      "assets/fixtures/out/audio-converter-id.bin": 4.546
+    }
+  },
+  "kind": "asset",
+  "id": "capture-audio-converter-id-run-916"
+}

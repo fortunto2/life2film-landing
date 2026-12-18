@@ -1,0 +1,96 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/auto-subtitles/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "تكتب الترجمة يدويًا؟",
+  "line": "ما زلت تكتب الترجمة يدويًا؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "تكتب كل كلمة"
+  }
+ },
+ "hook": {
+  "text": "ترجمة من الكلام",
+  "value": "SRT",
+  "unit": "",
+  "line": "ترجمة من الكلام. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "captions",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "text": [
+    "Hi, this is a quick video about our trip to Chicago.",
+    "We walked all day and the city was beautiful.",
+    "Tomorrow we take the train to San Francisco."
+   ],
+   "labels": [
+    "",
+    "الترجمة"
+   ]
+  },
+  "tag": "ترجمة تلقائية · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Whisper يكتب كل كلمة، داخل متصفحك.",
+   "text": "يستمع",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Auto Subtitles: free, online, in your browser",
+  "description": "Speech to SRT or VTT in your browser with Whisper, then burn them in with one more click.",
+  "tags": [
+   "auto subtitles",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

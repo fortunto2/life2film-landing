@@ -1,0 +1,431 @@
+{
+  "title": "Auto Subtitles: free, online, in your browser — tool demo 9:16",
+  "product": "auto-subtitles",
+  "format": "9:16",
+  "hook": "Subtitles from speech SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Typing subtitles by hand?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Typing every word"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Subtitles from speech",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Auto Subtitles · free, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "captions",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "text": [
+          "Hi, this is a quick video about our trip to Chicago.",
+          "We walked all day and the city was beautiful.",
+          "Tomorrow we take the train to San Francisco."
+        ],
+        "labels": [
+          "",
+          "Subtitles"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-run-916.mp4",
+      "from": 1.308,
+      "to": 3.353,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-run-916.mp4",
+      "from": 3.353,
+      "to": 96.386,
+      "step": 2,
+      "text": "It listens",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/auto-subtitles",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Still",
+          0.0,
+          0.36
+        ],
+        [
+          "typing",
+          0.36,
+          0.66
+        ],
+        [
+          "subtitles",
+          0.66,
+          1.1
+        ],
+        [
+          "by",
+          1.1,
+          1.38
+        ],
+        [
+          "hand?",
+          1.38,
+          1.6
+        ],
+        [
+          "Subtitles",
+          2.6,
+          3.16
+        ],
+        [
+          "from",
+          3.16,
+          3.32
+        ],
+        [
+          "speech.",
+          3.32,
+          3.6
+        ],
+        [
+          "Free.",
+          3.88,
+          4.3
+        ],
+        [
+          "Right",
+          4.48,
+          4.86
+        ],
+        [
+          "in",
+          4.86,
+          5.0
+        ],
+        [
+          "your",
+          5.0,
+          5.08
+        ],
+        [
+          "browser.",
+          5.08,
+          5.4
+        ],
+        [
+          "Drop",
+          6.0,
+          6.56
+        ],
+        [
+          "a",
+          6.56,
+          6.68
+        ],
+        [
+          "video",
+          6.68,
+          6.92
+        ],
+        [
+          "in.",
+          6.92,
+          7.18
+        ],
+        [
+          "It",
+          7.34,
+          7.62
+        ],
+        [
+          "never",
+          7.62,
+          7.98
+        ],
+        [
+          "leaves",
+          7.98,
+          8.28
+        ],
+        [
+          "your",
+          8.28,
+          8.46
+        ],
+        [
+          "computer.",
+          8.46,
+          8.74
+        ],
+        [
+          "Whisper",
+          9.58,
+          10.14
+        ],
+        [
+          "writes",
+          10.14,
+          10.32
+        ],
+        [
+          "every",
+          10.32,
+          10.82
+        ],
+        [
+          "word.",
+          10.82,
+          11.22
+        ],
+        [
+          "Right",
+          11.4,
+          11.7
+        ],
+        [
+          "in",
+          11.7,
+          11.9
+        ],
+        [
+          "your",
+          11.9,
+          12.0
+        ],
+        [
+          "browser.",
+          12.0,
+          12.32
+        ],
+        [
+          "Free",
+          12.9,
+          13.46
+        ],
+        [
+          "and",
+          13.46,
+          13.76
+        ],
+        [
+          "private.",
+          13.76,
+          14.16
+        ],
+        [
+          "It",
+          14.4,
+          14.7
+        ],
+        [
+          "runs",
+          14.7,
+          14.88
+        ],
+        [
+          "on",
+          14.88,
+          15.04
+        ],
+        [
+          "your",
+          15.04,
+          15.14
+        ],
+        [
+          "computer",
+          15.14,
+          15.52
+        ],
+        [
+          "and",
+          15.52,
+          15.86
+        ],
+        [
+          "nothing",
+          15.86,
+          16.22
+        ],
+        [
+          "is",
+          16.22,
+          16.42
+        ],
+        [
+          "uploaded.",
+          16.42,
+          16.68
+        ]
+      ],
+      "from": 6.1,
+      "to": 13.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/auto-subtitles-voice.wav",
+      "text": "Still typing subtitles by hand? Subtitles from speech. Free, right in your browser. Drop a video in. It never leaves your computer. Whisper writes every word, right in your browser. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "auto-subtitles-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/auto-subtitles-916.mp4",
+  "poster": "out/auto-subtitles-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c12ddc363b2f86c9344a1f0fafdfc926"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "one picture: the result alone",
+      "measured": {
+        "kind": "alone"
+      }
+    }
+  }
+}

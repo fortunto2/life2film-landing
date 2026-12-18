@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/video-compressor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Pesado demais?",
+  "line": "Seu vídeo é grande demais para enviar?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "label": "Arquivo enorme"
+  }
+ },
+ "hook": {
+  "text": "Menor, e você vê o custo",
+  "value": "−70%",
+  "unit": "",
+  "line": "Menor, e você vê o custo. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/video-compressor.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1920×1080 · 9.3 MB · −47%"
+   ]
+  },
+  "tag": "Comprimir vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sem limite de tamanho, porque não há servidor.",
+   "text": "Comprima",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Compress Video: free, online, in your browser",
+  "description": "Make a file smaller and see exactly what it cost. No size limit, because there is no server.",
+  "tags": [
+   "compress video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/merge-videos/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Five clips, one video?",
+  "line": "Five clips that should be one video?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "5 clips"
+  }
+ },
+ "hook": {
+  "text": "Joined, in your order",
+  "value": "1",
+  "unit": "video",
+  "line": "Joined, in your order. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1.mp4",
+   "after": "assets/fixtures/out/merge-videos.mp4",
+   "labels": [
+    "3 clips",
+    "One film · 0:14.9"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop your clips in. It never leaves your computer.",
+   "text": "Drop your clips",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Drag them in order and join.",
+   "text": "Set the order",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Merge Videos: free, online, in your browser",
+  "description": "Join two or more videos into one file, in the order you set.",
+  "tags": [
+   "merge videos",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

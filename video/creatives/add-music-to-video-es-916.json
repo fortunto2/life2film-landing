@@ -1,0 +1,475 @@
+{
+  "title": "Add Music to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-music-to-video-es",
+  "format": "9:16",
+  "hook": "Música para tu video +1 canción",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Video mudo y sin editor?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "muted",
+        "label": "Sin música"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Música para tu video",
+      "value": "+1",
+      "unit": "canción",
+      "beat0": 0.0,
+      "tag": "Poner música a un video · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/add-music-to-video.mp4",
+        "labels": [
+          "Antes",
+          "Después"
+        ]
+      },
+      "sub": "canción",
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-es-run-916.mp4",
+      "from": 1.309,
+      "to": 3.785,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-es-run-916.mp4",
+      "from": 3.785,
+      "to": 6.518,
+      "step": 2,
+      "text": "Añade la canción",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/add-music-to-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+1"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.9,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Quieres",
+          0.0,
+          0.42
+        ],
+        [
+          "una",
+          0.42,
+          0.5
+        ],
+        [
+          "canción",
+          0.5,
+          0.86
+        ],
+        [
+          "en",
+          0.86,
+          1.04
+        ],
+        [
+          "un",
+          1.04,
+          1.12
+        ],
+        [
+          "video,",
+          1.12,
+          1.4
+        ],
+        [
+          "pero",
+          1.56,
+          1.86
+        ],
+        [
+          "no",
+          1.86,
+          2.0
+        ],
+        [
+          "tienes",
+          2.0,
+          2.22
+        ],
+        [
+          "editor?",
+          2.22,
+          2.52
+        ],
+        [
+          "Suelta",
+          9.38,
+          9.94
+        ],
+        [
+          "un",
+          9.94,
+          10.06
+        ],
+        [
+          "video.",
+          10.06,
+          10.26
+        ],
+        [
+          "Nunca",
+          10.7,
+          11.26
+        ],
+        [
+          "sale",
+          11.26,
+          11.46
+        ],
+        [
+          "de",
+          11.46,
+          11.62
+        ],
+        [
+          "tu",
+          11.62,
+          11.7
+        ],
+        [
+          "equipo.",
+          11.7,
+          11.96
+        ],
+        [
+          "Suelta",
+          12.7,
+          13.26
+        ],
+        [
+          "una",
+          13.26,
+          13.38
+        ],
+        [
+          "canción.",
+          13.38,
+          13.72
+        ],
+        [
+          "Se",
+          14.0,
+          14.32
+        ],
+        [
+          "recorta",
+          14.32,
+          14.88
+        ],
+        [
+          "y",
+          14.88,
+          15.16
+        ],
+        [
+          "se",
+          15.16,
+          15.3
+        ],
+        [
+          "desvanece",
+          15.3,
+          15.78
+        ],
+        [
+          "sola.",
+          15.78,
+          16.02
+        ],
+        [
+          "Gratis",
+          17.1,
+          17.66
+        ],
+        [
+          "y",
+          17.66,
+          17.74
+        ],
+        [
+          "privado.",
+          17.74,
+          18.28
+        ],
+        [
+          "Se",
+          18.32,
+          18.7
+        ],
+        [
+          "ejecuta",
+          18.7,
+          19.24
+        ],
+        [
+          "en",
+          19.24,
+          19.26
+        ],
+        [
+          "tu",
+          19.26,
+          19.36
+        ],
+        [
+          "equipo",
+          19.36,
+          19.68
+        ],
+        [
+          "y",
+          19.68,
+          19.96
+        ],
+        [
+          "no",
+          19.96,
+          20.18
+        ],
+        [
+          "se",
+          20.18,
+          20.34
+        ],
+        [
+          "sube",
+          20.34,
+          20.64
+        ],
+        [
+          "nada.",
+          20.64,
+          20.76
+        ]
+      ],
+      "from": 9.4,
+      "to": 16.9
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-music-to-video-es-voice.wav",
+      "text": "¿Quieres una canción en un video pero no tienes editor? Música para tu video. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Suelta una canción. Se recorta y se desvanece sola. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.549999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.45,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/add-music-to-video-es-hear-before.wav",
+        "at": 3.8,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/add-music-to-video-es-hear-after.wav",
+        "at": 6.549999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.65,
+        9.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "add-music-to-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-music-to-video-es-916.mp4",
+  "poster": "out/add-music-to-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "47589b9324a30d791d8d2c36974185ea"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

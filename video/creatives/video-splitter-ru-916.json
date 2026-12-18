@@ -1,0 +1,441 @@
+{
+  "title": "Video Splitter: free, online, in your browser — tool demo 9:16",
+  "product": "video-splitter-ru",
+  "format": "9:16",
+  "hook": "Разрез по смене кадров 3 сцен найдено",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Длинное видео, много Shorts?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "long",
+        "size": "0:23",
+        "label": "Одно длинное видео"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Разрез по смене кадров",
+      "value": "3",
+      "unit": "сцен найдено",
+      "beat0": 0.0,
+      "tag": "Разделить видео на части · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "sub": "сцен найдено",
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-ru-run-916.mp4",
+      "from": 1.33,
+      "to": 3.385,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-ru-run-916.mp4",
+      "from": 3.385,
+      "to": 5.597,
+      "step": 2,
+      "text": "Бросьте видео",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-splitter",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "glyph": {
+            "text": "3"
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Одно",
+          0.0,
+          0.44
+        ],
+        [
+          "длинное",
+          0.44,
+          0.88
+        ],
+        [
+          "видео,",
+          0.88,
+          1.24
+        ],
+        [
+          "а",
+          1.44,
+          1.72
+        ],
+        [
+          "нужны",
+          1.72,
+          2.1
+        ],
+        [
+          "шортс?",
+          2.1,
+          2.54
+        ],
+        [
+          "Разрез",
+          3.16,
+          3.84
+        ],
+        [
+          "по",
+          3.84,
+          4.06
+        ],
+        [
+          "смене",
+          4.06,
+          4.38
+        ],
+        [
+          "кадров.",
+          4.38,
+          4.8
+        ],
+        [
+          "Бесплатно,",
+          4.96,
+          5.64
+        ],
+        [
+          "прямо",
+          5.64,
+          5.98
+        ],
+        [
+          "в",
+          5.98,
+          6.18
+        ],
+        [
+          "браузере.",
+          6.18,
+          6.58
+        ],
+        [
+          "Бросьте",
+          7.24,
+          7.92
+        ],
+        [
+          "видео",
+          7.92,
+          8.18
+        ],
+        [
+          "сюда,",
+          8.18,
+          8.48
+        ],
+        [
+          "оно",
+          8.7,
+          9.06
+        ],
+        [
+          "не",
+          9.06,
+          9.22
+        ],
+        [
+          "покинет",
+          9.22,
+          9.72
+        ],
+        [
+          "ваш",
+          9.72,
+          9.86
+        ],
+        [
+          "компьютер.",
+          9.86,
+          10.44
+        ],
+        [
+          "Он",
+          10.94,
+          11.28
+        ],
+        [
+          "режет",
+          11.28,
+          11.8
+        ],
+        [
+          "там,",
+          11.8,
+          11.98
+        ],
+        [
+          "где",
+          12.18,
+          12.52
+        ],
+        [
+          "меняется",
+          12.52,
+          13.06
+        ],
+        [
+          "кадр.",
+          13.06,
+          13.68
+        ],
+        [
+          "Бесплатно",
+          14.44,
+          15.12
+        ],
+        [
+          "и",
+          15.12,
+          15.22
+        ],
+        [
+          "приватно.",
+          15.22,
+          15.84
+        ],
+        [
+          "Все",
+          15.9,
+          16.34
+        ],
+        [
+          "работает",
+          16.34,
+          16.76
+        ],
+        [
+          "на",
+          16.76,
+          16.98
+        ],
+        [
+          "вашем",
+          16.98,
+          17.28
+        ],
+        [
+          "компьютере,",
+          17.28,
+          17.82
+        ],
+        [
+          "ничего",
+          17.86,
+          18.28
+        ],
+        [
+          "не",
+          18.28,
+          18.58
+        ],
+        [
+          "загружается.",
+          18.58,
+          19.12
+        ]
+      ],
+      "from": 7.2,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-splitter-ru-voice.wav",
+      "text": "Одно длинное видео, а нужны Shorts? Разрез по смене кадров. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Он режет там, где меняется кадр. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-splitter-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-splitter-ru-916.mp4",
+  "poster": "out/video-splitter-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "756e4dbe1061e3425ff7da4c25158a1d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

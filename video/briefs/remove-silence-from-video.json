@@ -1,0 +1,75 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/remove-silence-from-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Pauses kill your video?",
+  "line": "Long pauses killing your talking video?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "18:40",
+   "label": "Pauses everywhere"
+  }
+ },
+ "hook": {
+  "text": "Every pause, cut",
+  "value": "−30%",
+  "unit": "",
+  "line": "Every pause, cut. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:09.1 · −4.0 s"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.bin",
+   "each": 4.0,
+   "from": 0.0
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Picture and sound cut together.",
+   "text": "Cut the silence",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Silence from Video: free, online, in your browser",
+  "description": "Cut the pauses out of a talking video (jump cut), picture and sound together.",
+  "tags": [
+   "remove silence from video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

@@ -1,0 +1,450 @@
+{
+  "title": "Add Logo to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-logo-to-video-id",
+  "format": "9:16",
+  "hook": "Logo Anda, di pojok PNG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Logo, satu per satu?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Logo manual, lagi"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Logo Anda, di pojok",
+      "value": "PNG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Tambah Logo ke Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-logo-to-video.mp4",
+        "labels": [
+          "Sebelum",
+          "Sesudah"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-id-run-916.mp4",
+      "from": 1.312,
+      "to": 4.712,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-id-run-916.mp4",
+      "from": 4.712,
+      "to": 10.112,
+      "step": 2,
+      "text": "Taruh logo",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/add-logo-to-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "PNG",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Memasang",
+          0.0,
+          0.58
+        ],
+        [
+          "logo",
+          0.58,
+          0.76
+        ],
+        [
+          "di",
+          0.76,
+          1.06
+        ],
+        [
+          "setiap",
+          1.06,
+          1.42
+        ],
+        [
+          "video",
+          1.42,
+          1.64
+        ],
+        [
+          "secara",
+          1.64,
+          2.08
+        ],
+        [
+          "manual?",
+          2.08,
+          2.38
+        ],
+        [
+          "Logo",
+          2.88,
+          3.52
+        ],
+        [
+          "Anda?",
+          3.52,
+          3.64
+        ],
+        [
+          "Di",
+          3.84,
+          4.1
+        ],
+        [
+          "pojok.",
+          4.1,
+          4.6
+        ],
+        [
+          "Gratis,",
+          4.8,
+          5.44
+        ],
+        [
+          "langsung",
+          5.44,
+          5.96
+        ],
+        [
+          "di",
+          5.96,
+          6.04
+        ],
+        [
+          "browser.",
+          6.04,
+          6.24
+        ],
+        [
+          "Masukkan",
+          6.94,
+          7.58
+        ],
+        [
+          "video.",
+          7.58,
+          7.8
+        ],
+        [
+          "Tidak",
+          8.08,
+          8.48
+        ],
+        [
+          "keluar",
+          8.48,
+          8.74
+        ],
+        [
+          "dari",
+          8.74,
+          9.1
+        ],
+        [
+          "komputer",
+          9.1,
+          9.48
+        ],
+        [
+          "Anda.",
+          9.48,
+          9.7
+        ],
+        [
+          "Masukkan",
+          10.5,
+          11.14
+        ],
+        [
+          "logo,",
+          11.14,
+          11.36
+        ],
+        [
+          "pilih",
+          11.68,
+          12.12
+        ],
+        [
+          "pojok",
+          12.12,
+          12.56
+        ],
+        [
+          "dan",
+          12.56,
+          12.7
+        ],
+        [
+          "ukurannya.",
+          12.7,
+          13.22
+        ],
+        [
+          "Gratis",
+          14.26,
+          14.9
+        ],
+        [
+          "dan",
+          14.9,
+          15.06
+        ],
+        [
+          "privat.",
+          15.06,
+          15.44
+        ],
+        [
+          "Jalan",
+          15.8,
+          16.28
+        ],
+        [
+          "di",
+          16.28,
+          16.4
+        ],
+        [
+          "komputer",
+          16.4,
+          16.72
+        ],
+        [
+          "Anda,",
+          16.72,
+          16.94
+        ],
+        [
+          "tidak",
+          17.12,
+          17.52
+        ],
+        [
+          "ada",
+          17.52,
+          17.74
+        ],
+        [
+          "yang",
+          17.74,
+          17.9
+        ],
+        [
+          "diunggah.",
+          17.9,
+          18.34
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-logo-to-video-id-voice.wav",
+      "text": "Memasang logo di setiap video secara manual? Logo Anda, di pojok. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Masukkan logo, pilih pojok dan ukurannya. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-logo-to-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-logo-to-video-id-916.mp4",
+  "poster": "out/add-logo-to-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "14e5f9d1d317bd3090096c5d8e850e9b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

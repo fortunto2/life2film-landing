@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-collage/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Dört klip, tek paylaşım?",
+  "line": "Tek paylaşımda olmasını istediğin dört klip mi var?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "4 klip, 4 paylaşım"
+  }
+ },
+ "hook": {
+  "text": "Tek kare, dört klip",
+  "value": "4",
+  "unit": "klip",
+  "line": "Tek kare, dört klip. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/video-collage.mp4",
+   "labels": [
+    "4 klip",
+    "Tek kare · 0:03.8"
+   ]
+  },
+  "tag": "Video kolajı · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Klipleri buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Klipleri bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "İki ila dört video, birlikte oynar.",
+   "text": "Izgarayı seç",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Collage Maker: free, online, in your browser",
+  "description": "Two to four videos in one frame, in a grid, playing together.",
+  "tags": [
+   "video collage maker",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

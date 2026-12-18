@@ -1,0 +1,449 @@
+{
+  "title": "Online Video Editor: free, online, in your browser — tool demo 9:16",
+  "product": "video-editor-ru",
+  "format": "9:16",
+  "hook": "Редактор прямо в браузере 0 установок",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Редакторы слишком тяжёлые?",
+      "dur": 4.1,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Тяжёлый редактор"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Редактор прямо в браузере",
+      "value": "0",
+      "unit": "установок",
+      "beat0": 0.0,
+      "tag": "Монтаж видео онлайн · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-editor-ru.png",
+        "labels": [
+          "",
+          "Ваши клипы на таймлайне"
+        ]
+      },
+      "sub": "установок",
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-editor-ru-run-916.mp4",
+      "from": 1.311,
+      "to": 7.417,
+      "step": 1,
+      "text": "Добавьте клипы",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-editor-ru-run-916.mp4",
+      "from": 7.417,
+      "to": 14.369,
+      "step": 2,
+      "text": "Обрежьте и расставьте",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-editor",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Ставить",
+          0.0,
+          0.58
+        ],
+        [
+          "тяжелый",
+          0.58,
+          1.08
+        ],
+        [
+          "редактор",
+          1.08,
+          1.6
+        ],
+        [
+          "ради",
+          1.6,
+          1.86
+        ],
+        [
+          "одного",
+          1.86,
+          2.2
+        ],
+        [
+          "короткого",
+          2.2,
+          2.96
+        ],
+        [
+          "видео?",
+          2.96,
+          3.36
+        ],
+        [
+          "Редактор",
+          4.0,
+          4.7
+        ],
+        [
+          "прямо",
+          4.7,
+          4.98
+        ],
+        [
+          "в",
+          4.98,
+          5.2
+        ],
+        [
+          "браузере.",
+          5.2,
+          5.62
+        ],
+        [
+          "Бесплатно,",
+          5.92,
+          6.62
+        ],
+        [
+          "прямо",
+          6.62,
+          6.92
+        ],
+        [
+          "в",
+          6.92,
+          7.1
+        ],
+        [
+          "браузере.",
+          7.1,
+          7.46
+        ],
+        [
+          "Бросьте",
+          8.14,
+          8.84
+        ],
+        [
+          "клипы",
+          8.84,
+          9.2
+        ],
+        [
+          "сюда.",
+          9.2,
+          9.4
+        ],
+        [
+          "Они",
+          9.58,
+          10.02
+        ],
+        [
+          "не",
+          10.02,
+          10.16
+        ],
+        [
+          "покинут",
+          10.16,
+          10.64
+        ],
+        [
+          "ваш",
+          10.64,
+          10.8
+        ],
+        [
+          "компьютер.",
+          10.8,
+          11.4
+        ],
+        [
+          "Клипы",
+          11.8,
+          12.5
+        ],
+        [
+          "на",
+          12.5,
+          12.56
+        ],
+        [
+          "таймлайне,",
+          12.56,
+          13.26
+        ],
+        [
+          "музыка,",
+          13.36,
+          14.14
+        ],
+        [
+          "экспорт.",
+          14.24,
+          15.04
+        ],
+        [
+          "Бесплатно",
+          15.82,
+          16.52
+        ],
+        [
+          "и",
+          16.52,
+          16.62
+        ],
+        [
+          "приватно.",
+          16.62,
+          17.24
+        ],
+        [
+          "Все",
+          17.3,
+          17.74
+        ],
+        [
+          "работает",
+          17.74,
+          18.16
+        ],
+        [
+          "на",
+          18.16,
+          18.38
+        ],
+        [
+          "вашем",
+          18.38,
+          18.68
+        ],
+        [
+          "компьютере.",
+          18.68,
+          19.2
+        ],
+        [
+          "Ничего",
+          19.26,
+          19.74
+        ],
+        [
+          "не",
+          19.74,
+          19.98
+        ],
+        [
+          "загружается.",
+          19.98,
+          20.52
+        ]
+      ],
+      "from": 8.1,
+      "to": 15.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-editor-ru-voice.wav",
+      "text": "Ставить тяжёлый редактор ради одного короткого видео? Редактор прямо в браузере. Бесплатно, прямо в браузере. Бросьте клипы сюда. Они не покинут ваш компьютер. Клипы на таймлайне, музыка, экспорт. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.7499999999999996,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-editor-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-editor-ru-916.mp4",
+  "poster": "out/video-editor-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d4d3d790b56bd0b31491e36ed885688b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

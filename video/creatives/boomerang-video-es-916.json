@@ -1,0 +1,470 @@
+{
+  "title": "Boomerang Video Maker: free, online, in your browser — tool demo 9:16",
+  "product": "boomerang-video-es",
+  "format": "9:16",
+  "hook": "Adelante, atrás, otra vez LOOP",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Clip aburrido?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "plain",
+        "label": "Dura un segundo"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Adelante, atrás, otra vez",
+      "value": "LOOP",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Crear boomerang · gratis, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/boomerang-video.mp4",
+        "labels": [
+          "Clip",
+          "Boomerang"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-es-run-916.mp4",
+      "from": 1.309,
+      "to": 3.358,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-es-run-916.mp4",
+      "from": 3.358,
+      "to": 12.251,
+      "step": 2,
+      "text": "Crea el bucle",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/boomerang-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "LOOP",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Un",
+          0.08,
+          0.26
+        ],
+        [
+          "clip",
+          0.26,
+          0.5
+        ],
+        [
+          "que",
+          0.5,
+          0.74
+        ],
+        [
+          "dura",
+          0.74,
+          1.0
+        ],
+        [
+          "un",
+          1.0,
+          1.36
+        ],
+        [
+          "segundo?",
+          1.36,
+          1.7
+        ],
+        [
+          "Adelante,",
+          2.74,
+          3.26
+        ],
+        [
+          "atrás,",
+          3.34,
+          3.76
+        ],
+        [
+          "otra",
+          4.16,
+          4.5
+        ],
+        [
+          "vez.",
+          4.5,
+          4.74
+        ],
+        [
+          "Gratis",
+          5.26,
+          5.78
+        ],
+        [
+          "en",
+          5.78,
+          5.96
+        ],
+        [
+          "tu",
+          5.96,
+          6.1
+        ],
+        [
+          "navegador.",
+          6.1,
+          6.6
+        ],
+        [
+          "Suelta",
+          7.32,
+          7.84
+        ],
+        [
+          "un",
+          7.84,
+          7.96
+        ],
+        [
+          "video.",
+          7.96,
+          8.18
+        ],
+        [
+          "Nunca",
+          8.64,
+          9.16
+        ],
+        [
+          "sale",
+          9.16,
+          9.36
+        ],
+        [
+          "de",
+          9.36,
+          9.52
+        ],
+        [
+          "tu",
+          9.52,
+          9.6
+        ],
+        [
+          "equipo.",
+          9.6,
+          9.86
+        ],
+        [
+          "Adelante,",
+          10.9,
+          11.42
+        ],
+        [
+          "atrás",
+          11.46,
+          11.92
+        ],
+        [
+          "y",
+          11.92,
+          12.4
+        ],
+        [
+          "otra",
+          12.4,
+          12.6
+        ],
+        [
+          "vez.",
+          12.6,
+          13.02
+        ],
+        [
+          "Con",
+          13.04,
+          13.32
+        ],
+        [
+          "un",
+          13.32,
+          13.44
+        ],
+        [
+          "clic.",
+          13.44,
+          13.6
+        ],
+        [
+          "Gratis",
+          14.64,
+          15.16
+        ],
+        [
+          "y",
+          15.16,
+          15.24
+        ],
+        [
+          "privado.",
+          15.24,
+          15.78
+        ],
+        [
+          "Se",
+          15.8,
+          16.2
+        ],
+        [
+          "ejecuta",
+          16.2,
+          16.74
+        ],
+        [
+          "en",
+          16.74,
+          16.76
+        ],
+        [
+          "tu",
+          16.76,
+          16.86
+        ],
+        [
+          "equipo",
+          16.86,
+          17.16
+        ],
+        [
+          "y",
+          17.16,
+          17.46
+        ],
+        [
+          "no",
+          17.46,
+          17.68
+        ],
+        [
+          "se",
+          17.68,
+          17.84
+        ],
+        [
+          "sube",
+          17.84,
+          18.14
+        ],
+        [
+          "nada.",
+          18.14,
+          18.26
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 14.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/boomerang-video-es-voice.wav",
+      "text": "¿Un clip que dura un segundo? Adelante, atrás, otra vez. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Adelante, atrás y otra vez, con un clic. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "boomerang-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/boomerang-video-es-916.mp4",
+  "poster": "out/boomerang-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b9ab0dfcfa38a730f845a93a5bef772c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

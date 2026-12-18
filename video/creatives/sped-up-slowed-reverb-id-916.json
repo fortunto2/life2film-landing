@@ -1,0 +1,430 @@
+{
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser — tool demo 9:16",
+  "product": "sped-up-slowed-reverb-id",
+  "format": "9:16",
+  "hook": "Sped up, atau slowed dan reverb 1.25×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Mau versi sped up?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Berjam-jam di editor"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sped up, atau slowed dan reverb",
+      "value": "1.25×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sped Up & Slowed + Reverb · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/sped-up-slowed-reverb-id-hear-before.wav",
+        "after": "assets/sped-up-slowed-reverb-id-hear-after.wav",
+        "labels": [
+          "Asli",
+          "Sped up · 1.25×"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-id-run-916.mp4",
+      "from": 1.309,
+      "to": 3.374,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-id-run-916.mp4",
+      "from": 3.374,
+      "to": 6.879,
+      "step": 2,
+      "text": "Pilih kecepatan",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/sped-up-slowed-reverb",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1.25×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.9,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Mau",
+          0.0,
+          0.3
+        ],
+        [
+          "versi",
+          0.3,
+          0.82
+        ],
+        [
+          "speed",
+          0.82,
+          1.04
+        ],
+        [
+          "up",
+          1.04,
+          1.2
+        ],
+        [
+          "dari",
+          1.2,
+          1.38
+        ],
+        [
+          "lagu",
+          1.38,
+          1.7
+        ],
+        [
+          "Anda?",
+          1.7,
+          1.82
+        ],
+        [
+          "Masukkan",
+          8.7,
+          9.34
+        ],
+        [
+          "lagu,",
+          9.34,
+          9.8
+        ],
+        [
+          "tidak",
+          9.8,
+          10.16
+        ],
+        [
+          "keluar",
+          10.16,
+          10.44
+        ],
+        [
+          "dari",
+          10.44,
+          10.84
+        ],
+        [
+          "komputer",
+          10.84,
+          11.32
+        ],
+        [
+          "Anda.",
+          11.32,
+          11.58
+        ],
+        [
+          "Speed",
+          12.24,
+          12.88
+        ],
+        [
+          "up",
+          12.88,
+          13.12
+        ],
+        [
+          "atau",
+          13.12,
+          13.6
+        ],
+        [
+          "diperlambat",
+          13.6,
+          14.3
+        ],
+        [
+          "dengan",
+          14.3,
+          14.46
+        ],
+        [
+          "reverb.",
+          14.46,
+          14.98
+        ],
+        [
+          "Gratis",
+          16.06,
+          16.7
+        ],
+        [
+          "dan",
+          16.7,
+          16.86
+        ],
+        [
+          "privat,",
+          16.86,
+          17.26
+        ],
+        [
+          "jalan",
+          17.6,
+          18.08
+        ],
+        [
+          "di",
+          18.08,
+          18.2
+        ],
+        [
+          "komputer",
+          18.2,
+          18.52
+        ],
+        [
+          "Anda",
+          18.52,
+          18.76
+        ],
+        [
+          "tidak",
+          18.76,
+          19.32
+        ],
+        [
+          "ada",
+          19.32,
+          19.54
+        ],
+        [
+          "yang",
+          19.54,
+          19.7
+        ],
+        [
+          "diunggah.",
+          19.7,
+          20.14
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 15.9
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/sped-up-slowed-reverb-id-voice.wav",
+      "text": "Mau versi sped up dari lagu Anda? Sped up, atau slowed dan reverb. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Sped up, atau diperlambat dengan reverb. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.45,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-id-hear-before.wav",
+        "at": 3.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-id-hear-after.wav",
+        "at": 5.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.95,
+        8.35
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "sped-up-slowed-reverb-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/sped-up-slowed-reverb-id-916.mp4",
+  "poster": "out/sped-up-slowed-reverb-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "943d49cf57a04c924acd9f1ff06c8023"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

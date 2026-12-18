@@ -1,0 +1,475 @@
+{
+  "title": "Audio Converter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-converter",
+  "format": "9:16",
+  "hook": "Any audio, any format MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Wrong audio format again?",
+      "dur": 3.9,
+      "scene": {
+        "kind": "format",
+        "file": "song.m4a",
+        "size": "7.8 MB",
+        "label": "The app wants MP3"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Any audio, any format",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Audio Converter · free, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-converter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-run-916.mp4",
+      "from": 1.305,
+      "to": 3.351,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-run-916.mp4",
+      "from": 3.351,
+      "to": 6.596,
+      "step": 2,
+      "text": "Pick the format",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/audio-converter",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "The",
+          0.0,
+          0.26
+        ],
+        [
+          "app",
+          0.26,
+          0.48
+        ],
+        [
+          "wants",
+          0.48,
+          0.78
+        ],
+        [
+          "MP3",
+          0.78,
+          1.56
+        ],
+        [
+          "and",
+          1.56,
+          1.96
+        ],
+        [
+          "you",
+          1.96,
+          2.2
+        ],
+        [
+          "have",
+          2.2,
+          2.42
+        ],
+        [
+          "M4A?",
+          2.42,
+          3.14
+        ],
+        [
+          "Any",
+          3.6,
+          4.16
+        ],
+        [
+          "audio,",
+          4.16,
+          4.54
+        ],
+        [
+          "any",
+          4.74,
+          5.1
+        ],
+        [
+          "format.",
+          5.1,
+          5.5
+        ],
+        [
+          "Free,",
+          5.74,
+          6.1
+        ],
+        [
+          "right",
+          6.3,
+          6.64
+        ],
+        [
+          "in",
+          6.64,
+          6.82
+        ],
+        [
+          "your",
+          6.82,
+          6.94
+        ],
+        [
+          "browser.",
+          6.94,
+          7.22
+        ],
+        [
+          "Drop",
+          7.78,
+          8.34
+        ],
+        [
+          "a",
+          8.34,
+          8.48
+        ],
+        [
+          "song",
+          8.48,
+          8.68
+        ],
+        [
+          "in.",
+          8.68,
+          8.92
+        ],
+        [
+          "It",
+          9.04,
+          9.28
+        ],
+        [
+          "never",
+          9.28,
+          9.64
+        ],
+        [
+          "leaves",
+          9.64,
+          9.92
+        ],
+        [
+          "your",
+          9.92,
+          10.1
+        ],
+        [
+          "computer.",
+          10.1,
+          10.38
+        ],
+        [
+          "Pick",
+          10.92,
+          11.48
+        ],
+        [
+          "MP3,",
+          11.48,
+          12.04
+        ],
+        [
+          "WAV",
+          12.22,
+          12.78
+        ],
+        [
+          "or",
+          12.78,
+          12.94
+        ],
+        [
+          "OGG",
+          12.94,
+          13.4
+        ],
+        [
+          "and",
+          13.4,
+          13.78
+        ],
+        [
+          "the",
+          13.78,
+          13.94
+        ],
+        [
+          "bitrate.",
+          13.94,
+          14.26
+        ],
+        [
+          "Free",
+          14.8,
+          15.36
+        ],
+        [
+          "and",
+          15.36,
+          15.66
+        ],
+        [
+          "private.",
+          15.66,
+          16.04
+        ],
+        [
+          "It",
+          16.16,
+          16.58
+        ],
+        [
+          "runs",
+          16.58,
+          16.78
+        ],
+        [
+          "on",
+          16.78,
+          16.94
+        ],
+        [
+          "your",
+          16.94,
+          17.04
+        ],
+        [
+          "computer",
+          17.04,
+          17.44
+        ],
+        [
+          "and",
+          17.44,
+          17.76
+        ],
+        [
+          "nothing",
+          17.76,
+          18.12
+        ],
+        [
+          "is",
+          18.12,
+          18.32
+        ],
+        [
+          "uploaded.",
+          18.32,
+          18.58
+        ]
+      ],
+      "from": 7.9,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-converter-voice.wav",
+      "text": "The app wants MP3 and you have M4A? Any audio, any format. Free, right in your browser. Drop a song in. It never leaves your computer. Pick MP3, WAV or OGG and the bitrate. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-converter-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-converter-916.mp4",
+  "poster": "out/audio-converter-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6ee478117f69d1236c2b245c45697c64"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 0.6,
+      "centroid_shift": 0.064,
+      "why": "heard: 0.6 dB apart, centroid 6.4%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -13.8,
+          "bands": [
+            -22.0,
+            -45.3,
+            -50.7
+          ],
+          "centroid": 793.0983554933352,
+          "seconds": 60.0
+        },
+        "after": {
+          "db": -14.1,
+          "bands": [
+            -22.3,
+            -45.6,
+            -51.3
+          ],
+          "centroid": 843.6142494845344,
+          "seconds": 60.000979
+        },
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      }
+    }
+  }
+}

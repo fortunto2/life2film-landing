@@ -1,0 +1,425 @@
+{
+  "title": "Reverse Video: free, online, in your browser — tool demo 9:16",
+  "product": "reverse-video-ar",
+  "format": "9:16",
+  "hook": "معكوس، بنقرة واحدة REV",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "تريده معكوسًا؟",
+      "dur": 2.5,
+      "scene": {
+        "kind": "plain",
+        "label": "تشغيله للخلف؟"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "معكوس، بنقرة واحدة",
+      "value": "REV",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "عكس الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip4.mp4",
+        "after": "assets/fixtures/out/reverse-video.mp4",
+        "labels": [
+          "مقطع",
+          "معكوس"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 3.798,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-ar-run-916.mp4",
+      "from": 3.798,
+      "to": 9.072,
+      "step": 2,
+      "text": "اعكسه",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/reverse-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "REV",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تريد",
+          0.0,
+          0.48
+        ],
+        [
+          "أن",
+          0.48,
+          0.5
+        ],
+        [
+          "يعمل",
+          0.5,
+          0.94
+        ],
+        [
+          "المقطع",
+          0.94,
+          1.38
+        ],
+        [
+          "إلى",
+          1.38,
+          1.5
+        ],
+        [
+          "الوراء؟",
+          1.5,
+          2.02
+        ],
+        [
+          "معكوس",
+          2.64,
+          3.18
+        ],
+        [
+          "بالنقرة",
+          3.18,
+          3.86
+        ],
+        [
+          "واحدة",
+          3.86,
+          4.3
+        ],
+        [
+          "مجاناً",
+          4.3,
+          5.18
+        ],
+        [
+          "مباشرة",
+          5.18,
+          5.88
+        ],
+        [
+          "في",
+          5.88,
+          6.0
+        ],
+        [
+          "متصفحك.",
+          6.0,
+          6.74
+        ],
+        [
+          "أفلت",
+          7.28,
+          7.72
+        ],
+        [
+          "فيديو",
+          7.72,
+          8.04
+        ],
+        [
+          "هنا",
+          8.04,
+          8.18
+        ],
+        [
+          "لا",
+          8.18,
+          8.72
+        ],
+        [
+          "يغادر",
+          8.72,
+          9.3
+        ],
+        [
+          "جهازك",
+          9.3,
+          9.74
+        ],
+        [
+          "أبداً.",
+          9.74,
+          10.18
+        ],
+        [
+          "مع",
+          10.68,
+          11.12
+        ],
+        [
+          "راكس",
+          11.12,
+          11.42
+        ],
+        [
+          "الصوت",
+          11.42,
+          11.82
+        ],
+        [
+          "أيضاً",
+          11.82,
+          12.2
+        ],
+        [
+          "أو",
+          12.2,
+          12.56
+        ],
+        [
+          "بدونه.",
+          12.56,
+          13.0
+        ],
+        [
+          "مجاني",
+          13.4,
+          14.28
+        ],
+        [
+          "وخاص",
+          14.28,
+          14.78
+        ],
+        [
+          "يعمل",
+          14.78,
+          15.34
+        ],
+        [
+          "على",
+          15.34,
+          15.42
+        ],
+        [
+          "جهازك",
+          15.42,
+          15.98
+        ],
+        [
+          "ولا",
+          15.98,
+          16.56
+        ],
+        [
+          "شيء",
+          16.56,
+          16.86
+        ],
+        [
+          "يرفع.",
+          16.86,
+          17.14
+        ]
+      ],
+      "from": 7.2,
+      "to": 13.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/reverse-video-ar-voice.wav",
+      "text": "تريد أن يعمل المقطع إلى الوراء؟ معكوس، بنقرة واحدة. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. مع عكس الصوت أيضًا، أو بدونه. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "reverse-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/reverse-video-ar-916.mp4",
+  "poster": "out/reverse-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e29c0691345499912e67f632ff708909"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

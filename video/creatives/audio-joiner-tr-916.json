@@ -1,0 +1,410 @@
+{
+  "title": "Audio Joiner: free, online, in your browser — tool demo 9:16",
+  "product": "audio-joiner-tr",
+  "format": "9:16",
+  "hook": "Senin sıranla birleşti 1 dosya",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Üç kayıt, tek dosya?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "many",
+        "label": "3 kayıt"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Senin sıranla birleşti",
+      "value": "1",
+      "unit": "dosya",
+      "beat0": 0.0,
+      "tag": "Ses birleştir · ücretsiz, online",
+      "at": 0.35,
+      "dur": 7.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/audio-joiner-tr-hear-before.wav",
+        "after": "assets/audio-joiner-tr-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.6 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 3.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-tr-run-916.mp4",
+      "from": 1.309,
+      "to": 3.388,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-tr-run-916.mp4",
+      "from": 3.388,
+      "to": 7.132,
+      "step": 2,
+      "text": "Birleştir",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/audio-joiner",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "dosya"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Tek",
+          0.0,
+          0.28
+        ],
+        [
+          "dosya",
+          0.28,
+          0.74
+        ],
+        [
+          "olması",
+          0.74,
+          0.9
+        ],
+        [
+          "gereken",
+          0.9,
+          1.38
+        ],
+        [
+          "üç",
+          1.38,
+          1.54
+        ],
+        [
+          "kayıt",
+          1.54,
+          1.96
+        ],
+        [
+          "mı?",
+          1.96,
+          2.0
+        ],
+        [
+          "Şarkıyı",
+          10.04,
+          10.72
+        ],
+        [
+          "buraya",
+          10.72,
+          10.92
+        ],
+        [
+          "bırak.",
+          10.92,
+          11.18
+        ],
+        [
+          "Bilgisayarından",
+          11.42,
+          12.1
+        ],
+        [
+          "çıkmaz.",
+          12.1,
+          12.56
+        ],
+        [
+          "Sırayı",
+          13.28,
+          13.96
+        ],
+        [
+          "ayarla,",
+          13.96,
+          14.3
+        ],
+        [
+          "geçiş",
+          14.5,
+          14.96
+        ],
+        [
+          "ekle,",
+          14.96,
+          15.32
+        ],
+        [
+          "tek",
+          15.36,
+          15.7
+        ],
+        [
+          "dosya",
+          15.7,
+          16.1
+        ],
+        [
+          "kaydet.",
+          16.1,
+          16.44
+        ],
+        [
+          "Ücretsiz",
+          17.38,
+          18.06
+        ],
+        [
+          "ve",
+          18.06,
+          18.26
+        ],
+        [
+          "özel.",
+          18.26,
+          18.68
+        ],
+        [
+          "Bilgisayarında",
+          19.02,
+          19.7
+        ],
+        [
+          "çalışır,",
+          19.7,
+          20.2
+        ],
+        [
+          "hiçbir",
+          20.34,
+          20.66
+        ],
+        [
+          "şey",
+          20.66,
+          20.92
+        ],
+        [
+          "yüklenmez.",
+          20.92,
+          21.44
+        ]
+      ],
+      "from": 10.1,
+      "to": 17.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-joiner-tr-voice.wav",
+      "text": "Tek dosya olması gereken üç kayıt mı? Senin sıranla birleşti. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. Sırayı ayarla, geçiş ekle, tek dosya kaydet. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.849999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.75,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/audio-joiner-tr-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/audio-joiner-tr-hear-after.wav",
+        "at": 6.6499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        9.75
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "audio-joiner-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-joiner-tr-916.mp4",
+  "poster": "out/audio-joiner-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7919074c8c9455639c7faadcb451e700"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

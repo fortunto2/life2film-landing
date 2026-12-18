@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/normalize-audio/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Baixo, depois alto demais?",
+  "line": "Sua gravação está baixa num trecho e alta em outro?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Baixo, depois alto"
+  }
+ },
+ "hook": {
+  "text": "Um volume uniforme",
+  "value": "−14",
+  "unit": "LUFS",
+  "line": "Um volume uniforme. Grátis, direto no navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "labels": [
+    "Baixo demais · -30 LUFS",
+    "-16 LUFS"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Normalizar áudio · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte a música aqui. Ela nunca sai do seu computador.",
+   "text": "Solte a faixa",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "No volume que as plataformas usam.",
+   "text": "Nivele",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Normalize Audio: free, online, in your browser",
+  "description": "Bring a recording to a standard loudness, or as loud as it goes without clipping.",
+  "tags": [
+   "normalize audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+{
+  "title": "Normalize Audio: free, online, in your browser — tool demo 9:16",
+  "product": "normalize-audio-ar",
+  "format": "9:16",
+  "hook": "مستوى صوت واحد متساوٍ −14 LUFS",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "هادئ ثم عالٍ جدًا؟",
+      "dur": 3.3,
+      "scene": {
+        "kind": "uneven",
+        "label": "خافت ثم صاخب"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "مستوى صوت واحد متساوٍ",
+      "value": "−14",
+      "unit": "LUFS",
+      "beat0": 0.0,
+      "tag": "تسوية الصوت · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/normalize-audio-ar-hear-before.wav",
+        "after": "assets/normalize-audio-ar-hear-after.wav",
+        "labels": [
+          "هادئ جدًا · -30 LUFS",
+          "-16 LUFS"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 3.389,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-ar-run-916.mp4",
+      "from": 3.389,
+      "to": 7.164,
+      "step": 2,
+      "text": "سوِّه",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/normalize-audio",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−14",
+            "sub": "LUFS"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تسجيلك",
+          0.0,
+          0.62
+        ],
+        [
+          "هادئ",
+          0.62,
+          0.98
+        ],
+        [
+          "في",
+          0.98,
+          1.18
+        ],
+        [
+          "موضع",
+          1.18,
+          1.6
+        ],
+        [
+          "وعال",
+          1.6,
+          2.06
+        ],
+        [
+          "في",
+          2.06,
+          2.22
+        ],
+        [
+          "آخر؟",
+          2.22,
+          2.78
+        ],
+        [
+          "أفلت",
+          9.04,
+          9.92
+        ],
+        [
+          "أغنية",
+          9.92,
+          10.22
+        ],
+        [
+          "هنا،",
+          10.22,
+          10.62
+        ],
+        [
+          "لا",
+          10.62,
+          10.9
+        ],
+        [
+          "تغادر",
+          10.9,
+          11.42
+        ],
+        [
+          "جهازك",
+          11.42,
+          11.9
+        ],
+        [
+          "أبداً.",
+          11.9,
+          12.34
+        ],
+        [
+          "إلى",
+          12.8,
+          13.24
+        ],
+        [
+          "مستوى",
+          13.24,
+          13.8
+        ],
+        [
+          "الصوت",
+          13.8,
+          14.24
+        ],
+        [
+          "الذي",
+          14.24,
+          14.46
+        ],
+        [
+          "تعتمده",
+          14.46,
+          15.24
+        ],
+        [
+          "المنصات.",
+          15.24,
+          15.9
+        ],
+        [
+          "مجاني",
+          16.3,
+          17.18
+        ],
+        [
+          "وخاص،",
+          17.18,
+          17.76
+        ],
+        [
+          "يعمل",
+          17.76,
+          18.24
+        ],
+        [
+          "على",
+          18.24,
+          18.32
+        ],
+        [
+          "جهازك،",
+          18.32,
+          19.02
+        ],
+        [
+          "ولا",
+          19.02,
+          19.46
+        ],
+        [
+          "شيء",
+          19.46,
+          19.76
+        ],
+        [
+          "يرفع.",
+          19.76,
+          20.06
+        ]
+      ],
+      "from": 9.4,
+      "to": 16.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/normalize-audio-ar-voice.wav",
+      "text": "تسجيلك هادئ في موضع وعالٍ في آخر؟ مستوى صوت واحد متساوٍ. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. إلى مستوى الصوت الذي تعتمده المنصات. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.05,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/normalize-audio-ar-hear-before.wav",
+        "at": 3.8,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/normalize-audio-ar-hear-after.wav",
+        "at": 6.549999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.65,
+        9.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "normalize-audio-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/normalize-audio-ar-916.mp4",
+  "poster": "out/normalize-audio-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "03e4a6f7e7d8e3627a9a30caf04d5fbd"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

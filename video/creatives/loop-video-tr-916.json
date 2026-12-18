@@ -1,0 +1,410 @@
+{
+  "title": "Loop Video: free, online, in your browser — tool demo 9:16",
+  "product": "loop-video-tr",
+  "format": "9:16",
+  "hook": "Döngüde, sesiyle birlikte ×4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Klip çok mu kısa?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "plain",
+        "label": "Çok kısa"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Döngüde, sesiyle birlikte",
+      "value": "×4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Videoyu döngüye al · ücretsiz, online",
+      "at": 0.35,
+      "dur": 5.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/loop-video.mp4",
+        "labels": [
+          "0:03.8",
+          "0:11.4 · ×3"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-tr-run-916.mp4",
+      "from": 1.311,
+      "to": 3.394,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-tr-run-916.mp4",
+      "from": 3.394,
+      "to": 9.146,
+      "step": 2,
+      "text": "Döngüyü ayarla",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/loop-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "×4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Kılıbın",
+          0.0,
+          0.42
+        ],
+        [
+          "paylaşımı",
+          0.42,
+          0.92
+        ],
+        [
+          "için",
+          0.92,
+          1.08
+        ],
+        [
+          "fazla",
+          1.08,
+          1.52
+        ],
+        [
+          "mı",
+          1.52,
+          1.68
+        ],
+        [
+          "kısa?",
+          1.68,
+          1.96
+        ],
+        [
+          "Döngüde,",
+          2.64,
+          3.28
+        ],
+        [
+          "sesiyle",
+          3.48,
+          4.06
+        ],
+        [
+          "birlikte,",
+          4.06,
+          4.38
+        ],
+        [
+          "ücretsiz,",
+          4.64,
+          5.74
+        ],
+        [
+          "doğrudan",
+          5.74,
+          6.52
+        ],
+        [
+          "tarayıcında.",
+          6.52,
+          7.06
+        ],
+        [
+          "Videoyu",
+          7.78,
+          8.42
+        ],
+        [
+          "buraya",
+          8.42,
+          8.66
+        ],
+        [
+          "bırak,",
+          8.66,
+          8.94
+        ],
+        [
+          "bilgisayarından",
+          9.16,
+          9.88
+        ],
+        [
+          "çıkmaz.",
+          9.88,
+          10.38
+        ],
+        [
+          "2",
+          11.2,
+          11.52
+        ],
+        [
+          "ila",
+          11.52,
+          11.82
+        ],
+        [
+          "10",
+          11.82,
+          12.06
+        ],
+        [
+          "kez,",
+          12.06,
+          12.6
+        ],
+        [
+          "tek",
+          12.6,
+          12.9
+        ],
+        [
+          "dosyada.",
+          12.9,
+          13.36
+        ],
+        [
+          "Ücretsiz",
+          14.36,
+          15.0
+        ],
+        [
+          "ve",
+          15.0,
+          15.14
+        ],
+        [
+          "özel,",
+          15.14,
+          15.58
+        ],
+        [
+          "bilgisayarında",
+          15.76,
+          16.6
+        ],
+        [
+          "çalışır,",
+          16.6,
+          17.1
+        ],
+        [
+          "hiçbir",
+          17.24,
+          17.56
+        ],
+        [
+          "şey",
+          17.56,
+          17.8
+        ],
+        [
+          "yüklenmez.",
+          17.8,
+          18.32
+        ]
+      ],
+      "from": 7.800000000000001,
+      "to": 14.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/loop-video-tr-voice.wav",
+      "text": "Klibin paylaşım için fazla mı kısa? Döngüde, sesiyle birlikte. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. İki ila on kez, tek dosyada. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "loop-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/loop-video-tr-916.mp4",
+  "poster": "out/loop-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "bf9fb2f210c719503fbf6bbf54a46803"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

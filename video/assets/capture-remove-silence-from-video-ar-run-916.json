@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-remove-silence-from-video-ar-run-916.mp4",
+  "rights": "own",
+  "product": "remove-silence-from-video-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/remove-silence-from-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.312,
+      "run": 3.394,
+      "saved": 7.568,
+      "end": 9.172
+    },
+    "downloads": {
+      "assets/fixtures/out/remove-silence-from-video-ar.bin": 6.964
+    }
+  },
+  "kind": "asset",
+  "id": "capture-remove-silence-from-video-ar-run-916"
+}

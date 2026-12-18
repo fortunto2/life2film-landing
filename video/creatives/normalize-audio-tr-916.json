@@ -1,0 +1,410 @@
+{
+  "title": "Normalize Audio: free, online, in your browser — tool demo 9:16",
+  "product": "normalize-audio-tr",
+  "format": "9:16",
+  "hook": "Tek ses seviyesi −14 LUFS",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Önce kısık, sonra gürültülü?",
+      "dur": 3.9,
+      "scene": {
+        "kind": "uneven",
+        "label": "Kâh sessiz kâh gürültülü"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tek ses seviyesi",
+      "value": "−14",
+      "unit": "LUFS",
+      "beat0": 0.0,
+      "tag": "Sesi normalleştir · ücretsiz, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/normalize-audio-tr-hear-before.wav",
+        "after": "assets/normalize-audio-tr-hear-after.wav",
+        "labels": [
+          "Çok kısık · -30 LUFS",
+          "-16 LUFS"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-tr-run-916.mp4",
+      "from": 1.342,
+      "to": 3.425,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-tr-run-916.mp4",
+      "from": 3.425,
+      "to": 7.099,
+      "step": 2,
+      "text": "Dengele",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/normalize-audio",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−14",
+            "sub": "LUFS"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.400000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Kaydın",
+          0.0,
+          0.5
+        ],
+        [
+          "bir",
+          0.5,
+          0.66
+        ],
+        [
+          "yerde",
+          0.66,
+          0.94
+        ],
+        [
+          "çok",
+          0.94,
+          1.22
+        ],
+        [
+          "kısık,",
+          1.22,
+          1.74
+        ],
+        [
+          "başka",
+          1.74,
+          2.08
+        ],
+        [
+          "yerde",
+          2.08,
+          2.4
+        ],
+        [
+          "çok",
+          2.4,
+          2.6
+        ],
+        [
+          "yüksek",
+          2.6,
+          3.0
+        ],
+        [
+          "mi?",
+          3.0,
+          3.12
+        ],
+        [
+          "Şarkıyı",
+          9.98,
+          10.62
+        ],
+        [
+          "buraya",
+          10.62,
+          10.84
+        ],
+        [
+          "bırak,",
+          10.84,
+          11.08
+        ],
+        [
+          "bilgisayarından",
+          11.28,
+          12.0
+        ],
+        [
+          "çıkmaz.",
+          12.0,
+          12.5
+        ],
+        [
+          "Platformların",
+          13.4,
+          14.04
+        ],
+        [
+          "kullandığı",
+          14.04,
+          14.68
+        ],
+        [
+          "ses",
+          14.68,
+          14.96
+        ],
+        [
+          "seviyesine.",
+          14.96,
+          15.64
+        ],
+        [
+          "Ücretsiz",
+          16.62,
+          17.26
+        ],
+        [
+          "ve",
+          17.26,
+          17.44
+        ],
+        [
+          "özel.",
+          17.44,
+          17.9
+        ],
+        [
+          "Bilgisayarında",
+          18.26,
+          18.9
+        ],
+        [
+          "çalışır,",
+          18.9,
+          19.38
+        ],
+        [
+          "hiçbir",
+          19.54,
+          19.86
+        ],
+        [
+          "şey",
+          19.86,
+          20.12
+        ],
+        [
+          "yüklenmez.",
+          20.12,
+          20.64
+        ]
+      ],
+      "from": 10.0,
+      "to": 16.400000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/normalize-audio-tr-voice.wav",
+      "text": "Kaydın bir yerde çok kısık, başka yerde çok yüksek mi? Tek ses seviyesi. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. Platformların kullandığı ses seviyesine. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.950000000000003,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/normalize-audio-tr-hear-before.wav",
+        "at": 4.4,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/normalize-audio-tr-hear-after.wav",
+        "at": 7.15,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        4.25,
+        9.649999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "normalize-audio-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/normalize-audio-tr-916.mp4",
+  "poster": "out/normalize-audio-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e95ea742c7e1685848a65560efca35ee"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

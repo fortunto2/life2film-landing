@@ -1,0 +1,421 @@
+{
+  "title": "Remove Silence from Video: free, online, in your browser — tool demo 9:16",
+  "product": "remove-silence-from-video-ru",
+  "format": "9:16",
+  "hook": "Все паузы вырезаны −30%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Паузы убивают видео?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "long",
+        "size": "18:40",
+        "label": "Паузы повсюду"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Все паузы вырезаны",
+      "value": "−30%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Убрать паузы из видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 9.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 с"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 4.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-ru-run-916.mp4",
+      "from": 1.306,
+      "to": 3.349,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-ru-run-916.mp4",
+      "from": 3.349,
+      "to": 9.119,
+      "step": 2,
+      "text": "Вырежьте тишину",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/remove-silence-from-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−30%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 12.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 16.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 19.099999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Долгие",
+          0.0,
+          0.62
+        ],
+        [
+          "паузы",
+          0.62,
+          1.16
+        ],
+        [
+          "убивают",
+          1.16,
+          1.7
+        ],
+        [
+          "ваше",
+          1.7,
+          1.96
+        ],
+        [
+          "видео?",
+          1.96,
+          2.28
+        ],
+        [
+          "Бросьте",
+          12.38,
+          13.12
+        ],
+        [
+          "видео",
+          13.12,
+          13.36
+        ],
+        [
+          "сюда.",
+          13.36,
+          13.68
+        ],
+        [
+          "Оно",
+          13.88,
+          14.3
+        ],
+        [
+          "не",
+          14.3,
+          14.4
+        ],
+        [
+          "покинет",
+          14.4,
+          14.9
+        ],
+        [
+          "ваш",
+          14.9,
+          15.06
+        ],
+        [
+          "компьютер.",
+          15.06,
+          15.64
+        ],
+        [
+          "Картинка",
+          16.14,
+          16.88
+        ],
+        [
+          "и",
+          16.88,
+          16.9
+        ],
+        [
+          "звук",
+          16.9,
+          17.34
+        ],
+        [
+          "режутся",
+          17.34,
+          17.92
+        ],
+        [
+          "вместе.",
+          17.92,
+          18.08
+        ],
+        [
+          "Бесплатно",
+          19.18,
+          19.92
+        ],
+        [
+          "и",
+          19.92,
+          20.04
+        ],
+        [
+          "приватно.",
+          20.04,
+          20.68
+        ],
+        [
+          "Все",
+          20.7,
+          21.14
+        ],
+        [
+          "работает",
+          21.14,
+          21.56
+        ],
+        [
+          "на",
+          21.56,
+          21.78
+        ],
+        [
+          "вашем",
+          21.78,
+          22.08
+        ],
+        [
+          "компьютере.",
+          22.08,
+          22.62
+        ],
+        [
+          "Ничего",
+          22.64,
+          23.14
+        ],
+        [
+          "не",
+          23.14,
+          23.38
+        ],
+        [
+          "загружается.",
+          23.38,
+          23.9
+        ]
+      ],
+      "from": 12.4,
+      "to": 19.099999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-silence-from-video-ru-voice.wav",
+      "text": "Долгие паузы убивают ваше видео? Каждая пауза вырезана. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Картинка и звук режутся вместе. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.749999999999996,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.65,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-silence-from-video-ru-hear-before.wav",
+        "at": 3.6,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-silence-from-video-ru-hear-after.wav",
+        "at": 7.949999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.45,
+        12.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-silence-from-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-silence-from-video-ru-916.mp4",
+  "poster": "out/remove-silence-from-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1cbe3d3fc8d65b014af36f8010e9d8c0"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "title": "Video Filters: free, online, in your browser — tool demo 9:16",
+  "product": "video-filters-id",
+  "format": "9:16",
+  "hook": "Lebih terang, lebih hangat +40%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Terlalu gelap untuk ditonton?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "dark",
+        "label": "Terlalu gelap"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Lebih terang, lebih hangat",
+      "value": "+40%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Filter Video · gratis, online",
+      "at": 0.35,
+      "dur": 5.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina-dark.mp4",
+        "after": "assets/fixtures/out/video-filters.mp4",
+        "labels": [
+          "Asli",
+          "Dengan filter"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-id-run-916.mp4",
+      "from": 1.311,
+      "to": 9.601,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-id-run-916.mp4",
+      "from": 9.601,
+      "to": 14.844,
+      "step": 2,
+      "text": "Pilih filter",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-filters",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+40%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videonya",
+          0.0,
+          0.62
+        ],
+        [
+          "jadi",
+          0.62,
+          0.78
+        ],
+        [
+          "terlalu",
+          0.78,
+          1.14
+        ],
+        [
+          "gelap?",
+          1.14,
+          1.56
+        ],
+        [
+          "Lebih",
+          2.1,
+          2.78
+        ],
+        [
+          "terang,",
+          2.78,
+          3.2
+        ],
+        [
+          "lebih",
+          3.22,
+          3.52
+        ],
+        [
+          "hangat,",
+          3.52,
+          4.06
+        ],
+        [
+          "tampilan",
+          4.08,
+          4.6
+        ],
+        [
+          "apapun.",
+          4.6,
+          5.14
+        ],
+        [
+          "Gratis,",
+          5.28,
+          5.96
+        ],
+        [
+          "langsung",
+          5.96,
+          6.52
+        ],
+        [
+          "di",
+          6.52,
+          6.6
+        ],
+        [
+          "browser.",
+          6.6,
+          6.8
+        ],
+        [
+          "Masukkan",
+          7.5,
+          8.18
+        ],
+        [
+          "video,",
+          8.18,
+          8.42
+        ],
+        [
+          "tidak",
+          8.66,
+          9.04
+        ],
+        [
+          "keluar",
+          9.04,
+          9.32
+        ],
+        [
+          "dari",
+          9.32,
+          9.72
+        ],
+        [
+          "komputer",
+          9.72,
+          10.08
+        ],
+        [
+          "Anda.",
+          10.08,
+          10.32
+        ],
+        [
+          "Dengan",
+          10.96,
+          11.64
+        ],
+        [
+          "perhatian",
+          11.64,
+          12.04
+        ],
+        [
+          "jauh",
+          12.04,
+          12.34
+        ],
+        [
+          "langsung.",
+          12.34,
+          12.76
+        ],
+        [
+          "Gratis",
+          14.12,
+          14.8
+        ],
+        [
+          "dan",
+          14.8,
+          14.96
+        ],
+        [
+          "privat.",
+          14.96,
+          15.36
+        ],
+        [
+          "Jalan",
+          15.7,
+          16.18
+        ],
+        [
+          "di",
+          16.18,
+          16.3
+        ],
+        [
+          "komputer",
+          16.3,
+          16.62
+        ],
+        [
+          "Anda,",
+          16.62,
+          16.86
+        ],
+        [
+          "tidak",
+          17.02,
+          17.42
+        ],
+        [
+          "ada",
+          17.42,
+          17.64
+        ],
+        [
+          "yang",
+          17.64,
+          17.8
+        ],
+        [
+          "diunggah.",
+          17.8,
+          18.24
+        ]
+      ],
+      "from": 7.6,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-filters-id-voice.wav",
+      "text": "Videonya jadi terlalu gelap? Lebih terang, lebih hangat, tampilan apa pun. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Dengan pratinjau langsung. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-filters-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-filters-id-916.mp4",
+  "poster": "out/video-filters-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "0185155f5083cc741a3b2933b4440b10"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

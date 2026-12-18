@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-add-text-to-video-id-run-916.mp4",
+  "rights": "own",
+  "product": "add-text-to-video-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/add-text-to-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.309,
+      "run": 4.945,
+      "saved": 8.56,
+      "end": 10.162
+    },
+    "downloads": {
+      "assets/fixtures/out/add-text-to-video-id.bin": 7.956
+    }
+  },
+  "kind": "asset",
+  "id": "capture-add-text-to-video-id-run-916"
+}

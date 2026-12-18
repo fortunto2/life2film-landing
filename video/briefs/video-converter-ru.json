@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "MOV не открывается?",
+  "line": "MOV-файл, который нигде не открывается?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mov",
+   "size": "1.6 MB",
+   "label": "Не открывается"
+  }
+ },
+ "hook": {
+  "text": "Любое видео, любой формат",
+  "value": "MP4",
+  "unit": "",
+  "line": "Любое видео, любой формат. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip.mov",
+   "after": "assets/fixtures/out/video-converter.mp4",
+   "labels": [
+    "MOV · 1.6 МБ · не открывается",
+    "MP4 · 1.2 МБ · открывается везде"
+   ]
+  },
+  "tag": "Конвертер видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP4, WebM или MOV, как нужно.",
+   "text": "Выберите формат",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Convert Video: free, online, in your browser",
+  "description": "MP4, WebM and MOV in any direction, or pull the audio out as WAV.",
+  "tags": [
+   "convert video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

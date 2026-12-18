@@ -1,0 +1,439 @@
+{
+  "title": "Auto Subtitles: free, online, in your browser — tool demo 9:16",
+  "product": "auto-subtitles-id",
+  "format": "9:16",
+  "hook": "Subtitle dari ucapan SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Ngetik subtitle manual?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Mengetik tiap kata"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Subtitle dari ucapan",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Subtitle Otomatis · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "captions",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "text": [
+          "Hi, this is a quick video about our trip to Chicago.",
+          "We walked all day and the city was beautiful.",
+          "Tomorrow we take the train to San Francisco."
+        ],
+        "labels": [
+          "",
+          "Subtitle"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.373,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-id-run-916.mp4",
+      "from": 3.373,
+      "to": 96.431,
+      "step": 2,
+      "text": "Ia mendengarkan",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/auto-subtitles",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Masih",
+          0.0,
+          0.5
+        ],
+        [
+          "mengetik",
+          0.5,
+          0.92
+        ],
+        [
+          "subtitle",
+          0.92,
+          1.42
+        ],
+        [
+          "manual?",
+          1.42,
+          1.56
+        ],
+        [
+          "Subtitle",
+          2.52,
+          3.22
+        ],
+        [
+          "dari",
+          3.22,
+          3.4
+        ],
+        [
+          "ucapan,",
+          3.4,
+          3.92
+        ],
+        [
+          "gratis,",
+          4.08,
+          4.82
+        ],
+        [
+          "langsung",
+          4.82,
+          5.4
+        ],
+        [
+          "di",
+          5.4,
+          5.48
+        ],
+        [
+          "browser.",
+          5.48,
+          5.68
+        ],
+        [
+          "Masukkan",
+          6.38,
+          7.08
+        ],
+        [
+          "video,",
+          7.08,
+          7.32
+        ],
+        [
+          "tidak",
+          7.58,
+          7.94
+        ],
+        [
+          "keluar",
+          7.94,
+          8.24
+        ],
+        [
+          "dari",
+          8.24,
+          8.62
+        ],
+        [
+          "komputer",
+          8.62,
+          8.98
+        ],
+        [
+          "Anda.",
+          8.98,
+          9.2
+        ],
+        [
+          "Whisper",
+          9.92,
+          10.62
+        ],
+        [
+          "menulis",
+          10.62,
+          11.1
+        ],
+        [
+          "setiap",
+          11.1,
+          11.4
+        ],
+        [
+          "kata,",
+          11.4,
+          11.74
+        ],
+        [
+          "langsung",
+          11.9,
+          12.5
+        ],
+        [
+          "di",
+          12.5,
+          12.6
+        ],
+        [
+          "browser.",
+          12.6,
+          12.8
+        ],
+        [
+          "Gratis",
+          13.8,
+          14.5
+        ],
+        [
+          "dan",
+          14.5,
+          14.66
+        ],
+        [
+          "privat,",
+          14.66,
+          15.04
+        ],
+        [
+          "jalan",
+          15.4,
+          15.88
+        ],
+        [
+          "di",
+          15.88,
+          16.0
+        ],
+        [
+          "komputer",
+          16.0,
+          16.32
+        ],
+        [
+          "Anda,",
+          16.32,
+          16.56
+        ],
+        [
+          "tidak",
+          16.72,
+          17.12
+        ],
+        [
+          "ada",
+          17.12,
+          17.34
+        ],
+        [
+          "yang",
+          17.34,
+          17.5
+        ],
+        [
+          "diunggah.",
+          17.5,
+          17.94
+        ]
+      ],
+      "from": 6.5,
+      "to": 13.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/auto-subtitles-id-voice.wav",
+      "text": "Masih mengetik subtitle manual? Subtitle dari ucapan. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Whisper menulis setiap kata, langsung di browser. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "auto-subtitles-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/auto-subtitles-id-916.mp4",
+  "poster": "out/auto-subtitles-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "415d35993cdc151dc2afc2d74342baf1"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

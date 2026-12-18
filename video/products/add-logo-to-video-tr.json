@@ -1,0 +1,80 @@
+{
+ "name": "Add Logo to Video",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/tr/tools/add-logo-to-video/",
+ "draft": true,
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/tr/tools/add-logo-to-video/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/clip1-sound.mp4"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "files": "#logo",
+       "set": [
+        "assets/fixtures/logo.png"
+       ]
+      },
+      {
+       "slide": "#size",
+       "value": 0.34
+      },
+      {
+       "slide": "#opacity",
+       "value": 1
+      },
+      {
+       "wait": 600,
+       "mark": "run"
+      },
+      {
+       "download": "#run",
+       "save": "assets/fixtures/out/add-logo-to-video-tr.bin",
+       "timeout": 90000,
+       "optional": true
+      },
+      {
+       "settle": 90000,
+       "mark": "saved"
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

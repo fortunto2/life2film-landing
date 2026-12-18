@@ -1,0 +1,420 @@
+{
+  "title": "Video Volume Booster: free, online, in your browser — tool demo 9:16",
+  "product": "video-volume-booster-id",
+  "format": "9:16",
+  "hook": "Lebih keras, tanpa pecah +12 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Tak terdengar apa-apa?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "quiet",
+        "label": "Tidak terdengar"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Lebih keras, tanpa pecah",
+      "value": "+12",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Perbesar Volume Video · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/video-volume-booster-id-hear-before.wav",
+        "after": "assets/video-volume-booster-id-hear-after.wav",
+        "labels": [
+          "Terlalu pelan",
+          "Lebih keras"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-id-run-916.mp4",
+      "from": 1.306,
+      "to": 3.358,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-id-run-916.mp4",
+      "from": 3.358,
+      "to": 6.143,
+      "step": 2,
+      "text": "Keraskan",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-volume-booster",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+12",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videonya",
+          0.0,
+          0.52
+        ],
+        [
+          "terlalu",
+          0.52,
+          0.96
+        ],
+        [
+          "pelan",
+          0.96,
+          1.42
+        ],
+        [
+          "untuk",
+          1.42,
+          1.54
+        ],
+        [
+          "didengar?",
+          1.54,
+          2.0
+        ],
+        [
+          "Masukkan",
+          8.58,
+          9.28
+        ],
+        [
+          "video,",
+          9.28,
+          9.54
+        ],
+        [
+          "tidak",
+          9.78,
+          10.12
+        ],
+        [
+          "keluar",
+          10.12,
+          10.42
+        ],
+        [
+          "dari",
+          10.42,
+          10.82
+        ],
+        [
+          "komputer",
+          10.82,
+          11.18
+        ],
+        [
+          "Anda.",
+          11.18,
+          11.42
+        ],
+        [
+          "Lebih",
+          12.0,
+          12.7
+        ],
+        [
+          "keras",
+          12.7,
+          13.16
+        ],
+        [
+          "tanpa",
+          13.16,
+          13.54
+        ],
+        [
+          "pecah,",
+          13.54,
+          14.06
+        ],
+        [
+          "gambar",
+          14.06,
+          14.56
+        ],
+        [
+          "utuh.",
+          14.56,
+          14.92
+        ],
+        [
+          "Gratis",
+          15.7,
+          16.4
+        ],
+        [
+          "dan",
+          16.4,
+          16.56
+        ],
+        [
+          "privat,",
+          16.56,
+          16.96
+        ],
+        [
+          "jalan",
+          17.3,
+          17.8
+        ],
+        [
+          "di",
+          17.8,
+          17.9
+        ],
+        [
+          "komputer",
+          17.9,
+          18.22
+        ],
+        [
+          "Anda,",
+          18.22,
+          18.46
+        ],
+        [
+          "tidak",
+          18.62,
+          19.02
+        ],
+        [
+          "ada",
+          19.02,
+          19.24
+        ],
+        [
+          "yang",
+          19.24,
+          19.4
+        ],
+        [
+          "diunggah.",
+          19.4,
+          19.84
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 15.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-volume-booster-id-voice.wav",
+      "text": "Videonya terlalu pelan untuk didengar? Lebih keras, tanpa pecah. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Lebih keras tanpa pecah, gambar utuh. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.150000000000002,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/video-volume-booster-id-hear-before.wav",
+        "at": 3.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/video-volume-booster-id-hear-after.wav",
+        "at": 5.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.95,
+        8.35
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "video-volume-booster-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-volume-booster-id-916.mp4",
+  "poster": "out/video-volume-booster-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "70cc1c313a9ce72b62d707e6115d0614"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

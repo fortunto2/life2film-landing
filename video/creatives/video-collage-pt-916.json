@@ -1,0 +1,475 @@
+{
+  "title": "Video Collage Maker: free, online, in your browser — tool demo 9:16",
+  "product": "video-collage-pt",
+  "format": "9:16",
+  "hook": "Um quadro, quatro clipes 4 clipes",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Quatro clipes, um post?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "many",
+        "label": "4 clipes, 4 posts"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Um quadro, quatro clipes",
+      "value": "4",
+      "unit": "clipes",
+      "beat0": 0.0,
+      "tag": "Colagem de vídeos · grátis, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/video-collage.mp4",
+        "labels": [
+          "4 clipes",
+          "Um quadro · 0:03.8"
+        ]
+      },
+      "sub": "clipes",
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-pt-run-916.mp4",
+      "from": 1.312,
+      "to": 3.387,
+      "step": 1,
+      "text": "Solte seus clipes",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-pt-run-916.mp4",
+      "from": 3.387,
+      "to": 8.655,
+      "step": 2,
+      "text": "Escolha a grade",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-collage",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "4"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3999999999999995,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.299999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Quatro",
+          0.0,
+          0.46
+        ],
+        [
+          "clipes",
+          0.46,
+          0.86
+        ],
+        [
+          "que",
+          0.86,
+          0.96
+        ],
+        [
+          "você",
+          0.96,
+          1.12
+        ],
+        [
+          "quer",
+          1.12,
+          1.36
+        ],
+        [
+          "num",
+          1.36,
+          1.48
+        ],
+        [
+          "post",
+          1.48,
+          1.78
+        ],
+        [
+          "só?",
+          1.78,
+          2.0
+        ],
+        [
+          "Um",
+          2.73,
+          3.04
+        ],
+        [
+          "quadro,",
+          3.04,
+          3.6
+        ],
+        [
+          "quatro",
+          3.6,
+          3.94
+        ],
+        [
+          "clipes.",
+          3.94,
+          4.66
+        ],
+        [
+          "Grátis,",
+          4.88,
+          5.5
+        ],
+        [
+          "direto",
+          5.5,
+          6.16
+        ],
+        [
+          "no",
+          6.16,
+          6.24
+        ],
+        [
+          "navegador.",
+          6.24,
+          6.74
+        ],
+        [
+          "Solte",
+          7.3,
+          7.92
+        ],
+        [
+          "seus",
+          7.92,
+          7.98
+        ],
+        [
+          "clipes",
+          7.98,
+          8.4
+        ],
+        [
+          "aqui.",
+          8.4,
+          8.54
+        ],
+        [
+          "Eles",
+          8.76,
+          9.06
+        ],
+        [
+          "nunca",
+          9.06,
+          9.46
+        ],
+        [
+          "saem",
+          9.46,
+          9.88
+        ],
+        [
+          "do",
+          9.88,
+          9.98
+        ],
+        [
+          "seu",
+          9.98,
+          10.08
+        ],
+        [
+          "computador.",
+          10.08,
+          10.54
+        ],
+        [
+          "De",
+          11.19,
+          11.5
+        ],
+        [
+          "dois",
+          11.5,
+          11.82
+        ],
+        [
+          "a",
+          11.82,
+          11.96
+        ],
+        [
+          "quatro",
+          11.96,
+          12.2
+        ],
+        [
+          "vídeos,",
+          12.2,
+          12.64
+        ],
+        [
+          "tocando",
+          12.86,
+          13.34
+        ],
+        [
+          "juntos.",
+          13.34,
+          13.52
+        ],
+        [
+          "Grátis",
+          14.7,
+          15.32
+        ],
+        [
+          "e",
+          15.32,
+          15.4
+        ],
+        [
+          "privado.",
+          15.4,
+          15.98
+        ],
+        [
+          "Roda",
+          16.08,
+          16.56
+        ],
+        [
+          "no",
+          16.56,
+          16.6
+        ],
+        [
+          "seu",
+          16.6,
+          16.78
+        ],
+        [
+          "computador",
+          16.78,
+          17.3
+        ],
+        [
+          "e",
+          17.3,
+          17.52
+        ],
+        [
+          "nada",
+          17.52,
+          17.92
+        ],
+        [
+          "é",
+          17.92,
+          18.08
+        ],
+        [
+          "enviado.",
+          18.08,
+          18.52
+        ]
+      ],
+      "from": 7.3,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-collage-pt-voice.wav",
+      "text": "Quatro clipes que você quer num post só? Um quadro, quatro clipes. Grátis, direto no navegador. Solte seus clipes aqui. Eles nunca saem do seu computador. De dois a quatro vídeos, tocando juntos. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-collage-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-collage-pt-916.mp4",
+  "poster": "out/video-collage-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "67094c9e9ed88e342719151fc8f0147e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "title": "Video Splitter: free, online, in your browser — tool demo 9:16",
+  "product": "video-splitter-tr",
+  "format": "9:16",
+  "hook": "Sahne değişimlerinde böl 3 sahne bulundu",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Uzun video, çok Shorts?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "long",
+        "size": "0:23",
+        "label": "Tek uzun video"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sahne değişimlerinde böl",
+      "value": "3",
+      "unit": "sahne bulundu",
+      "beat0": 0.0,
+      "tag": "Video Bölme · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "sub": "sahne bulundu",
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-tr-run-916.mp4",
+      "from": 1.31,
+      "to": 3.37,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-tr-run-916.mp4",
+      "from": 3.37,
+      "to": 8.227,
+      "step": 2,
+      "text": "Videoyu bırak",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-splitter",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "glyph": {
+            "text": "3"
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Tek",
+          0.0,
+          0.26
+        ],
+        [
+          "uzun",
+          0.26,
+          0.54
+        ],
+        [
+          "video",
+          0.54,
+          0.76
+        ],
+        [
+          "var",
+          0.76,
+          0.94
+        ],
+        [
+          "ama",
+          0.94,
+          1.14
+        ],
+        [
+          "shorts",
+          1.14,
+          1.52
+        ],
+        [
+          "lazım",
+          1.52,
+          1.88
+        ],
+        [
+          "mı?",
+          1.88,
+          2.14
+        ],
+        [
+          "Sahne",
+          2.82,
+          3.42
+        ],
+        [
+          "değişimlerinde",
+          3.42,
+          4.02
+        ],
+        [
+          "böl.",
+          4.02,
+          4.24
+        ],
+        [
+          "Ücretsiz,",
+          4.92,
+          5.52
+        ],
+        [
+          "doğrudan",
+          5.52,
+          6.12
+        ],
+        [
+          "tarayıcında.",
+          6.12,
+          6.68
+        ],
+        [
+          "Videoyu",
+          7.42,
+          8.02
+        ],
+        [
+          "buraya",
+          8.02,
+          8.28
+        ],
+        [
+          "bırak.",
+          8.28,
+          8.54
+        ],
+        [
+          "Bilgisayarından",
+          8.88,
+          9.48
+        ],
+        [
+          "çıkmaz.",
+          9.48,
+          9.98
+        ],
+        [
+          "Sahnenin",
+          10.9,
+          11.5
+        ],
+        [
+          "değiştiği",
+          11.5,
+          12.02
+        ],
+        [
+          "yerden",
+          12.02,
+          12.38
+        ],
+        [
+          "böler.",
+          12.38,
+          12.72
+        ],
+        [
+          "Ücretsiz",
+          13.88,
+          14.48
+        ],
+        [
+          "ve",
+          14.48,
+          14.64
+        ],
+        [
+          "özel.",
+          14.64,
+          15.1
+        ],
+        [
+          "Bilgisayarında",
+          15.48,
+          16.08
+        ],
+        [
+          "çalışır,",
+          16.08,
+          16.6
+        ],
+        [
+          "hiçbir",
+          16.76,
+          17.08
+        ],
+        [
+          "şey",
+          17.08,
+          17.3
+        ],
+        [
+          "yüklenmez.",
+          17.3,
+          17.82
+        ]
+      ],
+      "from": 7.4,
+      "to": 13.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-splitter-tr-voice.wav",
+      "text": "Tek uzun video var ama Shorts lazım mı? Sahne değişimlerinde böl. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Sahnenin değiştiği yerden böler. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-splitter-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-splitter-tr-916.mp4",
+  "poster": "out/video-splitter-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ba639f1ef742029e3f35f407700fc1f9"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

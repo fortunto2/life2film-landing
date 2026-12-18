@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/remove-background-noise/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Ventilador em toda take?",
+  "line": "Um ventilador zumbindo em todas as takes?",
+  "icon": "clock",
+  "scene": {
+   "kind": "noise",
+   "label": "Zumbido"
+  }
+ },
+ "hook": {
+  "text": "A fala, sem o zumbido",
+  "value": "−20",
+  "unit": "dB",
+  "line": "A fala, sem o zumbido. Grátis, direto no navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "labels": [
+    "Com zumbido",
+    "Limpo"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "each": 2.8,
+   "from": 2.0
+  },
+  "tag": "Remover ruído de fundo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Zumbido, vento e ruído da sala, sumiram.",
+   "text": "Limpe",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Background Noise: free, online, in your browser",
+  "description": "Clean fan hum, wind and room noise out of speech, in a video or a recording.",
+  "tags": [
+   "remove background noise",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

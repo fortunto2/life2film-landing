@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-blur-background-video-ar-run-916.mp4",
+  "rights": "own",
+  "product": "blur-background-video-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/blur-background-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.335,
+      "run": 3.415,
+      "saved": 7.213,
+      "end": 8.817
+    },
+    "downloads": {
+      "assets/fixtures/out/blur-background-video-ar.bin": 6.609
+    }
+  },
+  "kind": "asset",
+  "id": "capture-blur-background-video-ar-run-916"
+}

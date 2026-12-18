@@ -1,0 +1,416 @@
+{
+  "title": "Crop Video: free, online, in your browser — tool demo 9:16",
+  "product": "crop-video-ar",
+  "format": "9:16",
+  "hook": "مقصوص للخلاصة 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "فيديو أفقي لـ Reels؟",
+      "dur": 3.1,
+      "scene": {
+        "kind": "letterbox",
+        "label": "صغير في الخلاصة"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "مقصوص للخلاصة",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "قص الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/crop-video.mp4",
+        "labels": [
+          "عريض",
+          "مقصوص"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-ar-run-916.mp4",
+      "from": 1.309,
+      "to": 3.378,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-ar-run-916.mp4",
+      "from": 3.378,
+      "to": 8.378,
+      "step": 2,
+      "text": "اختر الإطار",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/crop-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوك",
+          0.0,
+          0.52
+        ],
+        [
+          "الأفقي",
+          0.52,
+          0.96
+        ],
+        [
+          "يبدو",
+          0.96,
+          1.44
+        ],
+        [
+          "صغير",
+          1.44,
+          1.8
+        ],
+        [
+          "عن",
+          1.8,
+          1.88
+        ],
+        [
+          "فيريلز؟",
+          1.88,
+          2.52
+        ],
+        [
+          "مقصوص",
+          3.24,
+          3.74
+        ],
+        [
+          "للخلاصة،",
+          3.74,
+          4.42
+        ],
+        [
+          "مجاناً",
+          4.42,
+          5.22
+        ],
+        [
+          "مباشرة",
+          5.22,
+          5.96
+        ],
+        [
+          "في",
+          5.96,
+          6.18
+        ],
+        [
+          "متصفحك.",
+          6.18,
+          6.9
+        ],
+        [
+          "أفلت",
+          7.48,
+          7.92
+        ],
+        [
+          "فيديو",
+          7.92,
+          8.24
+        ],
+        [
+          "هنا،",
+          8.24,
+          8.58
+        ],
+        [
+          "لا",
+          8.58,
+          8.92
+        ],
+        [
+          "يغادر",
+          8.92,
+          9.5
+        ],
+        [
+          "جهازك",
+          9.5,
+          9.94
+        ],
+        [
+          "أبداً.",
+          9.94,
+          10.4
+        ],
+        [
+          "اسحب",
+          11.02,
+          11.46
+        ],
+        [
+          "الإطار",
+          11.46,
+          11.92
+        ],
+        [
+          "إلى",
+          11.92,
+          12.08
+        ],
+        [
+          "ما",
+          12.08,
+          12.26
+        ],
+        [
+          "يهم.",
+          12.26,
+          12.62
+        ],
+        [
+          "مجاني",
+          13.6,
+          14.48
+        ],
+        [
+          "وخاص،",
+          14.48,
+          15.06
+        ],
+        [
+          "يعمل",
+          15.06,
+          15.54
+        ],
+        [
+          "على",
+          15.54,
+          15.62
+        ],
+        [
+          "جهازك،",
+          15.62,
+          16.32
+        ],
+        [
+          "ولا",
+          16.32,
+          16.76
+        ],
+        [
+          "شيء",
+          16.76,
+          17.06
+        ],
+        [
+          "يرفع.",
+          17.06,
+          17.34
+        ]
+      ],
+      "from": 7.4,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/crop-video-ar-voice.wav",
+      "text": "فيديوك الأفقي يبدو صغيرًا في Reels؟ مقصوص للخلاصة. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. اسحب الإطار إلى ما يهم. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "crop-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/crop-video-ar-916.mp4",
+  "poster": "out/crop-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ba7366b49859e1b66835a7c1b898da4a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

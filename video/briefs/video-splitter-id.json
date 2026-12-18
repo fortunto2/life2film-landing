@@ -1,0 +1,84 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-splitter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Video panjang, banyak Shorts?",
+  "line": "Satu video panjang, tapi Anda butuh Shorts?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "0:23",
+   "label": "Satu video panjang"
+  }
+ },
+ "hook": {
+  "text": "Dibagi di pergantian adegan",
+  "value": "3",
+  "unit": "adegan ditemukan",
+  "line": "Dibagi di pergantian adegan. Gratis, langsung di browser.",
+  "tag": "Bagi Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Ia membagi di tempat adegan berganti.",
+   "text": "Masukkan videonya",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Splitter: free, online, in your browser",
+  "description": "Cut a long video into Reels or Shorts that start on a shot change instead of every 30 seconds, ranked by picture quality.",
+  "tags": [
+   "video splitter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

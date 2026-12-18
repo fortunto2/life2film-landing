@@ -1,0 +1,453 @@
+{
+  "title": "Normalize Audio: free, online, in your browser — tool demo 9:16",
+  "product": "normalize-audio",
+  "format": "9:16",
+  "hook": "One even loudness −14 LUFS",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Too quiet, then too loud?",
+      "dur": 4.3,
+      "scene": {
+        "kind": "uneven"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "One even loudness",
+      "value": "−14",
+      "unit": "LUFS",
+      "beat0": 0.0,
+      "tag": "Normalize Audio · free, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/normalize-audio-hear-before.wav",
+        "after": "assets/normalize-audio-hear-after.wav",
+        "labels": [
+          "Too quiet · -30 LUFS",
+          "-16 LUFS"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-run-916.mp4",
+      "from": 1.307,
+      "to": 3.35,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-run-916.mp4",
+      "from": 3.35,
+      "to": 6.975,
+      "step": 2,
+      "text": "Level it",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/normalize-audio",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−14",
+            "sub": "LUFS"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.28
+        ],
+        [
+          "recording",
+          0.28,
+          0.66
+        ],
+        [
+          "is",
+          0.66,
+          0.86
+        ],
+        [
+          "too",
+          0.86,
+          1.04
+        ],
+        [
+          "quiet",
+          1.04,
+          1.52
+        ],
+        [
+          "in",
+          1.52,
+          1.68
+        ],
+        [
+          "one",
+          1.68,
+          1.86
+        ],
+        [
+          "place,",
+          1.86,
+          2.22
+        ],
+        [
+          "too",
+          2.26,
+          2.74
+        ],
+        [
+          "loud",
+          2.74,
+          3.16
+        ],
+        [
+          "in",
+          3.16,
+          3.3
+        ],
+        [
+          "another?",
+          3.3,
+          3.5
+        ],
+        [
+          "Drop",
+          10.28,
+          10.82
+        ],
+        [
+          "a",
+          10.82,
+          10.98
+        ],
+        [
+          "song",
+          10.98,
+          11.18
+        ],
+        [
+          "in.",
+          11.18,
+          11.42
+        ],
+        [
+          "It",
+          11.54,
+          11.8
+        ],
+        [
+          "never",
+          11.8,
+          12.14
+        ],
+        [
+          "leaves",
+          12.14,
+          12.42
+        ],
+        [
+          "your",
+          12.42,
+          12.6
+        ],
+        [
+          "computer.",
+          12.6,
+          12.96
+        ],
+        [
+          "To",
+          13.38,
+          13.92
+        ],
+        [
+          "the",
+          13.92,
+          14.02
+        ],
+        [
+          "loudness",
+          14.02,
+          14.52
+        ],
+        [
+          "the",
+          14.52,
+          14.7
+        ],
+        [
+          "platforms",
+          14.7,
+          15.04
+        ],
+        [
+          "use.",
+          15.04,
+          15.46
+        ],
+        [
+          "Free",
+          16.42,
+          16.96
+        ],
+        [
+          "and",
+          16.96,
+          17.16
+        ],
+        [
+          "private.",
+          17.16,
+          17.58
+        ],
+        [
+          "It",
+          17.8,
+          18.1
+        ],
+        [
+          "runs",
+          18.1,
+          18.28
+        ],
+        [
+          "on",
+          18.28,
+          18.44
+        ],
+        [
+          "your",
+          18.44,
+          18.54
+        ],
+        [
+          "computer",
+          18.54,
+          18.94
+        ],
+        [
+          "and",
+          18.94,
+          19.28
+        ],
+        [
+          "nothing",
+          19.28,
+          19.62
+        ],
+        [
+          "is",
+          19.62,
+          19.82
+        ],
+        [
+          "uploaded.",
+          19.82,
+          20.08
+        ]
+      ],
+      "from": 10.4,
+      "to": 16.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/normalize-audio-voice.wav",
+      "text": "Your recording is too quiet in one place, too loud in another? One even loudness. Free, right in your browser. Drop a song in. It never leaves your computer. To the loudness the platforms use. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.05,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/normalize-audio-hear-before.wav",
+        "at": 4.8,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/normalize-audio-hear-after.wav",
+        "at": 7.549999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        4.6499999999999995,
+        10.05
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "normalize-audio-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/normalize-audio-916.mp4",
+  "poster": "out/normalize-audio-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d25e2237474a2e7c408b9b2349acbfe8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 14.1,
+      "centroid_shift": 0.197,
+      "why": "heard: 14.1 dB apart, centroid 19.7%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -25.5,
+          "bands": [
+            -33.7,
+            -58.6,
+            -63.4
+          ],
+          "centroid": 1008.130035714286,
+          "seconds": 2.389333
+        },
+        "after": {
+          "db": -11.4,
+          "bands": [
+            -19.6,
+            -44.5,
+            -49.3
+          ],
+          "centroid": 809.4307785714283,
+          "seconds": 2.378667
+        }
+      }
+    }
+  }
+}

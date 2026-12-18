@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/add-text-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Без звука никто не смотрит?",
+  "line": "Большинство смотрит видео без звука.",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Без звука"
+  }
+ },
+ "hook": {
+  "text": "Подпись, читаемая везде",
+  "value": "Aa",
+  "unit": "",
+  "line": "Подпись, которую видно везде. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/add-text-to-video.mp4",
+   "labels": [
+    "До",
+    "После"
+   ]
+  },
+  "tag": "Добавить текст на видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Введите текст, выберите верх или низ, и он читается.",
+   "text": "Напишите подпись",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Text to Video: free, online, in your browser",
+  "description": "Put a caption on a video, top or bottom, readable on any background.",
+  "tags": [
+   "add text to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

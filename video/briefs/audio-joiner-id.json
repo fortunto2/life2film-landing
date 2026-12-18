@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/audio-joiner/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Tiga rekaman, satu file?",
+  "line": "Tiga rekaman yang seharusnya jadi satu file?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "3 rekaman"
+  }
+ },
+ "hook": {
+  "text": "Digabung sesuai urutan Anda",
+  "value": "1",
+  "unit": "file",
+  "line": "Digabung sesuai urutan Anda. Gratis, langsung di browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.6 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "each": 3.0,
+   "from": 0.0
+  },
+  "tag": "Gabung Audio · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan lagu",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Atur urutan, tambah crossfade, simpan satu file.",
+   "text": "Gabungkan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Joiner: free, online, in your browser",
+  "description": "Join songs or recordings into one MP3 or WAV, in your order, with a crossfade if you want one.",
+  "tags": [
+   "audio joiner",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

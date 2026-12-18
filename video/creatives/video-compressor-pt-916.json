@@ -1,0 +1,485 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor-pt",
+  "format": "9:16",
+  "hook": "Menor, e você vê o custo −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Pesado demais?",
+      "dur": 2.5,
+      "scene": {
+        "kind": "too-big",
+        "label": "Arquivo enorme"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Menor, e você vê o custo",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Comprimir vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-pt-run-916.mp4",
+      "from": 1.316,
+      "to": 3.41,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-pt-run-916.mp4",
+      "from": 3.41,
+      "to": 96.487,
+      "step": 2,
+      "text": "Comprima",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-compressor",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Seu",
+          0.0,
+          0.36
+        ],
+        [
+          "vídeo",
+          0.36,
+          0.52
+        ],
+        [
+          "é",
+          0.52,
+          0.76
+        ],
+        [
+          "grande",
+          0.76,
+          1.02
+        ],
+        [
+          "demais",
+          1.02,
+          1.26
+        ],
+        [
+          "para",
+          1.26,
+          1.56
+        ],
+        [
+          "enviar?",
+          1.56,
+          1.88
+        ],
+        [
+          "Menor",
+          2.62,
+          3.14
+        ],
+        [
+          "e",
+          3.14,
+          3.28
+        ],
+        [
+          "você",
+          3.28,
+          3.54
+        ],
+        [
+          "vê",
+          3.54,
+          3.7
+        ],
+        [
+          "o",
+          3.7,
+          3.74
+        ],
+        [
+          "custo.",
+          3.74,
+          4.2
+        ],
+        [
+          "Grátis,",
+          4.62,
+          5.14
+        ],
+        [
+          "direto",
+          5.14,
+          5.78
+        ],
+        [
+          "no",
+          5.78,
+          5.86
+        ],
+        [
+          "navegador.",
+          5.86,
+          6.34
+        ],
+        [
+          "Solte",
+          7.06,
+          7.58
+        ],
+        [
+          "o",
+          7.58,
+          7.6
+        ],
+        [
+          "vídeo",
+          7.6,
+          7.8
+        ],
+        [
+          "aqui.",
+          7.8,
+          7.96
+        ],
+        [
+          "Ele",
+          8.16,
+          8.64
+        ],
+        [
+          "nunca",
+          8.64,
+          9.1
+        ],
+        [
+          "sai",
+          9.1,
+          9.46
+        ],
+        [
+          "do",
+          9.46,
+          9.64
+        ],
+        [
+          "seu",
+          9.64,
+          9.76
+        ],
+        [
+          "computador.",
+          9.76,
+          10.26
+        ],
+        [
+          "Sem",
+          10.8,
+          11.32
+        ],
+        [
+          "limite",
+          11.32,
+          11.66
+        ],
+        [
+          "de",
+          11.66,
+          11.9
+        ],
+        [
+          "tamanho,",
+          11.9,
+          12.14
+        ],
+        [
+          "porque",
+          12.38,
+          12.72
+        ],
+        [
+          "não",
+          12.72,
+          13.16
+        ],
+        [
+          "há",
+          13.16,
+          13.34
+        ],
+        [
+          "servidor.",
+          13.34,
+          13.74
+        ],
+        [
+          "Grátis",
+          14.82,
+          15.34
+        ],
+        [
+          "e",
+          15.34,
+          15.4
+        ],
+        [
+          "privado.",
+          15.4,
+          15.98
+        ],
+        [
+          "Roda",
+          16.04,
+          16.56
+        ],
+        [
+          "no",
+          16.56,
+          16.6
+        ],
+        [
+          "seu",
+          16.6,
+          16.76
+        ],
+        [
+          "computador",
+          16.76,
+          17.28
+        ],
+        [
+          "e",
+          17.28,
+          17.52
+        ],
+        [
+          "nada",
+          17.52,
+          17.92
+        ],
+        [
+          "é",
+          17.92,
+          18.08
+        ],
+        [
+          "enviado.",
+          18.08,
+          18.52
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-pt-voice.wav",
+      "text": "Seu vídeo é grande demais para enviar? Menor, e você vê o custo. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Sem limite de tamanho, porque não há servidor. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-pt-916.mp4",
+  "poster": "out/video-compressor-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f03d2b0df2eaece2a5da977e8a6c86b5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

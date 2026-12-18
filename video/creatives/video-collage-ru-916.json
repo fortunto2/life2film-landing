@@ -1,0 +1,460 @@
+{
+  "title": "Video Collage Maker: free, online, in your browser — tool demo 9:16",
+  "product": "video-collage-ru",
+  "format": "9:16",
+  "hook": "Один кадр, четыре клипа 4 клипов",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Четыре клипа, один пост?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "many",
+        "label": "4 клипа, 4 поста"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Один кадр, четыре клипа",
+      "value": "4",
+      "unit": "клипов",
+      "beat0": 0.0,
+      "tag": "Коллаж из видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/video-collage.mp4",
+        "labels": [
+          "4 клипа",
+          "Один кадр · 0:03.8"
+        ]
+      },
+      "sub": "клипов",
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-ru-run-916.mp4",
+      "from": 1.311,
+      "to": 3.387,
+      "step": 1,
+      "text": "Добавьте клипы",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-ru-run-916.mp4",
+      "from": 3.387,
+      "to": 9.477,
+      "step": 2,
+      "text": "Выберите сетку",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-collage",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "4"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.300000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.500000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Четыре",
+          0.0,
+          0.56
+        ],
+        [
+          "клипа",
+          0.56,
+          0.92
+        ],
+        [
+          "нужно",
+          0.92,
+          1.04
+        ],
+        [
+          "собрать",
+          1.04,
+          1.56
+        ],
+        [
+          "в",
+          1.56,
+          1.64
+        ],
+        [
+          "один",
+          1.64,
+          1.78
+        ],
+        [
+          "пост?",
+          1.78,
+          2.1
+        ],
+        [
+          "Один",
+          2.7,
+          3.34
+        ],
+        [
+          "кадр,",
+          3.34,
+          3.78
+        ],
+        [
+          "четыре",
+          3.82,
+          4.32
+        ],
+        [
+          "клипа.",
+          4.32,
+          4.7
+        ],
+        [
+          "Бесплатно,",
+          4.98,
+          5.62
+        ],
+        [
+          "прямо",
+          5.62,
+          5.94
+        ],
+        [
+          "в",
+          5.94,
+          6.16
+        ],
+        [
+          "браузере.",
+          6.16,
+          6.56
+        ],
+        [
+          "Бросьте",
+          7.3,
+          7.94
+        ],
+        [
+          "клипы",
+          7.94,
+          8.32
+        ],
+        [
+          "сюда.",
+          8.32,
+          8.52
+        ],
+        [
+          "Они",
+          8.64,
+          9.12
+        ],
+        [
+          "не",
+          9.12,
+          9.26
+        ],
+        [
+          "покинут",
+          9.26,
+          9.74
+        ],
+        [
+          "ваш",
+          9.74,
+          9.9
+        ],
+        [
+          "компьютер.",
+          9.9,
+          10.52
+        ],
+        [
+          "От",
+          11.02,
+          11.34
+        ],
+        [
+          "двух",
+          11.34,
+          11.62
+        ],
+        [
+          "до",
+          11.62,
+          11.84
+        ],
+        [
+          "четырех",
+          11.84,
+          12.3
+        ],
+        [
+          "видео.",
+          12.3,
+          12.56
+        ],
+        [
+          "Играют",
+          12.76,
+          13.26
+        ],
+        [
+          "вместе.",
+          13.26,
+          13.46
+        ],
+        [
+          "Бесплатно",
+          14.68,
+          15.32
+        ],
+        [
+          "и",
+          15.32,
+          15.42
+        ],
+        [
+          "приватно.",
+          15.42,
+          16.04
+        ],
+        [
+          "Все",
+          16.1,
+          16.54
+        ],
+        [
+          "работает",
+          16.54,
+          16.96
+        ],
+        [
+          "на",
+          16.96,
+          17.18
+        ],
+        [
+          "вашем",
+          17.18,
+          17.48
+        ],
+        [
+          "компьютере.",
+          17.48,
+          18.0
+        ],
+        [
+          "Ничего",
+          18.04,
+          18.54
+        ],
+        [
+          "не",
+          18.54,
+          18.78
+        ],
+        [
+          "загружается.",
+          18.78,
+          19.32
+        ]
+      ],
+      "from": 7.200000000000001,
+      "to": 14.500000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-collage-ru-voice.wav",
+      "text": "Четыре клипа нужно собрать в один пост? Один кадр, четыре клипа. Бесплатно, прямо в браузере. Бросьте клипы сюда. Они не покинут ваш компьютер. От двух до четырёх видео, играют вместе. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.150000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.050000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-collage-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-collage-ru-916.mp4",
+  "poster": "out/video-collage-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "8b02dc3e020f1bef156d7899d068136f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

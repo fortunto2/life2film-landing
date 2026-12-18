@@ -1,0 +1,470 @@
+{
+  "title": "Add Subtitles to Video: free, online, in your browser — tool demo 9:16",
+  "product": "burn-subtitles-pt",
+  "format": "9:16",
+  "hook": "Legenda no vídeo SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "A legenda some no upload?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "muted",
+        "label": "Legenda sumiu"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Legenda no vídeo",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Colocar legenda no vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/burn-subtitles.mp4",
+        "labels": [
+          "Antes",
+          "Depois"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-pt-run-916.mp4",
+      "from": 1.313,
+      "to": 3.828,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-pt-run-916.mp4",
+      "from": 3.828,
+      "to": 9.798,
+      "step": 2,
+      "text": "Grave no vídeo",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/burn-subtitles",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.8999999999999995,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.799999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.799999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Sua",
+          0.0,
+          0.44
+        ],
+        [
+          "legenda",
+          0.44,
+          0.8
+        ],
+        [
+          "some",
+          0.8,
+          1.08
+        ],
+        [
+          "quando",
+          1.08,
+          1.4
+        ],
+        [
+          "você",
+          1.4,
+          1.62
+        ],
+        [
+          "faz",
+          1.62,
+          1.8
+        ],
+        [
+          "upload?",
+          1.8,
+          2.0
+        ],
+        [
+          "Legenda",
+          3.02,
+          3.5
+        ],
+        [
+          "no",
+          3.5,
+          3.58
+        ],
+        [
+          "vídeo.",
+          3.58,
+          3.78
+        ],
+        [
+          "Grátis,",
+          4.46,
+          4.94
+        ],
+        [
+          "direto",
+          4.94,
+          5.58
+        ],
+        [
+          "no",
+          5.58,
+          5.66
+        ],
+        [
+          "navegador.",
+          5.66,
+          6.16
+        ],
+        [
+          "Solte",
+          6.9,
+          7.38
+        ],
+        [
+          "o",
+          7.38,
+          7.4
+        ],
+        [
+          "vídeo",
+          7.4,
+          7.62
+        ],
+        [
+          "aqui.",
+          7.62,
+          7.78
+        ],
+        [
+          "Ele",
+          7.96,
+          8.44
+        ],
+        [
+          "nunca",
+          8.44,
+          8.88
+        ],
+        [
+          "sai",
+          8.88,
+          9.26
+        ],
+        [
+          "do",
+          9.26,
+          9.44
+        ],
+        [
+          "seu",
+          9.44,
+          9.54
+        ],
+        [
+          "computador.",
+          9.54,
+          10.08
+        ],
+        [
+          "Solte",
+          10.86,
+          11.34
+        ],
+        [
+          "o",
+          11.34,
+          11.36
+        ],
+        [
+          "vídeo",
+          11.36,
+          11.7
+        ],
+        [
+          "e",
+          11.7,
+          11.94
+        ],
+        [
+          "o",
+          11.94,
+          12.04
+        ],
+        [
+          "arquivo",
+          12.04,
+          12.5
+        ],
+        [
+          "de",
+          12.5,
+          12.58
+        ],
+        [
+          "legenda.",
+          12.58,
+          13.04
+        ],
+        [
+          "Grátis",
+          14.16,
+          14.64
+        ],
+        [
+          "e",
+          14.64,
+          14.7
+        ],
+        [
+          "privado.",
+          14.7,
+          15.28
+        ],
+        [
+          "Roda",
+          15.38,
+          15.86
+        ],
+        [
+          "no",
+          15.86,
+          15.9
+        ],
+        [
+          "seu",
+          15.9,
+          16.08
+        ],
+        [
+          "computador",
+          16.08,
+          16.6
+        ],
+        [
+          "e",
+          16.6,
+          16.82
+        ],
+        [
+          "nada",
+          16.82,
+          17.24
+        ],
+        [
+          "é",
+          17.24,
+          17.38
+        ],
+        [
+          "enviado.",
+          17.38,
+          17.82
+        ]
+      ],
+      "from": 6.8,
+      "to": 13.799999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/burn-subtitles-pt-voice.wav",
+      "text": "Sua legenda some quando você faz upload? Legenda no vídeo. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Solte o vídeo e o arquivo de legenda. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "burn-subtitles-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/burn-subtitles-pt-916.mp4",
+  "poster": "out/burn-subtitles-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "126ced648306faa95f836f091edf5ad8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

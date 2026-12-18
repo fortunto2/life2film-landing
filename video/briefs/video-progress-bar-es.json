@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-progress-bar/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Se van muy pronto?",
+  "line": "¿La gente se va de tu video muy pronto?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Deslizado"
+  }
+ },
+ "hook": {
+  "text": "Una barra que retiene",
+  "value": "100%",
+  "unit": "",
+  "line": "Una barra que los mantiene viendo. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/video-progress-bar.mp4",
+   "labels": [
+    "",
+    "Barra de progreso"
+   ]
+  },
+  "tag": "Barra de progreso para video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Se llena mientras el video avanza.",
+   "text": "Añade la barra",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Progress Bar to Video: free, online, in your browser",
+  "description": "A thin bar along the edge that fills as the video plays.",
+  "tags": [
+   "add progress bar to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

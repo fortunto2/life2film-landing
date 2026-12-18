@@ -1,0 +1,395 @@
+{
+  "title": "Video Volume Booster: free, online, in your browser — tool demo 9:16",
+  "product": "video-volume-booster-tr",
+  "format": "9:16",
+  "hook": "Yüksek, çıtırtısız +12 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Hiç duyulmuyor mu?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "quiet",
+        "label": "Duyulmuyor"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Yüksek, çıtırtısız",
+      "value": "+12",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Video sesini yükselt · ücretsiz, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/video-volume-booster-tr-hear-before.wav",
+        "after": "assets/video-volume-booster-tr-hear-after.wav",
+        "labels": [
+          "Çok kısık",
+          "Daha yüksek"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-tr-run-916.mp4",
+      "from": 1.312,
+      "to": 3.395,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-tr-run-916.mp4",
+      "from": 3.395,
+      "to": 6.175,
+      "step": 2,
+      "text": "Yükselt",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-volume-booster",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+12",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videonun",
+          0.0,
+          0.58
+        ],
+        [
+          "sesi",
+          0.58,
+          0.76
+        ],
+        [
+          "duyulmayacak",
+          0.76,
+          1.52
+        ],
+        [
+          "kadar",
+          1.52,
+          1.74
+        ],
+        [
+          "mı",
+          1.74,
+          1.9
+        ],
+        [
+          "kısık?",
+          1.9,
+          2.22
+        ],
+        [
+          "Videoyu",
+          8.86,
+          9.52
+        ],
+        [
+          "buraya",
+          9.52,
+          9.78
+        ],
+        [
+          "bırak.",
+          9.78,
+          10.04
+        ],
+        [
+          "Bilgisayarından",
+          10.32,
+          10.98
+        ],
+        [
+          "çıkmaz.",
+          10.98,
+          11.48
+        ],
+        [
+          "Çıtırtısız,",
+          12.5,
+          13.16
+        ],
+        [
+          "daha",
+          13.16,
+          13.5
+        ],
+        [
+          "yüksek,",
+          13.5,
+          14.16
+        ],
+        [
+          "görüntüye",
+          14.26,
+          14.76
+        ],
+        [
+          "dokunulmaz.",
+          14.76,
+          15.42
+        ],
+        [
+          "Ücretsiz",
+          16.4,
+          17.06
+        ],
+        [
+          "ve",
+          17.06,
+          17.28
+        ],
+        [
+          "özel.",
+          17.28,
+          17.68
+        ],
+        [
+          "Bilgisayarında",
+          18.04,
+          18.7
+        ],
+        [
+          "çalışır,",
+          18.7,
+          19.24
+        ],
+        [
+          "hiçbir",
+          19.36,
+          19.68
+        ],
+        [
+          "şey",
+          19.68,
+          19.92
+        ],
+        [
+          "yüklenmez.",
+          19.92,
+          20.42
+        ]
+      ],
+      "from": 8.9,
+      "to": 16.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-volume-booster-tr-voice.wav",
+      "text": "Videonun sesi duyulmayacak kadar mı kısık? Yüksek, çıtırtısız. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Çıtırtısız daha yüksek, görüntüye dokunulmaz. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.75,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/video-volume-booster-tr-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/video-volume-booster-tr-hear-after.wav",
+        "at": 6.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        8.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "video-volume-booster-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-volume-booster-tr-916.mp4",
+  "poster": "out/video-volume-booster-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ee7cbf64d9ed7b0681c373ae81ecf979"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

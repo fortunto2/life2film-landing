@@ -1,0 +1,438 @@
+{
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser — tool demo 9:16",
+  "product": "sped-up-slowed-reverb",
+  "format": "9:16",
+  "hook": "Sped up, or slowed and reverb 1.25×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Want the sped up version?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Hours in an editor"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sped up, or slowed and reverb",
+      "value": "1.25×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sped Up & Slowed + Reverb · free, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/sped-up-slowed-reverb-hear-before.wav",
+        "after": "assets/sped-up-slowed-reverb-hear-after.wav",
+        "labels": [
+          "Original",
+          "Sped up · 1.25×"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-run-916.mp4",
+      "from": 1.31,
+      "to": 3.349,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-run-916.mp4",
+      "from": 3.349,
+      "to": 6.84,
+      "step": 2,
+      "text": "Pick the speed",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/sped-up-slowed-reverb",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1.25×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Want",
+          0.0,
+          0.26
+        ],
+        [
+          "the",
+          0.26,
+          0.4
+        ],
+        [
+          "sped",
+          0.4,
+          0.72
+        ],
+        [
+          "up",
+          0.72,
+          0.82
+        ],
+        [
+          "version",
+          0.82,
+          1.08
+        ],
+        [
+          "of",
+          1.08,
+          1.3
+        ],
+        [
+          "your",
+          1.3,
+          1.38
+        ],
+        [
+          "song?",
+          1.38,
+          1.66
+        ],
+        [
+          "Drop",
+          8.4,
+          8.92
+        ],
+        [
+          "a",
+          8.92,
+          9.06
+        ],
+        [
+          "song",
+          9.06,
+          9.26
+        ],
+        [
+          "in.",
+          9.26,
+          9.52
+        ],
+        [
+          "It",
+          9.64,
+          9.9
+        ],
+        [
+          "never",
+          9.9,
+          10.24
+        ],
+        [
+          "leaves",
+          10.24,
+          10.52
+        ],
+        [
+          "your",
+          10.52,
+          10.7
+        ],
+        [
+          "computer.",
+          10.7,
+          11.0
+        ],
+        [
+          "Sped",
+          11.76,
+          12.28
+        ],
+        [
+          "up",
+          12.28,
+          12.48
+        ],
+        [
+          "or",
+          12.48,
+          12.96
+        ],
+        [
+          "slowed",
+          12.96,
+          13.42
+        ],
+        [
+          "with",
+          13.42,
+          13.66
+        ],
+        [
+          "reverb?",
+          13.66,
+          14.0
+        ],
+        [
+          "Free",
+          14.64,
+          15.16
+        ],
+        [
+          "and",
+          15.16,
+          15.46
+        ],
+        [
+          "private.",
+          15.46,
+          15.88
+        ],
+        [
+          "It",
+          16.1,
+          16.38
+        ],
+        [
+          "runs",
+          16.38,
+          16.58
+        ],
+        [
+          "on",
+          16.58,
+          16.74
+        ],
+        [
+          "your",
+          16.74,
+          16.84
+        ],
+        [
+          "computer",
+          16.84,
+          17.24
+        ],
+        [
+          "and",
+          17.24,
+          17.58
+        ],
+        [
+          "nothing",
+          17.58,
+          17.92
+        ],
+        [
+          "is",
+          17.92,
+          18.12
+        ],
+        [
+          "uploaded.",
+          18.12,
+          18.38
+        ]
+      ],
+      "from": 8.5,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/sped-up-slowed-reverb-voice.wav",
+      "text": "Want the sped up version of your song? Sped up, or slowed and reverb. Free, right in your browser. Drop a song in. It never leaves your computer. Sped up, or slowed with reverb. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.35,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-hear-before.wav",
+        "at": 2.9,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-hear-after.wav",
+        "at": 5.6499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.75,
+        8.149999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "sped-up-slowed-reverb-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/sped-up-slowed-reverb-916.mp4",
+  "poster": "out/sped-up-slowed-reverb-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f33ed73df5686ac94973fa8cf9884bfa"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 2.4,
+      "centroid_shift": 0.136,
+      "why": "heard: 2.4 dB apart, centroid 13.6%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -11.7,
+          "bands": [
+            -19.9,
+            -44.8,
+            -49.5
+          ],
+          "centroid": 971.3118124999995,
+          "seconds": 2.389333
+        },
+        "after": {
+          "db": -12.0,
+          "bands": [
+            -18.8,
+            -42.9,
+            -51.9
+          ],
+          "centroid": 839.6058601769909,
+          "seconds": 2.4
+        },
+        "labels": [
+          "Original",
+          "Sped up · 1.25×"
+        ]
+      }
+    }
+  }
+}

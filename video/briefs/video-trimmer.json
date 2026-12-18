@@ -1,0 +1,69 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-trimmer/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Too long?",
+  "line": "Your video is too long?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "6:30",
+   "label": "Too long"
+  }
+ },
+ "hook": {
+  "text": "Just the part you want",
+  "value": "0:15",
+  "unit": "",
+  "line": "Just the part you want. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/video-trimmer.mp4",
+   "labels": [
+    "0:13.1",
+    "0:03.2 · −9.9 s"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Preview it, save it, sound in sync.",
+   "text": "Drag the handles",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Trim Video: free, online, in your browser",
+  "description": "Drag the handles to the part you want, preview it, save it. Audio stays in sync.",
+  "tags": [
+   "trim video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

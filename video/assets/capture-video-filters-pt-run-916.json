@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-filters-pt-run-916.mp4",
+  "rights": "own",
+  "product": "video-filters-pt",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/pt/tools/video-filters/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.313,
+      "run": 9.594,
+      "saved": 13.228,
+      "end": 14.831
+    },
+    "downloads": {
+      "assets/fixtures/out/video-filters-pt.bin": 12.623
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-filters-pt-run-916"
+}

@@ -1,0 +1,457 @@
+{
+  "title": "Audio Converter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-converter-id",
+  "format": "9:16",
+  "hook": "Audio apa pun, format apa pun MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Format audio salah lagi?",
+      "dur": 3.8,
+      "scene": {
+        "kind": "format",
+        "file": "song.m4a",
+        "size": "7.8 MB",
+        "label": "Aplikasi minta MP3"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Audio apa pun, format apa pun",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Konverter Audio · gratis, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-converter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.377,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-id-run-916.mp4",
+      "from": 3.377,
+      "to": 6.751,
+      "step": 2,
+      "text": "Pilih format",
+      "dur": 4.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/audio-converter",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.999999999999998,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.299999999999997,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Aplikasinya",
+          0.0,
+          0.62
+        ],
+        [
+          "minta",
+          0.62,
+          1.04
+        ],
+        [
+          "MP3,",
+          1.04,
+          1.66
+        ],
+        [
+          "Anda",
+          1.98,
+          2.28
+        ],
+        [
+          "punya",
+          2.28,
+          2.52
+        ],
+        [
+          "M4A?",
+          2.52,
+          3.12
+        ],
+        [
+          "Audio",
+          3.78,
+          4.14
+        ],
+        [
+          "apapun,",
+          4.14,
+          4.8
+        ],
+        [
+          "format",
+          4.82,
+          5.34
+        ],
+        [
+          "apapun.",
+          5.34,
+          5.98
+        ],
+        [
+          "Gratis,",
+          6.0,
+          6.7
+        ],
+        [
+          "langsung",
+          6.7,
+          7.26
+        ],
+        [
+          "di",
+          7.26,
+          7.34
+        ],
+        [
+          "browser.",
+          7.34,
+          7.52
+        ],
+        [
+          "Masukkan",
+          8.22,
+          8.94
+        ],
+        [
+          "lagu,",
+          8.94,
+          9.4
+        ],
+        [
+          "tidak",
+          9.4,
+          9.76
+        ],
+        [
+          "keluar",
+          9.76,
+          10.06
+        ],
+        [
+          "dari",
+          10.06,
+          10.44
+        ],
+        [
+          "komputer",
+          10.44,
+          10.92
+        ],
+        [
+          "Anda.",
+          10.92,
+          11.16
+        ],
+        [
+          "Pilih",
+          11.7,
+          12.42
+        ],
+        [
+          "MP3,",
+          12.42,
+          13.0
+        ],
+        [
+          "WAV",
+          13.22,
+          13.72
+        ],
+        [
+          "atau",
+          13.72,
+          14.08
+        ],
+        [
+          "OGG",
+          14.08,
+          14.68
+        ],
+        [
+          "dan",
+          14.68,
+          14.96
+        ],
+        [
+          "bitrate",
+          14.96,
+          15.46
+        ],
+        [
+          "-nya.",
+          15.46,
+          15.62
+        ],
+        [
+          "Gratis",
+          16.38,
+          17.1
+        ],
+        [
+          "dan",
+          17.1,
+          17.28
+        ],
+        [
+          "privat.",
+          17.28,
+          17.64
+        ],
+        [
+          "Jalan",
+          18.0,
+          18.46
+        ],
+        [
+          "di",
+          18.46,
+          18.6
+        ],
+        [
+          "komputer",
+          18.6,
+          18.92
+        ],
+        [
+          "Anda,",
+          18.92,
+          19.14
+        ],
+        [
+          "tidak",
+          19.32,
+          19.72
+        ],
+        [
+          "ada",
+          19.72,
+          19.94
+        ],
+        [
+          "yang",
+          19.94,
+          20.1
+        ],
+        [
+          "diunggah.",
+          20.1,
+          20.52
+        ]
+      ],
+      "from": 8.299999999999999,
+      "to": 16.299999999999997
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-converter-id-voice.wav",
+      "text": "Aplikasinya minta MP3, Anda punya M4A? Audio apa pun, format apa pun. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Pilih MP3, WAV atau OGG dan bitrate-nya. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.649999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.949999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.849999999999998,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-converter-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-converter-id-916.mp4",
+  "poster": "out/audio-converter-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e71d87d363e985f4f84bcab11e57bff7"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

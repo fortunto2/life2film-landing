@@ -1,0 +1,440 @@
+{
+  "title": "Add Subtitles to Video: free, online, in your browser — tool demo 9:16",
+  "product": "burn-subtitles-ru",
+  "format": "9:16",
+  "hook": "Субтитры вшиты в видео SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Субтитры пропали?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "muted",
+        "label": "Субтитры пропали"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Субтитры вшиты в видео",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Вшить субтитры в видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/burn-subtitles.mp4",
+        "labels": [
+          "До",
+          "После"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-ru-run-916.mp4",
+      "from": 1.312,
+      "to": 3.775,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-ru-run-916.mp4",
+      "from": 3.775,
+      "to": 9.944,
+      "step": 2,
+      "text": "Вшейте их",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/burn-subtitles",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Субтитры",
+          0.0,
+          0.7
+        ],
+        [
+          "пропадают",
+          0.7,
+          1.24
+        ],
+        [
+          "после",
+          1.24,
+          1.46
+        ],
+        [
+          "загрузки?",
+          1.46,
+          2.1
+        ],
+        [
+          "Субтитры",
+          2.9,
+          3.5
+        ],
+        [
+          "вшиты",
+          3.5,
+          3.82
+        ],
+        [
+          "прямо",
+          3.82,
+          4.08
+        ],
+        [
+          "в",
+          4.08,
+          4.32
+        ],
+        [
+          "видео.",
+          4.32,
+          4.6
+        ],
+        [
+          "Бесплатно,",
+          5.06,
+          5.66
+        ],
+        [
+          "прямо",
+          5.66,
+          5.96
+        ],
+        [
+          "в",
+          5.96,
+          6.14
+        ],
+        [
+          "браузере.",
+          6.14,
+          6.54
+        ],
+        [
+          "Бросьте",
+          7.28,
+          7.88
+        ],
+        [
+          "видео",
+          7.88,
+          8.18
+        ],
+        [
+          "сюда.",
+          8.18,
+          8.46
+        ],
+        [
+          "Оно",
+          8.7,
+          9.12
+        ],
+        [
+          "не",
+          9.12,
+          9.2
+        ],
+        [
+          "покинет",
+          9.2,
+          9.72
+        ],
+        [
+          "ваш",
+          9.72,
+          9.86
+        ],
+        [
+          "компьютер.",
+          9.86,
+          10.42
+        ],
+        [
+          "Бросьте",
+          11.02,
+          11.62
+        ],
+        [
+          "видео",
+          11.62,
+          11.92
+        ],
+        [
+          "и",
+          11.92,
+          12.26
+        ],
+        [
+          "файл",
+          12.26,
+          12.66
+        ],
+        [
+          "субтитров.",
+          12.66,
+          13.3
+        ],
+        [
+          "Бесплатно",
+          14.22,
+          14.82
+        ],
+        [
+          "и",
+          14.82,
+          14.92
+        ],
+        [
+          "приватно.",
+          14.92,
+          15.54
+        ],
+        [
+          "Все",
+          15.6,
+          16.04
+        ],
+        [
+          "работает",
+          16.04,
+          16.46
+        ],
+        [
+          "на",
+          16.46,
+          16.68
+        ],
+        [
+          "вашем",
+          16.68,
+          16.98
+        ],
+        [
+          "компьютере.",
+          16.98,
+          17.5
+        ],
+        [
+          "Ничего",
+          17.56,
+          18.04
+        ],
+        [
+          "не",
+          18.04,
+          18.28
+        ],
+        [
+          "загружается.",
+          18.28,
+          18.82
+        ]
+      ],
+      "from": 7.2,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/burn-subtitles-ru-voice.wav",
+      "text": "Субтитры пропадают после загрузки? Субтитры вшиты прямо в видео. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Бросьте видео и файл субтитров. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "burn-subtitles-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/burn-subtitles-ru-916.mp4",
+  "poster": "out/burn-subtitles-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "fdc5f162afc3ea13d98e014d1983fb90"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

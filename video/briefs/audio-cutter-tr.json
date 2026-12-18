@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/audio-cutter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Şarkıdan on saniye mi lazım?",
+  "line": "O şarkıdan sadece on saniye mi lazım?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "3:42",
+   "label": "On saniye lazım"
+  }
+ },
+ "hook": {
+  "text": "Sadece lazım olan kısım",
+  "value": "0:10",
+  "unit": "",
+  "line": "Sadece lazım olan kısım. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-cutter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 704 KB"
+   ]
+  },
+  "tag": "Ses kes · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Şarkıyı bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Başlangıcı ve süreyi seç, yumuşak bir kararmayla.",
+   "text": "Parçayı kes",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Cutter: free, online, in your browser",
+  "description": "Cut a piece out of a song for a ringtone, a reel or an edit, with a soft fade.",
+  "tags": [
+   "audio cutter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

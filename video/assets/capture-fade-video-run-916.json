@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-fade-video-run-916.mp4",
+  "rights": "own",
+  "product": "fade-video",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/fade-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.306,
+      "run": 3.34,
+      "saved": 6.799,
+      "end": 8.401
+    },
+    "downloads": {
+      "assets/fixtures/out/fade-video.bin": 6.196
+    }
+  },
+  "kind": "asset",
+  "id": "capture-fade-video-run-916"
+}

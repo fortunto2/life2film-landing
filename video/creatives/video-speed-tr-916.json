@@ -1,0 +1,396 @@
+{
+  "title": "Video Speed: free, online, in your browser — tool demo 9:16",
+  "product": "video-speed-tr",
+  "format": "9:16",
+  "hook": "Hızlı ya da yavaş 2×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Çok mu yavaş?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "12:05",
+        "label": "Sürünüyor"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Hızlı ya da yavaş",
+      "value": "2×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video hızı · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/shots.mp4",
+        "after": "assets/fixtures/out/video-speed.mp4",
+        "labels": [
+          "Orijinal",
+          "4× hızlı"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-tr-run-916.mp4",
+      "from": 1.311,
+      "to": 4.294,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-tr-run-916.mp4",
+      "from": 4.294,
+      "to": 10.251,
+      "step": 2,
+      "text": "Hızı seç",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-speed",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.200000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videon",
+          0.0,
+          0.5
+        ],
+        [
+          "sürünüyor",
+          0.5,
+          0.94
+        ],
+        [
+          "mu?",
+          0.94,
+          1.1
+        ],
+        [
+          "Hızlı",
+          2.22,
+          2.94
+        ],
+        [
+          "ya",
+          2.94,
+          3.08
+        ],
+        [
+          "da",
+          3.08,
+          3.2
+        ],
+        [
+          "yavaş,",
+          3.2,
+          3.56
+        ],
+        [
+          "ücretsiz,",
+          3.78,
+          4.68
+        ],
+        [
+          "doğrudan",
+          4.68,
+          5.44
+        ],
+        [
+          "tarayıcında.",
+          5.44,
+          5.98
+        ],
+        [
+          "Videoyu",
+          6.62,
+          7.34
+        ],
+        [
+          "buraya",
+          7.34,
+          7.58
+        ],
+        [
+          "bırak,",
+          7.58,
+          7.84
+        ],
+        [
+          "bilgisayarından",
+          8.06,
+          8.78
+        ],
+        [
+          "çıkmaz.",
+          8.78,
+          9.28
+        ],
+        [
+          "Dörtte",
+          9.88,
+          10.6
+        ],
+        [
+          "birinden",
+          10.6,
+          10.96
+        ],
+        [
+          "sekiz",
+          10.96,
+          11.7
+        ],
+        [
+          "katına",
+          11.7,
+          12.0
+        ],
+        [
+          "kadar.",
+          12.0,
+          12.2
+        ],
+        [
+          "Ücretsiz",
+          13.38,
+          14.1
+        ],
+        [
+          "ve",
+          14.1,
+          14.24
+        ],
+        [
+          "özel,",
+          14.24,
+          14.68
+        ],
+        [
+          "bilgisayarında",
+          14.86,
+          15.7
+        ],
+        [
+          "çalışır,",
+          15.7,
+          16.24
+        ],
+        [
+          "hiçbir",
+          16.34,
+          16.66
+        ],
+        [
+          "şey",
+          16.66,
+          16.92
+        ],
+        [
+          "yüklenmez.",
+          16.92,
+          17.44
+        ]
+      ],
+      "from": 6.700000000000001,
+      "to": 13.200000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-speed-tr-voice.wav",
+      "text": "Videon sürünüyor mu? Hızlı ya da yavaş. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Dörtte birinden sekiz katına kadar. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.750000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-speed-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-speed-tr-916.mp4",
+  "poster": "out/video-speed-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "25b87bb0197de748033f6e37c7937745"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

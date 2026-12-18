@@ -1,0 +1,466 @@
+{
+  "title": "Remove Part of a Video: free, online, in your browser — tool demo 9:16",
+  "product": "cut-part-of-video",
+  "format": "9:16",
+  "hook": "Gone, the rest joins up CUT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "One bad moment ruins it?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "long",
+        "size": "4:20",
+        "label": "One bad moment"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Gone, the rest joins up",
+      "value": "CUT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Remove Part of a Video · free, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/cut-part-of-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:08.3 · −4.8 s"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-run-916.mp4",
+      "from": 1.308,
+      "to": 4.528,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-run-916.mp4",
+      "from": 4.528,
+      "to": 10.112,
+      "step": 2,
+      "text": "Cut it out",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/cut-part-of-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "CUT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "One",
+          0.0,
+          0.38
+        ],
+        [
+          "bad",
+          0.38,
+          0.66
+        ],
+        [
+          "moment",
+          0.66,
+          1.06
+        ],
+        [
+          "in",
+          1.06,
+          1.3
+        ],
+        [
+          "the",
+          1.3,
+          1.36
+        ],
+        [
+          "middle",
+          1.36,
+          1.62
+        ],
+        [
+          "ruins",
+          1.62,
+          1.94
+        ],
+        [
+          "the",
+          1.94,
+          2.1
+        ],
+        [
+          "video?",
+          2.1,
+          2.32
+        ],
+        [
+          "Gone,",
+          2.98,
+          3.5
+        ],
+        [
+          "the",
+          3.66,
+          3.86
+        ],
+        [
+          "rest",
+          3.86,
+          4.02
+        ],
+        [
+          "joins",
+          4.02,
+          4.28
+        ],
+        [
+          "up.",
+          4.28,
+          4.58
+        ],
+        [
+          "Free,",
+          4.74,
+          5.2
+        ],
+        [
+          "right",
+          5.36,
+          5.78
+        ],
+        [
+          "in",
+          5.78,
+          5.92
+        ],
+        [
+          "your",
+          5.92,
+          6.02
+        ],
+        [
+          "browser.",
+          6.02,
+          6.36
+        ],
+        [
+          "Drop",
+          6.94,
+          7.46
+        ],
+        [
+          "a",
+          7.46,
+          7.56
+        ],
+        [
+          "video",
+          7.56,
+          7.82
+        ],
+        [
+          "in.",
+          7.82,
+          8.1
+        ],
+        [
+          "It",
+          8.22,
+          8.52
+        ],
+        [
+          "never",
+          8.52,
+          8.88
+        ],
+        [
+          "leaves",
+          8.88,
+          9.18
+        ],
+        [
+          "your",
+          9.18,
+          9.36
+        ],
+        [
+          "computer.",
+          9.36,
+          9.64
+        ],
+        [
+          "Mark",
+          10.36,
+          10.88
+        ],
+        [
+          "the",
+          10.88,
+          11.04
+        ],
+        [
+          "part,",
+          11.04,
+          11.2
+        ],
+        [
+          "and",
+          11.36,
+          11.6
+        ],
+        [
+          "the",
+          11.6,
+          11.66
+        ],
+        [
+          "rest",
+          11.66,
+          11.84
+        ],
+        [
+          "joins",
+          11.84,
+          12.1
+        ],
+        [
+          "up.",
+          12.1,
+          12.4
+        ],
+        [
+          "Free",
+          13.22,
+          13.74
+        ],
+        [
+          "and",
+          13.74,
+          13.96
+        ],
+        [
+          "private.",
+          13.96,
+          14.3
+        ],
+        [
+          "It",
+          14.56,
+          14.88
+        ],
+        [
+          "runs",
+          14.88,
+          15.08
+        ],
+        [
+          "on",
+          15.08,
+          15.24
+        ],
+        [
+          "your",
+          15.24,
+          15.34
+        ],
+        [
+          "computer,",
+          15.34,
+          15.74
+        ],
+        [
+          "and",
+          15.84,
+          16.1
+        ],
+        [
+          "nothing",
+          16.1,
+          16.44
+        ],
+        [
+          "is",
+          16.44,
+          16.62
+        ],
+        [
+          "uploaded.",
+          16.62,
+          16.88
+        ]
+      ],
+      "from": 7.0,
+      "to": 13.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/cut-part-of-video-voice.wav",
+      "text": "One bad moment in the middle ruins the video? Gone, the rest joins up. Free, right in your browser. Drop a video in. It never leaves your computer. Mark the part, and the rest joins up. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.85,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "cut-part-of-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/cut-part-of-video-916.mp4",
+  "poster": "out/cut-part-of-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "4e62736a0d690728e2308e51b7cb0651"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.997284,
+      "changed": 0.0,
+      "why": "pictures differ (ssim 0.997, 0.0% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.997284,
+        "changed": 0.0,
+        "labels": [
+          "0:13.1",
+          "0:08.3 · −4.8 s"
+        ]
+      }
+    }
+  }
+}

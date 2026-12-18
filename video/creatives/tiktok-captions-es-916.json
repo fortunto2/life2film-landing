@@ -1,0 +1,500 @@
+{
+  "title": "TikTok-style Captions: free, online, in your browser — tool demo 9:16",
+  "product": "tiktok-captions-es",
+  "format": "9:16",
+  "hook": "Palabras en negrita, al hablar Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Subtítulos como los grandes?",
+      "dur": 3.9,
+      "scene": {
+        "kind": "muted",
+        "label": "Sin sonido"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Palabras en negrita, al hablar",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Subtítulos estilo TikTok · gratis, online",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/tiktok-captions.mp4",
+        "labels": [
+          "Antes",
+          "Después"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-es-run-916.mp4",
+      "from": 1.324,
+      "to": 3.371,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-es-run-916.mp4",
+      "from": 3.371,
+      "to": 43.613,
+      "step": 2,
+      "text": "Escucha",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/tiktok-captions",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.299999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Quieres",
+          0.0,
+          0.42
+        ],
+        [
+          "los",
+          0.42,
+          0.5
+        ],
+        [
+          "subtítulos",
+          0.5,
+          1.04
+        ],
+        [
+          "grandes",
+          1.04,
+          1.42
+        ],
+        [
+          "y",
+          1.42,
+          1.76
+        ],
+        [
+          "en",
+          1.76,
+          1.88
+        ],
+        [
+          "negrita",
+          1.88,
+          2.32
+        ],
+        [
+          "de",
+          2.32,
+          2.42
+        ],
+        [
+          "los",
+          2.42,
+          2.52
+        ],
+        [
+          "creadores?",
+          2.52,
+          3.0
+        ],
+        [
+          "Palabras",
+          3.94,
+          4.54
+        ],
+        [
+          "en",
+          4.54,
+          4.66
+        ],
+        [
+          "negrita,",
+          4.66,
+          5.2
+        ],
+        [
+          "al",
+          5.24,
+          5.62
+        ],
+        [
+          "hablar,",
+          5.62,
+          5.8
+        ],
+        [
+          "gratis",
+          6.16,
+          7.0
+        ],
+        [
+          "en",
+          7.0,
+          7.18
+        ],
+        [
+          "tu",
+          7.18,
+          7.28
+        ],
+        [
+          "navegador.",
+          7.28,
+          7.86
+        ],
+        [
+          "Suelta",
+          8.44,
+          9.04
+        ],
+        [
+          "un",
+          9.04,
+          9.16
+        ],
+        [
+          "video,",
+          9.16,
+          9.38
+        ],
+        [
+          "nunca",
+          9.7,
+          10.26
+        ],
+        [
+          "sale",
+          10.26,
+          10.56
+        ],
+        [
+          "de",
+          10.56,
+          10.72
+        ],
+        [
+          "tu",
+          10.72,
+          10.8
+        ],
+        [
+          "equipo.",
+          10.8,
+          11.08
+        ],
+        [
+          "Pocas",
+          11.76,
+          12.36
+        ],
+        [
+          "palabras",
+          12.36,
+          12.72
+        ],
+        [
+          "a",
+          12.72,
+          12.96
+        ],
+        [
+          "la",
+          12.96,
+          13.0
+        ],
+        [
+          "vez,",
+          13.0,
+          13.4
+        ],
+        [
+          "justo",
+          13.44,
+          13.98
+        ],
+        [
+          "en",
+          13.98,
+          14.16
+        ],
+        [
+          "el",
+          14.16,
+          14.2
+        ],
+        [
+          "centro.",
+          14.2,
+          14.52
+        ],
+        [
+          "Gratis",
+          15.46,
+          16.06
+        ],
+        [
+          "y",
+          16.06,
+          16.14
+        ],
+        [
+          "privado,",
+          16.14,
+          16.68
+        ],
+        [
+          "se",
+          16.8,
+          17.08
+        ],
+        [
+          "ejecuta",
+          17.08,
+          17.64
+        ],
+        [
+          "en",
+          17.64,
+          17.68
+        ],
+        [
+          "tu",
+          17.68,
+          17.76
+        ],
+        [
+          "equipo",
+          17.76,
+          18.06
+        ],
+        [
+          "y",
+          18.06,
+          18.36
+        ],
+        [
+          "no",
+          18.36,
+          18.58
+        ],
+        [
+          "se",
+          18.58,
+          18.74
+        ],
+        [
+          "sube",
+          18.74,
+          19.04
+        ],
+        [
+          "nada.",
+          19.04,
+          19.16
+        ]
+      ],
+      "from": 8.5,
+      "to": 15.299999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/tiktok-captions-es-voice.wav",
+      "text": "¿Quieres los subtítulos grandes y en negrita de los creadores? Palabras en negrita, al hablar. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Pocas palabras a la vez, justo en el centro. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.85,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "tiktok-captions-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/tiktok-captions-es-916.mp4",
+  "poster": "out/tiktok-captions-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "598d8196fd8d3b8c7e4971ac5f4ed3db"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

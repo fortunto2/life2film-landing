@@ -1,0 +1,60 @@
+{
+ "name": "Video Splitter",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/ar/tools/video-splitter/",
+ "draft": true,
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/ar/tools/video-splitter/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/shots.mp4"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "wait": 600,
+       "mark": "run"
+      },
+      {
+       "settle": 90000,
+       "mark": "saved"
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,490 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor-es",
+  "format": "9:16",
+  "hook": "Más pequeño, y ves lo que cuesta −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Muy grande para enviar?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "too-big",
+        "label": "Archivo enorme"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Más pequeño, y ves lo que cuesta",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Comprimir video · gratis, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-es-run-916.mp4",
+      "from": 1.306,
+      "to": 3.347,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-es-run-916.mp4",
+      "from": 3.347,
+      "to": 96.395,
+      "step": 2,
+      "text": "Comprímelo",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/video-compressor",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.22
+        ],
+        [
+          "video",
+          0.22,
+          0.44
+        ],
+        [
+          "es",
+          0.44,
+          0.7
+        ],
+        [
+          "muy",
+          0.7,
+          0.98
+        ],
+        [
+          "grande",
+          0.98,
+          1.28
+        ],
+        [
+          "para",
+          1.28,
+          1.5
+        ],
+        [
+          "enviarlo?",
+          1.5,
+          1.96
+        ],
+        [
+          "¿Más",
+          2.48,
+          3.0
+        ],
+        [
+          "pequeño",
+          3.0,
+          3.3
+        ],
+        [
+          "y",
+          3.3,
+          3.76
+        ],
+        [
+          "ves",
+          3.76,
+          4.0
+        ],
+        [
+          "lo",
+          4.0,
+          4.16
+        ],
+        [
+          "que",
+          4.16,
+          4.28
+        ],
+        [
+          "cuesta?",
+          4.28,
+          4.6
+        ],
+        [
+          "Gratis,",
+          5.2,
+          5.72
+        ],
+        [
+          "en",
+          5.72,
+          5.94
+        ],
+        [
+          "tu",
+          5.94,
+          6.08
+        ],
+        [
+          "navegador.",
+          6.08,
+          6.56
+        ],
+        [
+          "Suelta",
+          7.22,
+          7.74
+        ],
+        [
+          "un",
+          7.74,
+          7.86
+        ],
+        [
+          "video.",
+          7.86,
+          8.08
+        ],
+        [
+          "Nunca",
+          8.54,
+          9.06
+        ],
+        [
+          "sale",
+          9.06,
+          9.26
+        ],
+        [
+          "de",
+          9.26,
+          9.42
+        ],
+        [
+          "tu",
+          9.42,
+          9.5
+        ],
+        [
+          "equipo.",
+          9.5,
+          9.76
+        ],
+        [
+          "Sin",
+          10.42,
+          10.94
+        ],
+        [
+          "límite",
+          10.94,
+          11.44
+        ],
+        [
+          "de",
+          11.44,
+          11.52
+        ],
+        [
+          "tamaño,",
+          11.52,
+          12.0
+        ],
+        [
+          "porque",
+          12.0,
+          12.4
+        ],
+        [
+          "no",
+          12.4,
+          12.6
+        ],
+        [
+          "hay",
+          12.6,
+          12.78
+        ],
+        [
+          "servidor.",
+          12.78,
+          13.2
+        ],
+        [
+          "Gratis",
+          14.24,
+          14.76
+        ],
+        [
+          "y",
+          14.76,
+          14.84
+        ],
+        [
+          "privado.",
+          14.84,
+          15.38
+        ],
+        [
+          "Se",
+          15.4,
+          15.8
+        ],
+        [
+          "ejecuta",
+          15.8,
+          16.34
+        ],
+        [
+          "en",
+          16.34,
+          16.36
+        ],
+        [
+          "tu",
+          16.36,
+          16.46
+        ],
+        [
+          "equipo",
+          16.46,
+          16.76
+        ],
+        [
+          "y",
+          16.76,
+          17.06
+        ],
+        [
+          "no",
+          17.06,
+          17.28
+        ],
+        [
+          "se",
+          17.28,
+          17.44
+        ],
+        [
+          "sube",
+          17.44,
+          17.74
+        ],
+        [
+          "nada.",
+          17.74,
+          17.86
+        ]
+      ],
+      "from": 7.2,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-es-voice.wav",
+      "text": "¿Tu video es muy grande para enviarlo? Más pequeño, y ves lo que cuesta. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Sin límite de tamaño, porque no hay servidor. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-es-916.mp4",
+  "poster": "out/video-compressor-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "dbaacb26eb701d2f54c2394791d0580b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "title": "Song Key Finder: free, online, in your browser — tool demo 9:16",
+  "product": "key-finder-es",
+  "format": "9:16",
+  "hook": "Tono y código Camelot 8A",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿En qué tono está?",
+      "dur": 3.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "A oído, adivinando"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tono y código Camelot",
+      "value": "8A",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Tonalidad de canciones · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/key-finder-es.png",
+        "labels": [
+          "",
+          "El tono, encontrado"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-es-run-916.mp4",
+      "from": 1.307,
+      "to": 3.469,
+      "step": 1,
+      "text": "Suelta un audio",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-es-run-916.mp4",
+      "from": 3.469,
+      "to": 5.676,
+      "step": 2,
+      "text": "Descubre el tono",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/key-finder",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "8A",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.200000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Mezclas",
+          0.0,
+          0.6
+        ],
+        [
+          "dos",
+          0.6,
+          0.72
+        ],
+        [
+          "canciones,",
+          0.72,
+          1.3
+        ],
+        [
+          "pero",
+          1.4,
+          1.84
+        ],
+        [
+          "en",
+          1.84,
+          2.18
+        ],
+        [
+          "qué",
+          2.18,
+          2.36
+        ],
+        [
+          "tono",
+          2.36,
+          2.7
+        ],
+        [
+          "están?",
+          2.7,
+          2.88
+        ],
+        [
+          "Tono",
+          3.5,
+          3.98
+        ],
+        [
+          "y",
+          3.98,
+          4.2
+        ],
+        [
+          "código",
+          4.2,
+          4.52
+        ],
+        [
+          "Camelot,",
+          4.52,
+          5.36
+        ],
+        [
+          "gratis",
+          5.44,
+          6.16
+        ],
+        [
+          "en",
+          6.16,
+          6.36
+        ],
+        [
+          "tu",
+          6.36,
+          6.5
+        ],
+        [
+          "navegador.",
+          6.5,
+          7.08
+        ],
+        [
+          "Suelta",
+          7.92,
+          8.4
+        ],
+        [
+          "un",
+          8.4,
+          8.46
+        ],
+        [
+          "audio.",
+          8.46,
+          8.76
+        ],
+        [
+          "Nunca",
+          9.18,
+          9.66
+        ],
+        [
+          "sale",
+          9.66,
+          9.88
+        ],
+        [
+          "de",
+          9.88,
+          10.02
+        ],
+        [
+          "tu",
+          10.02,
+          10.1
+        ],
+        [
+          "equipo.",
+          10.1,
+          10.36
+        ],
+        [
+          "Escucha",
+          11.16,
+          11.64
+        ],
+        [
+          "el",
+          11.64,
+          11.78
+        ],
+        [
+          "tono",
+          11.78,
+          12.18
+        ],
+        [
+          "y",
+          12.18,
+          12.32
+        ],
+        [
+          "te",
+          12.32,
+          12.52
+        ],
+        [
+          "da",
+          12.52,
+          12.68
+        ],
+        [
+          "el",
+          12.68,
+          12.78
+        ],
+        [
+          "código",
+          12.78,
+          13.0
+        ],
+        [
+          "Camelot.",
+          13.0,
+          13.72
+        ],
+        [
+          "Gratis",
+          14.58,
+          15.06
+        ],
+        [
+          "y",
+          15.06,
+          15.14
+        ],
+        [
+          "privado.",
+          15.14,
+          15.68
+        ],
+        [
+          "Se",
+          15.7,
+          16.1
+        ],
+        [
+          "ejecuta",
+          16.1,
+          16.64
+        ],
+        [
+          "en",
+          16.64,
+          16.68
+        ],
+        [
+          "tu",
+          16.68,
+          16.76
+        ],
+        [
+          "equipo",
+          16.76,
+          17.06
+        ],
+        [
+          "y",
+          17.06,
+          17.36
+        ],
+        [
+          "no",
+          17.36,
+          17.58
+        ],
+        [
+          "se",
+          17.58,
+          17.74
+        ],
+        [
+          "sube",
+          17.74,
+          18.04
+        ],
+        [
+          "nada.",
+          18.04,
+          18.16
+        ]
+      ],
+      "from": 7.700000000000001,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/key-finder-es-voice.wav",
+      "text": "¿Mezclas dos canciones, pero en qué tono están? Tono y código Camelot. Gratis, en tu navegador. Suelta un audio. Nunca sale de tu equipo. Escucha el tono y te da el código Camelot. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "key-finder-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/key-finder-es-916.mp4",
+  "poster": "out/key-finder-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "feb8847e5b7dbae25c33d9ac101f345f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

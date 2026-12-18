@@ -1,0 +1,460 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video-id",
+  "format": "9:16",
+  "hook": "Teks yang terbaca di mana saja Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Tak ada yang pakai suara?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "muted",
+        "label": "Tanpa suara"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Teks yang terbaca di mana saja",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Tambah Teks ke Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "Sebelum",
+          "Sesudah"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-id-run-916.mp4",
+      "from": 1.309,
+      "to": 4.945,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-id-run-916.mp4",
+      "from": 4.945,
+      "to": 10.162,
+      "step": 2,
+      "text": "Ketik teks",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/add-text-to-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Kebanyakan",
+          0.0,
+          0.54
+        ],
+        [
+          "orang",
+          0.54,
+          0.84
+        ],
+        [
+          "menonton",
+          0.84,
+          1.44
+        ],
+        [
+          "tanpa",
+          1.44,
+          1.84
+        ],
+        [
+          "suara.",
+          1.84,
+          2.28
+        ],
+        [
+          "Teks",
+          3.0,
+          3.32
+        ],
+        [
+          "yang",
+          3.32,
+          3.48
+        ],
+        [
+          "terbaca",
+          3.48,
+          3.94
+        ],
+        [
+          "di",
+          3.94,
+          4.14
+        ],
+        [
+          "mana",
+          4.14,
+          4.34
+        ],
+        [
+          "saja,",
+          4.34,
+          4.62
+        ],
+        [
+          "gratis,",
+          4.9,
+          5.62
+        ],
+        [
+          "langsung",
+          5.62,
+          6.16
+        ],
+        [
+          "di",
+          6.16,
+          6.24
+        ],
+        [
+          "browser.",
+          6.24,
+          6.44
+        ],
+        [
+          "Masukkan",
+          7.24,
+          7.88
+        ],
+        [
+          "video,",
+          7.88,
+          8.14
+        ],
+        [
+          "tidak",
+          8.38,
+          8.74
+        ],
+        [
+          "keluar",
+          8.74,
+          9.02
+        ],
+        [
+          "dari",
+          9.02,
+          9.42
+        ],
+        [
+          "komputer",
+          9.42,
+          9.78
+        ],
+        [
+          "Anda.",
+          9.78,
+          10.0
+        ],
+        [
+          "Ketik,",
+          10.84,
+          11.48
+        ],
+        [
+          "pilih",
+          11.5,
+          11.96
+        ],
+        [
+          "atas",
+          11.96,
+          12.44
+        ],
+        [
+          "atau",
+          12.44,
+          12.56
+        ],
+        [
+          "bawah,",
+          12.56,
+          13.12
+        ],
+        [
+          "dan",
+          13.12,
+          13.34
+        ],
+        [
+          "tetap",
+          13.34,
+          13.66
+        ],
+        [
+          "terbaca.",
+          13.66,
+          14.02
+        ],
+        [
+          "Gratis",
+          14.96,
+          15.6
+        ],
+        [
+          "dan",
+          15.6,
+          15.76
+        ],
+        [
+          "privat,",
+          15.76,
+          16.14
+        ],
+        [
+          "jalan",
+          16.5,
+          16.98
+        ],
+        [
+          "di",
+          16.98,
+          17.1
+        ],
+        [
+          "komputer",
+          17.1,
+          17.42
+        ],
+        [
+          "Anda,",
+          17.42,
+          17.64
+        ],
+        [
+          "tidak",
+          17.82,
+          18.22
+        ],
+        [
+          "ada",
+          18.22,
+          18.44
+        ],
+        [
+          "yang",
+          18.44,
+          18.6
+        ],
+        [
+          "diunggah.",
+          18.6,
+          19.04
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-id-voice.wav",
+      "text": "Kebanyakan orang menonton tanpa suara. Teks yang terbaca di mana saja. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Ketik, pilih atas atau bawah, dan tetap terbaca. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-id-916.mp4",
+  "poster": "out/add-text-to-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d390b64ae2880dc6a7d7c0994cefa6b2"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

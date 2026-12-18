@@ -1,0 +1,405 @@
+{
+  "title": "Boomerang Video Maker: free, online, in your browser — tool demo 9:16",
+  "product": "boomerang-video-tr",
+  "format": "9:16",
+  "hook": "İleri, geri, tekrar LOOP",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Sıkıcı klip mi?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Bir saniyede bitti"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "İleri, geri, tekrar",
+      "value": "LOOP",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Boomerang yap · ücretsiz, online",
+      "at": 0.35,
+      "dur": 5.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/boomerang-video.mp4",
+        "labels": [
+          "Klip",
+          "Boomerang"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-tr-run-916.mp4",
+      "from": 1.309,
+      "to": 3.374,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-tr-run-916.mp4",
+      "from": 3.374,
+      "to": 12.39,
+      "step": 2,
+      "text": "Döngüyü yap",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/boomerang-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "LOOP",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.499999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Bir",
+          0.0,
+          0.34
+        ],
+        [
+          "saniyede",
+          0.34,
+          0.84
+        ],
+        [
+          "biten",
+          0.84,
+          1.16
+        ],
+        [
+          "bir",
+          1.16,
+          1.3
+        ],
+        [
+          "klip",
+          1.3,
+          1.56
+        ],
+        [
+          "mi?",
+          1.56,
+          1.66
+        ],
+        [
+          "İleri,",
+          2.26,
+          2.9
+        ],
+        [
+          "geri,",
+          2.96,
+          3.46
+        ],
+        [
+          "tekrar.",
+          3.7,
+          4.22
+        ],
+        [
+          "Ücretsiz,",
+          4.98,
+          5.62
+        ],
+        [
+          "doğrudan",
+          5.62,
+          6.26
+        ],
+        [
+          "tarayıcında.",
+          6.26,
+          6.78
+        ],
+        [
+          "Videoyu",
+          7.48,
+          8.12
+        ],
+        [
+          "buraya",
+          8.12,
+          8.36
+        ],
+        [
+          "bırak.",
+          8.36,
+          8.64
+        ],
+        [
+          "Bilgisayarından",
+          8.94,
+          9.58
+        ],
+        [
+          "çıkmaz.",
+          9.58,
+          10.08
+        ],
+        [
+          "İleri,",
+          10.64,
+          11.28
+        ],
+        [
+          "geri,",
+          11.5,
+          11.92
+        ],
+        [
+          "tekrar,",
+          12.2,
+          12.76
+        ],
+        [
+          "tek",
+          13.06,
+          13.36
+        ],
+        [
+          "tıkla.",
+          13.36,
+          13.72
+        ],
+        [
+          "Ücretsiz",
+          14.76,
+          15.4
+        ],
+        [
+          "ve",
+          15.4,
+          15.56
+        ],
+        [
+          "özel.",
+          15.56,
+          15.98
+        ],
+        [
+          "Bilgisayarında",
+          16.34,
+          16.98
+        ],
+        [
+          "çalışır,",
+          16.98,
+          17.48
+        ],
+        [
+          "hiçbir",
+          17.64,
+          17.96
+        ],
+        [
+          "şey",
+          17.96,
+          18.22
+        ],
+        [
+          "yüklenmez.",
+          18.22,
+          18.72
+        ]
+      ],
+      "from": 7.5,
+      "to": 14.499999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/boomerang-video-tr-voice.wav",
+      "text": "Bir saniyede biten bir klip mi? İleri, geri, tekrar. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. İleri, geri, tekrar, tek tıkla. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.149999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.049999999999999,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "boomerang-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/boomerang-video-tr-916.mp4",
+  "poster": "out/boomerang-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "87fc2e79887daa97cc5634ed3a762807"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

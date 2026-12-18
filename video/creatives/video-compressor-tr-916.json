@@ -1,0 +1,415 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor-tr",
+  "format": "9:16",
+  "hook": "Küçük, bedeli de ortada −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Göndermeye büyük mü?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "too-big",
+        "label": "Dosya çok büyük"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Küçük, bedeli de ortada",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video Sıkıştırma · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-tr-run-916.mp4",
+      "from": 1.331,
+      "to": 3.384,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-tr-run-916.mp4",
+      "from": 3.384,
+      "to": 96.483,
+      "step": 2,
+      "text": "Sıkıştır",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-compressor",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.9,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videon",
+          0.0,
+          0.52
+        ],
+        [
+          "göndermek",
+          0.52,
+          1.0
+        ],
+        [
+          "için",
+          1.0,
+          1.16
+        ],
+        [
+          "fazla",
+          1.16,
+          1.48
+        ],
+        [
+          "mı",
+          1.48,
+          1.7
+        ],
+        [
+          "büyük?",
+          1.7,
+          1.92
+        ],
+        [
+          "Küçük,",
+          2.68,
+          3.34
+        ],
+        [
+          "bedeli",
+          3.34,
+          3.76
+        ],
+        [
+          "de",
+          3.76,
+          3.84
+        ],
+        [
+          "ortada.",
+          3.84,
+          4.2
+        ],
+        [
+          "Ücretsiz,",
+          4.78,
+          5.44
+        ],
+        [
+          "doğrudan",
+          5.46,
+          6.16
+        ],
+        [
+          "tarayıcında.",
+          6.16,
+          6.7
+        ],
+        [
+          "Videoyu",
+          7.36,
+          8.02
+        ],
+        [
+          "buraya",
+          8.02,
+          8.28
+        ],
+        [
+          "bırak,",
+          8.28,
+          8.54
+        ],
+        [
+          "bilgisayarından",
+          8.76,
+          9.48
+        ],
+        [
+          "çıkmaz.",
+          9.48,
+          9.98
+        ],
+        [
+          "Boyut",
+          10.64,
+          11.3
+        ],
+        [
+          "sınırı",
+          11.3,
+          11.64
+        ],
+        [
+          "yok",
+          11.64,
+          11.78
+        ],
+        [
+          "çünkü",
+          11.78,
+          12.26
+        ],
+        [
+          "sunucu",
+          12.26,
+          12.88
+        ],
+        [
+          "yok.",
+          12.88,
+          13.06
+        ],
+        [
+          "Ücretsiz",
+          14.14,
+          14.8
+        ],
+        [
+          "ve",
+          14.8,
+          14.96
+        ],
+        [
+          "özel.",
+          14.96,
+          15.42
+        ],
+        [
+          "Bilgisayarında",
+          15.72,
+          16.38
+        ],
+        [
+          "çalışır,",
+          16.38,
+          16.94
+        ],
+        [
+          "hiçbir",
+          17.06,
+          17.36
+        ],
+        [
+          "şey",
+          17.36,
+          17.62
+        ],
+        [
+          "yüklenmez.",
+          17.62,
+          18.12
+        ]
+      ],
+      "from": 7.4,
+      "to": 13.9
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-tr-voice.wav",
+      "text": "Videon göndermek için fazla mı büyük? Küçük, bedeli de ortada. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Boyut sınırı yok, çünkü sunucu yok. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.450000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-tr-916.mp4",
+  "poster": "out/video-compressor-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "fee3b0b2bfd65dda301f1732bebc2e20"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

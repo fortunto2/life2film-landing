@@ -1,0 +1,400 @@
+{
+  "title": "Add Logo to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-logo-to-video-tr",
+  "format": "9:16",
+  "hook": "Logon köşede PNG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Logo elle mi eklenir?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Yine elle logo"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Logon köşede",
+      "value": "PNG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Videoya logo ekle · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-logo-to-video.mp4",
+        "labels": [
+          "Önce",
+          "Sonra"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-tr-run-916.mp4",
+      "from": 1.314,
+      "to": 4.762,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-tr-run-916.mp4",
+      "from": 4.762,
+      "to": 10.226,
+      "step": 2,
+      "text": "Logoyu yerleştir",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/add-logo-to-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "PNG",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.299999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Her",
+          0.0,
+          0.26
+        ],
+        [
+          "videoya",
+          0.26,
+          0.7
+        ],
+        [
+          "logonu",
+          0.7,
+          1.14
+        ],
+        [
+          "ellemeye",
+          1.14,
+          1.54
+        ],
+        [
+          "gidiyorsun?",
+          1.54,
+          1.88
+        ],
+        [
+          "Logon",
+          2.42,
+          3.08
+        ],
+        [
+          "köşede.",
+          3.08,
+          3.54
+        ],
+        [
+          "Ücretsiz,",
+          4.08,
+          4.74
+        ],
+        [
+          "doğrudan",
+          4.76,
+          5.52
+        ],
+        [
+          "tarayıcında.",
+          5.52,
+          6.06
+        ],
+        [
+          "Videoyu",
+          6.76,
+          7.42
+        ],
+        [
+          "buraya",
+          7.42,
+          7.68
+        ],
+        [
+          "bırak.",
+          7.68,
+          7.94
+        ],
+        [
+          "Bilgisayarından",
+          8.22,
+          8.88
+        ],
+        [
+          "çıkmaz.",
+          8.88,
+          9.38
+        ],
+        [
+          "Logoyu",
+          10.0,
+          10.66
+        ],
+        [
+          "bırak,",
+          10.66,
+          10.9
+        ],
+        [
+          "köşeyi",
+          11.18,
+          11.76
+        ],
+        [
+          "ve",
+          11.76,
+          11.9
+        ],
+        [
+          "boyutu",
+          11.9,
+          12.3
+        ],
+        [
+          "seç.",
+          12.3,
+          12.52
+        ],
+        [
+          "Ücretsiz",
+          13.54,
+          14.2
+        ],
+        [
+          "ve",
+          14.2,
+          14.34
+        ],
+        [
+          "özel.",
+          14.34,
+          14.8
+        ],
+        [
+          "Bilgisayarında",
+          15.14,
+          15.8
+        ],
+        [
+          "çalışır,",
+          15.8,
+          16.28
+        ],
+        [
+          "hiçbir",
+          16.46,
+          16.78
+        ],
+        [
+          "şey",
+          16.78,
+          17.02
+        ],
+        [
+          "yüklenmez.",
+          17.02,
+          17.52
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 13.299999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-logo-to-video-tr-voice.wav",
+      "text": "Her videoya logonu elle mi ekliyorsun? Logon köşede. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Logoyu bırak, köşeyi ve boyutu seç. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.85,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-logo-to-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-logo-to-video-tr-916.mp4",
+  "poster": "out/add-logo-to-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "40f89b0acd0fcdb03201ed715ccc4e02"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

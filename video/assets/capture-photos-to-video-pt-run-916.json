@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-photos-to-video-pt-run-916.mp4",
+  "rights": "own",
+  "product": "photos-to-video-pt",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/pt/tools/photos-to-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 3.384,
+      "saved": 8.198,
+      "end": 9.801
+    },
+    "downloads": {
+      "assets/fixtures/out/photos-to-video-pt.bin": 7.595
+    }
+  },
+  "kind": "asset",
+  "id": "capture-photos-to-video-pt-run-916"
+}

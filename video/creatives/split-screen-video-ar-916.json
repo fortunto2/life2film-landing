@@ -1,0 +1,430 @@
+{
+  "title": "Split Screen Video: free, online, in your browser — tool demo 9:16",
+  "product": "split-screen-video-ar",
+  "format": "9:16",
+  "hook": "جنبًا إلى جنب، بتزامن 2 فيديوهات",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "فيديوان في إطار واحد؟",
+      "dur": 2.9,
+      "scene": {
+        "kind": "many",
+        "label": "فيديوان، منشوران"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "جنبًا إلى جنب، بتزامن",
+      "value": "2",
+      "unit": "فيديوهات",
+      "beat0": 0.0,
+      "tag": "شاشة مقسومة · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip3.mp4",
+        "after": "assets/fixtures/out/split-screen-video.mp4",
+        "labels": [
+          "مقطعان",
+          "إطار واحد · 0:04.6"
+        ]
+      },
+      "sub": "فيديوهات",
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 3.372,
+      "step": 1,
+      "text": "أفلت مقاطعك",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-ar-run-916.mp4",
+      "from": 3.372,
+      "to": 8.737,
+      "step": 2,
+      "text": "اختر التخطيط",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/split-screen-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوان",
+          0.0,
+          0.62
+        ],
+        [
+          "تريدهما",
+          0.62,
+          1.3
+        ],
+        [
+          "جنباً",
+          1.3,
+          1.84
+        ],
+        [
+          "إلى",
+          1.84,
+          1.94
+        ],
+        [
+          "جنب؟",
+          1.94,
+          2.42
+        ],
+        [
+          "جنباً",
+          3.02,
+          3.5
+        ],
+        [
+          "إلى",
+          3.5,
+          3.68
+        ],
+        [
+          "جنب",
+          3.68,
+          4.2
+        ],
+        [
+          "بتزامن",
+          4.2,
+          5.0
+        ],
+        [
+          "مجاناً",
+          5.0,
+          5.66
+        ],
+        [
+          "مباشرة",
+          5.66,
+          6.4
+        ],
+        [
+          "في",
+          6.4,
+          6.66
+        ],
+        [
+          "متصفحك.",
+          6.66,
+          7.42
+        ],
+        [
+          "أفلت",
+          7.96,
+          8.44
+        ],
+        [
+          "مقاطعك",
+          8.44,
+          8.98
+        ],
+        [
+          "هنا،",
+          8.98,
+          9.36
+        ],
+        [
+          "لا",
+          9.36,
+          9.72
+        ],
+        [
+          "تغادر",
+          9.72,
+          10.24
+        ],
+        [
+          "جهازك",
+          10.24,
+          10.72
+        ],
+        [
+          "أبداً.",
+          10.72,
+          11.18
+        ],
+        [
+          "جنباً",
+          11.86,
+          12.34
+        ],
+        [
+          "إلى",
+          12.34,
+          12.48
+        ],
+        [
+          "جنب",
+          12.48,
+          13.0
+        ],
+        [
+          "أو",
+          13.0,
+          13.28
+        ],
+        [
+          "واحد",
+          13.28,
+          13.64
+        ],
+        [
+          "فوق",
+          13.64,
+          13.9
+        ],
+        [
+          "الآخر.",
+          13.9,
+          14.28
+        ],
+        [
+          "مجاني",
+          14.72,
+          15.68
+        ],
+        [
+          "وخاص،",
+          15.68,
+          16.26
+        ],
+        [
+          "يعمل",
+          16.26,
+          16.74
+        ],
+        [
+          "على",
+          16.74,
+          16.82
+        ],
+        [
+          "جهازك،",
+          16.82,
+          17.52
+        ],
+        [
+          "ولا",
+          17.52,
+          17.98
+        ],
+        [
+          "شيء",
+          17.98,
+          18.26
+        ],
+        [
+          "يرفع.",
+          18.26,
+          18.56
+        ]
+      ],
+      "from": 7.9,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/split-screen-video-ar-voice.wav",
+      "text": "فيديوان تريدهما جنبًا إلى جنب؟ جنبًا إلى جنب، بتزامن. مجانًا، مباشرة في متصفحك. أفلت مقاطعك هنا. لا تغادر جهازك أبدًا. جنبًا إلى جنب، أو واحد فوق الآخر. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "split-screen-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/split-screen-video-ar-916.mp4",
+  "poster": "out/split-screen-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6d2785b3182fea13887db58964039359"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

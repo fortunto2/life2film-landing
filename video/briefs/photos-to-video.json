@@ -1,0 +1,69 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/photos-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Photos nobody scrolls through?",
+  "line": "A folder of photos nobody scrolls through?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "Photos nobody opens"
+  }
+ },
+ "hook": {
+  "text": "Photos to a film",
+  "value": "0:15",
+  "unit": "",
+  "line": "Photos to a film. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/photos/p1.jpg",
+   "after": "assets/fixtures/out/photos-to-video.mp4",
+   "labels": [
+    "4 photos",
+    "One film · 0:12.0"
+   ],
+   "row": true
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop your photos in. It never leaves your computer.",
+   "text": "Drop your photos",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "A slow zoom on every photo, cut to your song.",
+   "text": "Add a song",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Photos to Video: free, online, in your browser",
+  "description": "Turn photos and a song into a video for Reels, Stories or YouTube, with a slow zoom and soft cuts.",
+  "tags": [
+   "photos to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

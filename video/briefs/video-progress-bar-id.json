@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-progress-bar/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Penonton pergi terlalu cepat?",
+  "line": "Penonton meninggalkan video Anda terlalu cepat?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Di-swipe"
+  }
+ },
+ "hook": {
+  "text": "Bar yang menahan penonton",
+  "value": "100%",
+  "unit": "",
+  "line": "Bar yang membuat orang terus menonton. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/video-progress-bar.mp4",
+   "labels": [
+    "",
+    "Progress bar"
+   ]
+  },
+  "tag": "Progress Bar untuk Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Terisi saat video berjalan.",
+   "text": "Tambah bar",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Progress Bar to Video: free, online, in your browser",
+  "description": "A thin bar along the edge that fills as the video plays.",
+  "tags": [
+   "add progress bar to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

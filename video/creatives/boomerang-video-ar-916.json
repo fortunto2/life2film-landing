@@ -1,0 +1,410 @@
+{
+  "title": "Boomerang Video Maker: free, online, in your browser — tool demo 9:16",
+  "product": "boomerang-video-ar",
+  "format": "9:16",
+  "hook": "للأمام، وللخلف، ومجددًا LOOP",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "مقطع ممل؟",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "ينتهي في ثانية"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "للأمام، وللخلف، ومجددًا",
+      "value": "LOOP",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "صانع بوميرانغ · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/boomerang-video.mp4",
+        "labels": [
+          "مقطع",
+          "بوميرانغ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-ar-run-916.mp4",
+      "from": 1.307,
+      "to": 3.349,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-ar-run-916.mp4",
+      "from": 3.349,
+      "to": 12.21,
+      "step": 2,
+      "text": "اصنع التكرار",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/boomerang-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "LOOP",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "مقطع",
+          0.0,
+          0.52
+        ],
+        [
+          "ينتهي",
+          0.52,
+          0.94
+        ],
+        [
+          "في",
+          0.94,
+          1.04
+        ],
+        [
+          "ثانية؟",
+          1.04,
+          1.54
+        ],
+        [
+          "للأمام،",
+          2.6,
+          3.24
+        ],
+        [
+          "وللخلف،",
+          3.24,
+          4.32
+        ],
+        [
+          "ومجدداً",
+          4.32,
+          5.28
+        ],
+        [
+          "مجاناً",
+          5.28,
+          5.92
+        ],
+        [
+          "مباشرة",
+          5.92,
+          6.58
+        ],
+        [
+          "في",
+          6.58,
+          6.86
+        ],
+        [
+          "متصفحك.",
+          6.86,
+          7.66
+        ],
+        [
+          "أفلت",
+          8.12,
+          8.62
+        ],
+        [
+          "فيديو",
+          8.62,
+          8.94
+        ],
+        [
+          "هنا،",
+          8.94,
+          9.26
+        ],
+        [
+          "لا",
+          9.26,
+          9.62
+        ],
+        [
+          "يغادر",
+          9.62,
+          10.2
+        ],
+        [
+          "جهازك",
+          10.2,
+          10.64
+        ],
+        [
+          "أبداً.",
+          10.64,
+          11.08
+        ],
+        [
+          "للأمام،",
+          11.52,
+          12.52
+        ],
+        [
+          "وللخلف،",
+          12.52,
+          13.58
+        ],
+        [
+          "ومجدداً",
+          13.58,
+          14.44
+        ],
+        [
+          "بالنقرة",
+          14.44,
+          14.96
+        ],
+        [
+          "واحدة.",
+          14.96,
+          15.48
+        ],
+        [
+          "مجاني",
+          16.28,
+          16.78
+        ],
+        [
+          "وخاص،",
+          16.78,
+          17.36
+        ],
+        [
+          "يعمل",
+          17.36,
+          17.84
+        ],
+        [
+          "على",
+          17.84,
+          17.92
+        ],
+        [
+          "جهازك،",
+          17.92,
+          18.62
+        ],
+        [
+          "ولا",
+          18.62,
+          19.08
+        ],
+        [
+          "شيء",
+          19.08,
+          19.36
+        ],
+        [
+          "يرفع.",
+          19.36,
+          19.64
+        ]
+      ],
+      "from": 8.1,
+      "to": 16.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/boomerang-video-ar-voice.wav",
+      "text": "مقطع ينتهي في ثانية؟ للأمام، وللخلف، ومجددًا. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. للأمام، وللخلف، ومجددًا، بنقرة واحدة. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "boomerang-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/boomerang-video-ar-916.mp4",
+  "poster": "out/boomerang-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "623a42a2487e484bdba32cedfcce8b96"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

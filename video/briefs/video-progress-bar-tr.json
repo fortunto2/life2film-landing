@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-progress-bar/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Erken mi ayrılıyorlar?",
+  "line": "İnsanlar videondan çok erken mi ayrılıyor?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Kaydırıp geçti"
+  }
+ },
+ "hook": {
+  "text": "İzletmeye devam eden çubuk",
+  "value": "100%",
+  "unit": "",
+  "line": "İzletmeye devam eden çubuk. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/video-progress-bar.mp4",
+   "labels": [
+    "",
+    "İlerleme çubuğu"
+   ]
+  },
+  "tag": "İlerleme çubuğu video için · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Video oynadıkça dolar.",
+   "text": "Çubuğu ekle",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Progress Bar to Video: free, online, in your browser",
+  "description": "A thin bar along the edge that fills as the video plays.",
+  "tags": [
+   "add progress bar to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

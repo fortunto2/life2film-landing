@@ -1,0 +1,69 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/audio-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "YouTube won't take MP3?",
+  "line": "YouTube won't take an MP3 on its own.",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "track.mp3",
+   "size": "6.1 MB",
+   "label": "Video only"
+  }
+ },
+ "hook": {
+  "text": "Your sound, as a video",
+  "value": "MP4",
+  "unit": "",
+  "line": "Your sound, as a video. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/audio-to-video.mp4",
+   "labels": [
+    "",
+    "Your sound, as a video"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Your sound, a cover and bars that move with it.",
+   "text": "Make the video",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio to Video: free, online, in your browser",
+  "description": "Turn an MP3 into an MP4 for YouTube: a cover image, your sound, and bars that move with it.",
+  "tags": [
+   "audio to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

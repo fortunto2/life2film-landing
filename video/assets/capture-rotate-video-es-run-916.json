@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-rotate-video-es-run-916.mp4",
+  "rights": "own",
+  "product": "rotate-video-es",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/es/tools/rotate-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.345,
+      "run": 3.404,
+      "saved": 4.894,
+      "end": 6.497
+    },
+    "downloads": {
+      "assets/fixtures/out/rotate-video-es.bin": 4.285
+    }
+  },
+  "kind": "asset",
+  "id": "capture-rotate-video-es-run-916"
+}

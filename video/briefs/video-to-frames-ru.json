@@ -1,0 +1,83 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-to-frames/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Нужен кадр из видео?",
+  "line": "Нужен стоп-кадр из видео?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Нужен кадр"
+  }
+ },
+ "hook": {
+  "text": "Любые нужные кадры",
+  "value": "JPG",
+  "unit": "",
+  "line": "Любые нужные кадры. Бесплатно, прямо в браузере.",
+  "tag": "Разбить видео на кадры · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Один в секунду или десять, всё одним архивом.",
+   "text": "Выберите частоту",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video to Frames: free, online, in your browser",
+  "description": "Pull frames out of a video as JPG or PNG, one a second or ten, and download them all as one ZIP.",
+  "tags": [
+   "video to frames",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

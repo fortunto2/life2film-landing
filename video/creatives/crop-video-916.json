@@ -1,0 +1,440 @@
+{
+  "title": "Crop Video: free, online, in your browser — tool demo 9:16",
+  "product": "crop-video",
+  "format": "9:16",
+  "hook": "Cropped for the feed 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Landscape video for Reels?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "letterbox"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Cropped for the feed",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Crop Video · free, online",
+      "at": 0.35,
+      "dur": 3.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/crop-video.mp4",
+        "labels": [
+          "Wide",
+          "Cropped"
+        ],
+        "row": true
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-run-916.mp4",
+      "from": 1.305,
+      "to": 3.375,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-run-916.mp4",
+      "from": 3.375,
+      "to": 8.322,
+      "step": 2,
+      "text": "Pick the frame",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/crop-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.28
+        ],
+        [
+          "landscape",
+          0.28,
+          0.68
+        ],
+        [
+          "video",
+          0.68,
+          0.94
+        ],
+        [
+          "looks",
+          0.94,
+          1.24
+        ],
+        [
+          "tiny",
+          1.24,
+          1.66
+        ],
+        [
+          "in",
+          1.66,
+          1.9
+        ],
+        [
+          "Reels?",
+          1.9,
+          2.26
+        ],
+        [
+          "Cropped",
+          2.84,
+          3.4
+        ],
+        [
+          "for",
+          3.4,
+          3.5
+        ],
+        [
+          "the",
+          3.5,
+          3.56
+        ],
+        [
+          "feed.",
+          3.56,
+          3.82
+        ],
+        [
+          "Free.",
+          4.02,
+          4.34
+        ],
+        [
+          "Right",
+          4.52,
+          4.88
+        ],
+        [
+          "in",
+          4.88,
+          5.02
+        ],
+        [
+          "your",
+          5.02,
+          5.12
+        ],
+        [
+          "browser.",
+          5.12,
+          5.42
+        ],
+        [
+          "Drop",
+          6.0,
+          6.56
+        ],
+        [
+          "a",
+          6.56,
+          6.66
+        ],
+        [
+          "video",
+          6.66,
+          6.92
+        ],
+        [
+          "in.",
+          6.92,
+          7.18
+        ],
+        [
+          "It",
+          7.36,
+          7.64
+        ],
+        [
+          "never",
+          7.64,
+          7.98
+        ],
+        [
+          "leaves",
+          7.98,
+          8.28
+        ],
+        [
+          "your",
+          8.28,
+          8.46
+        ],
+        [
+          "computer.",
+          8.46,
+          8.74
+        ],
+        [
+          "Drag",
+          9.44,
+          10.0
+        ],
+        [
+          "the",
+          10.0,
+          10.22
+        ],
+        [
+          "frame",
+          10.22,
+          10.48
+        ],
+        [
+          "to",
+          10.48,
+          10.74
+        ],
+        [
+          "what",
+          10.74,
+          10.9
+        ],
+        [
+          "matters.",
+          10.9,
+          11.28
+        ],
+        [
+          "Free",
+          12.2,
+          12.76
+        ],
+        [
+          "and",
+          12.76,
+          13.06
+        ],
+        [
+          "private.",
+          13.06,
+          13.44
+        ],
+        [
+          "It",
+          13.72,
+          14.0
+        ],
+        [
+          "runs",
+          14.0,
+          14.18
+        ],
+        [
+          "on",
+          14.18,
+          14.34
+        ],
+        [
+          "your",
+          14.34,
+          14.44
+        ],
+        [
+          "computer",
+          14.44,
+          14.84
+        ],
+        [
+          "and",
+          14.84,
+          15.16
+        ],
+        [
+          "nothing",
+          15.16,
+          15.5
+        ],
+        [
+          "is",
+          15.5,
+          15.72
+        ],
+        [
+          "uploaded.",
+          15.72,
+          15.98
+        ]
+      ],
+      "from": 6.1000000000000005,
+      "to": 12.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/crop-video-voice.wav",
+      "text": "Your landscape video looks tiny in Reels? Cropped for the feed. Free, right in your browser. Drop a video in. It never leaves your computer. Drag the frame to what matters. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.8500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 12.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "crop-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/crop-video-916.mp4",
+  "poster": "out/crop-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "96dba67115496ff752853519cf4d4074"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.178319,
+      "changed": 0.61100522875817,
+      "why": "pictures differ (ssim 0.178, 61.1% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.178319,
+        "changed": 0.61100522875817,
+        "labels": [
+          "Wide",
+          "Cropped"
+        ]
+      }
+    }
+  }
+}

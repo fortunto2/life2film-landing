@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/cut-part-of-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "لحظة سيئة تفسد كل شيء؟",
+  "line": "لحظة سيئة في المنتصف تفسد الفيديو؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "4:20",
+   "label": "لحظة سيئة واحدة"
+  }
+ },
+ "hook": {
+  "text": "تُحذف، ويلتحم الباقي",
+  "value": "CUT",
+  "unit": "",
+  "line": "تُحذف، ويلتحم الباقي. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/cut-part-of-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:08.3 · −4.8 ث"
+   ]
+  },
+  "tag": "حذف جزء من الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "حدّد الجزء، ويلتحم الباقي.",
+   "text": "احذفه",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Part of a Video: free, online, in your browser",
+  "description": "Take a section out of the middle of a video; the rest joins up.",
+  "tags": [
+   "remove part of a video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

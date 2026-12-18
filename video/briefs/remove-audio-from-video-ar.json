@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/remove-audio-from-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "ضجيج خلفية محرج؟",
+  "line": "شيء في الخلفية لا تريد أن يُسمع؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "noise",
+   "label": "لا تريد أن يُسمع"
+  }
+ },
+ "hook": {
+  "text": "صامت، والصورة كما هي",
+  "value": "MUTE",
+  "unit": "",
+  "line": "صامت، والصورة كما هي. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/silence.wav",
+   "labels": [
+    "بصوت",
+    "صامت"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/silence.wav",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "إزالة الصوت من الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "تُنسخ الصورة كما هي.",
+   "text": "احذف الصوت",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Audio: free, online, in your browser",
+  "description": "Mute a video by dropping its sound track. The picture is copied as it is, so nothing is lost.",
+  "tags": [
+   "remove audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

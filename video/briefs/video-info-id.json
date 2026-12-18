@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-info/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Isi file ini apa?",
+  "line": "Kenapa file ini tak bisa diunggah?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "96 MB",
+   "label": "Unggah gagal"
+  }
+ },
+ "hook": {
+  "text": "Setiap detail sebuah file",
+  "value": "30",
+  "unit": "fps",
+  "line": "Setiap detail sebuah file. Gratis, langsung di browser.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-info-id.png",
+   "labels": [
+    "",
+    "Isi file ini"
+   ]
+  },
+  "tag": "Info Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Codec, bitrate, frame rate, dalam sedetik.",
+   "text": "Masukkan file",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Info: free, online, in your browser",
+  "description": "Bitrate, codec, frame rate, resolution and audio details of any video or audio file.",
+  "tags": [
+   "video info",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

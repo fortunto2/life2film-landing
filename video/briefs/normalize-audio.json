@@ -1,0 +1,73 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/normalize-audio/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Too quiet, then too loud?",
+  "line": "Your recording is too quiet in one place, too loud in another?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven"
+  }
+ },
+ "hook": {
+  "text": "One even loudness",
+  "value": "−14",
+  "unit": "LUFS",
+  "line": "One even loudness. Free, right in your browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "labels": [
+    "Too quiet · -30 LUFS",
+    "-16 LUFS"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "each": 2.4,
+   "from": 0.0
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "To the loudness the platforms use.",
+   "text": "Level it",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Normalize Audio: free, online, in your browser",
+  "description": "Bring a recording to a standard loudness, or as loud as it goes without clipping.",
+  "tags": [
+   "normalize audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

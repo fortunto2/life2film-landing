@@ -1,0 +1,459 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor",
+  "format": "9:16",
+  "hook": "Smaller, and you see the cost −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Too big to send?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "too-big"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Smaller, and you see the cost",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Compress Video · free, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-run-916.mp4",
+      "from": 1.308,
+      "to": 3.341,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-run-916.mp4",
+      "from": 3.341,
+      "to": 96.402,
+      "step": 2,
+      "text": "Compress it",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-compressor",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.26
+        ],
+        [
+          "video",
+          0.26,
+          0.56
+        ],
+        [
+          "is",
+          0.56,
+          0.74
+        ],
+        [
+          "too",
+          0.74,
+          0.88
+        ],
+        [
+          "big",
+          0.88,
+          1.06
+        ],
+        [
+          "to",
+          1.06,
+          1.2
+        ],
+        [
+          "send?",
+          1.2,
+          1.42
+        ],
+        [
+          "Smaller,",
+          2.58,
+          3.1
+        ],
+        [
+          "and",
+          3.1,
+          3.36
+        ],
+        [
+          "you",
+          3.36,
+          3.54
+        ],
+        [
+          "see",
+          3.54,
+          3.72
+        ],
+        [
+          "the",
+          3.72,
+          3.84
+        ],
+        [
+          "cost.",
+          3.84,
+          4.08
+        ],
+        [
+          "Free,",
+          4.38,
+          4.78
+        ],
+        [
+          "right",
+          4.92,
+          5.32
+        ],
+        [
+          "in",
+          5.32,
+          5.48
+        ],
+        [
+          "your",
+          5.48,
+          5.58
+        ],
+        [
+          "browser.",
+          5.58,
+          5.9
+        ],
+        [
+          "Drop",
+          6.54,
+          7.06
+        ],
+        [
+          "a",
+          7.06,
+          7.16
+        ],
+        [
+          "video",
+          7.16,
+          7.42
+        ],
+        [
+          "in.",
+          7.42,
+          7.7
+        ],
+        [
+          "It",
+          7.84,
+          8.12
+        ],
+        [
+          "never",
+          8.12,
+          8.48
+        ],
+        [
+          "leaves",
+          8.48,
+          8.78
+        ],
+        [
+          "your",
+          8.78,
+          8.96
+        ],
+        [
+          "computer.",
+          8.96,
+          9.24
+        ],
+        [
+          "No",
+          9.88,
+          10.4
+        ],
+        [
+          "size",
+          10.4,
+          10.68
+        ],
+        [
+          "limit,",
+          10.68,
+          11.04
+        ],
+        [
+          "because",
+          11.22,
+          11.5
+        ],
+        [
+          "there",
+          11.5,
+          11.78
+        ],
+        [
+          "is",
+          11.78,
+          11.96
+        ],
+        [
+          "no",
+          11.96,
+          12.12
+        ],
+        [
+          "server.",
+          12.12,
+          12.46
+        ],
+        [
+          "Free",
+          13.26,
+          13.78
+        ],
+        [
+          "and",
+          13.78,
+          14.06
+        ],
+        [
+          "private.",
+          14.06,
+          14.48
+        ],
+        [
+          "It",
+          14.68,
+          15.02
+        ],
+        [
+          "runs",
+          15.02,
+          15.18
+        ],
+        [
+          "on",
+          15.18,
+          15.34
+        ],
+        [
+          "your",
+          15.34,
+          15.44
+        ],
+        [
+          "computer,",
+          15.44,
+          15.84
+        ],
+        [
+          "and",
+          15.94,
+          16.2
+        ],
+        [
+          "nothing",
+          16.2,
+          16.54
+        ],
+        [
+          "is",
+          16.54,
+          16.72
+        ],
+        [
+          "uploaded.",
+          16.72,
+          16.98
+        ]
+      ],
+      "from": 6.6,
+      "to": 13.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-voice.wav",
+      "text": "Your video is too big to send? Smaller, and you see the cost. Free, right in your browser. Drop a video in. It never leaves your computer. No size limit, because there is no server. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-916.mp4",
+  "poster": "out/video-compressor-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a82774c488820b35464b404c104169e2"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.9978,
+      "changed": 0.0,
+      "why": "pictures differ (ssim 0.998, 0.0% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.9978,
+        "changed": 0.0,
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      }
+    }
+  }
+}

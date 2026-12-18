@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-collage-id-run-916.mp4",
+  "rights": "own",
+  "product": "video-collage-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/video-collage/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.311,
+      "run": 3.398,
+      "saved": 7.006,
+      "end": 8.607
+    },
+    "downloads": {
+      "assets/fixtures/out/video-collage-id.bin": 6.402
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-collage-id-run-916"
+}

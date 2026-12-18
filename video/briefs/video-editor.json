@@ -1,0 +1,67 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-editor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Editors are too heavy?",
+  "line": "Installing a heavy editor for one quick video?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "A heavy editor"
+  }
+ },
+ "hook": {
+  "text": "An editor in your browser",
+  "value": "0",
+  "unit": "installs",
+  "line": "An editor in your browser. Free, right in your browser.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-editor.png",
+   "labels": [
+    "",
+    "Your clips, on a timeline"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop your clips in. It never leaves your computer.",
+   "text": "Drop your clips",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Clips on a timeline, music, export.",
+   "text": "Trim and arrange",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Online Video Editor: free, online, in your browser",
+  "description": "Clips on a timeline: reorder, trim, split, add music, export MP4. In your browser, nothing uploaded.",
+  "tags": [
+   "online video editor",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

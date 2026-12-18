@@ -1,0 +1,444 @@
+{
+  "title": "Audio Joiner: free, online, in your browser — tool demo 9:16",
+  "product": "audio-joiner",
+  "format": "9:16",
+  "hook": "Joined, in your order 1 file",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Three recordings, one file?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "many",
+        "label": "3 recordings"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Joined, in your order",
+      "value": "1",
+      "unit": "file",
+      "beat0": 0.0,
+      "tag": "Audio Joiner · free, online",
+      "at": 0.35,
+      "dur": 7.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/audio-joiner-hear-before.wav",
+        "after": "assets/audio-joiner-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.6 MB"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 3.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-run-916.mp4",
+      "from": 1.305,
+      "to": 3.358,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-run-916.mp4",
+      "from": 3.358,
+      "to": 7.182,
+      "step": 2,
+      "text": "Join them",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/audio-joiner",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "file"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Three",
+          0.08,
+          0.48
+        ],
+        [
+          "recordings",
+          0.48,
+          1.0
+        ],
+        [
+          "that",
+          1.0,
+          1.48
+        ],
+        [
+          "should",
+          1.48,
+          1.64
+        ],
+        [
+          "be",
+          1.64,
+          1.78
+        ],
+        [
+          "one",
+          1.78,
+          1.96
+        ],
+        [
+          "file?",
+          1.96,
+          2.36
+        ],
+        [
+          "Drop",
+          10.26,
+          10.82
+        ],
+        [
+          "a",
+          10.82,
+          10.98
+        ],
+        [
+          "song",
+          10.98,
+          11.18
+        ],
+        [
+          "in.",
+          11.18,
+          11.4
+        ],
+        [
+          "It",
+          11.56,
+          11.78
+        ],
+        [
+          "never",
+          11.78,
+          12.14
+        ],
+        [
+          "leaves",
+          12.14,
+          12.44
+        ],
+        [
+          "your",
+          12.44,
+          12.6
+        ],
+        [
+          "computer.",
+          12.6,
+          12.9
+        ],
+        [
+          "Set",
+          13.42,
+          13.98
+        ],
+        [
+          "the",
+          13.98,
+          14.14
+        ],
+        [
+          "order,",
+          14.14,
+          14.38
+        ],
+        [
+          "add",
+          14.58,
+          14.88
+        ],
+        [
+          "a",
+          14.88,
+          15.02
+        ],
+        [
+          "crossfade,",
+          15.02,
+          15.64
+        ],
+        [
+          "save",
+          15.68,
+          16.1
+        ],
+        [
+          "one",
+          16.1,
+          16.32
+        ],
+        [
+          "file.",
+          16.32,
+          16.66
+        ],
+        [
+          "Free",
+          17.3,
+          17.86
+        ],
+        [
+          "and",
+          17.86,
+          18.06
+        ],
+        [
+          "private.",
+          18.06,
+          18.48
+        ],
+        [
+          "It",
+          18.7,
+          19.0
+        ],
+        [
+          "runs",
+          19.0,
+          19.18
+        ],
+        [
+          "on",
+          19.18,
+          19.34
+        ],
+        [
+          "your",
+          19.34,
+          19.44
+        ],
+        [
+          "computer",
+          19.44,
+          19.84
+        ],
+        [
+          "and",
+          19.84,
+          20.18
+        ],
+        [
+          "nothing",
+          20.18,
+          20.52
+        ],
+        [
+          "is",
+          20.52,
+          20.72
+        ],
+        [
+          "uploaded.",
+          20.72,
+          20.98
+        ]
+      ],
+      "from": 10.4,
+      "to": 17.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-joiner-voice.wav",
+      "text": "Three recordings that should be one file? Joined, in your order. Free, right in your browser. Drop a song in. It never leaves your computer. Set the order, add a crossfade, save one file. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.049999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.95,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/audio-joiner-hear-before.wav",
+        "at": 3.6,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/audio-joiner-hear-after.wav",
+        "at": 6.949999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.45,
+        10.05
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "audio-joiner-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-joiner-916.mp4",
+  "poster": "out/audio-joiner-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7168447c76a74232e28a9b85ff6312d8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 0.3,
+      "centroid_shift": 0.158,
+      "why": "heard: 0.3 dB apart, centroid 15.8%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -11.9,
+          "bands": [
+            -20.0,
+            -44.8,
+            -49.6
+          ],
+          "centroid": 951.792468439717,
+          "seconds": 2.989333
+        },
+        "after": {
+          "db": -12.1,
+          "bands": [
+            -20.2,
+            -45.1,
+            -49.9
+          ],
+          "centroid": 801.4682971631208,
+          "seconds": 3.0
+        }
+      }
+    }
+  }
+}

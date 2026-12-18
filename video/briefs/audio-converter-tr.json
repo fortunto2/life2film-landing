@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/audio-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Yine yanlış ses formatı mı?",
+  "line": "Uygulama MP3 istiyor, sende M4A mı var?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "song.m4a",
+   "size": "7.8 MB",
+   "label": "Uygulama MP3 istiyor"
+  }
+ },
+ "hook": {
+  "text": "Her ses, her format",
+  "value": "MP3",
+  "unit": "",
+  "line": "Her ses, her format. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-converter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "tag": "Ses dönüştürücü · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Şarkıyı bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP3, WAV ya da OGG ve bit hızını seç.",
+   "text": "Formatı seç",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Converter: free, online, in your browser",
+  "description": "M4A, WAV, FLAC, OGG and more to MP3, WAV or OGG, with the bitrate you choose.",
+  "tags": [
+   "audio converter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

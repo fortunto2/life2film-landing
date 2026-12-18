@@ -1,0 +1,454 @@
+{
+  "title": "Song Key Finder: free, online, in your browser — tool demo 9:16",
+  "product": "key-finder-id",
+  "format": "9:16",
+  "hook": "Nada dan kode Camelot 8A",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Lagu ini nadanya apa?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Menebak dengan telinga"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Nada dan kode Camelot",
+      "value": "8A",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Kunci Nada Lagu · gratis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/key-finder-id.png",
+        "labels": [
+          "",
+          "Nadanya ketemu"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-id-run-916.mp4",
+      "from": 1.323,
+      "to": 3.574,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-id-run-916.mp4",
+      "from": 3.574,
+      "to": 5.781,
+      "step": 2,
+      "text": "Masukkan lagu",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/key-finder",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "8A",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Mau",
+          0.0,
+          0.24
+        ],
+        [
+          "mixing",
+          0.24,
+          0.52
+        ],
+        [
+          "dua",
+          0.52,
+          0.78
+        ],
+        [
+          "lagu,",
+          0.78,
+          1.36
+        ],
+        [
+          "tapi",
+          1.36,
+          1.7
+        ],
+        [
+          "nadanya",
+          1.7,
+          2.08
+        ],
+        [
+          "apa?",
+          2.08,
+          2.34
+        ],
+        [
+          "Nada",
+          2.82,
+          3.5
+        ],
+        [
+          "dan",
+          3.5,
+          3.8
+        ],
+        [
+          "kode",
+          3.8,
+          4.2
+        ],
+        [
+          "Camelot.",
+          4.2,
+          4.84
+        ],
+        [
+          "Gratis,",
+          5.02,
+          5.7
+        ],
+        [
+          "langsung",
+          5.72,
+          6.2
+        ],
+        [
+          "di",
+          6.2,
+          6.3
+        ],
+        [
+          "browser.",
+          6.3,
+          6.48
+        ],
+        [
+          "Masukkan",
+          7.26,
+          7.94
+        ],
+        [
+          "lagu,",
+          7.94,
+          8.4
+        ],
+        [
+          "tidak",
+          8.4,
+          8.76
+        ],
+        [
+          "keluar",
+          8.76,
+          9.1
+        ],
+        [
+          "dari",
+          9.1,
+          9.44
+        ],
+        [
+          "komputer",
+          9.44,
+          9.94
+        ],
+        [
+          "Anda.",
+          9.94,
+          10.16
+        ],
+        [
+          "Ia",
+          10.96,
+          11.3
+        ],
+        [
+          "mendengar",
+          11.3,
+          11.72
+        ],
+        [
+          "nadanya",
+          11.72,
+          12.16
+        ],
+        [
+          "dan",
+          12.16,
+          12.5
+        ],
+        [
+          "memberi",
+          12.5,
+          13.0
+        ],
+        [
+          "kode",
+          13.0,
+          13.28
+        ],
+        [
+          "Camelot.",
+          13.28,
+          13.76
+        ],
+        [
+          "Gratis",
+          14.62,
+          15.3
+        ],
+        [
+          "dan",
+          15.3,
+          15.46
+        ],
+        [
+          "privat.",
+          15.46,
+          15.84
+        ],
+        [
+          "Jalan",
+          16.2,
+          16.66
+        ],
+        [
+          "di",
+          16.66,
+          16.8
+        ],
+        [
+          "komputer",
+          16.8,
+          17.12
+        ],
+        [
+          "Anda,",
+          17.12,
+          17.34
+        ],
+        [
+          "tidak",
+          17.52,
+          17.92
+        ],
+        [
+          "ada",
+          17.92,
+          18.14
+        ],
+        [
+          "yang",
+          18.14,
+          18.3
+        ],
+        [
+          "diunggah.",
+          18.3,
+          18.74
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/key-finder-id-voice.wav",
+      "text": "Mau mixing dua lagu, tapi nadanya apa? Nada dan kode Camelot. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Ia mendengar nadanya dan memberi kode Camelot. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "key-finder-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/key-finder-id-916.mp4",
+  "poster": "out/key-finder-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e895886f056534bf749ca28dab4734c6"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

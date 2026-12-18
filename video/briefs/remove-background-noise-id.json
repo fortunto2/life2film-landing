@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/remove-background-noise/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Dengung kipas di tiap take?",
+  "line": "Kipas berdengung di setiap take?",
+  "icon": "clock",
+  "scene": {
+   "kind": "noise",
+   "label": "Dengung"
+  }
+ },
+ "hook": {
+  "text": "Suara bicara, tanpa dengung",
+  "value": "−20",
+  "unit": "dB",
+  "line": "Suara bicara, tanpa dengung. Gratis, langsung di browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "labels": [
+    "Dengan dengung",
+    "Bersih"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "each": 2.8,
+   "from": 2.0
+  },
+  "tag": "Hapus Bising Latar · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Dengung, angin, dan bising ruangan hilang.",
+   "text": "Bersihkan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Background Noise: free, online, in your browser",
+  "description": "Clean fan hum, wind and room noise out of speech, in a video or a recording.",
+  "tags": [
+   "remove background noise",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

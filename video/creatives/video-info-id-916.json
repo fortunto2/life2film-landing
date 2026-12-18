@@ -1,0 +1,441 @@
+{
+  "title": "Video Info: free, online, in your browser — tool demo 9:16",
+  "product": "video-info-id",
+  "format": "9:16",
+  "hook": "Setiap detail sebuah file 30 fps",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Isi file ini apa?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "96 MB",
+        "label": "Unggah gagal"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Setiap detail sebuah file",
+      "value": "30",
+      "unit": "fps",
+      "beat0": 0.0,
+      "tag": "Info Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-info-id.png",
+        "labels": [
+          "",
+          "Isi file ini"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-id-run-916.mp4",
+      "from": 1.311,
+      "to": 3.365,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-id-run-916.mp4",
+      "from": 3.365,
+      "to": 5.573,
+      "step": 2,
+      "text": "Masukkan file",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-info",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "30",
+            "sub": "fps"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Kenapa",
+          0.0,
+          0.5
+        ],
+        [
+          "file",
+          0.5,
+          0.7
+        ],
+        [
+          "ini",
+          0.7,
+          0.96
+        ],
+        [
+          "tak",
+          0.96,
+          1.1
+        ],
+        [
+          "bisa",
+          1.1,
+          1.28
+        ],
+        [
+          "diunggah?",
+          1.28,
+          1.82
+        ],
+        [
+          "Setiap",
+          2.54,
+          3.18
+        ],
+        [
+          "detail",
+          3.18,
+          3.42
+        ],
+        [
+          "sebuah",
+          3.42,
+          3.9
+        ],
+        [
+          "file.",
+          3.9,
+          4.24
+        ],
+        [
+          "Gratis,",
+          4.52,
+          5.16
+        ],
+        [
+          "langsung",
+          5.16,
+          5.72
+        ],
+        [
+          "di",
+          5.72,
+          5.8
+        ],
+        [
+          "browser.",
+          5.8,
+          6.02
+        ],
+        [
+          "Masukkan",
+          6.74,
+          7.38
+        ],
+        [
+          "video,",
+          7.38,
+          7.62
+        ],
+        [
+          "tidak",
+          7.88,
+          8.24
+        ],
+        [
+          "keluar",
+          8.24,
+          8.52
+        ],
+        [
+          "dari",
+          8.52,
+          8.92
+        ],
+        [
+          "komputer",
+          8.92,
+          9.28
+        ],
+        [
+          "Anda.",
+          9.28,
+          9.5
+        ],
+        [
+          "Codec,",
+          10.42,
+          11.06
+        ],
+        [
+          "bitrate,",
+          11.08,
+          11.66
+        ],
+        [
+          "framerate,",
+          11.92,
+          12.68
+        ],
+        [
+          "dalam",
+          12.7,
+          13.2
+        ],
+        [
+          "sedetik.",
+          13.2,
+          13.82
+        ],
+        [
+          "Gratis",
+          14.56,
+          15.2
+        ],
+        [
+          "dan",
+          15.2,
+          15.38
+        ],
+        [
+          "privat.",
+          15.38,
+          15.74
+        ],
+        [
+          "Jalan",
+          16.1,
+          16.58
+        ],
+        [
+          "di",
+          16.58,
+          16.7
+        ],
+        [
+          "komputer",
+          16.7,
+          17.02
+        ],
+        [
+          "Anda,",
+          17.02,
+          17.24
+        ],
+        [
+          "tidak",
+          17.42,
+          17.82
+        ],
+        [
+          "ada",
+          17.82,
+          18.04
+        ],
+        [
+          "yang",
+          18.04,
+          18.18
+        ],
+        [
+          "diunggah.",
+          18.18,
+          18.64
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 14.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-info-id-voice.wav",
+      "text": "Kenapa file ini tak bisa diunggah? Setiap detail sebuah file. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Codec, bitrate, frame rate, dalam sedetik. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.950000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-info-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-info-id-916.mp4",
+  "poster": "out/video-info-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a201d8ecd10c6e882ad4859466c65b46"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

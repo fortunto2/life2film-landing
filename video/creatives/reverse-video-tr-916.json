@@ -1,0 +1,415 @@
+{
+  "title": "Reverse Video: free, online, in your browser — tool demo 9:16",
+  "product": "reverse-video-tr",
+  "format": "9:16",
+  "hook": "Tek tıkla geriye REV",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Geriye mi oynasın?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "plain",
+        "label": "Geriye mi oynasın?"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tek tıkla geriye",
+      "value": "REV",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Videoyu tersine çevir · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip4.mp4",
+        "after": "assets/fixtures/out/reverse-video.mp4",
+        "labels": [
+          "Klip",
+          "Ters"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-tr-run-916.mp4",
+      "from": 1.325,
+      "to": 3.804,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-tr-run-916.mp4",
+      "from": 3.804,
+      "to": 9.135,
+      "step": 2,
+      "text": "Ters çevir",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/reverse-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "REV",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Bir",
+          0.0,
+          0.32
+        ],
+        [
+          "klibin",
+          0.32,
+          0.78
+        ],
+        [
+          "geriye",
+          0.78,
+          1.12
+        ],
+        [
+          "doğru",
+          1.12,
+          1.32
+        ],
+        [
+          "oynamasını",
+          1.32,
+          1.86
+        ],
+        [
+          "mı",
+          1.86,
+          1.92
+        ],
+        [
+          "istiyorsun?",
+          1.92,
+          2.3
+        ],
+        [
+          "Tek",
+          3.06,
+          3.44
+        ],
+        [
+          "tıkla",
+          3.44,
+          3.86
+        ],
+        [
+          "geriye.",
+          3.86,
+          4.16
+        ],
+        [
+          "Ücretsiz,",
+          4.6,
+          5.36
+        ],
+        [
+          "doğrudan",
+          5.36,
+          6.14
+        ],
+        [
+          "tarayıcında.",
+          6.14,
+          6.68
+        ],
+        [
+          "Videoyu",
+          7.26,
+          8.02
+        ],
+        [
+          "buraya",
+          8.02,
+          8.26
+        ],
+        [
+          "bırak.",
+          8.26,
+          8.54
+        ],
+        [
+          "Bilgisayarından",
+          8.76,
+          9.48
+        ],
+        [
+          "çıkmaz.",
+          9.48,
+          9.98
+        ],
+        [
+          "Ses",
+          10.84,
+          11.22
+        ],
+        [
+          "de",
+          11.22,
+          11.36
+        ],
+        [
+          "ters",
+          11.36,
+          11.78
+        ],
+        [
+          "çevrilir.",
+          11.78,
+          12.36
+        ],
+        [
+          "İstersen",
+          12.36,
+          13.1
+        ],
+        [
+          "çevrilmez.",
+          13.1,
+          13.66
+        ],
+        [
+          "Ücretsiz",
+          14.72,
+          15.48
+        ],
+        [
+          "ve",
+          15.48,
+          15.64
+        ],
+        [
+          "özel.",
+          15.64,
+          16.08
+        ],
+        [
+          "Bilgisayarında",
+          16.34,
+          17.1
+        ],
+        [
+          "çalışır,",
+          17.1,
+          17.6
+        ],
+        [
+          "hiçbir",
+          17.76,
+          18.08
+        ],
+        [
+          "şey",
+          18.08,
+          18.32
+        ],
+        [
+          "yüklenmez.",
+          18.32,
+          18.82
+        ]
+      ],
+      "from": 7.4,
+      "to": 14.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/reverse-video-tr-voice.wav",
+      "text": "Bir klibin geriye doğru oynamasını mı istiyorsun? Tek tıkla geriye. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Ses de ters çevrilir, istersen çevrilmez. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "reverse-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/reverse-video-tr-916.mp4",
+  "poster": "out/reverse-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1bbab7bc26c0ccaa29b3f27ad6f45d4c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

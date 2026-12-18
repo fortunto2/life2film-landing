@@ -1,0 +1,450 @@
+{
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser — tool demo 9:16",
+  "product": "sped-up-slowed-reverb-es",
+  "format": "9:16",
+  "hook": "Sped up, o slowed y reverb 1.25×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿La versión sped up?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Horas en un editor"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sped up, o slowed y reverb",
+      "value": "1.25×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sped up y slowed + reverb · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/sped-up-slowed-reverb-es-hear-before.wav",
+        "after": "assets/sped-up-slowed-reverb-es-hear-after.wav",
+        "labels": [
+          "Original",
+          "Sped up · 1.25×"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-es-run-916.mp4",
+      "from": 1.309,
+      "to": 3.36,
+      "step": 1,
+      "text": "Suelta un audio",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-es-run-916.mp4",
+      "from": 3.36,
+      "to": 6.856,
+      "step": 2,
+      "text": "Elige la velocidad",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/sped-up-slowed-reverb",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1.25×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Quieres",
+          0.0,
+          0.42
+        ],
+        [
+          "la",
+          0.42,
+          0.46
+        ],
+        [
+          "versión",
+          0.46,
+          0.76
+        ],
+        [
+          "sped",
+          0.76,
+          1.22
+        ],
+        [
+          "up",
+          1.22,
+          1.34
+        ],
+        [
+          "de",
+          1.34,
+          1.5
+        ],
+        [
+          "tu",
+          1.5,
+          1.6
+        ],
+        [
+          "canción?",
+          1.6,
+          1.9
+        ],
+        [
+          "Suelta",
+          8.92,
+          9.48
+        ],
+        [
+          "un",
+          9.48,
+          9.56
+        ],
+        [
+          "audio.",
+          9.56,
+          9.84
+        ],
+        [
+          "Nunca",
+          10.18,
+          10.74
+        ],
+        [
+          "sale",
+          10.74,
+          10.96
+        ],
+        [
+          "de",
+          10.96,
+          11.12
+        ],
+        [
+          "tu",
+          11.12,
+          11.2
+        ],
+        [
+          "equipo.",
+          11.2,
+          11.48
+        ],
+        [
+          "Sped",
+          12.2,
+          12.76
+        ],
+        [
+          "up",
+          12.76,
+          13.1
+        ],
+        [
+          "o",
+          13.1,
+          13.36
+        ],
+        [
+          "slowed",
+          13.36,
+          13.98
+        ],
+        [
+          "con",
+          13.98,
+          14.26
+        ],
+        [
+          "reverb.",
+          14.26,
+          14.6
+        ],
+        [
+          "Gratis",
+          15.6,
+          16.16
+        ],
+        [
+          "y",
+          16.16,
+          16.24
+        ],
+        [
+          "privado.",
+          16.24,
+          16.78
+        ],
+        [
+          "Se",
+          16.8,
+          17.2
+        ],
+        [
+          "ejecuta",
+          17.2,
+          17.74
+        ],
+        [
+          "en",
+          17.74,
+          17.76
+        ],
+        [
+          "tu",
+          17.76,
+          17.86
+        ],
+        [
+          "equipo",
+          17.86,
+          18.16
+        ],
+        [
+          "y",
+          18.16,
+          18.46
+        ],
+        [
+          "no",
+          18.46,
+          18.68
+        ],
+        [
+          "se",
+          18.68,
+          18.84
+        ],
+        [
+          "sube",
+          18.84,
+          19.14
+        ],
+        [
+          "nada.",
+          19.14,
+          19.26
+        ]
+      ],
+      "from": 8.8,
+      "to": 15.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/sped-up-slowed-reverb-es-voice.wav",
+      "text": "¿Quieres la versión sped up de tu canción? Sped up, o slowed y reverb. Gratis, en tu navegador. Suelta un audio. Nunca sale de tu equipo. Sped up, o slowed con reverb. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.950000000000001,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-es-hear-before.wav",
+        "at": 3.2,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-es-hear-after.wav",
+        "at": 5.949999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.0500000000000003,
+        8.45
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "sped-up-slowed-reverb-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/sped-up-slowed-reverb-es-916.mp4",
+  "poster": "out/sped-up-slowed-reverb-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "cd42f32cc86e206e0f1d91f131e8489c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

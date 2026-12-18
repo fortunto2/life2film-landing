@@ -1,0 +1,426 @@
+{
+  "title": "Audio Cutter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-cutter-tr",
+  "format": "9:16",
+  "hook": "Sadece lazım olan kısım 0:10",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Şarkıdan on saniye mi lazım?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "long",
+        "size": "3:42",
+        "label": "On saniye lazım"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sadece lazım olan kısım",
+      "value": "0:10",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Ses kes · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-cutter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 704 KB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-tr-run-916.mp4",
+      "from": 1.305,
+      "to": 3.339,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-tr-run-916.mp4",
+      "from": 3.339,
+      "to": 6.668,
+      "step": 2,
+      "text": "Parçayı kes",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/audio-cutter",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:10",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "O",
+          0.0,
+          0.22
+        ],
+        [
+          "şarkıdan",
+          0.22,
+          0.56
+        ],
+        [
+          "sadece",
+          0.56,
+          0.9
+        ],
+        [
+          "10",
+          0.9,
+          1.16
+        ],
+        [
+          "saniye",
+          1.16,
+          1.62
+        ],
+        [
+          "mi",
+          1.62,
+          1.66
+        ],
+        [
+          "lazım?",
+          1.66,
+          1.94
+        ],
+        [
+          "Sadece",
+          2.68,
+          3.3
+        ],
+        [
+          "lazım",
+          3.3,
+          3.66
+        ],
+        [
+          "olan",
+          3.66,
+          3.92
+        ],
+        [
+          "kısım,",
+          3.92,
+          4.42
+        ],
+        [
+          "ücretsiz,",
+          4.44,
+          5.36
+        ],
+        [
+          "doğrudan",
+          5.36,
+          6.0
+        ],
+        [
+          "tarayıcında.",
+          6.0,
+          6.56
+        ],
+        [
+          "Şarkıyı",
+          7.2,
+          7.82
+        ],
+        [
+          "buraya",
+          7.82,
+          8.02
+        ],
+        [
+          "bırak,",
+          8.02,
+          8.28
+        ],
+        [
+          "bilgisayarından",
+          8.5,
+          9.2
+        ],
+        [
+          "çıkmaz.",
+          9.2,
+          9.7
+        ],
+        [
+          "Başlangıcı",
+          10.58,
+          11.2
+        ],
+        [
+          "ve",
+          11.2,
+          11.38
+        ],
+        [
+          "süreyi",
+          11.38,
+          11.86
+        ],
+        [
+          "seç,",
+          11.86,
+          12.1
+        ],
+        [
+          "yumuşak",
+          12.32,
+          12.82
+        ],
+        [
+          "bir",
+          12.82,
+          12.98
+        ],
+        [
+          "kararmayla.",
+          12.98,
+          13.52
+        ],
+        [
+          "Ücretsiz",
+          14.56,
+          15.18
+        ],
+        [
+          "ve",
+          15.18,
+          15.36
+        ],
+        [
+          "özel,",
+          15.36,
+          15.78
+        ],
+        [
+          "bilgisayarında",
+          15.96,
+          16.8
+        ],
+        [
+          "çalışır,",
+          16.8,
+          17.32
+        ],
+        [
+          "hiçbir",
+          17.44,
+          17.76
+        ],
+        [
+          "şey",
+          17.76,
+          18.02
+        ],
+        [
+          "yüklenmez.",
+          18.02,
+          18.52
+        ]
+      ],
+      "from": 7.2,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-cutter-tr-voice.wav",
+      "text": "O şarkıdan sadece on saniye mi lazım? Sadece lazım olan kısım. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. Başlangıcı ve süreyi seç, yumuşak bir kararmayla. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-cutter-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-cutter-tr-916.mp4",
+  "poster": "out/audio-cutter-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "41afa845c740ebe833f93b695ef4369a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "title": "Rotate Video: free, online, in your browser — tool demo 9:16",
+  "product": "rotate-video-id",
+  "format": "9:16",
+  "hook": "Tegak, tanpa encode ulang 90°",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Merekam miring?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "sideways",
+        "label": "Miring"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tegak, tanpa encode ulang",
+      "value": "90°",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Putar Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/sideways.mp4",
+        "after": "assets/fixtures/out/rotate-video.mp4",
+        "labels": [
+          "Miring",
+          "Tegak"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.359,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-id-run-916.mp4",
+      "from": 3.359,
+      "to": 6.025,
+      "step": 2,
+      "text": "Putar",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/rotate-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "90°",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Merekamnya",
+          0.0,
+          0.62
+        ],
+        [
+          "miring?",
+          0.62,
+          1.12
+        ],
+        [
+          "Tegak,",
+          2.24,
+          2.96
+        ],
+        [
+          "tanpa",
+          2.96,
+          3.48
+        ],
+        [
+          "encode",
+          3.48,
+          3.72
+        ],
+        [
+          "ulang.",
+          3.72,
+          4.1
+        ],
+        [
+          "Gratis,",
+          4.16,
+          4.88
+        ],
+        [
+          "langsung",
+          4.88,
+          5.42
+        ],
+        [
+          "di",
+          5.42,
+          5.48
+        ],
+        [
+          "browser.",
+          5.48,
+          5.68
+        ],
+        [
+          "Masukkan",
+          6.36,
+          7.08
+        ],
+        [
+          "video,",
+          7.08,
+          7.32
+        ],
+        [
+          "tidak",
+          7.58,
+          7.94
+        ],
+        [
+          "keluar",
+          7.94,
+          8.24
+        ],
+        [
+          "dari",
+          8.24,
+          8.62
+        ],
+        [
+          "komputer",
+          8.62,
+          8.98
+        ],
+        [
+          "Anda.",
+          8.98,
+          9.2
+        ],
+        [
+          "Puter",
+          9.94,
+          10.66
+        ],
+        [
+          "atau",
+          10.66,
+          10.86
+        ],
+        [
+          "cerminkan,",
+          10.86,
+          11.62
+        ],
+        [
+          "tanpa",
+          11.64,
+          12.1
+        ],
+        [
+          "encode",
+          12.1,
+          12.44
+        ],
+        [
+          "ulang.",
+          12.44,
+          12.84
+        ],
+        [
+          "Gratis",
+          13.58,
+          14.3
+        ],
+        [
+          "dan",
+          14.3,
+          14.42
+        ],
+        [
+          "privat.",
+          14.42,
+          14.84
+        ],
+        [
+          "Jalan",
+          15.2,
+          15.68
+        ],
+        [
+          "di",
+          15.68,
+          15.8
+        ],
+        [
+          "komputer",
+          15.8,
+          16.12
+        ],
+        [
+          "Anda,",
+          16.12,
+          16.34
+        ],
+        [
+          "tidak",
+          16.52,
+          16.92
+        ],
+        [
+          "ada",
+          16.92,
+          17.14
+        ],
+        [
+          "yang",
+          17.14,
+          17.3
+        ],
+        [
+          "diunggah.",
+          17.3,
+          17.74
+        ]
+      ],
+      "from": 6.5,
+      "to": 13.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/rotate-video-id-voice.wav",
+      "text": "Merekamnya miring? Tegak, tanpa encode ulang. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Putar atau cerminkan, tanpa encode ulang. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "rotate-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/rotate-video-id-916.mp4",
+  "poster": "out/rotate-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "cb45f2539868cf60d70a2cb8f7e2ac73"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

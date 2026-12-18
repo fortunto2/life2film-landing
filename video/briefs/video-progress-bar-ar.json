@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/video-progress-bar/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "يغادر الناس مبكرًا؟",
+  "line": "يغادر الناس فيديوك مبكرًا؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "تخطّوه"
+  }
+ },
+ "hook": {
+  "text": "شريط يبقيهم يشاهدون",
+  "value": "100%",
+  "unit": "",
+  "line": "شريط يبقيهم يشاهدون. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/video-progress-bar.mp4",
+   "labels": [
+    "",
+    "شريط التقدم"
+   ]
+  },
+  "tag": "شريط تقدم للفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "يمتلئ مع تشغيل الفيديو.",
+   "text": "أضف الشريط",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Progress Bar to Video: free, online, in your browser",
+  "description": "A thin bar along the edge that fills as the video plays.",
+  "tags": [
+   "add progress bar to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

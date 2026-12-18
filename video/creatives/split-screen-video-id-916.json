@@ -1,0 +1,430 @@
+{
+  "title": "Split Screen Video: free, online, in your browser — tool demo 9:16",
+  "product": "split-screen-video-id",
+  "format": "9:16",
+  "hook": "Berdampingan, sinkron 2 video",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Dua video, satu frame?",
+      "dur": 3.7,
+      "scene": {
+        "kind": "many",
+        "label": "2 video, 2 postingan"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Berdampingan, sinkron",
+      "value": "2",
+      "unit": "video",
+      "beat0": 0.0,
+      "tag": "Split Screen Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip3.mp4",
+        "after": "assets/fixtures/out/split-screen-video.mp4",
+        "labels": [
+          "2 klip",
+          "Satu frame · 0:04.6"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-id-run-916.mp4",
+      "from": 1.311,
+      "to": 3.374,
+      "step": 1,
+      "text": "Masukkan klip",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-id-run-916.mp4",
+      "from": 3.374,
+      "to": 8.786,
+      "step": 2,
+      "text": "Pilih tata letak",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/split-screen-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2",
+            "sub": "video"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Dua",
+          0.0,
+          0.54
+        ],
+        [
+          "video",
+          0.54,
+          0.94
+        ],
+        [
+          "yang",
+          0.94,
+          1.36
+        ],
+        [
+          "seharusnya",
+          1.36,
+          1.94
+        ],
+        [
+          "tampil",
+          1.94,
+          2.38
+        ],
+        [
+          "berdampingan?",
+          2.38,
+          3.0
+        ],
+        [
+          "Berdampingan?",
+          3.8,
+          4.52
+        ],
+        [
+          "Sinkron.",
+          4.52,
+          5.14
+        ],
+        [
+          "Gratis.",
+          5.3,
+          6.02
+        ],
+        [
+          "Langsung",
+          6.04,
+          6.6
+        ],
+        [
+          "di",
+          6.6,
+          6.68
+        ],
+        [
+          "browser.",
+          6.68,
+          6.86
+        ],
+        [
+          "Masukkan",
+          7.48,
+          8.2
+        ],
+        [
+          "klip",
+          8.2,
+          8.42
+        ],
+        [
+          "Anda.",
+          8.42,
+          8.56
+        ],
+        [
+          "Tidak",
+          8.78,
+          9.2
+        ],
+        [
+          "keluar",
+          9.2,
+          9.44
+        ],
+        [
+          "dari",
+          9.44,
+          9.72
+        ],
+        [
+          "komputer",
+          9.72,
+          10.1
+        ],
+        [
+          "Anda.",
+          10.1,
+          10.34
+        ],
+        [
+          "Berdampingan",
+          11.32,
+          12.04
+        ],
+        [
+          "atau",
+          12.04,
+          12.34
+        ],
+        [
+          "atas",
+          12.34,
+          12.92
+        ],
+        [
+          "-bawah?",
+          12.92,
+          13.32
+        ],
+        [
+          "Gratis",
+          14.08,
+          14.8
+        ],
+        [
+          "dan",
+          14.8,
+          14.9
+        ],
+        [
+          "privat.",
+          14.9,
+          15.34
+        ],
+        [
+          "Jalan",
+          15.7,
+          16.18
+        ],
+        [
+          "di",
+          16.18,
+          16.3
+        ],
+        [
+          "komputer",
+          16.3,
+          16.62
+        ],
+        [
+          "Anda.",
+          16.62,
+          16.86
+        ],
+        [
+          "Tidak",
+          17.0,
+          17.5
+        ],
+        [
+          "ada",
+          17.5,
+          17.64
+        ],
+        [
+          "yang",
+          17.64,
+          17.8
+        ],
+        [
+          "diunggah.",
+          17.8,
+          18.24
+        ]
+      ],
+      "from": 7.6000000000000005,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/split-screen-video-id-voice.wav",
+      "text": "Dua video yang seharusnya tampil berdampingan? Berdampingan, sinkron. Gratis, langsung di browser. Masukkan klip Anda. Tidak keluar dari komputer Anda. Berdampingan atau atas-bawah. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.3500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "split-screen-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/split-screen-video-id-916.mp4",
+  "poster": "out/split-screen-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "49250877c12756cc2c0b9ffc351c9707"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "title": "TikTok-style Captions: free, online, in your browser — tool demo 9:16",
+  "product": "tiktok-captions",
+  "format": "9:16",
+  "hook": "Bold words, as you speak Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Captions like the big creators?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "muted"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Bold words, as you speak",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "TikTok-style Captions · free, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/tiktok-captions.mp4",
+        "labels": [
+          "Before",
+          "After"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-run-916.mp4",
+      "from": 1.306,
+      "to": 3.358,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-run-916.mp4",
+      "from": 3.358,
+      "to": 36.877,
+      "step": 2,
+      "text": "It listens",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/tiktok-captions",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Want",
+          0.0,
+          0.28
+        ],
+        [
+          "the",
+          0.28,
+          0.42
+        ],
+        [
+          "big,",
+          0.42,
+          0.76
+        ],
+        [
+          "bold",
+          0.76,
+          0.96
+        ],
+        [
+          "captions",
+          0.96,
+          1.54
+        ],
+        [
+          "the",
+          1.54,
+          1.84
+        ],
+        [
+          "creators",
+          1.84,
+          2.16
+        ],
+        [
+          "use?",
+          2.16,
+          2.48
+        ],
+        [
+          "Bold",
+          3.12,
+          3.64
+        ],
+        [
+          "words,",
+          3.64,
+          4.0
+        ],
+        [
+          "as",
+          4.24,
+          4.5
+        ],
+        [
+          "you",
+          4.5,
+          4.62
+        ],
+        [
+          "speak.",
+          4.62,
+          4.88
+        ],
+        [
+          "Free,",
+          5.1,
+          5.5
+        ],
+        [
+          "right",
+          5.66,
+          6.08
+        ],
+        [
+          "in",
+          6.08,
+          6.24
+        ],
+        [
+          "your",
+          6.24,
+          6.34
+        ],
+        [
+          "browser.",
+          6.34,
+          6.68
+        ],
+        [
+          "Drop",
+          7.24,
+          7.76
+        ],
+        [
+          "a",
+          7.76,
+          7.88
+        ],
+        [
+          "video",
+          7.88,
+          8.12
+        ],
+        [
+          "in.",
+          8.12,
+          8.4
+        ],
+        [
+          "It",
+          8.54,
+          8.82
+        ],
+        [
+          "never",
+          8.82,
+          9.18
+        ],
+        [
+          "leaves",
+          9.18,
+          9.48
+        ],
+        [
+          "your",
+          9.48,
+          9.66
+        ],
+        [
+          "computer.",
+          9.66,
+          9.94
+        ],
+        [
+          "A",
+          10.52,
+          11.04
+        ],
+        [
+          "few",
+          11.04,
+          11.18
+        ],
+        [
+          "words",
+          11.18,
+          11.46
+        ],
+        [
+          "at",
+          11.46,
+          11.64
+        ],
+        [
+          "a",
+          11.64,
+          11.74
+        ],
+        [
+          "time,",
+          11.74,
+          12.08
+        ],
+        [
+          "right",
+          12.14,
+          12.5
+        ],
+        [
+          "in",
+          12.5,
+          12.7
+        ],
+        [
+          "the",
+          12.7,
+          12.8
+        ],
+        [
+          "middle.",
+          12.8,
+          13.02
+        ],
+        [
+          "Free",
+          13.64,
+          14.16
+        ],
+        [
+          "and",
+          14.16,
+          14.36
+        ],
+        [
+          "private.",
+          14.36,
+          14.78
+        ],
+        [
+          "It",
+          14.98,
+          15.3
+        ],
+        [
+          "runs",
+          15.3,
+          15.48
+        ],
+        [
+          "on",
+          15.48,
+          15.64
+        ],
+        [
+          "your",
+          15.64,
+          15.74
+        ],
+        [
+          "computer,",
+          15.74,
+          16.14
+        ],
+        [
+          "and",
+          16.24,
+          16.5
+        ],
+        [
+          "nothing",
+          16.5,
+          16.84
+        ],
+        [
+          "is",
+          16.84,
+          17.02
+        ],
+        [
+          "uploaded.",
+          17.02,
+          17.28
+        ]
+      ],
+      "from": 7.3,
+      "to": 13.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/tiktok-captions-voice.wav",
+      "text": "Want the big bold captions the creators use? Bold words, as you speak. Free, right in your browser. Drop a video in. It never leaves your computer. A few words at a time, right in the middle. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "tiktok-captions-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/tiktok-captions-916.mp4",
+  "poster": "out/tiktok-captions-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "fb973d3608eba3b489df9cd5f261e1be"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.961651,
+      "changed": 0.02231662254901961,
+      "why": "pictures differ (ssim 0.962, 2.2% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.961651,
+        "changed": 0.02231662254901961,
+        "labels": [
+          "Before",
+          "After"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Tu MOV no abre?",
+  "line": "¿Un archivo MOV que no se reproduce en ningún lado?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mov",
+   "size": "1.6 MB",
+   "label": "No se reproduce"
+  }
+ },
+ "hook": {
+  "text": "Todo video, todo formato",
+  "value": "MP4",
+  "unit": "",
+  "line": "Todo video, todo formato. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip.mov",
+   "after": "assets/fixtures/out/video-converter.mp4",
+   "labels": [
+    "MOV · 1.6 MB · no se reproduce",
+    "MP4 · 1.2 MB · se reproduce en todo"
+   ]
+  },
+  "tag": "Convertir video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP4, WebM o MOV, como prefieras.",
+   "text": "Elige el formato",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Convert Video: free, online, in your browser",
+  "description": "MP4, WebM and MOV in any direction, or pull the audio out as WAV.",
+  "tags": [
+   "convert video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

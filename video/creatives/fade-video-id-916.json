@@ -1,0 +1,455 @@
+{
+  "title": "Fade In / Fade Out Video: free, online, in your browser — tool demo 9:16",
+  "product": "fade-video-id",
+  "format": "9:16",
+  "hook": "Dari hitam, ke hitam Fade",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Awal dan akhir mendadak?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "abrupt",
+        "label": "Mendadak"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dari hitam, ke hitam",
+      "value": "Fade",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Fade In, Fade Out Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/fade-video.mp4",
+        "labels": [
+          "Mendadak",
+          "Dengan fade"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-id-run-916.mp4",
+      "from": 1.314,
+      "to": 3.378,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-id-run-916.mp4",
+      "from": 3.378,
+      "to": 8.556,
+      "step": 2,
+      "text": "Tambah fade",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/fade-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Fade",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Video",
+          0.0,
+          0.36
+        ],
+        [
+          "Anda",
+          0.36,
+          0.64
+        ],
+        [
+          "mulai",
+          0.64,
+          1.2
+        ],
+        [
+          "dan",
+          1.2,
+          1.32
+        ],
+        [
+          "berakhir",
+          1.32,
+          1.9
+        ],
+        [
+          "terlalu",
+          1.9,
+          2.42
+        ],
+        [
+          "mendadak?",
+          2.42,
+          2.9
+        ],
+        [
+          "Masuk",
+          3.26,
+          3.98
+        ],
+        [
+          "dari",
+          3.98,
+          4.1
+        ],
+        [
+          "hitam,",
+          4.1,
+          4.58
+        ],
+        [
+          "keluar",
+          4.58,
+          5.0
+        ],
+        [
+          "ke",
+          5.0,
+          5.24
+        ],
+        [
+          "hitam.",
+          5.24,
+          5.7
+        ],
+        [
+          "Gratis,",
+          5.78,
+          6.5
+        ],
+        [
+          "langsung",
+          6.5,
+          7.08
+        ],
+        [
+          "di",
+          7.08,
+          7.16
+        ],
+        [
+          "browser.",
+          7.16,
+          7.36
+        ],
+        [
+          "Masukkan",
+          8.06,
+          8.78
+        ],
+        [
+          "video,",
+          8.78,
+          9.02
+        ],
+        [
+          "tidak",
+          9.28,
+          9.64
+        ],
+        [
+          "keluar",
+          9.64,
+          9.94
+        ],
+        [
+          "dari",
+          9.94,
+          10.3
+        ],
+        [
+          "komputer",
+          10.3,
+          10.68
+        ],
+        [
+          "Anda.",
+          10.68,
+          10.9
+        ],
+        [
+          "Gambar",
+          11.78,
+          12.5
+        ],
+        [
+          "dan",
+          12.5,
+          12.58
+        ],
+        [
+          "suara",
+          12.58,
+          13.14
+        ],
+        [
+          "memudar",
+          13.14,
+          13.8
+        ],
+        [
+          "bersama.",
+          13.8,
+          14.22
+        ],
+        [
+          "Gratis",
+          15.08,
+          15.8
+        ],
+        [
+          "dan",
+          15.8,
+          15.96
+        ],
+        [
+          "privat.",
+          15.96,
+          16.34
+        ],
+        [
+          "Jalan",
+          16.7,
+          17.18
+        ],
+        [
+          "di",
+          17.18,
+          17.3
+        ],
+        [
+          "komputer",
+          17.3,
+          17.62
+        ],
+        [
+          "Anda,",
+          17.62,
+          17.84
+        ],
+        [
+          "tidak",
+          18.02,
+          18.42
+        ],
+        [
+          "ada",
+          18.42,
+          18.64
+        ],
+        [
+          "yang",
+          18.64,
+          18.8
+        ],
+        [
+          "diunggah.",
+          18.8,
+          19.24
+        ]
+      ],
+      "from": 8.200000000000001,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/fade-video-id-voice.wav",
+      "text": "Video Anda mulai dan berakhir terlalu mendadak? Masuk dari hitam, keluar ke hitam. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Gambar dan suara memudar bersama. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "fade-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/fade-video-id-916.mp4",
+  "poster": "out/fade-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d8854b924bf047f727a7bbd022922bd3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

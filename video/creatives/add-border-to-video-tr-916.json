@@ -1,0 +1,415 @@
+{
+  "title": "Add Border to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-border-to-video-tr",
+  "format": "9:16",
+  "hook": "Tüm görüntü, her oran 1:1",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Videon kırpılıyor mu?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "feed-crop",
+        "label": "Kesilmiş"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tüm görüntü, her oran",
+      "value": "1:1",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Çerçeve ekle videoya · ücretsiz, online",
+      "at": 0.35,
+      "dur": 5.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-border-to-video.mp4",
+        "labels": [
+          "Geniş",
+          "Çerçeveli, tam kare"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-border-to-video-tr-run-916.mp4",
+      "from": 1.309,
+      "to": 3.376,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-border-to-video-tr-run-916.mp4",
+      "from": 3.376,
+      "to": 8.745,
+      "step": 2,
+      "text": "Çerçeve ekle",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/add-border-to-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1:1",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Instagram",
+          0.0,
+          0.54
+        ],
+        [
+          "videonu",
+          0.54,
+          1.04
+        ],
+        [
+          "sürekli",
+          1.04,
+          1.52
+        ],
+        [
+          "kırpıyor",
+          1.52,
+          1.92
+        ],
+        [
+          "mu?",
+          1.92,
+          2.08
+        ],
+        [
+          "Tüm",
+          2.8,
+          3.24
+        ],
+        [
+          "görüntü,",
+          3.24,
+          3.86
+        ],
+        [
+          "her",
+          3.86,
+          4.28
+        ],
+        [
+          "oran,",
+          4.28,
+          4.88
+        ],
+        [
+          "ücretsiz,",
+          4.9,
+          5.98
+        ],
+        [
+          "doğrudan",
+          5.98,
+          6.76
+        ],
+        [
+          "tarayıcında.",
+          6.76,
+          7.32
+        ],
+        [
+          "Videoyu",
+          8.2,
+          8.64
+        ],
+        [
+          "buraya",
+          8.64,
+          8.88
+        ],
+        [
+          "bırak,",
+          8.88,
+          9.14
+        ],
+        [
+          "bilgisayarından",
+          9.36,
+          10.08
+        ],
+        [
+          "çıkmaz.",
+          10.08,
+          10.6
+        ],
+        [
+          "Bir",
+          11.24,
+          11.68
+        ],
+        [
+          "renk",
+          11.68,
+          12.06
+        ],
+        [
+          "seç,",
+          12.06,
+          12.24
+        ],
+        [
+          "görüntünün",
+          12.48,
+          13.2
+        ],
+        [
+          "tamamı",
+          13.2,
+          13.8
+        ],
+        [
+          "kadrajda",
+          13.8,
+          14.26
+        ],
+        [
+          "kalsın.",
+          14.26,
+          14.78
+        ],
+        [
+          "Ücretsiz",
+          15.4,
+          16.28
+        ],
+        [
+          "ve",
+          16.28,
+          16.46
+        ],
+        [
+          "özel,",
+          16.46,
+          16.88
+        ],
+        [
+          "bilgisayarında",
+          17.04,
+          17.9
+        ],
+        [
+          "çalışır,",
+          17.9,
+          18.44
+        ],
+        [
+          "hiçbir",
+          18.54,
+          18.86
+        ],
+        [
+          "şey",
+          18.86,
+          19.12
+        ],
+        [
+          "yüklenmez.",
+          19.12,
+          19.62
+        ]
+      ],
+      "from": 8.0,
+      "to": 15.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-border-to-video-tr-voice.wav",
+      "text": "Instagram videonu sürekli kırpıyor mu? Tüm görüntü, her oran. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Bir renk seç, görüntünün tamamı kadrajda kalsın. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-border-to-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-border-to-video-tr-916.mp4",
+  "poster": "out/add-border-to-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "096b6109602dab361f27d3ce964bc443"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "title": "Song Key Finder: free, online, in your browser — tool demo 9:16",
+  "product": "key-finder-ar",
+  "format": "9:16",
+  "hook": "المقام ورمز Camelot 8A",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "ما مقام هذه الأغنية؟",
+      "dur": 3.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "تخمين بالأذن"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "المقام ورمز Camelot",
+      "value": "8A",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "مقام الأغنية · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/key-finder-ar.png",
+        "labels": [
+          "",
+          "وُجد المقام"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 3.481,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-ar-run-916.mp4",
+      "from": 3.481,
+      "to": 5.693,
+      "step": 2,
+      "text": "أفلت الأغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/key-finder",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "8A",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تمسج",
+          0.0,
+          0.56
+        ],
+        [
+          "أغنيتين،",
+          0.56,
+          1.24
+        ],
+        [
+          "لكن",
+          1.24,
+          1.74
+        ],
+        [
+          "ما",
+          1.74,
+          2.14
+        ],
+        [
+          "مقامهما؟",
+          2.14,
+          3.04
+        ],
+        [
+          "المقام",
+          3.78,
+          4.3
+        ],
+        [
+          "ورمز",
+          4.3,
+          4.64
+        ],
+        [
+          "كاملوت",
+          4.64,
+          5.08
+        ],
+        [
+          "مجاناً",
+          5.08,
+          5.96
+        ],
+        [
+          "مباشرة",
+          5.96,
+          6.64
+        ],
+        [
+          "في",
+          6.64,
+          6.88
+        ],
+        [
+          "متصفحك.",
+          6.88,
+          7.66
+        ],
+        [
+          "أفلت",
+          8.15,
+          8.62
+        ],
+        [
+          "أغنية",
+          8.62,
+          8.96
+        ],
+        [
+          "هنا،",
+          8.96,
+          9.32
+        ],
+        [
+          "لا",
+          9.32,
+          9.6
+        ],
+        [
+          "تغادر",
+          9.6,
+          10.14
+        ],
+        [
+          "جهازك",
+          10.14,
+          10.58
+        ],
+        [
+          "أبداً.",
+          10.58,
+          11.04
+        ],
+        [
+          "يسمع",
+          11.79,
+          12.26
+        ],
+        [
+          "المقام",
+          12.26,
+          12.86
+        ],
+        [
+          "ويعطيك",
+          12.86,
+          13.44
+        ],
+        [
+          "رمز",
+          13.44,
+          13.9
+        ],
+        [
+          "كاملوت.",
+          13.9,
+          14.46
+        ],
+        [
+          "مجاني",
+          14.94,
+          15.88
+        ],
+        [
+          "وخاص،",
+          15.88,
+          16.46
+        ],
+        [
+          "يعمل",
+          16.46,
+          16.94
+        ],
+        [
+          "على",
+          16.94,
+          17.02
+        ],
+        [
+          "جهازك،",
+          17.02,
+          17.72
+        ],
+        [
+          "ولا",
+          17.72,
+          18.16
+        ],
+        [
+          "شيء",
+          18.16,
+          18.46
+        ],
+        [
+          "يرفع.",
+          18.46,
+          18.76
+        ]
+      ],
+      "from": 8.1,
+      "to": 15.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/key-finder-ar-voice.wav",
+      "text": "تمزج أغنيتين، لكن ما مقامهما؟ المقام ورمز Camelot. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. يسمع المقام ويعطيك رمز Camelot. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "key-finder-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/key-finder-ar-916.mp4",
+  "poster": "out/key-finder-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6e89dca5f6c2f2c088afe17e31181684"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

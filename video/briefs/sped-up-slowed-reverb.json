@@ -1,0 +1,74 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/sped-up-slowed-reverb/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Want the sped up version?",
+  "line": "Want the sped up version of your song?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Hours in an editor"
+  }
+ },
+ "hook": {
+  "text": "Sped up, or slowed and reverb",
+  "value": "1.25×",
+  "unit": "",
+  "line": "Sped up, or slowed and reverb. Free, right in your browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "labels": [
+    "Original",
+    "Sped up · 1.25×"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "each": 2.4,
+   "from": 0.0
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sped up, or slowed with reverb.",
+   "text": "Pick the speed",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser",
+  "description": "Make the sped up or slowed + reverb version of a song, or any speed in between.",
+  "tags": [
+   "sped up & slowed + reverb",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

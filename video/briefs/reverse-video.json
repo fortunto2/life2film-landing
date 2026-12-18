@@ -1,0 +1,68 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/reverse-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Want it backwards?",
+  "line": "Want a clip to play backwards?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Play it backwards?"
+  }
+ },
+ "hook": {
+  "text": "Backwards, in one click",
+  "value": "REV",
+  "unit": "",
+  "line": "Backwards, in one click. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip4.mp4",
+   "after": "assets/fixtures/out/reverse-video.mp4",
+   "labels": [
+    "Clip",
+    "Reversed"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "With the sound reversed too, or not.",
+   "text": "Reverse it",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Reverse Video: free, online, in your browser",
+  "description": "Play a clip backwards, with or without its sound reversed too.",
+  "tags": [
+   "reverse video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-splitter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Un video, varios Shorts?",
+  "line": "¿Un video largo, pero necesitas Shorts?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "0:23",
+   "label": "Un video largo"
+  }
+ },
+ "hook": {
+  "text": "Dividido en cada cambio de plano",
+  "value": "3",
+  "unit": "planos encontrados",
+  "line": "Dividido en cada cambio de plano. Gratis, en tu navegador.",
+  "tag": "Dividir video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Se divide donde cambian los planos.",
+   "text": "Divídelo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Splitter: free, online, in your browser",
+  "description": "Cut a long video into Reels or Shorts that start on a shot change instead of every 30 seconds, ranked by picture quality.",
+  "tags": [
+   "video splitter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

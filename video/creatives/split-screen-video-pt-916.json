@@ -1,0 +1,490 @@
+{
+  "title": "Split Screen Video: free, online, in your browser — tool demo 9:16",
+  "product": "split-screen-video-pt",
+  "format": "9:16",
+  "hook": "Lado a lado, em sincronia 2 vídeos",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Dois vídeos, um quadro?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "many",
+        "label": "2 vídeos, 2 posts"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Lado a lado, em sincronia",
+      "value": "2",
+      "unit": "vídeos",
+      "beat0": 0.0,
+      "tag": "Tela dividida · grátis, online",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip3.mp4",
+        "after": "assets/fixtures/out/split-screen-video.mp4",
+        "labels": [
+          "2 clipes",
+          "Um quadro · 0:04.6"
+        ]
+      },
+      "sub": "vídeos",
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-pt-run-916.mp4",
+      "from": 1.307,
+      "to": 3.364,
+      "step": 1,
+      "text": "Solte seus clipes",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-pt-run-916.mp4",
+      "from": 3.364,
+      "to": 8.718,
+      "step": 2,
+      "text": "Escolha o layout",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/split-screen-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Dois",
+          0.0,
+          0.5
+        ],
+        [
+          "vídeos",
+          0.5,
+          0.76
+        ],
+        [
+          "que",
+          0.76,
+          1.02
+        ],
+        [
+          "deveriam",
+          1.02,
+          1.4
+        ],
+        [
+          "tocar",
+          1.4,
+          1.6
+        ],
+        [
+          "lado",
+          1.6,
+          2.12
+        ],
+        [
+          "a",
+          2.12,
+          2.26
+        ],
+        [
+          "lado?",
+          2.26,
+          2.52
+        ],
+        [
+          "Lado",
+          3.24,
+          3.76
+        ],
+        [
+          "a",
+          3.76,
+          3.82
+        ],
+        [
+          "lado,",
+          3.82,
+          4.18
+        ],
+        [
+          "em",
+          4.28,
+          4.5
+        ],
+        [
+          "sincronia.",
+          4.5,
+          5.26
+        ],
+        [
+          "Grátis,",
+          5.68,
+          6.2
+        ],
+        [
+          "direto",
+          6.2,
+          6.9
+        ],
+        [
+          "no",
+          6.9,
+          7.0
+        ],
+        [
+          "navegador.",
+          7.0,
+          7.52
+        ],
+        [
+          "Solte",
+          8.2,
+          8.72
+        ],
+        [
+          "seus",
+          8.72,
+          8.8
+        ],
+        [
+          "clipes",
+          8.8,
+          9.2
+        ],
+        [
+          "aqui.",
+          9.2,
+          9.34
+        ],
+        [
+          "Eles",
+          9.56,
+          9.86
+        ],
+        [
+          "nunca",
+          9.86,
+          10.26
+        ],
+        [
+          "saem",
+          10.26,
+          10.68
+        ],
+        [
+          "do",
+          10.68,
+          10.78
+        ],
+        [
+          "seu",
+          10.78,
+          10.9
+        ],
+        [
+          "computador.",
+          10.9,
+          11.36
+        ],
+        [
+          "Lado",
+          12.0,
+          12.52
+        ],
+        [
+          "a",
+          12.52,
+          12.58
+        ],
+        [
+          "lado",
+          12.58,
+          12.92
+        ],
+        [
+          "ou",
+          12.92,
+          13.24
+        ],
+        [
+          "um",
+          13.24,
+          13.5
+        ],
+        [
+          "em",
+          13.5,
+          13.66
+        ],
+        [
+          "cima",
+          13.66,
+          13.88
+        ],
+        [
+          "do",
+          13.88,
+          14.0
+        ],
+        [
+          "outro.",
+          14.0,
+          14.26
+        ],
+        [
+          "Grátis",
+          15.4,
+          15.92
+        ],
+        [
+          "e",
+          15.92,
+          16.0
+        ],
+        [
+          "privado.",
+          16.0,
+          16.58
+        ],
+        [
+          "Roda",
+          16.66,
+          17.16
+        ],
+        [
+          "no",
+          17.16,
+          17.2
+        ],
+        [
+          "seu",
+          17.2,
+          17.36
+        ],
+        [
+          "computador",
+          17.36,
+          17.86
+        ],
+        [
+          "e",
+          17.86,
+          18.12
+        ],
+        [
+          "nada",
+          18.12,
+          18.54
+        ],
+        [
+          "é",
+          18.54,
+          18.68
+        ],
+        [
+          "enviado.",
+          18.68,
+          19.12
+        ]
+      ],
+      "from": 8.1,
+      "to": 15.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/split-screen-video-pt-voice.wav",
+      "text": "Dois vídeos que deveriam tocar lado a lado? Lado a lado, em sincronia. Grátis, direto no navegador. Solte seus clipes aqui. Eles nunca saem do seu computador. Lado a lado ou um em cima do outro. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "split-screen-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/split-screen-video-pt-916.mp4",
+  "poster": "out/split-screen-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2bd6fcbb6b8948f3de6b14515f7b26c4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

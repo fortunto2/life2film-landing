@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-audio-cutter-ru-run-916.mp4",
+  "rights": "own",
+  "product": "audio-cutter-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/audio-cutter/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.305,
+      "run": 3.356,
+      "saved": 4.99,
+      "end": 6.591
+    },
+    "downloads": {
+      "assets/fixtures/out/audio-cutter-ru.bin": 4.388
+    }
+  },
+  "kind": "asset",
+  "id": "capture-audio-cutter-ru-run-916"
+}

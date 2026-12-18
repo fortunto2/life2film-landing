@@ -1,0 +1,416 @@
+{
+  "title": "Crop Video: free, online, in your browser — tool demo 9:16",
+  "product": "crop-video-tr",
+  "format": "9:16",
+  "hook": "Akış için kırpıldı 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Yatay video Reels'e mi?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Akışta minicik"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Akış için kırpıldı",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Kırp video · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/crop-video.mp4",
+        "labels": [
+          "Geniş",
+          "Kırpılmış"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-tr-run-916.mp4",
+      "from": 1.306,
+      "to": 3.349,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-tr-run-916.mp4",
+      "from": 3.349,
+      "to": 8.274,
+      "step": 2,
+      "text": "Kareyi seç",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/crop-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Yatay",
+          0.0,
+          0.46
+        ],
+        [
+          "video",
+          0.46,
+          0.72
+        ],
+        [
+          "on",
+          0.72,
+          0.92
+        ],
+        [
+          "Reel",
+          0.92,
+          1.2
+        ],
+        [
+          "Stick",
+          1.2,
+          1.4
+        ],
+        [
+          "küçücük",
+          1.4,
+          1.96
+        ],
+        [
+          "mü",
+          1.96,
+          2.04
+        ],
+        [
+          "görünüyor?",
+          2.04,
+          2.46
+        ],
+        [
+          "Akaş",
+          2.96,
+          3.56
+        ],
+        [
+          "için",
+          3.56,
+          3.72
+        ],
+        [
+          "kırpıldı.",
+          3.72,
+          4.24
+        ],
+        [
+          "Ücretsiz,",
+          4.82,
+          5.42
+        ],
+        [
+          "doğrudan",
+          5.44,
+          6.22
+        ],
+        [
+          "tarayıcında.",
+          6.22,
+          6.76
+        ],
+        [
+          "Videoyu",
+          7.42,
+          8.02
+        ],
+        [
+          "buraya",
+          8.02,
+          8.28
+        ],
+        [
+          "bırak.",
+          8.28,
+          8.54
+        ],
+        [
+          "Bilgisayarından",
+          8.88,
+          9.48
+        ],
+        [
+          "çıkmaz.",
+          9.48,
+          9.98
+        ],
+        [
+          "Kareyi",
+          10.66,
+          11.26
+        ],
+        [
+          "önemli",
+          11.26,
+          11.6
+        ],
+        [
+          "olan",
+          11.6,
+          11.9
+        ],
+        [
+          "yere",
+          11.9,
+          12.18
+        ],
+        [
+          "sürükle.",
+          12.18,
+          12.64
+        ],
+        [
+          "Ücretsiz",
+          13.9,
+          14.5
+        ],
+        [
+          "ve",
+          14.5,
+          14.64
+        ],
+        [
+          "özel.",
+          14.64,
+          15.08
+        ],
+        [
+          "Bilgisayarında",
+          15.48,
+          16.08
+        ],
+        [
+          "çalışır,",
+          16.08,
+          16.6
+        ],
+        [
+          "hiçbir",
+          16.76,
+          17.06
+        ],
+        [
+          "şey",
+          17.06,
+          17.32
+        ],
+        [
+          "yüklenmez.",
+          17.32,
+          17.82
+        ]
+      ],
+      "from": 7.4,
+      "to": 13.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/crop-video-tr-voice.wav",
+      "text": "Yatay videon Reels'te küçücük mü görünüyor? Akış için kırpıldı. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Kareyi önemli olan yere sürükle. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "crop-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/crop-video-tr-916.mp4",
+  "poster": "out/crop-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1d23c2152beba802eb58d47f92901438"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

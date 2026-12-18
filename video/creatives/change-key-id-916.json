@@ -1,0 +1,415 @@
+{
+  "title": "Change Key of a Song: free, online, in your browser — tool demo 9:16",
+  "product": "change-key-id",
+  "format": "9:16",
+  "hook": "Tempo sama, nada baru −2",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Lagu terlalu tinggi?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "uneven",
+        "label": "Terlalu tinggi"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tempo sama, nada baru",
+      "value": "−2",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Ubah Nada Dasar Lagu · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/change-key-id-hear-before.wav",
+        "after": "assets/change-key-id-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-id-run-916.mp4",
+      "from": 1.316,
+      "to": 4.431,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-id-run-916.mp4",
+      "from": 4.431,
+      "to": 8.259,
+      "step": 2,
+      "text": "Geser nadanya",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/change-key",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−2",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Lagunya",
+          0.0,
+          0.46
+        ],
+        [
+          "terlalu",
+          0.46,
+          1.02
+        ],
+        [
+          "tinggi",
+          1.02,
+          1.4
+        ],
+        [
+          "untuk",
+          1.4,
+          1.54
+        ],
+        [
+          "dinyanyikan?",
+          1.54,
+          2.04
+        ],
+        [
+          "Masukkan",
+          8.82,
+          9.54
+        ],
+        [
+          "lagu,",
+          9.54,
+          10.02
+        ],
+        [
+          "tidak",
+          10.02,
+          10.36
+        ],
+        [
+          "keluar",
+          10.36,
+          10.66
+        ],
+        [
+          "dari",
+          10.66,
+          11.04
+        ],
+        [
+          "komputer",
+          11.04,
+          11.52
+        ],
+        [
+          "Anda.",
+          11.52,
+          11.78
+        ],
+        [
+          "Naik",
+          12.46,
+          13.18
+        ],
+        [
+          "atau",
+          13.18,
+          13.3
+        ],
+        [
+          "turun,",
+          13.3,
+          13.84
+        ],
+        [
+          "tempo",
+          13.86,
+          14.26
+        ],
+        [
+          "tetap.",
+          14.26,
+          14.76
+        ],
+        [
+          "Gratis",
+          15.48,
+          16.2
+        ],
+        [
+          "dan",
+          16.2,
+          16.36
+        ],
+        [
+          "privat,",
+          16.36,
+          16.76
+        ],
+        [
+          "jalan",
+          17.1,
+          17.58
+        ],
+        [
+          "di",
+          17.58,
+          17.7
+        ],
+        [
+          "komputer",
+          17.7,
+          18.02
+        ],
+        [
+          "Anda",
+          18.02,
+          18.24
+        ],
+        [
+          "tidak",
+          18.24,
+          18.82
+        ],
+        [
+          "ada",
+          18.82,
+          19.04
+        ],
+        [
+          "yang",
+          19.04,
+          19.2
+        ],
+        [
+          "diunggah.",
+          19.2,
+          19.64
+        ]
+      ],
+      "from": 8.9,
+      "to": 15.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/change-key-id-voice.wav",
+      "text": "Lagunya terlalu tinggi untuk dinyanyikan? Tempo sama, nada baru. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Naik atau turun, tempo tetap. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.95,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/change-key-id-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/change-key-id-hear-after.wav",
+        "at": 6.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        8.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "change-key-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/change-key-id-916.mp4",
+  "poster": "out/change-key-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2aa108e5d50ae92e1c6ed426300e2d08"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

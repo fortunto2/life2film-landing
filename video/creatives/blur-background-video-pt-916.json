@@ -1,0 +1,476 @@
+{
+  "title": "Blurred Background Video: free, online, in your browser — tool demo 9:16",
+  "product": "blur-background-video-pt",
+  "format": "9:16",
+  "hook": "Vertical, sem cortar nada 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Vídeo horizontal, feed vertical?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Minúsculo no feed"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Vertical, sem cortar nada",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Vídeo vertical com fundo desfocado · grátis, online",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/blur-background-video.mp4",
+        "labels": [
+          "Largo",
+          "Vertical, fundo desfocado"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-pt-run-916.mp4",
+      "from": 1.318,
+      "to": 3.377,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-pt-run-916.mp4",
+      "from": 3.377,
+      "to": 8.644,
+      "step": 2,
+      "text": "Preencha com blur",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/blur-background-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Um",
+          0.0,
+          0.26
+        ],
+        [
+          "vídeo",
+          0.26,
+          0.46
+        ],
+        [
+          "horizontal",
+          0.46,
+          0.9
+        ],
+        [
+          "num",
+          0.9,
+          1.44
+        ],
+        [
+          "feed",
+          1.44,
+          1.68
+        ],
+        [
+          "vertical?",
+          1.68,
+          2.04
+        ],
+        [
+          "Vertical,",
+          2.88,
+          3.52
+        ],
+        [
+          "sem",
+          3.64,
+          3.98
+        ],
+        [
+          "cortar",
+          3.98,
+          4.22
+        ],
+        [
+          "nada.",
+          4.22,
+          4.54
+        ],
+        [
+          "Grátis,",
+          5.0,
+          5.64
+        ],
+        [
+          "direto",
+          5.64,
+          6.3
+        ],
+        [
+          "no",
+          6.3,
+          6.4
+        ],
+        [
+          "navegador.",
+          6.4,
+          6.86
+        ],
+        [
+          "Solte",
+          7.44,
+          8.08
+        ],
+        [
+          "o",
+          8.08,
+          8.1
+        ],
+        [
+          "vídeo",
+          8.1,
+          8.3
+        ],
+        [
+          "aqui.",
+          8.3,
+          8.46
+        ],
+        [
+          "Ele",
+          8.66,
+          9.14
+        ],
+        [
+          "nunca",
+          9.14,
+          9.6
+        ],
+        [
+          "sai",
+          9.6,
+          9.96
+        ],
+        [
+          "do",
+          9.96,
+          10.14
+        ],
+        [
+          "seu",
+          10.14,
+          10.24
+        ],
+        [
+          "computador.",
+          10.24,
+          10.76
+        ],
+        [
+          "A",
+          11.04,
+          11.68
+        ],
+        [
+          "cópia",
+          11.68,
+          12.02
+        ],
+        [
+          "desfocada",
+          12.02,
+          12.7
+        ],
+        [
+          "preenche",
+          12.7,
+          13.18
+        ],
+        [
+          "o",
+          13.18,
+          13.22
+        ],
+        [
+          "quadro.",
+          13.22,
+          13.72
+        ],
+        [
+          "Nada",
+          13.76,
+          14.22
+        ],
+        [
+          "é",
+          14.22,
+          14.36
+        ],
+        [
+          "cortado.",
+          14.36,
+          14.84
+        ],
+        [
+          "Grátis",
+          15.8,
+          16.44
+        ],
+        [
+          "e",
+          16.44,
+          16.5
+        ],
+        [
+          "privado.",
+          16.5,
+          17.08
+        ],
+        [
+          "Roda",
+          17.16,
+          17.66
+        ],
+        [
+          "no",
+          17.66,
+          17.7
+        ],
+        [
+          "seu",
+          17.7,
+          17.86
+        ],
+        [
+          "computador",
+          17.86,
+          18.4
+        ],
+        [
+          "e",
+          18.4,
+          18.62
+        ],
+        [
+          "nada",
+          18.62,
+          19.0
+        ],
+        [
+          "é",
+          19.0,
+          19.18
+        ],
+        [
+          "enviado.",
+          19.18,
+          19.62
+        ]
+      ],
+      "from": 7.5,
+      "to": 15.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/blur-background-video-pt-voice.wav",
+      "text": "Um vídeo horizontal num feed vertical? Vertical, sem cortar nada. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. A cópia desfocada preenche o quadro, nada é cortado. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "blur-background-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/blur-background-video-pt-916.mp4",
+  "poster": "out/blur-background-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "193776275cffd0222f6611b6188deab3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

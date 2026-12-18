@@ -1,0 +1,405 @@
+{
+  "title": "Audio Joiner: free, online, in your browser — tool demo 9:16",
+  "product": "audio-joiner-ar",
+  "format": "9:16",
+  "hook": "مدموجة بترتيبك 1 ملف",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "ثلاثة تسجيلات في ملف واحد؟",
+      "dur": 3.2,
+      "scene": {
+        "kind": "many",
+        "label": "3 تسجيلات"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "مدموجة بترتيبك",
+      "value": "1",
+      "unit": "ملف",
+      "beat0": 0.0,
+      "tag": "دمج الصوت · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 7.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/audio-joiner-ar-hear-before.wav",
+        "after": "assets/audio-joiner-ar-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.6 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 3.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-ar-run-916.mp4",
+      "from": 1.313,
+      "to": 3.388,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-ar-run-916.mp4",
+      "from": 3.388,
+      "to": 7.116,
+      "step": 2,
+      "text": "ادمجها",
+      "dur": 4.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/audio-joiner",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "ملف"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.600000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 14.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "ثلاثة",
+          0.0,
+          0.62
+        ],
+        [
+          "تسجيلات",
+          0.62,
+          1.32
+        ],
+        [
+          "تريدها",
+          1.32,
+          1.76
+        ],
+        [
+          "ملفاً",
+          1.76,
+          2.18
+        ],
+        [
+          "واحدة؟",
+          2.18,
+          2.68
+        ],
+        [
+          "أفلت",
+          10.12,
+          11.02
+        ],
+        [
+          "أغنية",
+          11.02,
+          11.32
+        ],
+        [
+          "هنا.",
+          11.32,
+          11.52
+        ],
+        [
+          "لا",
+          11.7,
+          12.0
+        ],
+        [
+          "تغادر",
+          12.0,
+          12.52
+        ],
+        [
+          "جهازك",
+          12.52,
+          13.0
+        ],
+        [
+          "أبداً.",
+          13.0,
+          13.44
+        ],
+        [
+          "رتبها",
+          13.8,
+          14.7
+        ],
+        [
+          "وأضف",
+          14.7,
+          15.42
+        ],
+        [
+          "تداخلاً",
+          15.42,
+          16.1
+        ],
+        [
+          "واحفظ",
+          16.1,
+          16.68
+        ],
+        [
+          "ملفاً",
+          16.68,
+          17.1
+        ],
+        [
+          "واحداً.",
+          17.1,
+          17.64
+        ],
+        [
+          "مجاني",
+          18.08,
+          18.98
+        ],
+        [
+          "وخاص.",
+          18.98,
+          19.48
+        ],
+        [
+          "يعمل",
+          19.58,
+          20.04
+        ],
+        [
+          "على",
+          20.04,
+          20.12
+        ],
+        [
+          "جهازك.",
+          20.12,
+          20.72
+        ],
+        [
+          "ولا",
+          20.82,
+          21.28
+        ],
+        [
+          "شيء",
+          21.28,
+          21.56
+        ],
+        [
+          "يرفع.",
+          21.56,
+          21.84
+        ]
+      ],
+      "from": 10.500000000000002,
+      "to": 18.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-joiner-ar-voice.wav",
+      "text": "ثلاثة تسجيلات تريدها ملفًا واحدًا؟ مدموجة بترتيبك. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. رتّبها، وأضف تداخلًا، واحفظ ملفًا واحدًا. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.85,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/audio-joiner-ar-hear-before.wav",
+        "at": 3.7,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/audio-joiner-ar-hear-after.wav",
+        "at": 7.05,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.5500000000000003,
+        10.149999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "audio-joiner-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-joiner-ar-916.mp4",
+  "poster": "out/audio-joiner-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "44263d22d26ca1908236d3efa79db8e8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

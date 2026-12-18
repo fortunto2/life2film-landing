@@ -1,0 +1,421 @@
+{
+  "title": "Remove Part of a Video: free, online, in your browser — tool demo 9:16",
+  "product": "cut-part-of-video-tr",
+  "format": "9:16",
+  "hook": "Kısım gitti, gerisi birleşti CUT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Tek an her şeyi bozar mı?",
+      "dur": 3.4,
+      "scene": {
+        "kind": "long",
+        "size": "4:20",
+        "label": "Tek kötü an"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Kısım gitti, gerisi birleşti",
+      "value": "CUT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Bir kısmı sil videodan · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/cut-part-of-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:08.3 · −4.8 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-tr-run-916.mp4",
+      "from": 1.313,
+      "to": 4.527,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-tr-run-916.mp4",
+      "from": 4.527,
+      "to": 9.982,
+      "step": 2,
+      "text": "Kesip çıkar",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/cut-part-of-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "CUT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Ortadaki",
+          0.0,
+          0.46
+        ],
+        [
+          "tek",
+          0.46,
+          0.76
+        ],
+        [
+          "kötü",
+          0.76,
+          1.04
+        ],
+        [
+          "an",
+          1.04,
+          1.28
+        ],
+        [
+          "tüm",
+          1.28,
+          1.7
+        ],
+        [
+          "videoyu",
+          1.7,
+          2.06
+        ],
+        [
+          "mu",
+          2.06,
+          2.18
+        ],
+        [
+          "bozuyor?",
+          2.18,
+          2.62
+        ],
+        [
+          "Kısım",
+          3.22,
+          3.86
+        ],
+        [
+          "gitti,",
+          3.86,
+          4.04
+        ],
+        [
+          "gerisi",
+          4.28,
+          4.74
+        ],
+        [
+          "birleşti.",
+          4.74,
+          5.32
+        ],
+        [
+          "Ücretsiz,",
+          5.64,
+          6.28
+        ],
+        [
+          "doğrudan",
+          6.3,
+          6.9
+        ],
+        [
+          "tarayıcında.",
+          6.9,
+          7.4
+        ],
+        [
+          "Videoyu",
+          8.1,
+          8.74
+        ],
+        [
+          "buraya",
+          8.74,
+          8.98
+        ],
+        [
+          "bırak,",
+          8.98,
+          9.24
+        ],
+        [
+          "bilgisayarından",
+          9.46,
+          10.18
+        ],
+        [
+          "çıkmaz.",
+          10.18,
+          10.68
+        ],
+        [
+          "Kısmı",
+          11.32,
+          11.96
+        ],
+        [
+          "işaretle,",
+          11.96,
+          12.5
+        ],
+        [
+          "geri",
+          12.62,
+          13.1
+        ],
+        [
+          "kalanı",
+          13.1,
+          13.4
+        ],
+        [
+          "birleşsin.",
+          13.4,
+          13.92
+        ],
+        [
+          "Ücretsiz",
+          14.86,
+          15.5
+        ],
+        [
+          "ve",
+          15.5,
+          15.64
+        ],
+        [
+          "özel.",
+          15.64,
+          16.08
+        ],
+        [
+          "Bilgisayarında",
+          16.44,
+          17.08
+        ],
+        [
+          "çalışır,",
+          17.08,
+          17.58
+        ],
+        [
+          "hiçbir",
+          17.74,
+          18.06
+        ],
+        [
+          "şey",
+          18.06,
+          18.32
+        ],
+        [
+          "yüklenmez.",
+          18.32,
+          18.82
+        ]
+      ],
+      "from": 8.1,
+      "to": 14.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/cut-part-of-video-tr-voice.wav",
+      "text": "Ortadaki tek kötü an tüm videoyu mu bozuyor? Kısım gitti, gerisi birleşti. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Kısmı işaretle, geri kalanı birleşsin. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "cut-part-of-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/cut-part-of-video-tr-916.mp4",
+  "poster": "out/cut-part-of-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a603956269a3b9082b524e99f7a464b7"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

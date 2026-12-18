@@ -1,0 +1,486 @@
+{
+  "title": "Audio to Video: free, online, in your browser — tool demo 9:16",
+  "product": "audio-to-video-es",
+  "format": "9:16",
+  "hook": "Tu sonido, en video MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿YouTube no acepta MP3?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "format",
+        "file": "track.mp3",
+        "size": "6.1 MB",
+        "label": "Solo video"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tu sonido, en video",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Audio a video · gratis, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/audio-to-video.mp4",
+        "labels": [
+          "",
+          "Tu sonido, en video"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-es-run-916.mp4",
+      "from": 1.307,
+      "to": 3.342,
+      "step": 1,
+      "text": "Suelta un audio",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-es-run-916.mp4",
+      "from": 3.342,
+      "to": 13.325,
+      "step": 2,
+      "text": "Crea el video",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/audio-to-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "YouTube",
+          0.0,
+          0.44
+        ],
+        [
+          "no",
+          0.44,
+          0.74
+        ],
+        [
+          "acepta",
+          0.74,
+          1.3
+        ],
+        [
+          "un",
+          1.3,
+          1.4
+        ],
+        [
+          "MP3",
+          1.4,
+          1.86
+        ],
+        [
+          "solo.",
+          1.86,
+          2.24
+        ],
+        [
+          "Tu",
+          2.6,
+          3.2
+        ],
+        [
+          "sonido",
+          3.2,
+          3.76
+        ],
+        [
+          "en",
+          3.76,
+          4.06
+        ],
+        [
+          "video,",
+          4.06,
+          4.3
+        ],
+        [
+          "gratis",
+          4.56,
+          5.4
+        ],
+        [
+          "en",
+          5.4,
+          5.5
+        ],
+        [
+          "tu",
+          5.5,
+          5.66
+        ],
+        [
+          "navegador.",
+          5.66,
+          6.18
+        ],
+        [
+          "Suelta",
+          6.9,
+          7.5
+        ],
+        [
+          "un",
+          7.5,
+          7.56
+        ],
+        [
+          "audio,",
+          7.56,
+          7.86
+        ],
+        [
+          "nunca",
+          8.1,
+          8.66
+        ],
+        [
+          "sale",
+          8.66,
+          8.98
+        ],
+        [
+          "de",
+          8.98,
+          9.12
+        ],
+        [
+          "tu",
+          9.12,
+          9.2
+        ],
+        [
+          "equipo.",
+          9.2,
+          9.5
+        ],
+        [
+          "Tu",
+          10.2,
+          10.5
+        ],
+        [
+          "sonido,",
+          10.5,
+          11.06
+        ],
+        [
+          "una",
+          11.1,
+          11.4
+        ],
+        [
+          "portada",
+          11.4,
+          12.0
+        ],
+        [
+          "y",
+          12.0,
+          12.22
+        ],
+        [
+          "barras",
+          12.22,
+          12.74
+        ],
+        [
+          "que",
+          12.74,
+          12.86
+        ],
+        [
+          "se",
+          12.86,
+          12.94
+        ],
+        [
+          "mueven",
+          12.94,
+          13.26
+        ],
+        [
+          "con",
+          13.26,
+          13.38
+        ],
+        [
+          "él.",
+          13.38,
+          13.6
+        ],
+        [
+          "Gratis",
+          14.46,
+          15.06
+        ],
+        [
+          "y",
+          15.06,
+          15.14
+        ],
+        [
+          "privado,",
+          15.14,
+          15.68
+        ],
+        [
+          "se",
+          15.8,
+          16.1
+        ],
+        [
+          "ejecuta",
+          16.1,
+          16.64
+        ],
+        [
+          "en",
+          16.64,
+          16.66
+        ],
+        [
+          "tu",
+          16.66,
+          16.76
+        ],
+        [
+          "equipo",
+          16.76,
+          17.06
+        ],
+        [
+          "y",
+          17.06,
+          17.36
+        ],
+        [
+          "no",
+          17.36,
+          17.58
+        ],
+        [
+          "se",
+          17.58,
+          17.74
+        ],
+        [
+          "sube",
+          17.74,
+          18.04
+        ],
+        [
+          "nada.",
+          18.04,
+          18.16
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-to-video-es-voice.wav",
+      "text": "YouTube no acepta un MP3 solo. Tu sonido, en video. Gratis, en tu navegador. Suelta un audio. Nunca sale de tu equipo. Tu sonido, una portada y barras que se mueven con él. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-to-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-to-video-es-916.mp4",
+  "poster": "out/audio-to-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2ee5e95a7c4c8a0ab4a8880866f7b1e5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

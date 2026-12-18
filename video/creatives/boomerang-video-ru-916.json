@@ -1,0 +1,445 @@
+{
+  "title": "Boomerang Video Maker: free, online, in your browser — tool demo 9:16",
+  "product": "boomerang-video-ru",
+  "format": "9:16",
+  "hook": "Вперёд, назад, и снова LOOP",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Скучный клип?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "plain",
+        "label": "Кончается за секунду"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Вперёд, назад, и снова",
+      "value": "LOOP",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Бумеранг из видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/boomerang-video.mp4",
+        "labels": [
+          "Клип",
+          "Бумеранг"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-ru-run-916.mp4",
+      "from": 1.309,
+      "to": 3.357,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-ru-run-916.mp4",
+      "from": 3.357,
+      "to": 12.619,
+      "step": 2,
+      "text": "Сделайте петлю",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/boomerang-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "LOOP",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3999999999999995,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Клип,",
+          0.0,
+          0.58
+        ],
+        [
+          "который",
+          0.6,
+          0.94
+        ],
+        [
+          "кончается",
+          0.94,
+          1.52
+        ],
+        [
+          "за",
+          1.52,
+          1.72
+        ],
+        [
+          "секунду?",
+          1.72,
+          2.2
+        ],
+        [
+          "Вперед,",
+          2.66,
+          3.34
+        ],
+        [
+          "назад",
+          3.34,
+          3.72
+        ],
+        [
+          "и",
+          3.72,
+          4.18
+        ],
+        [
+          "снова.",
+          4.18,
+          4.48
+        ],
+        [
+          "Бесплатно,",
+          5.06,
+          5.74
+        ],
+        [
+          "прямо",
+          5.74,
+          6.06
+        ],
+        [
+          "в",
+          6.06,
+          6.24
+        ],
+        [
+          "браузере.",
+          6.24,
+          6.7
+        ],
+        [
+          "Бросьте",
+          7.32,
+          8.0
+        ],
+        [
+          "видео",
+          8.0,
+          8.28
+        ],
+        [
+          "сюда.",
+          8.28,
+          8.58
+        ],
+        [
+          "Оно",
+          8.78,
+          9.22
+        ],
+        [
+          "не",
+          9.22,
+          9.3
+        ],
+        [
+          "покинет",
+          9.3,
+          9.82
+        ],
+        [
+          "ваш",
+          9.82,
+          9.96
+        ],
+        [
+          "компьютер.",
+          9.96,
+          10.5
+        ],
+        [
+          "Вперед,",
+          11.1,
+          11.78
+        ],
+        [
+          "назад,",
+          11.78,
+          12.2
+        ],
+        [
+          "снова",
+          12.58,
+          13.06
+        ],
+        [
+          "в",
+          13.06,
+          13.34
+        ],
+        [
+          "один",
+          13.34,
+          13.5
+        ],
+        [
+          "клик.",
+          13.5,
+          14.0
+        ],
+        [
+          "Бесплатно",
+          14.84,
+          15.52
+        ],
+        [
+          "и",
+          15.52,
+          15.62
+        ],
+        [
+          "приватно.",
+          15.62,
+          16.24
+        ],
+        [
+          "Все",
+          16.3,
+          16.74
+        ],
+        [
+          "работает",
+          16.74,
+          17.16
+        ],
+        [
+          "на",
+          17.16,
+          17.38
+        ],
+        [
+          "вашем",
+          17.38,
+          17.68
+        ],
+        [
+          "компьютере.",
+          17.68,
+          18.2
+        ],
+        [
+          "Ничего",
+          18.24,
+          18.74
+        ],
+        [
+          "не",
+          18.74,
+          18.98
+        ],
+        [
+          "загружается.",
+          18.98,
+          19.52
+        ]
+      ],
+      "from": 7.3,
+      "to": 14.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/boomerang-video-ru-voice.wav",
+      "text": "Клип, который кончается за секунду? Вперёд, назад и снова. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Вперёд, назад, снова: в один клик. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "boomerang-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/boomerang-video-ru-916.mp4",
+  "poster": "out/boomerang-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e780ddd32f27abb4456246305c2c0e95"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

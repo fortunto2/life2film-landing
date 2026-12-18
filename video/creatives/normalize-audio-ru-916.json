@@ -1,0 +1,435 @@
+{
+  "title": "Normalize Audio: free, online, in your browser — tool demo 9:16",
+  "product": "normalize-audio-ru",
+  "format": "9:16",
+  "hook": "Ровная громкость −14 LUFS",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "То тихо, то громко?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "uneven",
+        "label": "То тихо, то громко"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Ровная громкость",
+      "value": "−14",
+      "unit": "LUFS",
+      "beat0": 0.0,
+      "tag": "Нормализовать звук · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/normalize-audio-ru-hear-before.wav",
+        "after": "assets/normalize-audio-ru-hear-after.wav",
+        "labels": [
+          "Слишком тихо · -30 LUFS",
+          "-16 LUFS"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-ru-run-916.mp4",
+      "from": 1.306,
+      "to": 3.353,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-ru-run-916.mp4",
+      "from": 3.353,
+      "to": 7.044,
+      "step": 2,
+      "text": "Выровняйте",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/normalize-audio",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−14",
+            "sub": "LUFS"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Запись",
+          0.0,
+          0.68
+        ],
+        [
+          "где",
+          0.68,
+          0.88
+        ],
+        [
+          "-то",
+          0.88,
+          1.1
+        ],
+        [
+          "тихая,",
+          1.1,
+          1.72
+        ],
+        [
+          "а",
+          1.72,
+          1.98
+        ],
+        [
+          "где",
+          1.98,
+          2.18
+        ],
+        [
+          "-то",
+          2.18,
+          2.32
+        ],
+        [
+          "громкая.",
+          2.32,
+          2.82
+        ],
+        [
+          "Бросьте",
+          9.64,
+          10.22
+        ],
+        [
+          "песню",
+          10.22,
+          10.54
+        ],
+        [
+          "сюда,",
+          10.54,
+          10.74
+        ],
+        [
+          "она",
+          10.88,
+          11.22
+        ],
+        [
+          "не",
+          11.22,
+          11.36
+        ],
+        [
+          "покинет",
+          11.36,
+          11.84
+        ],
+        [
+          "ваш",
+          11.84,
+          11.98
+        ],
+        [
+          "компьютер.",
+          11.98,
+          12.64
+        ],
+        [
+          "До",
+          13.19,
+          13.48
+        ],
+        [
+          "громкости,",
+          13.48,
+          14.3
+        ],
+        [
+          "которую",
+          14.34,
+          14.62
+        ],
+        [
+          "берут",
+          14.62,
+          15.06
+        ],
+        [
+          "платформы.",
+          15.06,
+          15.72
+        ],
+        [
+          "Бесплатно",
+          16.54,
+          17.12
+        ],
+        [
+          "и",
+          17.12,
+          17.22
+        ],
+        [
+          "приватно.",
+          17.22,
+          17.88
+        ],
+        [
+          "Все",
+          17.9,
+          18.34
+        ],
+        [
+          "работает",
+          18.34,
+          18.76
+        ],
+        [
+          "на",
+          18.76,
+          18.98
+        ],
+        [
+          "вашем",
+          18.98,
+          19.28
+        ],
+        [
+          "компьютере.",
+          19.28,
+          19.8
+        ],
+        [
+          "Ничего",
+          19.84,
+          20.34
+        ],
+        [
+          "не",
+          20.34,
+          20.58
+        ],
+        [
+          "загружается.",
+          20.58,
+          21.12
+        ]
+      ],
+      "from": 9.6,
+      "to": 16.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/normalize-audio-ru-voice.wav",
+      "text": "Запись где-то тихая, а где-то громкая? Ровная громкость. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. До громкости, которую берут платформы. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.85,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/normalize-audio-ru-hear-before.wav",
+        "at": 4.0,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/normalize-audio-ru-hear-after.wav",
+        "at": 6.75,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.85,
+        9.25
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "normalize-audio-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/normalize-audio-ru-916.mp4",
+  "poster": "out/normalize-audio-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "12160a3d519b2da1d175f348af0cad52"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

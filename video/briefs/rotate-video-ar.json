@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/rotate-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "صوّرته جانبيًا؟",
+  "line": "صوّرته جانبيًا؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "sideways",
+   "label": "مائل"
+  }
+ },
+ "hook": {
+  "text": "معتدل، بلا إعادة ترميز",
+  "value": "90°",
+  "unit": "",
+  "line": "معتدل، بلا إعادة ترميز. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/sideways.mp4",
+   "after": "assets/fixtures/out/rotate-video.mp4",
+   "labels": [
+    "جانبي",
+    "معتدل"
+   ]
+  },
+  "tag": "تدوير الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "دوّر أو اعكس، ولا إعادة ترميز.",
+   "text": "أدره",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Rotate Video: free, online, in your browser",
+  "description": "Turn a sideways video upright or mirror it, without re-encoding.",
+  "tags": [
+   "rotate video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,416 @@
+{
+  "title": "Audio to Video: free, online, in your browser — tool demo 9:16",
+  "product": "audio-to-video-ar",
+  "format": "9:16",
+  "hook": "صوتك، كفيديو MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "يوتيوب لا يقبل MP3؟",
+      "dur": 3.9,
+      "scene": {
+        "kind": "format",
+        "file": "track.mp3",
+        "size": "6.1 MB",
+        "label": "فيديو فقط"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "صوتك، كفيديو",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "الصوت إلى فيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/audio-to-video.mp4",
+        "labels": [
+          "",
+          "صوتك، كفيديو"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-ar-run-916.mp4",
+      "from": 1.313,
+      "to": 3.365,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-ar-run-916.mp4",
+      "from": 3.365,
+      "to": 12.908,
+      "step": 2,
+      "text": "اصنع الفيديو",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/audio-to-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.099999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "يوتيوب",
+          0.0,
+          0.62
+        ],
+        [
+          "لا",
+          0.62,
+          0.76
+        ],
+        [
+          "يقبل",
+          0.76,
+          1.16
+        ],
+        [
+          "ملف",
+          1.16,
+          1.5
+        ],
+        [
+          "MP3",
+          1.5,
+          2.6
+        ],
+        [
+          "واحدة",
+          2.6,
+          3.36
+        ],
+        [
+          "صوتك",
+          3.36,
+          4.58
+        ],
+        [
+          "كفيديو",
+          4.58,
+          5.4
+        ],
+        [
+          "مجاناً",
+          5.4,
+          6.34
+        ],
+        [
+          "مباشرة",
+          6.34,
+          7.1
+        ],
+        [
+          "في",
+          7.1,
+          7.32
+        ],
+        [
+          "متصفحك",
+          7.32,
+          8.06
+        ],
+        [
+          "أفلت",
+          8.06,
+          9.12
+        ],
+        [
+          "أغنية",
+          9.12,
+          9.42
+        ],
+        [
+          "هنا",
+          9.42,
+          9.62
+        ],
+        [
+          "لا",
+          9.62,
+          10.12
+        ],
+        [
+          "تغادر",
+          10.12,
+          10.64
+        ],
+        [
+          "جهازك",
+          10.64,
+          11.08
+        ],
+        [
+          "أبداً",
+          11.08,
+          11.6
+        ],
+        [
+          "صوتك",
+          12.41,
+          12.94
+        ],
+        [
+          "وغلاف",
+          12.94,
+          13.8
+        ],
+        [
+          "وأعمدة",
+          13.8,
+          14.64
+        ],
+        [
+          "تتحرك",
+          14.64,
+          15.14
+        ],
+        [
+          "معه",
+          15.14,
+          15.5
+        ],
+        [
+          "مجاني",
+          16.2,
+          16.78
+        ],
+        [
+          "وخاص",
+          16.78,
+          17.3
+        ],
+        [
+          "يعمل",
+          17.3,
+          17.84
+        ],
+        [
+          "على",
+          17.84,
+          17.92
+        ],
+        [
+          "جهازك",
+          17.92,
+          18.48
+        ],
+        [
+          "ولا",
+          18.48,
+          19.06
+        ],
+        [
+          "شيء",
+          19.06,
+          19.36
+        ],
+        [
+          "يرفع",
+          19.36,
+          19.64
+        ]
+      ],
+      "from": 8.6,
+      "to": 16.099999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-to-video-ar-voice.wav",
+      "text": "يوتيوب لا يقبل ملف MP3 وحده. صوتك، كفيديو. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. صوتك، وغلاف، وأعمدة تتحرك معه. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.749999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-to-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-to-video-ar-916.mp4",
+  "poster": "out/audio-to-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d2f1fb8c44a549aeab6f08d2e1a5271e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

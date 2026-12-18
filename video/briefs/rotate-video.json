@@ -1,0 +1,67 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/rotate-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Filmed it sideways?",
+  "line": "Filmed it sideways?",
+  "icon": "clock",
+  "scene": {
+   "kind": "sideways"
+  }
+ },
+ "hook": {
+  "text": "Upright, no re-encode",
+  "value": "90°",
+  "unit": "",
+  "line": "Upright, no re-encode. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/sideways.mp4",
+   "after": "assets/fixtures/out/rotate-video.mp4",
+   "labels": [
+    "Sideways",
+    "Upright"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Rotate or mirror, nothing is re-encoded.",
+   "text": "Turn it",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Rotate Video: free, online, in your browser",
+  "description": "Turn a sideways video upright or mirror it, without re-encoding.",
+  "tags": [
+   "rotate video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

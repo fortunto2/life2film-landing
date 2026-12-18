@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-editor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Редакторы слишком тяжёлые?",
+  "line": "Ставить тяжёлый редактор ради одного короткого видео?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Тяжёлый редактор"
+  }
+ },
+ "hook": {
+  "text": "Редактор прямо в браузере",
+  "value": "0",
+  "unit": "установок",
+  "line": "Редактор прямо в браузере. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-editor-ru.png",
+   "labels": [
+    "",
+    "Ваши клипы на таймлайне"
+   ]
+  },
+  "tag": "Монтаж видео онлайн · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте клипы сюда. Они не покинут ваш компьютер.",
+   "text": "Добавьте клипы",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Клипы на таймлайне, музыка, экспорт.",
+   "text": "Обрежьте и расставьте",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Online Video Editor: free, online, in your browser",
+  "description": "Clips on a timeline: reorder, trim, split, add music, export MP4. In your browser, nothing uploaded.",
+  "tags": [
+   "online video editor",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/reverse-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Quer ao contrário?",
+  "line": "Quer um clipe tocando ao contrário?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Ao contrário?"
+  }
+ },
+ "hook": {
+  "text": "Ao contrário, num clique",
+  "value": "REV",
+  "unit": "",
+  "line": "Ao contrário, num clique. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip4.mp4",
+   "after": "assets/fixtures/out/reverse-video.mp4",
+   "labels": [
+    "Clipe",
+    "Invertido"
+   ]
+  },
+  "tag": "Inverter vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Com o som invertido também, ou não.",
+   "text": "Inverta",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Reverse Video: free, online, in your browser",
+  "description": "Play a clip backwards, with or without its sound reversed too.",
+  "tags": [
+   "reverse video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

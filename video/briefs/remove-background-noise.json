@@ -1,0 +1,73 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/remove-background-noise/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Fan hum in every take?",
+  "line": "A fan humming under every take?",
+  "icon": "clock",
+  "scene": {
+   "kind": "noise"
+  }
+ },
+ "hook": {
+  "text": "Speech, without the hum",
+  "value": "−20",
+  "unit": "dB",
+  "line": "Speech, without the hum. Free, right in your browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "labels": [
+    "With hum",
+    "Clean"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "each": 2.8,
+   "from": 2.0
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Hum, wind and room noise, gone.",
+   "text": "Clean it",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Background Noise: free, online, in your browser",
+  "description": "Clean fan hum, wind and room noise out of speech, in a video or a recording.",
+  "tags": [
+   "remove background noise",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

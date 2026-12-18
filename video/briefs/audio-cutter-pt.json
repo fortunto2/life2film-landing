@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/audio-cutter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Só dez segundos da música?",
+  "line": "Você só precisa de dez segundos dessa música?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "3:42",
+   "label": "Você precisa de dez segundos"
+  }
+ },
+ "hook": {
+  "text": "Só o trecho que você precisa",
+  "value": "0:10",
+  "unit": "",
+  "line": "Só o trecho que você precisa. Grátis, direto no navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-cutter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 704 KB"
+   ]
+  },
+  "tag": "Cortar áudio · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte a música aqui. Ela nunca sai do seu computador.",
+   "text": "Solte a faixa",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Escolha o início e a duração, com fade suave.",
+   "text": "Corte o trecho",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Cutter: free, online, in your browser",
+  "description": "Cut a piece out of a song for a ringtone, a reel or an edit, with a soft fade.",
+  "tags": [
+   "audio cutter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

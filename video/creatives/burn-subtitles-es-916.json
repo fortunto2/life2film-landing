@@ -1,0 +1,465 @@
+{
+  "title": "Add Subtitles to Video: free, online, in your browser — tool demo 9:16",
+  "product": "burn-subtitles-es",
+  "format": "9:16",
+  "hook": "Subtítulos incrustados SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Subtítulos perdidos al subir?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "muted",
+        "label": "Subtítulos perdidos"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Subtítulos incrustados",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Añadir subtítulos al video · gratis, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/burn-subtitles.mp4",
+        "labels": [
+          "Antes",
+          "Después"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-es-run-916.mp4",
+      "from": 1.311,
+      "to": 3.773,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-es-run-916.mp4",
+      "from": 3.773,
+      "to": 9.825,
+      "step": 2,
+      "text": "Incrústalos",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/burn-subtitles",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tus",
+          0.0,
+          0.3
+        ],
+        [
+          "subtítulos",
+          0.3,
+          0.76
+        ],
+        [
+          "desaparecen",
+          0.76,
+          1.44
+        ],
+        [
+          "al",
+          1.44,
+          1.56
+        ],
+        [
+          "subir",
+          1.56,
+          1.76
+        ],
+        [
+          "el",
+          1.76,
+          1.92
+        ],
+        [
+          "video?",
+          1.92,
+          2.08
+        ],
+        [
+          "Subtítulos",
+          3.3,
+          3.82
+        ],
+        [
+          "incrustados,",
+          3.82,
+          4.34
+        ],
+        [
+          "gratis,",
+          4.52,
+          5.3
+        ],
+        [
+          "en",
+          5.3,
+          5.52
+        ],
+        [
+          "tu",
+          5.52,
+          5.6
+        ],
+        [
+          "navegador.",
+          5.6,
+          6.14
+        ],
+        [
+          "Suelta",
+          6.72,
+          7.24
+        ],
+        [
+          "un",
+          7.24,
+          7.36
+        ],
+        [
+          "video.",
+          7.36,
+          7.58
+        ],
+        [
+          "Nunca",
+          8.04,
+          8.56
+        ],
+        [
+          "sale",
+          8.56,
+          8.76
+        ],
+        [
+          "de",
+          8.76,
+          8.92
+        ],
+        [
+          "tu",
+          8.92,
+          9.0
+        ],
+        [
+          "equipo.",
+          9.0,
+          9.26
+        ],
+        [
+          "Suelta",
+          10.08,
+          10.6
+        ],
+        [
+          "el",
+          10.6,
+          10.72
+        ],
+        [
+          "video",
+          10.72,
+          10.94
+        ],
+        [
+          "y",
+          10.94,
+          11.28
+        ],
+        [
+          "el",
+          11.28,
+          11.4
+        ],
+        [
+          "archivo",
+          11.4,
+          11.88
+        ],
+        [
+          "de",
+          11.88,
+          11.94
+        ],
+        [
+          "subtítulos.",
+          11.94,
+          12.54
+        ],
+        [
+          "Gratis",
+          13.54,
+          14.06
+        ],
+        [
+          "y",
+          14.06,
+          14.14
+        ],
+        [
+          "privado.",
+          14.14,
+          14.68
+        ],
+        [
+          "Se",
+          14.7,
+          15.1
+        ],
+        [
+          "ejecuta",
+          15.1,
+          15.64
+        ],
+        [
+          "en",
+          15.64,
+          15.66
+        ],
+        [
+          "tu",
+          15.66,
+          15.76
+        ],
+        [
+          "equipo",
+          15.76,
+          16.08
+        ],
+        [
+          "y",
+          16.08,
+          16.36
+        ],
+        [
+          "no",
+          16.36,
+          16.58
+        ],
+        [
+          "se",
+          16.58,
+          16.74
+        ],
+        [
+          "sube",
+          16.74,
+          17.04
+        ],
+        [
+          "nada.",
+          17.04,
+          17.16
+        ]
+      ],
+      "from": 6.7,
+      "to": 13.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/burn-subtitles-es-voice.wav",
+      "text": "¿Tus subtítulos desaparecen al subir el video? Subtítulos incrustados. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Suelta el video y el archivo de subtítulos. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "burn-subtitles-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/burn-subtitles-es-916.mp4",
+  "poster": "out/burn-subtitles-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "be3af9bfb2791b7f6f6d7838f60e3422"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

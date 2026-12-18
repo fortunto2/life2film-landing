@@ -1,0 +1,424 @@
+{
+  "title": "Auto Subtitles: free, online, in your browser — tool demo 9:16",
+  "product": "auto-subtitles-ar",
+  "format": "9:16",
+  "hook": "ترجمة من الكلام SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "تكتب الترجمة يدويًا؟",
+      "dur": 2.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "تكتب كل كلمة"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "ترجمة من الكلام",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "ترجمة تلقائية · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "captions",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "text": [
+          "Hi, this is a quick video about our trip to Chicago.",
+          "We walked all day and the city was beautiful.",
+          "Tomorrow we take the train to San Francisco."
+        ],
+        "labels": [
+          "",
+          "الترجمة"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-ar-run-916.mp4",
+      "from": 1.333,
+      "to": 3.388,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-ar-run-916.mp4",
+      "from": 3.388,
+      "to": 96.46,
+      "step": 2,
+      "text": "يستمع",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/auto-subtitles",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "ما",
+          0.0,
+          0.26
+        ],
+        [
+          "زلت",
+          0.26,
+          0.56
+        ],
+        [
+          "تكتب",
+          0.56,
+          0.92
+        ],
+        [
+          "الترجمة",
+          0.92,
+          1.42
+        ],
+        [
+          "يدوياً؟",
+          1.42,
+          2.06
+        ],
+        [
+          "ترجمة",
+          2.71,
+          3.16
+        ],
+        [
+          "من",
+          3.16,
+          3.28
+        ],
+        [
+          "الكلام",
+          3.28,
+          3.88
+        ],
+        [
+          "مجاناً",
+          3.88,
+          4.74
+        ],
+        [
+          "مباشرة",
+          4.74,
+          5.54
+        ],
+        [
+          "في",
+          5.54,
+          5.86
+        ],
+        [
+          "متصفحك.",
+          5.86,
+          6.64
+        ],
+        [
+          "أفلت",
+          7.17,
+          7.62
+        ],
+        [
+          "فيديو",
+          7.62,
+          7.94
+        ],
+        [
+          "هنا.",
+          7.94,
+          8.08
+        ],
+        [
+          "لا",
+          8.26,
+          8.62
+        ],
+        [
+          "يغادر",
+          8.62,
+          9.2
+        ],
+        [
+          "جهازك",
+          9.2,
+          9.64
+        ],
+        [
+          "أبداً.",
+          9.64,
+          10.1
+        ],
+        [
+          "ويسبر",
+          10.79,
+          11.24
+        ],
+        [
+          "يكتب",
+          11.24,
+          11.76
+        ],
+        [
+          "كل",
+          11.76,
+          12.0
+        ],
+        [
+          "كلمة",
+          12.0,
+          12.7
+        ],
+        [
+          "داخل",
+          12.7,
+          13.32
+        ],
+        [
+          "متصفحك.",
+          13.32,
+          14.02
+        ],
+        [
+          "مجاني",
+          14.38,
+          15.28
+        ],
+        [
+          "وخاص.",
+          15.28,
+          15.8
+        ],
+        [
+          "يعمل",
+          15.86,
+          16.34
+        ],
+        [
+          "على",
+          16.34,
+          16.42
+        ],
+        [
+          "جهازك.",
+          16.42,
+          17.02
+        ],
+        [
+          "ولا",
+          17.12,
+          17.58
+        ],
+        [
+          "شيء",
+          17.58,
+          17.86
+        ],
+        [
+          "يرفع.",
+          17.86,
+          18.16
+        ]
+      ],
+      "from": 7.1,
+      "to": 14.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/auto-subtitles-ar-voice.wav",
+      "text": "ما زلت تكتب الترجمة يدويًا؟ ترجمة من الكلام. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. Whisper يكتب كل كلمة، داخل متصفحك. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "auto-subtitles-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/auto-subtitles-ar-916.mp4",
+  "poster": "out/auto-subtitles-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "452644bca2d7c9e45db5b72557df2d69"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

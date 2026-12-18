@@ -1,0 +1,395 @@
+{
+  "title": "Video Filters: free, online, in your browser — tool demo 9:16",
+  "product": "video-filters-tr",
+  "format": "9:16",
+  "hook": "Parlak, sıcak, her görünüm +40%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Çok mu karanlık?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "dark",
+        "label": "Çok karanlık"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Parlak, sıcak, her görünüm",
+      "value": "+40%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video filtreleri · ücretsiz, online",
+      "at": 0.35,
+      "dur": 5.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina-dark.mp4",
+        "after": "assets/fixtures/out/video-filters.mp4",
+        "labels": [
+          "Orijinal",
+          "Filtreli"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-tr-run-916.mp4",
+      "from": 1.314,
+      "to": 9.505,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-tr-run-916.mp4",
+      "from": 9.505,
+      "to": 14.748,
+      "step": 2,
+      "text": "Filtre seç",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-filters",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+40%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.100000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videon",
+          0.0,
+          0.5
+        ],
+        [
+          "çok",
+          0.5,
+          0.62
+        ],
+        [
+          "karanlık",
+          0.62,
+          1.18
+        ],
+        [
+          "mı",
+          1.18,
+          1.22
+        ],
+        [
+          "çıktı?",
+          1.22,
+          1.42
+        ],
+        [
+          "Parlak,",
+          2.58,
+          3.22
+        ],
+        [
+          "sıcak,",
+          3.22,
+          3.86
+        ],
+        [
+          "her",
+          3.88,
+          4.14
+        ],
+        [
+          "görünüm.",
+          4.14,
+          4.8
+        ],
+        [
+          "Ücretsiz,",
+          5.28,
+          5.92
+        ],
+        [
+          "doğrudan",
+          5.94,
+          6.7
+        ],
+        [
+          "tarayıcında.",
+          6.7,
+          7.2
+        ],
+        [
+          "Videoyu",
+          7.88,
+          8.52
+        ],
+        [
+          "buraya",
+          8.52,
+          8.76
+        ],
+        [
+          "bırak.",
+          8.76,
+          9.02
+        ],
+        [
+          "Bilgisayarından",
+          9.34,
+          9.98
+        ],
+        [
+          "çıkmaz.",
+          9.98,
+          10.48
+        ],
+        [
+          "Canlı",
+          11.2,
+          11.84
+        ],
+        [
+          "ön",
+          11.84,
+          11.94
+        ],
+        [
+          "izlemeyle.",
+          11.94,
+          12.44
+        ],
+        [
+          "Ücretsiz",
+          14.34,
+          14.98
+        ],
+        [
+          "ve",
+          14.98,
+          15.14
+        ],
+        [
+          "özel.",
+          15.14,
+          15.6
+        ],
+        [
+          "Bilgisayarında",
+          15.96,
+          16.6
+        ],
+        [
+          "çalışır,",
+          16.6,
+          17.1
+        ],
+        [
+          "hiçbir",
+          17.24,
+          17.56
+        ],
+        [
+          "şey",
+          17.56,
+          17.82
+        ],
+        [
+          "yüklenmez.",
+          17.82,
+          18.32
+        ]
+      ],
+      "from": 7.9,
+      "to": 14.100000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-filters-tr-voice.wav",
+      "text": "Videon çok karanlık mı çıktı? Parlak, sıcak, her görünüm. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Canlı önizlemeyle. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-filters-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-filters-tr-916.mp4",
+  "poster": "out/video-filters-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "14cf7776f85537e93decea139b12a5ad"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/video-collage/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "أربعة مقاطع في منشور واحد؟",
+  "line": "أربعة مقاطع تريدها في منشور واحد؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "4 مقاطع، 4 منشورات"
+  }
+ },
+ "hook": {
+  "text": "إطار واحد، أربعة مقاطع",
+  "value": "4",
+  "unit": "مقاطع",
+  "line": "إطار واحد، أربعة مقاطع. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/video-collage.mp4",
+   "labels": [
+    "4 مقاطع",
+    "إطار واحد · 0:03.8"
+   ]
+  },
+  "tag": "كولاج فيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت مقاطعك هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت مقاطعك",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "من اثنين إلى أربعة فيديوهات، تعمل معًا.",
+   "text": "اختر الشبكة",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Collage Maker: free, online, in your browser",
+  "description": "Two to four videos in one frame, in a grid, playing together.",
+  "tags": [
+   "video collage maker",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

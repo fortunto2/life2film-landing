@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/change-key/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "الأغنية أعلى من صوتك؟",
+  "line": "الأغنية أعلى من أن تغنيها معها؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "أعلى من أن تُغنّى"
+  }
+ },
+ "hook": {
+  "text": "السرعة نفسها، ومقام جديد",
+  "value": "−2",
+  "unit": "",
+  "line": "السرعة نفسها، ومقام جديد. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "تغيير مقام الأغنية · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "ارفعه أو اخفضه، وتبقى السرعة.",
+   "text": "غيّر المقام",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Change Key of a Song: free, online, in your browser",
+  "description": "Move a song up or down by semitones without changing its tempo.",
+  "tags": [
+   "change key of a song",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/add-music-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Video mudo y sin editor?",
+  "line": "¿Quieres una canción en un video pero no tienes editor?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Sin música"
+  }
+ },
+ "hook": {
+  "text": "Música para tu video",
+  "value": "+1",
+  "unit": "canción",
+  "line": "Música para tu video. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/add-music-to-video.mp4",
+   "labels": [
+    "Antes",
+    "Después"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/silence.wav",
+   "after": "assets/fixtures/out/add-music-to-video.bin",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Poner música a un video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Suelta una canción. Se recorta y se desvanece sola.",
+   "text": "Añade la canción",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Music to Video: free, online, in your browser",
+  "description": "Put a song under a video, trimmed to its length and faded out, without re-encoding the picture.",
+  "tags": [
+   "add music to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+  "title": "Add Subtitles to Video: free, online, in your browser — tool demo 9:16",
+  "product": "burn-subtitles-id",
+  "format": "9:16",
+  "hook": "Teks menempel di video SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Subtitle hilang saat unggah?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "muted",
+        "label": "Subtitle hilang"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Teks menempel di video",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Tambah Subtitle ke Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/burn-subtitles.mp4",
+        "labels": [
+          "Sebelum",
+          "Sesudah"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-id-run-916.mp4",
+      "from": 1.313,
+      "to": 3.801,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-id-run-916.mp4",
+      "from": 3.801,
+      "to": 9.82,
+      "step": 2,
+      "text": "Tanamkan",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/burn-subtitles",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Subtitle",
+          0.0,
+          0.76
+        ],
+        [
+          "Anda",
+          0.76,
+          0.94
+        ],
+        [
+          "hilang",
+          0.94,
+          1.5
+        ],
+        [
+          "setelah",
+          1.5,
+          1.84
+        ],
+        [
+          "diunggah?",
+          1.84,
+          2.2
+        ],
+        [
+          "Teks",
+          2.88,
+          3.24
+        ],
+        [
+          "menempel",
+          3.24,
+          3.72
+        ],
+        [
+          "di",
+          3.72,
+          3.8
+        ],
+        [
+          "video.",
+          3.8,
+          4.04
+        ],
+        [
+          "Gratis,",
+          4.44,
+          5.16
+        ],
+        [
+          "langsung",
+          5.16,
+          5.7
+        ],
+        [
+          "di",
+          5.7,
+          5.78
+        ],
+        [
+          "browser.",
+          5.78,
+          5.98
+        ],
+        [
+          "Masukkan",
+          6.66,
+          7.38
+        ],
+        [
+          "video,",
+          7.38,
+          7.62
+        ],
+        [
+          "tidak",
+          7.86,
+          8.24
+        ],
+        [
+          "keluar",
+          8.24,
+          8.54
+        ],
+        [
+          "dari",
+          8.54,
+          8.92
+        ],
+        [
+          "komputer",
+          8.92,
+          9.28
+        ],
+        [
+          "Anda.",
+          9.28,
+          9.5
+        ],
+        [
+          "Masukkan",
+          10.26,
+          10.98
+        ],
+        [
+          "video",
+          10.98,
+          11.26
+        ],
+        [
+          "dan",
+          11.26,
+          11.64
+        ],
+        [
+          "file",
+          11.64,
+          12.04
+        ],
+        [
+          "subtitle.",
+          12.04,
+          12.84
+        ],
+        [
+          "Gratis",
+          13.58,
+          14.3
+        ],
+        [
+          "dan",
+          14.3,
+          14.4
+        ],
+        [
+          "privat.",
+          14.4,
+          14.84
+        ],
+        [
+          "Jalan",
+          15.2,
+          15.68
+        ],
+        [
+          "di",
+          15.68,
+          15.8
+        ],
+        [
+          "komputer",
+          15.8,
+          16.12
+        ],
+        [
+          "Anda,",
+          16.12,
+          16.34
+        ],
+        [
+          "tidak",
+          16.52,
+          16.92
+        ],
+        [
+          "ada",
+          16.92,
+          17.14
+        ],
+        [
+          "yang",
+          17.14,
+          17.28
+        ],
+        [
+          "diunggah.",
+          17.28,
+          17.74
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 13.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/burn-subtitles-id-voice.wav",
+      "text": "Subtitle Anda hilang setelah diunggah? Teks menempel di video. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Masukkan video dan file subtitle. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "burn-subtitles-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/burn-subtitles-id-916.mp4",
+  "poster": "out/burn-subtitles-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b8cb5683fce8889367ec55a04ce9b89a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

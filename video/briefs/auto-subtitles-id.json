@@ -1,0 +1,96 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/auto-subtitles/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Ngetik subtitle manual?",
+  "line": "Masih mengetik subtitle manual?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Mengetik tiap kata"
+  }
+ },
+ "hook": {
+  "text": "Subtitle dari ucapan",
+  "value": "SRT",
+  "unit": "",
+  "line": "Subtitle dari ucapan. Gratis, langsung di browser.",
+  "show": {
+   "kind": "captions",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "text": [
+    "Hi, this is a quick video about our trip to Chicago.",
+    "We walked all day and the city was beautiful.",
+    "Tomorrow we take the train to San Francisco."
+   ],
+   "labels": [
+    "",
+    "Subtitle"
+   ]
+  },
+  "tag": "Subtitle Otomatis · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Whisper menulis setiap kata, langsung di browser.",
+   "text": "Ia mendengarkan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Auto Subtitles: free, online, in your browser",
+  "description": "Speech to SRT or VTT in your browser with Whisper, then burn them in with one more click.",
+  "tags": [
+   "auto subtitles",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

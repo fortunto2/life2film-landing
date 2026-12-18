@@ -1,0 +1,471 @@
+{
+  "title": "Crop Video: free, online, in your browser — tool demo 9:16",
+  "product": "crop-video-es",
+  "format": "9:16",
+  "hook": "Recortado para el feed 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Video horizontal para Reels?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Diminuto en el feed"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Recortado para el feed",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Recortar video · gratis, online",
+      "at": 0.35,
+      "dur": 3.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/crop-video.mp4",
+        "labels": [
+          "Ancho",
+          "Recortado"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-es-run-916.mp4",
+      "from": 1.309,
+      "to": 3.351,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-es-run-916.mp4",
+      "from": 3.351,
+      "to": 8.381,
+      "step": 2,
+      "text": "Elige el encuadre",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/crop-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.900000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.24
+        ],
+        [
+          "video",
+          0.24,
+          0.46
+        ],
+        [
+          "horizontal",
+          0.46,
+          0.84
+        ],
+        [
+          "se",
+          0.84,
+          1.34
+        ],
+        [
+          "ve",
+          1.34,
+          1.48
+        ],
+        [
+          "pequeño",
+          1.48,
+          1.8
+        ],
+        [
+          "en",
+          1.8,
+          2.02
+        ],
+        [
+          "Reels?",
+          2.02,
+          2.34
+        ],
+        [
+          "Recortado",
+          3.44,
+          3.88
+        ],
+        [
+          "para",
+          3.88,
+          4.04
+        ],
+        [
+          "el",
+          4.04,
+          4.2
+        ],
+        [
+          "feed.",
+          4.2,
+          4.36
+        ],
+        [
+          "Gratis",
+          4.86,
+          5.3
+        ],
+        [
+          "en",
+          5.3,
+          5.5
+        ],
+        [
+          "tu",
+          5.5,
+          5.64
+        ],
+        [
+          "navegador.",
+          5.64,
+          6.14
+        ],
+        [
+          "Suelta",
+          6.8,
+          7.24
+        ],
+        [
+          "un",
+          7.24,
+          7.36
+        ],
+        [
+          "video.",
+          7.36,
+          7.58
+        ],
+        [
+          "Nunca",
+          8.12,
+          8.56
+        ],
+        [
+          "sale",
+          8.56,
+          8.76
+        ],
+        [
+          "de",
+          8.76,
+          8.92
+        ],
+        [
+          "tu",
+          8.92,
+          9.0
+        ],
+        [
+          "equipo.",
+          9.0,
+          9.26
+        ],
+        [
+          "Arrastra",
+          10.4,
+          10.84
+        ],
+        [
+          "el",
+          10.84,
+          10.88
+        ],
+        [
+          "marco",
+          10.88,
+          11.3
+        ],
+        [
+          "a",
+          11.3,
+          11.36
+        ],
+        [
+          "lo",
+          11.36,
+          11.42
+        ],
+        [
+          "importante.",
+          11.42,
+          11.8
+        ],
+        [
+          "Gratis",
+          13.22,
+          13.66
+        ],
+        [
+          "y",
+          13.66,
+          13.74
+        ],
+        [
+          "privado.",
+          13.74,
+          14.28
+        ],
+        [
+          "Se",
+          14.3,
+          14.7
+        ],
+        [
+          "ejecuta",
+          14.7,
+          15.24
+        ],
+        [
+          "en",
+          15.24,
+          15.26
+        ],
+        [
+          "tu",
+          15.26,
+          15.36
+        ],
+        [
+          "equipo",
+          15.36,
+          15.68
+        ],
+        [
+          "y",
+          15.68,
+          15.96
+        ],
+        [
+          "no",
+          15.96,
+          16.18
+        ],
+        [
+          "se",
+          16.18,
+          16.34
+        ],
+        [
+          "sube",
+          16.34,
+          16.64
+        ],
+        [
+          "nada.",
+          16.64,
+          16.76
+        ]
+      ],
+      "from": 6.700000000000001,
+      "to": 12.900000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/crop-video-es-voice.wav",
+      "text": "¿Tu video horizontal se ve pequeño en Reels? Recortado para el feed. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Arrastra el marco a lo importante. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.550000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.450000000000003,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "crop-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/crop-video-es-916.mp4",
+  "poster": "out/crop-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1e53264c432e9389935bee201a326d85"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

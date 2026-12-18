@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/key-finder/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Em que tom é essa música?",
+  "line": "Vai misturar duas músicas, mas em que tom elas estão?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Adivinhando de ouvido"
+  }
+ },
+ "hook": {
+  "text": "Tom e código Camelot",
+  "value": "8A",
+  "unit": "",
+  "line": "Tom e código Camelot. Grátis, direto no navegador.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/key-finder-pt.png",
+   "labels": [
+    "",
+    "O tom, encontrado"
+   ]
+  },
+  "tag": "Tom da música · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte a música aqui. Ela nunca sai do seu computador.",
+   "text": "Solte a faixa",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Ele ouve o tom e dá o código Camelot.",
+   "text": "Solte a música",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Song Key Finder: free, online, in your browser",
+  "description": "Find a song's key and its Camelot code for harmonic mixing, with a second guess when it is close.",
+  "tags": [
+   "song key finder",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/normalize-audio/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "هادئ ثم عالٍ جدًا؟",
+  "line": "تسجيلك هادئ في موضع وعالٍ في آخر؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "خافت ثم صاخب"
+  }
+ },
+ "hook": {
+  "text": "مستوى صوت واحد متساوٍ",
+  "value": "−14",
+  "unit": "LUFS",
+  "line": "مستوى صوت واحد متساوٍ. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "labels": [
+    "هادئ جدًا · -30 LUFS",
+    "-16 LUFS"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "تسوية الصوت · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "إلى مستوى الصوت الذي تعتمده المنصات.",
+   "text": "سوِّه",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Normalize Audio: free, online, in your browser",
+  "description": "Bring a recording to a standard loudness, or as loud as it goes without clipping.",
+  "tags": [
+   "normalize audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

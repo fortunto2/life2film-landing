@@ -1,0 +1,456 @@
+{
+  "title": "Audio to Video: free, online, in your browser — tool demo 9:16",
+  "product": "audio-to-video-id",
+  "format": "9:16",
+  "hook": "Suara Anda, jadi video MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "YouTube tak terima MP3?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "format",
+        "file": "track.mp3",
+        "size": "6.1 MB",
+        "label": "Hanya video"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Suara Anda, jadi video",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Audio ke Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/audio-to-video.mp4",
+        "labels": [
+          "",
+          "Suara Anda, jadi video"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-id-run-916.mp4",
+      "from": 1.306,
+      "to": 3.347,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-id-run-916.mp4",
+      "from": 3.347,
+      "to": 12.975,
+      "step": 2,
+      "text": "Buat videonya",
+      "dur": 4.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/audio-to-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "YouTube",
+          0.0,
+          0.48
+        ],
+        [
+          "tidak",
+          0.48,
+          0.8
+        ],
+        [
+          "menerima",
+          0.8,
+          1.28
+        ],
+        [
+          "MP3,",
+          1.28,
+          1.66
+        ],
+        [
+          "begitu",
+          1.8,
+          2.16
+        ],
+        [
+          "saja.",
+          2.16,
+          2.42
+        ],
+        [
+          "Suara",
+          3.16,
+          3.84
+        ],
+        [
+          "Anda",
+          3.84,
+          4.02
+        ],
+        [
+          "jadi",
+          4.02,
+          4.62
+        ],
+        [
+          "video.",
+          4.62,
+          4.98
+        ],
+        [
+          "Gratis,",
+          5.36,
+          6.04
+        ],
+        [
+          "langsung",
+          6.04,
+          6.6
+        ],
+        [
+          "di",
+          6.6,
+          6.68
+        ],
+        [
+          "browser.",
+          6.68,
+          6.88
+        ],
+        [
+          "Masukkan",
+          7.66,
+          8.34
+        ],
+        [
+          "lagu,",
+          8.34,
+          8.82
+        ],
+        [
+          "tidak",
+          8.82,
+          9.16
+        ],
+        [
+          "keluar",
+          9.16,
+          9.48
+        ],
+        [
+          "dari",
+          9.48,
+          9.84
+        ],
+        [
+          "komputer",
+          9.84,
+          10.32
+        ],
+        [
+          "Anda.",
+          10.32,
+          10.56
+        ],
+        [
+          "Suara",
+          11.26,
+          11.94
+        ],
+        [
+          "Anda,",
+          11.94,
+          12.26
+        ],
+        [
+          "sampul,",
+          12.56,
+          13.54
+        ],
+        [
+          "dan",
+          13.54,
+          13.88
+        ],
+        [
+          "bar",
+          13.88,
+          14.18
+        ],
+        [
+          "yang",
+          14.18,
+          14.42
+        ],
+        [
+          "bergerak",
+          14.42,
+          14.9
+        ],
+        [
+          "mengikutinya.",
+          14.9,
+          15.42
+        ],
+        [
+          "Gratis",
+          16.32,
+          17.0
+        ],
+        [
+          "dan",
+          17.0,
+          17.16
+        ],
+        [
+          "privat.",
+          17.16,
+          17.54
+        ],
+        [
+          "Jalan",
+          17.88,
+          18.38
+        ],
+        [
+          "di",
+          18.38,
+          18.5
+        ],
+        [
+          "komputer",
+          18.5,
+          18.82
+        ],
+        [
+          "Anda,",
+          18.82,
+          19.06
+        ],
+        [
+          "tidak",
+          19.22,
+          19.62
+        ],
+        [
+          "ada",
+          19.62,
+          19.84
+        ],
+        [
+          "yang",
+          19.84,
+          20.0
+        ],
+        [
+          "diunggah.",
+          20.0,
+          20.42
+        ]
+      ],
+      "from": 7.7,
+      "to": 16.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-to-video-id-voice.wav",
+      "text": "YouTube tidak menerima MP3 begitu saja. Suara Anda, jadi video. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Suara Anda, sampul, dan bar yang bergerak mengikutinya. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-to-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-to-video-id-916.mp4",
+  "poster": "out/audio-to-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d0e904fa6a959cf4183058f1ea3ee43d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

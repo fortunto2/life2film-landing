@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-speed/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Çok mu yavaş?",
+  "line": "Videon sürünüyor mu?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "12:05",
+   "label": "Sürünüyor"
+  }
+ },
+ "hook": {
+  "text": "Hızlı ya da yavaş",
+  "value": "2×",
+  "unit": "",
+  "line": "Hızlı ya da yavaş. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/shots.mp4",
+   "after": "assets/fixtures/out/video-speed.mp4",
+   "labels": [
+    "Orijinal",
+    "4× hızlı"
+   ]
+  },
+  "tag": "Video hızı · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Dörtte birinden sekiz katına kadar.",
+   "text": "Hızı seç",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Speed: free, online, in your browser",
+  "description": "Speed a video up to 8× or slow it down to 0.25×, with or without its sound.",
+  "tags": [
+   "video speed",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

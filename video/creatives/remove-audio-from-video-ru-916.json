@@ -1,0 +1,425 @@
+{
+  "title": "Remove Audio: free, online, in your browser — tool demo 9:16",
+  "product": "remove-audio-from-video-ru",
+  "format": "9:16",
+  "hook": "Без звука, картинка цела MUTE",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Стыдный фоновый шум?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "noise",
+        "label": "Это не должны слышать"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Без звука, картинка цела",
+      "value": "MUTE",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Убрать звук из видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-audio-from-video-ru-hear-before.wav",
+        "after": "assets/remove-audio-from-video-ru-hear-after.wav",
+        "labels": [
+          "Со звуком",
+          "Без звука"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-ru-run-916.mp4",
+      "from": 1.308,
+      "to": 3.372,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-ru-run-916.mp4",
+      "from": 3.372,
+      "to": 6.028,
+      "step": 2,
+      "text": "Уберите звук",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/remove-audio-from-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MUTE",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "В",
+          0.0,
+          0.2
+        ],
+        [
+          "фоне",
+          0.2,
+          0.5
+        ],
+        [
+          "то,",
+          0.5,
+          0.68
+        ],
+        [
+          "что",
+          0.86,
+          1.24
+        ],
+        [
+          "не",
+          1.24,
+          1.36
+        ],
+        [
+          "должны",
+          1.36,
+          1.62
+        ],
+        [
+          "услышать?",
+          1.62,
+          2.24
+        ],
+        [
+          "Бросьте",
+          9.08,
+          9.64
+        ],
+        [
+          "видео",
+          9.64,
+          9.88
+        ],
+        [
+          "сюда.",
+          9.88,
+          10.18
+        ],
+        [
+          "Оно",
+          10.38,
+          10.8
+        ],
+        [
+          "не",
+          10.8,
+          10.9
+        ],
+        [
+          "покинет",
+          10.9,
+          11.4
+        ],
+        [
+          "ваш",
+          11.4,
+          11.56
+        ],
+        [
+          "компьютер.",
+          11.56,
+          12.12
+        ],
+        [
+          "Картинка",
+          12.74,
+          13.3
+        ],
+        [
+          "копируется",
+          13.3,
+          13.86
+        ],
+        [
+          "как",
+          13.86,
+          14.08
+        ],
+        [
+          "есть.",
+          14.08,
+          14.34
+        ],
+        [
+          "Бесплатно",
+          15.76,
+          16.32
+        ],
+        [
+          "и",
+          16.32,
+          16.42
+        ],
+        [
+          "приватно.",
+          16.42,
+          17.04
+        ],
+        [
+          "Все",
+          17.1,
+          17.54
+        ],
+        [
+          "работает",
+          17.54,
+          17.98
+        ],
+        [
+          "на",
+          17.98,
+          18.18
+        ],
+        [
+          "вашем",
+          18.18,
+          18.48
+        ],
+        [
+          "компьютере.",
+          18.48,
+          19.0
+        ],
+        [
+          "Ничего",
+          19.04,
+          19.54
+        ],
+        [
+          "не",
+          19.54,
+          19.78
+        ],
+        [
+          "загружается.",
+          19.78,
+          20.3
+        ]
+      ],
+      "from": 8.9,
+      "to": 15.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-audio-from-video-ru-voice.wav",
+      "text": "В фоне то, что не должны услышать? Звука нет, картинка не тронута. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Картинка копируется как есть. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.05,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-audio-from-video-ru-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-audio-from-video-ru-hear-after.wav",
+        "at": 6.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        8.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-audio-from-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-audio-from-video-ru-916.mp4",
+  "poster": "out/remove-audio-from-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "015f35e37e284644cbcbf0815b17a1b8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

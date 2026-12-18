@@ -1,0 +1,395 @@
+{
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser — tool demo 9:16",
+  "product": "sped-up-slowed-reverb-tr",
+  "format": "9:16",
+  "hook": "Sped up ya da slowed + reverb 1.25×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Sped up versiyon mu?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Editörde saatler"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sped up ya da slowed + reverb",
+      "value": "1.25×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sped up ve slowed + reverb · ücretsiz, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/sped-up-slowed-reverb-tr-hear-before.wav",
+        "after": "assets/sped-up-slowed-reverb-tr-hear-after.wav",
+        "labels": [
+          "Orijinal",
+          "Sped up · 1.25×"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-tr-run-916.mp4",
+      "from": 1.307,
+      "to": 3.355,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-tr-run-916.mp4",
+      "from": 3.355,
+      "to": 6.837,
+      "step": 2,
+      "text": "Hızı seç",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/sped-up-slowed-reverb",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1.25×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.299999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Şarkının",
+          0.0,
+          0.52
+        ],
+        [
+          "hızlandırılmış",
+          0.52,
+          1.24
+        ],
+        [
+          "versiyonu",
+          1.24,
+          1.76
+        ],
+        [
+          "mu",
+          1.76,
+          1.84
+        ],
+        [
+          "istiyorsun?",
+          1.84,
+          2.2
+        ],
+        [
+          "Şarkıyı",
+          9.0,
+          9.72
+        ],
+        [
+          "buraya",
+          9.72,
+          9.94
+        ],
+        [
+          "bırak.",
+          9.94,
+          10.18
+        ],
+        [
+          "Bilgisayarından",
+          10.38,
+          11.1
+        ],
+        [
+          "çıkmaz.",
+          11.1,
+          11.56
+        ],
+        [
+          "Sped",
+          12.48,
+          12.84
+        ],
+        [
+          "up",
+          12.84,
+          12.98
+        ],
+        [
+          "ya",
+          12.98,
+          13.18
+        ],
+        [
+          "da",
+          13.18,
+          13.34
+        ],
+        [
+          "Reverbly",
+          13.34,
+          14.04
+        ],
+        [
+          "slowed.",
+          14.04,
+          14.42
+        ],
+        [
+          "Ücretsiz",
+          15.42,
+          16.14
+        ],
+        [
+          "ve",
+          16.14,
+          16.34
+        ],
+        [
+          "özel.",
+          16.34,
+          16.78
+        ],
+        [
+          "Bilgisayarında",
+          17.08,
+          17.8
+        ],
+        [
+          "çalışır,",
+          17.8,
+          18.3
+        ],
+        [
+          "hiçbir",
+          18.44,
+          18.78
+        ],
+        [
+          "şey",
+          18.78,
+          19.02
+        ],
+        [
+          "yüklenmez.",
+          19.02,
+          19.52
+        ]
+      ],
+      "from": 9.1,
+      "to": 15.299999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/sped-up-slowed-reverb-tr-voice.wav",
+      "text": "Şarkının hızlandırılmış versiyonunu mu istiyorsun? Sped up ya da slowed + reverb. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. Sped up ya da reverb'li slowed. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.85,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-tr-hear-before.wav",
+        "at": 3.5,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-tr-hear-after.wav",
+        "at": 6.25,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.35,
+        8.75
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "sped-up-slowed-reverb-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/sped-up-slowed-reverb-tr-916.mp4",
+  "poster": "out/sped-up-slowed-reverb-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e639719098cb4e87e8821cad2950151d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

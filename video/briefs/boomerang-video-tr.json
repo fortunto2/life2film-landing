@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/boomerang-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Sıkıcı klip mi?",
+  "line": "Bir saniyede biten bir klip mi?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Bir saniyede bitti"
+  }
+ },
+ "hook": {
+  "text": "İleri, geri, tekrar",
+  "value": "LOOP",
+  "unit": "",
+  "line": "İleri, geri, tekrar. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/boomerang-video.mp4",
+   "labels": [
+    "Klip",
+    "Boomerang"
+   ]
+  },
+  "tag": "Boomerang yap · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "İleri, geri, tekrar, tek tıkla.",
+   "text": "Döngüyü yap",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Boomerang Video Maker: free, online, in your browser",
+  "description": "Turn a short clip into a boomerang: forward, backward, again.",
+  "tags": [
+   "boomerang video maker",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

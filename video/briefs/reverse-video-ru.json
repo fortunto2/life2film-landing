@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/reverse-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Хотите задом наперёд?",
+  "line": "Хотите, чтобы клип шёл задом наперёд?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Пустить задом наперёд?"
+  }
+ },
+ "hook": {
+  "text": "Задом наперёд, в один клик",
+  "value": "REV",
+  "unit": "",
+  "line": "Задом наперёд, в один клик. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip4.mp4",
+   "after": "assets/fixtures/out/reverse-video.mp4",
+   "labels": [
+    "Клип",
+    "Наоборот"
+   ]
+  },
+  "tag": "Видео задом наперёд · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Звук тоже, или нет.",
+   "text": "Разверните",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Reverse Video: free, online, in your browser",
+  "description": "Play a clip backwards, with or without its sound reversed too.",
+  "tags": [
+   "reverse video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

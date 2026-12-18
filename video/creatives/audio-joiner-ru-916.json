@@ -1,0 +1,445 @@
+{
+  "title": "Audio Joiner: free, online, in your browser — tool demo 9:16",
+  "product": "audio-joiner-ru",
+  "format": "9:16",
+  "hook": "Склеено в вашем порядке 1 файл",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Три записи, один файл?",
+      "dur": 3.6,
+      "scene": {
+        "kind": "many",
+        "label": "3 записи"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Склеено в вашем порядке",
+      "value": "1",
+      "unit": "файл",
+      "beat0": 0.0,
+      "tag": "Объединить аудио · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 7.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/audio-joiner-ru-hear-before.wav",
+        "after": "assets/audio-joiner-ru-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 МБ",
+          "MP3 · 1.6 МБ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 3.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-ru-run-916.mp4",
+      "from": 1.308,
+      "to": 3.389,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-ru-run-916.mp4",
+      "from": 3.389,
+      "to": 7.208,
+      "step": 2,
+      "text": "Склейте их",
+      "dur": 4.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/audio-joiner",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "файл"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 19.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Три",
+          0.0,
+          0.36
+        ],
+        [
+          "записи,",
+          0.36,
+          1.02
+        ],
+        [
+          "которые",
+          1.02,
+          1.4
+        ],
+        [
+          "должны",
+          1.4,
+          1.74
+        ],
+        [
+          "стать",
+          1.74,
+          2.12
+        ],
+        [
+          "одним",
+          2.12,
+          2.4
+        ],
+        [
+          "файлом?",
+          2.4,
+          3.02
+        ],
+        [
+          "Бросьте",
+          10.78,
+          11.52
+        ],
+        [
+          "песню",
+          11.52,
+          11.84
+        ],
+        [
+          "сюда.",
+          11.84,
+          12.04
+        ],
+        [
+          "Она",
+          12.16,
+          12.52
+        ],
+        [
+          "не",
+          12.52,
+          12.66
+        ],
+        [
+          "покинет",
+          12.66,
+          13.14
+        ],
+        [
+          "ваш",
+          13.14,
+          13.28
+        ],
+        [
+          "компьютер.",
+          13.28,
+          13.92
+        ],
+        [
+          "Расставьте",
+          14.4,
+          15.14
+        ],
+        [
+          "порядок,",
+          15.14,
+          15.76
+        ],
+        [
+          "добавьте",
+          15.76,
+          16.3
+        ],
+        [
+          "плавный",
+          16.3,
+          16.74
+        ],
+        [
+          "переход,",
+          16.74,
+          17.06
+        ],
+        [
+          "сохраните",
+          17.3,
+          17.86
+        ],
+        [
+          "один",
+          17.86,
+          18.18
+        ],
+        [
+          "файл.",
+          18.18,
+          18.84
+        ],
+        [
+          "Бесплатно",
+          19.48,
+          20.22
+        ],
+        [
+          "и",
+          20.22,
+          20.32
+        ],
+        [
+          "приватно.",
+          20.32,
+          20.94
+        ],
+        [
+          "Все",
+          21.0,
+          21.44
+        ],
+        [
+          "работает",
+          21.44,
+          21.86
+        ],
+        [
+          "на",
+          21.86,
+          22.08
+        ],
+        [
+          "вашем",
+          22.08,
+          22.38
+        ],
+        [
+          "компьютере.",
+          22.38,
+          22.9
+        ],
+        [
+          "Ничего",
+          22.96,
+          23.46
+        ],
+        [
+          "не",
+          23.46,
+          23.68
+        ],
+        [
+          "загружается.",
+          23.68,
+          24.22
+        ]
+      ],
+      "from": 10.9,
+      "to": 19.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-joiner-ru-voice.wav",
+      "text": "Три записи, которые должны стать одним файлом? Склеено в вашем порядке. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. Расставьте порядок, добавьте плавный переход, сохраните один файл. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 19.049999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.95,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/audio-joiner-ru-hear-before.wav",
+        "at": 4.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/audio-joiner-ru-hear-after.wav",
+        "at": 7.449999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.9499999999999997,
+        10.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "audio-joiner-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-joiner-ru-916.mp4",
+  "poster": "out/audio-joiner-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "4eecd9532e504609982a517b19b64867"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

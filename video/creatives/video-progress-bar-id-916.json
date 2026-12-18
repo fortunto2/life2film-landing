@@ -1,0 +1,444 @@
+{
+  "title": "Add Progress Bar to Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-progress-bar-id",
+  "format": "9:16",
+  "hook": "Bar yang menahan penonton 100%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Penonton pergi terlalu cepat?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "plain",
+        "label": "Di-swipe"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Bar yang menahan penonton",
+      "value": "100%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Progress Bar untuk Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/video-progress-bar.mp4",
+        "labels": [
+          "",
+          "Progress bar"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-id-run-916.mp4",
+      "from": 1.31,
+      "to": 4.263,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-id-run-916.mp4",
+      "from": 4.263,
+      "to": 9.353,
+      "step": 2,
+      "text": "Tambah bar",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-progress-bar",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "100%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.100000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Penonton",
+          0.0,
+          0.46
+        ],
+        [
+          "meninggalkan",
+          0.46,
+          1.04
+        ],
+        [
+          "video",
+          1.04,
+          1.22
+        ],
+        [
+          "Anda",
+          1.22,
+          1.52
+        ],
+        [
+          "terlalu",
+          1.52,
+          2.02
+        ],
+        [
+          "cepat?",
+          2.02,
+          2.42
+        ],
+        [
+          "Bar",
+          2.98,
+          3.32
+        ],
+        [
+          "yang",
+          3.32,
+          3.56
+        ],
+        [
+          "membuat",
+          3.56,
+          3.9
+        ],
+        [
+          "orang",
+          3.9,
+          4.16
+        ],
+        [
+          "terus",
+          4.16,
+          4.54
+        ],
+        [
+          "menonton.",
+          4.54,
+          5.06
+        ],
+        [
+          "Gratis,",
+          5.36,
+          6.04
+        ],
+        [
+          "langsung",
+          6.04,
+          6.62
+        ],
+        [
+          "di",
+          6.62,
+          6.7
+        ],
+        [
+          "browser.",
+          6.7,
+          6.88
+        ],
+        [
+          "Masukkan",
+          7.6,
+          8.28
+        ],
+        [
+          "video,",
+          8.28,
+          8.52
+        ],
+        [
+          "tidak",
+          8.76,
+          9.14
+        ],
+        [
+          "keluar",
+          9.14,
+          9.42
+        ],
+        [
+          "dari",
+          9.42,
+          9.82
+        ],
+        [
+          "komputer",
+          9.82,
+          10.18
+        ],
+        [
+          "Anda.",
+          10.18,
+          10.42
+        ],
+        [
+          "Terisi",
+          11.2,
+          11.88
+        ],
+        [
+          "saat",
+          11.88,
+          12.32
+        ],
+        [
+          "video",
+          12.32,
+          12.74
+        ],
+        [
+          "berjalan.",
+          12.74,
+          13.24
+        ],
+        [
+          "Gratis",
+          14.22,
+          14.9
+        ],
+        [
+          "dan",
+          14.9,
+          15.0
+        ],
+        [
+          "privat.",
+          15.0,
+          15.46
+        ],
+        [
+          "Jalan",
+          15.78,
+          16.28
+        ],
+        [
+          "di",
+          16.28,
+          16.4
+        ],
+        [
+          "komputer",
+          16.4,
+          16.72
+        ],
+        [
+          "Anda,",
+          16.72,
+          16.94
+        ],
+        [
+          "tidak",
+          17.12,
+          17.52
+        ],
+        [
+          "ada",
+          17.52,
+          17.74
+        ],
+        [
+          "yang",
+          17.74,
+          17.9
+        ],
+        [
+          "diunggah.",
+          17.9,
+          18.34
+        ]
+      ],
+      "from": 7.7,
+      "to": 14.100000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-progress-bar-id-voice.wav",
+      "text": "Penonton meninggalkan video Anda terlalu cepat? Bar yang membuat orang terus menonton. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Terisi saat video berjalan. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-progress-bar-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-progress-bar-id-916.mp4",
+  "poster": "out/video-progress-bar-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "49aaf5e5acf55949631db14e1023e76d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "title": "Add Music to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-music-to-video-ru",
+  "format": "9:16",
+  "hook": "Музыка под ваше видео +1 песня",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Видео без звука, нет редактора?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "muted",
+        "label": "Без музыки"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Музыка под ваше видео",
+      "value": "+1",
+      "unit": "песня",
+      "beat0": 0.0,
+      "tag": "Наложить музыку на видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/add-music-to-video.mp4",
+        "labels": [
+          "До",
+          "После"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-ru-run-916.mp4",
+      "from": 1.312,
+      "to": 3.795,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-ru-run-916.mp4",
+      "from": 3.795,
+      "to": 6.56,
+      "step": 2,
+      "text": "Добавьте песню",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/add-music-to-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+1",
+            "sub": "песня"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.200000000000003,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Нужна",
+          0.0,
+          0.48
+        ],
+        [
+          "песня",
+          0.48,
+          0.9
+        ],
+        [
+          "под",
+          0.9,
+          1.02
+        ],
+        [
+          "видео,",
+          1.02,
+          1.4
+        ],
+        [
+          "а",
+          1.58,
+          1.82
+        ],
+        [
+          "редактора",
+          1.82,
+          2.32
+        ],
+        [
+          "нет?",
+          2.32,
+          2.52
+        ],
+        [
+          "Бросьте",
+          9.28,
+          10.0
+        ],
+        [
+          "видео",
+          10.0,
+          10.26
+        ],
+        [
+          "сюда.",
+          10.26,
+          10.58
+        ],
+        [
+          "Оно",
+          10.78,
+          11.22
+        ],
+        [
+          "не",
+          11.22,
+          11.3
+        ],
+        [
+          "покинет",
+          11.3,
+          11.8
+        ],
+        [
+          "ваш",
+          11.8,
+          11.96
+        ],
+        [
+          "компьютер.",
+          11.96,
+          12.54
+        ],
+        [
+          "Бросьте",
+          12.92,
+          13.64
+        ],
+        [
+          "песню.",
+          13.64,
+          14.06
+        ],
+        [
+          "Ее",
+          14.16,
+          14.64
+        ],
+        [
+          "обрежут",
+          14.64,
+          15.18
+        ],
+        [
+          "и",
+          15.18,
+          15.36
+        ],
+        [
+          "плавно",
+          15.36,
+          15.94
+        ],
+        [
+          "приглушат.",
+          15.94,
+          16.56
+        ],
+        [
+          "Бесплатно",
+          17.3,
+          18.02
+        ],
+        [
+          "и",
+          18.02,
+          18.14
+        ],
+        [
+          "приватно.",
+          18.14,
+          18.76
+        ],
+        [
+          "Все",
+          18.8,
+          19.24
+        ],
+        [
+          "работает",
+          19.24,
+          19.66
+        ],
+        [
+          "на",
+          19.66,
+          19.88
+        ],
+        [
+          "вашем",
+          19.88,
+          20.18
+        ],
+        [
+          "компьютере.",
+          20.18,
+          20.7
+        ],
+        [
+          "Ничего",
+          20.74,
+          21.24
+        ],
+        [
+          "не",
+          21.24,
+          21.48
+        ],
+        [
+          "загружается.",
+          21.48,
+          22.02
+        ]
+      ],
+      "from": 9.3,
+      "to": 17.200000000000003
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-music-to-video-ru-voice.wav",
+      "text": "Нужна песня под видео, а редактора нет? Музыка под ваше видео. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Бросьте песню. Её обрежут и плавно приглушат. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.750000000000004,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/add-music-to-video-ru-hear-before.wav",
+        "at": 3.7,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/add-music-to-video-ru-hear-after.wav",
+        "at": 6.449999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.5500000000000003,
+        8.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "add-music-to-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-music-to-video-ru-916.mp4",
+  "poster": "out/add-music-to-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "811584a4eeffacc89ad3d12c7bd5803a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

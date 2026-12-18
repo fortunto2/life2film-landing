@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-volume-booster-id-run-916.mp4",
+  "rights": "own",
+  "product": "video-volume-booster-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/video-volume-booster/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.306,
+      "run": 3.358,
+      "saved": 4.525,
+      "end": 6.143
+    },
+    "downloads": {
+      "assets/fixtures/out/video-volume-booster-id.bin": 3.92
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-volume-booster-id-run-916"
+}

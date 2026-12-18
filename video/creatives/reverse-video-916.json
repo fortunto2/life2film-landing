@@ -1,0 +1,440 @@
+{
+  "title": "Reverse Video: free, online, in your browser — tool demo 9:16",
+  "product": "reverse-video",
+  "format": "9:16",
+  "hook": "Backwards, in one click REV",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Want it backwards?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Play it backwards?"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Backwards, in one click",
+      "value": "REV",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Reverse Video · free, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip4.mp4",
+        "after": "assets/fixtures/out/reverse-video.mp4",
+        "labels": [
+          "Clip",
+          "Reversed"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-run-916.mp4",
+      "from": 1.308,
+      "to": 3.77,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-run-916.mp4",
+      "from": 3.77,
+      "to": 8.912,
+      "step": 2,
+      "text": "Reverse it",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/reverse-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "REV",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Want",
+          0.0,
+          0.26
+        ],
+        [
+          "a",
+          0.26,
+          0.36
+        ],
+        [
+          "clip",
+          0.36,
+          0.52
+        ],
+        [
+          "to",
+          0.52,
+          0.66
+        ],
+        [
+          "play",
+          0.66,
+          0.78
+        ],
+        [
+          "backwards?",
+          0.78,
+          1.1
+        ],
+        [
+          "Backwards",
+          2.48,
+          3.04
+        ],
+        [
+          "in",
+          3.04,
+          3.3
+        ],
+        [
+          "one",
+          3.3,
+          3.6
+        ],
+        [
+          "click.",
+          3.6,
+          3.9
+        ],
+        [
+          "Free.",
+          4.1,
+          4.48
+        ],
+        [
+          "Right",
+          4.66,
+          5.04
+        ],
+        [
+          "in",
+          5.04,
+          5.18
+        ],
+        [
+          "your",
+          5.18,
+          5.28
+        ],
+        [
+          "browser.",
+          5.28,
+          5.6
+        ],
+        [
+          "Drop",
+          6.2,
+          6.76
+        ],
+        [
+          "a",
+          6.76,
+          6.86
+        ],
+        [
+          "video",
+          6.86,
+          7.12
+        ],
+        [
+          "in.",
+          7.12,
+          7.38
+        ],
+        [
+          "It",
+          7.54,
+          7.82
+        ],
+        [
+          "never",
+          7.82,
+          8.18
+        ],
+        [
+          "leaves",
+          8.18,
+          8.48
+        ],
+        [
+          "your",
+          8.48,
+          8.66
+        ],
+        [
+          "computer.",
+          8.66,
+          8.96
+        ],
+        [
+          "With",
+          9.5,
+          10.06
+        ],
+        [
+          "the",
+          10.06,
+          10.18
+        ],
+        [
+          "sound",
+          10.18,
+          10.44
+        ],
+        [
+          "reversed",
+          10.44,
+          10.76
+        ],
+        [
+          "too,",
+          10.76,
+          11.16
+        ],
+        [
+          "or",
+          11.36,
+          11.72
+        ],
+        [
+          "not.",
+          11.72,
+          11.96
+        ],
+        [
+          "Free",
+          12.7,
+          13.26
+        ],
+        [
+          "and",
+          13.26,
+          13.46
+        ],
+        [
+          "private.",
+          13.46,
+          13.86
+        ],
+        [
+          "It",
+          14.1,
+          14.4
+        ],
+        [
+          "runs",
+          14.4,
+          14.58
+        ],
+        [
+          "on",
+          14.58,
+          14.74
+        ],
+        [
+          "your",
+          14.74,
+          14.84
+        ],
+        [
+          "computer",
+          14.84,
+          15.24
+        ],
+        [
+          "and",
+          15.24,
+          15.58
+        ],
+        [
+          "nothing",
+          15.58,
+          15.92
+        ],
+        [
+          "is",
+          15.92,
+          16.12
+        ],
+        [
+          "uploaded.",
+          16.12,
+          16.38
+        ]
+      ],
+      "from": 6.300000000000001,
+      "to": 12.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/reverse-video-voice.wav",
+      "text": "Want a clip to play backwards? Backwards, in one click. Free, right in your browser. Drop a video in. It never leaves your computer. With the sound reversed too, or not. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "reverse-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/reverse-video-916.mp4",
+  "poster": "out/reverse-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "24ec1c85ae91e9972a56e8ee5e9b6c1d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.218539,
+      "changed": 0.46337573529411763,
+      "why": "pictures differ (ssim 0.219, 46.3% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.218539,
+        "changed": 0.46337573529411763,
+        "labels": [
+          "Clip",
+          "Reversed"
+        ]
+      }
+    }
+  }
+}

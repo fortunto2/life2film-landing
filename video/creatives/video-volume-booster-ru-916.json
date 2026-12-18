@@ -1,0 +1,430 @@
+{
+  "title": "Video Volume Booster: free, online, in your browser — tool demo 9:16",
+  "product": "video-volume-booster-ru",
+  "format": "9:16",
+  "hook": "Громче, без хрипа +12 дБ",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Ничего не слышно?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "quiet",
+        "label": "Не слышно"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Громче, без хрипа",
+      "value": "+12",
+      "unit": "дБ",
+      "beat0": 0.0,
+      "tag": "Сделать видео громче · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/video-volume-booster-ru-hear-before.wav",
+        "after": "assets/video-volume-booster-ru-hear-after.wav",
+        "labels": [
+          "Слишком тихо",
+          "Громче"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-ru-run-916.mp4",
+      "from": 1.309,
+      "to": 3.371,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-ru-run-916.mp4",
+      "from": 3.371,
+      "to": 6.155,
+      "step": 2,
+      "text": "Усильте",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-volume-booster",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+12",
+            "sub": "дБ"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.599999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Видео",
+          0.0,
+          0.56
+        ],
+        [
+          "слишком",
+          0.56,
+          0.8
+        ],
+        [
+          "тихое?",
+          0.8,
+          1.5
+        ],
+        [
+          "Ничего",
+          1.6,
+          2.08
+        ],
+        [
+          "не",
+          2.08,
+          2.26
+        ],
+        [
+          "слышно?",
+          2.26,
+          2.7
+        ],
+        [
+          "Бросьте",
+          9.5,
+          10.1
+        ],
+        [
+          "видео",
+          10.1,
+          10.38
+        ],
+        [
+          "сюда.",
+          10.38,
+          10.68
+        ],
+        [
+          "Оно",
+          10.9,
+          11.32
+        ],
+        [
+          "не",
+          11.32,
+          11.42
+        ],
+        [
+          "покинет",
+          11.42,
+          11.9
+        ],
+        [
+          "ваш",
+          11.9,
+          12.04
+        ],
+        [
+          "компьютер.",
+          12.04,
+          12.64
+        ],
+        [
+          "Громче,",
+          13.28,
+          13.88
+        ],
+        [
+          "без",
+          13.9,
+          14.1
+        ],
+        [
+          "хрипа,",
+          14.1,
+          14.62
+        ],
+        [
+          "картинка",
+          14.68,
+          15.34
+        ],
+        [
+          "не",
+          15.34,
+          15.42
+        ],
+        [
+          "тронута.",
+          15.42,
+          16.0
+        ],
+        [
+          "Бесплатно",
+          16.82,
+          17.42
+        ],
+        [
+          "и",
+          17.42,
+          17.54
+        ],
+        [
+          "приватно.",
+          17.54,
+          18.14
+        ],
+        [
+          "Все",
+          18.2,
+          18.64
+        ],
+        [
+          "работает",
+          18.64,
+          19.06
+        ],
+        [
+          "на",
+          19.06,
+          19.28
+        ],
+        [
+          "вашем",
+          19.28,
+          19.58
+        ],
+        [
+          "компьютере.",
+          19.58,
+          20.08
+        ],
+        [
+          "Ничего",
+          20.16,
+          20.66
+        ],
+        [
+          "не",
+          20.66,
+          20.88
+        ],
+        [
+          "загружается.",
+          20.88,
+          21.4
+        ]
+      ],
+      "from": 9.4,
+      "to": 16.599999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-volume-booster-ru-voice.wav",
+      "text": "Видео слишком тихое, ничего не слышно? Громче, без хрипа. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Громче без хрипа, картинка не тронута. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.249999999999996,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.15,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/video-volume-booster-ru-hear-before.wav",
+        "at": 3.8,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/video-volume-booster-ru-hear-after.wav",
+        "at": 6.549999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.65,
+        9.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "video-volume-booster-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-volume-booster-ru-916.mp4",
+  "poster": "out/video-volume-booster-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b5211cbe02c7f273101c5b1def012c9b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

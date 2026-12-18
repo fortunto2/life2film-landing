@@ -1,0 +1,466 @@
+{
+  "title": "Video Info: free, online, in your browser — tool demo 9:16",
+  "product": "video-info-pt",
+  "format": "9:16",
+  "hook": "Cada detalhe de um arquivo 30 fps",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "O que tem nesse arquivo?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "96 MB",
+        "label": "Upload falhou"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Cada detalhe de um arquivo",
+      "value": "30",
+      "unit": "fps",
+      "beat0": 0.0,
+      "tag": "Informações do vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-info-pt.png",
+        "labels": [
+          "",
+          "O que tem no arquivo"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-pt-run-916.mp4",
+      "from": 1.31,
+      "to": 3.373,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-pt-run-916.mp4",
+      "from": 3.373,
+      "to": 5.582,
+      "step": 2,
+      "text": "Solte o arquivo",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-info",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "30",
+            "sub": "fps"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Por",
+          0.0,
+          0.2
+        ],
+        [
+          "que",
+          0.2,
+          0.36
+        ],
+        [
+          "esse",
+          0.36,
+          0.52
+        ],
+        [
+          "arquivo",
+          0.52,
+          0.9
+        ],
+        [
+          "não",
+          0.9,
+          1.0
+        ],
+        [
+          "sobe?",
+          1.0,
+          1.4
+        ],
+        [
+          "Cada",
+          2.22,
+          2.74
+        ],
+        [
+          "detalhe",
+          2.74,
+          3.26
+        ],
+        [
+          "de",
+          3.26,
+          3.38
+        ],
+        [
+          "um",
+          3.38,
+          3.42
+        ],
+        [
+          "arquivo.",
+          3.42,
+          3.92
+        ],
+        [
+          "Grátis.",
+          4.34,
+          4.86
+        ],
+        [
+          "Direto",
+          5.02,
+          5.54
+        ],
+        [
+          "no",
+          5.54,
+          5.66
+        ],
+        [
+          "navegador.",
+          5.66,
+          6.16
+        ],
+        [
+          "Solte",
+          6.86,
+          7.38
+        ],
+        [
+          "o",
+          7.38,
+          7.4
+        ],
+        [
+          "vídeo",
+          7.4,
+          7.62
+        ],
+        [
+          "aqui.",
+          7.62,
+          7.78
+        ],
+        [
+          "Ele",
+          7.96,
+          8.44
+        ],
+        [
+          "nunca",
+          8.44,
+          8.9
+        ],
+        [
+          "sai",
+          8.9,
+          9.26
+        ],
+        [
+          "do",
+          9.26,
+          9.44
+        ],
+        [
+          "seu",
+          9.44,
+          9.54
+        ],
+        [
+          "computador.",
+          9.54,
+          10.08
+        ],
+        [
+          "Codec,",
+          10.88,
+          11.4
+        ],
+        [
+          "Bitrate,",
+          11.4,
+          11.92
+        ],
+        [
+          "Framerate",
+          12.14,
+          12.76
+        ],
+        [
+          "em",
+          12.76,
+          13.16
+        ],
+        [
+          "um",
+          13.16,
+          13.42
+        ],
+        [
+          "segundo.",
+          13.42,
+          13.76
+        ],
+        [
+          "Grátis",
+          14.9,
+          15.42
+        ],
+        [
+          "e",
+          15.42,
+          15.5
+        ],
+        [
+          "privado.",
+          15.5,
+          16.08
+        ],
+        [
+          "Roda",
+          16.14,
+          16.66
+        ],
+        [
+          "no",
+          16.66,
+          16.7
+        ],
+        [
+          "seu",
+          16.7,
+          16.88
+        ],
+        [
+          "computador",
+          16.88,
+          17.4
+        ],
+        [
+          "e",
+          17.4,
+          17.62
+        ],
+        [
+          "nada",
+          17.62,
+          18.04
+        ],
+        [
+          "é",
+          18.04,
+          18.18
+        ],
+        [
+          "enviado.",
+          18.18,
+          18.62
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 14.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-info-pt-voice.wav",
+      "text": "Por que esse arquivo não sobe? Cada detalhe de um arquivo. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Codec, bitrate, frame rate, em um segundo. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-info-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-info-pt-916.mp4",
+  "poster": "out/video-info-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "658029297627e9afd99f9f181d9e0268"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

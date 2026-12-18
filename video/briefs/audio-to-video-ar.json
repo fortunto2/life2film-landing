@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/audio-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "يوتيوب لا يقبل MP3؟",
+  "line": "يوتيوب لا يقبل ملف MP3 وحده.",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "track.mp3",
+   "size": "6.1 MB",
+   "label": "فيديو فقط"
+  }
+ },
+ "hook": {
+  "text": "صوتك، كفيديو",
+  "value": "MP4",
+  "unit": "",
+  "line": "صوتك، كفيديو. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/audio-to-video.mp4",
+   "labels": [
+    "",
+    "صوتك، كفيديو"
+   ]
+  },
+  "tag": "الصوت إلى فيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "صوتك، وغلاف، وأعمدة تتحرك معه.",
+   "text": "اصنع الفيديو",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio to Video: free, online, in your browser",
+  "description": "Turn an MP3 into an MP4 for YouTube: a cover image, your sound, and bars that move with it.",
+  "tags": [
+   "audio to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

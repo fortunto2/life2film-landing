@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-merge-videos-ar-run-916.mp4",
+  "rights": "own",
+  "product": "merge-videos-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/merge-videos/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.313,
+      "run": 3.373,
+      "saved": 7.968,
+      "end": 9.572
+    },
+    "downloads": {
+      "assets/fixtures/out/merge-videos-ar.bin": 7.35
+    }
+  },
+  "kind": "asset",
+  "id": "capture-merge-videos-ar-run-916"
+}

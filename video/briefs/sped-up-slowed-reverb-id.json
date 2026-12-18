@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/sped-up-slowed-reverb/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Mau versi sped up?",
+  "line": "Mau versi sped up dari lagu Anda?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Berjam-jam di editor"
+  }
+ },
+ "hook": {
+  "text": "Sped up, atau slowed dan reverb",
+  "value": "1.25×",
+  "unit": "",
+  "line": "Sped up, atau slowed dan reverb. Gratis, langsung di browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "labels": [
+    "Asli",
+    "Sped up · 1.25×"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Sped Up & Slowed + Reverb · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan lagu",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sped up, atau diperlambat dengan reverb.",
+   "text": "Pilih kecepatan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser",
+  "description": "Make the sped up or slowed + reverb version of a song, or any speed in between.",
+  "tags": [
+   "sped up & slowed + reverb",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

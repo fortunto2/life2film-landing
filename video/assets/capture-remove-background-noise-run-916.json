@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-remove-background-noise-run-916.mp4",
+  "rights": "own",
+  "product": "remove-background-noise",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/remove-background-noise/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.314,
+      "run": 3.365,
+      "saved": 7.071,
+      "end": 8.673
+    },
+    "downloads": {
+      "assets/fixtures/out/remove-background-noise.bin": 6.467
+    }
+  },
+  "kind": "asset",
+  "id": "capture-remove-background-noise-run-916"
+}

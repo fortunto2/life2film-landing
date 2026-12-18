@@ -1,0 +1,405 @@
+{
+  "title": "Rotate Video: free, online, in your browser — tool demo 9:16",
+  "product": "rotate-video-tr",
+  "format": "9:16",
+  "hook": "Dik, yeniden kodlamadan 90°",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Yan mı çektin?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "sideways",
+        "label": "Yan yatmış"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dik, yeniden kodlamadan",
+      "value": "90°",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Döndür video · ücretsiz, online",
+      "at": 0.35,
+      "dur": 5.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/sideways.mp4",
+        "after": "assets/fixtures/out/rotate-video.mp4",
+        "labels": [
+          "Yan",
+          "Dik"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-tr-run-916.mp4",
+      "from": 1.309,
+      "to": 3.368,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-tr-run-916.mp4",
+      "from": 3.368,
+      "to": 6.039,
+      "step": 2,
+      "text": "Çevir",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/rotate-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "90°",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Yan",
+          0.0,
+          0.32
+        ],
+        [
+          "mı",
+          0.32,
+          0.46
+        ],
+        [
+          "çektin?",
+          0.46,
+          0.9
+        ],
+        [
+          "Dik,",
+          2.52,
+          2.94
+        ],
+        [
+          "yeniden",
+          2.96,
+          3.42
+        ],
+        [
+          "kodlamadan,",
+          3.42,
+          4.1
+        ],
+        [
+          "ücretsiz,",
+          4.28,
+          5.38
+        ],
+        [
+          "doğrudan",
+          5.4,
+          6.04
+        ],
+        [
+          "tarayıcında.",
+          6.04,
+          6.6
+        ],
+        [
+          "Videoyu",
+          7.5,
+          7.92
+        ],
+        [
+          "buraya",
+          7.92,
+          8.18
+        ],
+        [
+          "bırak,",
+          8.18,
+          8.44
+        ],
+        [
+          "bilgisayarından",
+          8.66,
+          9.38
+        ],
+        [
+          "çıkmaz.",
+          9.38,
+          9.88
+        ],
+        [
+          "Döndür",
+          10.6,
+          11.42
+        ],
+        [
+          "ya",
+          11.42,
+          11.6
+        ],
+        [
+          "da",
+          11.6,
+          11.72
+        ],
+        [
+          "aynala,",
+          11.72,
+          12.16
+        ],
+        [
+          "hiçbir",
+          12.36,
+          12.72
+        ],
+        [
+          "şey",
+          12.72,
+          13.14
+        ],
+        [
+          "yeniden",
+          13.14,
+          13.56
+        ],
+        [
+          "kodlanmaz.",
+          13.56,
+          14.2
+        ],
+        [
+          "Ücretsiz",
+          15.12,
+          15.96
+        ],
+        [
+          "ve",
+          15.96,
+          16.16
+        ],
+        [
+          "özel,",
+          16.16,
+          16.58
+        ],
+        [
+          "bilgisayarında",
+          16.76,
+          17.6
+        ],
+        [
+          "çalışır,",
+          17.6,
+          18.14
+        ],
+        [
+          "hiçbir",
+          18.26,
+          18.56
+        ],
+        [
+          "şey",
+          18.56,
+          18.82
+        ],
+        [
+          "yüklenmez.",
+          18.82,
+          19.34
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 15.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/rotate-video-tr-voice.wav",
+      "text": "Yan mı çektin? Dik, yeniden kodlamadan. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Döndür ya da aynala, hiçbir şey yeniden kodlanmaz. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "rotate-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/rotate-video-tr-916.mp4",
+  "poster": "out/rotate-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "9eb8ff70ebffb2b5057c6b822520d00d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

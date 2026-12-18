@@ -1,0 +1,433 @@
+{
+  "title": "Video Info: free, online, in your browser — tool demo 9:16",
+  "product": "video-info",
+  "format": "9:16",
+  "hook": "Every detail of a file 30 fps",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "What's in this file?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "96 MB",
+        "label": "Upload failed"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Every detail of a file",
+      "value": "30",
+      "unit": "fps",
+      "beat0": 0.0,
+      "tag": "Video Info · free, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-info.png",
+        "labels": [
+          "",
+          "What's in this file"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-run-916.mp4",
+      "from": 1.36,
+      "to": 3.427,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-run-916.mp4",
+      "from": 3.427,
+      "to": 5.631,
+      "step": 2,
+      "text": "Drop the file",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-info",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "30",
+            "sub": "fps"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Why",
+          0.0,
+          0.32
+        ],
+        [
+          "won't",
+          0.32,
+          0.58
+        ],
+        [
+          "this",
+          0.58,
+          0.66
+        ],
+        [
+          "file",
+          0.66,
+          0.96
+        ],
+        [
+          "upload?",
+          0.96,
+          1.28
+        ],
+        [
+          "Every",
+          2.2,
+          2.8
+        ],
+        [
+          "detail",
+          2.8,
+          3.26
+        ],
+        [
+          "of",
+          3.26,
+          3.48
+        ],
+        [
+          "a",
+          3.48,
+          3.52
+        ],
+        [
+          "file.",
+          3.52,
+          3.82
+        ],
+        [
+          "Free.",
+          4.0,
+          4.4
+        ],
+        [
+          "Right",
+          4.58,
+          4.98
+        ],
+        [
+          "in",
+          4.98,
+          5.16
+        ],
+        [
+          "your",
+          5.16,
+          5.24
+        ],
+        [
+          "browser.",
+          5.24,
+          5.56
+        ],
+        [
+          "Drop",
+          6.06,
+          6.66
+        ],
+        [
+          "a",
+          6.66,
+          6.78
+        ],
+        [
+          "video",
+          6.78,
+          7.02
+        ],
+        [
+          "in.",
+          7.02,
+          7.28
+        ],
+        [
+          "It",
+          7.44,
+          7.72
+        ],
+        [
+          "never",
+          7.72,
+          8.08
+        ],
+        [
+          "leaves",
+          8.08,
+          8.38
+        ],
+        [
+          "your",
+          8.38,
+          8.56
+        ],
+        [
+          "computer.",
+          8.56,
+          8.84
+        ],
+        [
+          "Codec,",
+          9.7,
+          10.3
+        ],
+        [
+          "bitrate,",
+          10.3,
+          10.82
+        ],
+        [
+          "frame",
+          11.04,
+          11.38
+        ],
+        [
+          "rate,",
+          11.38,
+          11.68
+        ],
+        [
+          "in",
+          11.8,
+          12.04
+        ],
+        [
+          "a",
+          12.04,
+          12.12
+        ],
+        [
+          "second.",
+          12.12,
+          12.46
+        ],
+        [
+          "Free",
+          13.06,
+          13.66
+        ],
+        [
+          "and",
+          13.66,
+          13.96
+        ],
+        [
+          "private.",
+          13.96,
+          14.34
+        ],
+        [
+          "It",
+          14.58,
+          14.88
+        ],
+        [
+          "runs",
+          14.88,
+          15.08
+        ],
+        [
+          "on",
+          15.08,
+          15.24
+        ],
+        [
+          "your",
+          15.24,
+          15.34
+        ],
+        [
+          "computer",
+          15.34,
+          15.74
+        ],
+        [
+          "and",
+          15.74,
+          16.06
+        ],
+        [
+          "nothing",
+          16.06,
+          16.42
+        ],
+        [
+          "is",
+          16.42,
+          16.62
+        ],
+        [
+          "uploaded.",
+          16.62,
+          16.88
+        ]
+      ],
+      "from": 6.2,
+      "to": 13.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-info-voice.wav",
+      "text": "Why won't this file upload? Every detail of a file. Free, right in your browser. Drop a video in. It never leaves your computer. Codec, bitrate, frame rate, in a second. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.85,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-info-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-info-916.mp4",
+  "poster": "out/video-info-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "55e878d53b884642fdfea6e5bdbc3e04"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "one picture: the result alone",
+      "measured": {
+        "kind": "alone"
+      }
+    }
+  }
+}

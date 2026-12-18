@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-add-logo-to-video-ar-run-916.mp4",
+  "rights": "own",
+  "product": "add-logo-to-video-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/add-logo-to-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.305,
+      "run": 4.721,
+      "saved": 8.496,
+      "end": 10.098
+    },
+    "downloads": {
+      "assets/fixtures/out/add-logo-to-video-ar.bin": 7.89
+    }
+  },
+  "kind": "asset",
+  "id": "capture-add-logo-to-video-ar-run-916"
+}

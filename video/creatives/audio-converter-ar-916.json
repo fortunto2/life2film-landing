@@ -1,0 +1,437 @@
+{
+  "title": "Audio Converter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-converter-ar",
+  "format": "9:16",
+  "hook": "أي صوت، بأي صيغة MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "صيغة صوت خاطئة مجددًا؟",
+      "dur": 4.6,
+      "scene": {
+        "kind": "format",
+        "file": "song.m4a",
+        "size": "7.8 MB",
+        "label": "التطبيق يريد MP3"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أي صوت، بأي صيغة",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "محول الصوت · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.1,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-converter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-ar-run-916.mp4",
+      "from": 1.336,
+      "to": 3.4,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-ar-run-916.mp4",
+      "from": 3.4,
+      "to": 6.899,
+      "step": 2,
+      "text": "اختر الصيغة",
+      "dur": 5.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/audio-converter",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "التطبيق",
+          0.0,
+          0.62
+        ],
+        [
+          "يريد",
+          0.62,
+          1.14
+        ],
+        [
+          "MP3",
+          1.14,
+          2.12
+        ],
+        [
+          "وعندك",
+          2.12,
+          2.98
+        ],
+        [
+          "M4A؟",
+          2.98,
+          4.06
+        ],
+        [
+          "أي",
+          4.26,
+          4.82
+        ],
+        [
+          "صوت",
+          4.82,
+          5.4
+        ],
+        [
+          "بأي",
+          5.4,
+          6.02
+        ],
+        [
+          "صيغة",
+          6.02,
+          6.56
+        ],
+        [
+          "مجاناً",
+          6.56,
+          7.52
+        ],
+        [
+          "مباشرة",
+          7.52,
+          8.28
+        ],
+        [
+          "في",
+          8.28,
+          8.4
+        ],
+        [
+          "متصفحك.",
+          8.4,
+          9.14
+        ],
+        [
+          "أفلت",
+          9.56,
+          10.12
+        ],
+        [
+          "أغنية",
+          10.12,
+          10.42
+        ],
+        [
+          "هنا،",
+          10.42,
+          10.82
+        ],
+        [
+          "لا",
+          10.82,
+          11.1
+        ],
+        [
+          "تغادر",
+          11.1,
+          11.64
+        ],
+        [
+          "جهازك",
+          11.64,
+          12.08
+        ],
+        [
+          "أبداً.",
+          12.08,
+          12.54
+        ],
+        [
+          "اختر",
+          13.16,
+          13.72
+        ],
+        [
+          "MP3",
+          13.72,
+          14.54
+        ],
+        [
+          "أو",
+          14.54,
+          15.12
+        ],
+        [
+          "WAV",
+          15.12,
+          16.04
+        ],
+        [
+          "أو",
+          16.04,
+          16.12
+        ],
+        [
+          "OGG",
+          16.12,
+          16.7
+        ],
+        [
+          "ومعدل",
+          16.7,
+          17.66
+        ],
+        [
+          "البت.",
+          17.66,
+          17.98
+        ],
+        [
+          "مجاني",
+          18.72,
+          19.28
+        ],
+        [
+          "وخاص،",
+          19.28,
+          19.86
+        ],
+        [
+          "يعمل",
+          19.86,
+          20.34
+        ],
+        [
+          "على",
+          20.34,
+          20.42
+        ],
+        [
+          "جهازك،",
+          20.42,
+          21.12
+        ],
+        [
+          "ولا",
+          21.12,
+          21.56
+        ],
+        [
+          "شيء",
+          21.56,
+          21.86
+        ],
+        [
+          "يرفع.",
+          21.86,
+          22.18
+        ]
+      ],
+      "from": 9.6,
+      "to": 18.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-converter-ar-voice.wav",
+      "text": "التطبيق يريد MP3 وعندك M4A؟ أي صوت، بأي صيغة. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. اختر MP3 أو WAV أو OGG، ومعدل البت. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 4.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-converter-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-converter-ar-916.mp4",
+  "poster": "out/audio-converter-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3a930c24eef648b079ef82022556e412"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

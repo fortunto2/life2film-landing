@@ -1,0 +1,405 @@
+{
+  "title": "Remove Audio: free, online, in your browser — tool demo 9:16",
+  "product": "remove-audio-from-video-ar",
+  "format": "9:16",
+  "hook": "صامت، والصورة كما هي MUTE",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "ضجيج خلفية محرج؟",
+      "dur": 2.8,
+      "scene": {
+        "kind": "noise",
+        "label": "لا تريد أن يُسمع"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "صامت، والصورة كما هي",
+      "value": "MUTE",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "إزالة الصوت من الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-audio-from-video-ar-hear-before.wav",
+        "after": "assets/remove-audio-from-video-ar-hear-after.wav",
+        "labels": [
+          "بصوت",
+          "صامت"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.384,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-ar-run-916.mp4",
+      "from": 3.384,
+      "to": 6.049,
+      "step": 2,
+      "text": "احذف الصوت",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/remove-audio-from-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MUTE",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "شيء",
+          0.0,
+          0.44
+        ],
+        [
+          "في",
+          0.44,
+          0.6
+        ],
+        [
+          "الخلفية",
+          0.6,
+          1.08
+        ],
+        [
+          "لا",
+          1.08,
+          1.26
+        ],
+        [
+          "تريد",
+          1.26,
+          1.7
+        ],
+        [
+          "أن",
+          1.7,
+          1.76
+        ],
+        [
+          "يسمع؟",
+          1.76,
+          2.28
+        ],
+        [
+          "أفلت",
+          8.74,
+          9.42
+        ],
+        [
+          "فيديو",
+          9.42,
+          9.72
+        ],
+        [
+          "هنا.",
+          9.72,
+          9.88
+        ],
+        [
+          "لا",
+          10.06,
+          10.42
+        ],
+        [
+          "يغادر",
+          10.42,
+          11.0
+        ],
+        [
+          "جهازك",
+          11.0,
+          11.44
+        ],
+        [
+          "أبداً.",
+          11.44,
+          11.88
+        ],
+        [
+          "تنسخ",
+          12.3,
+          12.98
+        ],
+        [
+          "الصورة",
+          12.98,
+          13.42
+        ],
+        [
+          "كما",
+          13.42,
+          13.74
+        ],
+        [
+          "هي.",
+          13.74,
+          13.9
+        ],
+        [
+          "مجاني",
+          15.3,
+          15.98
+        ],
+        [
+          "وخاص.",
+          15.98,
+          16.48
+        ],
+        [
+          "يعمل",
+          16.58,
+          17.04
+        ],
+        [
+          "على",
+          17.04,
+          17.12
+        ],
+        [
+          "جهازك.",
+          17.12,
+          17.72
+        ],
+        [
+          "ولا",
+          17.82,
+          18.28
+        ],
+        [
+          "شيء",
+          18.28,
+          18.56
+        ],
+        [
+          "يرفع.",
+          18.56,
+          18.84
+        ]
+      ],
+      "from": 8.9,
+      "to": 15.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-audio-from-video-ar-voice.wav",
+      "text": "شيء في الخلفية لا تريد أن يُسمع؟ صامت، والصورة كما هي. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. تُنسخ الصورة كما هي. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.850000000000001,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-audio-from-video-ar-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-audio-from-video-ar-hear-after.wav",
+        "at": 6.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        8.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-audio-from-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-audio-from-video-ar-916.mp4",
+  "poster": "out/remove-audio-from-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "0b8d0ec897b8973b7997d7a135121c30"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

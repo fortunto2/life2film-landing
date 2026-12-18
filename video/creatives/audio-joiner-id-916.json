@@ -1,0 +1,435 @@
+{
+  "title": "Audio Joiner: free, online, in your browser — tool demo 9:16",
+  "product": "audio-joiner-id",
+  "format": "9:16",
+  "hook": "Digabung sesuai urutan Anda 1 file",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Tiga rekaman, satu file?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "many",
+        "label": "3 rekaman"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Digabung sesuai urutan Anda",
+      "value": "1",
+      "unit": "file",
+      "beat0": 0.0,
+      "tag": "Gabung Audio · gratis, online",
+      "at": 0.35,
+      "dur": 7.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/audio-joiner-id-hear-before.wav",
+        "after": "assets/audio-joiner-id-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.6 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 3.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-id-run-916.mp4",
+      "from": 1.31,
+      "to": 3.393,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-id-run-916.mp4",
+      "from": 3.393,
+      "to": 7.195,
+      "step": 2,
+      "text": "Gabungkan",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/audio-joiner",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "file"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.600000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 14.200000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Tiga",
+          0.0,
+          0.34
+        ],
+        [
+          "rekaman",
+          0.34,
+          0.86
+        ],
+        [
+          "yang",
+          0.86,
+          1.1
+        ],
+        [
+          "seharusnya",
+          1.1,
+          1.62
+        ],
+        [
+          "jadi",
+          1.62,
+          1.78
+        ],
+        [
+          "satu",
+          1.78,
+          2.18
+        ],
+        [
+          "file?",
+          2.18,
+          2.52
+        ],
+        [
+          "Masukkan",
+          10.46,
+          11.14
+        ],
+        [
+          "lagu,",
+          11.14,
+          11.6
+        ],
+        [
+          "tidak",
+          11.6,
+          11.94
+        ],
+        [
+          "keluar",
+          11.94,
+          12.26
+        ],
+        [
+          "dari",
+          12.26,
+          12.64
+        ],
+        [
+          "komputer",
+          12.64,
+          13.12
+        ],
+        [
+          "Anda.",
+          13.12,
+          13.36
+        ],
+        [
+          "Atur",
+          13.96,
+          14.64
+        ],
+        [
+          "urutan,",
+          14.64,
+          15.02
+        ],
+        [
+          "tambah",
+          15.26,
+          15.8
+        ],
+        [
+          "crossfade,",
+          15.8,
+          16.42
+        ],
+        [
+          "simpen",
+          16.46,
+          16.98
+        ],
+        [
+          "satu",
+          16.98,
+          17.12
+        ],
+        [
+          "file.",
+          17.12,
+          17.46
+        ],
+        [
+          "Gratis",
+          18.42,
+          19.1
+        ],
+        [
+          "dan",
+          19.1,
+          19.28
+        ],
+        [
+          "privat,",
+          19.28,
+          19.66
+        ],
+        [
+          "jalan",
+          20.0,
+          20.48
+        ],
+        [
+          "di",
+          20.48,
+          20.6
+        ],
+        [
+          "komputer",
+          20.6,
+          20.92
+        ],
+        [
+          "Anda",
+          20.92,
+          21.16
+        ],
+        [
+          "tidak",
+          21.16,
+          21.72
+        ],
+        [
+          "ada",
+          21.72,
+          21.94
+        ],
+        [
+          "yang",
+          21.94,
+          22.1
+        ],
+        [
+          "diunggah.",
+          22.1,
+          22.54
+        ]
+      ],
+      "from": 10.500000000000002,
+      "to": 18.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-joiner-id-voice.wav",
+      "text": "Tiga rekaman yang seharusnya jadi satu file? Digabung sesuai urutan Anda. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Atur urutan, tambah crossfade, simpan satu file. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.85,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/audio-joiner-id-hear-before.wav",
+        "at": 3.7,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/audio-joiner-id-hear-after.wav",
+        "at": 7.05,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.5500000000000003,
+        10.149999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "audio-joiner-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-joiner-id-916.mp4",
+  "poster": "out/audio-joiner-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6030ad790a8891f9b3ab7bb591f55eec"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

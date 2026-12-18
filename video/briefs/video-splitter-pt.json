@@ -1,0 +1,84 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/video-splitter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Vídeo longo, vários Shorts?",
+  "line": "Um vídeo longo, mas você precisa de Shorts?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "0:23",
+   "label": "Um vídeo longo"
+  }
+ },
+ "hook": {
+  "text": "Dividido nas trocas de cena",
+  "value": "3",
+  "unit": "cenas encontradas",
+  "line": "Dividido nas trocas de cena. Grátis, direto no navegador.",
+  "tag": "Dividir vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Ele divide onde as cenas mudam.",
+   "text": "Solte o vídeo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Splitter: free, online, in your browser",
+  "description": "Cut a long video into Reels or Shorts that start on a shot change instead of every 30 seconds, ranked by picture quality.",
+  "tags": [
+   "video splitter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-change-key-ru-run-916.mp4",
+  "rights": "own",
+  "product": "change-key-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/change-key/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.312,
+      "run": 4.435,
+      "saved": 6.742,
+      "end": 8.345
+    },
+    "downloads": {
+      "assets/fixtures/out/change-key-ru.bin": 6.114
+    }
+  },
+  "kind": "asset",
+  "id": "capture-change-key-ru-run-916"
+}

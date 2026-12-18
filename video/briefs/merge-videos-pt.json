@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/merge-videos/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Cinco clipes, um vídeo?",
+  "line": "Cinco clipes que deveriam ser um vídeo só?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "5 clipes"
+  }
+ },
+ "hook": {
+  "text": "Juntos, na sua ordem",
+  "value": "1",
+  "unit": "vídeo",
+  "line": "Juntos, na sua ordem. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1.mp4",
+   "after": "assets/fixtures/out/merge-videos.mp4",
+   "labels": [
+    "3 clipes",
+    "Um filme · 0:14.9"
+   ]
+  },
+  "tag": "Juntar vídeos · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte seus clipes aqui. Eles nunca saem do seu computador.",
+   "text": "Solte seus clipes",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Arraste na ordem e junte.",
+   "text": "Defina a ordem",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Merge Videos: free, online, in your browser",
+  "description": "Join two or more videos into one file, in the order you set.",
+  "tags": [
+   "merge videos",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

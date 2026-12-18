@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-to-gif/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Lo quieres en GIF?",
+  "line": "¿El chat solo acepta GIF?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "38 MB",
+   "label": "El chat pide un GIF"
+  }
+ },
+ "hook": {
+  "text": "Un GIF de cualquier clip",
+  "value": "GIF",
+  "unit": "",
+  "line": "Un GIF de cualquier clip. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/video-to-gif.mp4",
+   "labels": [
+    "MP4",
+    "GIF"
+   ]
+  },
+  "tag": "Video a GIF · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Inicio, duración, fps y ancho.",
+   "text": "Elige el momento",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video to GIF: free, online, in your browser",
+  "description": "Turn a few seconds of a video into a GIF: pick the start, length, frame rate and width.",
+  "tags": [
+   "video to gif",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

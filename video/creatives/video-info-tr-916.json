@@ -1,0 +1,406 @@
+{
+  "title": "Video Info: free, online, in your browser — tool demo 9:16",
+  "product": "video-info-tr",
+  "format": "9:16",
+  "hook": "Dosyanın her ayrıntısı 30 fps",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Bu dosyada ne var?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "96 MB",
+        "label": "Yükleme başarısız"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dosyanın her ayrıntısı",
+      "value": "30",
+      "unit": "fps",
+      "beat0": 0.0,
+      "tag": "Video bilgisi · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-info-tr.png",
+        "labels": [
+          "",
+          "Dosyada ne var"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-tr-run-916.mp4",
+      "from": 1.312,
+      "to": 3.356,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-tr-run-916.mp4",
+      "from": 3.356,
+      "to": 5.565,
+      "step": 2,
+      "text": "Dosyayı bırak",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-info",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "30",
+            "sub": "fps"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Bu",
+          0.0,
+          0.28
+        ],
+        [
+          "dosya",
+          0.28,
+          0.7
+        ],
+        [
+          "neden",
+          0.7,
+          0.8
+        ],
+        [
+          "yüklenmiyor?",
+          0.8,
+          1.58
+        ],
+        [
+          "Dosyanın",
+          2.28,
+          3.08
+        ],
+        [
+          "her",
+          3.08,
+          3.32
+        ],
+        [
+          "ayrıntısı,",
+          3.32,
+          4.0
+        ],
+        [
+          "ücretsiz,",
+          4.08,
+          5.04
+        ],
+        [
+          "doğrudan",
+          5.04,
+          5.8
+        ],
+        [
+          "tarayıcında.",
+          5.8,
+          6.3
+        ],
+        [
+          "Videoyu",
+          6.82,
+          7.62
+        ],
+        [
+          "buraya",
+          7.62,
+          7.88
+        ],
+        [
+          "bırak,",
+          7.88,
+          8.14
+        ],
+        [
+          "bilgisayarından",
+          8.38,
+          9.08
+        ],
+        [
+          "çıkmaz.",
+          9.08,
+          9.58
+        ],
+        [
+          "Kodek,",
+          10.2,
+          11.0
+        ],
+        [
+          "bit",
+          11.04,
+          11.36
+        ],
+        [
+          "hızı,",
+          11.36,
+          11.8
+        ],
+        [
+          "kare",
+          11.8,
+          12.18
+        ],
+        [
+          "hızı,",
+          12.18,
+          12.66
+        ],
+        [
+          "bir",
+          12.66,
+          12.88
+        ],
+        [
+          "saniyede.",
+          12.88,
+          13.44
+        ],
+        [
+          "Ücretsiz",
+          14.3,
+          15.1
+        ],
+        [
+          "ve",
+          15.1,
+          15.26
+        ],
+        [
+          "özel,",
+          15.26,
+          15.7
+        ],
+        [
+          "bilgisayarında",
+          15.86,
+          16.7
+        ],
+        [
+          "çalışır,",
+          16.7,
+          17.24
+        ],
+        [
+          "hiçbir",
+          17.34,
+          17.66
+        ],
+        [
+          "şey",
+          17.66,
+          17.9
+        ],
+        [
+          "yüklenmez.",
+          17.9,
+          18.44
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-info-tr-voice.wav",
+      "text": "Bu dosya neden yüklenmiyor? Dosyanın her ayrıntısı. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Codec, bit hızı, kare hızı, bir saniyede. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-info-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-info-tr-916.mp4",
+  "poster": "out/video-info-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "099a536c36fa0c0112bcd65dfa199f26"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

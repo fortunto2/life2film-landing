@@ -1,0 +1,455 @@
+{
+  "title": "Add Logo to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-logo-to-video-ru",
+  "format": "9:16",
+  "hook": "Ваш логотип в углу PNG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Логотип вручную?",
+      "dur": 3.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Логотип вручную, снова"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Ваш логотип в углу",
+      "value": "PNG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Добавить логотип на видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-logo-to-video.mp4",
+        "labels": [
+          "До",
+          "После"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-ru-run-916.mp4",
+      "from": 1.305,
+      "to": 5.029,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-ru-run-916.mp4",
+      "from": 5.029,
+      "to": 10.331,
+      "step": 2,
+      "text": "Поставьте логотип",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/add-logo-to-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "PNG",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Каждый",
+          0.0,
+          0.5
+        ],
+        [
+          "раз",
+          0.5,
+          0.66
+        ],
+        [
+          "ставите",
+          0.66,
+          1.28
+        ],
+        [
+          "логотип",
+          1.28,
+          1.88
+        ],
+        [
+          "на",
+          1.88,
+          1.96
+        ],
+        [
+          "видео",
+          1.96,
+          2.24
+        ],
+        [
+          "вручную?",
+          2.24,
+          2.92
+        ],
+        [
+          "Ваш",
+          3.62,
+          3.96
+        ],
+        [
+          "логотип",
+          3.96,
+          4.52
+        ],
+        [
+          "в",
+          4.52,
+          4.6
+        ],
+        [
+          "углу,",
+          4.6,
+          4.94
+        ],
+        [
+          "бесплатно,",
+          4.98,
+          5.84
+        ],
+        [
+          "прямо",
+          5.84,
+          6.2
+        ],
+        [
+          "в",
+          6.2,
+          6.38
+        ],
+        [
+          "браузере.",
+          6.38,
+          6.84
+        ],
+        [
+          "Бросьте",
+          7.52,
+          8.2
+        ],
+        [
+          "видео",
+          8.2,
+          8.46
+        ],
+        [
+          "сюда,",
+          8.46,
+          8.78
+        ],
+        [
+          "оно",
+          9.0,
+          9.36
+        ],
+        [
+          "не",
+          9.36,
+          9.52
+        ],
+        [
+          "покинет",
+          9.52,
+          10.02
+        ],
+        [
+          "ваш",
+          10.02,
+          10.16
+        ],
+        [
+          "компьютер.",
+          10.16,
+          10.74
+        ],
+        [
+          "Бросьте",
+          11.22,
+          11.9
+        ],
+        [
+          "логотип,",
+          11.9,
+          12.48
+        ],
+        [
+          "выберите",
+          12.48,
+          13.08
+        ],
+        [
+          "угол",
+          13.08,
+          13.56
+        ],
+        [
+          "и",
+          13.56,
+          13.64
+        ],
+        [
+          "размер.",
+          13.64,
+          13.94
+        ],
+        [
+          "Бесплатно",
+          14.94,
+          15.62
+        ],
+        [
+          "и",
+          15.62,
+          15.72
+        ],
+        [
+          "приватно,",
+          15.72,
+          16.36
+        ],
+        [
+          "все",
+          16.42,
+          16.84
+        ],
+        [
+          "работает",
+          16.84,
+          17.28
+        ],
+        [
+          "на",
+          17.28,
+          17.48
+        ],
+        [
+          "вашем",
+          17.48,
+          17.78
+        ],
+        [
+          "компьютере,",
+          17.78,
+          18.32
+        ],
+        [
+          "ничего",
+          18.36,
+          18.78
+        ],
+        [
+          "не",
+          18.78,
+          19.08
+        ],
+        [
+          "загружается.",
+          19.08,
+          19.6
+        ]
+      ],
+      "from": 7.5,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-logo-to-video-ru-voice.wav",
+      "text": "Каждый раз ставите логотип на видео вручную? Ваш логотип в углу. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Бросьте логотип, выберите угол и размер. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-logo-to-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-logo-to-video-ru-916.mp4",
+  "poster": "out/add-logo-to-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1380b71d03e03908258a73d611842b28"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

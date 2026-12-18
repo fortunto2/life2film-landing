@@ -1,0 +1,435 @@
+{
+  "title": "Video Collage Maker: free, online, in your browser — tool demo 9:16",
+  "product": "video-collage-ar",
+  "format": "9:16",
+  "hook": "إطار واحد، أربعة مقاطع 4 مقاطع",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "أربعة مقاطع في منشور واحد؟",
+      "dur": 3.1,
+      "scene": {
+        "kind": "many",
+        "label": "4 مقاطع، 4 منشورات"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "إطار واحد، أربعة مقاطع",
+      "value": "4",
+      "unit": "مقاطع",
+      "beat0": 0.0,
+      "tag": "كولاج فيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/video-collage.mp4",
+        "labels": [
+          "4 مقاطع",
+          "إطار واحد · 0:03.8"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.37,
+      "step": 1,
+      "text": "أفلت مقاطعك",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-ar-run-916.mp4",
+      "from": 3.37,
+      "to": 8.834,
+      "step": 2,
+      "text": "اختر الشبكة",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-collage",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "4",
+            "sub": "مقاطع"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.700000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "أربعة",
+          0.0,
+          0.48
+        ],
+        [
+          "مقاطع",
+          0.48,
+          0.98
+        ],
+        [
+          "تريدها",
+          0.98,
+          1.46
+        ],
+        [
+          "في",
+          1.46,
+          1.64
+        ],
+        [
+          "منشور",
+          1.64,
+          2.0
+        ],
+        [
+          "واحد؟",
+          2.0,
+          2.58
+        ],
+        [
+          "إطار",
+          3.04,
+          3.52
+        ],
+        [
+          "واحد",
+          3.52,
+          3.98
+        ],
+        [
+          "أربعة",
+          3.98,
+          4.6
+        ],
+        [
+          "مقاطع",
+          4.6,
+          5.22
+        ],
+        [
+          "مجاناً",
+          5.22,
+          6.02
+        ],
+        [
+          "مباشرة",
+          6.02,
+          6.78
+        ],
+        [
+          "في",
+          6.78,
+          7.0
+        ],
+        [
+          "متصفحك.",
+          7.0,
+          7.76
+        ],
+        [
+          "أفلت",
+          8.24,
+          8.72
+        ],
+        [
+          "مقاطعك",
+          8.72,
+          9.28
+        ],
+        [
+          "هنا.",
+          9.28,
+          9.48
+        ],
+        [
+          "لا",
+          9.66,
+          10.02
+        ],
+        [
+          "تغادر",
+          10.02,
+          10.54
+        ],
+        [
+          "جهازك",
+          10.54,
+          11.02
+        ],
+        [
+          "أبداً.",
+          11.02,
+          11.48
+        ],
+        [
+          "من",
+          11.88,
+          12.36
+        ],
+        [
+          "اثنين",
+          12.36,
+          12.78
+        ],
+        [
+          "إلى",
+          12.78,
+          12.92
+        ],
+        [
+          "أربعة",
+          12.92,
+          13.42
+        ],
+        [
+          "فيديوهات",
+          13.42,
+          14.14
+        ],
+        [
+          "تعمل",
+          14.14,
+          14.72
+        ],
+        [
+          "معاً.",
+          14.72,
+          15.02
+        ],
+        [
+          "مجاني",
+          15.42,
+          16.38
+        ],
+        [
+          "وخاص.",
+          16.38,
+          16.88
+        ],
+        [
+          "اعمل",
+          16.96,
+          17.44
+        ],
+        [
+          "على",
+          17.44,
+          17.52
+        ],
+        [
+          "جهازك.",
+          17.52,
+          18.12
+        ],
+        [
+          "ولا",
+          18.22,
+          18.66
+        ],
+        [
+          "شيء",
+          18.66,
+          18.96
+        ],
+        [
+          "يرفع.",
+          18.96,
+          19.26
+        ]
+      ],
+      "from": 8.200000000000001,
+      "to": 15.700000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-collage-ar-voice.wav",
+      "text": "أربعة مقاطع تريدها في منشور واحد؟ إطار واحد، أربعة مقاطع. مجانًا، مباشرة في متصفحك. أفلت مقاطعك هنا. لا تغادر جهازك أبدًا. من اثنين إلى أربعة فيديوهات، تعمل معًا. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.350000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-collage-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-collage-ar-916.mp4",
+  "poster": "out/video-collage-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "43332e34bbf1f091d31c48b5dd640aa9"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

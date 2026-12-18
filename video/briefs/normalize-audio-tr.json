@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/normalize-audio/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Önce kısık, sonra gürültülü?",
+  "line": "Kaydın bir yerde çok kısık, başka yerde çok yüksek mi?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Kâh sessiz kâh gürültülü"
+  }
+ },
+ "hook": {
+  "text": "Tek ses seviyesi",
+  "value": "−14",
+  "unit": "LUFS",
+  "line": "Tek ses seviyesi. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "labels": [
+    "Çok kısık · -30 LUFS",
+    "-16 LUFS"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Sesi normalleştir · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Şarkıyı bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Platformların kullandığı ses seviyesine.",
+   "text": "Dengele",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Normalize Audio: free, online, in your browser",
+  "description": "Bring a recording to a standard loudness, or as loud as it goes without clipping.",
+  "tags": [
+   "normalize audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

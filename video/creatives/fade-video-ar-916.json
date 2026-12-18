@@ -1,0 +1,415 @@
+{
+  "title": "Fade In / Fade Out Video: free, online, in your browser — tool demo 9:16",
+  "product": "fade-video-ar",
+  "format": "9:16",
+  "hook": "يظهر من السواد، ويختفي فيه Fade",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "بداية ونهاية حادّتان؟",
+      "dur": 2.5,
+      "scene": {
+        "kind": "abrupt",
+        "label": "مفاجئ"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "يظهر من السواد، ويختفي فيه",
+      "value": "Fade",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "ظهور واختفاء تدريجي للفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/fade-video.mp4",
+        "labels": [
+          "حاد",
+          "متلاشٍ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-ar-run-916.mp4",
+      "from": 1.308,
+      "to": 3.356,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-ar-run-916.mp4",
+      "from": 3.356,
+      "to": 8.767,
+      "step": 2,
+      "text": "أضف التلاشي",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/fade-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Fade",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوك",
+          0.0,
+          0.62
+        ],
+        [
+          "يبدأ",
+          0.62,
+          1.0
+        ],
+        [
+          "وينتهي",
+          1.0,
+          1.48
+        ],
+        [
+          "بحدة،",
+          1.48,
+          1.94
+        ],
+        [
+          "يظهر",
+          1.94,
+          3.08
+        ],
+        [
+          "من",
+          3.08,
+          3.16
+        ],
+        [
+          "السواد،",
+          3.16,
+          3.82
+        ],
+        [
+          "ويختفي",
+          3.82,
+          4.7
+        ],
+        [
+          "فيه",
+          4.7,
+          4.96
+        ],
+        [
+          "مجاناً",
+          4.96,
+          5.94
+        ],
+        [
+          "مباشرة",
+          5.94,
+          6.68
+        ],
+        [
+          "في",
+          6.68,
+          6.94
+        ],
+        [
+          "متصفحك.",
+          6.94,
+          7.76
+        ],
+        [
+          "أفلت",
+          8.35,
+          8.82
+        ],
+        [
+          "فيديو",
+          8.82,
+          9.14
+        ],
+        [
+          "هنا،",
+          9.14,
+          9.46
+        ],
+        [
+          "لا",
+          9.46,
+          9.82
+        ],
+        [
+          "يغادر",
+          9.82,
+          10.4
+        ],
+        [
+          "جهازك",
+          10.4,
+          10.84
+        ],
+        [
+          "أبداً.",
+          10.84,
+          11.38
+        ],
+        [
+          "الصورة",
+          12.03,
+          12.5
+        ],
+        [
+          "والصوت",
+          12.5,
+          13.04
+        ],
+        [
+          "يتلاشيان",
+          13.04,
+          13.8
+        ],
+        [
+          "معاً.",
+          13.8,
+          14.24
+        ],
+        [
+          "مجاني",
+          14.54,
+          15.48
+        ],
+        [
+          "وخاص،",
+          15.48,
+          16.06
+        ],
+        [
+          "يعمل",
+          16.06,
+          16.54
+        ],
+        [
+          "على",
+          16.54,
+          16.62
+        ],
+        [
+          "جهازك،",
+          16.62,
+          17.32
+        ],
+        [
+          "ولا",
+          17.32,
+          17.78
+        ],
+        [
+          "شيء",
+          17.78,
+          18.06
+        ],
+        [
+          "يرفع.",
+          18.06,
+          18.34
+        ]
+      ],
+      "from": 8.3,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/fade-video-ar-voice.wav",
+      "text": "فيديوك يبدأ وينتهي بحدّة؟ يظهر من السواد، ويختفي فيه. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. الصورة والصوت يتلاشيان معًا. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "fade-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/fade-video-ar-916.mp4",
+  "poster": "out/fade-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f7ce7d8bc77603042cbe9a4e33cc5d9f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

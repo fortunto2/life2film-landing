@@ -1,0 +1,399 @@
+{
+  "title": "Add Progress Bar to Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-progress-bar-tr",
+  "format": "9:16",
+  "hook": "İzletmeye devam eden çubuk 100%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Erken mi ayrılıyorlar?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "plain",
+        "label": "Kaydırıp geçti"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "İzletmeye devam eden çubuk",
+      "value": "100%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "İlerleme çubuğu video için · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/video-progress-bar.mp4",
+        "labels": [
+          "",
+          "İlerleme çubuğu"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-tr-run-916.mp4",
+      "from": 1.333,
+      "to": 4.299,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-tr-run-916.mp4",
+      "from": 4.299,
+      "to": 9.459,
+      "step": 2,
+      "text": "Çubuğu ekle",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-progress-bar",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "100%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "İnsanlar",
+          0.0,
+          0.62
+        ],
+        [
+          "videodan",
+          0.62,
+          1.16
+        ],
+        [
+          "çok",
+          1.16,
+          1.36
+        ],
+        [
+          "erken",
+          1.36,
+          1.76
+        ],
+        [
+          "mi",
+          1.76,
+          1.86
+        ],
+        [
+          "ayrılıyor?",
+          1.86,
+          2.34
+        ],
+        [
+          "İzletmeye",
+          2.84,
+          3.68
+        ],
+        [
+          "devam",
+          3.68,
+          3.94
+        ],
+        [
+          "eden",
+          3.94,
+          4.22
+        ],
+        [
+          "çubuk.",
+          4.22,
+          4.78
+        ],
+        [
+          "Ücretsiz,",
+          4.86,
+          5.7
+        ],
+        [
+          "doğrudan",
+          5.7,
+          6.34
+        ],
+        [
+          "tarayıcında.",
+          6.34,
+          6.88
+        ],
+        [
+          "Videoyu",
+          7.8,
+          8.22
+        ],
+        [
+          "buraya",
+          8.22,
+          8.46
+        ],
+        [
+          "bırak.",
+          8.46,
+          8.74
+        ],
+        [
+          "Bilgisayarından",
+          8.96,
+          9.68
+        ],
+        [
+          "çıkmaz.",
+          9.68,
+          10.18
+        ],
+        [
+          "Video",
+          11.0,
+          11.42
+        ],
+        [
+          "oynadıkça",
+          11.42,
+          11.96
+        ],
+        [
+          "dolar.",
+          11.96,
+          12.38
+        ],
+        [
+          "Ücretsiz",
+          13.84,
+          14.68
+        ],
+        [
+          "ve",
+          14.68,
+          14.84
+        ],
+        [
+          "özel.",
+          14.84,
+          15.3
+        ],
+        [
+          "Bilgisayarında",
+          15.46,
+          16.3
+        ],
+        [
+          "çalışır,",
+          16.3,
+          16.82
+        ],
+        [
+          "hiçbir",
+          16.96,
+          17.26
+        ],
+        [
+          "şey",
+          17.26,
+          17.52
+        ],
+        [
+          "yüklenmez.",
+          17.52,
+          18.02
+        ]
+      ],
+      "from": 7.6,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-progress-bar-tr-voice.wav",
+      "text": "İnsanlar videondan çok erken mi ayrılıyor? İzletmeye devam eden çubuk. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Video oynadıkça dolar. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-progress-bar-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-progress-bar-tr-916.mp4",
+  "poster": "out/video-progress-bar-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a4dac78f8f33a6e987f9f7b535678043"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

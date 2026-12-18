@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-add-music-to-video-run-169.mp4",
+  "rights": "own",
+  "product": "add-music-to-video",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/add-music-to-video/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.956,
+      "run": 3.799,
+      "saved": 94.222,
+      "end": 95.827
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-add-music-to-video-run-169"
+}

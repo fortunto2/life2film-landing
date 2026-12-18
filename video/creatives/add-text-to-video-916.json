@@ -1,0 +1,459 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video",
+  "format": "9:16",
+  "hook": "A caption, readable anywhere Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Nobody watches with sound?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "muted"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "A caption, readable anywhere",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Add Text to Video · free, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "Before",
+          "After"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-run-916.mp4",
+      "from": 1.314,
+      "to": 4.976,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-run-916.mp4",
+      "from": 4.976,
+      "to": 10.914,
+      "step": 2,
+      "text": "Type your caption",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/add-text-to-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Most",
+          0.0,
+          0.34
+        ],
+        [
+          "people",
+          0.34,
+          0.56
+        ],
+        [
+          "watch",
+          0.56,
+          0.88
+        ],
+        [
+          "with",
+          0.88,
+          1.1
+        ],
+        [
+          "the",
+          1.1,
+          1.18
+        ],
+        [
+          "sound",
+          1.18,
+          1.44
+        ],
+        [
+          "off.",
+          1.44,
+          1.74
+        ],
+        [
+          "A",
+          2.34,
+          2.62
+        ],
+        [
+          "caption,",
+          2.62,
+          2.9
+        ],
+        [
+          "readable",
+          3.06,
+          3.44
+        ],
+        [
+          "anywhere,",
+          3.44,
+          3.82
+        ],
+        [
+          "free,",
+          4.08,
+          4.48
+        ],
+        [
+          "right",
+          4.66,
+          5.02
+        ],
+        [
+          "in",
+          5.02,
+          5.2
+        ],
+        [
+          "your",
+          5.2,
+          5.28
+        ],
+        [
+          "browser.",
+          5.28,
+          5.6
+        ],
+        [
+          "Drop",
+          6.18,
+          6.74
+        ],
+        [
+          "a",
+          6.74,
+          6.88
+        ],
+        [
+          "video",
+          6.88,
+          7.14
+        ],
+        [
+          "in,",
+          7.14,
+          7.42
+        ],
+        [
+          "it",
+          7.54,
+          7.82
+        ],
+        [
+          "never",
+          7.82,
+          8.18
+        ],
+        [
+          "leaves",
+          8.18,
+          8.48
+        ],
+        [
+          "your",
+          8.48,
+          8.68
+        ],
+        [
+          "computer.",
+          8.68,
+          8.96
+        ],
+        [
+          "Type",
+          9.56,
+          10.12
+        ],
+        [
+          "it,",
+          10.12,
+          10.34
+        ],
+        [
+          "pick",
+          10.42,
+          10.7
+        ],
+        [
+          "top",
+          10.7,
+          11.0
+        ],
+        [
+          "or",
+          11.0,
+          11.32
+        ],
+        [
+          "bottom,",
+          11.32,
+          11.68
+        ],
+        [
+          "and",
+          11.8,
+          12.04
+        ],
+        [
+          "it",
+          12.04,
+          12.12
+        ],
+        [
+          "stays",
+          12.12,
+          12.34
+        ],
+        [
+          "readable.",
+          12.34,
+          12.7
+        ],
+        [
+          "Free",
+          13.3,
+          13.86
+        ],
+        [
+          "and",
+          13.86,
+          14.16
+        ],
+        [
+          "private.",
+          14.16,
+          14.56
+        ],
+        [
+          "It",
+          14.66,
+          15.08
+        ],
+        [
+          "runs",
+          15.08,
+          15.28
+        ],
+        [
+          "on",
+          15.28,
+          15.44
+        ],
+        [
+          "your",
+          15.44,
+          15.54
+        ],
+        [
+          "computer",
+          15.54,
+          15.94
+        ],
+        [
+          "and",
+          15.94,
+          16.26
+        ],
+        [
+          "nothing",
+          16.26,
+          16.62
+        ],
+        [
+          "is",
+          16.62,
+          16.82
+        ],
+        [
+          "uploaded.",
+          16.82,
+          17.08
+        ]
+      ],
+      "from": 6.300000000000001,
+      "to": 13.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-voice.wav",
+      "text": "Most people watch with the sound off. A caption, readable anywhere. Free, right in your browser. Drop a video in. It never leaves your computer. Type it, pick top or bottom, and it stays readable. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-916.mp4",
+  "poster": "out/add-text-to-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c240d4894922d9fd78b768484bf4df8f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": false,
+      "ssim": 0.965801,
+      "changed": 0.014966433986928103,
+      "why": "before and after look alike (ssim 0.966 >= 0.92): pick an input and a setting that change the picture, or put the numbers on the labels",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.965801,
+        "changed": 0.014966433986928103,
+        "labels": [
+          "Before",
+          "After"
+        ]
+      }
+    }
+  }
+}

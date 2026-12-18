@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/reverse-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "تريده معكوسًا؟",
+  "line": "تريد أن يعمل المقطع إلى الوراء؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "تشغيله للخلف؟"
+  }
+ },
+ "hook": {
+  "text": "معكوس، بنقرة واحدة",
+  "value": "REV",
+  "unit": "",
+  "line": "معكوس، بنقرة واحدة. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip4.mp4",
+   "after": "assets/fixtures/out/reverse-video.mp4",
+   "labels": [
+    "مقطع",
+    "معكوس"
+   ]
+  },
+  "tag": "عكس الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "مع عكس الصوت أيضًا، أو بدونه.",
+   "text": "اعكسه",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Reverse Video: free, online, in your browser",
+  "description": "Play a clip backwards, with or without its sound reversed too.",
+  "tags": [
+   "reverse video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

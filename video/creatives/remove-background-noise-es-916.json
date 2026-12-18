@@ -1,0 +1,445 @@
+{
+  "title": "Remove Background Noise: free, online, in your browser — tool demo 9:16",
+  "product": "remove-background-noise-es",
+  "format": "9:16",
+  "hook": "Voz, sin el zumbido −20 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Zumbido del ventilador?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "noise",
+        "label": "Zumbido"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Voz, sin el zumbido",
+      "value": "−20",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Quitar el ruido de fondo · gratis, online",
+      "at": 0.35,
+      "dur": 7.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-background-noise-es-hear-before.wav",
+        "after": "assets/remove-background-noise-es-hear-after.wav",
+        "labels": [
+          "Con zumbido",
+          "Limpio"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.8,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-es-run-916.mp4",
+      "from": 1.31,
+      "to": 3.379,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-es-run-916.mp4",
+      "from": 3.379,
+      "to": 8.431,
+      "step": 2,
+      "text": "Límpialo",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/remove-background-noise",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−20",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Un",
+          0.0,
+          0.26
+        ],
+        [
+          "ventilador",
+          0.26,
+          0.84
+        ],
+        [
+          "Zumba",
+          0.84,
+          1.22
+        ],
+        [
+          "en",
+          1.22,
+          1.42
+        ],
+        [
+          "cada",
+          1.42,
+          1.64
+        ],
+        [
+          "toma?",
+          1.64,
+          2.0
+        ],
+        [
+          "Suelta",
+          9.56,
+          10.14
+        ],
+        [
+          "un",
+          10.14,
+          10.26
+        ],
+        [
+          "video.",
+          10.26,
+          10.48
+        ],
+        [
+          "Nunca",
+          10.88,
+          11.46
+        ],
+        [
+          "sale",
+          11.46,
+          11.66
+        ],
+        [
+          "de",
+          11.66,
+          11.82
+        ],
+        [
+          "tu",
+          11.82,
+          11.9
+        ],
+        [
+          "equipo.",
+          11.9,
+          12.16
+        ],
+        [
+          "Zumbido,",
+          13.38,
+          13.96
+        ],
+        [
+          "viento",
+          13.96,
+          14.54
+        ],
+        [
+          "y",
+          14.54,
+          14.64
+        ],
+        [
+          "ruido",
+          14.64,
+          15.04
+        ],
+        [
+          "de",
+          15.04,
+          15.12
+        ],
+        [
+          "sala,",
+          15.12,
+          15.38
+        ],
+        [
+          "fuera.",
+          15.68,
+          16.24
+        ],
+        [
+          "Gratis",
+          17.28,
+          17.86
+        ],
+        [
+          "y",
+          17.86,
+          17.94
+        ],
+        [
+          "privado.",
+          17.94,
+          18.48
+        ],
+        [
+          "Se",
+          18.5,
+          18.88
+        ],
+        [
+          "ejecuta",
+          18.88,
+          19.44
+        ],
+        [
+          "en",
+          19.44,
+          19.48
+        ],
+        [
+          "tu",
+          19.48,
+          19.56
+        ],
+        [
+          "equipo",
+          19.56,
+          19.88
+        ],
+        [
+          "y",
+          19.88,
+          20.16
+        ],
+        [
+          "no",
+          20.16,
+          20.38
+        ],
+        [
+          "se",
+          20.38,
+          20.54
+        ],
+        [
+          "sube",
+          20.54,
+          20.84
+        ],
+        [
+          "nada.",
+          20.84,
+          20.96
+        ]
+      ],
+      "from": 9.6,
+      "to": 17.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-background-noise-es-voice.wav",
+      "text": "¿Un ventilador zumba en cada toma? Voz, sin el zumbido. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Zumbido, viento y ruido de sala, fuera. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.650000000000002,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-background-noise-es-hear-before.wav",
+        "at": 3.2,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-background-noise-es-hear-after.wav",
+        "at": 6.35,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.0500000000000003,
+        9.25
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-background-noise-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-background-noise-es-916.mp4",
+  "poster": "out/remove-background-noise-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "4601e97a1d2b99b6297cc19135db3b57"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

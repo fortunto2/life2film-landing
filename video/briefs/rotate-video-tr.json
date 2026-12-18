@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/rotate-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Yan mı çektin?",
+  "line": "Yan mı çektin?",
+  "icon": "clock",
+  "scene": {
+   "kind": "sideways",
+   "label": "Yan yatmış"
+  }
+ },
+ "hook": {
+  "text": "Dik, yeniden kodlamadan",
+  "value": "90°",
+  "unit": "",
+  "line": "Dik, yeniden kodlamadan. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/sideways.mp4",
+   "after": "assets/fixtures/out/rotate-video.mp4",
+   "labels": [
+    "Yan",
+    "Dik"
+   ]
+  },
+  "tag": "Döndür video · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Döndür ya da aynala, hiçbir şey yeniden kodlanmaz.",
+   "text": "Çevir",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Rotate Video: free, online, in your browser",
+  "description": "Turn a sideways video upright or mirror it, without re-encoding.",
+  "tags": [
+   "rotate video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

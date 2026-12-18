@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-info/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Bu dosyada ne var?",
+  "line": "Bu dosya neden yüklenmiyor?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "96 MB",
+   "label": "Yükleme başarısız"
+  }
+ },
+ "hook": {
+  "text": "Dosyanın her ayrıntısı",
+  "value": "30",
+  "unit": "fps",
+  "line": "Dosyanın her ayrıntısı. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-info-tr.png",
+   "labels": [
+    "",
+    "Dosyada ne var"
+   ]
+  },
+  "tag": "Video bilgisi · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Codec, bit hızı, kare hızı, bir saniyede.",
+   "text": "Dosyayı bırak",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Info: free, online, in your browser",
+  "description": "Bitrate, codec, frame rate, resolution and audio details of any video or audio file.",
+  "tags": [
+   "video info",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-cut-part-of-video-id-run-916.mp4",
+  "rights": "own",
+  "product": "cut-part-of-video-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/cut-part-of-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.31,
+      "run": 4.529,
+      "saved": 8.476,
+      "end": 10.078
+    },
+    "downloads": {
+      "assets/fixtures/out/cut-part-of-video-id.bin": 7.871
+    }
+  },
+  "kind": "asset",
+  "id": "capture-cut-part-of-video-id-run-916"
+}

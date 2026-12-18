@@ -1,0 +1,99 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/remove-silence-from-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Duraklamalar can sıkar mı?",
+  "line": "Uzun duraklamalar konuşma videonu mu bitiriyor?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "18:40",
+   "label": "Her yerde duraklama"
+  }
+ },
+ "hook": {
+  "text": "Her duraklama gitti",
+  "value": "−30%",
+  "unit": "",
+  "line": "Her duraklama gitti. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:09.1 · −4.0 s"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.bin",
+   "each": 4.0,
+   "from": 0.0
+  },
+  "tag": "Sessizliği kaldır videodan · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Görüntü ve ses birlikte kesilir.",
+   "text": "Sessizliği kes",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Silence from Video: free, online, in your browser",
+  "description": "Cut the pauses out of a talking video (jump cut), picture and sound together.",
+  "tags": [
+   "remove silence from video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

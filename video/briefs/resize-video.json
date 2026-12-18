@@ -1,0 +1,69 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/resize-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "File too big to send?",
+  "line": "A 4K file too big to send anywhere?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "file": "clip-4k.mp4",
+   "size": "4.1 GB"
+  }
+ },
+ "hook": {
+  "text": "Smaller, same shape",
+  "value": "720p",
+  "unit": "",
+  "line": "Smaller, same shape. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/resize-video.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1280×720 · 6.2 MB · −64%"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "4K to 1080p, 1080p to 720p.",
+   "text": "Pick the size",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Resize Video: free, online, in your browser",
+  "description": "Change a video’s resolution: 4K to 1080p, 1080p to 720p and so on, shape kept.",
+  "tags": [
+   "resize video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

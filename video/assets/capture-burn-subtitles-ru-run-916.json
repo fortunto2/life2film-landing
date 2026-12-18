@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-burn-subtitles-ru-run-916.mp4",
+  "rights": "own",
+  "product": "burn-subtitles-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/burn-subtitles/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.312,
+      "run": 3.775,
+      "saved": 8.342,
+      "end": 9.944
+    },
+    "downloads": {
+      "assets/fixtures/out/burn-subtitles-ru.bin": 7.738
+    }
+  },
+  "kind": "asset",
+  "id": "capture-burn-subtitles-ru-run-916"
+}

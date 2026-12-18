@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-splitter-pt-run-916.mp4",
+  "rights": "own",
+  "product": "video-splitter-pt",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/pt/tools/video-splitter/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.309,
+      "run": 3.361,
+      "saved": 6.961,
+      "end": 8.562
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-video-splitter-pt-run-916"
+}

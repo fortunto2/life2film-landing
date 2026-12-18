@@ -1,0 +1,70 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "MOV won't play?",
+  "line": "A MOV file that won't play anywhere?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mov",
+   "size": "1.6 MB",
+   "label": "Won't play"
+  }
+ },
+ "hook": {
+  "text": "Any video, any format",
+  "value": "MP4",
+  "unit": "",
+  "line": "Any video, any format. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip.mov",
+   "after": "assets/fixtures/out/video-converter.mp4",
+   "labels": [
+    "MOV · 1.6 MB · won't play",
+    "MP4 · 1.2 MB · plays everywhere"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP4, WebM or MOV, either way.",
+   "text": "Pick the format",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Convert Video: free, online, in your browser",
+  "description": "MP4, WebM and MOV in any direction, or pull the audio out as WAV.",
+  "tags": [
+   "convert video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

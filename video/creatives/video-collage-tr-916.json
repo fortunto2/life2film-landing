@@ -1,0 +1,425 @@
+{
+  "title": "Video Collage Maker: free, online, in your browser — tool demo 9:16",
+  "product": "video-collage-tr",
+  "format": "9:16",
+  "hook": "Tek kare, dört klip 4 klip",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Dört klip, tek paylaşım?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "many",
+        "label": "4 klip, 4 paylaşım"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tek kare, dört klip",
+      "value": "4",
+      "unit": "klip",
+      "beat0": 0.0,
+      "tag": "Video kolajı · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/video-collage.mp4",
+        "labels": [
+          "4 klip",
+          "Tek kare · 0:03.8"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-tr-run-916.mp4",
+      "from": 1.31,
+      "to": 3.351,
+      "step": 1,
+      "text": "Klipleri bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-tr-run-916.mp4",
+      "from": 3.351,
+      "to": 8.692,
+      "step": 2,
+      "text": "Izgarayı seç",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-collage",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "4",
+            "sub": "klip"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.8999999999999995,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Tek",
+          0.0,
+          0.28
+        ],
+        [
+          "paylaşımda",
+          0.28,
+          0.9
+        ],
+        [
+          "olmasını",
+          0.9,
+          1.32
+        ],
+        [
+          "istediğin",
+          1.32,
+          1.84
+        ],
+        [
+          "4",
+          1.84,
+          2.0
+        ],
+        [
+          "klip",
+          2.0,
+          2.42
+        ],
+        [
+          "mi",
+          2.42,
+          2.48
+        ],
+        [
+          "var?",
+          2.48,
+          2.64
+        ],
+        [
+          "Tek",
+          3.23,
+          3.62
+        ],
+        [
+          "kare",
+          3.62,
+          3.92
+        ],
+        [
+          "4",
+          3.92,
+          4.32
+        ],
+        [
+          "klip.",
+          4.32,
+          4.84
+        ],
+        [
+          "Ücretsiz,",
+          5.06,
+          5.84
+        ],
+        [
+          "doğrudan",
+          5.84,
+          6.52
+        ],
+        [
+          "tarayıcında.",
+          6.52,
+          7.04
+        ],
+        [
+          "Klipleri",
+          7.68,
+          8.46
+        ],
+        [
+          "buraya",
+          8.46,
+          8.58
+        ],
+        [
+          "bırak.",
+          8.58,
+          8.86
+        ],
+        [
+          "Bilgisayarından",
+          9.08,
+          9.76
+        ],
+        [
+          "çıkmaz.",
+          9.76,
+          10.26
+        ],
+        [
+          "2",
+          11.01,
+          11.4
+        ],
+        [
+          "ila",
+          11.4,
+          11.64
+        ],
+        [
+          "4",
+          11.64,
+          11.88
+        ],
+        [
+          "video",
+          11.88,
+          12.26
+        ],
+        [
+          "birlikte",
+          12.26,
+          12.82
+        ],
+        [
+          "oynar.",
+          12.82,
+          13.34
+        ],
+        [
+          "Ücretsiz",
+          14.2,
+          14.98
+        ],
+        [
+          "ve",
+          14.98,
+          15.14
+        ],
+        [
+          "özel.",
+          15.14,
+          15.58
+        ],
+        [
+          "Bilgisayarında",
+          15.82,
+          16.6
+        ],
+        [
+          "çalışır,",
+          16.6,
+          17.1
+        ],
+        [
+          "hiçbir",
+          17.24,
+          17.58
+        ],
+        [
+          "şey",
+          17.58,
+          17.8
+        ],
+        [
+          "yüklenmez.",
+          17.8,
+          18.32
+        ]
+      ],
+      "from": 7.8,
+      "to": 14.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-collage-tr-voice.wav",
+      "text": "Tek paylaşımda olmasını istediğin dört klip mi var? Tek kare, dört klip. Ücretsiz, doğrudan tarayıcında. Klipleri buraya bırak. Bilgisayarından çıkmaz. İki ila dört video, birlikte oynar. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-collage-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-collage-tr-916.mp4",
+  "poster": "out/video-collage-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f76d1bc4d4c4a94e4abef4c1debdc1d4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

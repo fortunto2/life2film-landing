@@ -1,0 +1,427 @@
+{
+  "title": "Video Volume Booster: free, online, in your browser — tool demo 9:16",
+  "product": "video-volume-booster",
+  "format": "9:16",
+  "hook": "Louder, no crackle +12 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Can't hear a thing?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "quiet"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Louder, no crackle",
+      "value": "+12",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Video Volume Booster · free, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/video-volume-booster-hear-before.wav",
+        "after": "assets/video-volume-booster-hear-after.wav",
+        "labels": [
+          "Too quiet",
+          "Louder"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-run-916.mp4",
+      "from": 1.308,
+      "to": 3.357,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-run-916.mp4",
+      "from": 3.357,
+      "to": 6.193,
+      "step": 2,
+      "text": "Boost it",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-volume-booster",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+12",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.24
+        ],
+        [
+          "video",
+          0.24,
+          0.54
+        ],
+        [
+          "is",
+          0.54,
+          0.74
+        ],
+        [
+          "too",
+          0.74,
+          0.94
+        ],
+        [
+          "quiet",
+          0.94,
+          1.38
+        ],
+        [
+          "to",
+          1.38,
+          1.52
+        ],
+        [
+          "hear?",
+          1.52,
+          1.7
+        ],
+        [
+          "Drop",
+          8.36,
+          8.92
+        ],
+        [
+          "a",
+          8.92,
+          9.06
+        ],
+        [
+          "video",
+          9.06,
+          9.32
+        ],
+        [
+          "in.",
+          9.32,
+          9.6
+        ],
+        [
+          "It",
+          9.72,
+          10.02
+        ],
+        [
+          "never",
+          10.02,
+          10.38
+        ],
+        [
+          "leaves",
+          10.38,
+          10.68
+        ],
+        [
+          "your",
+          10.68,
+          10.86
+        ],
+        [
+          "computer.",
+          10.86,
+          11.14
+        ],
+        [
+          "Louder",
+          12.0,
+          12.56
+        ],
+        [
+          "without",
+          12.56,
+          12.78
+        ],
+        [
+          "crackle.",
+          12.78,
+          13.42
+        ],
+        [
+          "Picture",
+          13.5,
+          14.02
+        ],
+        [
+          "untouched.",
+          14.02,
+          14.74
+        ],
+        [
+          "Free",
+          15.18,
+          15.74
+        ],
+        [
+          "and",
+          15.74,
+          16.06
+        ],
+        [
+          "private.",
+          16.06,
+          16.48
+        ],
+        [
+          "It",
+          16.7,
+          17.0
+        ],
+        [
+          "runs",
+          17.0,
+          17.18
+        ],
+        [
+          "on",
+          17.18,
+          17.34
+        ],
+        [
+          "your",
+          17.34,
+          17.44
+        ],
+        [
+          "computer",
+          17.44,
+          17.84
+        ],
+        [
+          "and",
+          17.84,
+          18.18
+        ],
+        [
+          "nothing",
+          18.18,
+          18.52
+        ],
+        [
+          "is",
+          18.52,
+          18.72
+        ],
+        [
+          "uploaded.",
+          18.72,
+          18.98
+        ]
+      ],
+      "from": 8.5,
+      "to": 15.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-volume-booster-voice.wav",
+      "text": "Your video is too quiet to hear? Louder, no crackle. Free, right in your browser. Drop a video in. It never leaves your computer. Louder without crackle, picture untouched. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.95,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/video-volume-booster-hear-before.wav",
+        "at": 2.9,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/video-volume-booster-hear-after.wav",
+        "at": 5.6499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.75,
+        8.149999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "video-volume-booster-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-volume-booster-916.mp4",
+  "poster": "out/video-volume-booster-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6d8df2f0a47d2dcc4b92d476a706ffbb"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 18.1,
+      "centroid_shift": 0.118,
+      "why": "heard: 18.1 dB apart, centroid 11.8%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -36.0,
+          "bands": [
+            -51.8,
+            -47.6,
+            -59.1
+          ],
+          "centroid": 2627.7777787610617,
+          "seconds": 2.4
+        },
+        "after": {
+          "db": -17.9,
+          "bands": [
+            -33.7,
+            -29.5,
+            -41.0
+          ],
+          "centroid": 2318.18642857143,
+          "seconds": 2.378667
+        },
+        "labels": [
+          "Too quiet",
+          "Louder"
+        ]
+      }
+    }
+  }
+}

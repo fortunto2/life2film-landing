@@ -1,0 +1,480 @@
+{
+  "title": "Fade In / Fade Out Video: free, online, in your browser — tool demo 9:16",
+  "product": "fade-video-es",
+  "format": "9:16",
+  "hook": "Entra desde negro, sale a negro Fade",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Inicio y final bruscos?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "abrupt",
+        "label": "Brusco"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Entra desde negro, sale a negro",
+      "value": "Fade",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Fundido de entrada y salida · gratis, online",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/fade-video.mp4",
+        "labels": [
+          "Brusco",
+          "Con fundido"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-es-run-916.mp4",
+      "from": 1.315,
+      "to": 3.362,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-es-run-916.mp4",
+      "from": 3.362,
+      "to": 8.686,
+      "step": 2,
+      "text": "Añade fundidos",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/fade-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Fade",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.22
+        ],
+        [
+          "video",
+          0.22,
+          0.44
+        ],
+        [
+          "empieza",
+          0.44,
+          0.82
+        ],
+        [
+          "y",
+          0.82,
+          1.28
+        ],
+        [
+          "termina",
+          1.28,
+          1.7
+        ],
+        [
+          "muy",
+          1.7,
+          1.9
+        ],
+        [
+          "de",
+          1.9,
+          2.04
+        ],
+        [
+          "golpe?",
+          2.04,
+          2.22
+        ],
+        [
+          "Entra",
+          2.98,
+          3.48
+        ],
+        [
+          "desde",
+          3.48,
+          3.62
+        ],
+        [
+          "negro,",
+          3.62,
+          4.06
+        ],
+        [
+          "sale",
+          4.2,
+          4.74
+        ],
+        [
+          "a",
+          4.74,
+          4.92
+        ],
+        [
+          "negro.",
+          4.92,
+          5.18
+        ],
+        [
+          "Gratis",
+          5.66,
+          6.16
+        ],
+        [
+          "en",
+          6.16,
+          6.34
+        ],
+        [
+          "tu",
+          6.34,
+          6.48
+        ],
+        [
+          "navegador.",
+          6.48,
+          6.98
+        ],
+        [
+          "Suelta",
+          7.64,
+          8.14
+        ],
+        [
+          "un",
+          8.14,
+          8.26
+        ],
+        [
+          "video.",
+          8.26,
+          8.48
+        ],
+        [
+          "Nunca",
+          8.96,
+          9.46
+        ],
+        [
+          "sale",
+          9.46,
+          9.66
+        ],
+        [
+          "de",
+          9.66,
+          9.82
+        ],
+        [
+          "tu",
+          9.82,
+          9.9
+        ],
+        [
+          "equipo.",
+          9.9,
+          10.16
+        ],
+        [
+          "Imagen",
+          11.2,
+          11.7
+        ],
+        [
+          "y",
+          11.7,
+          11.86
+        ],
+        [
+          "sonido",
+          11.86,
+          12.46
+        ],
+        [
+          "se",
+          12.46,
+          12.68
+        ],
+        [
+          "desvanecen",
+          12.68,
+          13.22
+        ],
+        [
+          "juntos.",
+          13.22,
+          13.46
+        ],
+        [
+          "Gratis",
+          14.76,
+          15.26
+        ],
+        [
+          "y",
+          15.26,
+          15.34
+        ],
+        [
+          "privado.",
+          15.34,
+          15.88
+        ],
+        [
+          "Se",
+          15.9,
+          16.3
+        ],
+        [
+          "ejecuta",
+          16.3,
+          16.84
+        ],
+        [
+          "en",
+          16.84,
+          16.86
+        ],
+        [
+          "tu",
+          16.86,
+          16.96
+        ],
+        [
+          "equipo",
+          16.96,
+          17.28
+        ],
+        [
+          "y",
+          17.28,
+          17.56
+        ],
+        [
+          "no",
+          17.56,
+          17.78
+        ],
+        [
+          "se",
+          17.78,
+          17.94
+        ],
+        [
+          "sube",
+          17.94,
+          18.24
+        ],
+        [
+          "nada.",
+          18.24,
+          18.36
+        ]
+      ],
+      "from": 7.6000000000000005,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/fade-video-es-voice.wav",
+      "text": "¿Tu video empieza y termina muy de golpe? Entra desde negro, sale a negro. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Imagen y sonido se desvanecen juntos. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.3500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "fade-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/fade-video-es-916.mp4",
+  "poster": "out/fade-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6b56f240ef6184c0dc01c7d702a84016"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-loop-video-ar-run-916.mp4",
+  "rights": "own",
+  "product": "loop-video-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/loop-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.311,
+      "run": 3.369,
+      "saved": 7.576,
+      "end": 9.179
+    },
+    "downloads": {
+      "assets/fixtures/out/loop-video-ar.bin": 6.97
+    }
+  },
+  "kind": "asset",
+  "id": "capture-loop-video-ar-run-916"
+}

@@ -1,0 +1,426 @@
+{
+  "title": "Video Info: free, online, in your browser — tool demo 9:16",
+  "product": "video-info-ar",
+  "format": "9:16",
+  "hook": "كل تفاصيل الملف 30 fps",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "ماذا في هذا الملف؟",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "96 MB",
+        "label": "فشل الرفع"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "كل تفاصيل الملف",
+      "value": "30",
+      "unit": "fps",
+      "beat0": 0.0,
+      "tag": "معلومات الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-info-ar.png",
+        "labels": [
+          "",
+          "ماذا في هذا الملف"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-ar-run-916.mp4",
+      "from": 1.315,
+      "to": 3.408,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-ar-run-916.mp4",
+      "from": 3.408,
+      "to": 5.619,
+      "step": 2,
+      "text": "أفلت الملف",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-info",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "30",
+            "sub": "fps"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "لماذا",
+          0.0,
+          0.5
+        ],
+        [
+          "لا",
+          0.5,
+          0.62
+        ],
+        [
+          "يرفع",
+          0.62,
+          1.0
+        ],
+        [
+          "هذا",
+          1.0,
+          1.16
+        ],
+        [
+          "الملف؟",
+          1.16,
+          1.74
+        ],
+        [
+          "كل",
+          2.24,
+          2.66
+        ],
+        [
+          "تفاصيل",
+          2.66,
+          3.34
+        ],
+        [
+          "الملف",
+          3.34,
+          3.72
+        ],
+        [
+          "مجاناً",
+          3.72,
+          4.66
+        ],
+        [
+          "مباشرة",
+          4.66,
+          5.5
+        ],
+        [
+          "في",
+          5.5,
+          5.72
+        ],
+        [
+          "متصفحك.",
+          5.72,
+          6.54
+        ],
+        [
+          "أفلت",
+          7.1,
+          7.52
+        ],
+        [
+          "فيديو",
+          7.52,
+          7.84
+        ],
+        [
+          "هنا.",
+          7.84,
+          7.98
+        ],
+        [
+          "لا",
+          8.16,
+          8.52
+        ],
+        [
+          "يغادر",
+          8.52,
+          9.1
+        ],
+        [
+          "جهازك",
+          9.1,
+          9.54
+        ],
+        [
+          "أبداً.",
+          9.54,
+          10.0
+        ],
+        [
+          "الترميز",
+          10.66,
+          11.5
+        ],
+        [
+          "ومعدل",
+          11.5,
+          12.02
+        ],
+        [
+          "البيت",
+          12.02,
+          12.38
+        ],
+        [
+          "ومعدل",
+          12.38,
+          12.98
+        ],
+        [
+          "الإطارات",
+          12.98,
+          13.62
+        ],
+        [
+          "في",
+          13.62,
+          13.9
+        ],
+        [
+          "ثانية.",
+          13.9,
+          14.32
+        ],
+        [
+          "مجاني",
+          14.84,
+          15.68
+        ],
+        [
+          "وخاص.",
+          15.68,
+          16.18
+        ],
+        [
+          "يعمل",
+          16.28,
+          16.74
+        ],
+        [
+          "على",
+          16.74,
+          16.82
+        ],
+        [
+          "جهازك.",
+          16.82,
+          17.48
+        ],
+        [
+          "ولا",
+          17.52,
+          17.96
+        ],
+        [
+          "شيء",
+          17.96,
+          18.26
+        ],
+        [
+          "يرفع.",
+          18.26,
+          18.56
+        ]
+      ],
+      "from": 7.0,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-info-ar-voice.wav",
+      "text": "لماذا لا يُرفع هذا الملف؟ كل تفاصيل الملف. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. الترميز ومعدل البت ومعدل الإطارات، في ثانية. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-info-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-info-ar-916.mp4",
+  "poster": "out/video-info-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "929d75887113ed6ad43d7138d7ec6432"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

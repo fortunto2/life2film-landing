@@ -1,0 +1,400 @@
+{
+  "title": "Merge Videos: free, online, in your browser — tool demo 9:16",
+  "product": "merge-videos-ar",
+  "format": "9:16",
+  "hook": "مدموجة بترتيبك 1 فيديو",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "خمسة مقاطع في فيديو واحد؟",
+      "dur": 3.0,
+      "scene": {
+        "kind": "many",
+        "label": "5 مقاطع"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "مدموجة بترتيبك",
+      "value": "1",
+      "unit": "فيديو",
+      "beat0": 0.0,
+      "tag": "دمج الفيديوهات · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1.mp4",
+        "after": "assets/fixtures/out/merge-videos.mp4",
+        "labels": [
+          "3 مقاطع",
+          "فيلم واحد · 0:14.9"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-ar-run-916.mp4",
+      "from": 1.313,
+      "to": 3.373,
+      "step": 1,
+      "text": "أفلت مقاطعك",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-ar-run-916.mp4",
+      "from": 3.373,
+      "to": 9.572,
+      "step": 2,
+      "text": "حدّد الترتيب",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/merge-videos",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "فيديو"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "خمسة",
+          0.0,
+          0.52
+        ],
+        [
+          "مقاطع",
+          0.52,
+          1.08
+        ],
+        [
+          "تريدها",
+          1.08,
+          1.56
+        ],
+        [
+          "فيديو",
+          1.56,
+          1.96
+        ],
+        [
+          "واحداً؟",
+          1.96,
+          2.5
+        ],
+        [
+          "مدموجة",
+          3.12,
+          3.6
+        ],
+        [
+          "بترتيبك،",
+          3.6,
+          4.4
+        ],
+        [
+          "مجاناً",
+          4.4,
+          5.14
+        ],
+        [
+          "مباشرة",
+          5.14,
+          5.8
+        ],
+        [
+          "في",
+          5.8,
+          5.9
+        ],
+        [
+          "متصفحك.",
+          5.9,
+          6.62
+        ],
+        [
+          "أفلت",
+          7.14,
+          7.62
+        ],
+        [
+          "مقاطعك",
+          7.62,
+          8.18
+        ],
+        [
+          "هنا،",
+          8.18,
+          8.58
+        ],
+        [
+          "لا",
+          8.58,
+          8.92
+        ],
+        [
+          "تغادر",
+          8.92,
+          9.44
+        ],
+        [
+          "جهازك",
+          9.44,
+          9.92
+        ],
+        [
+          "أبداً.",
+          9.92,
+          10.36
+        ],
+        [
+          "اسحبها",
+          11.08,
+          11.56
+        ],
+        [
+          "بالترتيب",
+          11.56,
+          12.32
+        ],
+        [
+          "وادمجها.",
+          12.32,
+          12.8
+        ],
+        [
+          "مجاني",
+          13.52,
+          14.48
+        ],
+        [
+          "وخاص،",
+          14.48,
+          15.06
+        ],
+        [
+          "يعمل",
+          15.06,
+          15.54
+        ],
+        [
+          "على",
+          15.54,
+          15.62
+        ],
+        [
+          "جهازك،",
+          15.62,
+          16.32
+        ],
+        [
+          "ولا",
+          16.32,
+          16.76
+        ],
+        [
+          "شيء",
+          16.76,
+          17.06
+        ],
+        [
+          "يرفع.",
+          17.06,
+          17.34
+        ]
+      ],
+      "from": 7.1000000000000005,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/merge-videos-ar-voice.wav",
+      "text": "خمسة مقاطع تريدها فيديو واحدًا؟ مدموجة بترتيبك. مجانًا، مباشرة في متصفحك. أفلت مقاطعك هنا. لا تغادر جهازك أبدًا. اسحبها بالترتيب وادمجها. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.8500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "merge-videos-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/merge-videos-ar-916.mp4",
+  "poster": "out/merge-videos-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "967940410063422188aca324bb6e4434"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

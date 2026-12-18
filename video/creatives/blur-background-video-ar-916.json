@@ -1,0 +1,426 @@
+{
+  "title": "Blurred Background Video: free, online, in your browser — tool demo 9:16",
+  "product": "blur-background-video-ar",
+  "format": "9:16",
+  "hook": "عمودي، بلا قص 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "فيديو أفقي في تطبيق عمودي؟",
+      "dur": 2.6,
+      "scene": {
+        "kind": "letterbox",
+        "label": "صغير في الخلاصة"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "عمودي، بلا قص",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "فيديو عمودي بخلفية ضبابية · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/blur-background-video.mp4",
+        "labels": [
+          "عريض",
+          "عمودي، بخلفية ضبابية"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-ar-run-916.mp4",
+      "from": 1.335,
+      "to": 3.415,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-ar-run-916.mp4",
+      "from": 3.415,
+      "to": 8.817,
+      "step": 2,
+      "text": "املأ بالضبابية",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/blur-background-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديو",
+          0.0,
+          0.48
+        ],
+        [
+          "أفقي",
+          0.48,
+          0.86
+        ],
+        [
+          "في",
+          0.86,
+          1.02
+        ],
+        [
+          "خلاصة",
+          1.02,
+          1.48
+        ],
+        [
+          "عمودية؟",
+          1.48,
+          2.1
+        ],
+        [
+          "عمودي",
+          2.63,
+          3.16
+        ],
+        [
+          "بلا",
+          3.16,
+          3.8
+        ],
+        [
+          "قص",
+          3.8,
+          4.26
+        ],
+        [
+          "مجاناً",
+          4.26,
+          5.1
+        ],
+        [
+          "مباشرة",
+          5.1,
+          5.8
+        ],
+        [
+          "في",
+          5.8,
+          6.02
+        ],
+        [
+          "متصفحك",
+          6.02,
+          6.78
+        ],
+        [
+          "أفلت",
+          6.78,
+          7.82
+        ],
+        [
+          "فيديو",
+          7.82,
+          8.14
+        ],
+        [
+          "هنا",
+          8.14,
+          8.28
+        ],
+        [
+          "لا",
+          8.28,
+          8.84
+        ],
+        [
+          "يغادر",
+          8.84,
+          9.4
+        ],
+        [
+          "جهازك",
+          9.4,
+          9.84
+        ],
+        [
+          "أبداً",
+          9.84,
+          10.32
+        ],
+        [
+          "النسخة",
+          10.95,
+          11.48
+        ],
+        [
+          "الضبابية",
+          11.48,
+          12.06
+        ],
+        [
+          "تتملأ",
+          12.06,
+          12.68
+        ],
+        [
+          "الإطار",
+          12.68,
+          13.3
+        ],
+        [
+          "ولا",
+          13.3,
+          13.76
+        ],
+        [
+          "شيء",
+          13.76,
+          14.2
+        ],
+        [
+          "يقص",
+          14.2,
+          14.58
+        ],
+        [
+          "مجاني",
+          14.58,
+          15.98
+        ],
+        [
+          "وخاص",
+          15.98,
+          16.48
+        ],
+        [
+          "يعمل",
+          16.48,
+          17.04
+        ],
+        [
+          "على",
+          17.04,
+          17.12
+        ],
+        [
+          "جهازك",
+          17.12,
+          17.68
+        ],
+        [
+          "ولا",
+          17.68,
+          18.26
+        ],
+        [
+          "شيء",
+          18.26,
+          18.56
+        ],
+        [
+          "يرفع",
+          18.56,
+          18.84
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 15.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/blur-background-video-ar-voice.wav",
+      "text": "فيديو أفقي في خلاصة عمودية؟ عمودي، بلا قص. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. النسخة الضبابية تملأ الإطار، ولا شيء يُقصّ. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "blur-background-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/blur-background-video-ar-916.mp4",
+  "poster": "out/blur-background-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3d02070bba50108a5c260938aa5adb36"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

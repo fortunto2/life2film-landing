@@ -1,0 +1,401 @@
+{
+  "title": "Video Speed: free, online, in your browser — tool demo 9:16",
+  "product": "video-speed-ar",
+  "format": "9:16",
+  "hook": "أسرع، أو أبطأ 2×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "بطيء جدًا؟",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "12:05",
+        "label": "بطيء"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أسرع، أو أبطأ",
+      "value": "2×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "سرعة الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/shots.mp4",
+        "after": "assets/fixtures/out/video-speed.mp4",
+        "labels": [
+          "الأصل",
+          "أسرع 4×"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 4.275,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-ar-run-916.mp4",
+      "from": 4.275,
+      "to": 10.235,
+      "step": 2,
+      "text": "اختر السرعة",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-speed",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوك",
+          0.0,
+          0.5
+        ],
+        [
+          "بطيء؟",
+          0.5,
+          1.04
+        ],
+        [
+          "أسرر",
+          2.06,
+          3.0
+        ],
+        [
+          "أو",
+          3.0,
+          3.38
+        ],
+        [
+          "أبطأ",
+          3.38,
+          3.8
+        ],
+        [
+          "مجاناً",
+          3.8,
+          4.82
+        ],
+        [
+          "مباشرة",
+          4.82,
+          5.6
+        ],
+        [
+          "في",
+          5.6,
+          5.84
+        ],
+        [
+          "متصفحك.",
+          5.84,
+          6.64
+        ],
+        [
+          "أفلت",
+          7.15,
+          7.62
+        ],
+        [
+          "فيديو",
+          7.62,
+          7.94
+        ],
+        [
+          "هنا",
+          7.94,
+          8.08
+        ],
+        [
+          "لا",
+          8.08,
+          8.62
+        ],
+        [
+          "يغادر",
+          8.62,
+          9.2
+        ],
+        [
+          "جهازك",
+          9.2,
+          9.64
+        ],
+        [
+          "أبداً.",
+          9.64,
+          10.2
+        ],
+        [
+          "من",
+          10.51,
+          10.98
+        ],
+        [
+          "الربع",
+          10.98,
+          11.44
+        ],
+        [
+          "إلى",
+          11.44,
+          11.7
+        ],
+        [
+          "ثمانية",
+          11.7,
+          12.42
+        ],
+        [
+          "أضعاف.",
+          12.42,
+          12.96
+        ],
+        [
+          "مجاني",
+          13.34,
+          14.28
+        ],
+        [
+          "وخاص.",
+          14.28,
+          14.8
+        ],
+        [
+          "يعمل",
+          14.86,
+          15.34
+        ],
+        [
+          "على",
+          15.34,
+          15.42
+        ],
+        [
+          "جهازك.",
+          15.42,
+          16.08
+        ],
+        [
+          "ولا",
+          16.1,
+          16.56
+        ],
+        [
+          "شيء",
+          16.56,
+          16.86
+        ],
+        [
+          "يرفع.",
+          16.86,
+          17.14
+        ]
+      ],
+      "from": 7.1,
+      "to": 13.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-speed-ar-voice.wav",
+      "text": "فيديوك بطيء؟ أسرع، أو أبطأ. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. من الربع إلى ثمانية أضعاف. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-speed-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-speed-ar-916.mp4",
+  "poster": "out/video-speed-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f6902fc5e27369e95c0e53ece6a31427"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

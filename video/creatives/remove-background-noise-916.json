@@ -1,0 +1,423 @@
+{
+  "title": "Remove Background Noise: free, online, in your browser — tool demo 9:16",
+  "product": "remove-background-noise",
+  "format": "9:16",
+  "hook": "Speech, without the hum −20 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Fan hum in every take?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "noise"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Speech, without the hum",
+      "value": "−20",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Remove Background Noise · free, online",
+      "at": 0.35,
+      "dur": 7.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-background-noise-hear-before.wav",
+        "after": "assets/remove-background-noise-hear-after.wav",
+        "labels": [
+          "With hum",
+          "Clean"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.8,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-run-916.mp4",
+      "from": 1.314,
+      "to": 3.365,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-run-916.mp4",
+      "from": 3.365,
+      "to": 8.673,
+      "step": 2,
+      "text": "Clean it",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/remove-background-noise",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−20",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "A",
+          0.0,
+          0.24
+        ],
+        [
+          "fan",
+          0.24,
+          0.6
+        ],
+        [
+          "humming",
+          0.6,
+          1.02
+        ],
+        [
+          "under",
+          1.02,
+          1.28
+        ],
+        [
+          "every",
+          1.28,
+          1.7
+        ],
+        [
+          "take?",
+          1.7,
+          2.02
+        ],
+        [
+          "Drop",
+          9.5,
+          10.1
+        ],
+        [
+          "a",
+          10.1,
+          10.26
+        ],
+        [
+          "video",
+          10.26,
+          10.52
+        ],
+        [
+          "in.",
+          10.52,
+          10.8
+        ],
+        [
+          "It",
+          10.94,
+          11.22
+        ],
+        [
+          "never",
+          11.22,
+          11.58
+        ],
+        [
+          "leaves",
+          11.58,
+          11.88
+        ],
+        [
+          "your",
+          11.88,
+          12.06
+        ],
+        [
+          "computer.",
+          12.06,
+          12.34
+        ],
+        [
+          "Hum,",
+          13.22,
+          13.82
+        ],
+        [
+          "wind,",
+          13.82,
+          14.42
+        ],
+        [
+          "and",
+          14.54,
+          14.78
+        ],
+        [
+          "room",
+          14.78,
+          14.98
+        ],
+        [
+          "noise",
+          14.98,
+          15.28
+        ],
+        [
+          "gone.",
+          15.28,
+          15.88
+        ],
+        [
+          "Free",
+          16.54,
+          17.14
+        ],
+        [
+          "and",
+          17.14,
+          17.46
+        ],
+        [
+          "private.",
+          17.46,
+          17.88
+        ],
+        [
+          "It",
+          18.1,
+          18.4
+        ],
+        [
+          "runs",
+          18.4,
+          18.58
+        ],
+        [
+          "on",
+          18.58,
+          18.74
+        ],
+        [
+          "your",
+          18.74,
+          18.84
+        ],
+        [
+          "computer",
+          18.84,
+          19.24
+        ],
+        [
+          "and",
+          19.24,
+          19.58
+        ],
+        [
+          "nothing",
+          19.58,
+          19.92
+        ],
+        [
+          "is",
+          19.92,
+          20.12
+        ],
+        [
+          "uploaded.",
+          20.12,
+          20.38
+        ]
+      ],
+      "from": 9.7,
+      "to": 16.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-background-noise-voice.wav",
+      "text": "A fan humming under every take? Speech, without the hum. Free, right in your browser. Drop a video in. It never leaves your computer. Hum, wind and room noise, gone. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.35,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-background-noise-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-background-noise-hear-after.wav",
+        "at": 6.449999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        9.349999999999998
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-background-noise-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-background-noise-916.mp4",
+  "poster": "out/remove-background-noise-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "cd4af485add7525b7033538ce8733513"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 3.1,
+      "centroid_shift": 0.834,
+      "why": "heard: 3.1 dB apart, centroid 83.4%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -23.8,
+          "bands": [
+            -33.0,
+            -35.1,
+            -40.6
+          ],
+          "centroid": 6631.152803030303,
+          "seconds": 2.8
+        },
+        "after": {
+          "db": -22.6,
+          "bands": [
+            -36.1,
+            -32.8,
+            -39.3
+          ],
+          "centroid": 1102.6983893129775,
+          "seconds": 2.794667
+        }
+      }
+    }
+  }
+}

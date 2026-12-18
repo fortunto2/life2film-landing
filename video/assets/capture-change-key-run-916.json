@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-change-key-run-916.mp4",
+  "rights": "own",
+  "product": "change-key",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/change-key/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 4.416,
+      "saved": 6.654,
+      "end": 8.256
+    },
+    "downloads": {
+      "assets/fixtures/out/change-key.bin": 6.05
+    }
+  },
+  "kind": "asset",
+  "id": "capture-change-key-run-916"
+}

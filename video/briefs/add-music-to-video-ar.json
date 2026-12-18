@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/add-music-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "فيديو صامت بلا محرر؟",
+  "line": "تريد أغنية تحت الفيديو، بلا محرر؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "بلا موسيقى"
+  }
+ },
+ "hook": {
+  "text": "موسيقى تحت فيديوك",
+  "value": "+1",
+  "unit": "أغنية",
+  "line": "موسيقى تحت فيديوك. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/add-music-to-video.mp4",
+   "labels": [
+    "قبل",
+    "بعد"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/silence.wav",
+   "after": "assets/fixtures/out/add-music-to-video.bin",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "إضافة موسيقى إلى الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "أفلت أغنية، ونقصّها ونخفّض صوتها تدريجيًا لك.",
+   "text": "أضف الأغنية",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Music to Video: free, online, in your browser",
+  "description": "Put a song under a video, trimmed to its length and faded out, without re-encoding the picture.",
+  "tags": [
+   "add music to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

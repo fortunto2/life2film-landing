@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/video-compressor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "أكبر من أن يُرسل؟",
+  "line": "فيديوك أكبر من أن يُرسل؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "label": "ملف كبير جدًا"
+  }
+ },
+ "hook": {
+  "text": "أصغر، وترى الثمن",
+  "value": "−70%",
+  "unit": "",
+  "line": "أصغر، وترى الثمن. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/video-compressor.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1920×1080 · 9.3 MB · −47%"
+   ]
+  },
+  "tag": "ضغط الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "بلا حد للحجم، لأنه لا يوجد خادم.",
+   "text": "اضغطه",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Compress Video: free, online, in your browser",
+  "description": "Make a file smaller and see exactly what it cost. No size limit, because there is no server.",
+  "tags": [
+   "compress video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+  "title": "Add Progress Bar to Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-progress-bar-ar",
+  "format": "9:16",
+  "hook": "شريط يبقيهم يشاهدون 100%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "يغادر الناس مبكرًا؟",
+      "dur": 2.6,
+      "scene": {
+        "kind": "plain",
+        "label": "تخطّوه"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "شريط يبقيهم يشاهدون",
+      "value": "100%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "شريط تقدم للفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/video-progress-bar.mp4",
+        "labels": [
+          "",
+          "شريط التقدم"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-ar-run-916.mp4",
+      "from": 1.312,
+      "to": 4.303,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-ar-run-916.mp4",
+      "from": 4.303,
+      "to": 9.519,
+      "step": 2,
+      "text": "أضف الشريط",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-progress-bar",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "100%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "يغادر",
+          0.0,
+          0.64
+        ],
+        [
+          "الناس",
+          0.64,
+          1.0
+        ],
+        [
+          "فيديوك",
+          1.0,
+          1.4
+        ],
+        [
+          "مبكراً؟",
+          1.4,
+          2.04
+        ],
+        [
+          "شريط",
+          2.56,
+          3.1
+        ],
+        [
+          "يبقيهم",
+          3.1,
+          3.62
+        ],
+        [
+          "يشاهدون",
+          3.62,
+          4.3
+        ],
+        [
+          "مجاناً",
+          4.3,
+          5.18
+        ],
+        [
+          "مباشرة",
+          5.18,
+          5.92
+        ],
+        [
+          "في",
+          5.92,
+          6.14
+        ],
+        [
+          "متصفحك؟",
+          6.14,
+          6.96
+        ],
+        [
+          "أفلت",
+          7.38,
+          7.92
+        ],
+        [
+          "فيديو",
+          7.92,
+          8.24
+        ],
+        [
+          "هنا",
+          8.24,
+          8.36
+        ],
+        [
+          "لا",
+          8.36,
+          8.94
+        ],
+        [
+          "يغادر",
+          8.94,
+          9.5
+        ],
+        [
+          "جهازك",
+          9.5,
+          9.94
+        ],
+        [
+          "أبداً",
+          9.94,
+          10.42
+        ],
+        [
+          "يمتلئ",
+          11.08,
+          11.62
+        ],
+        [
+          "مع",
+          11.62,
+          11.78
+        ],
+        [
+          "تشغيل",
+          11.78,
+          12.26
+        ],
+        [
+          "الفيديو",
+          12.26,
+          12.76
+        ],
+        [
+          "مجاني",
+          12.76,
+          14.48
+        ],
+        [
+          "وخاص",
+          14.48,
+          14.98
+        ],
+        [
+          "يعمل",
+          14.98,
+          15.54
+        ],
+        [
+          "على",
+          15.54,
+          15.62
+        ],
+        [
+          "جهازك",
+          15.62,
+          16.18
+        ],
+        [
+          "ولا",
+          16.18,
+          16.76
+        ],
+        [
+          "شيء",
+          16.76,
+          17.06
+        ],
+        [
+          "يرفع",
+          17.06,
+          17.36
+        ]
+      ],
+      "from": 7.4,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-progress-bar-ar-voice.wav",
+      "text": "يغادر الناس فيديوك مبكرًا؟ شريط يبقيهم يشاهدون. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. يمتلئ مع تشغيل الفيديو. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-progress-bar-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-progress-bar-ar-916.mp4",
+  "poster": "out/video-progress-bar-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "bb5ef9476f7f4a2f8aec687a375cb19a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

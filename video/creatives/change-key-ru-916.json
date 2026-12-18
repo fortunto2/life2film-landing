@@ -1,0 +1,420 @@
+{
+  "title": "Change Key of a Song: free, online, in your browser — tool demo 9:16",
+  "product": "change-key-ru",
+  "format": "9:16",
+  "hook": "Тот же темп, новая тональность −2",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Песня слишком высокая?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "uneven",
+        "label": "Слишком высоко"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Тот же темп, новая тональность",
+      "value": "−2",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Изменить тональность песни · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/change-key-ru-hear-before.wav",
+        "after": "assets/change-key-ru-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 МБ",
+          "MP3 · 1.4 МБ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-ru-run-916.mp4",
+      "from": 1.312,
+      "to": 4.435,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-ru-run-916.mp4",
+      "from": 4.435,
+      "to": 8.345,
+      "step": 2,
+      "text": "Сдвиньте тональность",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/change-key",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−2",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Песня",
+          0.0,
+          0.5
+        ],
+        [
+          "слишком",
+          0.5,
+          0.76
+        ],
+        [
+          "высокая,",
+          0.76,
+          1.72
+        ],
+        [
+          "чтобы",
+          1.72,
+          1.96
+        ],
+        [
+          "подпевать?",
+          1.96,
+          2.56
+        ],
+        [
+          "Бросьте",
+          9.2,
+          9.92
+        ],
+        [
+          "песню",
+          9.92,
+          10.26
+        ],
+        [
+          "сюда.",
+          10.26,
+          10.44
+        ],
+        [
+          "Она",
+          10.56,
+          10.92
+        ],
+        [
+          "не",
+          10.92,
+          11.06
+        ],
+        [
+          "покинет",
+          11.06,
+          11.54
+        ],
+        [
+          "ваш",
+          11.54,
+          11.68
+        ],
+        [
+          "компьютер.",
+          11.68,
+          12.32
+        ],
+        [
+          "Выше",
+          12.66,
+          13.38
+        ],
+        [
+          "или",
+          13.38,
+          13.54
+        ],
+        [
+          "ниже,",
+          13.54,
+          13.96
+        ],
+        [
+          "темп",
+          14.02,
+          14.46
+        ],
+        [
+          "остается.",
+          14.46,
+          14.92
+        ],
+        [
+          "Бесплатно",
+          15.9,
+          16.62
+        ],
+        [
+          "и",
+          16.62,
+          16.74
+        ],
+        [
+          "приватно.",
+          16.74,
+          17.34
+        ],
+        [
+          "Все",
+          17.4,
+          17.84
+        ],
+        [
+          "работает",
+          17.84,
+          18.26
+        ],
+        [
+          "на",
+          18.26,
+          18.48
+        ],
+        [
+          "вашем",
+          18.48,
+          18.78
+        ],
+        [
+          "компьютере.",
+          18.78,
+          19.3
+        ],
+        [
+          "Ничего",
+          19.34,
+          19.84
+        ],
+        [
+          "не",
+          19.84,
+          20.08
+        ],
+        [
+          "загружается.",
+          20.08,
+          20.6
+        ]
+      ],
+      "from": 9.3,
+      "to": 15.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/change-key-ru-voice.wav",
+      "text": "Песня слишком высокая, чтобы подпевать? Тот же темп, новая тональность. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. Выше или ниже, темп остаётся. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.35,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/change-key-ru-hear-before.wav",
+        "at": 3.7,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/change-key-ru-hear-after.wav",
+        "at": 6.449999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.5500000000000003,
+        8.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "change-key-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/change-key-ru-916.mp4",
+  "poster": "out/change-key-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "8ac39da4109e30a6b2db8769146fe59c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

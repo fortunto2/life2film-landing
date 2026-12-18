@@ -1,0 +1,464 @@
+{
+  "title": "Song Key Finder: free, online, in your browser — tool demo 9:16",
+  "product": "key-finder-ru",
+  "format": "9:16",
+  "hook": "Тональность и код Camelot 8A",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "В какой тональности песня?",
+      "dur": 3.4,
+      "scene": {
+        "kind": "by-hand",
+        "label": "На слух, наугад"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Тональность и код Camelot",
+      "value": "8A",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Тональность песни · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/key-finder-ru.png",
+        "labels": [
+          "",
+          "Тональность найдена"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-ru-run-916.mp4",
+      "from": 1.313,
+      "to": 3.51,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-ru-run-916.mp4",
+      "from": 3.51,
+      "to": 5.736,
+      "step": 2,
+      "text": "Бросьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/key-finder",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "8A",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.9,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Сводите",
+          0.0,
+          0.52
+        ],
+        [
+          "две",
+          0.52,
+          0.72
+        ],
+        [
+          "песни,",
+          0.72,
+          1.24
+        ],
+        [
+          "а",
+          1.26,
+          1.48
+        ],
+        [
+          "в",
+          1.48,
+          1.62
+        ],
+        [
+          "какой",
+          1.62,
+          1.8
+        ],
+        [
+          "они",
+          1.8,
+          1.96
+        ],
+        [
+          "тональности?",
+          1.96,
+          2.66
+        ],
+        [
+          "Тональность",
+          3.58,
+          4.18
+        ],
+        [
+          "и",
+          4.18,
+          4.28
+        ],
+        [
+          "код",
+          4.28,
+          4.62
+        ],
+        [
+          "Camelot.",
+          4.62,
+          5.1
+        ],
+        [
+          "Бесплатно,",
+          5.54,
+          6.14
+        ],
+        [
+          "прямо",
+          6.14,
+          6.44
+        ],
+        [
+          "в",
+          6.44,
+          6.62
+        ],
+        [
+          "браузере.",
+          6.62,
+          7.08
+        ],
+        [
+          "Бросьте",
+          7.82,
+          8.42
+        ],
+        [
+          "песню",
+          8.42,
+          8.76
+        ],
+        [
+          "сюда,",
+          8.76,
+          8.94
+        ],
+        [
+          "она",
+          9.1,
+          9.4
+        ],
+        [
+          "не",
+          9.4,
+          9.56
+        ],
+        [
+          "покинет",
+          9.56,
+          10.04
+        ],
+        [
+          "ваш",
+          10.04,
+          10.18
+        ],
+        [
+          "компьютер.",
+          10.18,
+          10.82
+        ],
+        [
+          "Он",
+          11.34,
+          11.64
+        ],
+        [
+          "слышит",
+          11.64,
+          12.04
+        ],
+        [
+          "тональность",
+          12.04,
+          12.64
+        ],
+        [
+          "и",
+          12.64,
+          12.78
+        ],
+        [
+          "дает",
+          12.78,
+          13.06
+        ],
+        [
+          "код",
+          13.06,
+          13.52
+        ],
+        [
+          "Camelot.",
+          13.52,
+          14.16
+        ],
+        [
+          "Бесплатно",
+          15.12,
+          15.72
+        ],
+        [
+          "и",
+          15.72,
+          15.82
+        ],
+        [
+          "приватно.",
+          15.82,
+          16.46
+        ],
+        [
+          "Все",
+          16.5,
+          16.94
+        ],
+        [
+          "работает",
+          16.94,
+          17.36
+        ],
+        [
+          "на",
+          17.36,
+          17.58
+        ],
+        [
+          "вашем",
+          17.58,
+          17.88
+        ],
+        [
+          "компьютере,",
+          17.88,
+          18.42
+        ],
+        [
+          "ничего",
+          18.46,
+          18.88
+        ],
+        [
+          "не",
+          18.88,
+          19.18
+        ],
+        [
+          "загружается.",
+          19.18,
+          19.72
+        ]
+      ],
+      "from": 7.800000000000001,
+      "to": 14.9
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/key-finder-ru-voice.wav",
+      "text": "Сводите две песни, а в какой они тональности? Тональность и код Camelot. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. Он слышит тональность и даёт код Camelot. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.450000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "key-finder-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/key-finder-ru-916.mp4",
+  "poster": "out/key-finder-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "0583b2481fd1d96c3eded14ce3b734ea"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

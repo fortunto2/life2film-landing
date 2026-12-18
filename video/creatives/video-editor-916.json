@@ -1,0 +1,441 @@
+{
+  "title": "Online Video Editor: free, online, in your browser — tool demo 9:16",
+  "product": "video-editor",
+  "format": "9:16",
+  "hook": "An editor in your browser 0 installs",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Editors are too heavy?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "by-hand",
+        "label": "A heavy editor"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "An editor in your browser",
+      "value": "0",
+      "unit": "installs",
+      "beat0": 0.0,
+      "tag": "Online Video Editor · free, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-editor.png",
+        "labels": [
+          "",
+          "Your clips, on a timeline"
+        ]
+      },
+      "sub": "installs",
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-editor-run-916.mp4",
+      "from": 1.312,
+      "to": 7.456,
+      "step": 1,
+      "text": "Drop your clips",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-editor-run-916.mp4",
+      "from": 7.456,
+      "to": 15.537,
+      "step": 2,
+      "text": "Trim and arrange",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-editor",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.099999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Installing",
+          0.0,
+          0.62
+        ],
+        [
+          "a",
+          0.62,
+          0.76
+        ],
+        [
+          "heavy",
+          0.76,
+          1.0
+        ],
+        [
+          "editor",
+          1.0,
+          1.34
+        ],
+        [
+          "for",
+          1.34,
+          1.64
+        ],
+        [
+          "one",
+          1.64,
+          1.88
+        ],
+        [
+          "quick",
+          1.88,
+          2.16
+        ],
+        [
+          "video?",
+          2.16,
+          2.5
+        ],
+        [
+          "An",
+          2.92,
+          3.5
+        ],
+        [
+          "editor",
+          3.5,
+          3.82
+        ],
+        [
+          "in",
+          3.82,
+          4.06
+        ],
+        [
+          "your",
+          4.06,
+          4.16
+        ],
+        [
+          "browser.",
+          4.16,
+          4.46
+        ],
+        [
+          "Free.",
+          4.72,
+          5.1
+        ],
+        [
+          "Right",
+          5.3,
+          5.72
+        ],
+        [
+          "in",
+          5.72,
+          5.9
+        ],
+        [
+          "your",
+          5.9,
+          6.0
+        ],
+        [
+          "browser.",
+          6.0,
+          6.34
+        ],
+        [
+          "Drop",
+          6.9,
+          7.48
+        ],
+        [
+          "your",
+          7.48,
+          7.6
+        ],
+        [
+          "clips",
+          7.6,
+          7.88
+        ],
+        [
+          "in.",
+          7.88,
+          8.08
+        ],
+        [
+          "It",
+          8.2,
+          8.42
+        ],
+        [
+          "never",
+          8.42,
+          8.76
+        ],
+        [
+          "leaves",
+          8.76,
+          9.06
+        ],
+        [
+          "your",
+          9.06,
+          9.26
+        ],
+        [
+          "computer.",
+          9.26,
+          9.5
+        ],
+        [
+          "Clips",
+          10.2,
+          10.78
+        ],
+        [
+          "on",
+          10.78,
+          10.9
+        ],
+        [
+          "a",
+          10.9,
+          10.98
+        ],
+        [
+          "timeline.",
+          10.98,
+          11.26
+        ],
+        [
+          "Music.",
+          11.72,
+          12.22
+        ],
+        [
+          "Export.",
+          12.64,
+          13.2
+        ],
+        [
+          "Free",
+          13.88,
+          14.46
+        ],
+        [
+          "and",
+          14.46,
+          14.76
+        ],
+        [
+          "private.",
+          14.76,
+          15.14
+        ],
+        [
+          "It",
+          15.4,
+          15.7
+        ],
+        [
+          "runs",
+          15.7,
+          15.88
+        ],
+        [
+          "on",
+          15.88,
+          16.04
+        ],
+        [
+          "your",
+          16.04,
+          16.14
+        ],
+        [
+          "computer",
+          16.14,
+          16.52
+        ],
+        [
+          "and",
+          16.52,
+          16.86
+        ],
+        [
+          "nothing",
+          16.86,
+          17.22
+        ],
+        [
+          "is",
+          17.22,
+          17.42
+        ],
+        [
+          "uploaded.",
+          17.42,
+          17.68
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.099999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-editor-voice.wav",
+      "text": "Installing a heavy editor for one quick video? An editor in your browser. Free, right in your browser. Drop your clips in. It never leaves your computer. Clips on a timeline, music, export. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.749999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-editor-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-editor-916.mp4",
+  "poster": "out/video-editor-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1cb6b36dca7a58c571a7ef69510b8321"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "one picture: the result alone",
+      "measured": {
+        "kind": "alone"
+      }
+    }
+  }
+}

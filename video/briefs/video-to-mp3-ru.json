@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-to-mp3/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Нужен только звук?",
+  "line": "Нужен только звук из этого видео?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Только звук"
+  }
+ },
+ "hook": {
+  "text": "Звук в виде MP3",
+  "value": "MP3",
+  "unit": "",
+  "line": "Звук в виде MP3. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/video-to-mp3.mp3",
+   "labels": [
+    "MP4 · 1.6 МБ",
+    "MP3 · 91 КБ"
+   ]
+  },
+  "tag": "Видео в MP3 · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP3, WAV или OGG.",
+   "text": "Выберите формат",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video to MP3: free, online, in your browser",
+  "description": "Pull the audio out of a video and keep it as MP3, WAV or OGG.",
+  "tags": [
+   "video to mp3",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

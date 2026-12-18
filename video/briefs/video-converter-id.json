@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "MOV tak bisa diputar?",
+  "line": "File MOV yang tak bisa diputar di mana pun?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mov",
+   "size": "1.6 MB",
+   "label": "Tak bisa diputar"
+  }
+ },
+ "hook": {
+  "text": "Video apa pun, format apa pun",
+  "value": "MP4",
+  "unit": "",
+  "line": "Video apa pun, format apa pun. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip.mov",
+   "after": "assets/fixtures/out/video-converter.mp4",
+   "labels": [
+    "MOV · 1.6 MB · tak bisa diputar",
+    "MP4 · 1.2 MB · bisa diputar di mana saja"
+   ]
+  },
+  "tag": "Konverter Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP4, WebM atau MOV, terserah.",
+   "text": "Pilih format",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Convert Video: free, online, in your browser",
+  "description": "MP4, WebM and MOV in any direction, or pull the audio out as WAV.",
+  "tags": [
+   "convert video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

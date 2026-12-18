@@ -1,0 +1,424 @@
+{
+  "title": "Rotate Video: free, online, in your browser — tool demo 9:16",
+  "product": "rotate-video",
+  "format": "9:16",
+  "hook": "Upright, no re-encode 90°",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Filmed it sideways?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "sideways"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Upright, no re-encode",
+      "value": "90°",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Rotate Video · free, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/sideways.mp4",
+        "after": "assets/fixtures/out/rotate-video.mp4",
+        "labels": [
+          "Sideways",
+          "Upright"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-run-916.mp4",
+      "from": 1.318,
+      "to": 3.406,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-run-916.mp4",
+      "from": 3.406,
+      "to": 6.065,
+      "step": 2,
+      "text": "Turn it",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/rotate-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "90°",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Filmed",
+          0.0,
+          0.5
+        ],
+        [
+          "it",
+          0.5,
+          0.56
+        ],
+        [
+          "sideways?",
+          0.56,
+          0.88
+        ],
+        [
+          "Upright,",
+          2.44,
+          3.0
+        ],
+        [
+          "no",
+          3.02,
+          3.3
+        ],
+        [
+          "re",
+          3.3,
+          3.58
+        ],
+        [
+          "-encode.",
+          3.58,
+          3.88
+        ],
+        [
+          "Free,",
+          4.06,
+          4.46
+        ],
+        [
+          "right",
+          4.62,
+          5.04
+        ],
+        [
+          "in",
+          5.04,
+          5.18
+        ],
+        [
+          "your",
+          5.18,
+          5.26
+        ],
+        [
+          "browser.",
+          5.26,
+          5.6
+        ],
+        [
+          "Drop",
+          6.1,
+          6.66
+        ],
+        [
+          "a",
+          6.66,
+          6.76
+        ],
+        [
+          "video",
+          6.76,
+          7.02
+        ],
+        [
+          "in,",
+          7.02,
+          7.3
+        ],
+        [
+          "it",
+          7.44,
+          7.72
+        ],
+        [
+          "never",
+          7.72,
+          8.08
+        ],
+        [
+          "leaves",
+          8.08,
+          8.38
+        ],
+        [
+          "your",
+          8.38,
+          8.56
+        ],
+        [
+          "computer.",
+          8.56,
+          8.84
+        ],
+        [
+          "Rotate",
+          9.74,
+          10.3
+        ],
+        [
+          "or",
+          10.3,
+          10.4
+        ],
+        [
+          "mirror,",
+          10.4,
+          10.6
+        ],
+        [
+          "nothing",
+          10.9,
+          11.4
+        ],
+        [
+          "is",
+          11.4,
+          11.64
+        ],
+        [
+          "re",
+          11.64,
+          11.82
+        ],
+        [
+          "-encoded.",
+          11.82,
+          12.2
+        ],
+        [
+          "Free",
+          12.8,
+          13.36
+        ],
+        [
+          "and",
+          13.36,
+          13.66
+        ],
+        [
+          "private.",
+          13.66,
+          14.08
+        ],
+        [
+          "It",
+          14.28,
+          14.62
+        ],
+        [
+          "runs",
+          14.62,
+          14.78
+        ],
+        [
+          "on",
+          14.78,
+          14.94
+        ],
+        [
+          "your",
+          14.94,
+          15.04
+        ],
+        [
+          "computer",
+          15.04,
+          15.44
+        ],
+        [
+          "and",
+          15.44,
+          15.76
+        ],
+        [
+          "nothing",
+          15.76,
+          16.12
+        ],
+        [
+          "is",
+          16.12,
+          16.32
+        ],
+        [
+          "uploaded.",
+          16.32,
+          16.58
+        ]
+      ],
+      "from": 6.2,
+      "to": 13.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/rotate-video-voice.wav",
+      "text": "Filmed it sideways? Upright, no re-encode. Free, right in your browser. Drop a video in. It never leaves your computer. Rotate or mirror, nothing is re-encoded. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "rotate-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/rotate-video-916.mp4",
+  "poster": "out/rotate-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2eeb8214ac882763bdf50313832598d3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.057298,
+      "changed": 0.7964635294117646,
+      "why": "pictures differ (ssim 0.057, 79.6% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.057298,
+        "changed": 0.7964635294117646,
+        "labels": [
+          "Sideways",
+          "Upright"
+        ]
+      }
+    }
+  }
+}

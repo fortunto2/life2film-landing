@@ -1,0 +1,491 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video-es",
+  "format": "9:16",
+  "hook": "De fotos a película 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Fotos que nadie revisa?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "many",
+        "label": "Fotos que nadie abre"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "De fotos a película",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video con fotos · gratis, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 fotos",
+          "Una película · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-es-run-916.mp4",
+      "from": 1.322,
+      "to": 3.354,
+      "step": 1,
+      "text": "Suelta tus fotos",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-es-run-916.mp4",
+      "from": 3.354,
+      "to": 9.711,
+      "step": 2,
+      "text": "Suma una canción",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/photos-to-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Una",
+          0.016,
+          0.296
+        ],
+        [
+          "carpeta",
+          0.296,
+          0.736
+        ],
+        [
+          "de",
+          0.736,
+          0.796
+        ],
+        [
+          "fotos",
+          0.796,
+          1.076
+        ],
+        [
+          "que",
+          1.076,
+          1.316
+        ],
+        [
+          "nadie",
+          1.316,
+          1.516
+        ],
+        [
+          "ve?",
+          1.516,
+          1.696
+        ],
+        [
+          "De",
+          2.076,
+          2.636
+        ],
+        [
+          "fotos",
+          2.636,
+          2.996
+        ],
+        [
+          "a",
+          2.996,
+          3.256
+        ],
+        [
+          "película,",
+          3.256,
+          3.596
+        ],
+        [
+          "gratis,",
+          3.916,
+          4.696
+        ],
+        [
+          "en",
+          4.696,
+          4.896
+        ],
+        [
+          "tu",
+          4.896,
+          5.016
+        ],
+        [
+          "navegador.",
+          5.016,
+          5.496
+        ],
+        [
+          "Suelta",
+          6.216,
+          6.776
+        ],
+        [
+          "tus",
+          6.776,
+          6.876
+        ],
+        [
+          "fotos,",
+          6.876,
+          7.256
+        ],
+        [
+          "nunca",
+          7.476,
+          7.956
+        ],
+        [
+          "salen",
+          7.956,
+          8.356
+        ],
+        [
+          "de",
+          8.356,
+          8.456
+        ],
+        [
+          "tu",
+          8.456,
+          8.516
+        ],
+        [
+          "equipo.",
+          8.516,
+          8.816
+        ],
+        [
+          "Un",
+          9.296,
+          9.856
+        ],
+        [
+          "zoom",
+          9.856,
+          10.156
+        ],
+        [
+          "lento",
+          10.156,
+          10.676
+        ],
+        [
+          "en",
+          10.676,
+          10.836
+        ],
+        [
+          "cada",
+          10.836,
+          10.976
+        ],
+        [
+          "foto,",
+          10.976,
+          11.436
+        ],
+        [
+          "al",
+          11.596,
+          11.856
+        ],
+        [
+          "ritmo",
+          11.856,
+          12.256
+        ],
+        [
+          "de",
+          12.256,
+          12.336
+        ],
+        [
+          "tu",
+          12.336,
+          12.416
+        ],
+        [
+          "canción.",
+          12.416,
+          12.736
+        ],
+        [
+          "Gratis",
+          13.796,
+          14.356
+        ],
+        [
+          "y",
+          14.356,
+          14.436
+        ],
+        [
+          "privado,",
+          14.436,
+          14.996
+        ],
+        [
+          "se",
+          15.116,
+          15.396
+        ],
+        [
+          "ejecuta",
+          15.396,
+          15.936
+        ],
+        [
+          "en",
+          15.936,
+          15.956
+        ],
+        [
+          "tu",
+          15.956,
+          16.036
+        ],
+        [
+          "equipo",
+          16.036,
+          16.376
+        ],
+        [
+          "y",
+          16.376,
+          16.656
+        ],
+        [
+          "no",
+          16.656,
+          16.876
+        ],
+        [
+          "se",
+          16.876,
+          17.036
+        ],
+        [
+          "sube",
+          17.036,
+          17.356
+        ],
+        [
+          "nada.",
+          17.356,
+          17.476
+        ]
+      ],
+      "from": 6.1,
+      "to": 13.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-es-voice.wav",
+      "text": "¿Una carpeta de fotos que nadie ve? De fotos a película. Gratis, en tu navegador. Suelta tus fotos. Nunca salen de tu equipo. Un zoom lento en cada foto, al ritmo de tu canción. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-es-916.mp4",
+  "poster": "out/photos-to-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6a027d30d0ab08c5f87542dce78175ff"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

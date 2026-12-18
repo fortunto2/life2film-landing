@@ -1,0 +1,416 @@
+{
+  "title": "Remove Part of a Video: free, online, in your browser — tool demo 9:16",
+  "product": "cut-part-of-video-ar",
+  "format": "9:16",
+  "hook": "تُحذف، ويلتحم الباقي CUT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "لحظة سيئة تفسد كل شيء؟",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "4:20",
+        "label": "لحظة سيئة واحدة"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "تُحذف، ويلتحم الباقي",
+      "value": "CUT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "حذف جزء من الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/cut-part-of-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:08.3 · −4.8 ث"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-ar-run-916.mp4",
+      "from": 1.309,
+      "to": 4.524,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-ar-run-916.mp4",
+      "from": 4.524,
+      "to": 10.31,
+      "step": 2,
+      "text": "احذفه",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/cut-part-of-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "CUT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "لحظة",
+          0.0,
+          0.4
+        ],
+        [
+          "سيئة",
+          0.4,
+          0.88
+        ],
+        [
+          "في",
+          0.88,
+          1.02
+        ],
+        [
+          "المنتصف",
+          1.02,
+          1.5
+        ],
+        [
+          "تفسد",
+          1.5,
+          1.92
+        ],
+        [
+          "الفيديو؟",
+          1.92,
+          2.4
+        ],
+        [
+          "تحذف",
+          3.18,
+          3.68
+        ],
+        [
+          "ويلتحم",
+          3.68,
+          4.42
+        ],
+        [
+          "الباقي",
+          4.42,
+          4.86
+        ],
+        [
+          "مجاناً",
+          4.86,
+          6.0
+        ],
+        [
+          "مباشرة",
+          6.0,
+          6.8
+        ],
+        [
+          "في",
+          6.8,
+          7.04
+        ],
+        [
+          "متصفحك.",
+          7.04,
+          7.84
+        ],
+        [
+          "أفلت",
+          8.34,
+          8.82
+        ],
+        [
+          "فيديو",
+          8.82,
+          9.14
+        ],
+        [
+          "هنا",
+          9.14,
+          9.28
+        ],
+        [
+          "لا",
+          9.28,
+          9.84
+        ],
+        [
+          "يغادر",
+          9.84,
+          10.4
+        ],
+        [
+          "جهازك",
+          10.4,
+          10.84
+        ],
+        [
+          "أبداً.",
+          10.84,
+          11.4
+        ],
+        [
+          "حدد",
+          12.0,
+          12.48
+        ],
+        [
+          "الجزء",
+          12.48,
+          13.04
+        ],
+        [
+          "ويلتحم",
+          13.04,
+          13.66
+        ],
+        [
+          "الباقي.",
+          13.66,
+          14.12
+        ],
+        [
+          "مجاني",
+          14.52,
+          15.48
+        ],
+        [
+          "وخاص",
+          15.48,
+          15.98
+        ],
+        [
+          "يعمل",
+          15.98,
+          16.54
+        ],
+        [
+          "على",
+          16.54,
+          16.62
+        ],
+        [
+          "جهازك",
+          16.62,
+          17.16
+        ],
+        [
+          "ولا",
+          17.16,
+          17.74
+        ],
+        [
+          "شيء",
+          17.74,
+          18.06
+        ],
+        [
+          "يرفع.",
+          18.06,
+          18.34
+        ]
+      ],
+      "from": 8.3,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/cut-part-of-video-ar-voice.wav",
+      "text": "لحظة سيئة في المنتصف تفسد الفيديو؟ تُحذف، ويلتحم الباقي. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. حدّد الجزء، ويلتحم الباقي. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "cut-part-of-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/cut-part-of-video-ar-916.mp4",
+  "poster": "out/cut-part-of-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "84ec99e7566686cdec29d0d88bb23581"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

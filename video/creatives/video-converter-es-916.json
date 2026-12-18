@@ -1,0 +1,482 @@
+{
+  "title": "Convert Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-converter-es",
+  "format": "9:16",
+  "hook": "Todo video, todo formato MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Tu MOV no abre?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mov",
+        "size": "1.6 MB",
+        "label": "No se reproduce"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Todo video, todo formato",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Convertir video · gratis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip.mov",
+        "after": "assets/fixtures/out/video-converter.mp4",
+        "labels": [
+          "MOV · 1.6 MB · no se reproduce",
+          "MP4 · 1.2 MB · se reproduce en todo"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-es-run-916.mp4",
+      "from": 1.307,
+      "to": 3.379,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-es-run-916.mp4",
+      "from": 3.379,
+      "to": 6.042,
+      "step": 2,
+      "text": "Elige el formato",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/video-converter",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Un",
+          0.0,
+          0.26
+        ],
+        [
+          "archivo",
+          0.26,
+          0.72
+        ],
+        [
+          "MOV",
+          0.72,
+          1.16
+        ],
+        [
+          "que",
+          1.16,
+          1.32
+        ],
+        [
+          "no",
+          1.32,
+          1.52
+        ],
+        [
+          "se",
+          1.52,
+          1.64
+        ],
+        [
+          "reproduce",
+          1.64,
+          1.96
+        ],
+        [
+          "en",
+          1.96,
+          2.26
+        ],
+        [
+          "ningún",
+          2.26,
+          2.46
+        ],
+        [
+          "lado?",
+          2.46,
+          2.74
+        ],
+        [
+          "Todo",
+          3.2,
+          3.78
+        ],
+        [
+          "video,",
+          3.78,
+          4.06
+        ],
+        [
+          "todo",
+          4.34,
+          4.74
+        ],
+        [
+          "formato.",
+          4.74,
+          5.38
+        ],
+        [
+          "Gratis,",
+          5.76,
+          6.34
+        ],
+        [
+          "en",
+          6.34,
+          6.56
+        ],
+        [
+          "tu",
+          6.56,
+          6.68
+        ],
+        [
+          "navegador.",
+          6.68,
+          7.14
+        ],
+        [
+          "Suelta",
+          7.76,
+          8.34
+        ],
+        [
+          "un",
+          8.34,
+          8.46
+        ],
+        [
+          "video.",
+          8.46,
+          8.68
+        ],
+        [
+          "Nunca",
+          9.08,
+          9.66
+        ],
+        [
+          "sale",
+          9.66,
+          9.86
+        ],
+        [
+          "de",
+          9.86,
+          10.02
+        ],
+        [
+          "tu",
+          10.02,
+          10.1
+        ],
+        [
+          "equipo.",
+          10.1,
+          10.36
+        ],
+        [
+          "P4,",
+          11.18,
+          11.76
+        ],
+        [
+          "WebM",
+          12.18,
+          12.74
+        ],
+        [
+          "o",
+          12.74,
+          13.06
+        ],
+        [
+          "MOV,",
+          13.06,
+          13.72
+        ],
+        [
+          "como",
+          13.74,
+          13.94
+        ],
+        [
+          "prefieras.",
+          13.94,
+          14.44
+        ],
+        [
+          "Gratis",
+          15.38,
+          15.96
+        ],
+        [
+          "y",
+          15.96,
+          16.04
+        ],
+        [
+          "privado.",
+          16.04,
+          16.58
+        ],
+        [
+          "Se",
+          16.6,
+          17.0
+        ],
+        [
+          "ejecuta",
+          17.0,
+          17.54
+        ],
+        [
+          "en",
+          17.54,
+          17.56
+        ],
+        [
+          "tu",
+          17.56,
+          17.66
+        ],
+        [
+          "equipo",
+          17.66,
+          17.96
+        ],
+        [
+          "y",
+          17.96,
+          18.26
+        ],
+        [
+          "no",
+          18.26,
+          18.48
+        ],
+        [
+          "se",
+          18.48,
+          18.64
+        ],
+        [
+          "sube",
+          18.64,
+          18.94
+        ],
+        [
+          "nada.",
+          18.94,
+          19.06
+        ]
+      ],
+      "from": 7.800000000000001,
+      "to": 15.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-converter-es-voice.wav",
+      "text": "¿Un archivo MOV que no se reproduce en ningún lado? Todo video, todo formato. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. MP4, WebM o MOV, como prefieras. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-converter-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-converter-es-916.mp4",
+  "poster": "out/video-converter-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e6feea394120f948af8570974b4fadbd"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

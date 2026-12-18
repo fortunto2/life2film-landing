@@ -1,0 +1,475 @@
+{
+  "title": "Split Screen Video: free, online, in your browser — tool demo 9:16",
+  "product": "split-screen-video-es",
+  "format": "9:16",
+  "hook": "Lado a lado, sincronizados 2 videos",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Dos videos, un cuadro?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "many",
+        "label": "2 videos, 2 posts"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Lado a lado, sincronizados",
+      "value": "2",
+      "unit": "videos",
+      "beat0": 0.0,
+      "tag": "Pantalla dividida · gratis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip3.mp4",
+        "after": "assets/fixtures/out/split-screen-video.mp4",
+        "labels": [
+          "2 clips",
+          "Un cuadro · 0:04.6"
+        ]
+      },
+      "sub": "videos",
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-es-run-916.mp4",
+      "from": 1.312,
+      "to": 3.366,
+      "step": 1,
+      "text": "Suelta tus clips",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-es-run-916.mp4",
+      "from": 3.366,
+      "to": 8.792,
+      "step": 2,
+      "text": "Elige el diseño",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/split-screen-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Dos",
+          0.0,
+          0.46
+        ],
+        [
+          "videos",
+          0.46,
+          0.68
+        ],
+        [
+          "que",
+          0.68,
+          1.0
+        ],
+        [
+          "deberían",
+          1.0,
+          1.36
+        ],
+        [
+          "verse",
+          1.36,
+          1.58
+        ],
+        [
+          "lado",
+          1.58,
+          1.94
+        ],
+        [
+          "a",
+          1.94,
+          2.1
+        ],
+        [
+          "lado?",
+          2.1,
+          2.32
+        ],
+        [
+          "Lado",
+          2.94,
+          3.5
+        ],
+        [
+          "a",
+          3.5,
+          3.62
+        ],
+        [
+          "lado,",
+          3.62,
+          3.92
+        ],
+        [
+          "sincronizados,",
+          4.06,
+          4.92
+        ],
+        [
+          "gratis,",
+          5.18,
+          5.98
+        ],
+        [
+          "en",
+          5.98,
+          6.2
+        ],
+        [
+          "tu",
+          6.2,
+          6.3
+        ],
+        [
+          "navegador.",
+          6.3,
+          6.84
+        ],
+        [
+          "Suelta",
+          7.52,
+          8.08
+        ],
+        [
+          "tus",
+          8.08,
+          8.2
+        ],
+        [
+          "clips,",
+          8.2,
+          8.48
+        ],
+        [
+          "nunca",
+          8.74,
+          9.24
+        ],
+        [
+          "salen",
+          9.24,
+          9.7
+        ],
+        [
+          "de",
+          9.7,
+          9.76
+        ],
+        [
+          "tu",
+          9.76,
+          9.88
+        ],
+        [
+          "equipo.",
+          9.88,
+          10.16
+        ],
+        [
+          "Lado",
+          10.76,
+          11.32
+        ],
+        [
+          "a",
+          11.32,
+          11.44
+        ],
+        [
+          "lado",
+          11.44,
+          11.82
+        ],
+        [
+          "o",
+          11.82,
+          12.08
+        ],
+        [
+          "uno",
+          12.08,
+          12.36
+        ],
+        [
+          "sobre",
+          12.36,
+          12.6
+        ],
+        [
+          "otro.",
+          12.6,
+          12.88
+        ],
+        [
+          "Gratis",
+          13.9,
+          14.46
+        ],
+        [
+          "y",
+          14.46,
+          14.54
+        ],
+        [
+          "privado,",
+          14.54,
+          15.08
+        ],
+        [
+          "se",
+          15.2,
+          15.5
+        ],
+        [
+          "ejecuta",
+          15.5,
+          16.04
+        ],
+        [
+          "en",
+          16.04,
+          16.06
+        ],
+        [
+          "tu",
+          16.06,
+          16.16
+        ],
+        [
+          "equipo",
+          16.16,
+          16.48
+        ],
+        [
+          "y",
+          16.48,
+          16.76
+        ],
+        [
+          "no",
+          16.76,
+          16.98
+        ],
+        [
+          "se",
+          16.98,
+          17.14
+        ],
+        [
+          "sube",
+          17.14,
+          17.44
+        ],
+        [
+          "nada.",
+          17.44,
+          17.56
+        ]
+      ],
+      "from": 7.4,
+      "to": 13.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/split-screen-video-es-voice.wav",
+      "text": "¿Dos videos que deberían verse lado a lado? Lado a lado, sincronizados. Gratis, en tu navegador. Suelta tus clips. Nunca salen de tu equipo. Lado a lado o uno sobre otro. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "split-screen-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/split-screen-video-es-916.mp4",
+  "poster": "out/split-screen-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "fed798bf1bf8bde9b37c9dc9b9da50e5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "title": "Merge Videos: free, online, in your browser — tool demo 9:16",
+  "product": "merge-videos",
+  "format": "9:16",
+  "hook": "Joined, in your order 1 video",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Five clips, one video?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "many",
+        "label": "5 clips"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Joined, in your order",
+      "value": "1",
+      "unit": "video",
+      "beat0": 0.0,
+      "tag": "Merge Videos · free, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1.mp4",
+        "after": "assets/fixtures/out/merge-videos.mp4",
+        "labels": [
+          "3 clips",
+          "One film · 0:14.9"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-run-916.mp4",
+      "from": 1.307,
+      "to": 3.354,
+      "step": 1,
+      "text": "Drop your clips",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-run-916.mp4",
+      "from": 3.354,
+      "to": 9.347,
+      "step": 2,
+      "text": "Set the order",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/merge-videos",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "video"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.9,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Five",
+          0.0,
+          0.52
+        ],
+        [
+          "clips",
+          0.52,
+          0.86
+        ],
+        [
+          "that",
+          0.86,
+          1.14
+        ],
+        [
+          "should",
+          1.14,
+          1.32
+        ],
+        [
+          "be",
+          1.32,
+          1.46
+        ],
+        [
+          "one",
+          1.46,
+          1.7
+        ],
+        [
+          "video?",
+          1.7,
+          2.08
+        ],
+        [
+          "Joined,",
+          2.96,
+          3.48
+        ],
+        [
+          "in",
+          3.54,
+          3.74
+        ],
+        [
+          "your",
+          3.74,
+          3.88
+        ],
+        [
+          "order,",
+          3.88,
+          4.2
+        ],
+        [
+          "free,",
+          4.32,
+          4.76
+        ],
+        [
+          "right",
+          4.96,
+          5.36
+        ],
+        [
+          "in",
+          5.36,
+          5.52
+        ],
+        [
+          "your",
+          5.52,
+          5.64
+        ],
+        [
+          "browser.",
+          5.64,
+          6.0
+        ],
+        [
+          "Drop",
+          6.68,
+          7.2
+        ],
+        [
+          "your",
+          7.2,
+          7.3
+        ],
+        [
+          "clips",
+          7.3,
+          7.56
+        ],
+        [
+          "in,",
+          7.56,
+          7.78
+        ],
+        [
+          "it",
+          7.9,
+          8.1
+        ],
+        [
+          "never",
+          8.1,
+          8.46
+        ],
+        [
+          "leaves",
+          8.46,
+          8.76
+        ],
+        [
+          "your",
+          8.76,
+          8.96
+        ],
+        [
+          "computer.",
+          8.96,
+          9.22
+        ],
+        [
+          "Drag",
+          10.0,
+          10.52
+        ],
+        [
+          "them",
+          10.52,
+          10.7
+        ],
+        [
+          "in",
+          10.7,
+          10.82
+        ],
+        [
+          "order",
+          10.82,
+          11.08
+        ],
+        [
+          "and",
+          11.08,
+          11.32
+        ],
+        [
+          "join.",
+          11.32,
+          11.58
+        ],
+        [
+          "Free",
+          12.74,
+          13.26
+        ],
+        [
+          "and",
+          13.26,
+          13.56
+        ],
+        [
+          "private.",
+          13.56,
+          13.98
+        ],
+        [
+          "It",
+          14.18,
+          14.5
+        ],
+        [
+          "runs",
+          14.5,
+          14.68
+        ],
+        [
+          "on",
+          14.68,
+          14.84
+        ],
+        [
+          "your",
+          14.84,
+          14.94
+        ],
+        [
+          "computer",
+          14.94,
+          15.32
+        ],
+        [
+          "and",
+          15.32,
+          15.68
+        ],
+        [
+          "nothing",
+          15.68,
+          16.02
+        ],
+        [
+          "is",
+          16.02,
+          16.22
+        ],
+        [
+          "uploaded.",
+          16.22,
+          16.48
+        ]
+      ],
+      "from": 6.7,
+      "to": 12.9
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/merge-videos-voice.wav",
+      "text": "Five clips that should be one video? Joined, in your order. Free, right in your browser. Drop your clips in. It never leaves your computer. Drag them in order and join. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.45,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "merge-videos-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/merge-videos-916.mp4",
+  "poster": "out/merge-videos-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c33a14014db00c21d12d4f7321a15481"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.997153,
+      "changed": 0.0,
+      "why": "pictures differ (ssim 0.997, 0.0% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.997153,
+        "changed": 0.0,
+        "labels": [
+          "3 clips",
+          "One film · 0:14.9"
+        ]
+      }
+    }
+  }
+}

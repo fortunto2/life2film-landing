@@ -1,0 +1,59 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-to-frames/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Need a still from a video?",
+  "line": "You need a still from a video?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Need a still"
+  }
+ },
+ "hook": {
+  "text": "Every frame you want",
+  "value": "JPG",
+  "unit": "",
+  "line": "Every frame you want. Free, right in your browser."
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "One a second, or ten, all in one zip.",
+   "text": "Pick the rate",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video to Frames: free, online, in your browser",
+  "description": "Pull frames out of a video as JPG or PNG, one a second or ten, and download them all as one ZIP.",
+  "tags": [
+   "video to frames",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

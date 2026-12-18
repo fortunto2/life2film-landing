@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/tiktok-captions/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Субтитры как у блогеров?",
+  "line": "Хотите крупные яркие субтитры, как у блогеров?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Без звука"
+  }
+ },
+ "hook": {
+  "text": "Крупные слова, как вы говорите",
+  "value": "Aa",
+  "unit": "",
+  "line": "Крупные слова, прямо пока вы говорите. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/tiktok-captions.mp4",
+   "labels": [
+    "До",
+    "После"
+   ]
+  },
+  "tag": "Субтитры как в TikTok · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "По несколько слов, ровно по центру.",
+   "text": "Он слушает",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "TikTok-style Captions: free, online, in your browser",
+  "description": "Big bold captions, a few words at a time in the middle of the frame, made from the speech.",
+  "tags": [
+   "tiktok-style captions",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

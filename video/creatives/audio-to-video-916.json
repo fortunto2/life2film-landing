@@ -1,0 +1,463 @@
+{
+  "title": "Audio to Video: free, online, in your browser — tool demo 9:16",
+  "product": "audio-to-video",
+  "format": "9:16",
+  "hook": "Your sound, as a video MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "YouTube won't take MP3?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "format",
+        "file": "track.mp3",
+        "size": "6.1 MB",
+        "label": "Video only"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Your sound, as a video",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Audio to Video · free, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/audio-to-video.mp4",
+        "labels": [
+          "",
+          "Your sound, as a video"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-run-916.mp4",
+      "from": 1.307,
+      "to": 3.376,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-run-916.mp4",
+      "from": 3.376,
+      "to": 12.428,
+      "step": 2,
+      "text": "Make the video",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/audio-to-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.499999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "YouTube",
+          0.0,
+          0.38
+        ],
+        [
+          "won't",
+          0.38,
+          0.86
+        ],
+        [
+          "take",
+          0.86,
+          1.02
+        ],
+        [
+          "an",
+          1.02,
+          1.18
+        ],
+        [
+          "MP3",
+          1.18,
+          1.56
+        ],
+        [
+          "on",
+          1.56,
+          1.78
+        ],
+        [
+          "its",
+          1.78,
+          1.92
+        ],
+        [
+          "own.",
+          1.92,
+          2.22
+        ],
+        [
+          "Your",
+          2.64,
+          3.12
+        ],
+        [
+          "sound",
+          3.12,
+          3.48
+        ],
+        [
+          "as",
+          3.48,
+          3.86
+        ],
+        [
+          "a",
+          3.86,
+          3.92
+        ],
+        [
+          "video.",
+          3.92,
+          4.14
+        ],
+        [
+          "Free,",
+          4.36,
+          4.8
+        ],
+        [
+          "right",
+          4.98,
+          5.32
+        ],
+        [
+          "in",
+          5.32,
+          5.48
+        ],
+        [
+          "your",
+          5.48,
+          5.58
+        ],
+        [
+          "browser.",
+          5.58,
+          5.9
+        ],
+        [
+          "Drop",
+          6.56,
+          7.04
+        ],
+        [
+          "a",
+          7.04,
+          7.18
+        ],
+        [
+          "song",
+          7.18,
+          7.4
+        ],
+        [
+          "in.",
+          7.4,
+          7.62
+        ],
+        [
+          "It",
+          7.74,
+          7.98
+        ],
+        [
+          "never",
+          7.98,
+          8.34
+        ],
+        [
+          "leaves",
+          8.34,
+          8.62
+        ],
+        [
+          "your",
+          8.62,
+          8.82
+        ],
+        [
+          "computer.",
+          8.82,
+          9.08
+        ],
+        [
+          "Your",
+          9.78,
+          10.26
+        ],
+        [
+          "sound,",
+          10.26,
+          10.74
+        ],
+        [
+          "a",
+          10.88,
+          11.04
+        ],
+        [
+          "cover,",
+          11.04,
+          11.44
+        ],
+        [
+          "and",
+          11.58,
+          11.76
+        ],
+        [
+          "bars",
+          11.76,
+          12.08
+        ],
+        [
+          "that",
+          12.08,
+          12.34
+        ],
+        [
+          "move",
+          12.34,
+          12.52
+        ],
+        [
+          "with",
+          12.52,
+          12.72
+        ],
+        [
+          "it.",
+          12.72,
+          12.92
+        ],
+        [
+          "Free",
+          13.38,
+          13.86
+        ],
+        [
+          "and",
+          13.86,
+          14.16
+        ],
+        [
+          "private.",
+          14.16,
+          14.58
+        ],
+        [
+          "It",
+          14.78,
+          15.08
+        ],
+        [
+          "runs",
+          15.08,
+          15.28
+        ],
+        [
+          "on",
+          15.28,
+          15.44
+        ],
+        [
+          "your",
+          15.44,
+          15.54
+        ],
+        [
+          "computer,",
+          15.54,
+          15.94
+        ],
+        [
+          "and",
+          16.02,
+          16.3
+        ],
+        [
+          "nothing",
+          16.3,
+          16.64
+        ],
+        [
+          "is",
+          16.64,
+          16.82
+        ],
+        [
+          "uploaded.",
+          16.82,
+          17.08
+        ]
+      ],
+      "from": 6.6,
+      "to": 13.499999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-to-video-voice.wav",
+      "text": "YouTube won't take an MP3 on its own. Your sound, as a video. Free, right in your browser. Drop a song in. It never leaves your computer. Your sound, a cover and bars that move with it. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-to-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-to-video-916.mp4",
+  "poster": "out/audio-to-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "9cdad379d91a4c88e91353833c9243cd"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "one picture: the result alone",
+      "measured": {
+        "kind": "alone"
+      }
+    }
+  }
+}

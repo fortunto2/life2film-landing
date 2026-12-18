@@ -1,0 +1,99 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/remove-silence-from-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "الوقفات تقتل فيديوك؟",
+  "line": "وقفات طويلة تقتل فيديو الكلام؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "18:40",
+   "label": "وقفات في كل مكان"
+  }
+ },
+ "hook": {
+  "text": "كل وقفة، تُقصّ",
+  "value": "−30%",
+  "unit": "",
+  "line": "كل وقفة، تُقصّ. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:09.1 · −4.0 ث"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.bin",
+   "each": 4.0,
+   "from": 0.0
+  },
+  "tag": "إزالة الصمت من الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "الصورة والصوت يُقصّان معًا.",
+   "text": "اقصّ الصمت",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Silence from Video: free, online, in your browser",
+  "description": "Cut the pauses out of a talking video (jump cut), picture and sound together.",
+  "tags": [
+   "remove silence from video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

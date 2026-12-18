@@ -1,0 +1,446 @@
+{
+  "title": "Blurred Background Video: free, online, in your browser — tool demo 9:16",
+  "product": "blur-background-video-id",
+  "format": "9:16",
+  "hook": "Vertikal, tanpa terpotong 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Video lebar, feed vertikal?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Kecil di feed"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Vertikal, tanpa terpotong",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video Vertikal dengan Latar Blur · gratis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/blur-background-video.mp4",
+        "labels": [
+          "Lebar",
+          "Vertikal, latar blur"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.358,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-id-run-916.mp4",
+      "from": 3.358,
+      "to": 8.62,
+      "step": 2,
+      "text": "Isi dengan blur",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/blur-background-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Video",
+          0.0,
+          0.36
+        ],
+        [
+          "horizontal",
+          0.36,
+          0.88
+        ],
+        [
+          "di",
+          0.88,
+          1.42
+        ],
+        [
+          "Fit",
+          1.42,
+          1.74
+        ],
+        [
+          "Vertical?",
+          1.74,
+          2.2
+        ],
+        [
+          "Vertical,",
+          2.82,
+          3.52
+        ],
+        [
+          "tanpa",
+          3.6,
+          4.08
+        ],
+        [
+          "terpotong,",
+          4.08,
+          4.68
+        ],
+        [
+          "gratis,",
+          4.68,
+          5.42
+        ],
+        [
+          "langsung",
+          5.42,
+          5.98
+        ],
+        [
+          "di",
+          5.98,
+          6.08
+        ],
+        [
+          "browser.",
+          6.08,
+          6.28
+        ],
+        [
+          "Masukkan",
+          6.98,
+          7.68
+        ],
+        [
+          "video,",
+          7.68,
+          7.92
+        ],
+        [
+          "tidak",
+          8.18,
+          8.54
+        ],
+        [
+          "keluar",
+          8.54,
+          8.84
+        ],
+        [
+          "dari",
+          8.84,
+          9.22
+        ],
+        [
+          "komputer",
+          9.22,
+          9.58
+        ],
+        [
+          "Anda.",
+          9.58,
+          9.8
+        ],
+        [
+          "Salinan",
+          10.66,
+          11.36
+        ],
+        [
+          "blur",
+          11.36,
+          11.58
+        ],
+        [
+          "mengisi",
+          11.58,
+          12.1
+        ],
+        [
+          "frame,",
+          12.1,
+          12.44
+        ],
+        [
+          "tak",
+          12.68,
+          12.98
+        ],
+        [
+          "ada",
+          12.98,
+          13.18
+        ],
+        [
+          "yang",
+          13.18,
+          13.28
+        ],
+        [
+          "terpotong.",
+          13.28,
+          13.86
+        ],
+        [
+          "Gratis",
+          14.6,
+          15.3
+        ],
+        [
+          "dan",
+          15.3,
+          15.46
+        ],
+        [
+          "privat,",
+          15.46,
+          15.84
+        ],
+        [
+          "jalan",
+          16.2,
+          16.7
+        ],
+        [
+          "di",
+          16.7,
+          16.8
+        ],
+        [
+          "komputer",
+          16.8,
+          17.12
+        ],
+        [
+          "Anda,",
+          17.12,
+          17.34
+        ],
+        [
+          "tidak",
+          17.52,
+          17.92
+        ],
+        [
+          "ada",
+          17.92,
+          18.14
+        ],
+        [
+          "yang",
+          18.14,
+          18.3
+        ],
+        [
+          "diunggah.",
+          18.3,
+          18.74
+        ]
+      ],
+      "from": 7.1000000000000005,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/blur-background-video-id-voice.wav",
+      "text": "Video horizontal di feed vertikal? Vertikal, tanpa terpotong. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Salinan blur mengisi frame, tak ada yang terpotong. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.8500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "blur-background-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/blur-background-video-id-916.mp4",
+  "poster": "out/blur-background-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "405f0f06cd0e81168a41d8a565d9ca9c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

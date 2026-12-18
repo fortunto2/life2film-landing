@@ -1,0 +1,491 @@
+{
+  "title": "Audio to Video: free, online, in your browser — tool demo 9:16",
+  "product": "audio-to-video-pt",
+  "format": "9:16",
+  "hook": "Seu som, em vídeo MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "O YouTube não aceita MP3?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "format",
+        "file": "track.mp3",
+        "size": "6.1 MB",
+        "label": "Só vídeo"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Seu som, em vídeo",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Áudio para vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/audio-to-video.mp4",
+        "labels": [
+          "",
+          "Seu som, em vídeo"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-pt-run-916.mp4",
+      "from": 1.314,
+      "to": 3.377,
+      "step": 1,
+      "text": "Solte a faixa",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-pt-run-916.mp4",
+      "from": 3.377,
+      "to": 13.03,
+      "step": 2,
+      "text": "Crie o vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/audio-to-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "O",
+          0.0,
+          0.2
+        ],
+        [
+          "YouTube",
+          0.2,
+          0.44
+        ],
+        [
+          "não",
+          0.44,
+          0.84
+        ],
+        [
+          "aceita",
+          0.84,
+          1.42
+        ],
+        [
+          "um",
+          1.42,
+          1.5
+        ],
+        [
+          "MP3",
+          1.5,
+          1.96
+        ],
+        [
+          "sozinho.",
+          1.96,
+          2.52
+        ],
+        [
+          "Seu",
+          3.12,
+          3.64
+        ],
+        [
+          "som?",
+          3.64,
+          3.88
+        ],
+        [
+          "Em",
+          4.04,
+          4.32
+        ],
+        [
+          "vídeo.",
+          4.32,
+          4.58
+        ],
+        [
+          "Grátis,",
+          5.18,
+          5.7
+        ],
+        [
+          "direto",
+          5.7,
+          6.3
+        ],
+        [
+          "no",
+          6.3,
+          6.38
+        ],
+        [
+          "navegador.",
+          6.38,
+          6.88
+        ],
+        [
+          "Solte",
+          7.58,
+          8.1
+        ],
+        [
+          "a",
+          8.1,
+          8.12
+        ],
+        [
+          "música",
+          8.12,
+          8.42
+        ],
+        [
+          "aqui.",
+          8.42,
+          8.66
+        ],
+        [
+          "Ela",
+          8.86,
+          9.14
+        ],
+        [
+          "nunca",
+          9.14,
+          9.52
+        ],
+        [
+          "sai",
+          9.52,
+          9.78
+        ],
+        [
+          "do",
+          9.78,
+          9.92
+        ],
+        [
+          "seu",
+          9.92,
+          10.02
+        ],
+        [
+          "computador.",
+          10.02,
+          10.5
+        ],
+        [
+          "Seu",
+          11.04,
+          11.56
+        ],
+        [
+          "som?",
+          11.56,
+          11.86
+        ],
+        [
+          "Uma",
+          12.06,
+          12.36
+        ],
+        [
+          "capa",
+          12.36,
+          12.9
+        ],
+        [
+          "e",
+          12.9,
+          12.94
+        ],
+        [
+          "barras",
+          12.94,
+          13.38
+        ],
+        [
+          "que",
+          13.38,
+          13.52
+        ],
+        [
+          "se",
+          13.52,
+          13.64
+        ],
+        [
+          "mexem",
+          13.64,
+          14.0
+        ],
+        [
+          "com",
+          14.0,
+          14.12
+        ],
+        [
+          "ele.",
+          14.12,
+          14.4
+        ],
+        [
+          "Grátis",
+          15.4,
+          15.92
+        ],
+        [
+          "e",
+          15.92,
+          16.0
+        ],
+        [
+          "privado.",
+          16.0,
+          16.58
+        ],
+        [
+          "Roda",
+          16.64,
+          17.16
+        ],
+        [
+          "no",
+          17.16,
+          17.2
+        ],
+        [
+          "seu",
+          17.2,
+          17.38
+        ],
+        [
+          "computador",
+          17.38,
+          17.9
+        ],
+        [
+          "e",
+          17.9,
+          18.12
+        ],
+        [
+          "nada",
+          18.12,
+          18.54
+        ],
+        [
+          "é",
+          18.54,
+          18.68
+        ],
+        [
+          "enviado.",
+          18.68,
+          19.12
+        ]
+      ],
+      "from": 7.5,
+      "to": 15.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-to-video-pt-voice.wav",
+      "text": "O YouTube não aceita um MP3 sozinho. Seu som, em vídeo. Grátis, direto no navegador. Solte a música aqui. Ela nunca sai do seu computador. Seu som, uma capa e barras que se mexem com ele. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-to-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-to-video-pt-916.mp4",
+  "poster": "out/audio-to-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7b881985662c340e17ec87e6c886c68e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

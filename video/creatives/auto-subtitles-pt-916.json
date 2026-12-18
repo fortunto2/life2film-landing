@@ -1,0 +1,469 @@
+{
+  "title": "Auto Subtitles: free, online, in your browser — tool demo 9:16",
+  "product": "auto-subtitles-pt",
+  "format": "9:16",
+  "hook": "Legendas a partir da fala SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Digitando legenda na mão?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Digitando cada palavra"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Legendas a partir da fala",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Legendas automáticas · grátis, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "captions",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "text": [
+          "Hi, this is a quick video about our trip to Chicago.",
+          "We walked all day and the city was beautiful.",
+          "Tomorrow we take the train to San Francisco."
+        ],
+        "labels": [
+          "",
+          "Legendas"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-pt-run-916.mp4",
+      "from": 1.312,
+      "to": 3.381,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-pt-run-916.mp4",
+      "from": 3.381,
+      "to": 96.424,
+      "step": 2,
+      "text": "Ele escuta",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/auto-subtitles",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Ainda",
+          0.0,
+          0.42
+        ],
+        [
+          "digitando",
+          0.42,
+          0.96
+        ],
+        [
+          "legenda",
+          0.96,
+          1.42
+        ],
+        [
+          "na",
+          1.42,
+          1.52
+        ],
+        [
+          "mão?",
+          1.52,
+          1.68
+        ],
+        [
+          "Legendas",
+          2.6,
+          3.18
+        ],
+        [
+          "a",
+          3.18,
+          3.32
+        ],
+        [
+          "partir",
+          3.32,
+          3.66
+        ],
+        [
+          "da",
+          3.66,
+          3.9
+        ],
+        [
+          "fala.",
+          3.9,
+          4.16
+        ],
+        [
+          "Grátis,",
+          4.62,
+          5.2
+        ],
+        [
+          "direto",
+          5.2,
+          5.86
+        ],
+        [
+          "no",
+          5.86,
+          5.94
+        ],
+        [
+          "navegador.",
+          5.94,
+          6.46
+        ],
+        [
+          "Solte",
+          7.1,
+          7.68
+        ],
+        [
+          "o",
+          7.68,
+          7.7
+        ],
+        [
+          "vídeo",
+          7.7,
+          7.9
+        ],
+        [
+          "aqui.",
+          7.9,
+          8.08
+        ],
+        [
+          "Ele",
+          8.26,
+          8.74
+        ],
+        [
+          "nunca",
+          8.74,
+          9.18
+        ],
+        [
+          "sai",
+          9.18,
+          9.56
+        ],
+        [
+          "do",
+          9.56,
+          9.74
+        ],
+        [
+          "seu",
+          9.74,
+          9.84
+        ],
+        [
+          "computador.",
+          9.84,
+          10.34
+        ],
+        [
+          "Whisper",
+          11.06,
+          11.64
+        ],
+        [
+          "escreve",
+          11.64,
+          12.16
+        ],
+        [
+          "cada",
+          12.16,
+          12.42
+        ],
+        [
+          "palavra",
+          12.42,
+          12.86
+        ],
+        [
+          "direto",
+          12.86,
+          13.8
+        ],
+        [
+          "no",
+          13.8,
+          13.9
+        ],
+        [
+          "navegador.",
+          13.9,
+          14.38
+        ],
+        [
+          "Grátis",
+          15.34,
+          15.92
+        ],
+        [
+          "e",
+          15.92,
+          16.0
+        ],
+        [
+          "privado.",
+          16.0,
+          16.58
+        ],
+        [
+          "Roda",
+          16.62,
+          17.16
+        ],
+        [
+          "no",
+          17.16,
+          17.2
+        ],
+        [
+          "seu",
+          17.2,
+          17.36
+        ],
+        [
+          "computador",
+          17.36,
+          17.86
+        ],
+        [
+          "e",
+          17.86,
+          18.12
+        ],
+        [
+          "nada",
+          18.12,
+          18.54
+        ],
+        [
+          "é",
+          18.54,
+          18.68
+        ],
+        [
+          "enviado.",
+          18.68,
+          19.12
+        ]
+      ],
+      "from": 7.1,
+      "to": 15.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/auto-subtitles-pt-voice.wav",
+      "text": "Ainda digitando legenda na mão? Legendas a partir da fala. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. O Whisper escreve cada palavra, direto no navegador. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "auto-subtitles-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/auto-subtitles-pt-916.mp4",
+  "poster": "out/auto-subtitles-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "24e9153100dbaab799730f7642755dc2"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

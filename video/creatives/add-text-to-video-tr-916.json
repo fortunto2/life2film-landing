@@ -1,0 +1,425 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video-tr",
+  "format": "9:16",
+  "hook": "Her yerde okunan yazı Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Kimse sesli izlemiyor mu?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "muted",
+        "label": "Ses yok"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Her yerde okunan yazı",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Videoya yazı ekle · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "Önce",
+          "Sonra"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-tr-run-916.mp4",
+      "from": 1.306,
+      "to": 5.012,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-tr-run-916.mp4",
+      "from": 5.012,
+      "to": 10.307,
+      "step": 2,
+      "text": "Yazını yaz",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/add-text-to-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Çoğu",
+          0.0,
+          0.32
+        ],
+        [
+          "kişi",
+          0.32,
+          0.54
+        ],
+        [
+          "videoyu",
+          0.54,
+          1.08
+        ],
+        [
+          "sessiz",
+          1.08,
+          1.5
+        ],
+        [
+          "izliyor.",
+          1.5,
+          1.86
+        ],
+        [
+          "Her",
+          2.68,
+          2.98
+        ],
+        [
+          "yerde",
+          2.98,
+          3.28
+        ],
+        [
+          "okunan",
+          3.28,
+          3.68
+        ],
+        [
+          "yazı,",
+          3.68,
+          4.1
+        ],
+        [
+          "ücretsiz,",
+          4.1,
+          5.04
+        ],
+        [
+          "doğrudan",
+          5.04,
+          5.7
+        ],
+        [
+          "tarayıcında.",
+          5.7,
+          6.2
+        ],
+        [
+          "Videoyu",
+          6.96,
+          7.56
+        ],
+        [
+          "buraya",
+          7.56,
+          7.76
+        ],
+        [
+          "bırak,",
+          7.76,
+          8.04
+        ],
+        [
+          "bilgisayarından",
+          8.26,
+          8.98
+        ],
+        [
+          "çıkmaz.",
+          8.98,
+          9.48
+        ],
+        [
+          "Yaz,",
+          10.1,
+          10.7
+        ],
+        [
+          "üst",
+          10.92,
+          11.16
+        ],
+        [
+          "ya",
+          11.16,
+          11.4
+        ],
+        [
+          "da",
+          11.4,
+          11.46
+        ],
+        [
+          "alt",
+          11.46,
+          11.72
+        ],
+        [
+          "seç,",
+          11.72,
+          12.0
+        ],
+        [
+          "hep",
+          12.16,
+          12.44
+        ],
+        [
+          "okunaklı",
+          12.44,
+          12.92
+        ],
+        [
+          "kalsın.",
+          12.92,
+          13.42
+        ],
+        [
+          "Ücretsiz",
+          14.3,
+          14.9
+        ],
+        [
+          "ve",
+          14.9,
+          15.06
+        ],
+        [
+          "özel,",
+          15.06,
+          15.48
+        ],
+        [
+          "bilgisayarında",
+          15.64,
+          16.5
+        ],
+        [
+          "çalışır,",
+          16.5,
+          17.04
+        ],
+        [
+          "hiçbir",
+          17.16,
+          17.46
+        ],
+        [
+          "şey",
+          17.46,
+          17.72
+        ],
+        [
+          "yüklenmez.",
+          17.72,
+          18.22
+        ]
+      ],
+      "from": 6.9,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-tr-voice.wav",
+      "text": "Çoğu kişi videoyu sessiz izliyor. Her yerde okunan yazı. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Yaz, üst ya da alt seç, hep okunaklı kalsın. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-tr-916.mp4",
+  "poster": "out/add-text-to-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "9098b6142cab17f3dc99cc707c3c5211"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

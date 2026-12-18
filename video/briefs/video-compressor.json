@@ -1,0 +1,67 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-compressor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Too big to send?",
+  "line": "Your video is too big to send?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big"
+  }
+ },
+ "hook": {
+  "text": "Smaller, and you see the cost",
+  "value": "−70%",
+  "unit": "",
+  "line": "Smaller, and you see the cost. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/video-compressor.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1920×1080 · 9.3 MB · −47%"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "No size limit, because there is no server.",
+   "text": "Compress it",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Compress Video: free, online, in your browser",
+  "description": "Make a file smaller and see exactly what it cost. No size limit, because there is no server.",
+  "tags": [
+   "compress video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

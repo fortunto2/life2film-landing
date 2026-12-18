@@ -1,0 +1,440 @@
+{
+  "title": "Split Screen Video: free, online, in your browser — tool demo 9:16",
+  "product": "split-screen-video-ru",
+  "format": "9:16",
+  "hook": "Рядом, синхронно 2 видео",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Два видео, один кадр?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "many",
+        "label": "2 видео, 2 поста"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Рядом, синхронно",
+      "value": "2",
+      "unit": "видео",
+      "beat0": 0.0,
+      "tag": "Два видео в одном кадре · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 3.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip3.mp4",
+        "after": "assets/fixtures/out/split-screen-video.mp4",
+        "labels": [
+          "2 клипа",
+          "Один кадр · 0:04.6"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-ru-run-916.mp4",
+      "from": 1.319,
+      "to": 3.37,
+      "step": 1,
+      "text": "Добавьте клипы",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-ru-run-916.mp4",
+      "from": 3.37,
+      "to": 8.977,
+      "step": 2,
+      "text": "Выберите раскладку",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/split-screen-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2",
+            "sub": "видео"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Два",
+          0.0,
+          0.54
+        ],
+        [
+          "видео,",
+          0.54,
+          0.92
+        ],
+        [
+          "которые",
+          1.12,
+          1.44
+        ],
+        [
+          "должны",
+          1.44,
+          1.78
+        ],
+        [
+          "идти",
+          1.78,
+          2.18
+        ],
+        [
+          "рядом?",
+          2.18,
+          2.5
+        ],
+        [
+          "Рядом",
+          3.1,
+          3.74
+        ],
+        [
+          "и",
+          3.74,
+          3.82
+        ],
+        [
+          "синхронно.",
+          3.82,
+          4.46
+        ],
+        [
+          "Бесплатно,",
+          4.68,
+          5.32
+        ],
+        [
+          "прямо",
+          5.34,
+          5.64
+        ],
+        [
+          "в",
+          5.64,
+          5.82
+        ],
+        [
+          "браузере.",
+          5.82,
+          6.22
+        ],
+        [
+          "Бросьте",
+          6.92,
+          7.56
+        ],
+        [
+          "клипы",
+          7.56,
+          7.9
+        ],
+        [
+          "сюда.",
+          7.9,
+          8.1
+        ],
+        [
+          "Они",
+          8.24,
+          8.72
+        ],
+        [
+          "не",
+          8.72,
+          8.86
+        ],
+        [
+          "покинут",
+          8.86,
+          9.34
+        ],
+        [
+          "ваш",
+          9.34,
+          9.5
+        ],
+        [
+          "компьютер.",
+          9.5,
+          10.12
+        ],
+        [
+          "Рядом",
+          10.66,
+          11.3
+        ],
+        [
+          "или",
+          11.3,
+          11.54
+        ],
+        [
+          "один",
+          11.54,
+          11.96
+        ],
+        [
+          "над",
+          11.96,
+          12.2
+        ],
+        [
+          "другим.",
+          12.2,
+          12.64
+        ],
+        [
+          "Бесплатно",
+          13.68,
+          14.32
+        ],
+        [
+          "и",
+          14.32,
+          14.42
+        ],
+        [
+          "приватно.",
+          14.42,
+          15.04
+        ],
+        [
+          "Все",
+          15.1,
+          15.54
+        ],
+        [
+          "работает",
+          15.54,
+          15.96
+        ],
+        [
+          "на",
+          15.96,
+          16.18
+        ],
+        [
+          "вашем",
+          16.18,
+          16.48
+        ],
+        [
+          "компьютере.",
+          16.48,
+          17.0
+        ],
+        [
+          "Ничего",
+          17.04,
+          17.54
+        ],
+        [
+          "не",
+          17.54,
+          17.78
+        ],
+        [
+          "загружается.",
+          17.78,
+          18.32
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 13.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/split-screen-video-ru-voice.wav",
+      "text": "Два видео, которые должны идти рядом? Рядом и синхронно. Бесплатно, прямо в браузере. Бросьте клипы сюда. Они не покинут ваш компьютер. Рядом или один над другим. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "split-screen-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/split-screen-video-ru-916.mp4",
+  "poster": "out/split-screen-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "50b984b1c8bd7adf1a06a1965127738c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

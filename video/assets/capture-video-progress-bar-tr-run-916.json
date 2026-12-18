@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-progress-bar-tr-run-916.mp4",
+  "rights": "own",
+  "product": "video-progress-bar-tr",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tr/tools/video-progress-bar/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.333,
+      "run": 4.299,
+      "saved": 7.856,
+      "end": 9.459
+    },
+    "downloads": {
+      "assets/fixtures/out/video-progress-bar-tr.bin": 7.25
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-progress-bar-tr-run-916"
+}

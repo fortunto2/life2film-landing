@@ -1,0 +1,440 @@
+{
+  "title": "Video Collage Maker: free, online, in your browser — tool demo 9:16",
+  "product": "video-collage",
+  "format": "9:16",
+  "hook": "One frame, four clips 4 clips",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Four clips, one post?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "many",
+        "label": "4 clips, 4 posts"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "One frame, four clips",
+      "value": "4",
+      "unit": "clips",
+      "beat0": 0.0,
+      "tag": "Video Collage Maker · free, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/video-collage.mp4",
+        "labels": [
+          "4 clips",
+          "One frame · 0:03.8"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-run-916.mp4",
+      "from": 1.337,
+      "to": 3.409,
+      "step": 1,
+      "text": "Drop your clips",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-run-916.mp4",
+      "from": 3.409,
+      "to": 9.561,
+      "step": 2,
+      "text": "Pick the grid",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-collage",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "4",
+            "sub": "clips"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Four",
+          0.0,
+          0.42
+        ],
+        [
+          "clips",
+          0.42,
+          0.74
+        ],
+        [
+          "you",
+          0.74,
+          0.92
+        ],
+        [
+          "want",
+          0.92,
+          1.08
+        ],
+        [
+          "in",
+          1.08,
+          1.24
+        ],
+        [
+          "one",
+          1.24,
+          1.44
+        ],
+        [
+          "post?",
+          1.44,
+          1.76
+        ],
+        [
+          "One",
+          2.58,
+          2.88
+        ],
+        [
+          "frame,",
+          2.88,
+          3.22
+        ],
+        [
+          "four",
+          3.36,
+          3.66
+        ],
+        [
+          "clips.",
+          3.66,
+          4.12
+        ],
+        [
+          "Free,",
+          4.3,
+          4.68
+        ],
+        [
+          "right",
+          4.86,
+          5.22
+        ],
+        [
+          "in",
+          5.22,
+          5.38
+        ],
+        [
+          "your",
+          5.38,
+          5.48
+        ],
+        [
+          "browser.",
+          5.48,
+          5.8
+        ],
+        [
+          "Drop",
+          6.38,
+          6.98
+        ],
+        [
+          "your",
+          6.98,
+          7.1
+        ],
+        [
+          "clips",
+          7.1,
+          7.38
+        ],
+        [
+          "in.",
+          7.38,
+          7.58
+        ],
+        [
+          "It",
+          7.7,
+          7.92
+        ],
+        [
+          "never",
+          7.92,
+          8.26
+        ],
+        [
+          "leaves",
+          8.26,
+          8.56
+        ],
+        [
+          "your",
+          8.56,
+          8.76
+        ],
+        [
+          "computer.",
+          8.76,
+          9.0
+        ],
+        [
+          "Two",
+          9.58,
+          10.18
+        ],
+        [
+          "to",
+          10.18,
+          10.3
+        ],
+        [
+          "four",
+          10.3,
+          10.44
+        ],
+        [
+          "videos",
+          10.44,
+          10.84
+        ],
+        [
+          "playing",
+          10.84,
+          11.4
+        ],
+        [
+          "together.",
+          11.4,
+          11.8
+        ],
+        [
+          "Free",
+          12.46,
+          13.06
+        ],
+        [
+          "and",
+          13.06,
+          13.36
+        ],
+        [
+          "private.",
+          13.36,
+          13.76
+        ],
+        [
+          "It",
+          13.86,
+          14.28
+        ],
+        [
+          "runs",
+          14.28,
+          14.48
+        ],
+        [
+          "on",
+          14.48,
+          14.64
+        ],
+        [
+          "your",
+          14.64,
+          14.74
+        ],
+        [
+          "computer",
+          14.74,
+          15.12
+        ],
+        [
+          "and",
+          15.12,
+          15.48
+        ],
+        [
+          "nothing",
+          15.48,
+          15.82
+        ],
+        [
+          "is",
+          15.82,
+          16.02
+        ],
+        [
+          "uploaded.",
+          16.02,
+          16.28
+        ]
+      ],
+      "from": 6.5,
+      "to": 12.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-collage-voice.wav",
+      "text": "Four clips you want in one post? One frame, four clips. Free, right in your browser. Drop your clips in. It never leaves your computer. Two to four videos, playing together. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-collage-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-collage-916.mp4",
+  "poster": "out/video-collage-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "5014a87a326a1dd98ea318e572caf928"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.05172,
+      "changed": 0.7804690196078431,
+      "why": "pictures differ (ssim 0.052, 78.0% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.05172,
+        "changed": 0.7804690196078431,
+        "labels": [
+          "4 clips",
+          "One frame · 0:03.8"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/audio-joiner/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "ثلاثة تسجيلات في ملف واحد؟",
+  "line": "ثلاثة تسجيلات تريدها ملفًا واحدًا؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "3 تسجيلات"
+  }
+ },
+ "hook": {
+  "text": "مدموجة بترتيبك",
+  "value": "1",
+  "unit": "ملف",
+  "line": "مدموجة بترتيبك. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.6 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "each": 3.0,
+   "from": 0.0
+  },
+  "tag": "دمج الصوت · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "رتّبها، وأضف تداخلًا، واحفظ ملفًا واحدًا.",
+   "text": "ادمجها",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Joiner: free, online, in your browser",
+  "description": "Join songs or recordings into one MP3 or WAV, in your order, with a crossfade if you want one.",
+  "tags": [
+   "audio joiner",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

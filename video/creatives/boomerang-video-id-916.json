@@ -1,0 +1,435 @@
+{
+  "title": "Boomerang Video Maker: free, online, in your browser — tool demo 9:16",
+  "product": "boomerang-video-id",
+  "format": "9:16",
+  "hook": "Maju, mundur, lagi LOOP",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Klip membosankan?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Selesai sedetik"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Maju, mundur, lagi",
+      "value": "LOOP",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Buat Boomerang · gratis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/boomerang-video.mp4",
+        "labels": [
+          "Klip",
+          "Boomerang"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-id-run-916.mp4",
+      "from": 1.307,
+      "to": 3.353,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-boomerang-video-id-run-916.mp4",
+      "from": 3.353,
+      "to": 12.132,
+      "step": 2,
+      "text": "Buat loop-nya",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/boomerang-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "LOOP",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Klip",
+          0.0,
+          0.32
+        ],
+        [
+          "yang",
+          0.32,
+          0.4
+        ],
+        [
+          "selesai",
+          0.4,
+          0.96
+        ],
+        [
+          "dalam",
+          0.96,
+          1.14
+        ],
+        [
+          "sedetik?",
+          1.14,
+          1.66
+        ],
+        [
+          "Maju,",
+          2.34,
+          3.02
+        ],
+        [
+          "mundur,",
+          3.02,
+          3.7
+        ],
+        [
+          "lagi.",
+          3.7,
+          4.06
+        ],
+        [
+          "Gratis,",
+          4.36,
+          5.04
+        ],
+        [
+          "langsung",
+          5.04,
+          5.56
+        ],
+        [
+          "di",
+          5.56,
+          5.62
+        ],
+        [
+          "browser.",
+          5.62,
+          5.82
+        ],
+        [
+          "Masukkan",
+          6.5,
+          7.18
+        ],
+        [
+          "video,",
+          7.18,
+          7.42
+        ],
+        [
+          "tidak",
+          7.66,
+          8.04
+        ],
+        [
+          "keluar",
+          8.04,
+          8.32
+        ],
+        [
+          "dari",
+          8.32,
+          8.72
+        ],
+        [
+          "komputer",
+          8.72,
+          9.08
+        ],
+        [
+          "Anda.",
+          9.08,
+          9.3
+        ],
+        [
+          "Maju,",
+          10.36,
+          11.04
+        ],
+        [
+          "mundur,",
+          11.04,
+          11.72
+        ],
+        [
+          "lagi,",
+          11.74,
+          12.28
+        ],
+        [
+          "dengan",
+          12.38,
+          12.84
+        ],
+        [
+          "satu",
+          12.84,
+          13.16
+        ],
+        [
+          "klik.",
+          13.16,
+          13.56
+        ],
+        [
+          "Gratis",
+          14.32,
+          15.0
+        ],
+        [
+          "dan",
+          15.0,
+          15.1
+        ],
+        [
+          "privat.",
+          15.1,
+          15.54
+        ],
+        [
+          "Jalan",
+          15.88,
+          16.38
+        ],
+        [
+          "di",
+          16.38,
+          16.5
+        ],
+        [
+          "komputer",
+          16.5,
+          16.82
+        ],
+        [
+          "Anda,",
+          16.82,
+          17.04
+        ],
+        [
+          "tidak",
+          17.22,
+          17.62
+        ],
+        [
+          "ada",
+          17.62,
+          17.84
+        ],
+        [
+          "yang",
+          17.84,
+          18.0
+        ],
+        [
+          "diunggah.",
+          18.0,
+          18.42
+        ]
+      ],
+      "from": 6.6,
+      "to": 14.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/boomerang-video-id-voice.wav",
+      "text": "Klip yang selesai dalam sedetik? Maju, mundur, lagi. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Maju, mundur, lagi, dengan satu klik. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "boomerang-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/boomerang-video-id-916.mp4",
+  "poster": "out/boomerang-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "0f1c598f27b04a226425d7eb759ba92a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

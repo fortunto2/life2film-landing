@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-speed-run-916.mp4",
+  "rights": "own",
+  "product": "video-speed",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/video-speed/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.307,
+      "run": 4.26,
+      "saved": 8.856,
+      "end": 10.458
+    },
+    "downloads": {
+      "assets/fixtures/out/video-speed.bin": 8.252
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-speed-run-916"
+}

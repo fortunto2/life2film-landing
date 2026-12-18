@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/resize-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Arquivo grande demais?",
+  "line": "Um arquivo 4K grande demais para enviar?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "file": "clip-4k.mp4",
+   "size": "4.1 GB",
+   "label": "Arquivo enorme"
+  }
+ },
+ "hook": {
+  "text": "Menor, mesmo formato",
+  "value": "720p",
+  "unit": "",
+  "line": "Menor, mesmo formato. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/resize-video.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1280×720 · 6.2 MB · −64%"
+   ]
+  },
+  "tag": "Redimensionar vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "De 4K para 1080p, de 1080p para 720p.",
+   "text": "Escolha o tamanho",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Resize Video: free, online, in your browser",
+  "description": "Change a video’s resolution: 4K to 1080p, 1080p to 720p and so on, shape kept.",
+  "tags": [
+   "resize video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

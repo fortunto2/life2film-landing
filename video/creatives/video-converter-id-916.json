@@ -1,0 +1,447 @@
+{
+  "title": "Convert Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-converter-id",
+  "format": "9:16",
+  "hook": "Video apa pun, format apa pun MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "MOV tak bisa diputar?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mov",
+        "size": "1.6 MB",
+        "label": "Tak bisa diputar"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Video apa pun, format apa pun",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Konverter Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip.mov",
+        "after": "assets/fixtures/out/video-converter.mp4",
+        "labels": [
+          "MOV · 1.6 MB · tak bisa diputar",
+          "MP4 · 1.2 MB · bisa diputar di mana saja"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.359,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-id-run-916.mp4",
+      "from": 3.359,
+      "to": 6.071,
+      "step": 2,
+      "text": "Pilih format",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-converter",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "File",
+          0.0,
+          0.4
+        ],
+        [
+          "MOV",
+          0.4,
+          0.94
+        ],
+        [
+          "yang",
+          0.94,
+          1.06
+        ],
+        [
+          "tak",
+          1.06,
+          1.22
+        ],
+        [
+          "bisa",
+          1.22,
+          1.42
+        ],
+        [
+          "diputar",
+          1.42,
+          1.84
+        ],
+        [
+          "dimanapun?",
+          1.84,
+          2.5
+        ],
+        [
+          "Video",
+          3.04,
+          3.4
+        ],
+        [
+          "apapun,",
+          3.4,
+          4.06
+        ],
+        [
+          "format",
+          4.08,
+          4.62
+        ],
+        [
+          "apapun.",
+          4.62,
+          5.2
+        ],
+        [
+          "Gratis,",
+          5.46,
+          6.18
+        ],
+        [
+          "langsung",
+          6.2,
+          6.8
+        ],
+        [
+          "di",
+          6.8,
+          6.88
+        ],
+        [
+          "browser.",
+          6.88,
+          7.08
+        ],
+        [
+          "Masukkan",
+          7.78,
+          8.5
+        ],
+        [
+          "video,",
+          8.5,
+          8.72
+        ],
+        [
+          "tidak",
+          8.98,
+          9.34
+        ],
+        [
+          "keluar",
+          9.34,
+          9.62
+        ],
+        [
+          "dari",
+          9.62,
+          10.0
+        ],
+        [
+          "komputer",
+          10.0,
+          10.4
+        ],
+        [
+          "Anda.",
+          10.4,
+          10.6
+        ],
+        [
+          "MP4,",
+          11.48,
+          12.2
+        ],
+        [
+          "WebFM",
+          12.56,
+          13.28
+        ],
+        [
+          "atau",
+          13.28,
+          13.44
+        ],
+        [
+          "MOV,",
+          13.44,
+          14.06
+        ],
+        [
+          "terserah.",
+          14.16,
+          14.72
+        ],
+        [
+          "Gratis",
+          15.48,
+          16.2
+        ],
+        [
+          "dan",
+          16.2,
+          16.38
+        ],
+        [
+          "privat.",
+          16.38,
+          16.76
+        ],
+        [
+          "Jalan",
+          17.08,
+          17.56
+        ],
+        [
+          "di",
+          17.56,
+          17.7
+        ],
+        [
+          "komputer",
+          17.7,
+          18.02
+        ],
+        [
+          "Anda,",
+          18.02,
+          18.24
+        ],
+        [
+          "tidak",
+          18.42,
+          18.82
+        ],
+        [
+          "ada",
+          18.82,
+          19.04
+        ],
+        [
+          "yang",
+          19.04,
+          19.2
+        ],
+        [
+          "diunggah.",
+          19.2,
+          19.62
+        ]
+      ],
+      "from": 7.9,
+      "to": 15.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-converter-id-voice.wav",
+      "text": "File MOV yang tak bisa diputar di mana pun? Video apa pun, format apa pun. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. MP4, WebM atau MOV, terserah. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.950000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-converter-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-converter-id-916.mp4",
+  "poster": "out/video-converter-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "31a87bfb2249b6fc5cf181905f4cc934"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/merge-videos/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "خمسة مقاطع في فيديو واحد؟",
+  "line": "خمسة مقاطع تريدها فيديو واحدًا؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "5 مقاطع"
+  }
+ },
+ "hook": {
+  "text": "مدموجة بترتيبك",
+  "value": "1",
+  "unit": "فيديو",
+  "line": "مدموجة بترتيبك. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1.mp4",
+   "after": "assets/fixtures/out/merge-videos.mp4",
+   "labels": [
+    "3 مقاطع",
+    "فيلم واحد · 0:14.9"
+   ]
+  },
+  "tag": "دمج الفيديوهات · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت مقاطعك هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت مقاطعك",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "اسحبها بالترتيب وادمجها.",
+   "text": "حدّد الترتيب",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Merge Videos: free, online, in your browser",
+  "description": "Join two or more videos into one file, in the order you set.",
+  "tags": [
+   "merge videos",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

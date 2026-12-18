@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/fade-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Começo e fim bruscos?",
+  "line": "Seu vídeo começa e termina de forma brusca?",
+  "icon": "clock",
+  "scene": {
+   "kind": "abrupt",
+   "label": "Brusco"
+  }
+ },
+ "hook": {
+  "text": "Entra do preto, sai para o preto",
+  "value": "Fade",
+  "unit": "",
+  "line": "Entra do preto, sai para o preto. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/fade-video.mp4",
+   "labels": [
+    "Brusco",
+    "Com fade"
+   ]
+  },
+  "tag": "Fade in e fade out em vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Imagem e som fazem fade juntos.",
+   "text": "Adicione os fades",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Fade In / Fade Out Video: free, online, in your browser",
+  "description": "Fade a video in from black and out to black, the sound fading with it.",
+  "tags": [
+   "fade in / fade out video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

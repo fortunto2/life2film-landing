@@ -1,0 +1,466 @@
+{
+  "title": "Video Splitter: free, online, in your browser — tool demo 9:16",
+  "product": "video-splitter-pt",
+  "format": "9:16",
+  "hook": "Dividido nas trocas de cena 3 cenas encontradas",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Vídeo longo, vários Shorts?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "0:23",
+        "label": "Um vídeo longo"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dividido nas trocas de cena",
+      "value": "3",
+      "unit": "cenas encontradas",
+      "beat0": 0.0,
+      "tag": "Dividir vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "sub": "cenas encontradas",
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-pt-run-916.mp4",
+      "from": 1.309,
+      "to": 3.361,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-pt-run-916.mp4",
+      "from": 3.361,
+      "to": 8.562,
+      "step": 2,
+      "text": "Solte o vídeo",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-splitter",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "glyph": {
+            "text": "3"
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Um",
+          0.0,
+          0.24
+        ],
+        [
+          "vídeo",
+          0.24,
+          0.4
+        ],
+        [
+          "longo,",
+          0.4,
+          0.72
+        ],
+        [
+          "mas",
+          0.94,
+          1.32
+        ],
+        [
+          "você",
+          1.32,
+          1.52
+        ],
+        [
+          "precisa",
+          1.52,
+          1.82
+        ],
+        [
+          "de",
+          1.82,
+          2.0
+        ],
+        [
+          "shorts?",
+          2.0,
+          2.24
+        ],
+        [
+          "Dividido",
+          3.2,
+          3.68
+        ],
+        [
+          "nas",
+          3.68,
+          3.82
+        ],
+        [
+          "trocas",
+          3.82,
+          4.3
+        ],
+        [
+          "de",
+          4.3,
+          4.42
+        ],
+        [
+          "cena.",
+          4.42,
+          4.68
+        ],
+        [
+          "Grátis.",
+          5.14,
+          5.62
+        ],
+        [
+          "Direto",
+          5.82,
+          6.3
+        ],
+        [
+          "no",
+          6.3,
+          6.4
+        ],
+        [
+          "navegador.",
+          6.4,
+          6.88
+        ],
+        [
+          "Solte",
+          7.6,
+          8.08
+        ],
+        [
+          "o",
+          8.08,
+          8.1
+        ],
+        [
+          "vídeo",
+          8.1,
+          8.3
+        ],
+        [
+          "aqui.",
+          8.3,
+          8.48
+        ],
+        [
+          "Ele",
+          8.68,
+          9.16
+        ],
+        [
+          "nunca",
+          9.16,
+          9.58
+        ],
+        [
+          "sai",
+          9.58,
+          9.96
+        ],
+        [
+          "do",
+          9.96,
+          10.14
+        ],
+        [
+          "seu",
+          10.14,
+          10.24
+        ],
+        [
+          "computador.",
+          10.24,
+          10.78
+        ],
+        [
+          "Ele",
+          11.3,
+          11.78
+        ],
+        [
+          "divide",
+          11.78,
+          12.12
+        ],
+        [
+          "onde",
+          12.12,
+          12.66
+        ],
+        [
+          "as",
+          12.66,
+          12.82
+        ],
+        [
+          "cenas",
+          12.82,
+          13.14
+        ],
+        [
+          "mudam.",
+          13.14,
+          13.6
+        ],
+        [
+          "Grátis",
+          14.64,
+          15.12
+        ],
+        [
+          "e",
+          15.12,
+          15.2
+        ],
+        [
+          "privado.",
+          15.2,
+          15.78
+        ],
+        [
+          "Roda",
+          15.88,
+          16.36
+        ],
+        [
+          "no",
+          16.36,
+          16.4
+        ],
+        [
+          "seu",
+          16.4,
+          16.56
+        ],
+        [
+          "computador",
+          16.56,
+          17.12
+        ],
+        [
+          "e",
+          17.12,
+          17.32
+        ],
+        [
+          "nada",
+          17.32,
+          17.74
+        ],
+        [
+          "é",
+          17.74,
+          17.88
+        ],
+        [
+          "enviado.",
+          17.88,
+          18.32
+        ]
+      ],
+      "from": 7.5,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-splitter-pt-voice.wav",
+      "text": "Um vídeo longo, mas você precisa de Shorts? Dividido nas trocas de cena. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Ele divide onde as cenas mudam. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-splitter-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-splitter-pt-916.mp4",
+  "poster": "out/video-splitter-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "5587f9472dd7fbdaf165740d242274e2"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

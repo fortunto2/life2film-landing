@@ -1,0 +1,69 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-speed/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Too slow to keep up?",
+  "line": "Your video drags?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "12:05",
+   "label": "It drags"
+  }
+ },
+ "hook": {
+  "text": "Faster, or slower",
+  "value": "2×",
+  "unit": "",
+  "line": "Faster, or slower. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/shots.mp4",
+   "after": "assets/fixtures/out/video-speed.mp4",
+   "labels": [
+    "Original",
+    "4× faster"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "From a quarter to eight times.",
+   "text": "Pick the speed",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Speed: free, online, in your browser",
+  "description": "Speed a video up to 8× or slow it down to 0.25×, with or without its sound.",
+  "tags": [
+   "video speed",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

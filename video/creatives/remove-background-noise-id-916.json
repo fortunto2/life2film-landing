@@ -1,0 +1,420 @@
+{
+  "title": "Remove Background Noise: free, online, in your browser — tool demo 9:16",
+  "product": "remove-background-noise-id",
+  "format": "9:16",
+  "hook": "Suara bicara, tanpa dengung −20 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Dengung kipas di tiap take?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "noise",
+        "label": "Dengung"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Suara bicara, tanpa dengung",
+      "value": "−20",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Hapus Bising Latar · gratis, online",
+      "at": 0.35,
+      "dur": 7.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-background-noise-id-hear-before.wav",
+        "after": "assets/remove-background-noise-id-hear-after.wav",
+        "labels": [
+          "Dengan dengung",
+          "Bersih"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.8,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-id-run-916.mp4",
+      "from": 1.311,
+      "to": 3.382,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-id-run-916.mp4",
+      "from": 3.382,
+      "to": 8.096,
+      "step": 2,
+      "text": "Bersihkan",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/remove-background-noise",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−20",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Kipas",
+          0.0,
+          0.52
+        ],
+        [
+          "berdengung",
+          0.52,
+          0.96
+        ],
+        [
+          "di",
+          0.96,
+          1.14
+        ],
+        [
+          "setiap",
+          1.14,
+          1.48
+        ],
+        [
+          "take?",
+          1.48,
+          1.68
+        ],
+        [
+          "Masukkan",
+          9.24,
+          9.88
+        ],
+        [
+          "video,",
+          9.88,
+          10.14
+        ],
+        [
+          "tidak",
+          10.36,
+          10.72
+        ],
+        [
+          "keluar",
+          10.72,
+          11.02
+        ],
+        [
+          "dari",
+          11.02,
+          11.42
+        ],
+        [
+          "komputer",
+          11.42,
+          11.78
+        ],
+        [
+          "Anda.",
+          11.78,
+          12.02
+        ],
+        [
+          "Dengung,",
+          13.04,
+          13.68
+        ],
+        [
+          "angin,",
+          13.68,
+          14.32
+        ],
+        [
+          "dan",
+          14.34,
+          14.66
+        ],
+        [
+          "bising",
+          14.66,
+          15.06
+        ],
+        [
+          "ruangan",
+          15.06,
+          15.38
+        ],
+        [
+          "hilang.",
+          15.38,
+          15.86
+        ],
+        [
+          "Gratis",
+          16.66,
+          17.3
+        ],
+        [
+          "dan",
+          17.3,
+          17.46
+        ],
+        [
+          "privat.",
+          17.46,
+          17.86
+        ],
+        [
+          "Jalan",
+          18.18,
+          18.68
+        ],
+        [
+          "di",
+          18.68,
+          18.8
+        ],
+        [
+          "komputer",
+          18.8,
+          19.12
+        ],
+        [
+          "Anda,",
+          19.12,
+          19.36
+        ],
+        [
+          "tidak",
+          19.52,
+          19.92
+        ],
+        [
+          "ada",
+          19.92,
+          20.14
+        ],
+        [
+          "yang",
+          20.14,
+          20.3
+        ],
+        [
+          "diunggah.",
+          20.3,
+          20.74
+        ]
+      ],
+      "from": 9.3,
+      "to": 16.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-background-noise-id-voice.wav",
+      "text": "Kipas berdengung di setiap take? Suara bicara, tanpa dengung. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Dengung, angin, dan bising ruangan hilang. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.05,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-background-noise-id-hear-before.wav",
+        "at": 2.9,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-background-noise-id-hear-after.wav",
+        "at": 6.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.75,
+        8.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-background-noise-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-background-noise-id-916.mp4",
+  "poster": "out/remove-background-noise-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "52824103c9a53dd5d93fb7ca7b88e8ac"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

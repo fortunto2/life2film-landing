@@ -1,0 +1,450 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor-ru",
+  "format": "9:16",
+  "hook": "Меньше, и видно цену −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Слишком большое, не отправить?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "too-big",
+        "label": "Слишком большой"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Меньше, и видно цену",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Сжать видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 5.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 МБ",
+          "1920×1080 · 9.3 МБ · −47%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-ru-run-916.mp4",
+      "from": 1.31,
+      "to": 3.374,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-ru-run-916.mp4",
+      "from": 3.374,
+      "to": 96.426,
+      "step": 2,
+      "text": "Сожмите",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-compressor",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.099999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Видео",
+          0.0,
+          0.54
+        ],
+        [
+          "слишком",
+          0.54,
+          0.74
+        ],
+        [
+          "большое,",
+          0.74,
+          1.36
+        ],
+        [
+          "чтобы",
+          1.62,
+          1.9
+        ],
+        [
+          "отправить?",
+          1.9,
+          2.44
+        ],
+        [
+          "Меньше",
+          3.24,
+          3.84
+        ],
+        [
+          "и",
+          3.84,
+          4.06
+        ],
+        [
+          "видно,",
+          4.06,
+          4.42
+        ],
+        [
+          "чего",
+          4.5,
+          4.74
+        ],
+        [
+          "это",
+          4.74,
+          4.94
+        ],
+        [
+          "стоило.",
+          4.94,
+          5.42
+        ],
+        [
+          "Бесплатно,",
+          5.9,
+          6.5
+        ],
+        [
+          "прямо",
+          6.5,
+          6.84
+        ],
+        [
+          "в",
+          6.84,
+          7.06
+        ],
+        [
+          "браузере.",
+          7.06,
+          7.48
+        ],
+        [
+          "Бросьте",
+          8.2,
+          8.8
+        ],
+        [
+          "видео",
+          8.8,
+          9.08
+        ],
+        [
+          "сюда,",
+          9.08,
+          9.38
+        ],
+        [
+          "оно",
+          9.6,
+          9.96
+        ],
+        [
+          "не",
+          9.96,
+          10.12
+        ],
+        [
+          "покинет",
+          10.12,
+          10.62
+        ],
+        [
+          "ваш",
+          10.62,
+          10.76
+        ],
+        [
+          "компьютер.",
+          10.76,
+          11.32
+        ],
+        [
+          "Безлимитный",
+          12.12,
+          12.72
+        ],
+        [
+          "размер,",
+          12.72,
+          12.9
+        ],
+        [
+          "ведь",
+          13.42,
+          13.68
+        ],
+        [
+          "сервера",
+          13.68,
+          14.22
+        ],
+        [
+          "нет.",
+          14.22,
+          14.36
+        ],
+        [
+          "Бесплатно",
+          15.32,
+          15.92
+        ],
+        [
+          "и",
+          15.92,
+          16.04
+        ],
+        [
+          "приватно.",
+          16.04,
+          16.64
+        ],
+        [
+          "Все",
+          16.7,
+          17.14
+        ],
+        [
+          "работает",
+          17.14,
+          17.58
+        ],
+        [
+          "на",
+          17.58,
+          17.78
+        ],
+        [
+          "вашем",
+          17.78,
+          18.08
+        ],
+        [
+          "компьютере,",
+          18.08,
+          18.62
+        ],
+        [
+          "ничего",
+          18.66,
+          19.08
+        ],
+        [
+          "не",
+          19.08,
+          19.38
+        ],
+        [
+          "загружается.",
+          19.38,
+          19.9
+        ]
+      ],
+      "from": 8.1,
+      "to": 15.099999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-ru-voice.wav",
+      "text": "Видео слишком большое, чтобы отправить? Меньше, и видно, чего это стоило. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Без лимита на размер, ведь сервера нет. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.749999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.649999999999999,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-ru-916.mp4",
+  "poster": "out/video-compressor-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f4ff1c110fad8776d9fa1f3371d600c7"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

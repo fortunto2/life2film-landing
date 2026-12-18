@@ -1,0 +1,450 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor-id",
+  "format": "9:16",
+  "hook": "Lebih kecil, harganya terlihat −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Terlalu besar untuk dikirim?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "too-big",
+        "label": "File terlalu besar"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Lebih kecil, harganya terlihat",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Kompres Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-id-run-916.mp4",
+      "from": 1.321,
+      "to": 3.386,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-id-run-916.mp4",
+      "from": 3.386,
+      "to": 96.484,
+      "step": 2,
+      "text": "Kompres",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-compressor",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.300000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.200000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Video",
+          0.0,
+          0.32
+        ],
+        [
+          "Anda",
+          0.32,
+          0.64
+        ],
+        [
+          "terlalu",
+          0.64,
+          1.26
+        ],
+        [
+          "besar",
+          1.26,
+          1.54
+        ],
+        [
+          "untuk",
+          1.54,
+          1.78
+        ],
+        [
+          "dikirim?",
+          1.78,
+          2.24
+        ],
+        [
+          "Lebih",
+          2.91,
+          3.24
+        ],
+        [
+          "kecil,",
+          3.24,
+          3.66
+        ],
+        [
+          "harganya",
+          3.68,
+          4.24
+        ],
+        [
+          "terlihat",
+          4.24,
+          4.62
+        ],
+        [
+          "gratis",
+          4.62,
+          5.46
+        ],
+        [
+          "langsung",
+          5.46,
+          6.12
+        ],
+        [
+          "di",
+          6.12,
+          6.2
+        ],
+        [
+          "browser.",
+          6.2,
+          6.42
+        ],
+        [
+          "Masukkan",
+          7.12,
+          7.78
+        ],
+        [
+          "video,",
+          7.78,
+          8.02
+        ],
+        [
+          "tidak",
+          8.26,
+          8.62
+        ],
+        [
+          "keluar",
+          8.62,
+          8.94
+        ],
+        [
+          "dari",
+          8.94,
+          9.3
+        ],
+        [
+          "komputer",
+          9.3,
+          9.68
+        ],
+        [
+          "Anda.",
+          9.68,
+          9.92
+        ],
+        [
+          "Tanpa",
+          10.64,
+          11.3
+        ],
+        [
+          "batas",
+          11.3,
+          11.66
+        ],
+        [
+          "ukuran,",
+          11.66,
+          12.12
+        ],
+        [
+          "karena",
+          12.2,
+          12.58
+        ],
+        [
+          "tidak",
+          12.58,
+          12.84
+        ],
+        [
+          "ada",
+          12.84,
+          13.02
+        ],
+        [
+          "server.",
+          13.02,
+          13.26
+        ],
+        [
+          "Gratis",
+          14.34,
+          15.0
+        ],
+        [
+          "dan",
+          15.0,
+          15.16
+        ],
+        [
+          "privat,",
+          15.16,
+          15.56
+        ],
+        [
+          "jalan",
+          15.9,
+          16.38
+        ],
+        [
+          "di",
+          16.38,
+          16.5
+        ],
+        [
+          "komputer",
+          16.5,
+          16.82
+        ],
+        [
+          "Anda",
+          16.82,
+          17.04
+        ],
+        [
+          "tidak",
+          17.04,
+          17.6
+        ],
+        [
+          "ada",
+          17.6,
+          17.84
+        ],
+        [
+          "yang",
+          17.84,
+          18.0
+        ],
+        [
+          "diunggah.",
+          18.0,
+          18.44
+        ]
+      ],
+      "from": 7.200000000000001,
+      "to": 14.200000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-id-voice.wav",
+      "text": "Video Anda terlalu besar untuk dikirim? Lebih kecil, harganya terlihat. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Tanpa batas ukuran, karena tidak ada server. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.750000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-id-916.mp4",
+  "poster": "out/video-compressor-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "827e256dbc59d27e61af77784aa0228b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

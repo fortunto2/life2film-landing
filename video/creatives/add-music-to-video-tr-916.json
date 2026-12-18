@@ -1,0 +1,425 @@
+{
+  "title": "Add Music to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-music-to-video-tr",
+  "format": "9:16",
+  "hook": "Videonun altına müzik +1 şarkı",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Sessiz video, editör yok mu?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "muted",
+        "label": "Müzik yok"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Videonun altına müzik",
+      "value": "+1",
+      "unit": "şarkı",
+      "beat0": 0.0,
+      "tag": "Videoya müzik ekle · ücretsiz, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/add-music-to-video.mp4",
+        "labels": [
+          "Önce",
+          "Sonra"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-tr-run-916.mp4",
+      "from": 1.308,
+      "to": 3.791,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-tr-run-916.mp4",
+      "from": 3.791,
+      "to": 6.508,
+      "step": 2,
+      "text": "Şarkıyı ekle",
+      "dur": 4.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/add-music-to-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+1",
+            "sub": "şarkı"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videoya",
+          0.0,
+          0.5
+        ],
+        [
+          "şarkı",
+          0.5,
+          0.9
+        ],
+        [
+          "koymak",
+          0.9,
+          1.18
+        ],
+        [
+          "istiyorsun",
+          1.18,
+          1.56
+        ],
+        [
+          "ama",
+          1.56,
+          1.84
+        ],
+        [
+          "editor",
+          1.84,
+          2.22
+        ],
+        [
+          "yok",
+          2.22,
+          2.52
+        ],
+        [
+          "mu?",
+          2.52,
+          2.74
+        ],
+        [
+          "Videoyu",
+          9.56,
+          10.2
+        ],
+        [
+          "buraya",
+          10.2,
+          10.46
+        ],
+        [
+          "bırak.",
+          10.46,
+          10.74
+        ],
+        [
+          "Bilgisayarından",
+          11.04,
+          11.68
+        ],
+        [
+          "çıkmaz.",
+          11.68,
+          12.18
+        ],
+        [
+          "Şarkıyı",
+          12.88,
+          13.52
+        ],
+        [
+          "bırak.",
+          13.52,
+          13.72
+        ],
+        [
+          "Senin",
+          13.96,
+          14.56
+        ],
+        [
+          "için",
+          14.56,
+          14.8
+        ],
+        [
+          "kırpılır",
+          14.8,
+          15.42
+        ],
+        [
+          "ve",
+          15.42,
+          15.7
+        ],
+        [
+          "sona",
+          15.7,
+          16.22
+        ],
+        [
+          "doğru",
+          16.22,
+          16.38
+        ],
+        [
+          "kısılır.",
+          16.38,
+          16.88
+        ],
+        [
+          "Ücretsiz",
+          17.94,
+          18.58
+        ],
+        [
+          "ve",
+          18.58,
+          18.74
+        ],
+        [
+          "özel.",
+          18.74,
+          19.18
+        ],
+        [
+          "Bilgisayarında",
+          19.56,
+          20.2
+        ],
+        [
+          "çalışır,",
+          20.2,
+          20.76
+        ],
+        [
+          "hiçbir",
+          20.84,
+          21.18
+        ],
+        [
+          "şey",
+          21.18,
+          21.42
+        ],
+        [
+          "yüklenmez.",
+          21.42,
+          21.94
+        ]
+      ],
+      "from": 9.6,
+      "to": 17.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-music-to-video-tr-voice.wav",
+      "text": "Videoya şarkı koymak istiyorsun ama editör yok mu? Videonun altına müzik. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Şarkıyı bırak. Senin için kırpılır ve sona doğru kısılır. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.349999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.25,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/add-music-to-video-tr-hear-before.wav",
+        "at": 4.0,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/add-music-to-video-tr-hear-after.wav",
+        "at": 6.75,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.85,
+        9.25
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "add-music-to-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-music-to-video-tr-916.mp4",
+  "poster": "out/add-music-to-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ea71c1ccea9f8008aa885d2ed21f82b0"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

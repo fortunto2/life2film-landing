@@ -1,0 +1,450 @@
+{
+  "title": "Video Filters: free, online, in your browser — tool demo 9:16",
+  "product": "video-filters-pt",
+  "format": "9:16",
+  "hook": "Mais claro, mais quente +40%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Escuro demais para ver?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "dark",
+        "label": "Escuro demais"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Mais claro, mais quente",
+      "value": "+40%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Filtros de vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 5.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina-dark.mp4",
+        "after": "assets/fixtures/out/video-filters.mp4",
+        "labels": [
+          "Original",
+          "Filtrado"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-pt-run-916.mp4",
+      "from": 1.313,
+      "to": 9.594,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-pt-run-916.mp4",
+      "from": 9.594,
+      "to": 14.831,
+      "step": 2,
+      "text": "Escolha um filtro",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-filters",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+40%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.899999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Seu",
+          0.0,
+          0.32
+        ],
+        [
+          "vídeo",
+          0.32,
+          0.48
+        ],
+        [
+          "ficou",
+          0.48,
+          0.74
+        ],
+        [
+          "escuro",
+          0.74,
+          1.22
+        ],
+        [
+          "demais?",
+          1.22,
+          1.4
+        ],
+        [
+          "Mais",
+          2.38,
+          2.7
+        ],
+        [
+          "claro,",
+          2.7,
+          3.02
+        ],
+        [
+          "mais",
+          3.3,
+          3.68
+        ],
+        [
+          "quente,",
+          3.68,
+          4.22
+        ],
+        [
+          "seu",
+          4.32,
+          4.7
+        ],
+        [
+          "visual.",
+          4.7,
+          5.04
+        ],
+        [
+          "Grátis,",
+          5.5,
+          6.14
+        ],
+        [
+          "direto",
+          6.14,
+          6.86
+        ],
+        [
+          "no",
+          6.86,
+          6.96
+        ],
+        [
+          "navegador.",
+          6.96,
+          7.48
+        ],
+        [
+          "Solte",
+          8.04,
+          8.68
+        ],
+        [
+          "o",
+          8.68,
+          8.7
+        ],
+        [
+          "vídeo",
+          8.7,
+          8.92
+        ],
+        [
+          "aqui.",
+          8.92,
+          9.06
+        ],
+        [
+          "Ele",
+          9.26,
+          9.74
+        ],
+        [
+          "nunca",
+          9.74,
+          10.2
+        ],
+        [
+          "sai",
+          10.2,
+          10.56
+        ],
+        [
+          "do",
+          10.56,
+          10.74
+        ],
+        [
+          "seu",
+          10.74,
+          10.84
+        ],
+        [
+          "computador.",
+          10.84,
+          11.4
+        ],
+        [
+          "Comprévia",
+          12.08,
+          12.72
+        ],
+        [
+          "ao",
+          12.72,
+          12.9
+        ],
+        [
+          "vivo.",
+          12.9,
+          13.14
+        ],
+        [
+          "Grátis",
+          15.1,
+          15.74
+        ],
+        [
+          "e",
+          15.74,
+          15.8
+        ],
+        [
+          "privado.",
+          15.8,
+          16.38
+        ],
+        [
+          "Roda",
+          16.42,
+          16.96
+        ],
+        [
+          "no",
+          16.96,
+          17.0
+        ],
+        [
+          "seu",
+          17.0,
+          17.16
+        ],
+        [
+          "computador",
+          17.16,
+          17.7
+        ],
+        [
+          "e",
+          17.7,
+          17.92
+        ],
+        [
+          "nada",
+          17.92,
+          18.32
+        ],
+        [
+          "é",
+          18.32,
+          18.48
+        ],
+        [
+          "enviado.",
+          18.48,
+          18.92
+        ]
+      ],
+      "from": 8.1,
+      "to": 14.899999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-filters-pt-voice.wav",
+      "text": "Seu vídeo ficou escuro demais? Mais claro, mais quente, seu visual. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Com prévia ao vivo. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.45,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-filters-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-filters-pt-916.mp4",
+  "poster": "out/video-filters-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "98aaee07cea21e7ed9140ec8eed2051f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

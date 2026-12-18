@@ -1,0 +1,466 @@
+{
+  "title": "Audio Cutter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-cutter-id",
+  "format": "9:16",
+  "hook": "Hanya bagian yang Anda perlukan 0:10",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Butuh sepuluh detik lagu?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "long",
+        "size": "3:42",
+        "label": "Butuh sepuluh detik"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Hanya bagian yang Anda perlukan",
+      "value": "0:10",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Potong Audio · gratis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-cutter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 704 KB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-id-run-916.mp4",
+      "from": 1.314,
+      "to": 3.347,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-id-run-916.mp4",
+      "from": 3.347,
+      "to": 6.609,
+      "step": 2,
+      "text": "Potong bagiannya",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/audio-cutter",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:10",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.300000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Anda",
+          0.0,
+          0.28
+        ],
+        [
+          "hanya",
+          0.28,
+          0.46
+        ],
+        [
+          "butuh",
+          0.46,
+          0.86
+        ],
+        [
+          "10",
+          0.86,
+          1.16
+        ],
+        [
+          "detik",
+          1.16,
+          1.72
+        ],
+        [
+          "dari",
+          1.72,
+          1.84
+        ],
+        [
+          "lagu",
+          1.84,
+          2.16
+        ],
+        [
+          "itu?",
+          2.16,
+          2.26
+        ],
+        [
+          "Hanya",
+          2.62,
+          3.28
+        ],
+        [
+          "bagian",
+          3.28,
+          3.72
+        ],
+        [
+          "yang",
+          3.72,
+          3.84
+        ],
+        [
+          "Anda",
+          3.84,
+          4.06
+        ],
+        [
+          "perlukan,",
+          4.06,
+          4.46
+        ],
+        [
+          "gratis,",
+          4.72,
+          5.5
+        ],
+        [
+          "langsung",
+          5.5,
+          6.08
+        ],
+        [
+          "di",
+          6.08,
+          6.16
+        ],
+        [
+          "browser.",
+          6.16,
+          6.34
+        ],
+        [
+          "Masukkan",
+          7.18,
+          7.84
+        ],
+        [
+          "lagu,",
+          7.84,
+          8.3
+        ],
+        [
+          "tidak",
+          8.3,
+          8.66
+        ],
+        [
+          "keluar",
+          8.66,
+          8.94
+        ],
+        [
+          "dari",
+          8.94,
+          9.34
+        ],
+        [
+          "komputer",
+          9.34,
+          9.82
+        ],
+        [
+          "Anda.",
+          9.82,
+          10.06
+        ],
+        [
+          "Pilih",
+          10.66,
+          11.32
+        ],
+        [
+          "awal",
+          11.32,
+          11.64
+        ],
+        [
+          "dan",
+          11.64,
+          11.7
+        ],
+        [
+          "panjangnya",
+          11.7,
+          12.3
+        ],
+        [
+          "dengan",
+          12.3,
+          12.76
+        ],
+        [
+          "fade",
+          12.76,
+          13.12
+        ],
+        [
+          "halus.",
+          13.12,
+          13.64
+        ],
+        [
+          "Gratis",
+          14.44,
+          15.1
+        ],
+        [
+          "dan",
+          15.1,
+          15.26
+        ],
+        [
+          "privat,",
+          15.26,
+          15.64
+        ],
+        [
+          "jalan",
+          16.0,
+          16.5
+        ],
+        [
+          "di",
+          16.5,
+          16.6
+        ],
+        [
+          "komputer",
+          16.6,
+          16.92
+        ],
+        [
+          "Anda,",
+          16.92,
+          17.16
+        ],
+        [
+          "tidak",
+          17.32,
+          17.72
+        ],
+        [
+          "ada",
+          17.72,
+          17.94
+        ],
+        [
+          "yang",
+          17.94,
+          18.1
+        ],
+        [
+          "diunggah.",
+          18.1,
+          18.54
+        ]
+      ],
+      "from": 7.200000000000001,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-cutter-id-voice.wav",
+      "text": "Anda hanya butuh sepuluh detik dari lagu itu? Hanya bagian yang Anda perlukan. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Pilih awal dan panjangnya, dengan fade halus. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-cutter-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-cutter-id-916.mp4",
+  "poster": "out/audio-cutter-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "88b8d7428a1ea8d80f5c71e414fb72b0"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

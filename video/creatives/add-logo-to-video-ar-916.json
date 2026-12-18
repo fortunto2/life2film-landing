@@ -1,0 +1,420 @@
+{
+  "title": "Add Logo to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-logo-to-video-ar",
+  "format": "9:16",
+  "hook": "شعارك في الزاوية PNG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "شعارك، يدويًا؟",
+      "dur": 3.1,
+      "scene": {
+        "kind": "by-hand",
+        "label": "شعارك، يدويًا، من جديد"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "شعارك في الزاوية",
+      "value": "PNG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "إضافة شعار إلى الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-logo-to-video.mp4",
+        "labels": [
+          "قبل",
+          "بعد"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-ar-run-916.mp4",
+      "from": 1.305,
+      "to": 4.721,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-ar-run-916.mp4",
+      "from": 4.721,
+      "to": 10.098,
+      "step": 2,
+      "text": "ضع شعارك",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/add-logo-to-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "PNG",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تضيف",
+          0.0,
+          0.52
+        ],
+        [
+          "شعارك",
+          0.52,
+          1.06
+        ],
+        [
+          "إلى",
+          1.06,
+          1.24
+        ],
+        [
+          "كل",
+          1.24,
+          1.52
+        ],
+        [
+          "فيديو",
+          1.52,
+          2.0
+        ],
+        [
+          "يدوياً؟",
+          2.0,
+          2.6
+        ],
+        [
+          "شعارك",
+          3.24,
+          3.72
+        ],
+        [
+          "في",
+          3.72,
+          3.86
+        ],
+        [
+          "الزاوية",
+          3.86,
+          4.32
+        ],
+        [
+          "مجاناً",
+          4.32,
+          5.42
+        ],
+        [
+          "مباشرة",
+          5.42,
+          6.12
+        ],
+        [
+          "في",
+          6.12,
+          6.34
+        ],
+        [
+          "متصفحك.",
+          6.34,
+          7.06
+        ],
+        [
+          "أفلت",
+          7.54,
+          8.02
+        ],
+        [
+          "فيديو",
+          8.02,
+          8.34
+        ],
+        [
+          "هنا،",
+          8.34,
+          8.66
+        ],
+        [
+          "لا",
+          8.66,
+          9.02
+        ],
+        [
+          "يغادر",
+          9.02,
+          9.6
+        ],
+        [
+          "جهازك",
+          9.6,
+          10.04
+        ],
+        [
+          "أبداً.",
+          10.04,
+          10.48
+        ],
+        [
+          "أفلت",
+          11.06,
+          11.54
+        ],
+        [
+          "الشعار،",
+          11.54,
+          12.18
+        ],
+        [
+          "واختر",
+          12.18,
+          12.8
+        ],
+        [
+          "الزاوية",
+          12.8,
+          13.3
+        ],
+        [
+          "والحجم.",
+          13.3,
+          13.84
+        ],
+        [
+          "مجاني",
+          14.6,
+          15.08
+        ],
+        [
+          "وخاص،",
+          15.08,
+          15.66
+        ],
+        [
+          "يعمل",
+          15.66,
+          16.14
+        ],
+        [
+          "على",
+          16.14,
+          16.22
+        ],
+        [
+          "جهازك،",
+          16.22,
+          16.92
+        ],
+        [
+          "ولا",
+          16.92,
+          17.36
+        ],
+        [
+          "شيء",
+          17.36,
+          17.66
+        ],
+        [
+          "يرفع.",
+          17.66,
+          17.96
+        ]
+      ],
+      "from": 7.5,
+      "to": 14.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-logo-to-video-ar-voice.wav",
+      "text": "تضيف شعارك إلى كل فيديو يدويًا؟ شعارك في الزاوية. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. أفلت الشعار، واختر الزاوية والحجم. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-logo-to-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-logo-to-video-ar-916.mp4",
+  "poster": "out/add-logo-to-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "63ee3f47938171f8474da6baeef16cb5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

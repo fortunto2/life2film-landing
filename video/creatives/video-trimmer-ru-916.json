@@ -1,0 +1,426 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer-ru",
+  "format": "9:16",
+  "hook": "Только нужный кусок 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Слишком длинное?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "Слишком длинно"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Только нужный кусок",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Обрезать видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 с"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-ru-run-916.mp4",
+      "from": 1.33,
+      "to": 6.461,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-ru-run-916.mp4",
+      "from": 6.461,
+      "to": 99.149,
+      "step": 2,
+      "text": "Двигайте ползунки",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-trimmer",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.700000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Видео",
+          0.0,
+          0.48
+        ],
+        [
+          "слишком",
+          0.48,
+          0.7
+        ],
+        [
+          "длинное?",
+          0.7,
+          1.38
+        ],
+        [
+          "Только",
+          2.34,
+          2.72
+        ],
+        [
+          "нужный",
+          2.72,
+          3.16
+        ],
+        [
+          "кусок.",
+          3.16,
+          3.62
+        ],
+        [
+          "Бесплатно,",
+          3.86,
+          4.62
+        ],
+        [
+          "прямо",
+          4.62,
+          5.0
+        ],
+        [
+          "в",
+          5.0,
+          5.22
+        ],
+        [
+          "браузере.",
+          5.22,
+          5.64
+        ],
+        [
+          "Бросьте",
+          6.24,
+          7.0
+        ],
+        [
+          "видео",
+          7.0,
+          7.28
+        ],
+        [
+          "сюда.",
+          7.28,
+          7.56
+        ],
+        [
+          "Оно",
+          7.78,
+          8.2
+        ],
+        [
+          "не",
+          8.2,
+          8.3
+        ],
+        [
+          "покинет",
+          8.3,
+          8.82
+        ],
+        [
+          "ваш",
+          8.82,
+          8.96
+        ],
+        [
+          "компьютер.",
+          8.96,
+          9.54
+        ],
+        [
+          "Посмотрите,",
+          9.9,
+          10.66
+        ],
+        [
+          "сохраните.",
+          10.88,
+          11.64
+        ],
+        [
+          "Звук",
+          11.78,
+          12.42
+        ],
+        [
+          "в",
+          12.42,
+          12.52
+        ],
+        [
+          "синхроне.",
+          12.52,
+          13.06
+        ],
+        [
+          "Бесплатно",
+          13.76,
+          14.52
+        ],
+        [
+          "и",
+          14.52,
+          14.62
+        ],
+        [
+          "приватно.",
+          14.62,
+          15.24
+        ],
+        [
+          "Все",
+          15.3,
+          15.74
+        ],
+        [
+          "работает",
+          15.74,
+          16.18
+        ],
+        [
+          "на",
+          16.18,
+          16.38
+        ],
+        [
+          "вашем",
+          16.38,
+          16.68
+        ],
+        [
+          "компьютере.",
+          16.68,
+          17.2
+        ],
+        [
+          "Ничего",
+          17.24,
+          17.74
+        ],
+        [
+          "не",
+          17.74,
+          17.98
+        ],
+        [
+          "загружается.",
+          17.98,
+          18.52
+        ]
+      ],
+      "from": 6.300000000000001,
+      "to": 13.700000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-ru-voice.wav",
+      "text": "Видео слишком длинное? Только нужный кусок. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Посмотрите, сохраните, звук в синхроне. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.350000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.250000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-ru-916.mp4",
+  "poster": "out/video-trimmer-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c1d56270a80cf1da0336ecc95f59f709"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "title": "Merge Videos: free, online, in your browser — tool demo 9:16",
+  "product": "merge-videos-tr",
+  "format": "9:16",
+  "hook": "Senin sıranla birleşti 1 video",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Beş klip, tek video?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "many",
+        "label": "5 klip"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Senin sıranla birleşti",
+      "value": "1",
+      "unit": "video",
+      "beat0": 0.0,
+      "tag": "Videoları birleştir · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1.mp4",
+        "after": "assets/fixtures/out/merge-videos.mp4",
+        "labels": [
+          "3 klip",
+          "Tek film · 0:14.9"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-tr-run-916.mp4",
+      "from": 1.322,
+      "to": 3.378,
+      "step": 1,
+      "text": "Klipleri bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-tr-run-916.mp4",
+      "from": 3.378,
+      "to": 9.752,
+      "step": 2,
+      "text": "Sırayı ayarla",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/merge-videos",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "video"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.200000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Tek",
+          0.0,
+          0.32
+        ],
+        [
+          "video",
+          0.32,
+          0.64
+        ],
+        [
+          "olması",
+          0.64,
+          0.94
+        ],
+        [
+          "gereken",
+          0.94,
+          1.42
+        ],
+        [
+          "beş",
+          1.42,
+          1.72
+        ],
+        [
+          "klip",
+          1.72,
+          2.2
+        ],
+        [
+          "mi?",
+          2.2,
+          2.26
+        ],
+        [
+          "Senin",
+          2.74,
+          3.38
+        ],
+        [
+          "sıranla",
+          3.38,
+          3.96
+        ],
+        [
+          "birleşti.",
+          3.96,
+          4.52
+        ],
+        [
+          "Ücretsiz,",
+          5.06,
+          5.7
+        ],
+        [
+          "doğrudan",
+          5.72,
+          6.54
+        ],
+        [
+          "tarayıcında.",
+          6.54,
+          7.1
+        ],
+        [
+          "Klipleri",
+          7.82,
+          8.46
+        ],
+        [
+          "buraya",
+          8.46,
+          8.58
+        ],
+        [
+          "bırak.",
+          8.58,
+          8.88
+        ],
+        [
+          "Bilgisayarından",
+          9.12,
+          9.76
+        ],
+        [
+          "çıkmaz.",
+          9.76,
+          10.28
+        ],
+        [
+          "Sırayla,",
+          11.22,
+          11.86
+        ],
+        [
+          "sürükle",
+          11.88,
+          12.48
+        ],
+        [
+          "ve",
+          12.48,
+          12.84
+        ],
+        [
+          "birleştir.",
+          12.84,
+          13.38
+        ],
+        [
+          "Ücretsiz",
+          14.46,
+          15.1
+        ],
+        [
+          "ve",
+          15.1,
+          15.24
+        ],
+        [
+          "özel.",
+          15.24,
+          15.68
+        ],
+        [
+          "Bilgisayarında",
+          16.06,
+          16.7
+        ],
+        [
+          "çalışır,",
+          16.7,
+          17.18
+        ],
+        [
+          "hiçbir",
+          17.36,
+          17.68
+        ],
+        [
+          "şey",
+          17.68,
+          17.9
+        ],
+        [
+          "yüklenmez.",
+          17.9,
+          18.42
+        ]
+      ],
+      "from": 7.800000000000001,
+      "to": 14.200000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/merge-videos-tr-voice.wav",
+      "text": "Tek video olması gereken beş klip mi? Senin sıranla birleşti. Ücretsiz, doğrudan tarayıcında. Klipleri buraya bırak. Bilgisayarından çıkmaz. Sırayla sürükle ve birleştir. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.750000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "merge-videos-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/merge-videos-tr-916.mp4",
+  "poster": "out/merge-videos-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a118c6820e54e7aeb4567015a330e7f6"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

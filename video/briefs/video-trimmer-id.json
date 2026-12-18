@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-trimmer/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Terlalu panjang?",
+  "line": "Videonya terlalu panjang?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "6:30",
+   "label": "Terlalu panjang"
+  }
+ },
+ "hook": {
+  "text": "Hanya bagian yang Anda mau",
+  "value": "0:15",
+  "unit": "",
+  "line": "Hanya bagian yang Anda mau. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/video-trimmer.mp4",
+   "labels": [
+    "0:13.1",
+    "0:03.2 · −9.9 s"
+   ]
+  },
+  "tag": "Potong Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Pratinjau, simpan, suara tetap sinkron.",
+   "text": "Geser pegangannya",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Trim Video: free, online, in your browser",
+  "description": "Drag the handles to the part you want, preview it, save it. Audio stays in sync.",
+  "tags": [
+   "trim video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

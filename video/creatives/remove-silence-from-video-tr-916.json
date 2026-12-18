@@ -1,0 +1,396 @@
+{
+  "title": "Remove Silence from Video: free, online, in your browser — tool demo 9:16",
+  "product": "remove-silence-from-video-tr",
+  "format": "9:16",
+  "hook": "Her duraklama gitti −30%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Duraklamalar can sıkar mı?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "18:40",
+        "label": "Her yerde duraklama"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Her duraklama gitti",
+      "value": "−30%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sessizliği kaldır videodan · ücretsiz, online",
+      "at": 0.35,
+      "dur": 9.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 4.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-tr-run-916.mp4",
+      "from": 1.332,
+      "to": 3.411,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-tr-run-916.mp4",
+      "from": 3.411,
+      "to": 9.22,
+      "step": 2,
+      "text": "Sessizliği kes",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/remove-silence-from-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−30%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 12.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 15.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.599999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Uzundur",
+          0.0,
+          0.6
+        ],
+        [
+          "aklamalar",
+          0.6,
+          1.04
+        ],
+        [
+          "konuşma",
+          1.04,
+          1.52
+        ],
+        [
+          "videonu",
+          1.52,
+          1.82
+        ],
+        [
+          "mu",
+          1.82,
+          1.88
+        ],
+        [
+          "bitiriyor?",
+          1.88,
+          2.26
+        ],
+        [
+          "Videoyu",
+          12.16,
+          12.92
+        ],
+        [
+          "buraya",
+          12.92,
+          13.16
+        ],
+        [
+          "bırak.",
+          13.16,
+          13.44
+        ],
+        [
+          "Bilgisayarından",
+          13.66,
+          14.38
+        ],
+        [
+          "çıkmaz.",
+          14.38,
+          14.88
+        ],
+        [
+          "Görüntü",
+          15.6,
+          16.36
+        ],
+        [
+          "ve",
+          16.36,
+          16.4
+        ],
+        [
+          "ses",
+          16.4,
+          16.68
+        ],
+        [
+          "birlikte",
+          16.68,
+          17.2
+        ],
+        [
+          "kesilir.",
+          17.2,
+          17.8
+        ],
+        [
+          "Ücretsiz",
+          18.74,
+          19.5
+        ],
+        [
+          "ve",
+          19.5,
+          19.64
+        ],
+        [
+          "özel.",
+          19.64,
+          20.1
+        ],
+        [
+          "Bilgisayarında",
+          20.34,
+          21.1
+        ],
+        [
+          "çalışır,",
+          21.1,
+          21.64
+        ],
+        [
+          "hiçbir",
+          21.76,
+          22.08
+        ],
+        [
+          "şey",
+          22.08,
+          22.32
+        ],
+        [
+          "yüklenmez.",
+          22.32,
+          22.84
+        ]
+      ],
+      "from": 12.3,
+      "to": 18.599999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-silence-from-video-tr-voice.wav",
+      "text": "Uzun duraklamalar konuşma videonu mu bitiriyor? Her duraklama gitti. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Görüntü ve ses birlikte kesilir. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.249999999999996,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.15,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-silence-from-video-tr-hear-before.wav",
+        "at": 3.5,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-silence-from-video-tr-hear-after.wav",
+        "at": 7.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.35,
+        11.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-silence-from-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-silence-from-video-tr-916.mp4",
+  "poster": "out/remove-silence-from-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d64ff792d832dda008e2038f211d999e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

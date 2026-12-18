@@ -1,0 +1,72 @@
+{
+ "name": "Auto Subtitles",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/ar/tools/auto-subtitles/",
+ "draft": true,
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/ar/tools/auto-subtitles/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/talk.mp4"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "wait": 600,
+       "mark": "run"
+      },
+      {
+       "download": "#run",
+       "save": "assets/fixtures/out/auto-subtitles-ar.bin",
+       "timeout": 90000,
+       "optional": true
+      },
+      {
+       "settle": 90000,
+       "mark": "saved"
+      },
+      {
+       "download": "#srt",
+       "save": "assets/fixtures/out/auto-subtitles-ar.bin",
+       "timeout": 30000,
+       "optional": true
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

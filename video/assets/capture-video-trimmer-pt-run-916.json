@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-trimmer-pt-run-916.mp4",
+  "rights": "own",
+  "product": "video-trimmer-pt",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/pt/tools/video-trimmer/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 6.423,
+      "saved": 97.028,
+      "end": 99.099
+    },
+    "downloads": {
+      "assets/fixtures/out/video-trimmer-pt.bin": 97.496
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-trimmer-pt-run-916"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-info-ar-run-916.mp4",
+  "rights": "own",
+  "product": "video-info-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/video-info/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.315,
+      "run": 3.408,
+      "saved": 4.016,
+      "end": 5.619
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-video-info-ar-run-916"
+}

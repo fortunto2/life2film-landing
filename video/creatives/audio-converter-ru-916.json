@@ -1,0 +1,462 @@
+{
+  "title": "Audio Converter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-converter-ru",
+  "format": "9:16",
+  "hook": "Любое аудио, любой формат MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Опять не тот формат аудио?",
+      "dur": 4.6,
+      "scene": {
+        "kind": "format",
+        "file": "song.m4a",
+        "size": "7.8 MB",
+        "label": "Приложению нужен MP3"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Любое аудио, любой формат",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Конвертер аудио · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-converter.mp3",
+        "labels": [
+          "M4A · 1.4 МБ",
+          "MP3 · 1.4 МБ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-ru-run-916.mp4",
+      "from": 1.308,
+      "to": 3.352,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-ru-run-916.mp4",
+      "from": 3.352,
+      "to": 6.586,
+      "step": 2,
+      "text": "Выберите формат",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/audio-converter",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.299999999999997,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Приложению",
+          0.0,
+          0.62
+        ],
+        [
+          "нужен",
+          0.62,
+          0.96
+        ],
+        [
+          "MP3,",
+          0.96,
+          1.98
+        ],
+        [
+          "а",
+          2.14,
+          2.44
+        ],
+        [
+          "у",
+          2.44,
+          2.62
+        ],
+        [
+          "вас",
+          2.62,
+          2.84
+        ],
+        [
+          "M4A?",
+          2.84,
+          3.9
+        ],
+        [
+          "Любое",
+          4.44,
+          5.14
+        ],
+        [
+          "аудио,",
+          5.14,
+          5.76
+        ],
+        [
+          "любой",
+          5.76,
+          6.12
+        ],
+        [
+          "формат.",
+          6.12,
+          6.78
+        ],
+        [
+          "Бесплатно,",
+          6.98,
+          7.68
+        ],
+        [
+          "прямо",
+          7.68,
+          8.04
+        ],
+        [
+          "в",
+          8.04,
+          8.26
+        ],
+        [
+          "браузере.",
+          8.26,
+          8.68
+        ],
+        [
+          "Бросьте",
+          9.22,
+          9.92
+        ],
+        [
+          "песню",
+          9.92,
+          10.26
+        ],
+        [
+          "сюда,",
+          10.26,
+          10.44
+        ],
+        [
+          "она",
+          10.6,
+          10.9
+        ],
+        [
+          "не",
+          10.9,
+          11.06
+        ],
+        [
+          "покинет",
+          11.06,
+          11.54
+        ],
+        [
+          "ваш",
+          11.54,
+          11.68
+        ],
+        [
+          "компьютер.",
+          11.68,
+          12.32
+        ],
+        [
+          "Выберите",
+          12.76,
+          13.46
+        ],
+        [
+          "MP3,",
+          13.46,
+          14.08
+        ],
+        [
+          "WAV",
+          14.32,
+          15.02
+        ],
+        [
+          "или",
+          15.02,
+          15.3
+        ],
+        [
+          "OGG",
+          15.3,
+          15.76
+        ],
+        [
+          "и",
+          15.76,
+          16.18
+        ],
+        [
+          "битрейт.",
+          16.18,
+          16.68
+        ],
+        [
+          "Бесплатно",
+          17.42,
+          18.12
+        ],
+        [
+          "и",
+          18.12,
+          18.24
+        ],
+        [
+          "приватно.",
+          18.24,
+          18.86
+        ],
+        [
+          "Все",
+          18.9,
+          19.34
+        ],
+        [
+          "работает",
+          19.34,
+          19.74
+        ],
+        [
+          "на",
+          19.74,
+          19.98
+        ],
+        [
+          "вашем",
+          19.98,
+          20.28
+        ],
+        [
+          "компьютере.",
+          20.28,
+          20.8
+        ],
+        [
+          "Ничего",
+          20.86,
+          21.36
+        ],
+        [
+          "не",
+          21.36,
+          21.58
+        ],
+        [
+          "загружается.",
+          21.58,
+          22.08
+        ]
+      ],
+      "from": 9.299999999999999,
+      "to": 17.299999999999997
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-converter-ru-voice.wav",
+      "text": "Приложению нужен MP3, а у вас M4A? Любое аудио, любой формат. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. Выберите MP3, WAV или OGG и битрейт. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 4.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.949999999999996,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.849999999999998,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-converter-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-converter-ru-916.mp4",
+  "poster": "out/audio-converter-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6c1464ce16db0389d2f463a93ce110d4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

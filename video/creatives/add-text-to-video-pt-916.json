@@ -1,0 +1,480 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video-pt",
+  "format": "9:16",
+  "hook": "Legenda legível em tudo Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Ninguém assiste com som?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "muted",
+        "label": "Sem som"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Legenda legível em tudo",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Colocar texto no vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 5.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "Antes",
+          "Depois"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-pt-run-916.mp4",
+      "from": 1.33,
+      "to": 4.998,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-pt-run-916.mp4",
+      "from": 4.998,
+      "to": 10.201,
+      "step": 2,
+      "text": "Digite a legenda",
+      "dur": 4.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/add-text-to-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "A",
+          0.0,
+          0.22
+        ],
+        [
+          "maioria",
+          0.22,
+          0.46
+        ],
+        [
+          "assiste",
+          0.46,
+          1.28
+        ],
+        [
+          "com",
+          1.28,
+          1.36
+        ],
+        [
+          "o",
+          1.36,
+          1.46
+        ],
+        [
+          "som",
+          1.46,
+          1.68
+        ],
+        [
+          "desligado.",
+          1.68,
+          2.36
+        ],
+        [
+          "Legenda",
+          3.24,
+          3.8
+        ],
+        [
+          "legível",
+          3.8,
+          4.28
+        ],
+        [
+          "em",
+          4.28,
+          4.56
+        ],
+        [
+          "qualquer",
+          4.56,
+          4.84
+        ],
+        [
+          "lugar.",
+          4.84,
+          5.36
+        ],
+        [
+          "Grátis,",
+          5.86,
+          6.42
+        ],
+        [
+          "direto",
+          6.42,
+          7.18
+        ],
+        [
+          "no",
+          7.18,
+          7.28
+        ],
+        [
+          "navegador.",
+          7.28,
+          7.78
+        ],
+        [
+          "Solte",
+          8.42,
+          8.98
+        ],
+        [
+          "o",
+          8.98,
+          9.0
+        ],
+        [
+          "vídeo",
+          9.0,
+          9.2
+        ],
+        [
+          "aqui.",
+          9.2,
+          9.38
+        ],
+        [
+          "Ele",
+          9.56,
+          10.04
+        ],
+        [
+          "nunca",
+          10.04,
+          10.5
+        ],
+        [
+          "sai",
+          10.5,
+          10.86
+        ],
+        [
+          "do",
+          10.86,
+          11.04
+        ],
+        [
+          "seu",
+          11.04,
+          11.14
+        ],
+        [
+          "computador.",
+          11.14,
+          11.66
+        ],
+        [
+          "Digite,",
+          12.48,
+          13.04
+        ],
+        [
+          "escolha",
+          13.2,
+          13.76
+        ],
+        [
+          "topo",
+          13.76,
+          14.28
+        ],
+        [
+          "ou",
+          14.28,
+          14.42
+        ],
+        [
+          "rodapé",
+          14.42,
+          14.96
+        ],
+        [
+          "e",
+          14.96,
+          15.08
+        ],
+        [
+          "fica",
+          15.08,
+          15.42
+        ],
+        [
+          "legível.",
+          15.42,
+          15.84
+        ],
+        [
+          "Grátis",
+          16.88,
+          17.44
+        ],
+        [
+          "e",
+          17.44,
+          17.5
+        ],
+        [
+          "privado.",
+          17.5,
+          18.08
+        ],
+        [
+          "Roda",
+          18.12,
+          18.66
+        ],
+        [
+          "no",
+          18.66,
+          18.7
+        ],
+        [
+          "seu",
+          18.7,
+          18.86
+        ],
+        [
+          "computador",
+          18.86,
+          19.38
+        ],
+        [
+          "e",
+          19.38,
+          19.62
+        ],
+        [
+          "nada",
+          19.62,
+          20.04
+        ],
+        [
+          "é",
+          20.04,
+          20.18
+        ],
+        [
+          "enviado.",
+          20.18,
+          20.62
+        ]
+      ],
+      "from": 8.4,
+      "to": 16.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-pt-voice.wav",
+      "text": "A maioria assiste com o som desligado. Legenda legível em qualquer lugar. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Digite, escolha topo ou rodapé, e fica legível. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-pt-916.mp4",
+  "poster": "out/add-text-to-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "be8c21d495503a95408cd4fb596c0fee"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

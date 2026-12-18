@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/split-screen-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Dois vídeos, um quadro?",
+  "line": "Dois vídeos que deveriam tocar lado a lado?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "2 vídeos, 2 posts"
+  }
+ },
+ "hook": {
+  "text": "Lado a lado, em sincronia",
+  "value": "2",
+  "unit": "vídeos",
+  "line": "Lado a lado, em sincronia. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip3.mp4",
+   "after": "assets/fixtures/out/split-screen-video.mp4",
+   "labels": [
+    "2 clipes",
+    "Um quadro · 0:04.6"
+   ]
+  },
+  "tag": "Tela dividida · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte seus clipes aqui. Eles nunca saem do seu computador.",
+   "text": "Solte seus clipes",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Lado a lado ou um em cima do outro.",
+   "text": "Escolha o layout",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Split Screen Video: free, online, in your browser",
+  "description": "Put two videos side by side or one above the other, playing together.",
+  "tags": [
+   "split screen video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

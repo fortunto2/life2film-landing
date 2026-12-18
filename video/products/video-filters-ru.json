@@ -1,0 +1,105 @@
+{
+ "name": "Video Filters",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/ru/tools/video-filters/",
+ "draft": true,
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/ru/tools/video-filters/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/alina-dark.mp4"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "click": "[data-preset=vintage]"
+      },
+      {
+       "wait": 450
+      },
+      {
+       "click": "[data-preset=bw]"
+      },
+      {
+       "wait": 450
+      },
+      {
+       "click": "[data-preset=warm]"
+      },
+      {
+       "wait": 450
+      },
+      {
+       "click": "[data-preset=brighten]"
+      },
+      {
+       "wait": 400
+      },
+      {
+       "slide": "#brightness",
+       "value": 1.7
+      },
+      {
+       "slide": "#contrast",
+       "value": 1.2
+      },
+      {
+       "slide": "#saturation",
+       "value": 1.35
+      },
+      {
+       "wait": 700
+      },
+      {
+       "wait": 600,
+       "mark": "run"
+      },
+      {
+       "download": "#run",
+       "save": "assets/fixtures/out/video-filters-ru.bin",
+       "timeout": 90000,
+       "optional": true
+      },
+      {
+       "settle": 90000,
+       "mark": "saved"
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,485 @@
+{
+  "title": "Loop Video: free, online, in your browser — tool demo 9:16",
+  "product": "loop-video-es",
+  "format": "9:16",
+  "hook": "En bucle, con sonido ×4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Clip muy corto?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "plain",
+        "label": "Muy corto"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "En bucle, con sonido",
+      "value": "×4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video en bucle · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/loop-video.mp4",
+        "labels": [
+          "0:03.8",
+          "0:11.4 · ×3"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-es-run-916.mp4",
+      "from": 1.315,
+      "to": 3.377,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-es-run-916.mp4",
+      "from": 3.377,
+      "to": 9.314,
+      "step": 2,
+      "text": "Elige las vueltas",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/loop-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "×4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.899999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.22
+        ],
+        [
+          "clip",
+          0.22,
+          0.48
+        ],
+        [
+          "es",
+          0.48,
+          0.7
+        ],
+        [
+          "muy",
+          0.7,
+          0.94
+        ],
+        [
+          "corto",
+          0.94,
+          1.4
+        ],
+        [
+          "para",
+          1.4,
+          1.5
+        ],
+        [
+          "el",
+          1.5,
+          1.64
+        ],
+        [
+          "post?",
+          1.64,
+          1.86
+        ],
+        [
+          "En",
+          2.42,
+          2.94
+        ],
+        [
+          "Bucle,",
+          2.94,
+          3.3
+        ],
+        [
+          "con",
+          3.44,
+          3.74
+        ],
+        [
+          "sonido,",
+          3.74,
+          4.26
+        ],
+        [
+          "gratis,",
+          4.34,
+          5.24
+        ],
+        [
+          "en",
+          5.24,
+          5.44
+        ],
+        [
+          "tu",
+          5.44,
+          5.58
+        ],
+        [
+          "navegador.",
+          5.58,
+          6.12
+        ],
+        [
+          "Suelta",
+          6.82,
+          7.34
+        ],
+        [
+          "un",
+          7.34,
+          7.46
+        ],
+        [
+          "video.",
+          7.46,
+          7.68
+        ],
+        [
+          "Nunca",
+          8.14,
+          8.66
+        ],
+        [
+          "sale",
+          8.66,
+          8.86
+        ],
+        [
+          "de",
+          8.86,
+          9.02
+        ],
+        [
+          "tu",
+          9.02,
+          9.1
+        ],
+        [
+          "equipo.",
+          9.1,
+          9.36
+        ],
+        [
+          "De",
+          9.92,
+          10.44
+        ],
+        [
+          "dos",
+          10.44,
+          10.78
+        ],
+        [
+          "a",
+          10.78,
+          11.04
+        ],
+        [
+          "diez",
+          11.04,
+          11.3
+        ],
+        [
+          "veces,",
+          11.3,
+          11.76
+        ],
+        [
+          "en",
+          11.96,
+          12.16
+        ],
+        [
+          "un",
+          12.16,
+          12.32
+        ],
+        [
+          "solo",
+          12.32,
+          12.62
+        ],
+        [
+          "archivo.",
+          12.62,
+          13.14
+        ],
+        [
+          "Gratis",
+          14.14,
+          14.66
+        ],
+        [
+          "y",
+          14.66,
+          14.74
+        ],
+        [
+          "privado.",
+          14.74,
+          15.28
+        ],
+        [
+          "Se",
+          15.32,
+          15.7
+        ],
+        [
+          "ejecuta",
+          15.7,
+          16.24
+        ],
+        [
+          "en",
+          16.24,
+          16.26
+        ],
+        [
+          "tu",
+          16.26,
+          16.36
+        ],
+        [
+          "equipo",
+          16.36,
+          16.68
+        ],
+        [
+          "y",
+          16.68,
+          16.96
+        ],
+        [
+          "no",
+          16.96,
+          17.18
+        ],
+        [
+          "se",
+          17.18,
+          17.34
+        ],
+        [
+          "sube",
+          17.34,
+          17.64
+        ],
+        [
+          "nada.",
+          17.64,
+          17.76
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 13.899999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/loop-video-es-voice.wav",
+      "text": "¿Tu clip es muy corto para el post? En bucle, con sonido. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. De dos a diez veces, en un solo archivo. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.45,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "loop-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/loop-video-es-916.mp4",
+  "poster": "out/loop-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ce61b7066ce2c63b2983c32087b2c5a4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

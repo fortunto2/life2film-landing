@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/remove-audio-from-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Ruido de fondo vergonzoso?",
+  "line": "¿Algo de fondo que no quieres que se oiga?",
+  "icon": "clock",
+  "scene": {
+   "kind": "noise",
+   "label": "No quieres que se oiga"
+  }
+ },
+ "hook": {
+  "text": "Sin sonido, imagen intacta",
+  "value": "MUTE",
+  "unit": "",
+  "line": "Sin sonido, imagen intacta. Gratis, en tu navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/silence.wav",
+   "labels": [
+    "Con sonido",
+    "Sin sonido"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/silence.wav",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Quitar audio del video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "La imagen se copia tal cual.",
+   "text": "Quita el sonido",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Audio: free, online, in your browser",
+  "description": "Mute a video by dropping its sound track. The picture is copied as it is, so nothing is lost.",
+  "tags": [
+   "remove audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}
