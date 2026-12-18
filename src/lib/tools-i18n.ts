@@ -170,6 +170,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "No se pudo enviar. Inténtalo de nuevo en un minuto.",
     appAfterBeat: 'Guardado. Life2Film monta solo los vídeos de tu iPhone al ritmo de una canción como esta: tú eliges la canción, él elige los momentos.',
     appAfterPhotos: 'Guardado. Life2Film hace esto solo con las fotos y los vídeos de tu iPhone juntos: tú eliges la canción, él elige los momentos y corta al ritmo.',
+    appAfterBy: {
+      'holiday-video-maker': 'Guardado. Life2Film en el iPhone monta solo todo tu año en una película: del 1 al 24 de diciembre una fila de Feliz Navidad espera bajo la película del año, lista en un toque.',
+    },
   },
   pt: {
     appTop: 'Ferramentas grátis do Life2Film, o app de iPhone que transforma seu dia em um filme sozinho.',
@@ -207,6 +210,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "Não foi possível enviar. Tente de novo em um minuto.",
     appAfterBeat: 'Salvo. O Life2Film monta sozinho os vídeos do seu iPhone no ritmo de uma música como esta: você escolhe a música, ele escolhe os momentos.',
     appAfterPhotos: 'Salvo. O Life2Film faz isso sozinho com as fotos e os vídeos do seu iPhone juntos: você escolhe a música, ele escolhe os momentos e corta no ritmo.',
+    appAfterBy: {
+      'holiday-video-maker': 'Salvo. O Life2Film no iPhone monta sozinho o seu ano inteiro num filme: de 1 a 24 de dezembro uma linha de Feliz Natal espera sob o filme do ano, pronta num toque.',
+    },
   },
   id: {
     appTop: 'Alat gratis dari Life2Film, aplikasi iPhone yang mengubah harimu menjadi film dengan sendirinya.',
@@ -370,6 +376,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "Gönderilemedi. Bir dakika sonra tekrar deneyin.",
     appAfterBeat: 'Kaydedildi. Life2Film iPhone videolarınızı böyle bir şarkının ritmine göre kendisi keser: şarkıyı siz seçersiniz, anları o seçer.',
     appAfterPhotos: 'Kaydedildi. Life2Film bunu iPhone’unuzdaki fotoğraf ve videolardan birlikte kendisi yapar: şarkıyı siz seçersiniz, anları o seçer ve ritme göre keser.',
+    appAfterBy: {
+      'holiday-video-maker': 'Kaydedildi. iPhone’daki Life2Film bütün yılınızı kendiliğinden tek bir filme dönüştürür: aralıkta yıl filminin altında bir «Mutlu Yıllar» satırı tek dokunuşla hazır bekler.',
+    },
   },
 };
 

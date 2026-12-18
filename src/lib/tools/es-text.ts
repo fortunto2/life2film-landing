@@ -571,4 +571,30 @@ export const esText: ToolTranslations = {
       { q: '¿Puedo hacerlo más largo o en 4K?', a: 'En el navegador, hasta un minuto en 720p. La app Life2Film para iPhone y Mac hace películas completas en 4K, con títulos y fotos.' },
     ],
   },
+  'holiday-video-maker': {
+    searchPhrase: 'Hacer un video de Navidad con fotos y música gratis online',
+    title: 'Video de Navidad con fotos y música gratis online | sin subir nada',
+    description:
+      'Crea un video de Navidad gratis y online: añade fotos y clips, elige un villancico o tu propia canción, escribe tu felicitación y descarga un MP4 cortado al ritmo de la música. Funciona en tu navegador; no se sube nada y no hay marca de agua.',
+    heading: 'Video de Navidad',
+    accent: 'con fotos y música',
+    lede: 'Fotos y clips de entrada, una felicitación al ritmo de la música de salida. Tus archivos no salen de tu dispositivo.',
+    blurb: 'Fotos y clips en un video de felicitación cortado al ritmo de un villancico, con tu título en la primera toma.',
+    featureList: [
+      'Fotos y clips juntos, en el orden que elijas',
+      'Cada corte cae en un beat de la canción',
+      'Cuatro villancicos grabados por nosotros, libres para publicar en cualquier sitio, o tu propia canción',
+      'Tu título en la primera toma y una línea en la última, con vista previa mientras escribes',
+      '9:16 para Stories y WhatsApp, 16:9 para la tele, o 1:1',
+      'Sin subir nada, sin marca de agua, sin registro',
+    ],
+    faq: [
+      { q: '¿Puedo publicar el video con vuestra música en Instagram, TikTok o YouTube?', a: 'Sí. Jingle Bells, We Wish You a Merry Christmas, Deck the Halls y Noche de paz son melodías de dominio público; los arreglos y las grabaciones son nuestros, hechos con nuestros propios sintetizadores, y los publicamos bajo CC0. No hace falta citar a nadie y ninguna plataforma los reclamará. Una canción de tu biblioteca es otra cosa: una red social puede silenciarla.' },
+      { q: '¿Cuánto dura el video?', a: 'Unos 2,2 segundos por foto o clip; la primera toma dura el doble bajo el título y la última un poco más bajo la línea final: 10 fotos dan un video de unos 26 segundos. Hasta 30 tomas; la canción marca el límite, así que en una canción corta entran las primeras que caben.' },
+      { q: '¿Dónde van los cortes?', a: 'En los beats. La página encuentra los beats de la canción con el mismo motor que la app Life2Film y lleva cada corte al beat más cercano. Tu propia canción empieza en su primer drop, para que el video no se gaste en la intro.' },
+      { q: '¿Qué dice el video?', a: 'Feliz Navidad hasta el 26 de diciembre y Feliz Año Nuevo con el año que llega después. Las dos líneas se pueden reescribir, en cualquier idioma.' },
+      { q: '¿Qué parte de un clip se usa?', a: 'La del medio, donde un video del móvil suele estar estable. Un clip más corto que su toma se repite. Los clips suenan sin su audio, bajo la canción.' },
+      { q: '¿Se sube algo?', a: 'No. Tu navegador decodifica las fotos y los clips, dibuja cada fotograma y codifica el MP4. Solo se descarga nuestro archivo de música, una vez, cuando haces el video con él.' },
+    ],
+  },
 };
