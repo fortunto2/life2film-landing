@@ -16,7 +16,7 @@ describe('track', () => {
   test('a failure with no context of its own carries the last opened source', () => {
     noteSource('hvc1.2.4.L153.B0 3840x2160 9s a=aac');
     toolFailed('run', new DOMException('Decoder failure', 'EncodingError'));
-    expect(calls.at(-1)?.[1]?.cfg).toBe('src=hvc1.2.4.L153.B0 3840x2160 9s a=aac');
+    expect(calls.at(-1)?.[1]?.cfg).toBe('src=hvc1.2.4.L153.B0 3840x2160 9s a=aac | EncodingError: Decoder failure');
     const own = Object.assign(new Error('x'), { context: 'enc/hw | x' });
     toolFailed('run', own);
     expect(calls.at(-1)?.[1]?.cfg).toBe('enc/hw | x');
@@ -28,11 +28,11 @@ describe('track', () => {
     noteInput(input as never);
     await new Promise((r) => setTimeout(r, 0));
     toolFailed('run', new DOMException('Decoder failure', 'EncodingError'));
-    expect(calls.at(-1)?.[1]?.cfg).toBe('src=avc1.640028 1080x1920 12s a=aac');
+    expect(calls.at(-1)?.[1]?.cfg).toBe('src=avc1.640028 1080x1920 12s a=aac | EncodingError: Decoder failure');
     const broken = { getPrimaryVideoTrack: async () => { throw new Error('unreadable'); } };
     noteInput(broken as never);
     await new Promise((r) => setTimeout(r, 0));
-    expect(calls.at(-1)?.[1]?.cfg).toBe('src=avc1.640028 1080x1920 12s a=aac');
+    expect(calls.at(-1)?.[1]?.cfg).toBe('src=avc1.640028 1080x1920 12s a=aac | EncodingError: Decoder failure');
   });
 
   test('hands the event to the snippet', () => {
