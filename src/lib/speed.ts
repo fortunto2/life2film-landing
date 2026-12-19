@@ -3,6 +3,7 @@
  * nothing is invented or blended; slow motion shows each frame longer. Sound is either dropped or
  * resampled with the picture (pitch moves with speed, like a tape), through OfflineAudioContext.
  */
+import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -29,7 +30,7 @@ export async function changeSpeed(
   noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
-  if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
+  if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
   const audio = keepSound ? await input.getPrimaryAudioTrack() : null;
   const duration = await input.computeDuration();
   const out = duration / speed;

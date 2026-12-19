@@ -2,6 +2,7 @@
  * Put a logo (PNG with transparency, JPG, SVG) on every frame of a video, in a corner or the centre,
  * at a size relative to the frame and an opacity. Sound is copied. Decoded and encoded in the browser.
  */
+import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -38,7 +39,7 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
   noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
-  if (!(await track.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
+  if (!(await track.canDecode())) throw new Error(cannotDecodeVideoMessage());
   const scale = Math.min(1, 1920 / Math.max(track.displayWidth, track.displayHeight));
   const width = even(track.displayWidth * scale);
   const height = even(track.displayHeight * scale);

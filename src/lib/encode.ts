@@ -1,3 +1,4 @@
+import { isStaleChunkError } from './stale-chunk';
 import type { VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
@@ -158,7 +159,7 @@ export function loadMediabunny() {
     libraryPromise = null;
     // A deploy renames every chunk, so a page opened before it asks for a file that is gone.
     // Seen 4 times to 19 Nov 2026 as «Failed to fetch dynamically imported module»; retrying cannot help.
-    if (error instanceof TypeError && /dynamically imported module/i.test(error.message)) {
+    if (isStaleChunkError(error)) {
       throw new Error(STALE_PAGE_MESSAGE, { cause: error });
     }
     throw error;

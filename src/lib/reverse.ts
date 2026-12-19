@@ -5,6 +5,7 @@
  * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
  * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
+import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -44,7 +45,7 @@ export async function reverseVideo(
   noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
-  if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
+  if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
   const duration = await input.computeDuration();
   if (duration > REVERSE_LIMIT + 0.5) throw new Error(`Reversing works on clips up to ${REVERSE_LIMIT / 60} minutes; trim this one first.`);
 

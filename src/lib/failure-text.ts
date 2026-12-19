@@ -1,4 +1,5 @@
-import { FILE_LOST_MESSAGE, isFileLost } from './encode';
+import { FILE_LOST_MESSAGE, isFileLost, STALE_PAGE_MESSAGE } from './encode';
+import { isStaleChunkError } from './stale-chunk';
 
 /**
  * The sentence a person reads for a failure the browser words as a bare exception, or null when the
@@ -58,8 +59,24 @@ export function decodeElsewhereHint(userAgent: string): string {
     : 'Chrome or Edge usually can.';
 }
 
+/** The sentence for a video this browser has no decoder for, with what the person can still change. */
+export function cannotDecodeVideoMessage(): string {
+  return `This browser cannot decode that video. ${decodeElsewhereHint(typeof navigator === 'undefined' ? '' : navigator.userAgent)}`;
+}
+
+/**
+ * The decoder accepted the file and then stopped on a frame. Reached people raw as «EncodingError:
+ * Decoder failure»: boomerang-video and blur-background-video, Safari 26-27 on iOS, 1440x1080 and
+ * 2160x3840 clips, 6 events in the 14 days to 19 Dec 2026. Every iOS browser is Safari inside, so
+ * the way out is the file, not another browser.
+ */
+export const DECODER_STOPPED_MESSAGE =
+  "This browser's video decoder stopped partway through that file. Reload the page and try once more; if it stops again, convert the file to MP4 (H.264, 1080p or smaller) and choose it again.";
+
 export function explainFailure(error: unknown): string | null {
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
+  if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
+  if (error instanceof Error && error.name === 'EncodingError' && /decod/i.test(error.message)) return DECODER_STOPPED_MESSAGE;
   const quota = explainQuota(error);
   if (quota) return quota;
   if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;

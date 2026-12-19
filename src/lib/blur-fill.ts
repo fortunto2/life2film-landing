@@ -3,6 +3,7 @@
  * the empty bands are filled with a blurred, darkened, enlarged copy of the same frame, the way phones
  * show a horizontal clip in a vertical feed. Sound is copied. In the browser.
  */
+import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { fitFactor, frameScale, scaled } from './frame-size';
@@ -38,7 +39,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
   noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
-  if (!(await track.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
+  if (!(await track.canDecode())) throw new Error(cannotDecodeVideoMessage());
   const sw = track.displayWidth;
   const sh = track.displayHeight;
   const [w, h] = shapeFor(shape, sw, sh);

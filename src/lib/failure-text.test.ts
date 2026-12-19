@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { decodeElsewhereHint, ENCODERS_BUSY_MESSAGE, explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
-import { FILE_LOST_MESSAGE } from './encode';
+import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODERS_BUSY_MESSAGE, explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
+import { FILE_LOST_MESSAGE, STALE_PAGE_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
 const err = (name: string, message: string) => Object.assign(new Error(message), { name });
@@ -23,7 +23,12 @@ describe('explainFailure', () => {
   });
   test('errors that already speak are left alone', () => {
     expect(explainFailure(new Error('The timeline is empty.'))).toBeNull();
-    expect(explainFailure(err('EncodingError', 'Decoder failure'))).toBeNull();
+  });
+  test('a decoder that stopped mid-file and a chunk gone after a deploy get a sentence', () => {
+    expect(explainFailure(err('EncodingError', 'Decoder failure'))).toBe(DECODER_STOPPED_MESSAGE);
+    expect(explainFailure(new TypeError('Importing a module script failed.'))).toBe(STALE_PAGE_MESSAGE);
+    expect(explainFailure(new TypeError('error loading dynamically imported module: x'))).toBe(STALE_PAGE_MESSAGE);
+    expect(explainFailure(new TypeError('Load failed'))).toBeNull();
   });
 });
 

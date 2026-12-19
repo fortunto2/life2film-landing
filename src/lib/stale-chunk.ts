@@ -4,6 +4,15 @@
  * Vite fires `vite:preloadError` for that import; one reload fetches the new page and its chunks.
  * At most once per path per window, so a chunk that is really missing cannot loop the page.
  */
+/**
+ * The three wordings of a chunk that is gone: Chrome «Failed to fetch dynamically imported module»,
+ * Firefox «error loading dynamically imported module», Safari «Importing a module script failed.»
+ * Safari's reached people raw on /ru/tools/boomerang-video/ (Safari 27 / iOS, 15 Dec 2026).
+ */
+export function isStaleChunkError(error: unknown): boolean {
+  return error instanceof TypeError && /dynamically imported module|importing a module script failed/i.test(error.message);
+}
+
 export const STALE_CHUNK_KEY = 'sd-stale-chunk-reload';
 export const STALE_CHUNK_WINDOW_MS = 60_000;
 

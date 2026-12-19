@@ -2,6 +2,7 @@
  * Brightness, contrast, saturation, warmth and black-and-white for a whole video, as one canvas
  * filter applied to every frame. Sound is copied. In the browser.
  */
+import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -39,7 +40,7 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
-  if (!(await track.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
+  if (!(await track.canDecode())) throw new Error(cannotDecodeVideoMessage());
   const scale = Math.min(1, 1920 / Math.max(track.displayWidth, track.displayHeight));
   const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
   const w = even(track.displayWidth * scale);

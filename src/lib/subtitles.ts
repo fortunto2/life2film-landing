@@ -3,6 +3,7 @@
  * that moment is drawn on top (white, black outline, wrapped to 90% of the width), and the result
  * is encoded once. The sound is copied as it is.
  */
+import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -93,7 +94,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
-  if (!(await video.canDecode())) throw new Error('This browser cannot decode that video. Chrome or Edge usually can.');
+  if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
 
   const scale = Math.min(1, 1920 / Math.max(video.displayWidth, video.displayHeight));
   const width = even(video.displayWidth * scale);
