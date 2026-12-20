@@ -33,6 +33,16 @@ function loadSegmenter(): Promise<ImageSegmenter> {
 }
 
 /**
+ * MediaPipe VIDEO mode wants timestamps that only grow over the segmenter's whole life, and the
+ * segmenter is kept for the page: a second file (or a retry) started again at 1 ms and failed with
+ * «Packet timestamp mismatch». So every frame's stamp is the clip time plus where the last run ended.
+ */
+let lastStamp = 0;
+export function frameStamp(last: number, base: number, t: number): number {
+  return Math.max(last + 1, base + Math.round(t * 1000) + 1);
+}
+
+/**
  * Person confidence (0..1) into mask alpha, in place in `out` (RGBA, alpha channel only).
  * `prev` holds the last frame's smoothed confidence and is updated: `keep` of it is kept, so a
  * flickering edge settles instead of shimmering. Below `lo` is background, above `hi` is person,
@@ -77,11 +87,13 @@ export async function replaceBackground(file: File, backdrop: Backdrop, onProgre
   const times: number[] = [];
   for (let t = 0; t < duration - 1e-6; t += 1 / FPS) times.push(t);
   let k = 0;
+  const base = lastStamp;
   for await (const wrapped of new CanvasSink(src.video, { width: W, height: H, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(times)) {
     const frame = wrapped?.canvas as OffscreenCanvas | undefined;
     if (frame) {
       sctx.drawImage(frame, 0, 0, MASK, mh);
-      const result = seg.segmentForVideo(sctx.getImageData(0, 0, MASK, mh), Math.round(times[k] * 1000) + 1);
+      lastStamp = frameStamp(lastStamp, base, times[k]);
+      const result = seg.segmentForVideo(sctx.getImageData(0, 0, MASK, mh), lastStamp);
       const conf = result.confidenceMasks?.[0]?.getAsFloat32Array();
       if (conf) maskAlpha(conf, prev, maskImg.data, k === 0 ? 0 : 0.4);
       result.close();

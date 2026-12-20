@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { maskAlpha, outputSize } from './video-background';
+import { frameStamp, maskAlpha, outputSize } from './video-background';
 
 describe('maskAlpha', () => {
   it('hard below lo and above hi, soft between', () => {
@@ -21,5 +21,20 @@ describe('outputSize', () => {
     expect(outputSize(1920, 1080)).toEqual([1280, 720]);
     expect(outputSize(1080, 1920)).toEqual([720, 1280]);
     expect(outputSize(641, 361)).toEqual([642, 362]);
+  });
+});
+
+describe('frameStamp', () => {
+  it('keeps growing when a second file starts again at 0 s', () => {
+    let last = 0;
+    const first = [0, 1 / 30, 2 / 30].map((t) => (last = frameStamp(last, 0, t)));
+    expect(first).toEqual([1, 34, 68]);
+    const base = last;
+    const second = [0, 1 / 30].map((t) => (last = frameStamp(last, base, t)));
+    expect(second[0]).toBeGreaterThan(first[2]);
+    expect(second[1]).toBeGreaterThan(second[0]);
+  });
+  it('never repeats a stamp when two frames round to the same millisecond', () => {
+    expect(frameStamp(5, 0, 0.004)).toBe(6);
   });
 });
