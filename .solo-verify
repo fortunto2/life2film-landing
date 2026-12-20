@@ -1,2 +1,3 @@
-# The Stop gate (solo-verify) runs this every turn: the kit design gate over src/ (0.1 s).
-node scripts/design-gate.mjs
+# The Stop gate (solo-verify) runs this every turn: the kit design gate over src/ (0.1 s), then the structure sensor.
+# One argv, no shell of its own: hence `sh -c`.
+sh -c 'node scripts/design-gate.mjs && python3 scripts/entropy.py --check'

@@ -35,5 +35,8 @@ if [ -n "$oversized" ]; then
     fail=1
 fi
 
+# the structure sensor: a named place for every file (scripts/entropy.toml)
+out=$(python3 "$(git rev-parse --show-toplevel)/scripts/entropy.py" --check) || { echo "$out" | grep -v "^  ok"; fail=1; }
+
 [ "$fail" -eq 0 ] || { echo "harness guards failed"; exit 1; }
 exit 0
