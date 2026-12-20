@@ -1,0 +1,96 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/auto-subtitles/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Altyazıyı elle mi yazıyorsun?",
+  "line": "Hâlâ altyazıyı elle mi yazıyorsun?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Her kelimeyi yazmak"
+  }
+ },
+ "hook": {
+  "text": "Konuşmadan altyazı",
+  "value": "SRT",
+  "unit": "",
+  "line": "Konuşmadan altyazı. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "captions",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "text": [
+    "Hi, this is a quick video about our trip to Chicago.",
+    "We walked all day and the city was beautiful.",
+    "Tomorrow we take the train to San Francisco."
+   ],
+   "labels": [
+    "",
+    "Altyazı"
+   ]
+  },
+  "tag": "Otomatik altyazı · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Whisper her kelimeyi yazar, tam tarayıcında.",
+   "text": "Dinliyor",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Auto Subtitles: free, online, in your browser",
+  "description": "Speech to SRT or VTT in your browser with Whisper, then burn them in with one more click.",
+  "tags": [
+   "auto subtitles",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

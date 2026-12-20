@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-remove-video-background-run-169.mp4",
+  "rights": "own",
+  "product": "remove-video-background",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/remove-video-background/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.913,
+      "run": 3.73,
+      "saved": 9.098,
+      "end": 10.7
+    },
+    "downloads": {
+      "assets/fixtures/out/remove-video-background.bin": 9.098
+    }
+  },
+  "kind": "asset",
+  "id": "capture-remove-video-background-run-169"
+}

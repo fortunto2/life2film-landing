@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/rotate-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Merekam miring?",
+  "line": "Merekamnya miring?",
+  "icon": "clock",
+  "scene": {
+   "kind": "sideways",
+   "label": "Miring"
+  }
+ },
+ "hook": {
+  "text": "Tegak, tanpa encode ulang",
+  "value": "90°",
+  "unit": "",
+  "line": "Tegak, tanpa encode ulang. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/sideways.mp4",
+   "after": "assets/fixtures/out/rotate-video.mp4",
+   "labels": [
+    "Miring",
+    "Tegak"
+   ]
+  },
+  "tag": "Putar Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Putar atau cerminkan, tanpa encode ulang.",
+   "text": "Putar",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Rotate Video: free, online, in your browser",
+  "description": "Turn a sideways video upright or mirror it, without re-encoding.",
+  "tags": [
+   "rotate video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

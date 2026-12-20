@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-tiktok-captions-es-run-916.mp4",
+  "rights": "own",
+  "product": "tiktok-captions-es",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/es/tools/tiktok-captions/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.324,
+      "run": 3.371,
+      "saved": 42.01,
+      "end": 43.613
+    },
+    "downloads": {
+      "assets/fixtures/out/tiktok-captions-es.bin": 41.406
+    }
+  },
+  "kind": "asset",
+  "id": "capture-tiktok-captions-es-run-916"
+}

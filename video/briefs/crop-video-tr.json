@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/crop-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Yatay video Reels'e mi?",
+  "line": "Yatay videon Reels'te küçücük mü görünüyor?",
+  "icon": "clock",
+  "scene": {
+   "kind": "letterbox",
+   "label": "Akışta minicik"
+  }
+ },
+ "hook": {
+  "text": "Akış için kırpıldı",
+  "value": "9:16",
+  "unit": "",
+  "line": "Akış için kırpıldı. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/crop-video.mp4",
+   "labels": [
+    "Geniş",
+    "Kırpılmış"
+   ],
+   "row": true
+  },
+  "tag": "Kırp video · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Kareyi önemli olan yere sürükle.",
+   "text": "Kareyi seç",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Crop Video: free, online, in your browser",
+  "description": "Crop a landscape video to 9:16 for Reels, TikTok and Shorts, or to a square.",
+  "tags": [
+   "crop video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/audio-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Otra vez el formato incorrecto?",
+  "line": "¿La app pide MP3 y tú tienes M4A?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "song.m4a",
+   "size": "7.8 MB",
+   "label": "La app pide MP3"
+  }
+ },
+ "hook": {
+  "text": "Todo audio, todo formato",
+  "value": "MP3",
+  "unit": "",
+  "line": "Todo audio, todo formato. Gratis, en tu navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-converter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "tag": "Convertidor de audio · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un audio. Nunca sale de tu equipo.",
+   "text": "Suelta un audio",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Elige MP3, WAV u OGG y la tasa de bits.",
+   "text": "Elige el formato",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Converter: free, online, in your browser",
+  "description": "M4A, WAV, FLAC, OGG and more to MP3, WAV or OGG, with the bitrate you choose.",
+  "tags": [
+   "audio converter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

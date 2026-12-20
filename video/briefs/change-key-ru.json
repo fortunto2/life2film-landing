@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/change-key/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Песня слишком высокая?",
+  "line": "Песня слишком высокая, чтобы подпевать?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Слишком высоко"
+  }
+ },
+ "hook": {
+  "text": "Тот же темп, новая тональность",
+  "value": "−2",
+  "unit": "",
+  "line": "Тот же темп, новая тональность. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "labels": [
+    "M4A · 1.4 МБ",
+    "MP3 · 1.4 МБ"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Изменить тональность песни · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте песню сюда. Она не покинет ваш компьютер.",
+   "text": "Добавьте песню",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Выше или ниже, темп остаётся.",
+   "text": "Сдвиньте тональность",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Change Key of a Song: free, online, in your browser",
+  "description": "Move a song up or down by semitones without changing its tempo.",
+  "tags": [
+   "change key of a song",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

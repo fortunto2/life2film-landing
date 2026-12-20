@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/audio-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "صيغة صوت خاطئة مجددًا؟",
+  "line": "التطبيق يريد MP3 وعندك M4A؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "song.m4a",
+   "size": "7.8 MB",
+   "label": "التطبيق يريد MP3"
+  }
+ },
+ "hook": {
+  "text": "أي صوت، بأي صيغة",
+  "value": "MP3",
+  "unit": "",
+  "line": "أي صوت، بأي صيغة. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-converter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "tag": "محول الصوت · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "اختر MP3 أو WAV أو OGG، ومعدل البت.",
+   "text": "اختر الصيغة",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Converter: free, online, in your browser",
+  "description": "M4A, WAV, FLAC, OGG and more to MP3, WAV or OGG, with the bitrate you choose.",
+  "tags": [
+   "audio converter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

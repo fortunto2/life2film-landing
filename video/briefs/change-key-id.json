@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/change-key/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Lagu terlalu tinggi?",
+  "line": "Lagunya terlalu tinggi untuk dinyanyikan?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Terlalu tinggi"
+  }
+ },
+ "hook": {
+  "text": "Tempo sama, nada baru",
+  "value": "−2",
+  "unit": "",
+  "line": "Tempo sama, nada baru. Gratis, langsung di browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Ubah Nada Dasar Lagu · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan lagu",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Naik atau turun, tempo tetap.",
+   "text": "Geser nadanya",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Change Key of a Song: free, online, in your browser",
+  "description": "Move a song up or down by semitones without changing its tempo.",
+  "tags": [
+   "change key of a song",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

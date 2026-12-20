@@ -1,0 +1,481 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video-pt",
+  "format": "9:16",
+  "hook": "Fotos viram um filme 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Fotos que ninguém vê?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "many",
+        "label": "Fotos que ninguém abre"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Fotos viram um filme",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Vídeo com fotos · grátis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 fotos",
+          "Um filme · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-pt-run-916.mp4",
+      "from": 1.308,
+      "to": 3.384,
+      "step": 1,
+      "text": "Solte suas fotos",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-pt-run-916.mp4",
+      "from": 3.384,
+      "to": 9.801,
+      "step": 2,
+      "text": "Ponha uma música",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/photos-to-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Uma",
+          0.0,
+          0.28
+        ],
+        [
+          "pasta",
+          0.28,
+          0.6
+        ],
+        [
+          "de",
+          0.6,
+          0.86
+        ],
+        [
+          "fotos",
+          0.86,
+          1.18
+        ],
+        [
+          "que",
+          1.18,
+          1.36
+        ],
+        [
+          "ninguém",
+          1.36,
+          1.52
+        ],
+        [
+          "abre?",
+          1.52,
+          1.9
+        ],
+        [
+          "Fotos",
+          2.72,
+          3.26
+        ],
+        [
+          "viram",
+          3.26,
+          3.6
+        ],
+        [
+          "um",
+          3.6,
+          3.68
+        ],
+        [
+          "filme.",
+          3.68,
+          3.94
+        ],
+        [
+          "Grátis,",
+          4.52,
+          5.06
+        ],
+        [
+          "direto",
+          5.06,
+          5.74
+        ],
+        [
+          "no",
+          5.74,
+          5.82
+        ],
+        [
+          "navegador.",
+          5.82,
+          6.34
+        ],
+        [
+          "Solte",
+          6.96,
+          7.5
+        ],
+        [
+          "suas",
+          7.5,
+          7.58
+        ],
+        [
+          "fotos",
+          7.58,
+          7.92
+        ],
+        [
+          "aqui.",
+          7.92,
+          8.18
+        ],
+        [
+          "Elas",
+          8.36,
+          8.82
+        ],
+        [
+          "nunca",
+          8.82,
+          9.12
+        ],
+        [
+          "saem",
+          9.12,
+          9.5
+        ],
+        [
+          "do",
+          9.5,
+          9.6
+        ],
+        [
+          "seu",
+          9.6,
+          9.72
+        ],
+        [
+          "computador.",
+          9.72,
+          10.18
+        ],
+        [
+          "Zoom",
+          10.82,
+          11.36
+        ],
+        [
+          "lento",
+          11.36,
+          11.84
+        ],
+        [
+          "em",
+          11.84,
+          11.94
+        ],
+        [
+          "cada",
+          11.94,
+          12.2
+        ],
+        [
+          "foto,",
+          12.2,
+          12.7
+        ],
+        [
+          "no",
+          12.84,
+          13.1
+        ],
+        [
+          "ritmo",
+          13.1,
+          13.58
+        ],
+        [
+          "da",
+          13.58,
+          13.68
+        ],
+        [
+          "música.",
+          13.68,
+          13.96
+        ],
+        [
+          "Grátis",
+          15.08,
+          15.62
+        ],
+        [
+          "e",
+          15.62,
+          15.7
+        ],
+        [
+          "privado.",
+          15.7,
+          16.28
+        ],
+        [
+          "Roda",
+          16.32,
+          16.86
+        ],
+        [
+          "no",
+          16.86,
+          16.9
+        ],
+        [
+          "seu",
+          16.9,
+          17.08
+        ],
+        [
+          "computador",
+          17.08,
+          17.6
+        ],
+        [
+          "e",
+          17.6,
+          17.82
+        ],
+        [
+          "nada",
+          17.82,
+          18.22
+        ],
+        [
+          "é",
+          18.22,
+          18.38
+        ],
+        [
+          "enviado.",
+          18.38,
+          18.82
+        ]
+      ],
+      "from": 6.9,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-pt-voice.wav",
+      "text": "Uma pasta de fotos que ninguém abre? Fotos viram um filme. Grátis, direto no navegador. Solte suas fotos aqui. Elas nunca saem do seu computador. Zoom lento em cada foto, no ritmo da música. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-pt-916.mp4",
+  "poster": "out/photos-to-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "dc7620322bfb9e1690aef847e7a550c1"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

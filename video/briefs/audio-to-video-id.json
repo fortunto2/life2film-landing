@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/audio-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "YouTube tak terima MP3?",
+  "line": "YouTube tidak menerima MP3 begitu saja.",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "track.mp3",
+   "size": "6.1 MB",
+   "label": "Hanya video"
+  }
+ },
+ "hook": {
+  "text": "Suara Anda, jadi video",
+  "value": "MP4",
+  "unit": "",
+  "line": "Suara Anda, jadi video. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/audio-to-video.mp4",
+   "labels": [
+    "",
+    "Suara Anda, jadi video"
+   ]
+  },
+  "tag": "Audio ke Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan lagu",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Suara Anda, sampul, dan bar yang bergerak mengikutinya.",
+   "text": "Buat videonya",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio to Video: free, online, in your browser",
+  "description": "Turn an MP3 into an MP4 for YouTube: a cover image, your sound, and bars that move with it.",
+  "tags": [
+   "audio to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

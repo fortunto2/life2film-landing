@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/audio-joiner/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Tres grabaciones, un archivo?",
+  "line": "¿Tres grabaciones que deberían ser un solo archivo?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "3 grabaciones"
+  }
+ },
+ "hook": {
+  "text": "Unidos, en tu orden",
+  "value": "1",
+  "unit": "archivo",
+  "line": "Unidos, en tu orden. Gratis, en tu navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.6 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "each": 3.0,
+   "from": 0.0
+  },
+  "tag": "Unir audio · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un audio. Nunca sale de tu equipo.",
+   "text": "Suelta un audio",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Define el orden, añade un fundido y guarda un archivo.",
+   "text": "Únelos",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Joiner: free, online, in your browser",
+  "description": "Join songs or recordings into one MP3 or WAV, in your order, with a crossfade if you want one.",
+  "tags": [
+   "audio joiner",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,424 @@
+{
+  "title": "Video Filters: free, online, in your browser — tool demo 9:16",
+  "product": "video-filters",
+  "format": "9:16",
+  "hook": "Brighter, warmer, any look +40%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Too dark to watch?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "dark"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Brighter, warmer, any look",
+      "value": "+40%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video Filters · free, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina-dark.mp4",
+        "after": "assets/fixtures/out/video-filters.mp4",
+        "labels": [
+          "Original",
+          "Filtered"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-run-916.mp4",
+      "from": 1.333,
+      "to": 9.733,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-run-916.mp4",
+      "from": 9.733,
+      "to": 15.123,
+      "step": 2,
+      "text": "Pick a filter",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-filters",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+40%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.26
+        ],
+        [
+          "video",
+          0.26,
+          0.52
+        ],
+        [
+          "came",
+          0.52,
+          0.76
+        ],
+        [
+          "out",
+          0.76,
+          0.96
+        ],
+        [
+          "too",
+          0.96,
+          1.08
+        ],
+        [
+          "dark?",
+          1.08,
+          1.4
+        ],
+        [
+          "Brighter,",
+          2.5,
+          3.06
+        ],
+        [
+          "warmer,",
+          3.08,
+          3.58
+        ],
+        [
+          "any",
+          3.8,
+          4.14
+        ],
+        [
+          "look.",
+          4.14,
+          4.38
+        ],
+        [
+          "Free,",
+          4.58,
+          5.0
+        ],
+        [
+          "right",
+          5.18,
+          5.58
+        ],
+        [
+          "in",
+          5.58,
+          5.76
+        ],
+        [
+          "your",
+          5.76,
+          5.86
+        ],
+        [
+          "browser.",
+          5.86,
+          6.18
+        ],
+        [
+          "Drop",
+          6.8,
+          7.36
+        ],
+        [
+          "a",
+          7.36,
+          7.46
+        ],
+        [
+          "video",
+          7.46,
+          7.72
+        ],
+        [
+          "in.",
+          7.72,
+          8.0
+        ],
+        [
+          "It",
+          8.12,
+          8.42
+        ],
+        [
+          "never",
+          8.42,
+          8.78
+        ],
+        [
+          "leaves",
+          8.78,
+          9.08
+        ],
+        [
+          "your",
+          9.08,
+          9.26
+        ],
+        [
+          "computer.",
+          9.26,
+          9.62
+        ],
+        [
+          "With",
+          10.12,
+          10.68
+        ],
+        [
+          "a",
+          10.68,
+          10.78
+        ],
+        [
+          "live",
+          10.78,
+          11.06
+        ],
+        [
+          "preview.",
+          11.06,
+          11.52
+        ],
+        [
+          "Free",
+          13.0,
+          13.56
+        ],
+        [
+          "and",
+          13.56,
+          13.86
+        ],
+        [
+          "private.",
+          13.86,
+          14.26
+        ],
+        [
+          "It",
+          14.48,
+          14.78
+        ],
+        [
+          "runs",
+          14.78,
+          14.98
+        ],
+        [
+          "on",
+          14.98,
+          15.14
+        ],
+        [
+          "your",
+          15.14,
+          15.24
+        ],
+        [
+          "computer",
+          15.24,
+          15.64
+        ],
+        [
+          "and",
+          15.64,
+          15.98
+        ],
+        [
+          "nothing",
+          15.98,
+          16.32
+        ],
+        [
+          "is",
+          16.32,
+          16.52
+        ],
+        [
+          "uploaded.",
+          16.52,
+          16.78
+        ]
+      ],
+      "from": 6.9,
+      "to": 13.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-filters-voice.wav",
+      "text": "Your video came out too dark? Brighter, warmer, any look. Free, right in your browser. Drop a video in. It never leaves your computer. With a live preview. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-filters-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-filters-916.mp4",
+  "poster": "out/video-filters-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "86b9e4a7fb684db2cdf22037a5dd076e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.782172,
+      "changed": 0.5308653594771242,
+      "why": "pictures differ (ssim 0.782, 53.1% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.782172,
+        "changed": 0.5308653594771242,
+        "labels": [
+          "Original",
+          "Filtered"
+        ]
+      }
+    }
+  }
+}

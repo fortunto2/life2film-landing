@@ -1,0 +1,441 @@
+{
+  "title": "Remove Silence from Video: free, online, in your browser — tool demo 9:16",
+  "product": "remove-silence-from-video-es",
+  "format": "9:16",
+  "hook": "Cada pausa, cortada −30%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Pausas que arruinan?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "long",
+        "size": "18:40",
+        "label": "Pausas por todas partes"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Cada pausa, cortada",
+      "value": "−30%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Quitar silencios del video · gratis, online",
+      "at": 0.35,
+      "dur": 9.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 4.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-es-run-916.mp4",
+      "from": 1.311,
+      "to": 3.353,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-es-run-916.mp4",
+      "from": 3.353,
+      "to": 9.166,
+      "step": 2,
+      "text": "Corta el silencio",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/remove-silence-from-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−30%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 12.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 15.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.900000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Pausas",
+          0.0,
+          0.54
+        ],
+        [
+          "largas",
+          0.54,
+          1.04
+        ],
+        [
+          "arruinan",
+          1.04,
+          1.58
+        ],
+        [
+          "tu",
+          1.58,
+          1.68
+        ],
+        [
+          "video",
+          1.68,
+          1.94
+        ],
+        [
+          "hablado?",
+          1.94,
+          2.46
+        ],
+        [
+          "Suelta",
+          12.34,
+          12.94
+        ],
+        [
+          "un",
+          12.94,
+          13.06
+        ],
+        [
+          "video.",
+          13.06,
+          13.28
+        ],
+        [
+          "Nunca",
+          13.64,
+          14.24
+        ],
+        [
+          "sale",
+          14.24,
+          14.46
+        ],
+        [
+          "de",
+          14.46,
+          14.62
+        ],
+        [
+          "tu",
+          14.62,
+          14.7
+        ],
+        [
+          "equipo.",
+          14.7,
+          14.98
+        ],
+        [
+          "Imagen",
+          15.78,
+          16.38
+        ],
+        [
+          "y",
+          16.38,
+          16.48
+        ],
+        [
+          "sonido",
+          16.48,
+          16.92
+        ],
+        [
+          "se",
+          16.92,
+          17.16
+        ],
+        [
+          "cortan",
+          17.16,
+          17.66
+        ],
+        [
+          "juntos.",
+          17.66,
+          17.86
+        ],
+        [
+          "Gratis",
+          19.06,
+          19.66
+        ],
+        [
+          "y",
+          19.66,
+          19.74
+        ],
+        [
+          "privado,",
+          19.74,
+          20.3
+        ],
+        [
+          "se",
+          20.38,
+          20.7
+        ],
+        [
+          "ejecuta",
+          20.7,
+          21.24
+        ],
+        [
+          "en",
+          21.24,
+          21.26
+        ],
+        [
+          "tu",
+          21.26,
+          21.36
+        ],
+        [
+          "equipo",
+          21.36,
+          21.68
+        ],
+        [
+          "y",
+          21.68,
+          21.96
+        ],
+        [
+          "no",
+          21.96,
+          22.18
+        ],
+        [
+          "se",
+          22.18,
+          22.34
+        ],
+        [
+          "sube",
+          22.34,
+          22.64
+        ],
+        [
+          "nada.",
+          22.64,
+          22.76
+        ]
+      ],
+      "from": 12.4,
+      "to": 18.900000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-silence-from-video-es-voice.wav",
+      "text": "¿Pausas largas arruinan tu video hablado? Cada pausa, cortada. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Imagen y sonido se cortan juntos. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.450000000000003,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-silence-from-video-es-hear-before.wav",
+        "at": 3.6,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-silence-from-video-es-hear-after.wav",
+        "at": 7.949999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.45,
+        12.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-silence-from-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-silence-from-video-es-916.mp4",
+  "poster": "out/remove-silence-from-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2f0a5dfd09556b67c4f23490c67a2bce"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

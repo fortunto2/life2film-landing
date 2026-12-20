@@ -1,0 +1,455 @@
+{
+  "title": "Change Key of a Song: free, online, in your browser — tool demo 9:16",
+  "product": "change-key-es",
+  "format": "9:16",
+  "hook": "Mismo tempo, otro tono −2",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Muy aguda para cantar?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "uneven",
+        "label": "Muy aguda para cantar"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Mismo tempo, otro tono",
+      "value": "−2",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Cambiar el tono de una canción · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/change-key-es-hear-before.wav",
+        "after": "assets/change-key-es-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-es-run-916.mp4",
+      "from": 1.313,
+      "to": 4.418,
+      "step": 1,
+      "text": "Suelta un audio",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-es-run-916.mp4",
+      "from": 4.418,
+      "to": 8.282,
+      "step": 2,
+      "text": "Cambia el tono",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/change-key",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−2",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿La",
+          0.0,
+          0.24
+        ],
+        [
+          "canción",
+          0.24,
+          0.5
+        ],
+        [
+          "es",
+          0.5,
+          0.72
+        ],
+        [
+          "muy",
+          0.72,
+          0.96
+        ],
+        [
+          "aguda",
+          0.96,
+          1.42
+        ],
+        [
+          "para",
+          1.42,
+          1.56
+        ],
+        [
+          "cantarla?",
+          1.56,
+          2.04
+        ],
+        [
+          "Suelta",
+          9.08,
+          9.6
+        ],
+        [
+          "un",
+          9.6,
+          9.68
+        ],
+        [
+          "audio.",
+          9.68,
+          9.96
+        ],
+        [
+          "Nunca",
+          10.32,
+          10.84
+        ],
+        [
+          "sale",
+          10.84,
+          11.06
+        ],
+        [
+          "de",
+          11.06,
+          11.22
+        ],
+        [
+          "tu",
+          11.22,
+          11.3
+        ],
+        [
+          "equipo.",
+          11.3,
+          11.56
+        ],
+        [
+          "Súbela",
+          12.44,
+          12.96
+        ],
+        [
+          "o",
+          12.96,
+          13.22
+        ],
+        [
+          "bájala.",
+          13.22,
+          13.64
+        ],
+        [
+          "El",
+          13.78,
+          14.04
+        ],
+        [
+          "tiempo",
+          14.04,
+          14.24
+        ],
+        [
+          "se",
+          14.24,
+          14.4
+        ],
+        [
+          "queda",
+          14.4,
+          14.56
+        ],
+        [
+          "igual.",
+          14.56,
+          14.8
+        ],
+        [
+          "Gratis",
+          15.84,
+          16.36
+        ],
+        [
+          "y",
+          16.36,
+          16.44
+        ],
+        [
+          "privado.",
+          16.44,
+          16.98
+        ],
+        [
+          "Se",
+          17.0,
+          17.4
+        ],
+        [
+          "ejecuta",
+          17.4,
+          17.94
+        ],
+        [
+          "en",
+          17.94,
+          18.0
+        ],
+        [
+          "tu",
+          18.0,
+          18.06
+        ],
+        [
+          "equipo",
+          18.06,
+          18.38
+        ],
+        [
+          "y",
+          18.38,
+          18.66
+        ],
+        [
+          "no",
+          18.66,
+          18.88
+        ],
+        [
+          "se",
+          18.88,
+          19.04
+        ],
+        [
+          "sube",
+          19.04,
+          19.34
+        ],
+        [
+          "nada.",
+          19.34,
+          19.46
+        ]
+      ],
+      "from": 8.9,
+      "to": 15.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/change-key-es-voice.wav",
+      "text": "¿La canción es muy aguda para cantarla? Mismo tempo, otro tono. Gratis, en tu navegador. Suelta un audio. Nunca sale de tu equipo. Súbela o bájala, el tempo se queda igual. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.150000000000002,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/change-key-es-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/change-key-es-hear-after.wav",
+        "at": 6.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        8.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "change-key-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/change-key-es-916.mp4",
+  "poster": "out/change-key-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f7acc36e7b08aa21ce845f47b37c70ed"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

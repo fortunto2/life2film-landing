@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/rotate-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Lo grabaste de lado?",
+  "line": "¿Lo grabaste de lado?",
+  "icon": "clock",
+  "scene": {
+   "kind": "sideways",
+   "label": "De lado"
+  }
+ },
+ "hook": {
+  "text": "Derecho, sin recodificar",
+  "value": "90°",
+  "unit": "",
+  "line": "Derecho, sin recodificar. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/sideways.mp4",
+   "after": "assets/fixtures/out/rotate-video.mp4",
+   "labels": [
+    "De lado",
+    "Derecho"
+   ]
+  },
+  "tag": "Rotar video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Rota o voltea, sin recodificar nada.",
+   "text": "Gíralo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Rotate Video: free, online, in your browser",
+  "description": "Turn a sideways video upright or mirror it, without re-encoding.",
+  "tags": [
+   "rotate video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

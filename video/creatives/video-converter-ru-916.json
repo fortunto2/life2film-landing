@@ -1,0 +1,452 @@
+{
+  "title": "Convert Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-converter-ru",
+  "format": "9:16",
+  "hook": "Любое видео, любой формат MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "MOV не открывается?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mov",
+        "size": "1.6 MB",
+        "label": "Не открывается"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Любое видео, любой формат",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Конвертер видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip.mov",
+        "after": "assets/fixtures/out/video-converter.mp4",
+        "labels": [
+          "MOV · 1.6 МБ · не открывается",
+          "MP4 · 1.2 МБ · открывается везде"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-ru-run-916.mp4",
+      "from": 1.31,
+      "to": 3.355,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-ru-run-916.mp4",
+      "from": 3.355,
+      "to": 6.021,
+      "step": 2,
+      "text": "Выберите формат",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-converter",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.999999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "MOV",
+          0.0,
+          0.74
+        ],
+        [
+          "файл,",
+          0.74,
+          1.3
+        ],
+        [
+          "который",
+          1.32,
+          1.7
+        ],
+        [
+          "нигде",
+          1.7,
+          2.14
+        ],
+        [
+          "не",
+          2.14,
+          2.26
+        ],
+        [
+          "открывается?",
+          2.26,
+          2.82
+        ],
+        [
+          "Любое",
+          3.24,
+          3.96
+        ],
+        [
+          "видео,",
+          3.96,
+          4.32
+        ],
+        [
+          "любой",
+          4.48,
+          4.92
+        ],
+        [
+          "формат.",
+          4.92,
+          5.58
+        ],
+        [
+          "Бесплатно,",
+          5.78,
+          6.5
+        ],
+        [
+          "прямо",
+          6.52,
+          6.88
+        ],
+        [
+          "в",
+          6.88,
+          7.06
+        ],
+        [
+          "браузере.",
+          7.06,
+          7.48
+        ],
+        [
+          "Бросьте",
+          8.1,
+          8.82
+        ],
+        [
+          "видео",
+          8.82,
+          9.08
+        ],
+        [
+          "сюда,",
+          9.08,
+          9.38
+        ],
+        [
+          "оно",
+          9.6,
+          9.96
+        ],
+        [
+          "не",
+          9.96,
+          10.12
+        ],
+        [
+          "покинет",
+          10.12,
+          10.62
+        ],
+        [
+          "ваш",
+          10.62,
+          10.76
+        ],
+        [
+          "компьютер.",
+          10.76,
+          11.32
+        ],
+        [
+          "MP4,",
+          11.94,
+          12.66
+        ],
+        [
+          "WebM",
+          13.08,
+          13.7
+        ],
+        [
+          "или",
+          13.7,
+          14.04
+        ],
+        [
+          "MOV,",
+          14.04,
+          14.68
+        ],
+        [
+          "как",
+          14.8,
+          15.02
+        ],
+        [
+          "нужно.",
+          15.02,
+          15.28
+        ],
+        [
+          "Бесплатно",
+          16.1,
+          16.82
+        ],
+        [
+          "и",
+          16.82,
+          16.94
+        ],
+        [
+          "приватно.",
+          16.94,
+          17.54
+        ],
+        [
+          "Все",
+          17.6,
+          18.04
+        ],
+        [
+          "работает",
+          18.04,
+          18.46
+        ],
+        [
+          "на",
+          18.46,
+          18.68
+        ],
+        [
+          "вашем",
+          18.68,
+          18.98
+        ],
+        [
+          "компьютере,",
+          18.98,
+          19.52
+        ],
+        [
+          "ничего",
+          19.56,
+          19.98
+        ],
+        [
+          "не",
+          19.98,
+          20.28
+        ],
+        [
+          "загружается.",
+          20.28,
+          20.8
+        ]
+      ],
+      "from": 8.1,
+      "to": 15.999999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-converter-ru-voice.wav",
+      "text": "MOV-файл, который нигде не открывается? Любое видео, любой формат. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. MP4, WebM или MOV, как нужно. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.649999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.549999999999997,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-converter-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-converter-ru-916.mp4",
+  "poster": "out/video-converter-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3db5ff40acb59f3ed76208da4b579571"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

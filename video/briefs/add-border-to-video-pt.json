@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/add-border-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Seu vídeo é cortado?",
+  "line": "O Instagram vive cortando o seu vídeo?",
+  "icon": "clock",
+  "scene": {
+   "kind": "feed-crop",
+   "label": "Cortado"
+  }
+ },
+ "hook": {
+  "text": "Tudo na tela, qualquer forma",
+  "value": "1:1",
+  "unit": "",
+  "line": "Tudo na tela, qualquer forma. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/add-border-to-video.mp4",
+   "labels": [
+    "Largo",
+    "Inteiro, com borda"
+   ]
+  },
+  "tag": "Adicionar borda ao vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Escolha uma cor e o quadro mantém a imagem inteira.",
+   "text": "Coloque a borda",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Border to Video: free, online, in your browser",
+  "description": "A coloured border around the video, the picture kept whole inside it.",
+  "tags": [
+   "add border to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

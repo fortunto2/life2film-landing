@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-to-mp3-pt-run-916.mp4",
+  "rights": "own",
+  "product": "video-to-mp3-pt",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/pt/tools/video-to-mp3/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.309,
+      "run": 3.353,
+      "saved": 4.548,
+      "end": 6.149
+    },
+    "downloads": {
+      "assets/fixtures/out/video-to-mp3-pt.bin": 3.944
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-to-mp3-pt-run-916"
+}

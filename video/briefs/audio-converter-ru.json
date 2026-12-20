@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/audio-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Опять не тот формат аудио?",
+  "line": "Приложению нужен MP3, а у вас M4A?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "song.m4a",
+   "size": "7.8 MB",
+   "label": "Приложению нужен MP3"
+  }
+ },
+ "hook": {
+  "text": "Любое аудио, любой формат",
+  "value": "MP3",
+  "unit": "",
+  "line": "Любое аудио, любой формат. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-converter.mp3",
+   "labels": [
+    "M4A · 1.4 МБ",
+    "MP3 · 1.4 МБ"
+   ]
+  },
+  "tag": "Конвертер аудио · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте песню сюда. Она не покинет ваш компьютер.",
+   "text": "Добавьте песню",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Выберите MP3, WAV или OGG и битрейт.",
+   "text": "Выберите формат",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Converter: free, online, in your browser",
+  "description": "M4A, WAV, FLAC, OGG and more to MP3, WAV or OGG, with the bitrate you choose.",
+  "tags": [
+   "audio converter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

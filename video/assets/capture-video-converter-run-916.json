@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-converter-run-916.mp4",
+  "rights": "own",
+  "product": "video-converter",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/video-converter/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 3.484,
+      "saved": 4.578,
+      "end": 6.18
+    },
+    "downloads": {
+      "assets/fixtures/out/video-converter.bin": 3.974
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-converter-run-916"
+}

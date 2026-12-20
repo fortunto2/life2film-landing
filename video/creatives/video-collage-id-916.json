@@ -1,0 +1,455 @@
+{
+  "title": "Video Collage Maker: free, online, in your browser — tool demo 9:16",
+  "product": "video-collage-id",
+  "format": "9:16",
+  "hook": "Satu frame, empat klip 4 klip",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Empat klip, satu postingan?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "many",
+        "label": "4 klip, 4 postingan"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Satu frame, empat klip",
+      "value": "4",
+      "unit": "klip",
+      "beat0": 0.0,
+      "tag": "Kolase Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/video-collage.mp4",
+        "labels": [
+          "4 klip",
+          "Satu frame · 0:03.8"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-id-run-916.mp4",
+      "from": 1.311,
+      "to": 3.398,
+      "step": 1,
+      "text": "Masukkan klip",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-collage-id-run-916.mp4",
+      "from": 3.398,
+      "to": 8.607,
+      "step": 2,
+      "text": "Pilih grid",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-collage",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "4",
+            "sub": "klip"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "4",
+          0.0,
+          0.3
+        ],
+        [
+          "klip",
+          0.3,
+          0.78
+        ],
+        [
+          "yang",
+          0.78,
+          0.92
+        ],
+        [
+          "mau",
+          0.92,
+          1.12
+        ],
+        [
+          "Anda",
+          1.12,
+          1.3
+        ],
+        [
+          "jadikan",
+          1.3,
+          1.72
+        ],
+        [
+          "1",
+          1.72,
+          1.96
+        ],
+        [
+          "postingan?",
+          1.96,
+          2.64
+        ],
+        [
+          "1",
+          3.3,
+          3.64
+        ],
+        [
+          "frame,",
+          3.64,
+          4.06
+        ],
+        [
+          "4",
+          4.26,
+          4.6
+        ],
+        [
+          "klip.",
+          4.6,
+          5.08
+        ],
+        [
+          "Gratis,",
+          5.16,
+          5.84
+        ],
+        [
+          "langsung",
+          5.84,
+          6.4
+        ],
+        [
+          "di",
+          6.4,
+          6.48
+        ],
+        [
+          "browser.",
+          6.48,
+          6.68
+        ],
+        [
+          "Masukkan",
+          7.4,
+          8.08
+        ],
+        [
+          "klip",
+          8.08,
+          8.32
+        ],
+        [
+          "Anda,",
+          8.32,
+          8.46
+        ],
+        [
+          "tidak",
+          8.66,
+          9.06
+        ],
+        [
+          "keluar",
+          9.06,
+          9.32
+        ],
+        [
+          "dari",
+          9.32,
+          9.64
+        ],
+        [
+          "komputer",
+          9.64,
+          10.0
+        ],
+        [
+          "Anda.",
+          10.0,
+          10.24
+        ],
+        [
+          "2",
+          10.94,
+          11.36
+        ],
+        [
+          "-4",
+          11.36,
+          11.88
+        ],
+        [
+          "video,",
+          11.88,
+          12.26
+        ],
+        [
+          "diputer",
+          12.5,
+          13.14
+        ],
+        [
+          "bersamaan.",
+          13.14,
+          13.6
+        ],
+        [
+          "Gratis",
+          14.62,
+          15.3
+        ],
+        [
+          "dan",
+          15.3,
+          15.46
+        ],
+        [
+          "privat.",
+          15.46,
+          15.84
+        ],
+        [
+          "Jalan",
+          16.2,
+          16.68
+        ],
+        [
+          "di",
+          16.68,
+          16.8
+        ],
+        [
+          "komputer",
+          16.8,
+          17.12
+        ],
+        [
+          "Anda,",
+          17.12,
+          17.34
+        ],
+        [
+          "tidak",
+          17.52,
+          17.92
+        ],
+        [
+          "ada",
+          17.92,
+          18.14
+        ],
+        [
+          "yang",
+          18.14,
+          18.3
+        ],
+        [
+          "diunggah.",
+          18.3,
+          18.74
+        ]
+      ],
+      "from": 7.5,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-collage-id-voice.wav",
+      "text": "Empat klip yang mau Anda jadikan satu postingan? Satu frame, empat klip. Gratis, langsung di browser. Masukkan klip Anda. Tidak keluar dari komputer Anda. Dua sampai empat video, diputar bersamaan. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-collage-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-collage-id-916.mp4",
+  "poster": "out/video-collage-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1d16571329f05d13187b73bfd5698fed"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

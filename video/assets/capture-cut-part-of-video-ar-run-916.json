@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-cut-part-of-video-ar-run-916.mp4",
+  "rights": "own",
+  "product": "cut-part-of-video-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/cut-part-of-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.309,
+      "run": 4.524,
+      "saved": 8.701,
+      "end": 10.31
+    },
+    "downloads": {
+      "assets/fixtures/out/cut-part-of-video-ar.bin": 8.098
+    }
+  },
+  "kind": "asset",
+  "id": "capture-cut-part-of-video-ar-run-916"
+}

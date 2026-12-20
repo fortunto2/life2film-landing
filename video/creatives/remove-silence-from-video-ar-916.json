@@ -1,0 +1,396 @@
+{
+  "title": "Remove Silence from Video: free, online, in your browser — tool demo 9:16",
+  "product": "remove-silence-from-video-ar",
+  "format": "9:16",
+  "hook": "كل وقفة، تُقصّ −30%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "الوقفات تقتل فيديوك؟",
+      "dur": 2.8,
+      "scene": {
+        "kind": "long",
+        "size": "18:40",
+        "label": "وقفات في كل مكان"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "كل وقفة، تُقصّ",
+      "value": "−30%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "إزالة الصمت من الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 9.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 ث"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 4.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-ar-run-916.mp4",
+      "from": 1.312,
+      "to": 3.394,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-ar-run-916.mp4",
+      "from": 3.394,
+      "to": 9.172,
+      "step": 2,
+      "text": "اقصّ الصمت",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/remove-silence-from-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−30%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 12.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 15.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "وقفات",
+          0.0,
+          0.56
+        ],
+        [
+          "طويلة",
+          0.56,
+          1.06
+        ],
+        [
+          "تقتل",
+          1.06,
+          1.5
+        ],
+        [
+          "فيديو",
+          1.5,
+          1.76
+        ],
+        [
+          "الكلام؟",
+          1.76,
+          2.28
+        ],
+        [
+          "أفلت",
+          11.74,
+          12.62
+        ],
+        [
+          "فيديو",
+          12.62,
+          12.94
+        ],
+        [
+          "هنا.",
+          12.94,
+          13.08
+        ],
+        [
+          "لا",
+          13.26,
+          13.62
+        ],
+        [
+          "يغادر",
+          13.62,
+          14.2
+        ],
+        [
+          "جهازك",
+          14.2,
+          14.64
+        ],
+        [
+          "أبداً.",
+          14.64,
+          15.1
+        ],
+        [
+          "الصورة",
+          15.4,
+          16.28
+        ],
+        [
+          "والصوت",
+          16.28,
+          16.82
+        ],
+        [
+          "يقصاني",
+          16.82,
+          17.46
+        ],
+        [
+          "معاً.",
+          17.46,
+          17.78
+        ],
+        [
+          "مجاني",
+          18.3,
+          19.18
+        ],
+        [
+          "وخاص.",
+          19.18,
+          19.68
+        ],
+        [
+          "يعمل",
+          19.78,
+          20.24
+        ],
+        [
+          "على",
+          20.24,
+          20.32
+        ],
+        [
+          "جهازك.",
+          20.32,
+          20.96
+        ],
+        [
+          "ولا",
+          21.02,
+          21.46
+        ],
+        [
+          "شيء",
+          21.46,
+          21.76
+        ],
+        [
+          "يرفع.",
+          21.76,
+          22.04
+        ]
+      ],
+      "from": 12.1,
+      "to": 18.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-silence-from-video-ar-voice.wav",
+      "text": "وقفات طويلة تقتل فيديو الكلام؟ كل وقفة، تُقصّ. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. الصورة والصوت يُقصّان معًا. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.05,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-silence-from-video-ar-hear-before.wav",
+        "at": 3.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-silence-from-video-ar-hear-after.wav",
+        "at": 7.6499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.15,
+        11.75
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-silence-from-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-silence-from-video-ar-916.mp4",
+  "poster": "out/remove-silence-from-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f2148005a8d746d9c85dfff3e316a0ba"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

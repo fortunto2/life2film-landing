@@ -1,0 +1,405 @@
+{
+  "title": "Change Key of a Song: free, online, in your browser — tool demo 9:16",
+  "product": "change-key-ar",
+  "format": "9:16",
+  "hook": "السرعة نفسها، ومقام جديد −2",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "الأغنية أعلى من صوتك؟",
+      "dur": 2.9,
+      "scene": {
+        "kind": "uneven",
+        "label": "أعلى من أن تُغنّى"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "السرعة نفسها، ومقام جديد",
+      "value": "−2",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "تغيير مقام الأغنية · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/change-key-ar-hear-before.wav",
+        "after": "assets/change-key-ar-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 4.417,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-ar-run-916.mp4",
+      "from": 4.417,
+      "to": 8.488,
+      "step": 2,
+      "text": "غيّر المقام",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/change-key",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−2",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "الأغنية",
+          0.0,
+          0.58
+        ],
+        [
+          "أعلى",
+          0.58,
+          1.1
+        ],
+        [
+          "من",
+          1.1,
+          1.2
+        ],
+        [
+          "أن",
+          1.2,
+          1.34
+        ],
+        [
+          "تغنيها",
+          1.34,
+          1.78
+        ],
+        [
+          "معها؟",
+          1.78,
+          2.19
+        ],
+        [
+          "أفلت",
+          8.7,
+          9.52
+        ],
+        [
+          "أغنية",
+          9.52,
+          9.82
+        ],
+        [
+          "هنا.",
+          9.82,
+          10.02
+        ],
+        [
+          "لا",
+          10.18,
+          10.5
+        ],
+        [
+          "تغادر",
+          10.5,
+          11.02
+        ],
+        [
+          "جهازك",
+          11.02,
+          11.5
+        ],
+        [
+          "أبداً.",
+          11.5,
+          11.94
+        ],
+        [
+          "ارفعه",
+          12.38,
+          13.2
+        ],
+        [
+          "أو",
+          13.2,
+          13.52
+        ],
+        [
+          "أخفضه",
+          13.52,
+          14.0
+        ],
+        [
+          "وتبقى",
+          14.0,
+          14.74
+        ],
+        [
+          "السرعة.",
+          14.74,
+          15.14
+        ],
+        [
+          "مجاني",
+          15.66,
+          16.48
+        ],
+        [
+          "وخاص.",
+          16.48,
+          16.98
+        ],
+        [
+          "يعمل",
+          17.08,
+          17.5
+        ],
+        [
+          "على",
+          17.5,
+          17.62
+        ],
+        [
+          "جهازك.",
+          17.62,
+          18.28
+        ],
+        [
+          "ولا",
+          18.32,
+          18.76
+        ],
+        [
+          "شيء",
+          18.76,
+          19.06
+        ],
+        [
+          "يرفع.",
+          19.06,
+          19.36
+        ]
+      ],
+      "from": 9.0,
+      "to": 15.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/change-key-ar-voice.wav",
+      "text": "الأغنية أعلى من أن تغنيها معها؟ السرعة نفسها، ومقام جديد. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. ارفعه أو اخفضه، وتبقى السرعة. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.35,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/change-key-ar-hear-before.wav",
+        "at": 3.4,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/change-key-ar-hear-after.wav",
+        "at": 6.1499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.25,
+        8.649999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "change-key-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/change-key-ar-916.mp4",
+  "poster": "out/change-key-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "48398ec0524c37e94109641733bc7971"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

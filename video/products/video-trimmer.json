@@ -1,0 +1,82 @@
+{
+ "name": "Trim Video",
+ "brand": "life2film",
+ "platform": "web",
+ "site": "https://life2film.com/tools/video-trimmer/",
+ "draft": true,
+ "demo": {
+  "web": {
+   "url": "https://life2film.com/tools/video-trimmer/",
+   "scenarios": {
+    "run": {
+     "must_work": true,
+     "viewport": {
+      "9:16": [
+       470,
+       665,
+       2
+      ],
+      "16:9": [
+       960,
+       540,
+       2
+      ]
+     },
+     "steps": [
+      {
+       "only": "[data-film=subject], .tool"
+      },
+      {
+       "wait": 600,
+       "mark": "drop"
+      },
+      {
+       "files": "[data-film=subject] input[type=file]",
+       "at": "#drop",
+       "set": [
+        "assets/fixtures/clips/talk.mp4"
+       ]
+      },
+      {
+       "wait": 1000
+      },
+      {
+       "drag": "#handleIn",
+       "along": "#track",
+       "to": 0.36
+      },
+      {
+       "wait": 300
+      },
+      {
+       "drag": "#handleOut",
+       "along": "#track",
+       "to": 0.6
+      },
+      {
+       "wait": 500
+      },
+      {
+       "wait": 600,
+       "mark": "run"
+      },
+      {
+       "settle": 90000,
+       "mark": "saved"
+      },
+      {
+       "download": "#save",
+       "save": "assets/fixtures/out/video-trimmer.bin",
+       "timeout": 30000,
+       "optional": true
+      },
+      {
+       "wait": 1600,
+       "mark": "end"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

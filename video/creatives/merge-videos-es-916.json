@@ -1,0 +1,465 @@
+{
+  "title": "Merge Videos: free, online, in your browser — tool demo 9:16",
+  "product": "merge-videos-es",
+  "format": "9:16",
+  "hook": "Unidos, en tu orden 1 video",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Cinco clips, un video?",
+      "dur": 3.4,
+      "scene": {
+        "kind": "many",
+        "label": "5 clips"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Unidos, en tu orden",
+      "value": "1",
+      "unit": "video",
+      "beat0": 0.0,
+      "tag": "Unir videos · gratis, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1.mp4",
+        "after": "assets/fixtures/out/merge-videos.mp4",
+        "labels": [
+          "3 clips",
+          "Una película · 0:14.9"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-es-run-916.mp4",
+      "from": 1.309,
+      "to": 3.355,
+      "step": 1,
+      "text": "Suelta tus clips",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-es-run-916.mp4",
+      "from": 3.355,
+      "to": 9.567,
+      "step": 2,
+      "text": "Define el orden",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/merge-videos",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "video"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Cinco",
+          0.0,
+          0.66
+        ],
+        [
+          "clips",
+          0.66,
+          0.94
+        ],
+        [
+          "que",
+          0.94,
+          1.26
+        ],
+        [
+          "deberían",
+          1.26,
+          1.6
+        ],
+        [
+          "ser",
+          1.6,
+          1.8
+        ],
+        [
+          "un",
+          1.8,
+          2.04
+        ],
+        [
+          "solo",
+          2.04,
+          2.34
+        ],
+        [
+          "video?",
+          2.34,
+          2.64
+        ],
+        [
+          "Unidos",
+          3.2,
+          3.8
+        ],
+        [
+          "en",
+          3.8,
+          4.24
+        ],
+        [
+          "tu",
+          4.24,
+          4.38
+        ],
+        [
+          "orden.",
+          4.38,
+          4.64
+        ],
+        [
+          "Gratis",
+          5.02,
+          5.62
+        ],
+        [
+          "en",
+          5.62,
+          5.8
+        ],
+        [
+          "tu",
+          5.8,
+          5.96
+        ],
+        [
+          "navegador.",
+          5.96,
+          6.48
+        ],
+        [
+          "Suelta",
+          7.18,
+          7.78
+        ],
+        [
+          "tus",
+          7.78,
+          7.9
+        ],
+        [
+          "clips.",
+          7.9,
+          8.2
+        ],
+        [
+          "Nunca",
+          8.48,
+          9.08
+        ],
+        [
+          "salen",
+          9.08,
+          9.4
+        ],
+        [
+          "de",
+          9.4,
+          9.48
+        ],
+        [
+          "tu",
+          9.48,
+          9.58
+        ],
+        [
+          "equipo.",
+          9.58,
+          9.84
+        ],
+        [
+          "Arrastralos",
+          11.02,
+          11.62
+        ],
+        [
+          "en",
+          11.62,
+          11.7
+        ],
+        [
+          "orden",
+          11.7,
+          12.1
+        ],
+        [
+          "y",
+          12.1,
+          12.52
+        ],
+        [
+          "únelos.",
+          12.52,
+          13.18
+        ],
+        [
+          "Gratis",
+          13.96,
+          14.56
+        ],
+        [
+          "y",
+          14.56,
+          14.64
+        ],
+        [
+          "privado.",
+          14.64,
+          15.18
+        ],
+        [
+          "Se",
+          15.22,
+          15.6
+        ],
+        [
+          "ejecuta",
+          15.6,
+          16.14
+        ],
+        [
+          "en",
+          16.14,
+          16.16
+        ],
+        [
+          "tu",
+          16.16,
+          16.26
+        ],
+        [
+          "equipo",
+          16.26,
+          16.58
+        ],
+        [
+          "y",
+          16.58,
+          16.86
+        ],
+        [
+          "no",
+          16.86,
+          17.08
+        ],
+        [
+          "se",
+          17.08,
+          17.24
+        ],
+        [
+          "sube",
+          17.24,
+          17.54
+        ],
+        [
+          "nada.",
+          17.54,
+          17.66
+        ]
+      ],
+      "from": 7.1,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/merge-videos-es-voice.wav",
+      "text": "¿Cinco clips que deberían ser un solo video? Unidos, en tu orden. Gratis, en tu navegador. Suelta tus clips. Nunca salen de tu equipo. Arrástralos en orden y únelos. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "merge-videos-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/merge-videos-es-916.mp4",
+  "poster": "out/merge-videos-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "8348a21d0da19a4835221760552451e3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

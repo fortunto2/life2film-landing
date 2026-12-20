@@ -1,0 +1,421 @@
+{
+  "title": "Video Speed: free, online, in your browser — tool demo 9:16",
+  "product": "video-speed-ru",
+  "format": "9:16",
+  "hook": "Быстрее или медленнее 2×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Слишком медленно?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "12:05",
+        "label": "Тянется"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Быстрее или медленнее",
+      "value": "2×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Скорость видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/shots.mp4",
+        "after": "assets/fixtures/out/video-speed.mp4",
+        "labels": [
+          "Оригинал",
+          "В 4 раза быстрее"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-ru-run-916.mp4",
+      "from": 1.307,
+      "to": 4.279,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-ru-run-916.mp4",
+      "from": 4.279,
+      "to": 10.349,
+      "step": 2,
+      "text": "Выберите скорость",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-speed",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.100000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Видео",
+          0.0,
+          0.42
+        ],
+        [
+          "тянется?",
+          0.42,
+          0.8
+        ],
+        [
+          "Быстрее",
+          2.2,
+          2.94
+        ],
+        [
+          "или",
+          2.94,
+          3.28
+        ],
+        [
+          "медленнее?",
+          3.28,
+          3.84
+        ],
+        [
+          "Бесплатно,",
+          4.06,
+          4.8
+        ],
+        [
+          "прямо",
+          4.8,
+          5.16
+        ],
+        [
+          "в",
+          5.16,
+          5.38
+        ],
+        [
+          "браузере.",
+          5.38,
+          5.84
+        ],
+        [
+          "Бросьте",
+          6.5,
+          7.24
+        ],
+        [
+          "видео",
+          7.24,
+          7.46
+        ],
+        [
+          "сюда.",
+          7.46,
+          7.78
+        ],
+        [
+          "Оно",
+          7.98,
+          8.38
+        ],
+        [
+          "не",
+          8.38,
+          8.5
+        ],
+        [
+          "покинет",
+          8.5,
+          9.0
+        ],
+        [
+          "ваш",
+          9.0,
+          9.16
+        ],
+        [
+          "компьютер.",
+          9.16,
+          9.74
+        ],
+        [
+          "От",
+          10.17,
+          10.54
+        ],
+        [
+          "четверти",
+          10.54,
+          11.1
+        ],
+        [
+          "до",
+          11.1,
+          11.24
+        ],
+        [
+          "восьми",
+          11.24,
+          11.66
+        ],
+        [
+          "раз.",
+          11.66,
+          11.82
+        ],
+        [
+          "Бесплатно",
+          13.18,
+          13.92
+        ],
+        [
+          "и",
+          13.92,
+          14.02
+        ],
+        [
+          "приватно.",
+          14.02,
+          14.64
+        ],
+        [
+          "Все",
+          14.7,
+          15.14
+        ],
+        [
+          "работает",
+          15.14,
+          15.56
+        ],
+        [
+          "на",
+          15.56,
+          15.78
+        ],
+        [
+          "вашем",
+          15.78,
+          16.08
+        ],
+        [
+          "компьютере.",
+          16.08,
+          16.6
+        ],
+        [
+          "Ничего",
+          16.64,
+          17.14
+        ],
+        [
+          "не",
+          17.14,
+          17.38
+        ],
+        [
+          "загружается.",
+          17.38,
+          17.9
+        ]
+      ],
+      "from": 6.5,
+      "to": 13.100000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-speed-ru-voice.wav",
+      "text": "Видео тянется? Быстрее или медленнее. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. От четверти до восьми раз. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-speed-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-speed-ru-916.mp4",
+  "poster": "out/video-speed-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7a674f8397f943065664013610e68670"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

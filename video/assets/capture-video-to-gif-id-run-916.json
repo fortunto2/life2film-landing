@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-to-gif-id-run-916.mp4",
+  "rights": "own",
+  "product": "video-to-gif-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/video-to-gif/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 3.351,
+      "saved": 9.605,
+      "end": 11.208
+    },
+    "downloads": {
+      "assets/fixtures/out/video-to-gif-id.bin": 9.002
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-to-gif-id-run-916"
+}

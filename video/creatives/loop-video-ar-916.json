@@ -1,0 +1,430 @@
+{
+  "title": "Loop Video: free, online, in your browser — tool demo 9:16",
+  "product": "loop-video-ar",
+  "format": "9:16",
+  "hook": "مكرر، مع الصوت ×4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "المقطع قصير؟",
+      "dur": 2.9,
+      "scene": {
+        "kind": "plain",
+        "label": "قصير جدًا"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "مكرر، مع الصوت",
+      "value": "×4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "تكرار الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/loop-video.mp4",
+        "labels": [
+          "0:03.8",
+          "0:11.4 · ×3"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.369,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-ar-run-916.mp4",
+      "from": 3.369,
+      "to": 9.179,
+      "step": 2,
+      "text": "حدّد التكرار",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/loop-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "×4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "مقتارك",
+          0.0,
+          0.66
+        ],
+        [
+          "أقصر",
+          0.66,
+          1.16
+        ],
+        [
+          "من",
+          1.16,
+          1.3
+        ],
+        [
+          "أن",
+          1.3,
+          1.4
+        ],
+        [
+          "ينفع",
+          1.4,
+          1.76
+        ],
+        [
+          "للمنشور؟",
+          1.76,
+          2.44
+        ],
+        [
+          "مكرر",
+          3.06,
+          3.74
+        ],
+        [
+          "مع",
+          3.74,
+          3.96
+        ],
+        [
+          "الصوت",
+          3.96,
+          4.76
+        ],
+        [
+          "مجاناً",
+          4.76,
+          5.64
+        ],
+        [
+          "مباشرة",
+          5.64,
+          6.46
+        ],
+        [
+          "في",
+          6.46,
+          6.72
+        ],
+        [
+          "متصفحك",
+          6.72,
+          7.48
+        ],
+        [
+          "أفلت",
+          7.48,
+          8.52
+        ],
+        [
+          "فيديو",
+          8.52,
+          8.84
+        ],
+        [
+          "هنا",
+          8.84,
+          8.98
+        ],
+        [
+          "لا",
+          8.98,
+          9.54
+        ],
+        [
+          "يغادر",
+          9.54,
+          10.1
+        ],
+        [
+          "جهازك",
+          10.1,
+          10.54
+        ],
+        [
+          "أبداً",
+          10.54,
+          11.0
+        ],
+        [
+          "من",
+          11.38,
+          11.88
+        ],
+        [
+          "مرتين",
+          11.88,
+          12.48
+        ],
+        [
+          "إلى",
+          12.48,
+          12.7
+        ],
+        [
+          "عشر",
+          12.7,
+          13.16
+        ],
+        [
+          "في",
+          13.16,
+          13.62
+        ],
+        [
+          "ملف",
+          13.62,
+          13.92
+        ],
+        [
+          "واحد",
+          13.92,
+          14.38
+        ],
+        [
+          "مجاني",
+          14.38,
+          15.68
+        ],
+        [
+          "وخاص",
+          15.68,
+          16.2
+        ],
+        [
+          "يعمل",
+          16.2,
+          16.74
+        ],
+        [
+          "على",
+          16.74,
+          16.82
+        ],
+        [
+          "جهازك",
+          16.82,
+          17.38
+        ],
+        [
+          "ولا",
+          17.38,
+          17.96
+        ],
+        [
+          "شيء",
+          17.96,
+          18.26
+        ],
+        [
+          "يرفع",
+          18.26,
+          18.56
+        ]
+      ],
+      "from": 8.0,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/loop-video-ar-voice.wav",
+      "text": "مقطعك أقصر من أن ينفع للمنشور؟ مكرر، مع الصوت. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. من مرتين إلى عشر، في ملف واحد. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "loop-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/loop-video-ar-916.mp4",
+  "poster": "out/loop-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "9c10ce0c2728765e15a6ea4757eedac3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

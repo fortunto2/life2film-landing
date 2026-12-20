@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/key-finder/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Bu şarkı hangi tonda?",
+  "line": "İki şarkıyı karıştırıyorsun ama hangi tonda?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Kulakla tahmin"
+  }
+ },
+ "hook": {
+  "text": "Ton ve Camelot kodu",
+  "value": "8A",
+  "unit": "",
+  "line": "Ton ve Camelot kodu. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/key-finder-tr.png",
+   "labels": [
+    "",
+    "Ton bulundu"
+   ]
+  },
+  "tag": "Şarkı tonu · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Şarkıyı bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Tonu dinler ve Camelot kodunu verir.",
+   "text": "Şarkıyı bırak",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Song Key Finder: free, online, in your browser",
+  "description": "Find a song's key and its Camelot code for harmonic mixing, with a second guess when it is close.",
+  "tags": [
+   "song key finder",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/resize-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "الملف أكبر من أن يُرسل؟",
+  "line": "ملف 4K أكبر من أن يُرسل إلى أي مكان؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "file": "clip-4k.mp4",
+   "size": "4.1 GB",
+   "label": "ملف كبير جدًا"
+  }
+ },
+ "hook": {
+  "text": "أصغر، وبالشكل نفسه",
+  "value": "720p",
+  "unit": "",
+  "line": "أصغر، وبالشكل نفسه. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/resize-video.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1280×720 · 6.2 MB · −64%"
+   ]
+  },
+  "tag": "تغيير حجم الفيديو · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "من 4K إلى 1080p، ومن 1080p إلى 720p.",
+   "text": "اختر الحجم",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Resize Video: free, online, in your browser",
+  "description": "Change a video’s resolution: 4K to 1080p, 1080p to 720p and so on, shape kept.",
+  "tags": [
+   "resize video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

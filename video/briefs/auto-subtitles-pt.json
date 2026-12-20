@@ -1,0 +1,96 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/auto-subtitles/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Digitando legenda na mão?",
+  "line": "Ainda digitando legenda na mão?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Digitando cada palavra"
+  }
+ },
+ "hook": {
+  "text": "Legendas a partir da fala",
+  "value": "SRT",
+  "unit": "",
+  "line": "Legendas a partir da fala. Grátis, direto no navegador.",
+  "show": {
+   "kind": "captions",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "text": [
+    "Hi, this is a quick video about our trip to Chicago.",
+    "We walked all day and the city was beautiful.",
+    "Tomorrow we take the train to San Francisco."
+   ],
+   "labels": [
+    "",
+    "Legendas"
+   ]
+  },
+  "tag": "Legendas automáticas · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "O Whisper escreve cada palavra, direto no navegador.",
+   "text": "Ele escuta",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Auto Subtitles: free, online, in your browser",
+  "description": "Speech to SRT or VTT in your browser with Whisper, then burn them in with one more click.",
+  "tags": [
+   "auto subtitles",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

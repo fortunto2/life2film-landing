@@ -1,0 +1,441 @@
+{
+  "title": "Crop Video: free, online, in your browser — tool demo 9:16",
+  "product": "crop-video-ru",
+  "format": "9:16",
+  "hook": "Кадр под ленту 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Горизонтальное видео для Reels?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Мелко в ленте"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Кадр под ленту",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Обрезать видео по размеру · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/crop-video.mp4",
+        "labels": [
+          "Широкое",
+          "Обрезанное"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-ru-run-916.mp4",
+      "from": 1.318,
+      "to": 3.408,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-crop-video-ru-run-916.mp4",
+      "from": 3.408,
+      "to": 10.605,
+      "step": 2,
+      "text": "Выберите кадр",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/crop-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "В",
+          0.0,
+          0.26
+        ],
+        [
+          "Reels",
+          0.26,
+          0.54
+        ],
+        [
+          "ваше",
+          0.54,
+          0.82
+        ],
+        [
+          "горизонтальное",
+          0.82,
+          1.44
+        ],
+        [
+          "видео",
+          1.44,
+          1.82
+        ],
+        [
+          "крошечное?",
+          1.82,
+          2.54
+        ],
+        [
+          "Кадр",
+          3.0,
+          3.7
+        ],
+        [
+          "под",
+          3.7,
+          3.86
+        ],
+        [
+          "вертикальную",
+          3.86,
+          4.46
+        ],
+        [
+          "ленту.",
+          4.46,
+          5.0
+        ],
+        [
+          "Бесплатно,",
+          5.14,
+          5.84
+        ],
+        [
+          "прямо",
+          5.84,
+          6.16
+        ],
+        [
+          "в",
+          6.16,
+          6.36
+        ],
+        [
+          "браузере.",
+          6.36,
+          6.76
+        ],
+        [
+          "Бросьте",
+          7.4,
+          8.1
+        ],
+        [
+          "видео",
+          8.1,
+          8.38
+        ],
+        [
+          "сюда.",
+          8.38,
+          8.68
+        ],
+        [
+          "Оно",
+          8.9,
+          9.32
+        ],
+        [
+          "не",
+          9.32,
+          9.4
+        ],
+        [
+          "покинет",
+          9.4,
+          9.92
+        ],
+        [
+          "ваш",
+          9.92,
+          10.06
+        ],
+        [
+          "компьютер.",
+          10.06,
+          10.62
+        ],
+        [
+          "Перетащите",
+          11.18,
+          11.88
+        ],
+        [
+          "рамку",
+          11.88,
+          12.4
+        ],
+        [
+          "на",
+          12.4,
+          12.6
+        ],
+        [
+          "главное.",
+          12.6,
+          13.0
+        ],
+        [
+          "Бесплатно",
+          14.12,
+          14.82
+        ],
+        [
+          "и",
+          14.82,
+          14.92
+        ],
+        [
+          "приватно.",
+          14.92,
+          15.54
+        ],
+        [
+          "Все",
+          15.6,
+          16.04
+        ],
+        [
+          "работает",
+          16.04,
+          16.46
+        ],
+        [
+          "на",
+          16.46,
+          16.68
+        ],
+        [
+          "вашем",
+          16.68,
+          16.98
+        ],
+        [
+          "компьютере.",
+          16.98,
+          17.5
+        ],
+        [
+          "Ничего",
+          17.54,
+          18.04
+        ],
+        [
+          "не",
+          18.04,
+          18.28
+        ],
+        [
+          "загружается.",
+          18.28,
+          18.82
+        ]
+      ],
+      "from": 7.4,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/crop-video-ru-voice.wav",
+      "text": "В Reels ваше горизонтальное видео крошечное? Кадр под вертикальную ленту. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Перетащите рамку на главное. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "crop-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/crop-video-ru-916.mp4",
+  "poster": "out/crop-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a89ac6dd8adcd476c892862ac95b6dba"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

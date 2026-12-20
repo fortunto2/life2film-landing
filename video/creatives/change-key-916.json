@@ -1,0 +1,444 @@
+{
+  "title": "Change Key of a Song: free, online, in your browser — tool demo 9:16",
+  "product": "change-key",
+  "format": "9:16",
+  "hook": "Same tempo, new key −2",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Song too high to sing?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "uneven",
+        "label": "Too high to sing"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Same tempo, new key",
+      "value": "−2",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Change Key of a Song · free, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/change-key-hear-before.wav",
+        "after": "assets/change-key-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-run-916.mp4",
+      "from": 1.308,
+      "to": 4.416,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-run-916.mp4",
+      "from": 4.416,
+      "to": 8.256,
+      "step": 2,
+      "text": "Shift the key",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/change-key",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−2",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "The",
+          0.0,
+          0.26
+        ],
+        [
+          "song",
+          0.26,
+          0.5
+        ],
+        [
+          "is",
+          0.5,
+          0.7
+        ],
+        [
+          "too",
+          0.7,
+          0.94
+        ],
+        [
+          "high",
+          0.94,
+          1.26
+        ],
+        [
+          "to",
+          1.26,
+          1.44
+        ],
+        [
+          "sing",
+          1.44,
+          1.62
+        ],
+        [
+          "along?",
+          1.62,
+          1.8
+        ],
+        [
+          "Drop",
+          8.58,
+          9.1
+        ],
+        [
+          "a",
+          9.1,
+          9.26
+        ],
+        [
+          "song",
+          9.26,
+          9.46
+        ],
+        [
+          "in.",
+          9.46,
+          9.72
+        ],
+        [
+          "It",
+          9.84,
+          10.08
+        ],
+        [
+          "never",
+          10.08,
+          10.44
+        ],
+        [
+          "leaves",
+          10.44,
+          10.72
+        ],
+        [
+          "your",
+          10.72,
+          10.9
+        ],
+        [
+          "computer.",
+          10.9,
+          11.22
+        ],
+        [
+          "Move",
+          11.8,
+          12.32
+        ],
+        [
+          "it",
+          12.32,
+          12.46
+        ],
+        [
+          "up",
+          12.46,
+          12.58
+        ],
+        [
+          "or",
+          12.58,
+          12.7
+        ],
+        [
+          "down,",
+          12.7,
+          13.0
+        ],
+        [
+          "the",
+          13.16,
+          13.48
+        ],
+        [
+          "tempo",
+          13.48,
+          13.8
+        ],
+        [
+          "stays.",
+          13.8,
+          14.12
+        ],
+        [
+          "Free",
+          14.94,
+          15.46
+        ],
+        [
+          "and",
+          15.46,
+          15.76
+        ],
+        [
+          "private.",
+          15.76,
+          16.18
+        ],
+        [
+          "It",
+          16.4,
+          16.7
+        ],
+        [
+          "runs",
+          16.7,
+          16.88
+        ],
+        [
+          "on",
+          16.88,
+          17.04
+        ],
+        [
+          "your",
+          17.04,
+          17.14
+        ],
+        [
+          "computer",
+          17.14,
+          17.54
+        ],
+        [
+          "and",
+          17.54,
+          17.88
+        ],
+        [
+          "nothing",
+          17.88,
+          18.22
+        ],
+        [
+          "is",
+          18.22,
+          18.42
+        ],
+        [
+          "uploaded.",
+          18.42,
+          18.68
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 15.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/change-key-voice.wav",
+      "text": "The song is too high to sing along? Same tempo, new key. Free, right in your browser. Drop a song in. It never leaves your computer. Move it up or down, the tempo stays. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.65,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/change-key-hear-before.wav",
+        "at": 3.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/change-key-hear-after.wav",
+        "at": 5.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.95,
+        8.35
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "change-key-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/change-key-916.mp4",
+  "poster": "out/change-key-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f69d0c9d7b95226643c41553b26ff6a9"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 1.7,
+      "centroid_shift": 0.402,
+      "why": "heard: 1.7 dB apart, centroid 40.2%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -11.7,
+          "bands": [
+            -19.9,
+            -44.8,
+            -49.5
+          ],
+          "centroid": 971.3118124999995,
+          "seconds": 2.389333
+        },
+        "after": {
+          "db": -12.0,
+          "bands": [
+            -20.6,
+            -46.5,
+            -50.0
+          ],
+          "centroid": 580.4845522123894,
+          "seconds": 2.4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "title": "Video Info: free, online, in your browser — tool demo 9:16",
+  "product": "video-info-ru",
+  "format": "9:16",
+  "hook": "Все детали файла 30 fps",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Что в этом файле?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "96 MB",
+        "label": "Загрузка не прошла"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Все детали файла",
+      "value": "30",
+      "unit": "fps",
+      "beat0": 0.0,
+      "tag": "Информация о видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/video-info-ru.png",
+        "labels": [
+          "",
+          "Что в этом файле"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-ru-run-916.mp4",
+      "from": 1.309,
+      "to": 3.36,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-info-ru-run-916.mp4",
+      "from": 3.36,
+      "to": 5.567,
+      "step": 2,
+      "text": "Бросьте файл",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-info",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "30",
+            "sub": "fps"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.499999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Почему",
+          0.0,
+          0.42
+        ],
+        [
+          "этот",
+          0.42,
+          0.74
+        ],
+        [
+          "файл",
+          0.74,
+          1.22
+        ],
+        [
+          "не",
+          1.22,
+          1.32
+        ],
+        [
+          "загружается?",
+          1.32,
+          1.98
+        ],
+        [
+          "Все",
+          2.72,
+          3.14
+        ],
+        [
+          "детали",
+          3.14,
+          3.68
+        ],
+        [
+          "файла.",
+          3.68,
+          4.1
+        ],
+        [
+          "Бесплатно.",
+          4.14,
+          4.98
+        ],
+        [
+          "Прямо",
+          4.98,
+          5.5
+        ],
+        [
+          "в",
+          5.5,
+          5.5
+        ],
+        [
+          "браузере.",
+          5.5,
+          5.94
+        ],
+        [
+          "Бросьте",
+          6.5,
+          7.34
+        ],
+        [
+          "видео",
+          7.34,
+          7.58
+        ],
+        [
+          "сюда.",
+          7.58,
+          7.88
+        ],
+        [
+          "Оно",
+          8.1,
+          8.5
+        ],
+        [
+          "не",
+          8.5,
+          8.6
+        ],
+        [
+          "покинет",
+          8.6,
+          9.12
+        ],
+        [
+          "ваш",
+          9.12,
+          9.26
+        ],
+        [
+          "компьютер.",
+          9.26,
+          9.82
+        ],
+        [
+          "Кодек,",
+          10.16,
+          11.0
+        ],
+        [
+          "битрейт,",
+          11.02,
+          11.76
+        ],
+        [
+          "частота",
+          11.88,
+          12.4
+        ],
+        [
+          "кадров",
+          12.4,
+          12.92
+        ],
+        [
+          "за",
+          12.92,
+          13.28
+        ],
+        [
+          "секунду.",
+          13.28,
+          13.8
+        ],
+        [
+          "Бесплатно",
+          14.48,
+          15.32
+        ],
+        [
+          "и",
+          15.32,
+          15.42
+        ],
+        [
+          "приватно.",
+          15.42,
+          16.04
+        ],
+        [
+          "Все",
+          16.1,
+          16.54
+        ],
+        [
+          "работает",
+          16.54,
+          16.96
+        ],
+        [
+          "на",
+          16.96,
+          17.18
+        ],
+        [
+          "вашем",
+          17.18,
+          17.48
+        ],
+        [
+          "компьютере.",
+          17.48,
+          18.0
+        ],
+        [
+          "Ничего",
+          18.04,
+          18.54
+        ],
+        [
+          "не",
+          18.54,
+          18.76
+        ],
+        [
+          "загружается.",
+          18.76,
+          19.3
+        ]
+      ],
+      "from": 6.6,
+      "to": 14.499999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-info-ru-voice.wav",
+      "text": "Почему этот файл не загружается? Все детали файла. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Кодек, битрейт, частота кадров, за секунду. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.149999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.049999999999999,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-info-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-info-ru-916.mp4",
+  "poster": "out/video-info-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "762711ec36164a94f1b56d63536bfe1d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video-ar",
+  "format": "9:16",
+  "hook": "من الصور إلى فيلم 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "صور لا أحد يتصفحها؟",
+      "dur": 2.7,
+      "scene": {
+        "kind": "many",
+        "label": "صور لا أحد يفتحها"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "من الصور إلى فيلم",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "فيديو من الصور · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 صور",
+          "فيلم واحد · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 3.357,
+      "step": 1,
+      "text": "أفلت صورك",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-ar-run-916.mp4",
+      "from": 3.357,
+      "to": 9.553,
+      "step": 2,
+      "text": "أضف أغنية",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/photos-to-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "مجلد",
+          0.0,
+          0.56
+        ],
+        [
+          "صور",
+          0.56,
+          0.96
+        ],
+        [
+          "لا",
+          0.96,
+          1.12
+        ],
+        [
+          "أحد",
+          1.12,
+          1.44
+        ],
+        [
+          "يتصفحه؟",
+          1.44,
+          2.14
+        ],
+        [
+          "من",
+          2.42,
+          2.96
+        ],
+        [
+          "الصور",
+          2.96,
+          3.34
+        ],
+        [
+          "إلى",
+          3.34,
+          3.46
+        ],
+        [
+          "فيلم",
+          3.46,
+          4.06
+        ],
+        [
+          "مجاناً",
+          4.06,
+          4.98
+        ],
+        [
+          "مباشرة",
+          4.98,
+          5.72
+        ],
+        [
+          "في",
+          5.72,
+          5.96
+        ],
+        [
+          "متصفحك",
+          5.96,
+          6.74
+        ],
+        [
+          "أفلت",
+          6.74,
+          7.74
+        ],
+        [
+          "صورك",
+          7.74,
+          8.14
+        ],
+        [
+          "هنا",
+          8.14,
+          8.32
+        ],
+        [
+          "لا",
+          8.32,
+          8.92
+        ],
+        [
+          "تغادر",
+          8.92,
+          9.48
+        ],
+        [
+          "جهازك",
+          9.48,
+          9.96
+        ],
+        [
+          "أبداً",
+          9.96,
+          10.52
+        ],
+        [
+          "تقريب",
+          11.02,
+          11.56
+        ],
+        [
+          "بطيء",
+          11.56,
+          11.9
+        ],
+        [
+          "لكل",
+          11.9,
+          12.3
+        ],
+        [
+          "صورة",
+          12.3,
+          12.84
+        ],
+        [
+          "على",
+          12.84,
+          13.06
+        ],
+        [
+          "إيقاع",
+          13.06,
+          13.48
+        ],
+        [
+          "أغنيتك",
+          13.48,
+          14.14
+        ],
+        [
+          "مجاني",
+          14.14,
+          15.38
+        ],
+        [
+          "وخاص",
+          15.38,
+          15.88
+        ],
+        [
+          "يعمل",
+          15.88,
+          16.44
+        ],
+        [
+          "على",
+          16.44,
+          16.52
+        ],
+        [
+          "جهازك",
+          16.52,
+          17.06
+        ],
+        [
+          "ولا",
+          17.06,
+          17.66
+        ],
+        [
+          "شيء",
+          17.66,
+          17.96
+        ],
+        [
+          "يرفع",
+          17.96,
+          18.24
+        ]
+      ],
+      "from": 7.2,
+      "to": 14.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-ar-voice.wav",
+      "text": "مجلد صور لا أحد يتصفحه؟ من الصور إلى فيلم. مجانًا، مباشرة في متصفحك. أفلت صورك هنا. لا تغادر جهازك أبدًا. تقريب بطيء لكل صورة، على إيقاع أغنيتك. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-ar-916.mp4",
+  "poster": "out/photos-to-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "af7a200bd2286f8bb9f4073fcfffa2ae"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

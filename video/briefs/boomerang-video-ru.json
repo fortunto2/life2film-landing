@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/boomerang-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Скучный клип?",
+  "line": "Клип, который кончается за секунду?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Кончается за секунду"
+  }
+ },
+ "hook": {
+  "text": "Вперёд, назад, и снова",
+  "value": "LOOP",
+  "unit": "",
+  "line": "Вперёд, назад и снова. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/boomerang-video.mp4",
+   "labels": [
+    "Клип",
+    "Бумеранг"
+   ]
+  },
+  "tag": "Бумеранг из видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Вперёд, назад, снова: в один клик.",
+   "text": "Сделайте петлю",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Boomerang Video Maker: free, online, in your browser",
+  "description": "Turn a short clip into a boomerang: forward, backward, again.",
+  "tags": [
+   "boomerang video maker",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

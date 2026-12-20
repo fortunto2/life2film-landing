@@ -1,0 +1,430 @@
+{
+  "title": "Video Filters: free, online, in your browser — tool demo 9:16",
+  "product": "video-filters-ru",
+  "format": "9:16",
+  "hook": "Ярче, теплее, любой вид +40%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Слишком тёмное видео?",
+      "dur": 2.5,
+      "scene": {
+        "kind": "dark",
+        "label": "Слишком темно"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Ярче, теплее, любой вид",
+      "value": "+40%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Фильтры для видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina-dark.mp4",
+        "after": "assets/fixtures/out/video-filters.mp4",
+        "labels": [
+          "Оригинал",
+          "С фильтром"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-ru-run-916.mp4",
+      "from": 1.31,
+      "to": 9.596,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-ru-run-916.mp4",
+      "from": 9.596,
+      "to": 14.807,
+      "step": 2,
+      "text": "Выберите фильтр",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-filters",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+40%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.900000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Видео",
+          0.0,
+          0.48
+        ],
+        [
+          "получилось",
+          0.48,
+          0.7
+        ],
+        [
+          "слишком",
+          0.7,
+          1.3
+        ],
+        [
+          "темным?",
+          1.3,
+          1.92
+        ],
+        [
+          "Ярче,",
+          2.28,
+          3.02
+        ],
+        [
+          "теплее,",
+          3.18,
+          3.84
+        ],
+        [
+          "в",
+          3.84,
+          4.06
+        ],
+        [
+          "любом",
+          4.06,
+          4.34
+        ],
+        [
+          "стиле.",
+          4.34,
+          4.8
+        ],
+        [
+          "Бесплатно,",
+          4.84,
+          5.58
+        ],
+        [
+          "прямо",
+          5.58,
+          5.96
+        ],
+        [
+          "в",
+          5.96,
+          6.2
+        ],
+        [
+          "браузере.",
+          6.2,
+          6.68
+        ],
+        [
+          "Бросьте",
+          7.26,
+          8.0
+        ],
+        [
+          "видео",
+          8.0,
+          8.28
+        ],
+        [
+          "сюда,",
+          8.28,
+          8.58
+        ],
+        [
+          "оно",
+          8.8,
+          9.16
+        ],
+        [
+          "не",
+          9.16,
+          9.32
+        ],
+        [
+          "покинет",
+          9.32,
+          9.82
+        ],
+        [
+          "ваш",
+          9.82,
+          9.96
+        ],
+        [
+          "компьютер.",
+          9.96,
+          10.54
+        ],
+        [
+          "С",
+          10.95,
+          11.32
+        ],
+        [
+          "живым",
+          11.32,
+          11.8
+        ],
+        [
+          "предпросмотром.",
+          11.8,
+          12.7
+        ],
+        [
+          "Бесплатно",
+          13.98,
+          14.72
+        ],
+        [
+          "и",
+          14.72,
+          14.82
+        ],
+        [
+          "приватно.",
+          14.82,
+          15.44
+        ],
+        [
+          "Все",
+          15.5,
+          15.94
+        ],
+        [
+          "работает",
+          15.94,
+          16.36
+        ],
+        [
+          "на",
+          16.36,
+          16.58
+        ],
+        [
+          "вашем",
+          16.58,
+          16.88
+        ],
+        [
+          "компьютере,",
+          16.88,
+          17.42
+        ],
+        [
+          "ничего",
+          17.46,
+          17.9
+        ],
+        [
+          "не",
+          17.9,
+          18.18
+        ],
+        [
+          "загружается.",
+          18.18,
+          18.72
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 13.900000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-filters-ru-voice.wav",
+      "text": "Видео получилось слишком тёмным? Ярче, теплее, в любом стиле. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. С живым предпросмотром. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.550000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.450000000000003,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-filters-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-filters-ru-916.mp4",
+  "poster": "out/video-filters-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "5e85105048e38bca763f7d5237d4ade4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

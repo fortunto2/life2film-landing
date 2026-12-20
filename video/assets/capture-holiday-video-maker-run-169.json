@@ -1,0 +1,32 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-holiday-video-maker-run-169.mp4",
+  "rights": "own",
+  "product": "holiday-video-maker",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/holiday-video-maker/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.314,
+      "edit": 3.578,
+      "run": 6.805,
+      "saved": 24.07,
+      "end": 25.674
+    },
+    "downloads": {
+      "assets/fixtures/out/holiday-video-maker.bin": 23.464
+    }
+  },
+  "kind": "asset",
+  "id": "capture-holiday-video-maker-run-169"
+}

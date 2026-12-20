@@ -1,0 +1,99 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/remove-silence-from-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Паузы убивают видео?",
+  "line": "Долгие паузы убивают ваше видео?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "18:40",
+   "label": "Паузы повсюду"
+  }
+ },
+ "hook": {
+  "text": "Все паузы вырезаны",
+  "value": "−30%",
+  "unit": "",
+  "line": "Каждая пауза вырезана. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:09.1 · −4.0 с"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/remove-silence-from-video.bin",
+   "each": 4.0,
+   "from": 0.0
+  },
+  "tag": "Убрать паузы из видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Картинка и звук режутся вместе.",
+   "text": "Вырежьте тишину",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Silence from Video: free, online, in your browser",
+  "description": "Cut the pauses out of a talking video (jump cut), picture and sound together.",
+  "tags": [
+   "remove silence from video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

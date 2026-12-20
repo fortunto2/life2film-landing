@@ -1,0 +1,437 @@
+{
+  "title": "Video to GIF: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-gif-ru",
+  "format": "9:16",
+  "hook": "GIF из любого клипа GIF",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Нужен GIF?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "38 MB",
+        "label": "Чату нужен GIF"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "GIF из любого клипа",
+      "value": "GIF",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Видео в GIF · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/video-to-gif.mp4",
+        "labels": [
+          "MP4",
+          "GIF"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-ru-run-916.mp4",
+      "from": 1.311,
+      "to": 3.366,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-ru-run-916.mp4",
+      "from": 3.366,
+      "to": 11.089,
+      "step": 2,
+      "text": "Выберите момент",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-to-gif",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "GIF",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Чат",
+          0.0,
+          0.38
+        ],
+        [
+          "принимает",
+          0.38,
+          0.9
+        ],
+        [
+          "только",
+          0.9,
+          1.12
+        ],
+        [
+          "GIF?",
+          1.12,
+          1.56
+        ],
+        [
+          "GIF",
+          2.22,
+          2.96
+        ],
+        [
+          "из",
+          2.96,
+          3.22
+        ],
+        [
+          "любого",
+          3.22,
+          3.66
+        ],
+        [
+          "клипа.",
+          3.66,
+          4.06
+        ],
+        [
+          "Бесплатно,",
+          4.3,
+          5.04
+        ],
+        [
+          "прямо",
+          5.04,
+          5.4
+        ],
+        [
+          "в",
+          5.4,
+          5.6
+        ],
+        [
+          "браузере.",
+          5.6,
+          6.02
+        ],
+        [
+          "Бросьте",
+          6.66,
+          7.4
+        ],
+        [
+          "видео",
+          7.4,
+          7.68
+        ],
+        [
+          "сюда.",
+          7.68,
+          7.98
+        ],
+        [
+          "Оно",
+          8.18,
+          8.62
+        ],
+        [
+          "не",
+          8.62,
+          8.7
+        ],
+        [
+          "покинет",
+          8.7,
+          9.2
+        ],
+        [
+          "ваш",
+          9.2,
+          9.36
+        ],
+        [
+          "компьютер.",
+          9.36,
+          9.9
+        ],
+        [
+          "Начало,",
+          10.46,
+          11.2
+        ],
+        [
+          "длина,",
+          11.3,
+          11.88
+        ],
+        [
+          "частота",
+          12.06,
+          12.68
+        ],
+        [
+          "кадров,",
+          12.68,
+          13.18
+        ],
+        [
+          "ширина.",
+          13.34,
+          13.9
+        ],
+        [
+          "Бесплатно",
+          14.68,
+          15.42
+        ],
+        [
+          "и",
+          15.42,
+          15.54
+        ],
+        [
+          "приватно.",
+          15.54,
+          16.14
+        ],
+        [
+          "Все",
+          16.2,
+          16.64
+        ],
+        [
+          "работает",
+          16.64,
+          17.06
+        ],
+        [
+          "на",
+          17.06,
+          17.28
+        ],
+        [
+          "вашем",
+          17.28,
+          17.58
+        ],
+        [
+          "компьютере.",
+          17.58,
+          18.08
+        ],
+        [
+          "Ничего",
+          18.14,
+          18.64
+        ],
+        [
+          "не",
+          18.64,
+          18.88
+        ],
+        [
+          "загружается.",
+          18.88,
+          19.4
+        ]
+      ],
+      "from": 6.700000000000001,
+      "to": 14.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-gif-ru-voice.wav",
+      "text": "Чат принимает только GIF? GIF из любого клипа. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Начало, длина, частота кадров, ширина. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-gif-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-gif-ru-916.mp4",
+  "poster": "out/video-to-gif-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3f7106e27ab343543f2591d01a0b1dfa"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video-ru",
+  "format": "9:16",
+  "hook": "Подпись, читаемая везде Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Без звука никто не смотрит?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "muted",
+        "label": "Без звука"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Подпись, читаемая везде",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Добавить текст на видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "До",
+          "После"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-ru-run-916.mp4",
+      "from": 1.308,
+      "to": 4.993,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-ru-run-916.mp4",
+      "from": 4.993,
+      "to": 10.73,
+      "step": 2,
+      "text": "Напишите подпись",
+      "dur": 4.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/add-text-to-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Большинство",
+          0.0,
+          0.7
+        ],
+        [
+          "смотрит",
+          0.7,
+          1.14
+        ],
+        [
+          "видео",
+          1.14,
+          1.42
+        ],
+        [
+          "без",
+          1.42,
+          1.72
+        ],
+        [
+          "звука.",
+          1.72,
+          2.26
+        ],
+        [
+          "Подпись,",
+          2.98,
+          3.58
+        ],
+        [
+          "которая",
+          3.62,
+          3.88
+        ],
+        [
+          "видна",
+          3.88,
+          4.36
+        ],
+        [
+          "везде,",
+          4.36,
+          4.68
+        ],
+        [
+          "бесплатно,",
+          4.76,
+          5.66
+        ],
+        [
+          "прямо",
+          5.66,
+          6.04
+        ],
+        [
+          "в",
+          6.04,
+          6.24
+        ],
+        [
+          "браузере.",
+          6.24,
+          6.66
+        ],
+        [
+          "Бросьте",
+          7.4,
+          8.0
+        ],
+        [
+          "видео",
+          8.0,
+          8.28
+        ],
+        [
+          "сюда,",
+          8.28,
+          8.58
+        ],
+        [
+          "оно",
+          8.8,
+          9.16
+        ],
+        [
+          "не",
+          9.16,
+          9.32
+        ],
+        [
+          "покинет",
+          9.32,
+          9.82
+        ],
+        [
+          "ваш",
+          9.82,
+          9.96
+        ],
+        [
+          "компьютер.",
+          9.96,
+          10.54
+        ],
+        [
+          "Введите",
+          10.98,
+          11.58
+        ],
+        [
+          "текст,",
+          11.58,
+          12.04
+        ],
+        [
+          "выберите",
+          12.14,
+          12.6
+        ],
+        [
+          "вверх",
+          12.6,
+          13.16
+        ],
+        [
+          "или",
+          13.16,
+          13.28
+        ],
+        [
+          "низ,",
+          13.28,
+          13.58
+        ],
+        [
+          "и",
+          13.84,
+          14.16
+        ],
+        [
+          "он",
+          14.16,
+          14.32
+        ],
+        [
+          "читается.",
+          14.32,
+          14.76
+        ],
+        [
+          "Бесплатно",
+          15.82,
+          16.42
+        ],
+        [
+          "и",
+          16.42,
+          16.52
+        ],
+        [
+          "приватно,",
+          16.52,
+          17.16
+        ],
+        [
+          "все",
+          17.2,
+          17.64
+        ],
+        [
+          "работает",
+          17.64,
+          18.06
+        ],
+        [
+          "на",
+          18.06,
+          18.28
+        ],
+        [
+          "вашем",
+          18.28,
+          18.58
+        ],
+        [
+          "компьютере,",
+          18.58,
+          19.1
+        ],
+        [
+          "ничего",
+          19.16,
+          19.6
+        ],
+        [
+          "не",
+          19.6,
+          19.88
+        ],
+        [
+          "загружается.",
+          19.88,
+          20.4
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 15.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-ru-voice.wav",
+      "text": "Большинство смотрит видео без звука. Подпись, которую видно везде. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Введите текст, выберите верх или низ, и он читается. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-ru-916.mp4",
+  "poster": "out/add-text-to-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "db81927969ffbeea45bfde0d600ea4f4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-progress-bar/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Зрители уходят слишком рано?",
+  "line": "Зрители уходят из вашего видео слишком рано?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Смахнули"
+  }
+ },
+ "hook": {
+  "text": "Полоса, что удерживает",
+  "value": "100%",
+  "unit": "",
+  "line": "Полоса, которая удерживает зрителя. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/video-progress-bar.mp4",
+   "labels": [
+    "",
+    "Полоса прогресса"
+   ]
+  },
+  "tag": "Полоса прогресса на видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Она заполняется, пока идёт видео.",
+   "text": "Добавьте полосу",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Progress Bar to Video: free, online, in your browser",
+  "description": "A thin bar along the edge that fills as the video plays.",
+  "tags": [
+   "add progress bar to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+  "title": "Merge Videos: free, online, in your browser — tool demo 9:16",
+  "product": "merge-videos-ru",
+  "format": "9:16",
+  "hook": "Склеено в вашем порядке 1 видео",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Пять клипов, одно видео?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "many",
+        "label": "5 клипов"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Склеено в вашем порядке",
+      "value": "1",
+      "unit": "видео",
+      "beat0": 0.0,
+      "tag": "Объединить видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1.mp4",
+        "after": "assets/fixtures/out/merge-videos.mp4",
+        "labels": [
+          "3 клипа",
+          "Один фильм · 0:14.9"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-ru-run-916.mp4",
+      "from": 1.307,
+      "to": 3.355,
+      "step": 1,
+      "text": "Добавьте клипы",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-merge-videos-ru-run-916.mp4",
+      "from": 3.355,
+      "to": 9.477,
+      "step": 2,
+      "text": "Расставьте порядок",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/merge-videos",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1",
+            "sub": "видео"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Пять",
+          0.0,
+          0.36
+        ],
+        [
+          "клипов,",
+          0.36,
+          0.82
+        ],
+        [
+          "которые",
+          0.98,
+          1.3
+        ],
+        [
+          "должны",
+          1.3,
+          1.64
+        ],
+        [
+          "стать",
+          1.64,
+          1.96
+        ],
+        [
+          "одним",
+          1.96,
+          2.3
+        ],
+        [
+          "видео?",
+          2.3,
+          2.76
+        ],
+        [
+          "Склеено",
+          3.36,
+          4.04
+        ],
+        [
+          "в",
+          4.04,
+          4.22
+        ],
+        [
+          "вашем",
+          4.22,
+          4.6
+        ],
+        [
+          "порядке.",
+          4.6,
+          5.12
+        ],
+        [
+          "Бесплатно.",
+          5.34,
+          6.02
+        ],
+        [
+          "Прямо",
+          6.02,
+          6.52
+        ],
+        [
+          "в",
+          6.52,
+          6.54
+        ],
+        [
+          "браузере.",
+          6.54,
+          7.02
+        ],
+        [
+          "Бросьте",
+          7.76,
+          8.44
+        ],
+        [
+          "клипы",
+          8.44,
+          8.82
+        ],
+        [
+          "сюда.",
+          8.82,
+          9.0
+        ],
+        [
+          "Они",
+          9.2,
+          9.62
+        ],
+        [
+          "не",
+          9.62,
+          9.76
+        ],
+        [
+          "покинут",
+          9.76,
+          10.24
+        ],
+        [
+          "ваш",
+          10.24,
+          10.4
+        ],
+        [
+          "компьютер.",
+          10.4,
+          11.0
+        ],
+        [
+          "Перетащите",
+          11.54,
+          12.22
+        ],
+        [
+          "по",
+          12.22,
+          12.4
+        ],
+        [
+          "порядку",
+          12.4,
+          12.94
+        ],
+        [
+          "и",
+          12.94,
+          13.08
+        ],
+        [
+          "склейте.",
+          13.08,
+          13.54
+        ],
+        [
+          "Бесплатно",
+          14.54,
+          15.22
+        ],
+        [
+          "и",
+          15.22,
+          15.32
+        ],
+        [
+          "приватно.",
+          15.32,
+          15.94
+        ],
+        [
+          "Все",
+          16.0,
+          16.44
+        ],
+        [
+          "работает",
+          16.44,
+          16.86
+        ],
+        [
+          "на",
+          16.86,
+          17.08
+        ],
+        [
+          "вашем",
+          17.08,
+          17.38
+        ],
+        [
+          "компьютере.",
+          17.38,
+          17.9
+        ],
+        [
+          "Ничего",
+          17.94,
+          18.44
+        ],
+        [
+          "не",
+          18.44,
+          18.68
+        ],
+        [
+          "загружается.",
+          18.68,
+          19.2
+        ]
+      ],
+      "from": 7.7,
+      "to": 14.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/merge-videos-ru-voice.wav",
+      "text": "Пять клипов, которые должны стать одним видео? Склеено в вашем порядке. Бесплатно, прямо в браузере. Бросьте клипы сюда. Они не покинут ваш компьютер. Перетащите по порядку и склейте. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "merge-videos-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/merge-videos-ru-916.mp4",
+  "poster": "out/merge-videos-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "a4ed6faa0e217f2cdb471716a06ae6bb"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

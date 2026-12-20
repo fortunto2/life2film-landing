@@ -1,0 +1,440 @@
+{
+  "title": "Video to MP3: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-mp3-ru",
+  "format": "9:16",
+  "hook": "Звук в виде MP3 MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Нужен только звук?",
+      "dur": 2.5,
+      "scene": {
+        "kind": "plain",
+        "label": "Только звук"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Звук в виде MP3",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Видео в MP3 · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/video-to-mp3.mp3",
+        "labels": [
+          "MP4 · 1.6 МБ",
+          "MP3 · 91 КБ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-mp3-ru-run-916.mp4",
+      "from": 1.31,
+      "to": 3.349,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-mp3-ru-run-916.mp4",
+      "from": 3.349,
+      "to": 6.17,
+      "step": 2,
+      "text": "Выберите формат",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-to-mp3",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Нужен",
+          0.0,
+          0.44
+        ],
+        [
+          "только",
+          0.44,
+          0.6
+        ],
+        [
+          "звук",
+          0.6,
+          1.12
+        ],
+        [
+          "из",
+          1.12,
+          1.2
+        ],
+        [
+          "этого",
+          1.2,
+          1.36
+        ],
+        [
+          "видео?",
+          1.36,
+          1.72
+        ],
+        [
+          "Звук",
+          2.42,
+          3.02
+        ],
+        [
+          "в",
+          3.02,
+          3.06
+        ],
+        [
+          "виде",
+          3.06,
+          3.26
+        ],
+        [
+          "MP3.",
+          3.26,
+          4.16
+        ],
+        [
+          "Бесплатно,",
+          4.7,
+          5.3
+        ],
+        [
+          "прямо",
+          5.3,
+          5.64
+        ],
+        [
+          "в",
+          5.64,
+          5.82
+        ],
+        [
+          "браузере.",
+          5.82,
+          6.28
+        ],
+        [
+          "Бросьте",
+          7.0,
+          7.6
+        ],
+        [
+          "видео",
+          7.6,
+          7.88
+        ],
+        [
+          "сюда.",
+          7.88,
+          8.16
+        ],
+        [
+          "Оно",
+          8.4,
+          8.82
+        ],
+        [
+          "не",
+          8.82,
+          8.9
+        ],
+        [
+          "покинет",
+          8.9,
+          9.42
+        ],
+        [
+          "ваш",
+          9.42,
+          9.56
+        ],
+        [
+          "компьютер.",
+          9.56,
+          10.14
+        ],
+        [
+          "MP3,",
+          11.14,
+          11.74
+        ],
+        [
+          "WAV",
+          11.74,
+          12.34
+        ],
+        [
+          "или",
+          12.34,
+          12.68
+        ],
+        [
+          "Org.",
+          12.68,
+          13.04
+        ],
+        [
+          "Бесплатно",
+          14.32,
+          14.92
+        ],
+        [
+          "и",
+          14.92,
+          15.04
+        ],
+        [
+          "приватно.",
+          15.04,
+          15.64
+        ],
+        [
+          "Все",
+          15.7,
+          16.14
+        ],
+        [
+          "работает",
+          16.14,
+          16.56
+        ],
+        [
+          "на",
+          16.56,
+          16.78
+        ],
+        [
+          "вашем",
+          16.78,
+          17.08
+        ],
+        [
+          "компьютере.",
+          17.08,
+          17.6
+        ],
+        [
+          "Ничего",
+          17.64,
+          18.14
+        ],
+        [
+          "не",
+          18.14,
+          18.38
+        ],
+        [
+          "загружается.",
+          18.38,
+          18.9
+        ]
+      ],
+      "from": 6.9,
+      "to": 14.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-mp3-ru-voice.wav",
+      "text": "Нужен только звук из этого видео? Звук в виде MP3. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. MP3, WAV или OGG. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-mp3-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-mp3-ru-916.mp4",
+  "poster": "out/video-to-mp3-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "4455d2bdb4b582752844862eebfd1260"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

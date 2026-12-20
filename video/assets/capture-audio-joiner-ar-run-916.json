@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-audio-joiner-ar-run-916.mp4",
+  "rights": "own",
+  "product": "audio-joiner-ar",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ar/tools/audio-joiner/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.313,
+      "run": 3.388,
+      "saved": 5.515,
+      "end": 7.116
+    },
+    "downloads": {
+      "assets/fixtures/out/audio-joiner-ar.bin": 4.91
+    }
+  },
+  "kind": "asset",
+  "id": "capture-audio-joiner-ar-run-916"
+}

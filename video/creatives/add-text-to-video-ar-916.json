@@ -1,0 +1,435 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video-ar",
+  "format": "9:16",
+  "hook": "نص مقروء في كل مكان Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "لا أحد يشاهد بصوت؟",
+      "dur": 2.8,
+      "scene": {
+        "kind": "muted",
+        "label": "بلا صوت"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "نص مقروء في كل مكان",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "إضافة نص إلى الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "قبل",
+          "بعد"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 5.017,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-ar-run-916.mp4",
+      "from": 5.017,
+      "to": 10.226,
+      "step": 2,
+      "text": "اكتب نصك",
+      "dur": 4.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/add-text-to-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "معظم",
+          0.0,
+          0.52
+        ],
+        [
+          "الناس",
+          0.52,
+          0.84
+        ],
+        [
+          "يشاهدون",
+          0.84,
+          1.48
+        ],
+        [
+          "بلا",
+          1.48,
+          1.7
+        ],
+        [
+          "صوت.",
+          1.7,
+          2.22
+        ],
+        [
+          "نص",
+          2.72,
+          3.18
+        ],
+        [
+          "مقروء",
+          3.18,
+          3.8
+        ],
+        [
+          "في",
+          3.8,
+          3.92
+        ],
+        [
+          "كل",
+          3.92,
+          4.14
+        ],
+        [
+          "مكان،",
+          4.14,
+          4.76
+        ],
+        [
+          "مجاناً",
+          4.76,
+          5.56
+        ],
+        [
+          "مباشرة",
+          5.56,
+          6.18
+        ],
+        [
+          "في",
+          6.18,
+          6.4
+        ],
+        [
+          "متصفحك.",
+          6.4,
+          7.18
+        ],
+        [
+          "أفلت",
+          7.66,
+          8.12
+        ],
+        [
+          "فيديو",
+          8.12,
+          8.44
+        ],
+        [
+          "هنا،",
+          8.44,
+          8.76
+        ],
+        [
+          "لا",
+          8.76,
+          9.12
+        ],
+        [
+          "يغادر",
+          9.12,
+          9.7
+        ],
+        [
+          "جهازك",
+          9.7,
+          10.14
+        ],
+        [
+          "أبداً.",
+          10.14,
+          10.58
+        ],
+        [
+          "اكتبه",
+          11.3,
+          11.76
+        ],
+        [
+          "واختر",
+          11.76,
+          12.42
+        ],
+        [
+          "الأعلى",
+          12.42,
+          12.88
+        ],
+        [
+          "أو",
+          12.88,
+          13.06
+        ],
+        [
+          "الأسفل",
+          13.06,
+          13.66
+        ],
+        [
+          "ويبقى",
+          13.66,
+          14.26
+        ],
+        [
+          "مقروءاً.",
+          14.26,
+          14.78
+        ],
+        [
+          "مجاني",
+          15.16,
+          16.08
+        ],
+        [
+          "وخاص،",
+          16.08,
+          16.66
+        ],
+        [
+          "يعمل",
+          16.66,
+          17.14
+        ],
+        [
+          "على",
+          17.14,
+          17.22
+        ],
+        [
+          "جهازك،",
+          17.22,
+          17.92
+        ],
+        [
+          "ولا",
+          17.92,
+          18.38
+        ],
+        [
+          "شيء",
+          18.38,
+          18.66
+        ],
+        [
+          "يرفع.",
+          18.66,
+          18.98
+        ]
+      ],
+      "from": 7.6000000000000005,
+      "to": 15.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-ar-voice.wav",
+      "text": "معظم الناس يشاهدون بلا صوت. نص مقروء في كل مكان. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. اكتبه، واختر الأعلى أو الأسفل، ويبقى مقروءًا. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.3500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-ar-916.mp4",
+  "poster": "out/add-text-to-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ff15f8b3b1c09bf4eb41456b5e73c45c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

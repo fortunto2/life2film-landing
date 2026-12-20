@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-filters/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Muy oscuro para verlo?",
+  "line": "¿Tu video quedó muy oscuro?",
+  "icon": "clock",
+  "scene": {
+   "kind": "dark",
+   "label": "Muy oscuro"
+  }
+ },
+ "hook": {
+  "text": "Más luz, más calidez, tu look",
+  "value": "+40%",
+  "unit": "",
+  "line": "Más luz, más calidez, tu look. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina-dark.mp4",
+   "after": "assets/fixtures/out/video-filters.mp4",
+   "labels": [
+    "Original",
+    "Con filtro"
+   ]
+  },
+  "tag": "Filtros de video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Con vista previa en vivo.",
+   "text": "Elige un filtro",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Filters: free, online, in your browser",
+  "description": "Brighten a dark video, make it black and white, warmer or more vivid, with a live preview.",
+  "tags": [
+   "video filters",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

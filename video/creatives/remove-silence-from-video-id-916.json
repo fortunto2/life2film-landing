@@ -1,0 +1,421 @@
+{
+  "title": "Remove Silence from Video: free, online, in your browser — tool demo 9:16",
+  "product": "remove-silence-from-video-id",
+  "format": "9:16",
+  "hook": "Setiap jeda, terpotong −30%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Jeda merusak video Anda?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "18:40",
+        "label": "Jeda di mana-mana"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Setiap jeda, terpotong",
+      "value": "−30%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Hapus Jeda dari Video · gratis, online",
+      "at": 0.35,
+      "dur": 9.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 4.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-id-run-916.mp4",
+      "from": 1.309,
+      "to": 3.354,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-id-run-916.mp4",
+      "from": 3.354,
+      "to": 9.135,
+      "step": 2,
+      "text": "Potong jeda",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/remove-silence-from-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−30%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 12.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 15.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 19.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Jeda",
+          0.0,
+          0.38
+        ],
+        [
+          "panjang",
+          0.38,
+          0.96
+        ],
+        [
+          "merusak",
+          0.96,
+          1.4
+        ],
+        [
+          "video",
+          1.4,
+          1.58
+        ],
+        [
+          "bicara",
+          1.58,
+          2.08
+        ],
+        [
+          "Anda?",
+          2.08,
+          2.24
+        ],
+        [
+          "Masukkan",
+          12.16,
+          12.88
+        ],
+        [
+          "video,",
+          12.88,
+          13.14
+        ],
+        [
+          "tidak",
+          13.36,
+          13.72
+        ],
+        [
+          "keluar",
+          13.72,
+          14.04
+        ],
+        [
+          "dari",
+          14.04,
+          14.42
+        ],
+        [
+          "komputer",
+          14.42,
+          14.78
+        ],
+        [
+          "Anda.",
+          14.78,
+          15.02
+        ],
+        [
+          "Gambar",
+          15.86,
+          16.58
+        ],
+        [
+          "dan",
+          16.58,
+          16.66
+        ],
+        [
+          "suara",
+          16.66,
+          17.24
+        ],
+        [
+          "dipotong",
+          17.24,
+          17.98
+        ],
+        [
+          "bersama.",
+          17.98,
+          18.48
+        ],
+        [
+          "Gratis",
+          19.28,
+          20.0
+        ],
+        [
+          "dan",
+          20.0,
+          20.16
+        ],
+        [
+          "privat,",
+          20.16,
+          20.58
+        ],
+        [
+          "jalan",
+          20.9,
+          21.4
+        ],
+        [
+          "di",
+          21.4,
+          21.5
+        ],
+        [
+          "komputer",
+          21.5,
+          21.82
+        ],
+        [
+          "Anda",
+          21.82,
+          22.06
+        ],
+        [
+          "tidak",
+          22.06,
+          22.62
+        ],
+        [
+          "ada",
+          22.62,
+          22.84
+        ],
+        [
+          "yang",
+          22.84,
+          23.0
+        ],
+        [
+          "diunggah.",
+          23.0,
+          23.44
+        ]
+      ],
+      "from": 12.3,
+      "to": 19.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-silence-from-video-id-voice.wav",
+      "text": "Jeda panjang merusak video bicara Anda? Setiap jeda, terpotong. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Gambar dan suara dipotong bersama. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.849999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.75,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-silence-from-video-id-hear-before.wav",
+        "at": 3.5,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-silence-from-video-id-hear-after.wav",
+        "at": 7.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.35,
+        11.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-silence-from-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-silence-from-video-id-916.mp4",
+  "poster": "out/remove-silence-from-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f72081111ce182826115089f68d1a0c3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-audio-to-video-run-916.mp4",
+  "rights": "own",
+  "product": "audio-to-video",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/audio-to-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.307,
+      "run": 3.376,
+      "saved": 10.826,
+      "end": 12.428
+    },
+    "downloads": {
+      "assets/fixtures/out/audio-to-video.bin": 10.224
+    }
+  },
+  "kind": "asset",
+  "id": "capture-audio-to-video-run-916"
+}

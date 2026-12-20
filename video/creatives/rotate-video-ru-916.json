@@ -1,0 +1,425 @@
+{
+  "title": "Rotate Video: free, online, in your browser — tool demo 9:16",
+  "product": "rotate-video-ru",
+  "format": "9:16",
+  "hook": "Ровно, без перекодирования 90°",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Сняли боком?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "sideways",
+        "label": "На боку"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Ровно, без перекодирования",
+      "value": "90°",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Повернуть видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/sideways.mp4",
+        "after": "assets/fixtures/out/rotate-video.mp4",
+        "labels": [
+          "Боком",
+          "Ровно"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-ru-run-916.mp4",
+      "from": 1.309,
+      "to": 3.353,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-ru-run-916.mp4",
+      "from": 3.353,
+      "to": 6.036,
+      "step": 2,
+      "text": "Поверните",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/rotate-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "90°",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Сняли",
+          0.0,
+          0.48
+        ],
+        [
+          "видео",
+          0.48,
+          0.74
+        ],
+        [
+          "боком?",
+          0.74,
+          1.34
+        ],
+        [
+          "Ровно,",
+          2.42,
+          3.02
+        ],
+        [
+          "без",
+          3.04,
+          3.34
+        ],
+        [
+          "перекодирования.",
+          3.34,
+          4.14
+        ],
+        [
+          "Бесплатно,",
+          4.48,
+          5.08
+        ],
+        [
+          "прямо",
+          5.08,
+          5.44
+        ],
+        [
+          "в",
+          5.44,
+          5.68
+        ],
+        [
+          "браузере.",
+          5.68,
+          6.08
+        ],
+        [
+          "Бросьте",
+          6.8,
+          7.4
+        ],
+        [
+          "видео",
+          7.4,
+          7.68
+        ],
+        [
+          "сюда.",
+          7.68,
+          7.98
+        ],
+        [
+          "Оно",
+          8.2,
+          8.6
+        ],
+        [
+          "не",
+          8.6,
+          8.7
+        ],
+        [
+          "покинет",
+          8.7,
+          9.22
+        ],
+        [
+          "ваш",
+          9.22,
+          9.36
+        ],
+        [
+          "компьютер.",
+          9.36,
+          9.94
+        ],
+        [
+          "Поворот",
+          10.54,
+          11.14
+        ],
+        [
+          "или",
+          11.14,
+          11.28
+        ],
+        [
+          "отражение.",
+          11.28,
+          11.88
+        ],
+        [
+          "Без",
+          12.06,
+          12.52
+        ],
+        [
+          "перекодирования.",
+          12.52,
+          13.24
+        ],
+        [
+          "Бесплатно",
+          14.22,
+          14.82
+        ],
+        [
+          "и",
+          14.82,
+          14.92
+        ],
+        [
+          "приватно.",
+          14.92,
+          15.54
+        ],
+        [
+          "Все",
+          15.6,
+          16.04
+        ],
+        [
+          "работает",
+          16.04,
+          16.46
+        ],
+        [
+          "на",
+          16.46,
+          16.68
+        ],
+        [
+          "вашем",
+          16.68,
+          16.98
+        ],
+        [
+          "компьютере.",
+          16.98,
+          17.5
+        ],
+        [
+          "Ничего",
+          17.54,
+          18.04
+        ],
+        [
+          "не",
+          18.04,
+          18.28
+        ],
+        [
+          "загружается.",
+          18.28,
+          18.82
+        ]
+      ],
+      "from": 6.700000000000001,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/rotate-video-ru-voice.wav",
+      "text": "Сняли видео боком? Ровно, без перекодирования. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Поворот или отражение, без перекодирования. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "rotate-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/rotate-video-ru-916.mp4",
+  "poster": "out/rotate-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "eee6e12439aa5dfb61f91d92287a414b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

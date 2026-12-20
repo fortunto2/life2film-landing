@@ -1,0 +1,440 @@
+{
+  "title": "Loop Video: free, online, in your browser — tool demo 9:16",
+  "product": "loop-video-id",
+  "format": "9:16",
+  "hook": "Di-loop, suara ikut ×4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Klip terlalu pendek?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "plain",
+        "label": "Terlalu pendek"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Di-loop, suara ikut",
+      "value": "×4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Loop Video · gratis, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/loop-video.mp4",
+        "labels": [
+          "0:03.8",
+          "0:11.4 · ×3"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-id-run-916.mp4",
+      "from": 1.309,
+      "to": 3.383,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-id-run-916.mp4",
+      "from": 3.383,
+      "to": 9.169,
+      "step": 2,
+      "text": "Atur loop",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/loop-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "×4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.799999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Klip",
+          0.0,
+          0.36
+        ],
+        [
+          "Anda",
+          0.36,
+          0.5
+        ],
+        [
+          "terlalu",
+          0.5,
+          0.98
+        ],
+        [
+          "pendek",
+          0.98,
+          1.42
+        ],
+        [
+          "untuk",
+          1.42,
+          1.54
+        ],
+        [
+          "postingan?",
+          1.54,
+          2.1
+        ],
+        [
+          "Diloop,",
+          2.7,
+          3.42
+        ],
+        [
+          "suara",
+          3.52,
+          4.0
+        ],
+        [
+          "ikut.",
+          4.0,
+          4.38
+        ],
+        [
+          "Gratis,",
+          4.38,
+          5.06
+        ],
+        [
+          "langsung",
+          5.06,
+          5.58
+        ],
+        [
+          "di",
+          5.58,
+          5.64
+        ],
+        [
+          "browser.",
+          5.64,
+          5.84
+        ],
+        [
+          "Masukkan",
+          6.48,
+          7.2
+        ],
+        [
+          "video,",
+          7.2,
+          7.42
+        ],
+        [
+          "tidak",
+          7.68,
+          8.04
+        ],
+        [
+          "keluar",
+          8.04,
+          8.32
+        ],
+        [
+          "dari",
+          8.32,
+          8.72
+        ],
+        [
+          "komputer",
+          8.72,
+          9.08
+        ],
+        [
+          "Anda.",
+          9.08,
+          9.32
+        ],
+        [
+          "2",
+          9.9,
+          10.62
+        ],
+        [
+          "-10",
+          10.62,
+          11.2
+        ],
+        [
+          "kali,",
+          11.2,
+          11.66
+        ],
+        [
+          "dalam",
+          11.86,
+          12.42
+        ],
+        [
+          "satu",
+          12.42,
+          12.7
+        ],
+        [
+          "file.",
+          12.7,
+          13.04
+        ],
+        [
+          "Gratis",
+          13.88,
+          14.6
+        ],
+        [
+          "dan",
+          14.6,
+          14.78
+        ],
+        [
+          "privat.",
+          14.78,
+          15.16
+        ],
+        [
+          "Jalan",
+          15.5,
+          15.98
+        ],
+        [
+          "di",
+          15.98,
+          16.1
+        ],
+        [
+          "komputer",
+          16.1,
+          16.42
+        ],
+        [
+          "Anda,",
+          16.42,
+          16.64
+        ],
+        [
+          "tidak",
+          16.82,
+          17.22
+        ],
+        [
+          "ada",
+          17.22,
+          17.44
+        ],
+        [
+          "yang",
+          17.44,
+          17.6
+        ],
+        [
+          "diunggah.",
+          17.6,
+          18.04
+        ]
+      ],
+      "from": 6.6,
+      "to": 13.799999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/loop-video-id-voice.wav",
+      "text": "Klip Anda terlalu pendek untuk postingan? Di-loop, suara ikut. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Dua sampai sepuluh kali, dalam satu file. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "loop-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/loop-video-id-916.mp4",
+  "poster": "out/loop-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "af9a8cfcaae1f6743adc1c9378aeabe8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

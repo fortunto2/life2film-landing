@@ -1,0 +1,405 @@
+{
+  "title": "Video Volume Booster: free, online, in your browser — tool demo 9:16",
+  "product": "video-volume-booster-ar",
+  "format": "9:16",
+  "hook": "أعلى صوتًا، بلا تشويش +12 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "لا تسمع شيئًا؟",
+      "dur": 2.6,
+      "scene": {
+        "kind": "quiet",
+        "label": "لا يُسمع"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أعلى صوتًا، بلا تشويش",
+      "value": "+12",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "رفع صوت الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/video-volume-booster-ar-hear-before.wav",
+        "after": "assets/video-volume-booster-ar-hear-after.wav",
+        "labels": [
+          "هادئ جدًا",
+          "أعلى"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-ar-run-916.mp4",
+      "from": 1.312,
+      "to": 3.394,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-ar-run-916.mp4",
+      "from": 3.394,
+      "to": 6.143,
+      "step": 2,
+      "text": "ارفعه",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-volume-booster",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+12",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوك",
+          0.0,
+          0.52
+        ],
+        [
+          "هادئ",
+          0.52,
+          0.88
+        ],
+        [
+          "جداً",
+          0.88,
+          1.3
+        ],
+        [
+          "ولا",
+          1.3,
+          1.46
+        ],
+        [
+          "يسمع؟",
+          1.46,
+          2.06
+        ],
+        [
+          "أفلت",
+          8.36,
+          9.22
+        ],
+        [
+          "فيديو",
+          9.22,
+          9.52
+        ],
+        [
+          "هنا،",
+          9.52,
+          9.86
+        ],
+        [
+          "لا",
+          9.86,
+          10.22
+        ],
+        [
+          "يغادر",
+          10.22,
+          10.8
+        ],
+        [
+          "جهازك",
+          10.8,
+          11.24
+        ],
+        [
+          "أبداً.",
+          11.24,
+          11.82
+        ],
+        [
+          "أعلى",
+          12.29,
+          12.72
+        ],
+        [
+          "بلا",
+          12.72,
+          13.06
+        ],
+        [
+          "تشويش،",
+          13.06,
+          13.82
+        ],
+        [
+          "والصورة",
+          13.82,
+          14.42
+        ],
+        [
+          "كما",
+          14.42,
+          14.64
+        ],
+        [
+          "هي.",
+          14.64,
+          14.84
+        ],
+        [
+          "مجاني",
+          15.42,
+          16.28
+        ],
+        [
+          "وخاص،",
+          16.28,
+          16.88
+        ],
+        [
+          "يعمل",
+          16.88,
+          17.34
+        ],
+        [
+          "على",
+          17.34,
+          17.42
+        ],
+        [
+          "جهازك،",
+          17.42,
+          18.12
+        ],
+        [
+          "ولا",
+          18.12,
+          18.56
+        ],
+        [
+          "شيء",
+          18.56,
+          18.86
+        ],
+        [
+          "يرفع.",
+          18.86,
+          19.14
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 15.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-volume-booster-ar-voice.wav",
+      "text": "فيديوك هادئ جدًا ولا يُسمع؟ أعلى صوتًا، بلا تشويش. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. أعلى بلا تشويش، والصورة كما هي. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.150000000000002,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/video-volume-booster-ar-hear-before.wav",
+        "at": 3.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/video-volume-booster-ar-hear-after.wav",
+        "at": 5.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.95,
+        8.35
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "video-volume-booster-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-volume-booster-ar-916.mp4",
+  "poster": "out/video-volume-booster-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "08fad9eb2097160b749a1f339cc9735e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

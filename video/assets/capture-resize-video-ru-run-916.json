@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-resize-video-ru-run-916.mp4",
+  "rights": "own",
+  "product": "resize-video-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/resize-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.322,
+      "run": 3.383,
+      "saved": 7.417,
+      "end": 9.02
+    },
+    "downloads": {
+      "assets/fixtures/out/resize-video-ru.bin": 6.812
+    }
+  },
+  "kind": "asset",
+  "id": "capture-resize-video-ru-run-916"
+}

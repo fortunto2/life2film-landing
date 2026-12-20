@@ -1,0 +1,461 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer-es",
+  "format": "9:16",
+  "hook": "Solo la parte que quieres 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Muy largo?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "Muy largo"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Solo la parte que quieres",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Cortar video · gratis, online",
+      "at": 0.35,
+      "dur": 3.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-es-run-916.mp4",
+      "from": 1.312,
+      "to": 6.482,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-es-run-916.mp4",
+      "from": 6.482,
+      "to": 99.173,
+      "step": 2,
+      "text": "Arrastra los extremos",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/video-trimmer",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.22
+        ],
+        [
+          "video",
+          0.22,
+          0.4
+        ],
+        [
+          "es",
+          0.4,
+          0.64
+        ],
+        [
+          "muy",
+          0.64,
+          0.82
+        ],
+        [
+          "largo?",
+          0.82,
+          1.16
+        ],
+        [
+          "Solo",
+          2.34,
+          2.82
+        ],
+        [
+          "la",
+          2.82,
+          2.96
+        ],
+        [
+          "parte",
+          2.96,
+          3.16
+        ],
+        [
+          "que",
+          3.16,
+          3.36
+        ],
+        [
+          "quieres,",
+          3.36,
+          3.64
+        ],
+        [
+          "gratis,",
+          3.84,
+          4.54
+        ],
+        [
+          "en",
+          4.54,
+          4.78
+        ],
+        [
+          "tu",
+          4.78,
+          4.86
+        ],
+        [
+          "navegador.",
+          4.86,
+          5.32
+        ],
+        [
+          "Suelta",
+          5.96,
+          6.44
+        ],
+        [
+          "un",
+          6.44,
+          6.56
+        ],
+        [
+          "video.",
+          6.56,
+          6.78
+        ],
+        [
+          "Nunca",
+          7.28,
+          7.76
+        ],
+        [
+          "sale",
+          7.76,
+          7.96
+        ],
+        [
+          "de",
+          7.96,
+          8.12
+        ],
+        [
+          "tu",
+          8.12,
+          8.2
+        ],
+        [
+          "equipo.",
+          8.2,
+          8.48
+        ],
+        [
+          "Míralo,",
+          9.84,
+          10.32
+        ],
+        [
+          "guárdalo,",
+          10.32,
+          10.8
+        ],
+        [
+          "con",
+          10.94,
+          11.24
+        ],
+        [
+          "el",
+          11.24,
+          11.38
+        ],
+        [
+          "sonido",
+          11.38,
+          11.78
+        ],
+        [
+          "sincronizado.",
+          11.78,
+          12.44
+        ],
+        [
+          "Gratis",
+          13.58,
+          14.06
+        ],
+        [
+          "y",
+          14.06,
+          14.14
+        ],
+        [
+          "privado.",
+          14.14,
+          14.68
+        ],
+        [
+          "Se",
+          14.7,
+          15.1
+        ],
+        [
+          "ejecuta",
+          15.1,
+          15.64
+        ],
+        [
+          "en",
+          15.64,
+          15.66
+        ],
+        [
+          "tu",
+          15.66,
+          15.76
+        ],
+        [
+          "equipo",
+          15.76,
+          16.08
+        ],
+        [
+          "y",
+          16.08,
+          16.36
+        ],
+        [
+          "no",
+          16.36,
+          16.58
+        ],
+        [
+          "se",
+          16.58,
+          16.74
+        ],
+        [
+          "sube",
+          16.74,
+          17.04
+        ],
+        [
+          "nada.",
+          17.04,
+          17.16
+        ]
+      ],
+      "from": 5.9,
+      "to": 13.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-es-voice.wav",
+      "text": "¿Tu video es muy largo? Solo la parte que quieres. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Míralo, guárdalo, con el sonido sincronizado. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-es-916.mp4",
+  "poster": "out/video-trimmer-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "60490bffe4a2ecf82e7852510fdce469"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

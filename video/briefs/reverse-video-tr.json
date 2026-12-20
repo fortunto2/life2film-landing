@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/reverse-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Geriye mi oynasın?",
+  "line": "Bir klibin geriye doğru oynamasını mı istiyorsun?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Geriye mi oynasın?"
+  }
+ },
+ "hook": {
+  "text": "Tek tıkla geriye",
+  "value": "REV",
+  "unit": "",
+  "line": "Tek tıkla geriye. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip4.mp4",
+   "after": "assets/fixtures/out/reverse-video.mp4",
+   "labels": [
+    "Klip",
+    "Ters"
+   ]
+  },
+  "tag": "Videoyu tersine çevir · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Ses de ters çevrilir, istersen çevrilmez.",
+   "text": "Ters çevir",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Reverse Video: free, online, in your browser",
+  "description": "Play a clip backwards, with or without its sound reversed too.",
+  "tags": [
+   "reverse video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

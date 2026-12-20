@@ -1,0 +1,460 @@
+{
+  "title": "Normalize Audio: free, online, in your browser — tool demo 9:16",
+  "product": "normalize-audio-pt",
+  "format": "9:16",
+  "hook": "Um volume uniforme −14 LUFS",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Baixo, depois alto demais?",
+      "dur": 3.8,
+      "scene": {
+        "kind": "uneven",
+        "label": "Baixo, depois alto"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Um volume uniforme",
+      "value": "−14",
+      "unit": "LUFS",
+      "beat0": 0.0,
+      "tag": "Normalizar áudio · grátis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/normalize-audio-pt-hear-before.wav",
+        "after": "assets/normalize-audio-pt-hear-after.wav",
+        "labels": [
+          "Baixo demais · -30 LUFS",
+          "-16 LUFS"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-pt-run-916.mp4",
+      "from": 1.309,
+      "to": 3.354,
+      "step": 1,
+      "text": "Solte a faixa",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-pt-run-916.mp4",
+      "from": 3.354,
+      "to": 6.947,
+      "step": 2,
+      "text": "Nivele",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/normalize-audio",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−14",
+            "sub": "LUFS"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Sua",
+          0.0,
+          0.4
+        ],
+        [
+          "gravação",
+          0.4,
+          0.84
+        ],
+        [
+          "está",
+          0.84,
+          1.04
+        ],
+        [
+          "baixa",
+          1.04,
+          1.56
+        ],
+        [
+          "num",
+          1.56,
+          1.68
+        ],
+        [
+          "trecho",
+          1.68,
+          2.16
+        ],
+        [
+          "e",
+          2.16,
+          2.38
+        ],
+        [
+          "alta",
+          2.38,
+          2.7
+        ],
+        [
+          "em",
+          2.7,
+          2.82
+        ],
+        [
+          "outro?",
+          2.82,
+          3.08
+        ],
+        [
+          "Solte",
+          9.9,
+          10.5
+        ],
+        [
+          "a",
+          10.5,
+          10.52
+        ],
+        [
+          "música",
+          10.52,
+          10.82
+        ],
+        [
+          "aqui.",
+          10.82,
+          11.06
+        ],
+        [
+          "Ela",
+          11.18,
+          11.54
+        ],
+        [
+          "nunca",
+          11.54,
+          11.92
+        ],
+        [
+          "sai",
+          11.92,
+          12.18
+        ],
+        [
+          "do",
+          12.18,
+          12.32
+        ],
+        [
+          "seu",
+          12.32,
+          12.42
+        ],
+        [
+          "computador.",
+          12.42,
+          12.98
+        ],
+        [
+          "No",
+          13.54,
+          13.84
+        ],
+        [
+          "volume",
+          13.84,
+          14.24
+        ],
+        [
+          "que",
+          14.24,
+          14.54
+        ],
+        [
+          "as",
+          14.54,
+          14.6
+        ],
+        [
+          "plataformas",
+          14.6,
+          15.2
+        ],
+        [
+          "usam.",
+          15.2,
+          15.58
+        ],
+        [
+          "Grátis",
+          16.62,
+          17.22
+        ],
+        [
+          "e",
+          17.22,
+          17.3
+        ],
+        [
+          "privado.",
+          17.3,
+          17.88
+        ],
+        [
+          "Roda",
+          17.94,
+          18.46
+        ],
+        [
+          "no",
+          18.46,
+          18.5
+        ],
+        [
+          "seu",
+          18.5,
+          18.68
+        ],
+        [
+          "computador",
+          18.68,
+          19.2
+        ],
+        [
+          "e",
+          19.2,
+          19.42
+        ],
+        [
+          "nada",
+          19.42,
+          19.82
+        ],
+        [
+          "é",
+          19.82,
+          19.98
+        ],
+        [
+          "enviado.",
+          19.98,
+          20.42
+        ]
+      ],
+      "from": 9.9,
+      "to": 16.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/normalize-audio-pt-voice.wav",
+      "text": "Sua gravação está baixa num trecho e alta em outro? Um volume uniforme. Grátis, direto no navegador. Solte a música aqui. Ela nunca sai do seu computador. No volume que as plataformas usam. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.049999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.95,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/normalize-audio-pt-hear-before.wav",
+        "at": 4.3,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/normalize-audio-pt-hear-after.wav",
+        "at": 7.049999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        4.1499999999999995,
+        9.549999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "normalize-audio-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/normalize-audio-pt-916.mp4",
+  "poster": "out/normalize-audio-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "df1c61fbc519ff921c53a0358a1e39d1"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

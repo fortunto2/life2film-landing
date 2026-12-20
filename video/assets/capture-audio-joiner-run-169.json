@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-audio-joiner-run-169.mp4",
+  "rights": "own",
+  "product": "audio-joiner",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/audio-joiner/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.926,
+      "run": 3.772,
+      "saved": 94.206,
+      "end": 95.809
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-audio-joiner-run-169"
+}

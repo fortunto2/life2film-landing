@@ -1,0 +1,477 @@
+{
+  "title": "Resize Video: free, online, in your browser — tool demo 9:16",
+  "product": "resize-video-es",
+  "format": "9:16",
+  "hook": "Más pequeño, misma forma 720p",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Muy grande para enviar?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "too-big",
+        "file": "clip-4k.mp4",
+        "size": "4.1 GB",
+        "label": "Archivo enorme"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Más pequeño, misma forma",
+      "value": "720p",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Cambiar tamaño de video · gratis, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/resize-video.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1280×720 · 6.2 MB · −64%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-es-run-916.mp4",
+      "from": 1.31,
+      "to": 3.36,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-es-run-916.mp4",
+      "from": 3.36,
+      "to": 9.175,
+      "step": 2,
+      "text": "Elige el tamaño",
+      "dur": 4.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/resize-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "720p",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3999999999999995,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Un",
+          0.08,
+          0.26
+        ],
+        [
+          "archivo",
+          0.26,
+          0.66
+        ],
+        [
+          "4K",
+          0.66,
+          1.26
+        ],
+        [
+          "muy",
+          1.26,
+          1.62
+        ],
+        [
+          "grande",
+          1.62,
+          1.92
+        ],
+        [
+          "para",
+          1.92,
+          2.16
+        ],
+        [
+          "enviarlo?",
+          2.16,
+          2.58
+        ],
+        [
+          "Más",
+          3.02,
+          3.62
+        ],
+        [
+          "pequeño,",
+          3.62,
+          3.88
+        ],
+        [
+          "misma",
+          4.14,
+          4.52
+        ],
+        [
+          "forma,",
+          4.52,
+          4.88
+        ],
+        [
+          "gratis,",
+          5.08,
+          5.92
+        ],
+        [
+          "en",
+          5.92,
+          6.12
+        ],
+        [
+          "tu",
+          6.12,
+          6.22
+        ],
+        [
+          "navegador.",
+          6.22,
+          6.72
+        ],
+        [
+          "Suelta",
+          7.24,
+          7.84
+        ],
+        [
+          "un",
+          7.84,
+          7.96
+        ],
+        [
+          "video.",
+          7.96,
+          8.18
+        ],
+        [
+          "Nunca",
+          8.56,
+          9.16
+        ],
+        [
+          "sale",
+          9.16,
+          9.36
+        ],
+        [
+          "de",
+          9.36,
+          9.52
+        ],
+        [
+          "tu",
+          9.52,
+          9.6
+        ],
+        [
+          "equipo.",
+          9.6,
+          9.86
+        ],
+        [
+          "De",
+          10.64,
+          10.94
+        ],
+        [
+          "4K",
+          10.94,
+          11.46
+        ],
+        [
+          "a",
+          11.46,
+          11.8
+        ],
+        [
+          "1080p,",
+          11.8,
+          12.66
+        ],
+        [
+          "de",
+          12.72,
+          12.94
+        ],
+        [
+          "1080p",
+          12.94,
+          13.66
+        ],
+        [
+          "a",
+          13.66,
+          13.86
+        ],
+        [
+          "720p.",
+          13.86,
+          14.8
+        ],
+        [
+          "Gratis",
+          15.76,
+          16.36
+        ],
+        [
+          "y",
+          16.36,
+          16.44
+        ],
+        [
+          "privado.",
+          16.44,
+          16.98
+        ],
+        [
+          "Se",
+          17.0,
+          17.4
+        ],
+        [
+          "ejecuta",
+          17.4,
+          17.94
+        ],
+        [
+          "en",
+          17.94,
+          17.98
+        ],
+        [
+          "tu",
+          17.98,
+          18.06
+        ],
+        [
+          "equipo",
+          18.06,
+          18.36
+        ],
+        [
+          "y",
+          18.36,
+          18.66
+        ],
+        [
+          "no",
+          18.66,
+          18.88
+        ],
+        [
+          "se",
+          18.88,
+          19.04
+        ],
+        [
+          "sube",
+          19.04,
+          19.34
+        ],
+        [
+          "nada.",
+          19.34,
+          19.46
+        ]
+      ],
+      "from": 7.3,
+      "to": 15.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/resize-video-es-voice.wav",
+      "text": "¿Un archivo 4K muy grande para enviarlo? Más pequeño, misma forma. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. De 4K a 1080p, de 1080p a 720p. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "resize-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/resize-video-es-916.mp4",
+  "poster": "out/resize-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3350213e1e50e9765da75e6657886dcc"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

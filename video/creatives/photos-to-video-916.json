@@ -1,0 +1,461 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video",
+  "format": "9:16",
+  "hook": "Photos to a film 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Photos nobody scrolls through?",
+      "dur": 3.6,
+      "scene": {
+        "kind": "many",
+        "label": "Photos nobody opens"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Photos to a film",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Photos to Video · free, online",
+      "at": 0.35,
+      "dur": 3.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 photos",
+          "One film · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-run-916.mp4",
+      "from": 1.314,
+      "to": 3.351,
+      "step": 1,
+      "text": "Drop your photos",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-run-916.mp4",
+      "from": 3.351,
+      "to": 9.607,
+      "step": 2,
+      "text": "Add a song",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/photos-to-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "A",
+          0.08,
+          0.24
+        ],
+        [
+          "folder",
+          0.24,
+          0.66
+        ],
+        [
+          "of",
+          0.66,
+          0.86
+        ],
+        [
+          "photos",
+          0.86,
+          1.36
+        ],
+        [
+          "nobody",
+          1.36,
+          1.84
+        ],
+        [
+          "scrolls",
+          1.84,
+          2.6
+        ],
+        [
+          "through?",
+          2.6,
+          2.76
+        ],
+        [
+          "Photos",
+          3.6,
+          4.16
+        ],
+        [
+          "to",
+          4.16,
+          4.22
+        ],
+        [
+          "a",
+          4.22,
+          4.32
+        ],
+        [
+          "film,",
+          4.32,
+          4.58
+        ],
+        [
+          "free,",
+          4.72,
+          5.1
+        ],
+        [
+          "right",
+          5.26,
+          5.56
+        ],
+        [
+          "in",
+          5.56,
+          5.72
+        ],
+        [
+          "your",
+          5.72,
+          5.8
+        ],
+        [
+          "browser.",
+          5.8,
+          6.14
+        ],
+        [
+          "Drop",
+          6.72,
+          7.28
+        ],
+        [
+          "your",
+          7.28,
+          7.42
+        ],
+        [
+          "photos",
+          7.42,
+          7.76
+        ],
+        [
+          "in,",
+          7.76,
+          7.98
+        ],
+        [
+          "it",
+          8.12,
+          8.34
+        ],
+        [
+          "never",
+          8.34,
+          8.7
+        ],
+        [
+          "leaves",
+          8.7,
+          9.02
+        ],
+        [
+          "your",
+          9.02,
+          9.22
+        ],
+        [
+          "computer.",
+          9.22,
+          9.5
+        ],
+        [
+          "A",
+          9.98,
+          10.54
+        ],
+        [
+          "slow",
+          10.54,
+          10.76
+        ],
+        [
+          "zoom",
+          10.76,
+          11.14
+        ],
+        [
+          "on",
+          11.14,
+          11.48
+        ],
+        [
+          "every",
+          11.48,
+          11.84
+        ],
+        [
+          "photo,",
+          11.84,
+          12.26
+        ],
+        [
+          "cut",
+          12.44,
+          12.74
+        ],
+        [
+          "to",
+          12.74,
+          12.88
+        ],
+        [
+          "your",
+          12.88,
+          12.98
+        ],
+        [
+          "song.",
+          12.98,
+          13.26
+        ],
+        [
+          "Free",
+          13.9,
+          14.46
+        ],
+        [
+          "and",
+          14.46,
+          14.76
+        ],
+        [
+          "private,",
+          14.76,
+          15.18
+        ],
+        [
+          "it",
+          15.4,
+          15.68
+        ],
+        [
+          "runs",
+          15.68,
+          15.88
+        ],
+        [
+          "on",
+          15.88,
+          16.04
+        ],
+        [
+          "your",
+          16.04,
+          16.14
+        ],
+        [
+          "computer",
+          16.14,
+          16.52
+        ],
+        [
+          "and",
+          16.52,
+          16.86
+        ],
+        [
+          "nothing",
+          16.86,
+          17.22
+        ],
+        [
+          "is",
+          17.22,
+          17.42
+        ],
+        [
+          "uploaded.",
+          17.42,
+          17.68
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 14.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-voice.wav",
+      "text": "A folder of photos nobody scrolls through? Photos to a film. Free, right in your browser. Drop your photos in. It never leaves your computer. A slow zoom on every photo, cut to your song. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-916.mp4",
+  "poster": "out/photos-to-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7a90b15ff051637e290e867d6307d09e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.139999,
+      "changed": 0.665096568627451,
+      "why": "pictures differ (ssim 0.140, 66.5% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.139999,
+        "changed": 0.665096568627451,
+        "labels": [
+          "4 photos",
+          "One film · 0:12.0"
+        ]
+      }
+    }
+  }
+}

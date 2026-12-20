@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/merge-videos/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Пять клипов, одно видео?",
+  "line": "Пять клипов, которые должны стать одним видео?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "5 клипов"
+  }
+ },
+ "hook": {
+  "text": "Склеено в вашем порядке",
+  "value": "1",
+  "unit": "видео",
+  "line": "Склеено в вашем порядке. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1.mp4",
+   "after": "assets/fixtures/out/merge-videos.mp4",
+   "labels": [
+    "3 клипа",
+    "Один фильм · 0:14.9"
+   ]
+  },
+  "tag": "Объединить видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте клипы сюда. Они не покинут ваш компьютер.",
+   "text": "Добавьте клипы",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Перетащите по порядку и склейте.",
+   "text": "Расставьте порядок",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Merge Videos: free, online, in your browser",
+  "description": "Join two or more videos into one file, in the order you set.",
+  "tags": [
+   "merge videos",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

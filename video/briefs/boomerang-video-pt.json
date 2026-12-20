@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/boomerang-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Clipe sem graça?",
+  "line": "Um clipe que acaba em um segundo?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Acaba em um segundo"
+  }
+ },
+ "hook": {
+  "text": "Vai, volta, de novo",
+  "value": "LOOP",
+  "unit": "",
+  "line": "Vai, volta, de novo. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/boomerang-video.mp4",
+   "labels": [
+    "Clipe",
+    "Boomerang"
+   ]
+  },
+  "tag": "Criar boomerang · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Vai, volta, de novo, num clique.",
+   "text": "Faça o loop",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Boomerang Video Maker: free, online, in your browser",
+  "description": "Turn a short clip into a boomerang: forward, backward, again.",
+  "tags": [
+   "boomerang video maker",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

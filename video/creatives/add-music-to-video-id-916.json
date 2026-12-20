@@ -1,0 +1,445 @@
+{
+  "title": "Add Music to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-music-to-video-id",
+  "format": "9:16",
+  "hook": "Musik di bawah video Anda +1 lagu",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Video bisu, tanpa editor?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "muted",
+        "label": "Tanpa musik"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Musik di bawah video Anda",
+      "value": "+1",
+      "unit": "lagu",
+      "beat0": 0.0,
+      "tag": "Tambah Musik ke Video · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina.mp4",
+        "after": "assets/fixtures/out/add-music-to-video.mp4",
+        "labels": [
+          "Sebelum",
+          "Sesudah"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-id-run-916.mp4",
+      "from": 1.311,
+      "to": 3.831,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-music-to-video-id-run-916.mp4",
+      "from": 3.831,
+      "to": 6.528,
+      "step": 2,
+      "text": "Tambah lagu",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/add-music-to-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+1",
+            "sub": "lagu"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Butuh",
+          0.0,
+          0.5
+        ],
+        [
+          "lagu",
+          0.5,
+          0.78
+        ],
+        [
+          "di",
+          0.78,
+          0.84
+        ],
+        [
+          "video,",
+          0.84,
+          1.16
+        ],
+        [
+          "tapi",
+          1.36,
+          1.8
+        ],
+        [
+          "tak",
+          1.8,
+          1.94
+        ],
+        [
+          "punya",
+          1.94,
+          2.16
+        ],
+        [
+          "editor?",
+          2.16,
+          2.44
+        ],
+        [
+          "Masukkan",
+          9.42,
+          9.98
+        ],
+        [
+          "video,",
+          9.98,
+          10.2
+        ],
+        [
+          "tidak",
+          10.48,
+          10.82
+        ],
+        [
+          "keluar",
+          10.82,
+          11.12
+        ],
+        [
+          "dari",
+          11.12,
+          11.52
+        ],
+        [
+          "komputer",
+          11.52,
+          11.88
+        ],
+        [
+          "Anda.",
+          11.88,
+          12.12
+        ],
+        [
+          "Masukkan",
+          12.96,
+          13.52
+        ],
+        [
+          "lagu,",
+          13.52,
+          13.94
+        ],
+        [
+          "dipotong",
+          13.96,
+          14.92
+        ],
+        [
+          "dan",
+          14.92,
+          15.08
+        ],
+        [
+          "di",
+          15.08,
+          15.28
+        ],
+        [
+          "-fade",
+          15.28,
+          15.56
+        ],
+        [
+          "out",
+          15.56,
+          15.72
+        ],
+        [
+          "otomatis.",
+          15.72,
+          16.42
+        ],
+        [
+          "Gratis",
+          17.24,
+          17.8
+        ],
+        [
+          "dan",
+          17.8,
+          17.96
+        ],
+        [
+          "privat,",
+          17.96,
+          18.36
+        ],
+        [
+          "jalan",
+          18.7,
+          19.18
+        ],
+        [
+          "di",
+          19.18,
+          19.3
+        ],
+        [
+          "komputer",
+          19.3,
+          19.62
+        ],
+        [
+          "Anda,",
+          19.62,
+          19.86
+        ],
+        [
+          "tidak",
+          20.02,
+          20.42
+        ],
+        [
+          "ada",
+          20.42,
+          20.64
+        ],
+        [
+          "yang",
+          20.64,
+          20.78
+        ],
+        [
+          "diunggah.",
+          20.78,
+          21.24
+        ]
+      ],
+      "from": 9.4,
+      "to": 17.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-music-to-video-id-voice.wav",
+      "text": "Butuh lagu di video, tapi tak punya editor? Musik di bawah video Anda. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Masukkan lagu. Dipotong dan di-fade out otomatis. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.55,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/add-music-to-video-id-hear-before.wav",
+        "at": 3.8,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/add-music-to-video-id-hear-after.wav",
+        "at": 6.549999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.65,
+        9.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "add-music-to-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-music-to-video-id-916.mp4",
+  "poster": "out/add-music-to-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3cca9a86ff3ec642f544b4dbe0872502"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

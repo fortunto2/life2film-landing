@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-key-finder-ru-run-916.mp4",
+  "rights": "own",
+  "product": "key-finder-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/key-finder/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.313,
+      "run": 3.51,
+      "saved": 4.115,
+      "end": 5.736
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-key-finder-ru-run-916"
+}

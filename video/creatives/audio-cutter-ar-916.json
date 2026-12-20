@@ -1,0 +1,436 @@
+{
+  "title": "Audio Cutter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-cutter-ar",
+  "format": "9:16",
+  "hook": "الجزء الذي تحتاجه فقط 0:10",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "تحتاج عشر ثوانٍ من أغنية؟",
+      "dur": 3.2,
+      "scene": {
+        "kind": "long",
+        "size": "3:42",
+        "label": "تحتاج عشر ثوانٍ"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "الجزء الذي تحتاجه فقط",
+      "value": "0:10",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "قص الصوت · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-cutter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 704 KB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.387,
+      "step": 1,
+      "text": "أفلت أغنية",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-ar-run-916.mp4",
+      "from": 3.387,
+      "to": 6.621,
+      "step": 2,
+      "text": "قصّ المقطع",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/audio-cutter",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:10",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.600000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.200000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تحتاج",
+          0.0,
+          0.58
+        ],
+        [
+          "عشر",
+          0.58,
+          0.88
+        ],
+        [
+          "ثوان",
+          0.88,
+          1.22
+        ],
+        [
+          "فقط",
+          1.22,
+          1.68
+        ],
+        [
+          "من",
+          1.68,
+          1.86
+        ],
+        [
+          "تلك",
+          1.86,
+          2.1
+        ],
+        [
+          "الأغنية؟",
+          2.1,
+          2.64
+        ],
+        [
+          "الجزء",
+          3.21,
+          3.7
+        ],
+        [
+          "الذي",
+          3.7,
+          3.86
+        ],
+        [
+          "تحتاجه",
+          3.86,
+          4.52
+        ],
+        [
+          "فقط",
+          4.52,
+          4.96
+        ],
+        [
+          "مجاناً",
+          4.96,
+          5.84
+        ],
+        [
+          "مباشرة",
+          5.84,
+          6.48
+        ],
+        [
+          "في",
+          6.48,
+          6.74
+        ],
+        [
+          "متصفحك",
+          6.74,
+          7.52
+        ],
+        [
+          "أفلت",
+          7.52,
+          8.52
+        ],
+        [
+          "أغنية",
+          8.52,
+          8.84
+        ],
+        [
+          "هنا",
+          8.84,
+          9.02
+        ],
+        [
+          "لا",
+          9.02,
+          9.5
+        ],
+        [
+          "تغادر",
+          9.5,
+          10.04
+        ],
+        [
+          "جهازك",
+          10.04,
+          10.48
+        ],
+        [
+          "أبداً",
+          10.48,
+          10.96
+        ],
+        [
+          "اختر",
+          11.57,
+          12.06
+        ],
+        [
+          "البداية",
+          12.06,
+          12.56
+        ],
+        [
+          "والمدة",
+          12.56,
+          13.12
+        ],
+        [
+          "مع",
+          13.12,
+          13.62
+        ],
+        [
+          "تلاش",
+          13.62,
+          14.08
+        ],
+        [
+          "ناعم",
+          14.08,
+          14.52
+        ],
+        [
+          "مجاني",
+          14.52,
+          15.88
+        ],
+        [
+          "وخاص",
+          15.88,
+          16.4
+        ],
+        [
+          "يعمل",
+          16.4,
+          16.94
+        ],
+        [
+          "على",
+          16.94,
+          17.02
+        ],
+        [
+          "جهازك",
+          17.02,
+          17.56
+        ],
+        [
+          "ولا",
+          17.56,
+          18.16
+        ],
+        [
+          "شيء",
+          18.16,
+          18.46
+        ],
+        [
+          "يرفع",
+          18.46,
+          18.76
+        ]
+      ],
+      "from": 8.000000000000002,
+      "to": 15.200000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-cutter-ar-voice.wav",
+      "text": "تحتاج عشر ثوانٍ فقط من تلك الأغنية؟ الجزء الذي تحتاجه فقط. مجانًا، مباشرة في متصفحك. أفلت أغنية هنا. لا تغادر جهازك أبدًا. اختر البداية والمدة، مع تلاشٍ ناعم. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.750000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-cutter-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-cutter-ar-916.mp4",
+  "poster": "out/audio-cutter-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "06b3c4d908c3083c2c8abda058f8d93f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

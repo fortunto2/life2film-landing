@@ -1,0 +1,432 @@
+{
+  "title": "Convert Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-converter-tr",
+  "format": "9:16",
+  "hook": "Her video, her format MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "MOV oynamıyor mu?",
+      "dur": 3.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mov",
+        "size": "1.6 MB",
+        "label": "Oynamıyor"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Her video, her format",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video Dönüştürücü · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip.mov",
+        "after": "assets/fixtures/out/video-converter.mp4",
+        "labels": [
+          "MOV · 1.6 MB · oynamıyor",
+          "MP4 · 1.2 MB · her yerde oynar"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-tr-run-916.mp4",
+      "from": 1.311,
+      "to": 3.394,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-tr-run-916.mp4",
+      "from": 3.394,
+      "to": 6.105,
+      "step": 2,
+      "text": "Formatı seç",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-converter",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.600000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Hiçbir",
+          0.0,
+          0.48
+        ],
+        [
+          "yerde",
+          0.48,
+          0.84
+        ],
+        [
+          "oynamayan",
+          0.84,
+          1.42
+        ],
+        [
+          "bir",
+          1.42,
+          1.6
+        ],
+        [
+          "memo",
+          1.6,
+          1.84
+        ],
+        [
+          ".v",
+          1.84,
+          2.06
+        ],
+        [
+          "dosyası",
+          2.06,
+          2.56
+        ],
+        [
+          "mı?",
+          2.56,
+          2.7
+        ],
+        [
+          "Her",
+          3.38,
+          3.7
+        ],
+        [
+          "video,",
+          3.7,
+          4.14
+        ],
+        [
+          "her",
+          4.3,
+          4.6
+        ],
+        [
+          "format.",
+          4.6,
+          5.08
+        ],
+        [
+          "Ücretsiz,",
+          5.64,
+          6.28
+        ],
+        [
+          "doğrudan",
+          6.3,
+          6.98
+        ],
+        [
+          "tarayıcında.",
+          6.98,
+          7.48
+        ],
+        [
+          "Videoyu",
+          8.18,
+          8.82
+        ],
+        [
+          "buraya",
+          8.82,
+          9.08
+        ],
+        [
+          "bırak.",
+          9.08,
+          9.34
+        ],
+        [
+          "Bilgisayarından",
+          9.64,
+          10.28
+        ],
+        [
+          "çıkmaz.",
+          10.28,
+          10.78
+        ],
+        [
+          "MP4,",
+          11.66,
+          12.3
+        ],
+        [
+          "WebM",
+          12.58,
+          13.18
+        ],
+        [
+          "ya",
+          13.18,
+          13.42
+        ],
+        [
+          "da",
+          13.42,
+          13.56
+        ],
+        [
+          "MoV",
+          13.56,
+          13.86
+        ],
+        [
+          "hangisi",
+          13.86,
+          14.48
+        ],
+        [
+          "olursa.",
+          14.48,
+          14.98
+        ],
+        [
+          "Ücretsiz",
+          15.84,
+          16.48
+        ],
+        [
+          "ve",
+          16.48,
+          16.68
+        ],
+        [
+          "özel.",
+          16.68,
+          17.08
+        ],
+        [
+          "Bilgisayarında",
+          17.44,
+          18.08
+        ],
+        [
+          "çalışır,",
+          18.08,
+          18.66
+        ],
+        [
+          "hiçbir",
+          18.76,
+          19.08
+        ],
+        [
+          "şey",
+          19.08,
+          19.32
+        ],
+        [
+          "yüklenmez.",
+          19.32,
+          19.82
+        ]
+      ],
+      "from": 8.200000000000001,
+      "to": 15.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-converter-tr-voice.wav",
+      "text": "Hiçbir yerde oynamayan bir MOV dosyası mı? Her video, her format. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. MP4, WebM ya da MOV, hangisi olursa. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-converter-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-converter-tr-916.mp4",
+  "poster": "out/video-converter-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "aba708568200fca7f1b91ed1ffbe03ed"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

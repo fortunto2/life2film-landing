@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/audio-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "O YouTube não aceita MP3?",
+  "line": "O YouTube não aceita um MP3 sozinho.",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "track.mp3",
+   "size": "6.1 MB",
+   "label": "Só vídeo"
+  }
+ },
+ "hook": {
+  "text": "Seu som, em vídeo",
+  "value": "MP4",
+  "unit": "",
+  "line": "Seu som, em vídeo. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/audio-to-video.mp4",
+   "labels": [
+    "",
+    "Seu som, em vídeo"
+   ]
+  },
+  "tag": "Áudio para vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte a música aqui. Ela nunca sai do seu computador.",
+   "text": "Solte a faixa",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Seu som, uma capa e barras que se mexem com ele.",
+   "text": "Crie o vídeo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio to Video: free, online, in your browser",
+  "description": "Turn an MP3 into an MP4 for YouTube: a cover image, your sound, and bars that move with it.",
+  "tags": [
+   "audio to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

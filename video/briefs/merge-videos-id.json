@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/merge-videos/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Lima klip, satu video?",
+  "line": "Lima klip yang seharusnya jadi satu video?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "5 klip"
+  }
+ },
+ "hook": {
+  "text": "Digabung sesuai urutan Anda",
+  "value": "1",
+  "unit": "video",
+  "line": "Digabung sesuai urutan Anda. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1.mp4",
+   "after": "assets/fixtures/out/merge-videos.mp4",
+   "labels": [
+    "3 klip",
+    "Satu film · 0:14.9"
+   ]
+  },
+  "tag": "Gabung Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan klip Anda. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan klip",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Seret sesuai urutan lalu gabungkan.",
+   "text": "Atur urutan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Merge Videos: free, online, in your browser",
+  "description": "Join two or more videos into one file, in the order you set.",
+  "tags": [
+   "merge videos",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

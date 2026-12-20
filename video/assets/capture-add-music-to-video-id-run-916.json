@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-add-music-to-video-id-run-916.mp4",
+  "rights": "own",
+  "product": "add-music-to-video-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/add-music-to-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.311,
+      "run": 3.831,
+      "saved": 4.925,
+      "end": 6.528
+    },
+    "downloads": {
+      "assets/fixtures/out/add-music-to-video-id.bin": 4.318
+    }
+  },
+  "kind": "asset",
+  "id": "capture-add-music-to-video-id-run-916"
+}

@@ -1,0 +1,441 @@
+{
+  "title": "Video Splitter: free, online, in your browser — tool demo 9:16",
+  "product": "video-splitter-id",
+  "format": "9:16",
+  "hook": "Dibagi di pergantian adegan 3 adegan ditemukan",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Video panjang, banyak Shorts?",
+      "dur": 3.7,
+      "scene": {
+        "kind": "long",
+        "size": "0:23",
+        "label": "Satu video panjang"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dibagi di pergantian adegan",
+      "value": "3",
+      "unit": "adegan ditemukan",
+      "beat0": 0.0,
+      "tag": "Bagi Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "sub": "adegan ditemukan",
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.347,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-id-run-916.mp4",
+      "from": 3.347,
+      "to": 10.046,
+      "step": 2,
+      "text": "Masukkan videonya",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-splitter",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.7,
+          "at": "hero",
+          "glyph": {
+            "text": "3"
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 8.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Satu",
+          0.0,
+          0.62
+        ],
+        [
+          "video",
+          0.62,
+          0.8
+        ],
+        [
+          "panjang,",
+          0.8,
+          1.46
+        ],
+        [
+          "tapi",
+          1.48,
+          1.9
+        ],
+        [
+          "Anda",
+          1.9,
+          2.22
+        ],
+        [
+          "butuh",
+          2.22,
+          2.62
+        ],
+        [
+          "shorts?",
+          2.62,
+          2.92
+        ],
+        [
+          "Dibagi",
+          3.58,
+          4.3
+        ],
+        [
+          "di",
+          4.3,
+          4.42
+        ],
+        [
+          "pergantian",
+          4.42,
+          4.94
+        ],
+        [
+          "adegan.",
+          4.94,
+          5.32
+        ],
+        [
+          "Gratis,",
+          5.6,
+          6.32
+        ],
+        [
+          "langsung",
+          6.34,
+          6.88
+        ],
+        [
+          "di",
+          6.88,
+          6.94
+        ],
+        [
+          "browser.",
+          6.94,
+          7.16
+        ],
+        [
+          "Masukkan",
+          7.76,
+          8.48
+        ],
+        [
+          "video,",
+          8.48,
+          8.72
+        ],
+        [
+          "tidak",
+          8.98,
+          9.34
+        ],
+        [
+          "keluar",
+          9.34,
+          9.64
+        ],
+        [
+          "dari",
+          9.64,
+          10.02
+        ],
+        [
+          "komputer",
+          10.02,
+          10.4
+        ],
+        [
+          "Anda.",
+          10.4,
+          10.6
+        ],
+        [
+          "Ia",
+          11.46,
+          11.82
+        ],
+        [
+          "membagi",
+          11.82,
+          12.44
+        ],
+        [
+          "di",
+          12.44,
+          12.52
+        ],
+        [
+          "tempat",
+          12.52,
+          12.9
+        ],
+        [
+          "adegan",
+          12.9,
+          13.3
+        ],
+        [
+          "berganti.",
+          13.3,
+          13.72
+        ],
+        [
+          "Gratis",
+          14.68,
+          15.4
+        ],
+        [
+          "dan",
+          15.4,
+          15.5
+        ],
+        [
+          "privat.",
+          15.5,
+          15.94
+        ],
+        [
+          "Jalan",
+          16.3,
+          16.78
+        ],
+        [
+          "di",
+          16.78,
+          16.9
+        ],
+        [
+          "komputer",
+          16.9,
+          17.22
+        ],
+        [
+          "Anda,",
+          17.22,
+          17.44
+        ],
+        [
+          "tidak",
+          17.62,
+          18.02
+        ],
+        [
+          "ada",
+          18.02,
+          18.24
+        ],
+        [
+          "yang",
+          18.24,
+          18.4
+        ],
+        [
+          "diunggah.",
+          18.4,
+          18.84
+        ]
+      ],
+      "from": 7.9,
+      "to": 14.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-splitter-id-voice.wav",
+      "text": "Satu video panjang, tapi Anda butuh Shorts? Dibagi di pergantian adegan. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Ia membagi di tempat adegan berganti. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-splitter-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-splitter-id-916.mp4",
+  "poster": "out/video-splitter-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "92f547ee48edb0bb1e239060b1e4ef70"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

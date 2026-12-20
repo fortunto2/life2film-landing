@@ -1,0 +1,441 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer",
+  "format": "9:16",
+  "hook": "Just the part you want 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Too long?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "Too long"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Just the part you want",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Trim Video · free, online",
+      "at": 0.35,
+      "dur": 3.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 s"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-run-916.mp4",
+      "from": 1.311,
+      "to": 6.566,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-run-916.mp4",
+      "from": 6.566,
+      "to": 99.302,
+      "step": 2,
+      "text": "Drag the handles",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-trimmer",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 5.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.26
+        ],
+        [
+          "video",
+          0.26,
+          0.56
+        ],
+        [
+          "is",
+          0.56,
+          0.74
+        ],
+        [
+          "too",
+          0.74,
+          0.88
+        ],
+        [
+          "long?",
+          0.88,
+          1.18
+        ],
+        [
+          "Just",
+          2.24,
+          2.76
+        ],
+        [
+          "the",
+          2.76,
+          2.92
+        ],
+        [
+          "part",
+          2.92,
+          3.04
+        ],
+        [
+          "you",
+          3.04,
+          3.18
+        ],
+        [
+          "want.",
+          3.18,
+          3.38
+        ],
+        [
+          "Free.",
+          3.56,
+          3.9
+        ],
+        [
+          "Right",
+          4.1,
+          4.52
+        ],
+        [
+          "in",
+          4.52,
+          4.66
+        ],
+        [
+          "your",
+          4.66,
+          4.76
+        ],
+        [
+          "browser.",
+          4.76,
+          5.06
+        ],
+        [
+          "Drop",
+          5.64,
+          6.16
+        ],
+        [
+          "a",
+          6.16,
+          6.26
+        ],
+        [
+          "video",
+          6.26,
+          6.52
+        ],
+        [
+          "in.",
+          6.52,
+          6.78
+        ],
+        [
+          "It",
+          6.94,
+          7.24
+        ],
+        [
+          "never",
+          7.24,
+          7.58
+        ],
+        [
+          "leaves",
+          7.58,
+          7.88
+        ],
+        [
+          "your",
+          7.88,
+          8.06
+        ],
+        [
+          "computer.",
+          8.06,
+          8.34
+        ],
+        [
+          "Preview",
+          9.14,
+          9.66
+        ],
+        [
+          "it.",
+          9.66,
+          9.84
+        ],
+        [
+          "Save",
+          9.94,
+          10.28
+        ],
+        [
+          "it.",
+          10.28,
+          10.46
+        ],
+        [
+          "Sound",
+          10.62,
+          11.02
+        ],
+        [
+          "and",
+          11.02,
+          11.16
+        ],
+        [
+          "sync.",
+          11.16,
+          11.38
+        ],
+        [
+          "Free",
+          11.94,
+          12.46
+        ],
+        [
+          "and",
+          12.46,
+          12.76
+        ],
+        [
+          "private.",
+          12.76,
+          13.16
+        ],
+        [
+          "It",
+          13.4,
+          13.68
+        ],
+        [
+          "runs",
+          13.68,
+          13.88
+        ],
+        [
+          "on",
+          13.88,
+          14.04
+        ],
+        [
+          "your",
+          14.04,
+          14.14
+        ],
+        [
+          "computer",
+          14.14,
+          14.52
+        ],
+        [
+          "and",
+          14.52,
+          14.86
+        ],
+        [
+          "nothing",
+          14.86,
+          15.22
+        ],
+        [
+          "is",
+          15.22,
+          15.42
+        ],
+        [
+          "uploaded.",
+          15.42,
+          15.68
+        ]
+      ],
+      "from": 5.7,
+      "to": 12.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-voice.wav",
+      "text": "Your video is too long? Just the part you want. Free, right in your browser. Drop a video in. It never leaves your computer. Preview it, save it, sound in sync. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 12.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-916.mp4",
+  "poster": "out/video-trimmer-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "110864646da47a16f610794f066c8c9a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.105365,
+      "changed": 0.6267230392156862,
+      "why": "pictures differ (ssim 0.105, 62.7% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.105365,
+        "changed": 0.6267230392156862,
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 s"
+        ]
+      }
+    }
+  }
+}

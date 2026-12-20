@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-remove-audio-from-video-run-916.mp4",
+  "rights": "own",
+  "product": "remove-audio-from-video",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/remove-audio-from-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.307,
+      "run": 3.361,
+      "saved": 4.426,
+      "end": 6.027
+    },
+    "downloads": {
+      "assets/fixtures/out/remove-audio-from-video.bin": 3.823
+    }
+  },
+  "kind": "asset",
+  "id": "capture-remove-audio-from-video-run-916"
+}

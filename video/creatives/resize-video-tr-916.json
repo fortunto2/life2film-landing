@@ -1,0 +1,422 @@
+{
+  "title": "Resize Video: free, online, in your browser — tool demo 9:16",
+  "product": "resize-video-tr",
+  "format": "9:16",
+  "hook": "Daha küçük, aynı oran 720p",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Dosya çok mu büyük?",
+      "dur": 4.3,
+      "scene": {
+        "kind": "too-big",
+        "file": "clip-4k.mp4",
+        "size": "4.1 GB",
+        "label": "Dosya çok büyük"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Daha küçük, aynı oran",
+      "value": "720p",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video boyutlandır · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/resize-video.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1280×720 · 6.2 MB · −64%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-tr-run-916.mp4",
+      "from": 1.309,
+      "to": 3.372,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-tr-run-916.mp4",
+      "from": 3.372,
+      "to": 9.125,
+      "step": 2,
+      "text": "Boyutu seç",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/resize-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "720p",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.700000000000003,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "4K",
+          0.0,
+          0.6
+        ],
+        [
+          "bir",
+          0.6,
+          0.86
+        ],
+        [
+          "dosya",
+          0.86,
+          1.38
+        ],
+        [
+          "hiçbir",
+          1.38,
+          1.68
+        ],
+        [
+          "yere",
+          1.68,
+          2.1
+        ],
+        [
+          "gönderilemeyecek",
+          2.1,
+          2.92
+        ],
+        [
+          "kadar",
+          2.92,
+          3.12
+        ],
+        [
+          "mı",
+          3.12,
+          3.32
+        ],
+        [
+          "büyük?",
+          3.32,
+          3.54
+        ],
+        [
+          "Daha",
+          4.26,
+          4.6
+        ],
+        [
+          "küçük,",
+          4.6,
+          4.9
+        ],
+        [
+          "aynı",
+          5.12,
+          5.46
+        ],
+        [
+          "oran.",
+          5.46,
+          5.9
+        ],
+        [
+          "Ücretsiz,",
+          6.32,
+          7.0
+        ],
+        [
+          "doğrudan",
+          7.04,
+          7.74
+        ],
+        [
+          "tarayıcında.",
+          7.74,
+          8.26
+        ],
+        [
+          "Videoyu",
+          8.84,
+          9.52
+        ],
+        [
+          "buraya",
+          9.52,
+          9.76
+        ],
+        [
+          "bırak,",
+          9.76,
+          10.04
+        ],
+        [
+          "bilgisayarından",
+          10.28,
+          10.98
+        ],
+        [
+          "çıkmaz.",
+          10.98,
+          11.46
+        ],
+        [
+          "4K'dan",
+          12.52,
+          13.2
+        ],
+        [
+          "1080p,",
+          13.2,
+          13.88
+        ],
+        [
+          "1080'den",
+          13.98,
+          15.14
+        ],
+        [
+          "720p.",
+          15.14,
+          15.88
+        ],
+        [
+          "Ücretsiz",
+          16.92,
+          17.6
+        ],
+        [
+          "ve",
+          17.6,
+          17.76
+        ],
+        [
+          "özel.",
+          17.76,
+          18.16
+        ],
+        [
+          "Bilgisayarında",
+          18.5,
+          19.18
+        ],
+        [
+          "çalışır,",
+          19.18,
+          19.7
+        ],
+        [
+          "hiçbir",
+          19.84,
+          20.16
+        ],
+        [
+          "şey",
+          20.16,
+          20.42
+        ],
+        [
+          "yüklenmez.",
+          20.42,
+          20.94
+        ]
+      ],
+      "from": 8.9,
+      "to": 16.700000000000003
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/resize-video-tr-voice.wav",
+      "text": "4K bir dosya hiçbir yere gönderilemeyecek kadar mı büyük? Daha küçük, aynı oran. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. 4K'dan 1080p'ye, 1080p'den 720p'ye. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.250000000000004,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "resize-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/resize-video-tr-916.mp4",
+  "poster": "out/resize-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "251993758c90544ccb760a92469ff663"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

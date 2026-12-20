@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-split-screen-video-es-run-916.mp4",
+  "rights": "own",
+  "product": "split-screen-video-es",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/es/tools/split-screen-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.312,
+      "run": 3.366,
+      "saved": 7.19,
+      "end": 8.792
+    },
+    "downloads": {
+      "assets/fixtures/out/split-screen-video-es.bin": 6.586
+    }
+  },
+  "kind": "asset",
+  "id": "capture-split-screen-video-es-run-916"
+}

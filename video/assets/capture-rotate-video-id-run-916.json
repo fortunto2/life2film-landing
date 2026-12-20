@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-rotate-video-id-run-916.mp4",
+  "rights": "own",
+  "product": "rotate-video-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/rotate-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 3.359,
+      "saved": 4.425,
+      "end": 6.025
+    },
+    "downloads": {
+      "assets/fixtures/out/rotate-video-id.bin": 3.823
+    }
+  },
+  "kind": "asset",
+  "id": "capture-rotate-video-id-run-916"
+}

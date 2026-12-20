@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/cut-part-of-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Un mal momento lo arruina?",
+  "line": "¿Un mal momento en medio arruina el video?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "4:20",
+   "label": "Un mal momento"
+  }
+ },
+ "hook": {
+  "text": "Fuera, y el resto se une",
+  "value": "CUT",
+  "unit": "",
+  "line": "Fuera, y el resto se une. Gratis, en tu navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/cut-part-of-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:08.3 · −4.8 s"
+   ]
+  },
+  "tag": "Quitar una parte del video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Marca la parte y el resto se une solo.",
+   "text": "Córtalo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Part of a Video: free, online, in your browser",
+  "description": "Take a section out of the middle of a video; the rest joins up.",
+  "tags": [
+   "remove part of a video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

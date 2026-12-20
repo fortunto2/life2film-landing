@@ -1,0 +1,70 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/audio-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Wrong audio format again?",
+  "line": "The app wants MP3 and you have M4A?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "song.m4a",
+   "size": "7.8 MB",
+   "label": "The app wants MP3"
+  }
+ },
+ "hook": {
+  "text": "Any audio, any format",
+  "value": "MP3",
+  "unit": "",
+  "line": "Any audio, any format. Free, right in your browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-converter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Pick MP3, WAV or OGG and the bitrate.",
+   "text": "Pick the format",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Converter: free, online, in your browser",
+  "description": "M4A, WAV, FLAC, OGG and more to MP3, WAV or OGG, with the bitrate you choose.",
+  "tags": [
+   "audio converter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-to-mp3/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Hanya suaranya?",
+  "line": "Anda hanya mau suara dari video itu?",
+  "icon": "clock",
+  "scene": {
+   "kind": "plain",
+   "label": "Hanya suaranya"
+  }
+ },
+ "hook": {
+  "text": "Suaranya, jadi MP3",
+  "value": "MP3",
+  "unit": "",
+  "line": "Suaranya, jadi MP3. Gratis, langsung di browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/video-to-mp3.mp3",
+   "labels": [
+    "MP4 · 1.6 MB",
+    "MP3 · 91 KB"
+   ]
+  },
+  "tag": "Video ke MP3 · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP3, WAV atau OGG.",
+   "text": "Pilih format",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video to MP3: free, online, in your browser",
+  "description": "Pull the audio out of a video and keep it as MP3, WAV or OGG.",
+  "tags": [
+   "video to mp3",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

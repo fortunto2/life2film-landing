@@ -1,0 +1,406 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer-ar",
+  "format": "9:16",
+  "hook": "الجزء الذي تريده فقط 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "طويل جدًا؟",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "طويل جدًا"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "الجزء الذي تريده فقط",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "قص الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 ث"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-ar-run-916.mp4",
+      "from": 1.309,
+      "to": 6.446,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-ar-run-916.mp4",
+      "from": 6.446,
+      "to": 99.113,
+      "step": 2,
+      "text": "اسحب المقبضين",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-trimmer",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوك",
+          0.0,
+          0.52
+        ],
+        [
+          "طويل",
+          0.52,
+          0.88
+        ],
+        [
+          "جداً؟",
+          0.88,
+          1.36
+        ],
+        [
+          "الجزء",
+          2.34,
+          2.88
+        ],
+        [
+          "الذي",
+          2.88,
+          3.04
+        ],
+        [
+          "تريده",
+          3.04,
+          3.52
+        ],
+        [
+          "فقط",
+          3.52,
+          3.9
+        ],
+        [
+          "مجاناً",
+          3.9,
+          4.86
+        ],
+        [
+          "مباشرة",
+          4.86,
+          5.62
+        ],
+        [
+          "في",
+          5.62,
+          5.88
+        ],
+        [
+          "متصفحك",
+          5.88,
+          6.62
+        ],
+        [
+          "أفلت",
+          6.62,
+          7.62
+        ],
+        [
+          "فيديو",
+          7.62,
+          7.94
+        ],
+        [
+          "هنا",
+          7.94,
+          8.08
+        ],
+        [
+          "لا",
+          8.08,
+          8.64
+        ],
+        [
+          "يغادر",
+          8.64,
+          9.2
+        ],
+        [
+          "جهازك",
+          9.2,
+          9.64
+        ],
+        [
+          "أبداً",
+          9.64,
+          10.12
+        ],
+        [
+          "أعينه",
+          10.74,
+          11.28
+        ],
+        [
+          "وأحفظه",
+          11.28,
+          11.98
+        ],
+        [
+          "والصوت",
+          11.98,
+          12.78
+        ],
+        [
+          "متزامن",
+          12.78,
+          13.4
+        ],
+        [
+          "مجاني",
+          13.4,
+          14.68
+        ],
+        [
+          "وخاص",
+          14.68,
+          15.18
+        ],
+        [
+          "يعمل",
+          15.18,
+          15.74
+        ],
+        [
+          "على",
+          15.74,
+          15.82
+        ],
+        [
+          "جهازك",
+          15.82,
+          16.38
+        ],
+        [
+          "ولا",
+          16.38,
+          16.96
+        ],
+        [
+          "شيء",
+          16.96,
+          17.26
+        ],
+        [
+          "يرفع",
+          17.26,
+          17.54
+        ]
+      ],
+      "from": 7.1,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-ar-voice.wav",
+      "text": "فيديوك طويل جدًا؟ الجزء الذي تريده فقط. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. عاينه واحفظه، والصوت متزامن. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-ar-916.mp4",
+  "poster": "out/video-trimmer-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d2059227db4f4b58290e04e637f9f813"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

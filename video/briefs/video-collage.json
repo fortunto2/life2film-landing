@@ -1,0 +1,68 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-collage/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Four clips, one post?",
+  "line": "Four clips you want in one post?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "4 clips, 4 posts"
+  }
+ },
+ "hook": {
+  "text": "One frame, four clips",
+  "value": "4",
+  "unit": "clips",
+  "line": "One frame, four clips. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/video-collage.mp4",
+   "labels": [
+    "4 clips",
+    "One frame · 0:03.8"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop your clips in. It never leaves your computer.",
+   "text": "Drop your clips",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Two to four videos, playing together.",
+   "text": "Pick the grid",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Collage Maker: free, online, in your browser",
+  "description": "Two to four videos in one frame, in a grid, playing together.",
+  "tags": [
+   "video collage maker",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

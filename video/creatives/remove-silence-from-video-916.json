@@ -1,0 +1,424 @@
+{
+  "title": "Remove Silence from Video: free, online, in your browser — tool demo 9:16",
+  "product": "remove-silence-from-video",
+  "format": "9:16",
+  "hook": "Every pause, cut −30%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Pauses kill your video?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "18:40",
+        "label": "Pauses everywhere"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Every pause, cut",
+      "value": "−30%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Remove Silence from Video · free, online",
+      "at": 0.35,
+      "dur": 9.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/remove-silence-from-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 s"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 4.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-run-916.mp4",
+      "from": 1.306,
+      "to": 3.338,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-silence-from-video-run-916.mp4",
+      "from": 3.338,
+      "to": 9.056,
+      "step": 2,
+      "text": "Cut the silence",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/remove-silence-from-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−30%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 12.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 15.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Long",
+          0.0,
+          0.44
+        ],
+        [
+          "pauses",
+          0.44,
+          0.98
+        ],
+        [
+          "killing",
+          0.98,
+          1.32
+        ],
+        [
+          "your",
+          1.32,
+          1.54
+        ],
+        [
+          "talking",
+          1.54,
+          1.82
+        ],
+        [
+          "video?",
+          1.82,
+          2.14
+        ],
+        [
+          "Drop",
+          12.1,
+          12.7
+        ],
+        [
+          "a",
+          12.7,
+          12.86
+        ],
+        [
+          "video",
+          12.86,
+          13.1
+        ],
+        [
+          "in.",
+          13.1,
+          13.4
+        ],
+        [
+          "It",
+          13.52,
+          13.82
+        ],
+        [
+          "never",
+          13.82,
+          14.18
+        ],
+        [
+          "leaves",
+          14.18,
+          14.48
+        ],
+        [
+          "your",
+          14.48,
+          14.66
+        ],
+        [
+          "computer.",
+          14.66,
+          14.94
+        ],
+        [
+          "Picture",
+          15.62,
+          16.22
+        ],
+        [
+          "and",
+          16.22,
+          16.46
+        ],
+        [
+          "sound",
+          16.46,
+          16.92
+        ],
+        [
+          "cut",
+          16.92,
+          17.18
+        ],
+        [
+          "together.",
+          17.18,
+          17.58
+        ],
+        [
+          "Free",
+          18.34,
+          18.94
+        ],
+        [
+          "and",
+          18.94,
+          19.26
+        ],
+        [
+          "private.",
+          19.26,
+          19.68
+        ],
+        [
+          "It",
+          19.9,
+          20.2
+        ],
+        [
+          "runs",
+          20.2,
+          20.38
+        ],
+        [
+          "on",
+          20.38,
+          20.54
+        ],
+        [
+          "your",
+          20.54,
+          20.64
+        ],
+        [
+          "computer",
+          20.64,
+          21.04
+        ],
+        [
+          "and",
+          21.04,
+          21.38
+        ],
+        [
+          "nothing",
+          21.38,
+          21.72
+        ],
+        [
+          "is",
+          21.72,
+          21.92
+        ],
+        [
+          "uploaded.",
+          21.92,
+          22.18
+        ]
+      ],
+      "from": 12.3,
+      "to": 18.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-silence-from-video-voice.wav",
+      "text": "Long pauses killing your talking video? Every pause, cut. Free, right in your browser. Drop a video in. It never leaves your computer. Picture and sound cut together. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.15,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-silence-from-video-hear-before.wav",
+        "at": 3.5,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-silence-from-video-hear-after.wav",
+        "at": 7.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.35,
+        11.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-silence-from-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-silence-from-video-916.mp4",
+  "poster": "out/remove-silence-from-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "98c71725a86cf61881444b4f7df39e6d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 4.1,
+      "centroid_shift": 0.025,
+      "why": "heard: 4.1 dB apart, centroid 2.5%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -21.7,
+          "bands": [
+            -36.9,
+            -32.8,
+            -41.9
+          ],
+          "centroid": 2181.1633351063833,
+          "seconds": 4.0
+        },
+        "after": {
+          "db": -17.9,
+          "bands": [
+            -33.3,
+            -28.7,
+            -38.9
+          ],
+          "centroid": 2236.2799521276597,
+          "seconds": 4.0
+        },
+        "labels": [
+          "0:13.1",
+          "0:09.1 · −4.0 s"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "title": "Remove Audio: free, online, in your browser — tool demo 9:16",
+  "product": "remove-audio-from-video-es",
+  "format": "9:16",
+  "hook": "Sin sonido, imagen intacta MUTE",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Ruido de fondo vergonzoso?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "noise",
+        "label": "No quieres que se oiga"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sin sonido, imagen intacta",
+      "value": "MUTE",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Quitar audio del video · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-audio-from-video-es-hear-before.wav",
+        "after": "assets/remove-audio-from-video-es-hear-after.wav",
+        "labels": [
+          "Con sonido",
+          "Sin sonido"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-es-run-916.mp4",
+      "from": 1.315,
+      "to": 3.376,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-es-run-916.mp4",
+      "from": 3.376,
+      "to": 6.049,
+      "step": 2,
+      "text": "Quita el sonido",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/remove-audio-from-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MUTE",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.900000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Algo",
+          0.0,
+          0.34
+        ],
+        [
+          "de",
+          0.34,
+          0.46
+        ],
+        [
+          "fondo",
+          0.46,
+          0.74
+        ],
+        [
+          "que",
+          0.74,
+          1.08
+        ],
+        [
+          "no",
+          1.08,
+          1.18
+        ],
+        [
+          "quieres",
+          1.18,
+          1.4
+        ],
+        [
+          "que",
+          1.4,
+          1.54
+        ],
+        [
+          "se",
+          1.54,
+          1.66
+        ],
+        [
+          "oiga?",
+          1.66,
+          1.96
+        ],
+        [
+          "Suelta",
+          8.7,
+          9.24
+        ],
+        [
+          "un",
+          9.24,
+          9.36
+        ],
+        [
+          "video.",
+          9.36,
+          9.58
+        ],
+        [
+          "Nunca",
+          10.02,
+          10.56
+        ],
+        [
+          "sale",
+          10.56,
+          10.76
+        ],
+        [
+          "de",
+          10.76,
+          10.92
+        ],
+        [
+          "tu",
+          10.92,
+          11.0
+        ],
+        [
+          "equipo.",
+          11.0,
+          11.26
+        ],
+        [
+          "La",
+          11.78,
+          12.32
+        ],
+        [
+          "imagen",
+          12.32,
+          12.64
+        ],
+        [
+          "se",
+          12.64,
+          12.86
+        ],
+        [
+          "copia",
+          12.86,
+          13.3
+        ],
+        [
+          "tal",
+          13.3,
+          13.56
+        ],
+        [
+          "cual.",
+          13.56,
+          13.92
+        ],
+        [
+          "Gratis",
+          15.12,
+          15.66
+        ],
+        [
+          "y",
+          15.66,
+          15.74
+        ],
+        [
+          "privado.",
+          15.74,
+          16.28
+        ],
+        [
+          "Se",
+          16.3,
+          16.7
+        ],
+        [
+          "ejecuta",
+          16.7,
+          17.24
+        ],
+        [
+          "en",
+          17.24,
+          17.26
+        ],
+        [
+          "tu",
+          17.26,
+          17.36
+        ],
+        [
+          "equipo",
+          17.36,
+          17.66
+        ],
+        [
+          "y",
+          17.66,
+          17.96
+        ],
+        [
+          "no",
+          17.96,
+          18.18
+        ],
+        [
+          "se",
+          18.18,
+          18.34
+        ],
+        [
+          "sube",
+          18.34,
+          18.64
+        ],
+        [
+          "nada.",
+          18.64,
+          18.76
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 14.900000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-audio-from-video-es-voice.wav",
+      "text": "¿Algo de fondo que no quieres que se oiga? Sin sonido, imagen intacta. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. La imagen se copia tal cual. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.550000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.450000000000003,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-audio-from-video-es-hear-before.wav",
+        "at": 3.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-audio-from-video-es-hear-after.wav",
+        "at": 5.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.95,
+        8.35
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-audio-from-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-audio-from-video-es-916.mp4",
+  "poster": "out/remove-audio-from-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "8455f67224279c378a76b8184fa4d67e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

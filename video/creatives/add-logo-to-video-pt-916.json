@@ -1,0 +1,485 @@
+{
+  "title": "Add Logo to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-logo-to-video-pt",
+  "format": "9:16",
+  "hook": "Sua logo, no canto PNG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Logo na mão?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Sua logo, na mão, de novo"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sua logo, no canto",
+      "value": "PNG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Colocar logo no vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-logo-to-video.mp4",
+        "labels": [
+          "Antes",
+          "Depois"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-pt-run-916.mp4",
+      "from": 1.309,
+      "to": 4.726,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-pt-run-916.mp4",
+      "from": 4.726,
+      "to": 10.171,
+      "step": 2,
+      "text": "Posicione a logo",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/add-logo-to-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "PNG",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Colocando",
+          0.0,
+          0.54
+        ],
+        [
+          "a",
+          0.54,
+          0.66
+        ],
+        [
+          "logo",
+          0.66,
+          0.92
+        ],
+        [
+          "em",
+          0.92,
+          1.14
+        ],
+        [
+          "cada",
+          1.14,
+          1.38
+        ],
+        [
+          "vídeo",
+          1.38,
+          1.76
+        ],
+        [
+          "na",
+          1.76,
+          1.92
+        ],
+        [
+          "mão?",
+          1.92,
+          2.14
+        ],
+        [
+          "Sua",
+          2.66,
+          3.18
+        ],
+        [
+          "logo",
+          3.18,
+          3.46
+        ],
+        [
+          "no",
+          3.46,
+          3.86
+        ],
+        [
+          "canto.",
+          3.86,
+          4.32
+        ],
+        [
+          "Grátis,",
+          4.66,
+          5.18
+        ],
+        [
+          "direto",
+          5.18,
+          5.76
+        ],
+        [
+          "no",
+          5.76,
+          5.86
+        ],
+        [
+          "navegador.",
+          5.86,
+          6.34
+        ],
+        [
+          "Solte",
+          7.06,
+          7.58
+        ],
+        [
+          "o",
+          7.58,
+          7.6
+        ],
+        [
+          "vídeo",
+          7.6,
+          7.8
+        ],
+        [
+          "aqui.",
+          7.8,
+          7.98
+        ],
+        [
+          "Ele",
+          8.16,
+          8.64
+        ],
+        [
+          "nunca",
+          8.64,
+          9.08
+        ],
+        [
+          "sai",
+          9.08,
+          9.46
+        ],
+        [
+          "do",
+          9.46,
+          9.64
+        ],
+        [
+          "seu",
+          9.64,
+          9.76
+        ],
+        [
+          "computador.",
+          9.76,
+          10.28
+        ],
+        [
+          "Solte",
+          11.02,
+          11.54
+        ],
+        [
+          "a",
+          11.54,
+          11.54
+        ],
+        [
+          "logo.",
+          11.54,
+          11.84
+        ],
+        [
+          "Escolha",
+          12.1,
+          12.62
+        ],
+        [
+          "o",
+          12.62,
+          12.68
+        ],
+        [
+          "canto",
+          12.68,
+          13.2
+        ],
+        [
+          "e",
+          13.2,
+          13.34
+        ],
+        [
+          "o",
+          13.34,
+          13.46
+        ],
+        [
+          "tamanho.",
+          13.46,
+          13.72
+        ],
+        [
+          "Grátis",
+          14.92,
+          15.44
+        ],
+        [
+          "e",
+          15.44,
+          15.5
+        ],
+        [
+          "privado.",
+          15.5,
+          16.08
+        ],
+        [
+          "Roda",
+          16.18,
+          16.66
+        ],
+        [
+          "no",
+          16.66,
+          16.7
+        ],
+        [
+          "seu",
+          16.7,
+          16.88
+        ],
+        [
+          "computador",
+          16.88,
+          17.4
+        ],
+        [
+          "e",
+          17.4,
+          17.62
+        ],
+        [
+          "nada",
+          17.62,
+          18.04
+        ],
+        [
+          "é",
+          18.04,
+          18.18
+        ],
+        [
+          "enviado.",
+          18.18,
+          18.62
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-logo-to-video-pt-voice.wav",
+      "text": "Colocando a logo em cada vídeo na mão? Sua logo, no canto. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Solte a logo, escolha o canto e o tamanho. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-logo-to-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-logo-to-video-pt-916.mp4",
+  "poster": "out/add-logo-to-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "fa615e5c333d356c8de0a5d05d72ef9e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

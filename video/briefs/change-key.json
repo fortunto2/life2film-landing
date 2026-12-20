@@ -1,0 +1,74 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/change-key/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Song too high to sing?",
+  "line": "The song is too high to sing along?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Too high to sing"
+  }
+ },
+ "hook": {
+  "text": "Same tempo, new key",
+  "value": "−2",
+  "unit": "",
+  "line": "Same tempo, new key. Free, right in your browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "each": 2.4,
+   "from": 0.0
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Move it up or down, the tempo stays.",
+   "text": "Shift the key",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Change Key of a Song: free, online, in your browser",
+  "description": "Move a song up or down by semitones without changing its tempo.",
+  "tags": [
+   "change key of a song",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

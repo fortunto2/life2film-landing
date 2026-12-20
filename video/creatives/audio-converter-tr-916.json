@@ -1,0 +1,437 @@
+{
+  "title": "Audio Converter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-converter-tr",
+  "format": "9:16",
+  "hook": "Her ses, her format MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Yine yanlış ses formatı mı?",
+      "dur": 4.2,
+      "scene": {
+        "kind": "format",
+        "file": "song.m4a",
+        "size": "7.8 MB",
+        "label": "Uygulama MP3 istiyor"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Her ses, her format",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Ses dönüştürücü · ücretsiz, online",
+      "at": 0.35,
+      "dur": 5.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-converter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-tr-run-916.mp4",
+      "from": 1.313,
+      "to": 3.377,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-tr-run-916.mp4",
+      "from": 3.377,
+      "to": 6.881,
+      "step": 2,
+      "text": "Formatı seç",
+      "dur": 4.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/audio-converter",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.599999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Uygulama",
+          0.0,
+          0.6
+        ],
+        [
+          "MP3",
+          0.6,
+          1.24
+        ],
+        [
+          "istiyor,",
+          1.24,
+          1.8
+        ],
+        [
+          "sende",
+          1.92,
+          2.48
+        ],
+        [
+          "M4A",
+          2.48,
+          3.1
+        ],
+        [
+          "mı",
+          3.1,
+          3.3
+        ],
+        [
+          "var?",
+          3.3,
+          3.5
+        ],
+        [
+          "Her",
+          4.22,
+          4.56
+        ],
+        [
+          "ses,",
+          4.56,
+          4.82
+        ],
+        [
+          "her",
+          5.1,
+          5.36
+        ],
+        [
+          "format.",
+          5.36,
+          5.84
+        ],
+        [
+          "Ücretsiz,",
+          6.44,
+          7.12
+        ],
+        [
+          "doğrudan",
+          7.14,
+          7.88
+        ],
+        [
+          "tarayıcında.",
+          7.88,
+          8.4
+        ],
+        [
+          "Şarkıyı",
+          9.06,
+          9.74
+        ],
+        [
+          "buraya",
+          9.74,
+          9.92
+        ],
+        [
+          "bırak,",
+          9.92,
+          10.18
+        ],
+        [
+          "bilgisayarından",
+          10.42,
+          11.1
+        ],
+        [
+          "çıkmaz.",
+          11.1,
+          11.58
+        ],
+        [
+          "MP3,",
+          12.46,
+          13.14
+        ],
+        [
+          "WAV",
+          13.4,
+          14.02
+        ],
+        [
+          "ya",
+          14.02,
+          14.12
+        ],
+        [
+          "da",
+          14.12,
+          14.28
+        ],
+        [
+          "OJG",
+          14.28,
+          14.74
+        ],
+        [
+          "ve",
+          14.74,
+          15.1
+        ],
+        [
+          "bit",
+          15.1,
+          15.34
+        ],
+        [
+          "hızını",
+          15.34,
+          15.62
+        ],
+        [
+          "seç.",
+          15.62,
+          15.84
+        ],
+        [
+          "Ücretsiz",
+          16.8,
+          17.48
+        ],
+        [
+          "ve",
+          17.48,
+          17.64
+        ],
+        [
+          "özel.",
+          17.64,
+          18.08
+        ],
+        [
+          "Bilgisayarında",
+          18.4,
+          19.08
+        ],
+        [
+          "çalışır,",
+          19.08,
+          19.64
+        ],
+        [
+          "hiçbir",
+          19.74,
+          20.08
+        ],
+        [
+          "şey",
+          20.08,
+          20.32
+        ],
+        [
+          "yüklenmez.",
+          20.32,
+          20.82
+        ]
+      ],
+      "from": 9.1,
+      "to": 16.599999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-converter-tr-voice.wav",
+      "text": "Uygulama MP3 istiyor, sende M4A mı var? Her ses, her format. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. MP3, WAV ya da OGG ve bit hızını seç. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.249999999999996,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-converter-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-converter-tr-916.mp4",
+  "poster": "out/audio-converter-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3a6961bb7d417b0e42bbe5f2d51c7c3a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

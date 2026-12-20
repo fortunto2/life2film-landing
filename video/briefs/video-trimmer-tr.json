@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-trimmer/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Uzun mu?",
+  "line": "Videon çok mu uzun?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "6:30",
+   "label": "Çok uzun"
+  }
+ },
+ "hook": {
+  "text": "Sadece istediğin kısım",
+  "value": "0:15",
+  "unit": "",
+  "line": "Sadece istediğin kısım. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/video-trimmer.mp4",
+   "labels": [
+    "0:13.1",
+    "0:03.2 · −9.9 s"
+   ]
+  },
+  "tag": "Video Kesme · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Önizle, kaydet, ses senkron.",
+   "text": "Tutamaçları sürükle",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Trim Video: free, online, in your browser",
+  "description": "Drag the handles to the part you want, preview it, save it. Audio stays in sync.",
+  "tags": [
+   "trim video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

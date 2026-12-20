@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/tiktok-captions/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Caption seperti kreator besar?",
+  "line": "Mau caption tebal besar seperti para kreator?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Tanpa suara"
+  }
+ },
+ "hook": {
+  "text": "Kata tebal, saat Anda bicara",
+  "value": "Aa",
+  "unit": "",
+  "line": "Kata tebal, saat Anda bicara. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/tiktok-captions.mp4",
+   "labels": [
+    "Sebelum",
+    "Sesudah"
+   ]
+  },
+  "tag": "Caption Gaya TikTok · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Beberapa kata sekaligus, tepat di tengah.",
+   "text": "Ia mendengarkan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "TikTok-style Captions: free, online, in your browser",
+  "description": "Big bold captions, a few words at a time in the middle of the frame, made from the speech.",
+  "tags": [
+   "tiktok-style captions",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

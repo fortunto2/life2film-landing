@@ -1,0 +1,425 @@
+{
+  "title": "Compress Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-compressor-ar",
+  "format": "9:16",
+  "hook": "أصغر، وترى الثمن −70%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "أكبر من أن يُرسل؟",
+      "dur": 2.4,
+      "scene": {
+        "kind": "too-big",
+        "label": "ملف كبير جدًا"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أصغر، وترى الثمن",
+      "value": "−70%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "ضغط الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/video-compressor.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1920×1080 · 9.3 MB · −47%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.36,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-compressor-ar-run-916.mp4",
+      "from": 3.36,
+      "to": 96.437,
+      "step": 2,
+      "text": "اضغطه",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-compressor",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−70%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فديوك",
+          0.0,
+          0.62
+        ],
+        [
+          "أكبر",
+          0.62,
+          1.1
+        ],
+        [
+          "من",
+          1.1,
+          1.22
+        ],
+        [
+          "أن",
+          1.22,
+          1.34
+        ],
+        [
+          "يورسيل؟",
+          1.34,
+          1.82
+        ],
+        [
+          "أصغر",
+          2.52,
+          3.04
+        ],
+        [
+          "وترى",
+          3.04,
+          3.82
+        ],
+        [
+          "الثمن",
+          3.82,
+          4.1
+        ],
+        [
+          "مجاناً",
+          4.1,
+          4.84
+        ],
+        [
+          "مباشرة",
+          4.84,
+          5.52
+        ],
+        [
+          "في",
+          5.52,
+          5.76
+        ],
+        [
+          "متصفحك",
+          5.76,
+          6.5
+        ],
+        [
+          "أفلت",
+          6.5,
+          7.52
+        ],
+        [
+          "فيديو",
+          7.52,
+          7.84
+        ],
+        [
+          "هنا",
+          7.84,
+          7.98
+        ],
+        [
+          "لا",
+          7.98,
+          8.54
+        ],
+        [
+          "يغادر",
+          8.54,
+          9.1
+        ],
+        [
+          "جهازك",
+          9.1,
+          9.54
+        ],
+        [
+          "أبداً",
+          9.54,
+          10.0
+        ],
+        [
+          "بلا",
+          10.5,
+          11.0
+        ],
+        [
+          "حد",
+          11.0,
+          11.36
+        ],
+        [
+          "للحجم",
+          11.36,
+          11.96
+        ],
+        [
+          "لأنه",
+          11.96,
+          12.56
+        ],
+        [
+          "لا",
+          12.56,
+          12.72
+        ],
+        [
+          "يوجد",
+          12.72,
+          13.14
+        ],
+        [
+          "خادم",
+          13.14,
+          13.6
+        ],
+        [
+          "مجاني",
+          13.6,
+          14.88
+        ],
+        [
+          "وخاص",
+          14.88,
+          15.4
+        ],
+        [
+          "يعمل",
+          15.4,
+          15.94
+        ],
+        [
+          "على",
+          15.94,
+          16.02
+        ],
+        [
+          "جهازك",
+          16.02,
+          16.58
+        ],
+        [
+          "ولا",
+          16.58,
+          17.16
+        ],
+        [
+          "شيء",
+          17.16,
+          17.46
+        ],
+        [
+          "يرفع",
+          17.46,
+          17.74
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-compressor-ar-voice.wav",
+      "text": "فيديوك أكبر من أن يُرسل؟ أصغر، وترى الثمن. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. بلا حد للحجم، لأنه لا يوجد خادم. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-compressor-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-compressor-ar-916.mp4",
+  "poster": "out/video-compressor-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "352bbe3b33389da374f477aed85c7c7e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

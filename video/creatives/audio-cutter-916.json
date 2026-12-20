@@ -1,0 +1,489 @@
+{
+  "title": "Audio Cutter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-cutter",
+  "format": "9:16",
+  "hook": "Just the part you need 0:10",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Need ten seconds of a song?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "long",
+        "size": "3:42",
+        "label": "You need ten seconds"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Just the part you need",
+      "value": "0:10",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Audio Cutter · free, online",
+      "at": 0.35,
+      "dur": 3.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-cutter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 704 KB"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-run-916.mp4",
+      "from": 1.307,
+      "to": 3.354,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-run-916.mp4",
+      "from": 3.354,
+      "to": 6.624,
+      "step": 2,
+      "text": "Cut the piece",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/audio-cutter",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:10",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "You",
+          0.0,
+          0.26
+        ],
+        [
+          "only",
+          0.26,
+          0.44
+        ],
+        [
+          "need",
+          0.44,
+          0.68
+        ],
+        [
+          "10",
+          0.68,
+          0.96
+        ],
+        [
+          "seconds",
+          0.96,
+          1.38
+        ],
+        [
+          "of",
+          1.38,
+          1.56
+        ],
+        [
+          "that",
+          1.56,
+          1.68
+        ],
+        [
+          "song?",
+          1.68,
+          1.96
+        ],
+        [
+          "Just",
+          2.56,
+          3.06
+        ],
+        [
+          "the",
+          3.06,
+          3.22
+        ],
+        [
+          "part",
+          3.22,
+          3.34
+        ],
+        [
+          "you",
+          3.34,
+          3.48
+        ],
+        [
+          "need.",
+          3.48,
+          3.72
+        ],
+        [
+          "Free,",
+          3.86,
+          4.22
+        ],
+        [
+          "right",
+          4.4,
+          4.78
+        ],
+        [
+          "in",
+          4.78,
+          4.96
+        ],
+        [
+          "your",
+          4.96,
+          5.06
+        ],
+        [
+          "browser.",
+          5.06,
+          5.38
+        ],
+        [
+          "Drop",
+          5.96,
+          6.46
+        ],
+        [
+          "a",
+          6.46,
+          6.56
+        ],
+        [
+          "song",
+          6.56,
+          6.78
+        ],
+        [
+          "in.",
+          6.78,
+          7.0
+        ],
+        [
+          "It",
+          7.14,
+          7.4
+        ],
+        [
+          "never",
+          7.4,
+          7.74
+        ],
+        [
+          "leaves",
+          7.74,
+          8.02
+        ],
+        [
+          "your",
+          8.02,
+          8.22
+        ],
+        [
+          "computer.",
+          8.22,
+          8.48
+        ],
+        [
+          "Pick",
+          9.04,
+          9.54
+        ],
+        [
+          "the",
+          9.54,
+          9.72
+        ],
+        [
+          "start",
+          9.72,
+          9.96
+        ],
+        [
+          "and",
+          9.96,
+          10.26
+        ],
+        [
+          "the",
+          10.26,
+          10.38
+        ],
+        [
+          "length",
+          10.38,
+          10.72
+        ],
+        [
+          "with",
+          10.72,
+          11.06
+        ],
+        [
+          "a",
+          11.06,
+          11.14
+        ],
+        [
+          "soft",
+          11.14,
+          11.4
+        ],
+        [
+          "fade.",
+          11.4,
+          11.74
+        ],
+        [
+          "Free",
+          12.46,
+          12.96
+        ],
+        [
+          "and",
+          12.96,
+          13.16
+        ],
+        [
+          "private.",
+          13.16,
+          13.56
+        ],
+        [
+          "It",
+          13.78,
+          14.08
+        ],
+        [
+          "runs",
+          14.08,
+          14.28
+        ],
+        [
+          "on",
+          14.28,
+          14.44
+        ],
+        [
+          "your",
+          14.44,
+          14.54
+        ],
+        [
+          "computer",
+          14.54,
+          14.94
+        ],
+        [
+          "and",
+          14.94,
+          15.28
+        ],
+        [
+          "nothing",
+          15.28,
+          15.62
+        ],
+        [
+          "is",
+          15.62,
+          15.82
+        ],
+        [
+          "uploaded.",
+          15.82,
+          16.08
+        ]
+      ],
+      "from": 6.0,
+      "to": 12.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-cutter-voice.wav",
+      "text": "You only need ten seconds of that song? Just the part you need. Free, right in your browser. Drop a song in. It never leaves your computer. Pick the start and the length, with a soft fade. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-cutter-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-cutter-916.mp4",
+  "poster": "out/audio-cutter-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "4fd514c6193fd4d20605eaf7f1a8a57b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 0.9,
+      "centroid_shift": 0.086,
+      "why": "heard: 0.9 dB apart, centroid 8.6%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -13.8,
+          "bands": [
+            -22.0,
+            -45.3,
+            -50.7
+          ],
+          "centroid": 793.0983554933352,
+          "seconds": 60.0
+        },
+        "after": {
+          "db": -14.2,
+          "bands": [
+            -22.4,
+            -46.2,
+            -51.5
+          ],
+          "centroid": 861.1107098436385,
+          "seconds": 30.000979
+        },
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 704 KB"
+        ]
+      }
+    }
+  }
+}

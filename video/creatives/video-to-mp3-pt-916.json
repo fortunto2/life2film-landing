@@ -1,0 +1,455 @@
+{
+  "title": "Video to MP3: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-mp3-pt",
+  "format": "9:16",
+  "hook": "O som, em MP3 MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Só o som?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Só o som"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "O som, em MP3",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Vídeo para MP3 · grátis, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/video-to-mp3.mp3",
+        "labels": [
+          "MP4 · 1.6 MB",
+          "MP3 · 91 KB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-mp3-pt-run-916.mp4",
+      "from": 1.309,
+      "to": 3.353,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-mp3-pt-run-916.mp4",
+      "from": 3.353,
+      "to": 6.149,
+      "step": 2,
+      "text": "Escolha o formato",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-to-mp3",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Você",
+          0.0,
+          0.28
+        ],
+        [
+          "só",
+          0.28,
+          0.46
+        ],
+        [
+          "quer",
+          0.46,
+          0.62
+        ],
+        [
+          "o",
+          0.62,
+          0.72
+        ],
+        [
+          "som",
+          0.72,
+          1.0
+        ],
+        [
+          "desse",
+          1.0,
+          1.18
+        ],
+        [
+          "vídeo?",
+          1.18,
+          1.46
+        ],
+        [
+          "O",
+          2.02,
+          2.58
+        ],
+        [
+          "som",
+          2.58,
+          2.86
+        ],
+        [
+          "em",
+          2.86,
+          3.22
+        ],
+        [
+          "MP3.",
+          3.22,
+          4.0
+        ],
+        [
+          "Grátis,",
+          4.5,
+          5.06
+        ],
+        [
+          "direto",
+          5.06,
+          5.64
+        ],
+        [
+          "no",
+          5.64,
+          5.74
+        ],
+        [
+          "navegador.",
+          5.74,
+          6.22
+        ],
+        [
+          "Solte",
+          6.92,
+          7.48
+        ],
+        [
+          "o",
+          7.48,
+          7.48
+        ],
+        [
+          "vídeo",
+          7.48,
+          7.7
+        ],
+        [
+          "aqui.",
+          7.7,
+          7.88
+        ],
+        [
+          "Ele",
+          8.06,
+          8.54
+        ],
+        [
+          "nunca",
+          8.54,
+          9.0
+        ],
+        [
+          "sai",
+          9.0,
+          9.36
+        ],
+        [
+          "do",
+          9.36,
+          9.54
+        ],
+        [
+          "seu",
+          9.54,
+          9.64
+        ],
+        [
+          "computador.",
+          9.64,
+          10.18
+        ],
+        [
+          "MP3,",
+          11.14,
+          11.7
+        ],
+        [
+          "WAV",
+          11.98,
+          12.52
+        ],
+        [
+          "ou",
+          12.52,
+          12.78
+        ],
+        [
+          "OGG.",
+          12.78,
+          13.36
+        ],
+        [
+          "Grátis",
+          14.56,
+          15.12
+        ],
+        [
+          "e",
+          15.12,
+          15.2
+        ],
+        [
+          "privado.",
+          15.2,
+          15.78
+        ],
+        [
+          "Roda",
+          15.86,
+          16.36
+        ],
+        [
+          "no",
+          16.36,
+          16.4
+        ],
+        [
+          "seu",
+          16.4,
+          16.56
+        ],
+        [
+          "computador",
+          16.56,
+          17.1
+        ],
+        [
+          "e",
+          17.1,
+          17.32
+        ],
+        [
+          "nada",
+          17.32,
+          17.74
+        ],
+        [
+          "é",
+          17.74,
+          17.88
+        ],
+        [
+          "enviado.",
+          17.88,
+          18.32
+        ]
+      ],
+      "from": 6.9,
+      "to": 14.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-mp3-pt-voice.wav",
+      "text": "Você só quer o som desse vídeo? O som, em MP3. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. MP3, WAV ou OGG. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-mp3-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-mp3-pt-916.mp4",
+  "poster": "out/video-to-mp3-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "40eb73396bc6e80d989fccae36762a6c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

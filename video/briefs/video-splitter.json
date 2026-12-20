@@ -1,0 +1,60 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-splitter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Long video, many Shorts?",
+  "line": "One long video, but you need Shorts?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "0:23",
+   "label": "One long video"
+  }
+ },
+ "hook": {
+  "text": "Split on the shot changes",
+  "value": "3",
+  "unit": "shots found",
+  "line": "Split on the shot changes. Free, right in your browser."
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "It splits where the shots change.",
+   "text": "Drop the video",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Splitter: free, online, in your browser",
+  "description": "Cut a long video into Reels or Shorts that start on a shot change instead of every 30 seconds, ranked by picture quality.",
+  "tags": [
+   "video splitter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

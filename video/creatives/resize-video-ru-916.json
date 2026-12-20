@@ -1,0 +1,467 @@
+{
+  "title": "Resize Video: free, online, in your browser — tool demo 9:16",
+  "product": "resize-video-ru",
+  "format": "9:16",
+  "hook": "Меньше, пропорции те же 720p",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Файл слишком большой?",
+      "dur": 3.9,
+      "scene": {
+        "kind": "too-big",
+        "file": "clip-4k.mp4",
+        "size": "4.1 GB",
+        "label": "Слишком большой"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Меньше, пропорции те же",
+      "value": "720p",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Изменить размер видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/resize-video.mp4",
+        "labels": [
+          "1920×1080 · 17.4 МБ",
+          "1280×720 · 6.2 МБ · −64%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-ru-run-916.mp4",
+      "from": 1.322,
+      "to": 3.383,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-ru-run-916.mp4",
+      "from": 3.383,
+      "to": 9.02,
+      "step": 2,
+      "text": "Выберите размер",
+      "dur": 6.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/resize-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "720p",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.200000000000003,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "4K",
+          0.0,
+          0.64
+        ],
+        [
+          "-файл",
+          0.64,
+          1.24
+        ],
+        [
+          "слишком",
+          1.24,
+          1.46
+        ],
+        [
+          "большой,",
+          1.46,
+          2.0
+        ],
+        [
+          "чтобы",
+          2.26,
+          2.52
+        ],
+        [
+          "его",
+          2.52,
+          2.7
+        ],
+        [
+          "отправить?",
+          2.7,
+          3.22
+        ],
+        [
+          "Меньше,",
+          3.8,
+          4.5
+        ],
+        [
+          "пропорции",
+          4.54,
+          5.18
+        ],
+        [
+          "те",
+          5.18,
+          5.3
+        ],
+        [
+          "же.",
+          5.3,
+          5.54
+        ],
+        [
+          "Бесплатно,",
+          5.7,
+          6.4
+        ],
+        [
+          "прямо",
+          6.4,
+          6.76
+        ],
+        [
+          "в",
+          6.76,
+          6.96
+        ],
+        [
+          "браузере.",
+          6.96,
+          7.32
+        ],
+        [
+          "Бросьте",
+          8.0,
+          8.7
+        ],
+        [
+          "видео",
+          8.7,
+          8.98
+        ],
+        [
+          "сюда,",
+          8.98,
+          9.28
+        ],
+        [
+          "оно",
+          9.52,
+          9.86
+        ],
+        [
+          "не",
+          9.86,
+          10.02
+        ],
+        [
+          "покинет",
+          10.02,
+          10.52
+        ],
+        [
+          "ваш",
+          10.52,
+          10.66
+        ],
+        [
+          "компьютер.",
+          10.66,
+          11.22
+        ],
+        [
+          "С",
+          11.67,
+          12.02
+        ],
+        [
+          "4K",
+          12.02,
+          12.52
+        ],
+        [
+          "до",
+          12.52,
+          12.88
+        ],
+        [
+          "1080p,",
+          12.88,
+          14.18
+        ],
+        [
+          "с",
+          14.44,
+          14.8
+        ],
+        [
+          "1080p",
+          14.8,
+          15.98
+        ],
+        [
+          "до",
+          15.98,
+          16.38
+        ],
+        [
+          "720p.",
+          16.38,
+          17.34
+        ],
+        [
+          "Бесплатно",
+          18.32,
+          19.02
+        ],
+        [
+          "и",
+          19.02,
+          19.14
+        ],
+        [
+          "приватно.",
+          19.14,
+          19.76
+        ],
+        [
+          "Все",
+          19.8,
+          20.24
+        ],
+        [
+          "работает",
+          20.24,
+          20.66
+        ],
+        [
+          "на",
+          20.66,
+          20.88
+        ],
+        [
+          "вашем",
+          20.88,
+          21.18
+        ],
+        [
+          "компьютере,",
+          21.18,
+          21.72
+        ],
+        [
+          "ничего",
+          21.76,
+          22.2
+        ],
+        [
+          "не",
+          22.2,
+          22.48
+        ],
+        [
+          "загружается.",
+          22.48,
+          23.02
+        ]
+      ],
+      "from": 8.0,
+      "to": 18.200000000000003
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/resize-video-ru-voice.wav",
+      "text": "4K-файл слишком большой, чтобы его отправить? Меньше, пропорции те же. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. С 4K до 1080p, с 1080p до 720p. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.750000000000004,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "resize-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/resize-video-ru-916.mp4",
+  "poster": "out/resize-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f06c4c31a7f91434e250678ee994773d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

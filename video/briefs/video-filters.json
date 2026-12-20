@@ -1,0 +1,67 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/video-filters/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Too dark to watch?",
+  "line": "Your video came out too dark?",
+  "icon": "clock",
+  "scene": {
+   "kind": "dark"
+  }
+ },
+ "hook": {
+  "text": "Brighter, warmer, any look",
+  "value": "+40%",
+  "unit": "",
+  "line": "Brighter, warmer, any look. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina-dark.mp4",
+   "after": "assets/fixtures/out/video-filters.mp4",
+   "labels": [
+    "Original",
+    "Filtered"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "With a live preview.",
+   "text": "Pick a filter",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Filters: free, online, in your browser",
+  "description": "Brighten a dark video, make it black and white, warmer or more vivid, with a live preview.",
+  "tags": [
+   "video filters",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

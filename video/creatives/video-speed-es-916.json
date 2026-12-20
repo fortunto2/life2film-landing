@@ -1,0 +1,446 @@
+{
+  "title": "Video Speed: free, online, in your browser — tool demo 9:16",
+  "product": "video-speed-es",
+  "format": "9:16",
+  "hook": "Rápido, o lento 2×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Muy lento para seguirlo?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "12:05",
+        "label": "Se arrastra"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Rápido, o lento",
+      "value": "2×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Velocidad del video · gratis, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/shots.mp4",
+        "after": "assets/fixtures/out/video-speed.mp4",
+        "labels": [
+          "Original",
+          "4× más rápido"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-es-run-916.mp4",
+      "from": 1.319,
+      "to": 4.271,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-speed-es-run-916.mp4",
+      "from": 4.271,
+      "to": 10.222,
+      "step": 2,
+      "text": "Elige la velocidad",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/video-speed",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.22
+        ],
+        [
+          "video",
+          0.22,
+          0.44
+        ],
+        [
+          "se",
+          0.44,
+          0.66
+        ],
+        [
+          "arrastra?",
+          0.66,
+          1.2
+        ],
+        [
+          "¿Rápido",
+          2.48,
+          3.02
+        ],
+        [
+          "o",
+          3.02,
+          3.3
+        ],
+        [
+          "lento?",
+          3.3,
+          3.66
+        ],
+        [
+          "Gratis",
+          4.16,
+          4.7
+        ],
+        [
+          "en",
+          4.7,
+          4.86
+        ],
+        [
+          "tu",
+          4.86,
+          5.0
+        ],
+        [
+          "navegador.",
+          5.0,
+          5.52
+        ],
+        [
+          "Suelta",
+          6.1,
+          6.64
+        ],
+        [
+          "un",
+          6.64,
+          6.76
+        ],
+        [
+          "video.",
+          6.76,
+          6.98
+        ],
+        [
+          "Nunca",
+          7.42,
+          7.96
+        ],
+        [
+          "sale",
+          7.96,
+          8.16
+        ],
+        [
+          "de",
+          8.16,
+          8.32
+        ],
+        [
+          "tu",
+          8.32,
+          8.4
+        ],
+        [
+          "equipo.",
+          8.4,
+          8.68
+        ],
+        [
+          "De",
+          9.45,
+          9.72
+        ],
+        [
+          "un",
+          9.72,
+          9.88
+        ],
+        [
+          "cuarto",
+          9.88,
+          10.14
+        ],
+        [
+          "a",
+          10.14,
+          10.52
+        ],
+        [
+          "ocho",
+          10.52,
+          10.96
+        ],
+        [
+          "veces.",
+          10.96,
+          11.16
+        ],
+        [
+          "Gratis",
+          12.52,
+          13.06
+        ],
+        [
+          "y",
+          13.06,
+          13.14
+        ],
+        [
+          "privado.",
+          13.14,
+          13.68
+        ],
+        [
+          "Se",
+          13.7,
+          14.1
+        ],
+        [
+          "ejecuta",
+          14.1,
+          14.64
+        ],
+        [
+          "en",
+          14.64,
+          14.68
+        ],
+        [
+          "tu",
+          14.68,
+          14.76
+        ],
+        [
+          "equipo",
+          14.76,
+          15.08
+        ],
+        [
+          "y",
+          15.08,
+          15.36
+        ],
+        [
+          "no",
+          15.36,
+          15.58
+        ],
+        [
+          "se",
+          15.58,
+          15.74
+        ],
+        [
+          "sube",
+          15.74,
+          16.04
+        ],
+        [
+          "nada.",
+          16.04,
+          16.16
+        ]
+      ],
+      "from": 6.1,
+      "to": 12.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-speed-es-voice.wav",
+      "text": "¿Tu video se arrastra? Rápido, o lento. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. De un cuarto a ocho veces. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 12.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-speed-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-speed-es-916.mp4",
+  "poster": "out/video-speed-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "99f366ff9b25558dc67f43e798c769f4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

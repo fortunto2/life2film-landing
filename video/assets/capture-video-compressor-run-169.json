@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-compressor-run-169.mp4",
+  "rights": "own",
+  "product": "video-compressor",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/video-compressor/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.915,
+      "run": 3.771,
+      "saved": 94.189,
+      "end": 95.797
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-video-compressor-run-169"
+}

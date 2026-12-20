@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/sped-up-slowed-reverb/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Sped up versiyon mu?",
+  "line": "Şarkının hızlandırılmış versiyonunu mu istiyorsun?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Editörde saatler"
+  }
+ },
+ "hook": {
+  "text": "Sped up ya da slowed + reverb",
+  "value": "1.25×",
+  "unit": "",
+  "line": "Sped up ya da slowed + reverb. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "labels": [
+    "Orijinal",
+    "Sped up · 1.25×"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Sped up ve slowed + reverb · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Şarkıyı bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sped up ya da reverb'li slowed.",
+   "text": "Hızı seç",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser",
+  "description": "Make the sped up or slowed + reverb version of a song, or any speed in between.",
+  "tags": [
+   "sped up & slowed + reverb",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

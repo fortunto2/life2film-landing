@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/normalize-audio/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Pelan, lalu terlalu keras?",
+  "line": "Rekaman Anda terlalu pelan di satu bagian, terlalu keras di bagian lain?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Pelan lalu keras"
+  }
+ },
+ "hook": {
+  "text": "Satu level volume yang rata",
+  "value": "−14",
+  "unit": "LUFS",
+  "line": "Satu level volume yang rata. Gratis, langsung di browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "labels": [
+    "Terlalu pelan · -30 LUFS",
+    "-16 LUFS"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/song-quiet.m4a",
+   "after": "assets/fixtures/out/normalize-audio.m4a",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Normalisasi Audio · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan lagu. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan lagu",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Ke level volume yang dipakai platform.",
+   "text": "Ratakan",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Normalize Audio: free, online, in your browser",
+  "description": "Bring a recording to a standard loudness, or as loud as it goes without clipping.",
+  "tags": [
+   "normalize audio",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

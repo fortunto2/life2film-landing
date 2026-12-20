@@ -1,0 +1,420 @@
+{
+  "title": "TikTok-style Captions: free, online, in your browser — tool demo 9:16",
+  "product": "tiktok-captions-tr",
+  "format": "9:16",
+  "hook": "Konuştukça kalın kelimeler Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Ünlüler gibi altyazı mı?",
+      "dur": 4.6,
+      "scene": {
+        "kind": "muted",
+        "label": "Ses yok"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Konuştukça kalın kelimeler",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "TikTok tarzı altyazı · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/tiktok-captions.mp4",
+        "labels": [
+          "Önce",
+          "Sonra"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-tr-run-916.mp4",
+      "from": 1.319,
+      "to": 3.366,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-tr-run-916.mp4",
+      "from": 3.366,
+      "to": 51.791,
+      "step": 2,
+      "text": "Dinliyor",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/tiktok-captions",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "İçerik",
+          0.0,
+          0.48
+        ],
+        [
+          "üreticilerin",
+          0.48,
+          1.06
+        ],
+        [
+          "kullandığı",
+          1.06,
+          1.64
+        ],
+        [
+          "iri,",
+          1.64,
+          2.18
+        ],
+        [
+          "kalın",
+          2.18,
+          2.82
+        ],
+        [
+          "altyazıları",
+          2.82,
+          3.3
+        ],
+        [
+          "mı",
+          3.3,
+          3.42
+        ],
+        [
+          "istiyorsun?",
+          3.42,
+          3.82
+        ],
+        [
+          "Konuştukça",
+          4.42,
+          5.22
+        ],
+        [
+          "kalın",
+          5.22,
+          5.58
+        ],
+        [
+          "kelimeler.",
+          5.58,
+          5.98
+        ],
+        [
+          "Ücretsiz,",
+          6.28,
+          7.08
+        ],
+        [
+          "doğrudan",
+          7.1,
+          7.72
+        ],
+        [
+          "tarayıcında.",
+          7.72,
+          8.26
+        ],
+        [
+          "Videoyu",
+          8.92,
+          9.72
+        ],
+        [
+          "buraya",
+          9.72,
+          9.96
+        ],
+        [
+          "bırak.",
+          9.96,
+          10.24
+        ],
+        [
+          "Bilgisayarından",
+          10.46,
+          11.18
+        ],
+        [
+          "çıkmaz.",
+          11.18,
+          11.68
+        ],
+        [
+          "Her",
+          12.52,
+          12.92
+        ],
+        [
+          "seferinde",
+          12.92,
+          13.36
+        ],
+        [
+          "birkaç",
+          13.36,
+          13.82
+        ],
+        [
+          "kelime.",
+          13.82,
+          14.12
+        ],
+        [
+          "Tam",
+          14.22,
+          14.6
+        ],
+        [
+          "ortada.",
+          14.6,
+          14.96
+        ],
+        [
+          "Ücretsiz",
+          15.8,
+          16.6
+        ],
+        [
+          "ve",
+          16.6,
+          16.74
+        ],
+        [
+          "özel.",
+          16.74,
+          17.18
+        ],
+        [
+          "Bilgisayarında",
+          17.38,
+          18.18
+        ],
+        [
+          "çalışır,",
+          18.18,
+          18.7
+        ],
+        [
+          "hiçbir",
+          18.84,
+          19.16
+        ],
+        [
+          "şey",
+          19.16,
+          19.4
+        ],
+        [
+          "yüklenmez.",
+          19.4,
+          19.94
+        ]
+      ],
+      "from": 9.1,
+      "to": 15.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/tiktok-captions-tr-voice.wav",
+      "text": "İçerik üreticilerin kullandığı iri, kalın altyazıları mı istiyorsun? Konuştukça kalın kelimeler. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Her seferinde birkaç kelime, tam ortada. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 4.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "tiktok-captions-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/tiktok-captions-tr-916.mp4",
+  "poster": "out/tiktok-captions-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "74042f4dd8f330c86ee6dd0e61f6063f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

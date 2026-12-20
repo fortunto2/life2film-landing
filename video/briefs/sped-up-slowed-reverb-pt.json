@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/sped-up-slowed-reverb/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Quer a versão sped up?",
+  "line": "Quer a versão sped up da sua música?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Horas num editor"
+  }
+ },
+ "hook": {
+  "text": "Sped up, ou slowed e reverb",
+  "value": "1.25×",
+  "unit": "",
+  "line": "Sped up, ou slowed e reverb. Grátis, direto no navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "labels": [
+    "Original",
+    "Sped up · 1.25×"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Sped up e slowed + reverb · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte a música aqui. Ela nunca sai do seu computador.",
+   "text": "Solte a faixa",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sped up, ou slowed com reverb.",
+   "text": "Escolha o ritmo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser",
+  "description": "Make the sped up or slowed + reverb version of a song, or any speed in between.",
+  "tags": [
+   "sped up & slowed + reverb",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

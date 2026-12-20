@@ -1,0 +1,460 @@
+{
+  "title": "Split Screen Video: free, online, in your browser — tool demo 9:16",
+  "product": "split-screen-video",
+  "format": "9:16",
+  "hook": "Side by side, in sync 2 videos",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Two videos, one frame?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "many",
+        "label": "2 videos, 2 posts"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Side by side, in sync",
+      "value": "2",
+      "unit": "videos",
+      "beat0": 0.0,
+      "tag": "Split Screen Video · free, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip3.mp4",
+        "after": "assets/fixtures/out/split-screen-video.mp4",
+        "labels": [
+          "2 clips",
+          "One frame · 0:04.6"
+        ]
+      },
+      "sub": "videos",
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-run-916.mp4",
+      "from": 1.306,
+      "to": 3.373,
+      "step": 1,
+      "text": "Drop your clips",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-split-screen-video-run-916.mp4",
+      "from": 3.373,
+      "to": 8.808,
+      "step": 2,
+      "text": "Pick the layout",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/split-screen-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "2"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Two",
+          0.0,
+          0.34
+        ],
+        [
+          "videos",
+          0.34,
+          0.72
+        ],
+        [
+          "that",
+          0.72,
+          1.04
+        ],
+        [
+          "should",
+          1.04,
+          1.14
+        ],
+        [
+          "play",
+          1.14,
+          1.36
+        ],
+        [
+          "side",
+          1.36,
+          1.74
+        ],
+        [
+          "-by",
+          1.74,
+          1.9
+        ],
+        [
+          "-side?",
+          1.9,
+          2.18
+        ],
+        [
+          "Side",
+          2.88,
+          3.4
+        ],
+        [
+          "-by",
+          3.4,
+          3.56
+        ],
+        [
+          "-side,",
+          3.56,
+          3.94
+        ],
+        [
+          "in",
+          4.02,
+          4.26
+        ],
+        [
+          "sync,",
+          4.26,
+          4.58
+        ],
+        [
+          "free,",
+          4.8,
+          5.18
+        ],
+        [
+          "right",
+          5.36,
+          5.72
+        ],
+        [
+          "in",
+          5.72,
+          5.92
+        ],
+        [
+          "your",
+          5.92,
+          6.02
+        ],
+        [
+          "browser.",
+          6.02,
+          6.34
+        ],
+        [
+          "Drop",
+          6.96,
+          7.48
+        ],
+        [
+          "your",
+          7.48,
+          7.62
+        ],
+        [
+          "clips",
+          7.62,
+          7.86
+        ],
+        [
+          "in,",
+          7.86,
+          8.08
+        ],
+        [
+          "it",
+          8.2,
+          8.4
+        ],
+        [
+          "never",
+          8.4,
+          8.76
+        ],
+        [
+          "leaves",
+          8.76,
+          9.06
+        ],
+        [
+          "your",
+          9.06,
+          9.26
+        ],
+        [
+          "computer.",
+          9.26,
+          9.52
+        ],
+        [
+          "Side",
+          10.32,
+          10.84
+        ],
+        [
+          "-by",
+          10.84,
+          11.02
+        ],
+        [
+          "-side",
+          11.02,
+          11.46
+        ],
+        [
+          "or",
+          11.46,
+          11.72
+        ],
+        [
+          "one",
+          11.72,
+          11.98
+        ],
+        [
+          "above",
+          11.98,
+          12.2
+        ],
+        [
+          "the",
+          12.2,
+          12.38
+        ],
+        [
+          "other.",
+          12.38,
+          12.66
+        ],
+        [
+          "Free",
+          13.24,
+          13.76
+        ],
+        [
+          "and",
+          13.76,
+          14.06
+        ],
+        [
+          "private.",
+          14.06,
+          14.48
+        ],
+        [
+          "It",
+          14.7,
+          15.0
+        ],
+        [
+          "runs",
+          15.0,
+          15.18
+        ],
+        [
+          "on",
+          15.18,
+          15.34
+        ],
+        [
+          "your",
+          15.34,
+          15.44
+        ],
+        [
+          "computer",
+          15.44,
+          15.84
+        ],
+        [
+          "and",
+          15.84,
+          16.18
+        ],
+        [
+          "nothing",
+          16.18,
+          16.52
+        ],
+        [
+          "is",
+          16.52,
+          16.72
+        ],
+        [
+          "uploaded.",
+          16.72,
+          16.98
+        ]
+      ],
+      "from": 7.0,
+      "to": 13.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/split-screen-video-voice.wav",
+      "text": "Two videos that should play side by side? Side by side, in sync. Free, right in your browser. Drop your clips in. It never leaves your computer. Side by side or one above the other. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "split-screen-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/split-screen-video-916.mp4",
+  "poster": "out/split-screen-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7261b7b8fd7c910c76bdc23452680a29"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.056132,
+      "changed": 0.7990700980392157,
+      "why": "pictures differ (ssim 0.056, 79.9% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.056132,
+        "changed": 0.7990700980392157,
+        "labels": [
+          "2 clips",
+          "One frame · 0:04.6"
+        ]
+      }
+    }
+  }
+}

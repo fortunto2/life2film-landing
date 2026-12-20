@@ -1,0 +1,439 @@
+{
+  "title": "Remove Audio: free, online, in your browser — tool demo 9:16",
+  "product": "remove-audio-from-video",
+  "format": "9:16",
+  "hook": "Muted, picture untouched MUTE",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Embarrassing background noise?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "noise",
+        "label": "Don't want that heard"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Muted, picture untouched",
+      "value": "MUTE",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Remove Audio · free, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-audio-from-video-hear-before.wav",
+        "after": "assets/remove-audio-from-video-hear-after.wav",
+        "labels": [
+          "With sound",
+          "Muted"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-run-916.mp4",
+      "from": 1.307,
+      "to": 3.361,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-run-916.mp4",
+      "from": 3.361,
+      "to": 6.027,
+      "step": 2,
+      "text": "Drop the sound",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/remove-audio-from-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MUTE",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Something",
+          0.0,
+          0.42
+        ],
+        [
+          "in",
+          0.42,
+          0.56
+        ],
+        [
+          "the",
+          0.56,
+          0.6
+        ],
+        [
+          "background",
+          0.6,
+          0.94
+        ],
+        [
+          "you",
+          0.94,
+          1.22
+        ],
+        [
+          "don't",
+          1.22,
+          1.48
+        ],
+        [
+          "want",
+          1.48,
+          1.6
+        ],
+        [
+          "heard?",
+          1.6,
+          1.86
+        ],
+        [
+          "Drop",
+          8.56,
+          9.1
+        ],
+        [
+          "a",
+          9.1,
+          9.26
+        ],
+        [
+          "video",
+          9.26,
+          9.52
+        ],
+        [
+          "in.",
+          9.52,
+          9.8
+        ],
+        [
+          "It",
+          9.94,
+          10.22
+        ],
+        [
+          "never",
+          10.22,
+          10.56
+        ],
+        [
+          "leaves",
+          10.56,
+          10.88
+        ],
+        [
+          "your",
+          10.88,
+          11.06
+        ],
+        [
+          "computer.",
+          11.06,
+          11.34
+        ],
+        [
+          "The",
+          11.88,
+          12.42
+        ],
+        [
+          "picture",
+          12.42,
+          12.7
+        ],
+        [
+          "is",
+          12.7,
+          12.84
+        ],
+        [
+          "copied",
+          12.84,
+          13.14
+        ],
+        [
+          "as",
+          13.14,
+          13.38
+        ],
+        [
+          "it",
+          13.38,
+          13.5
+        ],
+        [
+          "is.",
+          13.5,
+          13.76
+        ],
+        [
+          "Free",
+          14.8,
+          15.34
+        ],
+        [
+          "and",
+          15.34,
+          15.66
+        ],
+        [
+          "private.",
+          15.66,
+          16.04
+        ],
+        [
+          "It",
+          16.3,
+          16.58
+        ],
+        [
+          "runs",
+          16.58,
+          16.78
+        ],
+        [
+          "on",
+          16.78,
+          16.94
+        ],
+        [
+          "your",
+          16.94,
+          17.04
+        ],
+        [
+          "computer",
+          17.04,
+          17.42
+        ],
+        [
+          "and",
+          17.42,
+          17.76
+        ],
+        [
+          "nothing",
+          17.76,
+          18.12
+        ],
+        [
+          "is",
+          18.12,
+          18.32
+        ],
+        [
+          "uploaded.",
+          18.32,
+          18.58
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-audio-from-video-voice.wav",
+      "text": "Something in the background you don't want heard? Muted, picture untouched. Free, right in your browser. Drop a video in. It never leaves your computer. The picture is copied as it is. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-audio-from-video-hear-before.wav",
+        "at": 3.1,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-audio-from-video-hear-after.wav",
+        "at": 5.85,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.95,
+        8.35
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-audio-from-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-audio-from-video-916.mp4",
+  "poster": "out/remove-audio-from-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d1b30c81b6728506f425b2cbd847bda6"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "db_gap": 78.7,
+      "centroid_shift": 0.999,
+      "why": "heard: 78.7 dB apart, centroid 99.9%",
+      "measured": {
+        "kind": "sound",
+        "before": {
+          "db": -12.3,
+          "bands": [
+            -20.5,
+            -43.8,
+            -49.8
+          ],
+          "centroid": 863.2497300884954,
+          "seconds": 2.4
+        },
+        "after": {
+          "db": -91.0,
+          "bands": [
+            -91.0,
+            -91.0,
+            -91.0
+          ],
+          "centroid": 1.0,
+          "seconds": 2.4
+        }
+      }
+    }
+  }
+}

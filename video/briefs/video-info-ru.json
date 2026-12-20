@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-info/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Что в этом файле?",
+  "line": "Почему этот файл не загружается?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "96 MB",
+   "label": "Загрузка не прошла"
+  }
+ },
+ "hook": {
+  "text": "Все детали файла",
+  "value": "30",
+  "unit": "fps",
+  "line": "Все детали файла. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-info-ru.png",
+   "labels": [
+    "",
+    "Что в этом файле"
+   ]
+  },
+  "tag": "Информация о видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Кодек, битрейт, частота кадров, за секунду.",
+   "text": "Бросьте файл",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Info: free, online, in your browser",
+  "description": "Bitrate, codec, frame rate, resolution and audio details of any video or audio file.",
+  "tags": [
+   "video info",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

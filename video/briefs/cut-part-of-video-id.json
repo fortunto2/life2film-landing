@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/cut-part-of-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Satu momen merusak?",
+  "line": "Satu momen buruk di tengah merusak videonya?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "4:20",
+   "label": "Satu momen buruk"
+  }
+ },
+ "hook": {
+  "text": "Hilang, sisanya menyambung",
+  "value": "CUT",
+  "unit": "",
+  "line": "Hilang, sisanya menyambung. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/cut-part-of-video.mp4",
+   "labels": [
+    "0:13.1",
+    "0:08.3 · −4.8 s"
+   ]
+  },
+  "tag": "Hapus Bagian dari Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Tandai bagiannya, sisanya menyambung.",
+   "text": "Potong keluar",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Part of a Video: free, online, in your browser",
+  "description": "Take a section out of the middle of a video; the rest joins up.",
+  "tags": [
+   "remove part of a video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-converter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "MOV oynamıyor mu?",
+  "line": "Hiçbir yerde oynamayan bir MOV dosyası mı?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mov",
+   "size": "1.6 MB",
+   "label": "Oynamıyor"
+  }
+ },
+ "hook": {
+  "text": "Her video, her format",
+  "value": "MP4",
+  "unit": "",
+  "line": "Her video, her format. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip.mov",
+   "after": "assets/fixtures/out/video-converter.mp4",
+   "labels": [
+    "MOV · 1.6 MB · oynamıyor",
+    "MP4 · 1.2 MB · her yerde oynar"
+   ]
+  },
+  "tag": "Video Dönüştürücü · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "MP4, WebM ya da MOV, hangisi olursa.",
+   "text": "Formatı seç",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Convert Video: free, online, in your browser",
+  "description": "MP4, WebM and MOV in any direction, or pull the audio out as WAV.",
+  "tags": [
+   "convert video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

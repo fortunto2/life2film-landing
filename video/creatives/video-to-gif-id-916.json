@@ -1,0 +1,432 @@
+{
+  "title": "Video to GIF: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-gif-id",
+  "format": "9:16",
+  "hook": "GIF dari klip apa pun GIF",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Butuh jadi GIF?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "38 MB",
+        "label": "Chat minta GIF"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "GIF dari klip apa pun",
+      "value": "GIF",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video ke GIF · gratis, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/video-to-gif.mp4",
+        "labels": [
+          "MP4",
+          "GIF"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-id-run-916.mp4",
+      "from": 1.308,
+      "to": 3.351,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-id-run-916.mp4",
+      "from": 3.351,
+      "to": 11.208,
+      "step": 2,
+      "text": "Pilih momennya",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-to-gif",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "GIF",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Chatnya",
+          0.0,
+          0.48
+        ],
+        [
+          "hanya",
+          0.48,
+          0.8
+        ],
+        [
+          "menerima",
+          0.8,
+          1.24
+        ],
+        [
+          "GIF?",
+          1.24,
+          1.54
+        ],
+        [
+          "GIF",
+          2.22,
+          2.86
+        ],
+        [
+          "dari",
+          2.86,
+          3.1
+        ],
+        [
+          "klip",
+          3.1,
+          3.54
+        ],
+        [
+          "apapun,",
+          3.54,
+          4.02
+        ],
+        [
+          "gratis,",
+          4.04,
+          4.8
+        ],
+        [
+          "langsung",
+          4.8,
+          5.34
+        ],
+        [
+          "di",
+          5.34,
+          5.42
+        ],
+        [
+          "browser.",
+          5.42,
+          5.62
+        ],
+        [
+          "Masukkan",
+          6.36,
+          7.0
+        ],
+        [
+          "video,",
+          7.0,
+          7.22
+        ],
+        [
+          "tidak",
+          7.48,
+          7.84
+        ],
+        [
+          "keluar",
+          7.84,
+          8.12
+        ],
+        [
+          "dari",
+          8.12,
+          8.52
+        ],
+        [
+          "komputer",
+          8.52,
+          8.88
+        ],
+        [
+          "Anda.",
+          8.88,
+          9.1
+        ],
+        [
+          "Awal,",
+          10.12,
+          10.76
+        ],
+        [
+          "panjang,",
+          10.76,
+          11.4
+        ],
+        [
+          "frame",
+          11.46,
+          11.84
+        ],
+        [
+          "rate,",
+          11.84,
+          12.12
+        ],
+        [
+          "lebar.",
+          12.26,
+          12.68
+        ],
+        [
+          "Gratis",
+          13.76,
+          14.4
+        ],
+        [
+          "dan",
+          14.4,
+          14.56
+        ],
+        [
+          "privat,",
+          14.56,
+          14.94
+        ],
+        [
+          "jalan",
+          15.3,
+          15.78
+        ],
+        [
+          "di",
+          15.78,
+          15.9
+        ],
+        [
+          "komputer",
+          15.9,
+          16.22
+        ],
+        [
+          "Anda,",
+          16.22,
+          16.44
+        ],
+        [
+          "tidak",
+          16.62,
+          17.02
+        ],
+        [
+          "ada",
+          17.02,
+          17.24
+        ],
+        [
+          "yang",
+          17.24,
+          17.4
+        ],
+        [
+          "diunggah.",
+          17.4,
+          17.82
+        ]
+      ],
+      "from": 6.4,
+      "to": 13.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-gif-id-voice.wav",
+      "text": "Chat-nya hanya menerima GIF? GIF dari klip apa pun. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Awal, panjang, frame rate, lebar. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-gif-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-gif-id-916.mp4",
+  "poster": "out/video-to-gif-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "73fcae13696157f1db59b1bac08a3b45"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

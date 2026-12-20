@@ -1,0 +1,68 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/split-screen-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Two videos, one frame?",
+  "line": "Two videos that should play side by side?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "2 videos, 2 posts"
+  }
+ },
+ "hook": {
+  "text": "Side by side, in sync",
+  "value": "2",
+  "unit": "videos",
+  "line": "Side by side, in sync. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip3.mp4",
+   "after": "assets/fixtures/out/split-screen-video.mp4",
+   "labels": [
+    "2 clips",
+    "One frame · 0:04.6"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop your clips in. It never leaves your computer.",
+   "text": "Drop your clips",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Side by side or one above the other.",
+   "text": "Pick the layout",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Split Screen Video: free, online, in your browser",
+  "description": "Put two videos side by side or one above the other, playing together.",
+  "tags": [
+   "split screen video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

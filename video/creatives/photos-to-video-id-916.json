@@ -1,0 +1,466 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video-id",
+  "format": "9:16",
+  "hook": "Foto jadi film 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Foto yang tak pernah dibuka?",
+      "dur": 3.3,
+      "scene": {
+        "kind": "many",
+        "label": "Foto tak pernah dibuka"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Foto jadi film",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video dari Foto · gratis, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 foto",
+          "Satu film · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-id-run-916.mp4",
+      "from": 1.307,
+      "to": 3.349,
+      "step": 1,
+      "text": "Masukkan foto",
+      "dur": 3.8
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-id-run-916.mp4",
+      "from": 3.349,
+      "to": 9.536,
+      "step": 2,
+      "text": "Tambah lagu",
+      "dur": 4.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/photos-to-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.899999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Satu",
+          0.0,
+          0.66
+        ],
+        [
+          "folder",
+          0.66,
+          0.92
+        ],
+        [
+          "foto",
+          0.92,
+          1.18
+        ],
+        [
+          "yang",
+          1.18,
+          1.48
+        ],
+        [
+          "tak",
+          1.48,
+          1.64
+        ],
+        [
+          "pernah",
+          1.64,
+          2.0
+        ],
+        [
+          "dibuka",
+          2.0,
+          2.34
+        ],
+        [
+          "orang?",
+          2.34,
+          2.56
+        ],
+        [
+          "Foto",
+          3.14,
+          3.74
+        ],
+        [
+          "jadi",
+          3.74,
+          3.92
+        ],
+        [
+          "film,",
+          3.92,
+          4.18
+        ],
+        [
+          "gratis,",
+          4.42,
+          5.32
+        ],
+        [
+          "langsung",
+          5.32,
+          5.88
+        ],
+        [
+          "di",
+          5.88,
+          5.96
+        ],
+        [
+          "browser.",
+          5.96,
+          6.16
+        ],
+        [
+          "Masukkan",
+          7.04,
+          7.64
+        ],
+        [
+          "foto",
+          7.64,
+          7.8
+        ],
+        [
+          "Anda,",
+          7.8,
+          8.12
+        ],
+        [
+          "tidak",
+          8.34,
+          8.72
+        ],
+        [
+          "keluar",
+          8.72,
+          9.02
+        ],
+        [
+          "dari",
+          9.02,
+          9.4
+        ],
+        [
+          "komputer",
+          9.4,
+          9.8
+        ],
+        [
+          "Anda.",
+          9.8,
+          10.06
+        ],
+        [
+          "Zoom",
+          10.74,
+          11.34
+        ],
+        [
+          "pelan",
+          11.34,
+          11.78
+        ],
+        [
+          "di",
+          11.78,
+          11.9
+        ],
+        [
+          "tiap",
+          11.9,
+          12.16
+        ],
+        [
+          "foto,",
+          12.16,
+          12.42
+        ],
+        [
+          "dipotong",
+          12.62,
+          13.38
+        ],
+        [
+          "mengikuti",
+          13.38,
+          13.78
+        ],
+        [
+          "lagu.",
+          13.78,
+          14.26
+        ],
+        [
+          "Gratis",
+          15.1,
+          15.7
+        ],
+        [
+          "dan",
+          15.7,
+          15.86
+        ],
+        [
+          "privat,",
+          15.86,
+          16.24
+        ],
+        [
+          "jalan",
+          16.6,
+          17.08
+        ],
+        [
+          "di",
+          17.08,
+          17.2
+        ],
+        [
+          "komputer",
+          17.2,
+          17.52
+        ],
+        [
+          "Anda,",
+          17.52,
+          17.76
+        ],
+        [
+          "tidak",
+          17.92,
+          18.32
+        ],
+        [
+          "ada",
+          18.32,
+          18.54
+        ],
+        [
+          "yang",
+          18.54,
+          18.7
+        ],
+        [
+          "diunggah.",
+          18.7,
+          19.14
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.899999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-id-voice.wav",
+      "text": "Satu folder foto yang tak pernah dibuka orang? Foto jadi film. Gratis, langsung di browser. Masukkan foto Anda. Tidak keluar dari komputer Anda. Zoom pelan di tiap foto, dipotong mengikuti lagu. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.45,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-id-916.mp4",
+  "poster": "out/photos-to-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c3bfad4a660f3fb61721304f3107d048"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

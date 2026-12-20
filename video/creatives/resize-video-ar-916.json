@@ -1,0 +1,452 @@
+{
+  "title": "Resize Video: free, online, in your browser — tool demo 9:16",
+  "product": "resize-video-ar",
+  "format": "9:16",
+  "hook": "أصغر، وبالشكل نفسه 720p",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "الملف أكبر من أن يُرسل؟",
+      "dur": 3.7,
+      "scene": {
+        "kind": "too-big",
+        "file": "clip-4k.mp4",
+        "size": "4.1 GB",
+        "label": "ملف كبير جدًا"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أصغر، وبالشكل نفسه",
+      "value": "720p",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "تغيير حجم الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/resize-video.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1280×720 · 6.2 MB · −64%"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-ar-run-916.mp4",
+      "from": 1.309,
+      "to": 3.404,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-ar-run-916.mp4",
+      "from": 3.404,
+      "to": 9.161,
+      "step": 2,
+      "text": "اختر الحجم",
+      "dur": 5.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/resize-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "720p",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "ملف",
+          0.0,
+          0.44
+        ],
+        [
+          "4K",
+          0.44,
+          1.04
+        ],
+        [
+          "أكبر",
+          1.04,
+          1.66
+        ],
+        [
+          "من",
+          1.66,
+          1.76
+        ],
+        [
+          "أن",
+          1.76,
+          1.88
+        ],
+        [
+          "يرسل",
+          1.88,
+          2.32
+        ],
+        [
+          "إلى",
+          2.32,
+          2.4
+        ],
+        [
+          "أي",
+          2.4,
+          2.6
+        ],
+        [
+          "مكان.",
+          2.6,
+          3.04
+        ],
+        [
+          "أصغر",
+          3.42,
+          4.3
+        ],
+        [
+          "وبالشكل",
+          4.3,
+          4.94
+        ],
+        [
+          "نفسه.",
+          4.94,
+          5.4
+        ],
+        [
+          "مجاناً",
+          5.44,
+          6.22
+        ],
+        [
+          "مباشرة",
+          6.22,
+          6.84
+        ],
+        [
+          "في",
+          6.84,
+          7.06
+        ],
+        [
+          "متصفحك.",
+          7.06,
+          7.78
+        ],
+        [
+          "أفلت",
+          8.38,
+          8.82
+        ],
+        [
+          "فيديو",
+          8.82,
+          9.14
+        ],
+        [
+          "هنا.",
+          9.14,
+          9.28
+        ],
+        [
+          "لا",
+          9.46,
+          9.84
+        ],
+        [
+          "يغادر",
+          9.84,
+          10.4
+        ],
+        [
+          "جهازك",
+          10.4,
+          10.84
+        ],
+        [
+          "أبداً.",
+          10.84,
+          11.28
+        ],
+        [
+          "من",
+          11.76,
+          12.2
+        ],
+        [
+          "4K",
+          12.2,
+          12.82
+        ],
+        [
+          "إلى",
+          12.82,
+          13.26
+        ],
+        [
+          "1080",
+          13.26,
+          13.86
+        ],
+        [
+          "ومن",
+          13.86,
+          14.62
+        ],
+        [
+          "1080",
+          14.62,
+          15.0
+        ],
+        [
+          "إلى",
+          15.0,
+          15.72
+        ],
+        [
+          "720.",
+          15.72,
+          16.14
+        ],
+        [
+          "مجاني",
+          17.4,
+          18.28
+        ],
+        [
+          "وخاص.",
+          18.28,
+          18.78
+        ],
+        [
+          "يعمل",
+          18.88,
+          19.34
+        ],
+        [
+          "على",
+          19.34,
+          19.42
+        ],
+        [
+          "جهازك.",
+          19.42,
+          20.06
+        ],
+        [
+          "ولا",
+          20.12,
+          20.56
+        ],
+        [
+          "شيء",
+          20.56,
+          20.86
+        ],
+        [
+          "يرفع.",
+          20.86,
+          21.16
+        ]
+      ],
+      "from": 8.3,
+      "to": 17.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/resize-video-ar-voice.wav",
+      "text": "ملف 4K أكبر من أن يُرسل إلى أي مكان؟ أصغر، وبالشكل نفسه. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. من 4K إلى 1080p، ومن 1080p إلى 720p. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "resize-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/resize-video-ar-916.mp4",
+  "poster": "out/resize-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "8be45a8febc8859c861bd91b6b2d8865"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

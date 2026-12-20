@@ -1,0 +1,442 @@
+{
+  "title": "Convert Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-converter",
+  "format": "9:16",
+  "hook": "Any video, any format MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "MOV won't play?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mov",
+        "size": "1.6 MB",
+        "label": "Won't play"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Any video, any format",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Convert Video · free, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip.mov",
+        "after": "assets/fixtures/out/video-converter.mp4",
+        "labels": [
+          "MOV · 1.6 MB · won't play",
+          "MP4 · 1.2 MB · plays everywhere"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-run-916.mp4",
+      "from": 1.308,
+      "to": 3.484,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-run-916.mp4",
+      "from": 3.484,
+      "to": 6.18,
+      "step": 2,
+      "text": "Pick the format",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-converter",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "A",
+          0.0,
+          0.2
+        ],
+        [
+          "MOV",
+          0.2,
+          0.58
+        ],
+        [
+          "file",
+          0.58,
+          0.92
+        ],
+        [
+          "that",
+          0.92,
+          1.18
+        ],
+        [
+          "won't",
+          1.18,
+          1.4
+        ],
+        [
+          "play",
+          1.4,
+          1.6
+        ],
+        [
+          "anywhere?",
+          1.6,
+          1.88
+        ],
+        [
+          "Any",
+          2.48,
+          3.0
+        ],
+        [
+          "video,",
+          3.0,
+          3.28
+        ],
+        [
+          "any",
+          3.5,
+          3.8
+        ],
+        [
+          "format.",
+          3.8,
+          4.24
+        ],
+        [
+          "Free,",
+          4.48,
+          4.9
+        ],
+        [
+          "right",
+          5.08,
+          5.46
+        ],
+        [
+          "in",
+          5.46,
+          5.62
+        ],
+        [
+          "your",
+          5.62,
+          5.72
+        ],
+        [
+          "browser.",
+          5.72,
+          6.06
+        ],
+        [
+          "Drop",
+          6.62,
+          7.14
+        ],
+        [
+          "a",
+          7.14,
+          7.28
+        ],
+        [
+          "video",
+          7.28,
+          7.52
+        ],
+        [
+          "in.",
+          7.52,
+          7.8
+        ],
+        [
+          "It",
+          7.92,
+          8.22
+        ],
+        [
+          "never",
+          8.22,
+          8.58
+        ],
+        [
+          "leaves",
+          8.58,
+          8.88
+        ],
+        [
+          "your",
+          8.88,
+          9.08
+        ],
+        [
+          "computer.",
+          9.08,
+          9.32
+        ],
+        [
+          "MP4,",
+          10.72,
+          11.24
+        ],
+        [
+          "WebM,",
+          11.24,
+          11.76
+        ],
+        [
+          "or",
+          11.8,
+          11.98
+        ],
+        [
+          "MOV.",
+          11.98,
+          12.5
+        ],
+        [
+          "Either",
+          12.54,
+          12.92
+        ],
+        [
+          "way.",
+          12.92,
+          13.14
+        ],
+        [
+          "Free",
+          13.74,
+          14.26
+        ],
+        [
+          "and",
+          14.26,
+          14.46
+        ],
+        [
+          "private.",
+          14.46,
+          14.84
+        ],
+        [
+          "It",
+          15.06,
+          15.38
+        ],
+        [
+          "runs",
+          15.38,
+          15.58
+        ],
+        [
+          "on",
+          15.58,
+          15.74
+        ],
+        [
+          "your",
+          15.74,
+          15.84
+        ],
+        [
+          "computer,",
+          15.84,
+          16.24
+        ],
+        [
+          "and",
+          16.32,
+          16.58
+        ],
+        [
+          "nothing",
+          16.58,
+          16.94
+        ],
+        [
+          "is",
+          16.94,
+          17.12
+        ],
+        [
+          "uploaded.",
+          17.12,
+          17.38
+        ]
+      ],
+      "from": 6.7,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-converter-voice.wav",
+      "text": "A MOV file that won't play anywhere? Any video, any format. Free, right in your browser. Drop a video in. It never leaves your computer. MP4, WebM or MOV, either way. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-converter-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-converter-916.mp4",
+  "poster": "out/video-converter-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1c7b3e825ae0da8d987863e13e76f3de"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.99844,
+      "changed": 0.0,
+      "why": "pictures differ (ssim 0.998, 0.0% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.99844,
+        "changed": 0.0,
+        "labels": [
+          "MOV · 1.6 MB · won't play",
+          "MP4 · 1.2 MB · plays everywhere"
+        ]
+      }
+    }
+  }
+}

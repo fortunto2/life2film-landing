@@ -1,0 +1,94 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/resize-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Файл слишком большой?",
+  "line": "4K-файл слишком большой, чтобы его отправить?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "file": "clip-4k.mp4",
+   "size": "4.1 GB",
+   "label": "Слишком большой"
+  }
+ },
+ "hook": {
+  "text": "Меньше, пропорции те же",
+  "value": "720p",
+  "unit": "",
+  "line": "Меньше, пропорции те же. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/resize-video.mp4",
+   "labels": [
+    "1920×1080 · 17.4 МБ",
+    "1280×720 · 6.2 МБ · −64%"
+   ]
+  },
+  "tag": "Изменить размер видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "С 4K до 1080p, с 1080p до 720p.",
+   "text": "Выберите размер",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Resize Video: free, online, in your browser",
+  "description": "Change a video’s resolution: 4K to 1080p, 1080p to 720p and so on, shape kept.",
+  "tags": [
+   "resize video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

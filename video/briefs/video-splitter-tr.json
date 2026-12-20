@@ -1,0 +1,84 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/video-splitter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Uzun video, çok Shorts?",
+  "line": "Tek uzun video var ama Shorts lazım mı?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "0:23",
+   "label": "Tek uzun video"
+  }
+ },
+ "hook": {
+  "text": "Sahne değişimlerinde böl",
+  "value": "3",
+  "unit": "sahne bulundu",
+  "line": "Sahne değişimlerinde böl. Ücretsiz, doğrudan tarayıcında.",
+  "tag": "Video Bölme · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sahnenin değiştiği yerden böler.",
+   "text": "Videoyu bırak",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Splitter: free, online, in your browser",
+  "description": "Cut a long video into Reels or Shorts that start on a shot change instead of every 30 seconds, ranked by picture quality.",
+  "tags": [
+   "video splitter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

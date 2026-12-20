@@ -1,0 +1,455 @@
+{
+  "title": "Normalize Audio: free, online, in your browser — tool demo 9:16",
+  "product": "normalize-audio-id",
+  "format": "9:16",
+  "hook": "Satu level volume yang rata −14 LUFS",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Pelan, lalu terlalu keras?",
+      "dur": 4.9,
+      "scene": {
+        "kind": "uneven",
+        "label": "Pelan lalu keras"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Satu level volume yang rata",
+      "value": "−14",
+      "unit": "LUFS",
+      "beat0": 0.0,
+      "tag": "Normalisasi Audio · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/normalize-audio-id-hear-before.wav",
+        "after": "assets/normalize-audio-id-hear-after.wav",
+        "labels": [
+          "Terlalu pelan · -30 LUFS",
+          "-16 LUFS"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-id-run-916.mp4",
+      "from": 1.309,
+      "to": 3.35,
+      "step": 1,
+      "text": "Masukkan lagu",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-normalize-audio-id-run-916.mp4",
+      "from": 3.35,
+      "to": 6.929,
+      "step": 2,
+      "text": "Ratakan",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/normalize-audio",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−14",
+            "sub": "LUFS"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 11.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 14.700000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.900000000000002,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Rekaman",
+          0.0,
+          0.5
+        ],
+        [
+          "Anda",
+          0.5,
+          0.7
+        ],
+        [
+          "terlalu",
+          0.7,
+          1.28
+        ],
+        [
+          "pelan",
+          1.28,
+          1.72
+        ],
+        [
+          "di",
+          1.72,
+          1.82
+        ],
+        [
+          "satu",
+          1.82,
+          1.98
+        ],
+        [
+          "bagian,",
+          1.98,
+          2.52
+        ],
+        [
+          "terlalu",
+          2.52,
+          3.18
+        ],
+        [
+          "keras",
+          3.18,
+          3.56
+        ],
+        [
+          "di",
+          3.56,
+          3.68
+        ],
+        [
+          "bagian",
+          3.68,
+          3.98
+        ],
+        [
+          "lain?",
+          3.98,
+          4.18
+        ],
+        [
+          "Masukkan",
+          10.96,
+          11.64
+        ],
+        [
+          "lagu,",
+          11.64,
+          12.1
+        ],
+        [
+          "tidak",
+          12.1,
+          12.44
+        ],
+        [
+          "keluar",
+          12.44,
+          12.76
+        ],
+        [
+          "dari",
+          12.76,
+          13.14
+        ],
+        [
+          "komputer",
+          13.14,
+          13.62
+        ],
+        [
+          "Anda.",
+          13.62,
+          13.88
+        ],
+        [
+          "Ke",
+          14.56,
+          14.9
+        ],
+        [
+          "level",
+          14.9,
+          15.3
+        ],
+        [
+          "volume",
+          15.3,
+          16.0
+        ],
+        [
+          "yang",
+          16.0,
+          16.3
+        ],
+        [
+          "dipakai",
+          16.3,
+          16.64
+        ],
+        [
+          "platform.",
+          16.64,
+          16.98
+        ],
+        [
+          "Gratis",
+          18.02,
+          18.7
+        ],
+        [
+          "dan",
+          18.7,
+          18.88
+        ],
+        [
+          "privat,",
+          18.88,
+          19.26
+        ],
+        [
+          "jalan",
+          19.6,
+          20.08
+        ],
+        [
+          "di",
+          20.08,
+          20.2
+        ],
+        [
+          "komputer",
+          20.2,
+          20.52
+        ],
+        [
+          "Anda,",
+          20.52,
+          20.76
+        ],
+        [
+          "tidak",
+          20.92,
+          21.32
+        ],
+        [
+          "ada",
+          21.32,
+          21.54
+        ],
+        [
+          "yang",
+          21.54,
+          21.7
+        ],
+        [
+          "diunggah.",
+          21.7,
+          22.14
+        ]
+      ],
+      "from": 11.000000000000002,
+      "to": 17.900000000000002
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/normalize-audio-id-voice.wav",
+      "text": "Rekaman Anda terlalu pelan di satu bagian, terlalu keras di bagian lain? Satu level volume yang rata. Gratis, langsung di browser. Masukkan lagu. Tidak keluar dari komputer Anda. Ke level volume yang dipakai platform. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 4.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.350000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 18.450000000000003,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/normalize-audio-id-hear-before.wav",
+        "at": 5.4,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/normalize-audio-id-hear-after.wav",
+        "at": 8.15,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        5.25,
+        10.649999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "normalize-audio-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/normalize-audio-id-916.mp4",
+  "poster": "out/normalize-audio-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f9b7e57002b5b6c7c29587a65c818666"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

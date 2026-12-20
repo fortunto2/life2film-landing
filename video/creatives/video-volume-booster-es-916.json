@@ -1,0 +1,435 @@
+{
+  "title": "Video Volume Booster: free, online, in your browser — tool demo 9:16",
+  "product": "video-volume-booster-es",
+  "format": "9:16",
+  "hook": "Más fuerte, sin ruido +12 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿No se oye nada?",
+      "dur": 2.5,
+      "scene": {
+        "kind": "quiet",
+        "label": "No se oye"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Más fuerte, sin ruido",
+      "value": "+12",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Subir el volumen del video · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/video-volume-booster-es-hear-before.wav",
+        "after": "assets/video-volume-booster-es-hear-after.wav",
+        "labels": [
+          "Muy bajo",
+          "Más fuerte"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-es-run-916.mp4",
+      "from": 1.313,
+      "to": 3.365,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-volume-booster-es-run-916.mp4",
+      "from": 3.365,
+      "to": 6.17,
+      "step": 2,
+      "text": "Súbelo",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/video-volume-booster",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+12",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tu",
+          0.0,
+          0.24
+        ],
+        [
+          "video",
+          0.24,
+          0.42
+        ],
+        [
+          "suena",
+          0.42,
+          0.88
+        ],
+        [
+          "demasiado",
+          0.88,
+          1.26
+        ],
+        [
+          "bajo?",
+          1.26,
+          1.7
+        ],
+        [
+          "Suelta",
+          8.54,
+          9.14
+        ],
+        [
+          "un",
+          9.14,
+          9.26
+        ],
+        [
+          "video.",
+          9.26,
+          9.48
+        ],
+        [
+          "Nunca",
+          9.84,
+          10.44
+        ],
+        [
+          "sale",
+          10.44,
+          10.66
+        ],
+        [
+          "de",
+          10.66,
+          10.82
+        ],
+        [
+          "tu",
+          10.82,
+          10.9
+        ],
+        [
+          "equipo.",
+          10.9,
+          11.16
+        ],
+        [
+          "Más",
+          11.86,
+          12.46
+        ],
+        [
+          "volumen",
+          12.46,
+          12.86
+        ],
+        [
+          "sin",
+          12.86,
+          13.08
+        ],
+        [
+          "distorsión.",
+          13.08,
+          13.88
+        ],
+        [
+          "Imagen",
+          13.98,
+          14.58
+        ],
+        [
+          "intacta.",
+          14.58,
+          15.14
+        ],
+        [
+          "Gratis",
+          15.96,
+          16.56
+        ],
+        [
+          "y",
+          16.56,
+          16.64
+        ],
+        [
+          "privado.",
+          16.64,
+          17.18
+        ],
+        [
+          "Se",
+          17.22,
+          17.6
+        ],
+        [
+          "ejecuta",
+          17.6,
+          18.14
+        ],
+        [
+          "en",
+          18.14,
+          18.16
+        ],
+        [
+          "tu",
+          18.16,
+          18.26
+        ],
+        [
+          "equipo",
+          18.26,
+          18.58
+        ],
+        [
+          "y",
+          18.58,
+          18.86
+        ],
+        [
+          "no",
+          18.86,
+          19.08
+        ],
+        [
+          "se",
+          19.08,
+          19.24
+        ],
+        [
+          "sube",
+          19.24,
+          19.54
+        ],
+        [
+          "nada.",
+          19.54,
+          19.66
+        ]
+      ],
+      "from": 8.6,
+      "to": 15.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-volume-booster-es-voice.wav",
+      "text": "¿Tu video suena demasiado bajo? Más fuerte, sin ruido. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Más volumen sin distorsión, imagen intacta. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.35,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/video-volume-booster-es-hear-before.wav",
+        "at": 3.0,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/video-volume-booster-es-hear-after.wav",
+        "at": 5.75,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.85,
+        8.25
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "video-volume-booster-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-volume-booster-es-916.mp4",
+  "poster": "out/video-volume-booster-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ad213c9300331013052aab210ae0739e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

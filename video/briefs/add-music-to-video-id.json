@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/add-music-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Video bisu, tanpa editor?",
+  "line": "Butuh lagu di video, tapi tak punya editor?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Tanpa musik"
+  }
+ },
+ "hook": {
+  "text": "Musik di bawah video Anda",
+  "value": "+1",
+  "unit": "lagu",
+  "line": "Musik di bawah video Anda. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/add-music-to-video.mp4",
+   "labels": [
+    "Sebelum",
+    "Sesudah"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/silence.wav",
+   "after": "assets/fixtures/out/add-music-to-video.bin",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Tambah Musik ke Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Masukkan lagu. Dipotong dan di-fade out otomatis.",
+   "text": "Tambah lagu",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Music to Video: free, online, in your browser",
+  "description": "Put a song under a video, trimmed to its length and faded out, without re-encoding the picture.",
+  "tags": [
+   "add music to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,416 @@
+{
+  "title": "Blurred Background Video: free, online, in your browser — tool demo 9:16",
+  "product": "blur-background-video-tr",
+  "format": "9:16",
+  "hook": "Dikey, hiçbir şey kesilmez 9:16",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Yatay video, dikey akış?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "letterbox",
+        "label": "Akışta minicik"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dikey, hiçbir şey kesilmez",
+      "value": "9:16",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Bulanık arka planlı dikey video · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/blur-background-video.mp4",
+        "labels": [
+          "Geniş",
+          "Dikey, bulanık dolgu"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-tr-run-916.mp4",
+      "from": 1.315,
+      "to": 3.363,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-blur-background-video-tr-run-916.mp4",
+      "from": 3.363,
+      "to": 8.805,
+      "step": 2,
+      "text": "Bulanıkla doldur",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/blur-background-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "9:16",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.300000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.600000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.700000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Dikey",
+          0.0,
+          0.44
+        ],
+        [
+          "Akışta",
+          0.44,
+          0.78
+        ],
+        [
+          "Yatay",
+          0.78,
+          1.16
+        ],
+        [
+          "Video",
+          1.16,
+          1.46
+        ],
+        [
+          "mu?",
+          1.46,
+          1.64
+        ],
+        [
+          "Dikey,",
+          2.3,
+          2.98
+        ],
+        [
+          "hiçbir",
+          2.98,
+          3.3
+        ],
+        [
+          "şey",
+          3.3,
+          3.56
+        ],
+        [
+          "kesilmez.",
+          3.56,
+          4.08
+        ],
+        [
+          "Ücretsiz,",
+          4.48,
+          5.16
+        ],
+        [
+          "doğrudan",
+          5.2,
+          5.92
+        ],
+        [
+          "tarayıcında.",
+          5.92,
+          6.46
+        ],
+        [
+          "Videoyu",
+          7.14,
+          7.82
+        ],
+        [
+          "buraya",
+          7.82,
+          8.06
+        ],
+        [
+          "bırak,",
+          8.06,
+          8.34
+        ],
+        [
+          "bilgisayarından",
+          8.58,
+          9.28
+        ],
+        [
+          "çıkmaz.",
+          9.28,
+          9.78
+        ],
+        [
+          "Bulanı",
+          10.34,
+          11.02
+        ],
+        [
+          "kopya",
+          11.02,
+          11.5
+        ],
+        [
+          "kareyi",
+          11.5,
+          11.8
+        ],
+        [
+          "doldurur,",
+          11.8,
+          12.44
+        ],
+        [
+          "hiçbir",
+          12.52,
+          12.88
+        ],
+        [
+          "yer",
+          12.88,
+          13.18
+        ],
+        [
+          "kesilmez.",
+          13.18,
+          13.8
+        ],
+        [
+          "Ücretsiz",
+          14.92,
+          15.6
+        ],
+        [
+          "ve",
+          15.6,
+          15.76
+        ],
+        [
+          "özel.",
+          15.76,
+          16.18
+        ],
+        [
+          "Bilgisayarında",
+          16.52,
+          17.2
+        ],
+        [
+          "çalışır,",
+          17.2,
+          17.7
+        ],
+        [
+          "hiçbir",
+          17.86,
+          18.16
+        ],
+        [
+          "şey",
+          18.16,
+          18.42
+        ],
+        [
+          "yüklenmez.",
+          18.42,
+          18.94
+        ]
+      ],
+      "from": 7.200000000000001,
+      "to": 14.700000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/blur-background-video-tr-voice.wav",
+      "text": "Dikey akışta yatay video mu? Dikey, hiçbir şey kesilmez. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Bulanık kopya kareyi doldurur, hiçbir yer kesilmez. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.350000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.250000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "blur-background-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/blur-background-video-tr-916.mp4",
+  "poster": "out/blur-background-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "90a16d5ce70298b808fff736479dfa00"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

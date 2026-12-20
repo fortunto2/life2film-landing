@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/add-music-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Видео без звука, нет редактора?",
+  "line": "Нужна песня под видео, а редактора нет?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Без музыки"
+  }
+ },
+ "hook": {
+  "text": "Музыка под ваше видео",
+  "value": "+1",
+  "unit": "песня",
+  "line": "Музыка под ваше видео. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/add-music-to-video.mp4",
+   "labels": [
+    "До",
+    "После"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/silence.wav",
+   "after": "assets/fixtures/out/add-music-to-video.bin",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Наложить музыку на видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Бросьте песню. Её обрежут и плавно приглушат.",
+   "text": "Добавьте песню",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Music to Video: free, online, in your browser",
+  "description": "Put a song under a video, trimmed to its length and faded out, without re-encoding the picture.",
+  "tags": [
+   "add music to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

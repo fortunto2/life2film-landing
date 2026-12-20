@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/audio-joiner/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Три записи, один файл?",
+  "line": "Три записи, которые должны стать одним файлом?",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "3 записи"
+  }
+ },
+ "hook": {
+  "text": "Склеено в вашем порядке",
+  "value": "1",
+  "unit": "файл",
+  "line": "Склеено в вашем порядке. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "labels": [
+    "M4A · 1.4 МБ",
+    "MP3 · 1.6 МБ"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-joiner.mp3",
+   "each": 3.0,
+   "from": 0.0
+  },
+  "tag": "Объединить аудио · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте песню сюда. Она не покинет ваш компьютер.",
+   "text": "Добавьте песню",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Расставьте порядок, добавьте плавный переход, сохраните один файл.",
+   "text": "Склейте их",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Joiner: free, online, in your browser",
+  "description": "Join songs or recordings into one MP3 or WAV, in your order, with a crossfade if you want one.",
+  "tags": [
+   "audio joiner",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

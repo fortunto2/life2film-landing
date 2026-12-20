@@ -1,0 +1,410 @@
+{
+  "title": "Rotate Video: free, online, in your browser — tool demo 9:16",
+  "product": "rotate-video-ar",
+  "format": "9:16",
+  "hook": "معتدل، بلا إعادة ترميز 90°",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "صوّرته جانبيًا؟",
+      "dur": 2.4,
+      "scene": {
+        "kind": "sideways",
+        "label": "مائل"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "معتدل، بلا إعادة ترميز",
+      "value": "90°",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "تدوير الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/sideways.mp4",
+        "after": "assets/fixtures/out/rotate-video.mp4",
+        "labels": [
+          "جانبي",
+          "معتدل"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.376,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-ar-run-916.mp4",
+      "from": 3.376,
+      "to": 6.06,
+      "step": 2,
+      "text": "أدره",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/rotate-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "90°",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "صورته",
+          0.0,
+          0.64
+        ],
+        [
+          "جانبياً؟",
+          0.64,
+          1.48
+        ],
+        [
+          "مرتدل",
+          2.54,
+          3.16
+        ],
+        [
+          "بلا",
+          3.16,
+          3.58
+        ],
+        [
+          "إعادة",
+          3.58,
+          4.06
+        ],
+        [
+          "ترميز،",
+          4.06,
+          4.7
+        ],
+        [
+          "مجاناً",
+          4.7,
+          5.5
+        ],
+        [
+          "مباشرة",
+          5.5,
+          6.28
+        ],
+        [
+          "في",
+          6.28,
+          6.5
+        ],
+        [
+          "متصفحك.",
+          6.5,
+          7.28
+        ],
+        [
+          "أفلت",
+          7.86,
+          8.32
+        ],
+        [
+          "فيديو",
+          8.32,
+          8.64
+        ],
+        [
+          "هنا،",
+          8.64,
+          8.98
+        ],
+        [
+          "لا",
+          8.98,
+          9.32
+        ],
+        [
+          "يغادر",
+          9.32,
+          9.9
+        ],
+        [
+          "جهازك",
+          9.9,
+          10.34
+        ],
+        [
+          "أبداً.",
+          10.34,
+          10.8
+        ],
+        [
+          "دور",
+          11.48,
+          11.94
+        ],
+        [
+          "أو",
+          11.94,
+          12.14
+        ],
+        [
+          "إركس،",
+          12.14,
+          12.7
+        ],
+        [
+          "ولا",
+          12.7,
+          13.16
+        ],
+        [
+          "إعادة",
+          13.16,
+          13.6
+        ],
+        [
+          "ترميز.",
+          13.6,
+          14.06
+        ],
+        [
+          "مجاني",
+          14.56,
+          15.48
+        ],
+        [
+          "وخاص،",
+          15.48,
+          16.06
+        ],
+        [
+          "يعمل",
+          16.06,
+          16.54
+        ],
+        [
+          "على",
+          16.54,
+          16.62
+        ],
+        [
+          "جهازك،",
+          16.62,
+          17.32
+        ],
+        [
+          "ولا",
+          17.32,
+          17.78
+        ],
+        [
+          "شيء",
+          17.78,
+          18.06
+        ],
+        [
+          "يرفع.",
+          18.06,
+          18.34
+        ]
+      ],
+      "from": 7.800000000000001,
+      "to": 14.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/rotate-video-ar-voice.wav",
+      "text": "صوّرته جانبيًا؟ معتدل، بلا إعادة ترميز. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. دوّر أو اعكس، ولا إعادة ترميز. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "rotate-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/rotate-video-ar-916.mp4",
+  "poster": "out/rotate-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "556ac3941cfad5e7644e89e5c3030e0f"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

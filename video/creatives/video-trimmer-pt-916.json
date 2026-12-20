@@ -1,0 +1,486 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer-pt",
+  "format": "9:16",
+  "hook": "Só o trecho que você quer 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Muito longo?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "Longo demais"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Só o trecho que você quer",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Cortar vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-pt-run-916.mp4",
+      "from": 1.308,
+      "to": 6.423,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-pt-run-916.mp4",
+      "from": 6.423,
+      "to": 99.099,
+      "step": 2,
+      "text": "Arraste as alças",
+      "dur": 4.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-trimmer",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.699999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.899999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Se",
+          0.0,
+          0.24
+        ],
+        [
+          "o",
+          0.24,
+          0.32
+        ],
+        [
+          "vídeo",
+          0.32,
+          0.5
+        ],
+        [
+          "está",
+          0.5,
+          0.68
+        ],
+        [
+          "longo",
+          0.68,
+          0.96
+        ],
+        [
+          "demais,",
+          0.96,
+          1.22
+        ],
+        [
+          "só",
+          1.62,
+          2.76
+        ],
+        [
+          "o",
+          2.76,
+          2.94
+        ],
+        [
+          "trecho",
+          2.94,
+          3.24
+        ],
+        [
+          "que",
+          3.24,
+          3.34
+        ],
+        [
+          "você",
+          3.34,
+          3.52
+        ],
+        [
+          "quer.",
+          3.52,
+          3.74
+        ],
+        [
+          "Grátis,",
+          4.5,
+          4.94
+        ],
+        [
+          "direto",
+          4.94,
+          5.38
+        ],
+        [
+          "no",
+          5.38,
+          5.48
+        ],
+        [
+          "navegador.",
+          5.48,
+          5.96
+        ],
+        [
+          "Solte",
+          6.74,
+          7.18
+        ],
+        [
+          "o",
+          7.18,
+          7.2
+        ],
+        [
+          "vídeo",
+          7.2,
+          7.42
+        ],
+        [
+          "aqui.",
+          7.42,
+          7.58
+        ],
+        [
+          "Ele",
+          7.8,
+          8.24
+        ],
+        [
+          "nunca",
+          8.24,
+          8.7
+        ],
+        [
+          "sai",
+          8.7,
+          9.06
+        ],
+        [
+          "do",
+          9.06,
+          9.24
+        ],
+        [
+          "seu",
+          9.24,
+          9.36
+        ],
+        [
+          "computador.",
+          9.36,
+          9.88
+        ],
+        [
+          "Veja",
+          10.7,
+          11.14
+        ],
+        [
+          "a",
+          11.14,
+          11.26
+        ],
+        [
+          "prévia.",
+          11.26,
+          11.76
+        ],
+        [
+          "Salve!",
+          12.2,
+          12.64
+        ],
+        [
+          "Com",
+          12.66,
+          13.04
+        ],
+        [
+          "o",
+          13.04,
+          13.16
+        ],
+        [
+          "som",
+          13.16,
+          13.42
+        ],
+        [
+          "em",
+          13.42,
+          13.58
+        ],
+        [
+          "sincronia.",
+          13.58,
+          14.14
+        ],
+        [
+          "Grátis",
+          15.28,
+          15.72
+        ],
+        [
+          "e",
+          15.72,
+          15.8
+        ],
+        [
+          "privado.",
+          15.8,
+          16.38
+        ],
+        [
+          "Roda",
+          16.52,
+          16.96
+        ],
+        [
+          "no",
+          16.96,
+          17.0
+        ],
+        [
+          "seu",
+          17.0,
+          17.16
+        ],
+        [
+          "computador",
+          17.16,
+          17.7
+        ],
+        [
+          "e",
+          17.7,
+          17.92
+        ],
+        [
+          "nada",
+          17.92,
+          18.34
+        ],
+        [
+          "é",
+          18.34,
+          18.48
+        ],
+        [
+          "enviado.",
+          18.48,
+          18.94
+        ]
+      ],
+      "from": 6.6,
+      "to": 14.899999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-pt-voice.wav",
+      "text": "Seu vídeo está longo demais? Só o trecho que você quer. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Veja a prévia, salve, com o som em sincronia. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.45,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-pt-916.mp4",
+  "poster": "out/video-trimmer-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "bc4a72018de524e66e334b53432188da"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video-ru",
+  "format": "9:16",
+  "hook": "Из фото в фильм 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Фото, которые никто не листает?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "many",
+        "label": "Фото, которые никто не открывает"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Из фото в фильм",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Видео из фото · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 фото",
+          "Один фильм · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-ru-run-916.mp4",
+      "from": 1.306,
+      "to": 3.353,
+      "step": 1,
+      "text": "Добавьте фото",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-ru-run-916.mp4",
+      "from": 3.353,
+      "to": 9.803,
+      "step": 2,
+      "text": "Добавьте песню",
+      "dur": 4.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/photos-to-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.300000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.700000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Папка",
+          0.0,
+          0.48
+        ],
+        [
+          "с",
+          0.48,
+          0.56
+        ],
+        [
+          "фото,",
+          0.56,
+          0.96
+        ],
+        [
+          "которую",
+          1.08,
+          1.46
+        ],
+        [
+          "никто",
+          1.46,
+          1.8
+        ],
+        [
+          "не",
+          1.8,
+          2.02
+        ],
+        [
+          "листает?",
+          2.02,
+          2.42
+        ],
+        [
+          "Из",
+          3.02,
+          3.34
+        ],
+        [
+          "фото",
+          3.34,
+          3.72
+        ],
+        [
+          "получается",
+          3.72,
+          4.04
+        ],
+        [
+          "фильм.",
+          4.04,
+          4.56
+        ],
+        [
+          "Бесплатно,",
+          4.96,
+          5.6
+        ],
+        [
+          "прямо",
+          5.62,
+          5.96
+        ],
+        [
+          "в",
+          5.96,
+          6.14
+        ],
+        [
+          "браузере.",
+          6.14,
+          6.56
+        ],
+        [
+          "Бросьте",
+          7.2,
+          7.84
+        ],
+        [
+          "фото",
+          7.84,
+          8.1
+        ],
+        [
+          "сюда,",
+          8.1,
+          8.26
+        ],
+        [
+          "они",
+          8.46,
+          8.76
+        ],
+        [
+          "не",
+          8.76,
+          8.9
+        ],
+        [
+          "покинут",
+          8.9,
+          9.32
+        ],
+        [
+          "ваш",
+          9.32,
+          9.48
+        ],
+        [
+          "компьютер.",
+          9.48,
+          10.06
+        ],
+        [
+          "Медленный",
+          10.8,
+          11.44
+        ],
+        [
+          "зум",
+          11.44,
+          11.76
+        ],
+        [
+          "на",
+          11.76,
+          11.88
+        ],
+        [
+          "каждом",
+          11.88,
+          12.32
+        ],
+        [
+          "фото,",
+          12.32,
+          12.82
+        ],
+        [
+          "нарезка",
+          12.92,
+          13.7
+        ],
+        [
+          "под",
+          13.7,
+          13.82
+        ],
+        [
+          "вашу",
+          13.82,
+          14.16
+        ],
+        [
+          "песню.",
+          14.16,
+          14.58
+        ],
+        [
+          "Бесплатно",
+          15.48,
+          16.12
+        ],
+        [
+          "и",
+          16.12,
+          16.22
+        ],
+        [
+          "приватно.",
+          16.22,
+          16.84
+        ],
+        [
+          "Все",
+          16.9,
+          17.34
+        ],
+        [
+          "работает",
+          17.34,
+          17.76
+        ],
+        [
+          "на",
+          17.76,
+          17.98
+        ],
+        [
+          "вашем",
+          17.98,
+          18.28
+        ],
+        [
+          "компьютере,",
+          18.28,
+          18.82
+        ],
+        [
+          "ничего",
+          18.86,
+          19.28
+        ],
+        [
+          "не",
+          19.28,
+          19.58
+        ],
+        [
+          "загружается.",
+          19.58,
+          20.1
+        ]
+      ],
+      "from": 7.200000000000001,
+      "to": 15.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-ru-voice.wav",
+      "text": "Папка с фото, которую никто не листает? Из фото получается фильм. Бесплатно, прямо в браузере. Бросьте фото сюда. Они не покинут ваш компьютер. Медленный зум на каждом фото, нарезка под вашу песню. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.350000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-ru-916.mp4",
+  "poster": "out/photos-to-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "734e069d6931cd9a08dd252cb1a3697e"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

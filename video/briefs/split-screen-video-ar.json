@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/split-screen-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "فيديوان في إطار واحد؟",
+  "line": "فيديوان تريدهما جنبًا إلى جنب؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "فيديوان، منشوران"
+  }
+ },
+ "hook": {
+  "text": "جنبًا إلى جنب، بتزامن",
+  "value": "2",
+  "unit": "فيديوهات",
+  "line": "جنبًا إلى جنب، بتزامن. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip3.mp4",
+   "after": "assets/fixtures/out/split-screen-video.mp4",
+   "labels": [
+    "مقطعان",
+    "إطار واحد · 0:04.6"
+   ]
+  },
+  "tag": "شاشة مقسومة · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت مقاطعك هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت مقاطعك",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "جنبًا إلى جنب، أو واحد فوق الآخر.",
+   "text": "اختر التخطيط",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Split Screen Video: free, online, in your browser",
+  "description": "Put two videos side by side or one above the other, playing together.",
+  "tags": [
+   "split screen video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-speed/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Слишком медленно?",
+  "line": "Видео тянется?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "12:05",
+   "label": "Тянется"
+  }
+ },
+ "hook": {
+  "text": "Быстрее или медленнее",
+  "value": "2×",
+  "unit": "",
+  "line": "Быстрее или медленнее. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/shots.mp4",
+   "after": "assets/fixtures/out/video-speed.mp4",
+   "labels": [
+    "Оригинал",
+    "В 4 раза быстрее"
+   ]
+  },
+  "tag": "Скорость видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "От четверти до восьми раз.",
+   "text": "Выберите скорость",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Speed: free, online, in your browser",
+  "description": "Speed a video up to 8× or slow it down to 0.25×, with or without its sound.",
+  "tags": [
+   "video speed",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

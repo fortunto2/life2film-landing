@@ -1,0 +1,455 @@
+{
+  "title": "Loop Video: free, online, in your browser — tool demo 9:16",
+  "product": "loop-video-ru",
+  "format": "9:16",
+  "hook": "Зациклено, вместе со звуком ×4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Клип слишком короткий?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Слишком короткий"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Зациклено, вместе со звуком",
+      "value": "×4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Зациклить видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/loop-video.mp4",
+        "labels": [
+          "0:03.8",
+          "0:11.4 · ×3"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-ru-run-916.mp4",
+      "from": 1.307,
+      "to": 3.37,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-loop-video-ru-run-916.mp4",
+      "from": 3.37,
+      "to": 9.151,
+      "step": 2,
+      "text": "Задайте повторы",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/loop-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "×4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.999999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Клип",
+          0.0,
+          0.42
+        ],
+        [
+          "слишком",
+          0.42,
+          0.58
+        ],
+        [
+          "короткий",
+          0.58,
+          1.26
+        ],
+        [
+          "для",
+          1.26,
+          1.34
+        ],
+        [
+          "поста?",
+          1.34,
+          1.68
+        ],
+        [
+          "Зациклено",
+          2.68,
+          3.3
+        ],
+        [
+          "вместе",
+          3.3,
+          3.62
+        ],
+        [
+          "со",
+          3.62,
+          3.96
+        ],
+        [
+          "звуком.",
+          3.96,
+          4.46
+        ],
+        [
+          "Бесплатно,",
+          4.84,
+          5.46
+        ],
+        [
+          "прямо",
+          5.46,
+          5.82
+        ],
+        [
+          "в",
+          5.82,
+          6.0
+        ],
+        [
+          "браузере.",
+          6.0,
+          6.44
+        ],
+        [
+          "Бросьте",
+          7.18,
+          7.8
+        ],
+        [
+          "видео",
+          7.8,
+          8.08
+        ],
+        [
+          "сюда.",
+          8.08,
+          8.38
+        ],
+        [
+          "Оно",
+          8.58,
+          9.02
+        ],
+        [
+          "не",
+          9.02,
+          9.1
+        ],
+        [
+          "покинет",
+          9.1,
+          9.62
+        ],
+        [
+          "ваш",
+          9.62,
+          9.76
+        ],
+        [
+          "компьютер.",
+          9.76,
+          10.34
+        ],
+        [
+          "От",
+          10.83,
+          11.14
+        ],
+        [
+          "двух",
+          11.14,
+          11.46
+        ],
+        [
+          "до",
+          11.46,
+          11.66
+        ],
+        [
+          "десяти",
+          11.66,
+          12.02
+        ],
+        [
+          "раз.",
+          12.02,
+          12.22
+        ],
+        [
+          "В",
+          12.44,
+          12.62
+        ],
+        [
+          "одном",
+          12.62,
+          12.8
+        ],
+        [
+          "файле.",
+          12.8,
+          13.34
+        ],
+        [
+          "Бесплатно",
+          14.2,
+          14.82
+        ],
+        [
+          "и",
+          14.82,
+          14.92
+        ],
+        [
+          "приватно.",
+          14.92,
+          15.54
+        ],
+        [
+          "Все",
+          15.6,
+          16.04
+        ],
+        [
+          "работает",
+          16.04,
+          16.46
+        ],
+        [
+          "на",
+          16.46,
+          16.68
+        ],
+        [
+          "вашем",
+          16.68,
+          16.98
+        ],
+        [
+          "компьютере.",
+          16.98,
+          17.5
+        ],
+        [
+          "Ничего",
+          17.54,
+          18.04
+        ],
+        [
+          "не",
+          18.04,
+          18.28
+        ],
+        [
+          "загружается.",
+          18.28,
+          18.8
+        ]
+      ],
+      "from": 7.1,
+      "to": 13.999999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/loop-video-ru-voice.wav",
+      "text": "Клип слишком короткий для поста? Зациклено, вместе со звуком. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. От двух до десяти раз, в одном файле. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.649999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.549999999999999,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "loop-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/loop-video-ru-916.mp4",
+  "poster": "out/loop-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "ecd4651a13cb85ba2e324960704fc5a6"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

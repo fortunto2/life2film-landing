@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/video-trimmer/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Muito longo?",
+  "line": "Seu vídeo está longo demais?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "6:30",
+   "label": "Longo demais"
+  }
+ },
+ "hook": {
+  "text": "Só o trecho que você quer",
+  "value": "0:15",
+  "unit": "",
+  "line": "Só o trecho que você quer. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/video-trimmer.mp4",
+   "labels": [
+    "0:13.1",
+    "0:03.2 · −9.9 s"
+   ]
+  },
+  "tag": "Cortar vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Veja a prévia, salve, com o som em sincronia.",
+   "text": "Arraste as alças",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Trim Video: free, online, in your browser",
+  "description": "Drag the handles to the part you want, preview it, save it. Audio stays in sync.",
+  "tags": [
+   "trim video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

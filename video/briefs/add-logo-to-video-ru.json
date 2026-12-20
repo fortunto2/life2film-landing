@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/add-logo-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Логотип вручную?",
+  "line": "Каждый раз ставите логотип на видео вручную?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Логотип вручную, снова"
+  }
+ },
+ "hook": {
+  "text": "Ваш логотип в углу",
+  "value": "PNG",
+  "unit": "",
+  "line": "Ваш логотип в углу. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/add-logo-to-video.mp4",
+   "labels": [
+    "До",
+    "После"
+   ]
+  },
+  "tag": "Добавить логотип на видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Бросьте логотип, выберите угол и размер.",
+   "text": "Поставьте логотип",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Logo to Video: free, online, in your browser",
+  "description": "Put your logo or watermark in a corner of a video, at the size and opacity you pick.",
+  "tags": [
+   "add logo to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

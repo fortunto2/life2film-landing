@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/burn-subtitles/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "A legenda some no upload?",
+  "line": "Sua legenda some quando você faz upload?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Legenda sumiu"
+  }
+ },
+ "hook": {
+  "text": "Legenda no vídeo",
+  "value": "SRT",
+  "unit": "",
+  "line": "Legenda no vídeo. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/burn-subtitles.mp4",
+   "labels": [
+    "Antes",
+    "Depois"
+   ]
+  },
+  "tag": "Colocar legenda no vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Solte o vídeo e o arquivo de legenda.",
+   "text": "Grave no vídeo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Subtitles to Video: free, online, in your browser",
+  "description": "Burn an SRT or VTT file into a video, so the captions show everywhere it plays.",
+  "tags": [
+   "add subtitles to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

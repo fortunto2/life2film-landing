@@ -1,0 +1,411 @@
+{
+  "title": "Photos to Video: free, online, in your browser — tool demo 9:16",
+  "product": "photos-to-video-tr",
+  "format": "9:16",
+  "hook": "Fotoğraflar film 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Kimsenin açmadığı fotoğraflar?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "many",
+        "label": "Kimsenin açmadığı fotoğraflar"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Fotoğraflar film",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Fotoğraftan video · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/photos/p1.jpg",
+        "after": "assets/fixtures/out/photos-to-video.mp4",
+        "labels": [
+          "4 fotoğraf",
+          "Tek film · 0:12.0"
+        ],
+        "row": true
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-tr-run-916.mp4",
+      "from": 1.311,
+      "to": 3.372,
+      "step": 1,
+      "text": "Fotoğrafları bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-photos-to-video-tr-run-916.mp4",
+      "from": 3.372,
+      "to": 9.574,
+      "step": 2,
+      "text": "Şarkı ekle",
+      "dur": 4.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/photos-to-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.799999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Kimsenin",
+          0.0,
+          0.62
+        ],
+        [
+          "karıştırmadığı",
+          0.62,
+          1.36
+        ],
+        [
+          "bir",
+          1.36,
+          1.52
+        ],
+        [
+          "fotoğraf",
+          1.52,
+          1.96
+        ],
+        [
+          "klasörü",
+          1.96,
+          2.3
+        ],
+        [
+          "mü?",
+          2.3,
+          2.42
+        ],
+        [
+          "Fotoğraflar",
+          3.0,
+          3.78
+        ],
+        [
+          "film.",
+          3.78,
+          4.0
+        ],
+        [
+          "Ücretsiz,",
+          4.34,
+          5.12
+        ],
+        [
+          "doğrudan",
+          5.12,
+          5.82
+        ],
+        [
+          "tarayıcında.",
+          5.82,
+          6.34
+        ],
+        [
+          "Fotoğrafları",
+          6.9,
+          7.68
+        ],
+        [
+          "buraya",
+          7.68,
+          7.9
+        ],
+        [
+          "bırak.",
+          7.9,
+          8.14
+        ],
+        [
+          "Bilgisayarından",
+          8.38,
+          9.1
+        ],
+        [
+          "çıkmaz.",
+          9.1,
+          9.56
+        ],
+        [
+          "Her",
+          10.29,
+          10.68
+        ],
+        [
+          "fotoğrafta",
+          10.68,
+          11.38
+        ],
+        [
+          "yavaş,",
+          11.38,
+          11.86
+        ],
+        [
+          "yakınlaşma,",
+          11.92,
+          12.92
+        ],
+        [
+          "şarkına",
+          12.94,
+          13.5
+        ],
+        [
+          "göre",
+          13.5,
+          13.66
+        ],
+        [
+          "kesilir.",
+          13.66,
+          14.14
+        ],
+        [
+          "Ücretsiz",
+          14.92,
+          15.7
+        ],
+        [
+          "ve",
+          15.7,
+          15.86
+        ],
+        [
+          "özel.",
+          15.86,
+          16.3
+        ],
+        [
+          "Bilgisayarında",
+          16.5,
+          17.28
+        ],
+        [
+          "çalışır,",
+          17.28,
+          17.8
+        ],
+        [
+          "hiçbir",
+          17.96,
+          18.26
+        ],
+        [
+          "şey",
+          18.26,
+          18.52
+        ],
+        [
+          "yüklenmez.",
+          18.52,
+          19.02
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.799999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/photos-to-video-tr-voice.wav",
+      "text": "Kimsenin karıştırmadığı bir fotoğraf klasörü mü? Fotoğraflar film. Ücretsiz, doğrudan tarayıcında. Fotoğrafları buraya bırak. Bilgisayarından çıkmaz. Her fotoğrafta yavaş yakınlaşma, şarkına göre kesilir. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "photos-to-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/photos-to-video-tr-916.mp4",
+  "poster": "out/photos-to-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "aa8caae54623037e7de85a66aba1b6c5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

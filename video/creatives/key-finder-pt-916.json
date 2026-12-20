@@ -1,0 +1,494 @@
+{
+  "title": "Song Key Finder: free, online, in your browser — tool demo 9:16",
+  "product": "key-finder-pt",
+  "format": "9:16",
+  "hook": "Tom e código Camelot 8A",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Em que tom é essa música?",
+      "dur": 3.9,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Adivinhando de ouvido"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tom e código Camelot",
+      "value": "8A",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Tom da música · grátis, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/key-finder-pt.png",
+        "labels": [
+          "",
+          "O tom, encontrado"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-pt-run-916.mp4",
+      "from": 1.309,
+      "to": 3.519,
+      "step": 1,
+      "text": "Solte a faixa",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-pt-run-916.mp4",
+      "from": 3.519,
+      "to": 5.743,
+      "step": 2,
+      "text": "Solte a música",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/key-finder",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "8A",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.100000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Vai",
+          0.0,
+          0.26
+        ],
+        [
+          "misturar",
+          0.26,
+          0.64
+        ],
+        [
+          "duas",
+          0.64,
+          0.9
+        ],
+        [
+          "músicas,",
+          0.9,
+          1.5
+        ],
+        [
+          "mas",
+          1.5,
+          1.96
+        ],
+        [
+          "em",
+          1.96,
+          2.2
+        ],
+        [
+          "que",
+          2.2,
+          2.36
+        ],
+        [
+          "tom",
+          2.36,
+          2.62
+        ],
+        [
+          "elas",
+          2.62,
+          2.86
+        ],
+        [
+          "estão?",
+          2.86,
+          3.14
+        ],
+        [
+          "Tom",
+          3.68,
+          4.2
+        ],
+        [
+          "e",
+          4.2,
+          4.34
+        ],
+        [
+          "código",
+          4.34,
+          4.68
+        ],
+        [
+          "Camelot.",
+          4.68,
+          5.52
+        ],
+        [
+          "Grátis,",
+          5.84,
+          6.36
+        ],
+        [
+          "direto",
+          6.36,
+          6.98
+        ],
+        [
+          "no",
+          6.98,
+          7.06
+        ],
+        [
+          "navegador.",
+          7.06,
+          7.54
+        ],
+        [
+          "Solte",
+          8.28,
+          8.8
+        ],
+        [
+          "a",
+          8.8,
+          8.82
+        ],
+        [
+          "música",
+          8.82,
+          9.14
+        ],
+        [
+          "aqui.",
+          9.14,
+          9.36
+        ],
+        [
+          "Ela",
+          9.54,
+          9.84
+        ],
+        [
+          "nunca",
+          9.84,
+          10.22
+        ],
+        [
+          "sai",
+          10.22,
+          10.48
+        ],
+        [
+          "do",
+          10.48,
+          10.62
+        ],
+        [
+          "seu",
+          10.62,
+          10.72
+        ],
+        [
+          "computador.",
+          10.72,
+          11.2
+        ],
+        [
+          "Ele",
+          11.62,
+          12.14
+        ],
+        [
+          "ouve",
+          12.14,
+          12.52
+        ],
+        [
+          "o",
+          12.52,
+          12.56
+        ],
+        [
+          "tom",
+          12.56,
+          12.8
+        ],
+        [
+          "e",
+          12.8,
+          13.04
+        ],
+        [
+          "dá",
+          13.04,
+          13.18
+        ],
+        [
+          "o",
+          13.18,
+          13.28
+        ],
+        [
+          "código",
+          13.28,
+          13.62
+        ],
+        [
+          "Camelot.",
+          13.62,
+          14.46
+        ],
+        [
+          "Grátis",
+          15.4,
+          15.92
+        ],
+        [
+          "e",
+          15.92,
+          16.0
+        ],
+        [
+          "privado.",
+          16.0,
+          16.58
+        ],
+        [
+          "Roda",
+          16.66,
+          17.16
+        ],
+        [
+          "no",
+          17.16,
+          17.2
+        ],
+        [
+          "seu",
+          17.2,
+          17.38
+        ],
+        [
+          "computador",
+          17.38,
+          17.86
+        ],
+        [
+          "e",
+          17.86,
+          18.12
+        ],
+        [
+          "nada",
+          18.12,
+          18.54
+        ],
+        [
+          "é",
+          18.54,
+          18.68
+        ],
+        [
+          "enviado.",
+          18.68,
+          19.14
+        ]
+      ],
+      "from": 8.200000000000001,
+      "to": 15.100000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/key-finder-pt-voice.wav",
+      "text": "Vai misturar duas músicas, mas em que tom elas estão? Tom e código Camelot. Grátis, direto no navegador. Solte a música aqui. Ela nunca sai do seu computador. Ele ouve o tom e dá o código Camelot. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "key-finder-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/key-finder-pt-916.mp4",
+  "poster": "out/key-finder-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "aeec30b05683dcec2d78bcb017fe452c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

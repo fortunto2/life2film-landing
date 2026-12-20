@@ -1,0 +1,405 @@
+{
+  "title": "Remove Background Noise: free, online, in your browser — tool demo 9:16",
+  "product": "remove-background-noise-tr",
+  "format": "9:16",
+  "hook": "Uğultusuz konuşma −20 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Her çekimde fan sesi?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "noise",
+        "label": "Uğultu"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Uğultusuz konuşma",
+      "value": "−20",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "Arka plan gürültüsünü kaldır · ücretsiz, online",
+      "at": 0.35,
+      "dur": 7.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-background-noise-tr-hear-before.wav",
+        "after": "assets/remove-background-noise-tr-hear-after.wav",
+        "labels": [
+          "Uğultulu",
+          "Temiz"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.8,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-tr-run-916.mp4",
+      "from": 1.313,
+      "to": 3.368,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-tr-run-916.mp4",
+      "from": 3.368,
+      "to": 8.313,
+      "step": 2,
+      "text": "Temizle",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/remove-background-noise",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−20",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Her",
+          0.0,
+          0.3
+        ],
+        [
+          "çekimin",
+          0.3,
+          0.7
+        ],
+        [
+          "altında",
+          0.7,
+          1.06
+        ],
+        [
+          "fan",
+          1.06,
+          1.32
+        ],
+        [
+          "uğultusu",
+          1.32,
+          1.78
+        ],
+        [
+          "mu",
+          1.78,
+          1.92
+        ],
+        [
+          "var?",
+          1.92,
+          2.1
+        ],
+        [
+          "Videoyu",
+          9.54,
+          10.22
+        ],
+        [
+          "buraya",
+          10.22,
+          10.46
+        ],
+        [
+          "bırak.",
+          10.46,
+          10.72
+        ],
+        [
+          "Bilgisayarından",
+          11.0,
+          11.68
+        ],
+        [
+          "çıkmaz.",
+          11.68,
+          12.18
+        ],
+        [
+          "Uğultu,",
+          13.1,
+          13.78
+        ],
+        [
+          "rüzgar",
+          13.78,
+          14.46
+        ],
+        [
+          "ve",
+          14.46,
+          14.62
+        ],
+        [
+          "oda",
+          14.62,
+          15.0
+        ],
+        [
+          "gürültüsü",
+          15.0,
+          15.48
+        ],
+        [
+          "gitti.",
+          15.48,
+          15.66
+        ],
+        [
+          "Ücretsiz",
+          16.72,
+          17.4
+        ],
+        [
+          "ve",
+          17.4,
+          17.54
+        ],
+        [
+          "özel.",
+          17.54,
+          18.0
+        ],
+        [
+          "Bilgisayarında",
+          18.3,
+          18.98
+        ],
+        [
+          "çalışır,",
+          18.98,
+          19.5
+        ],
+        [
+          "hiçbir",
+          19.64,
+          19.96
+        ],
+        [
+          "şey",
+          19.96,
+          20.22
+        ],
+        [
+          "yüklenmez.",
+          20.22,
+          20.74
+        ]
+      ],
+      "from": 9.6,
+      "to": 16.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-background-noise-tr-voice.wav",
+      "text": "Her çekimin altında fan uğultusu mu var? Uğultusuz konuşma. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Uğultu, rüzgâr ve oda gürültüsü gitti. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.05,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-background-noise-tr-hear-before.wav",
+        "at": 3.2,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-background-noise-tr-hear-after.wav",
+        "at": 6.35,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.0500000000000003,
+        9.25
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-background-noise-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-background-noise-tr-916.mp4",
+  "poster": "out/remove-background-noise-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "9cb3d234d0e690db9e1476a351a08584"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

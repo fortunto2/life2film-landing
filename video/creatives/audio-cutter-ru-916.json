@@ -1,0 +1,456 @@
+{
+  "title": "Audio Cutter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-cutter-ru",
+  "format": "9:16",
+  "hook": "Только нужный кусок 0:10",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Нужны десять секунд песни?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "long",
+        "size": "3:42",
+        "label": "Нужны десять секунд"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Только нужный кусок",
+      "value": "0:10",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Обрезать песню · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-cutter.mp3",
+        "labels": [
+          "M4A · 1.4 МБ",
+          "MP3 · 704 КБ"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-ru-run-916.mp4",
+      "from": 1.305,
+      "to": 3.356,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-ru-run-916.mp4",
+      "from": 3.356,
+      "to": 6.591,
+      "step": 2,
+      "text": "Обрежьте кусок",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/audio-cutter",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:10",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Вам",
+          0.0,
+          0.3
+        ],
+        [
+          "нужны",
+          0.3,
+          0.7
+        ],
+        [
+          "всего",
+          0.7,
+          0.88
+        ],
+        [
+          "10",
+          0.88,
+          1.28
+        ],
+        [
+          "секунд",
+          1.28,
+          1.84
+        ],
+        [
+          "этой",
+          1.84,
+          1.98
+        ],
+        [
+          "песни?",
+          1.98,
+          2.46
+        ],
+        [
+          "Только",
+          3.04,
+          3.42
+        ],
+        [
+          "нужный",
+          3.42,
+          3.86
+        ],
+        [
+          "кусок.",
+          3.86,
+          4.32
+        ],
+        [
+          "Бесплатно,",
+          4.56,
+          5.32
+        ],
+        [
+          "прямо",
+          5.32,
+          5.7
+        ],
+        [
+          "в",
+          5.7,
+          5.92
+        ],
+        [
+          "браузере.",
+          5.92,
+          6.34
+        ],
+        [
+          "Бросьте",
+          6.86,
+          7.62
+        ],
+        [
+          "песню",
+          7.62,
+          7.94
+        ],
+        [
+          "сюда,",
+          7.94,
+          8.14
+        ],
+        [
+          "она",
+          8.28,
+          8.6
+        ],
+        [
+          "не",
+          8.6,
+          8.76
+        ],
+        [
+          "покинет",
+          8.76,
+          9.24
+        ],
+        [
+          "ваш",
+          9.24,
+          9.38
+        ],
+        [
+          "компьютер.",
+          9.38,
+          10.02
+        ],
+        [
+          "Задайте",
+          10.32,
+          11.08
+        ],
+        [
+          "начало",
+          11.08,
+          11.76
+        ],
+        [
+          "и",
+          11.76,
+          11.96
+        ],
+        [
+          "длину,",
+          11.96,
+          12.44
+        ],
+        [
+          "с",
+          12.52,
+          12.9
+        ],
+        [
+          "мягким",
+          12.9,
+          13.34
+        ],
+        [
+          "затуханием.",
+          13.34,
+          13.94
+        ],
+        [
+          "Бесплатно",
+          14.76,
+          15.52
+        ],
+        [
+          "и",
+          15.52,
+          15.62
+        ],
+        [
+          "приватно.",
+          15.62,
+          16.24
+        ],
+        [
+          "Все",
+          16.3,
+          16.74
+        ],
+        [
+          "работает",
+          16.74,
+          17.18
+        ],
+        [
+          "на",
+          17.18,
+          17.38
+        ],
+        [
+          "вашем",
+          17.38,
+          17.68
+        ],
+        [
+          "компьютере,",
+          17.68,
+          18.22
+        ],
+        [
+          "ничего",
+          18.26,
+          18.68
+        ],
+        [
+          "не",
+          18.68,
+          18.98
+        ],
+        [
+          "загружается.",
+          18.98,
+          19.52
+        ]
+      ],
+      "from": 7.0,
+      "to": 14.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-cutter-ru-voice.wav",
+      "text": "Вам нужны всего десять секунд этой песни? Только нужный кусок. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. Задайте начало и длину, с мягким затуханием. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-cutter-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-cutter-ru-916.mp4",
+  "poster": "out/audio-cutter-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c39f6d27547ac5ea114bc52ef27a1629"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

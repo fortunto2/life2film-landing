@@ -1,0 +1,450 @@
+{
+  "title": "TikTok-style Captions: free, online, in your browser — tool demo 9:16",
+  "product": "tiktok-captions-ar",
+  "format": "9:16",
+  "hook": "كلمات عريضة، مع كلامك Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "ترجمة مثل كبار صنّاع المحتوى؟",
+      "dur": 4.3,
+      "scene": {
+        "kind": "muted",
+        "label": "بلا صوت"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "كلمات عريضة، مع كلامك",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "ترجمة بأسلوب تيك توك · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.3,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/tiktok-captions.mp4",
+        "labels": [
+          "قبل",
+          "بعد"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-ar-run-916.mp4",
+      "from": 1.309,
+      "to": 3.376,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-ar-run-916.mp4",
+      "from": 3.376,
+      "to": 39.672,
+      "step": 2,
+      "text": "يستمع",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/tiktok-captions",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.3,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "تريد",
+          0.0,
+          0.46
+        ],
+        [
+          "الترجمة",
+          0.46,
+          0.9
+        ],
+        [
+          "الكبيرة",
+          0.9,
+          1.42
+        ],
+        [
+          "العريضة",
+          1.42,
+          2.0
+        ],
+        [
+          "التي",
+          2.0,
+          2.2
+        ],
+        [
+          "يستخدمها",
+          2.2,
+          2.9
+        ],
+        [
+          "صناع",
+          2.9,
+          3.26
+        ],
+        [
+          "المحتوى؟",
+          3.26,
+          3.82
+        ],
+        [
+          "كلمات",
+          4.42,
+          4.9
+        ],
+        [
+          "عريضة",
+          4.9,
+          5.44
+        ],
+        [
+          "مع",
+          5.44,
+          5.84
+        ],
+        [
+          "كلامك،",
+          5.84,
+          6.54
+        ],
+        [
+          "مجاناً",
+          6.54,
+          7.36
+        ],
+        [
+          "مباشرة",
+          7.36,
+          8.08
+        ],
+        [
+          "في",
+          8.08,
+          8.32
+        ],
+        [
+          "متصفحك.",
+          8.32,
+          9.08
+        ],
+        [
+          "أفلت",
+          9.56,
+          10.02
+        ],
+        [
+          "فيديو",
+          10.02,
+          10.34
+        ],
+        [
+          "هنا،",
+          10.34,
+          10.66
+        ],
+        [
+          "لا",
+          10.66,
+          11.02
+        ],
+        [
+          "يغادر",
+          11.02,
+          11.6
+        ],
+        [
+          "جهازك",
+          11.6,
+          12.04
+        ],
+        [
+          "أبداً.",
+          12.04,
+          12.5
+        ],
+        [
+          "بضع",
+          13.04,
+          13.5
+        ],
+        [
+          "كلمات",
+          13.5,
+          14.06
+        ],
+        [
+          "في",
+          14.06,
+          14.18
+        ],
+        [
+          "كل",
+          14.18,
+          14.4
+        ],
+        [
+          "مرة",
+          14.4,
+          14.8
+        ],
+        [
+          "في",
+          14.8,
+          15.12
+        ],
+        [
+          "المنتصف",
+          15.12,
+          15.62
+        ],
+        [
+          "تماماً.",
+          15.62,
+          16.12
+        ],
+        [
+          "مجاني",
+          16.56,
+          17.48
+        ],
+        [
+          "وخاص،",
+          17.48,
+          18.06
+        ],
+        [
+          "يعمل",
+          18.06,
+          18.54
+        ],
+        [
+          "على",
+          18.54,
+          18.62
+        ],
+        [
+          "جهازك،",
+          18.62,
+          19.32
+        ],
+        [
+          "ولا",
+          19.32,
+          19.76
+        ],
+        [
+          "شيء",
+          19.76,
+          20.06
+        ],
+        [
+          "يرفع.",
+          20.06,
+          20.36
+        ]
+      ],
+      "from": 9.5,
+      "to": 16.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/tiktok-captions-ar-voice.wav",
+      "text": "تريد الترجمة الكبيرة العريضة التي يستخدمها صنّاع المحتوى؟ كلمات عريضة، مع كلامك. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. بضع كلمات في كل مرة، في المنتصف تمامًا. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.9499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.35,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "tiktok-captions-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/tiktok-captions-ar-916.mp4",
+  "poster": "out/tiktok-captions-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "836af397b2c6576a597bf03ac1434594"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

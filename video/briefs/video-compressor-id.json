@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-compressor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Terlalu besar untuk dikirim?",
+  "line": "Video Anda terlalu besar untuk dikirim?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "label": "File terlalu besar"
+  }
+ },
+ "hook": {
+  "text": "Lebih kecil, harganya terlihat",
+  "value": "−70%",
+  "unit": "",
+  "line": "Lebih kecil, harganya terlihat. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/video-compressor.mp4",
+   "labels": [
+    "1920×1080 · 17.4 MB",
+    "1920×1080 · 9.3 MB · −47%"
+   ]
+  },
+  "tag": "Kompres Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Tanpa batas ukuran, karena tidak ada server.",
+   "text": "Kompres",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Compress Video: free, online, in your browser",
+  "description": "Make a file smaller and see exactly what it cost. No size limit, because there is no server.",
+  "tags": [
+   "compress video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

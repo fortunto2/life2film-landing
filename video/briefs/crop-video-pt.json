@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/crop-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Vídeo horizontal para Reels?",
+  "line": "Seu vídeo horizontal fica pequeno nos Reels?",
+  "icon": "clock",
+  "scene": {
+   "kind": "letterbox",
+   "label": "Minúsculo no feed"
+  }
+ },
+ "hook": {
+  "text": "Recortado para o feed",
+  "value": "9:16",
+  "unit": "",
+  "line": "Recortado para o feed. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/crop-video.mp4",
+   "labels": [
+    "Largo",
+    "Recortado"
+   ],
+   "row": true
+  },
+  "tag": "Recortar vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Arraste o quadro para o que importa.",
+   "text": "Escolha o quadro",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Crop Video: free, online, in your browser",
+  "description": "Crop a landscape video to 9:16 for Reels, TikTok and Shorts, or to a square.",
+  "tags": [
+   "crop video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

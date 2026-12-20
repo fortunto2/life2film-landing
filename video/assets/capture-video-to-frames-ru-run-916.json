@@ -1,0 +1,29 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-to-frames-ru-run-916.mp4",
+  "rights": "own",
+  "product": "video-to-frames-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/video-to-frames/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.332,
+      "run": 3.436,
+      "saved": 94.469,
+      "end": 96.1
+    },
+    "downloads": {}
+  },
+  "kind": "asset",
+  "id": "capture-video-to-frames-ru-run-916"
+}

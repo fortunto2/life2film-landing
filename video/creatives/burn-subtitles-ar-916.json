@@ -1,0 +1,410 @@
+{
+  "title": "Add Subtitles to Video: free, online, in your browser — tool demo 9:16",
+  "product": "burn-subtitles-ar",
+  "format": "9:16",
+  "hook": "ترجمة مدمجة في الصورة SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "الترجمة تختفي عند الرفع؟",
+      "dur": 2.6,
+      "scene": {
+        "kind": "muted",
+        "label": "اختفت الترجمة"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "ترجمة مدمجة في الصورة",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "إضافة ترجمة إلى الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/burn-subtitles.mp4",
+        "labels": [
+          "قبل",
+          "بعد"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-ar-run-916.mp4",
+      "from": 1.308,
+      "to": 3.778,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-ar-run-916.mp4",
+      "from": 3.778,
+      "to": 9.81,
+      "step": 2,
+      "text": "ادمجها",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/burn-subtitles",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "ترجمتك",
+          0.0,
+          0.7
+        ],
+        [
+          "تختفي",
+          0.7,
+          1.1
+        ],
+        [
+          "بمجرد",
+          1.1,
+          1.66
+        ],
+        [
+          "الرافر؟",
+          1.66,
+          2.12
+        ],
+        [
+          "ترجمة",
+          2.7,
+          3.14
+        ],
+        [
+          "مدمجة",
+          3.14,
+          3.62
+        ],
+        [
+          "في",
+          3.62,
+          3.74
+        ],
+        [
+          "الصورة",
+          3.74,
+          4.2
+        ],
+        [
+          "مجاناً",
+          4.2,
+          5.18
+        ],
+        [
+          "مباشرة",
+          5.18,
+          5.88
+        ],
+        [
+          "في",
+          5.88,
+          6.1
+        ],
+        [
+          "متصفحك.",
+          6.1,
+          6.88
+        ],
+        [
+          "أفلت",
+          7.38,
+          7.82
+        ],
+        [
+          "فيديو",
+          7.82,
+          8.14
+        ],
+        [
+          "هنا.",
+          8.14,
+          8.28
+        ],
+        [
+          "لا",
+          8.44,
+          8.82
+        ],
+        [
+          "يغادر",
+          8.82,
+          9.4
+        ],
+        [
+          "جهازك",
+          9.4,
+          9.84
+        ],
+        [
+          "أبداً.",
+          9.84,
+          10.28
+        ],
+        [
+          "أفلت",
+          10.94,
+          11.38
+        ],
+        [
+          "الفيديو",
+          11.38,
+          11.88
+        ],
+        [
+          "وملف",
+          11.88,
+          12.3
+        ],
+        [
+          "الترجمة.",
+          12.3,
+          12.8
+        ],
+        [
+          "مجاني",
+          13.5,
+          14.38
+        ],
+        [
+          "وخاص.",
+          14.38,
+          14.88
+        ],
+        [
+          "يعمل",
+          14.96,
+          15.44
+        ],
+        [
+          "على",
+          15.44,
+          15.52
+        ],
+        [
+          "جهازك.",
+          15.52,
+          16.18
+        ],
+        [
+          "ولا",
+          16.22,
+          16.66
+        ],
+        [
+          "شيء",
+          16.66,
+          16.96
+        ],
+        [
+          "يرفع.",
+          16.96,
+          17.26
+        ]
+      ],
+      "from": 7.300000000000001,
+      "to": 13.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/burn-subtitles-ar-voice.wav",
+      "text": "ترجمتك تختفي بمجرد الرفع؟ ترجمة مدمجة في الصورة. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. أفلت الفيديو وملف الترجمة. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "burn-subtitles-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/burn-subtitles-ar-916.mp4",
+  "poster": "out/burn-subtitles-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "357a9de17001ee507ce6d4e9c14a8881"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

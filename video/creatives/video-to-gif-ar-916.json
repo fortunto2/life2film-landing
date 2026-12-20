@@ -1,0 +1,417 @@
+{
+  "title": "Video to GIF: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-gif-ar",
+  "format": "9:16",
+  "hook": "GIF من أي مقطع GIF",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "تحتاجه بصيغة GIF؟",
+      "dur": 2.5,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "38 MB",
+        "label": "الدردشة تريد GIF"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "GIF من أي مقطع",
+      "value": "GIF",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "الفيديو إلى GIF · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/video-to-gif.mp4",
+        "labels": [
+          "MP4",
+          "GIF"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-ar-run-916.mp4",
+      "from": 1.311,
+      "to": 3.375,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-ar-run-916.mp4",
+      "from": 3.375,
+      "to": 11.151,
+      "step": 2,
+      "text": "اختر اللحظة",
+      "dur": 4.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-to-gif",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "GIF",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "الدردشة",
+          0.0,
+          0.68
+        ],
+        [
+          "تتبع",
+          0.68,
+          1.16
+        ],
+        [
+          "الجايف",
+          1.16,
+          1.5
+        ],
+        [
+          "فقط؟",
+          1.5,
+          1.98
+        ],
+        [
+          "GIF",
+          2.61,
+          3.16
+        ],
+        [
+          "من",
+          3.16,
+          3.52
+        ],
+        [
+          "أي",
+          3.52,
+          3.7
+        ],
+        [
+          "مقدر",
+          3.7,
+          4.26
+        ],
+        [
+          "مجاناً",
+          4.26,
+          5.08
+        ],
+        [
+          "مباشرة",
+          5.08,
+          5.76
+        ],
+        [
+          "في",
+          5.76,
+          5.96
+        ],
+        [
+          "متصفحك.",
+          5.96,
+          6.72
+        ],
+        [
+          "أفلت",
+          7.17,
+          7.72
+        ],
+        [
+          "فيديو",
+          7.72,
+          8.04
+        ],
+        [
+          "هنا",
+          8.04,
+          8.18
+        ],
+        [
+          "لا",
+          8.18,
+          8.72
+        ],
+        [
+          "يغادر",
+          8.72,
+          9.3
+        ],
+        [
+          "جهازك",
+          9.3,
+          9.74
+        ],
+        [
+          "أبداً.",
+          9.74,
+          10.3
+        ],
+        [
+          "البداية",
+          10.5,
+          11.6
+        ],
+        [
+          "والمدة",
+          11.6,
+          12.4
+        ],
+        [
+          "ومعدل",
+          12.4,
+          13.4
+        ],
+        [
+          "الإطارات",
+          13.4,
+          14.16
+        ],
+        [
+          "والعرض.",
+          14.16,
+          14.96
+        ],
+        [
+          "مجاني",
+          15.63,
+          16.18
+        ],
+        [
+          "وخاص",
+          16.18,
+          16.68
+        ],
+        [
+          "يعمل",
+          16.68,
+          17.24
+        ],
+        [
+          "على",
+          17.24,
+          17.32
+        ],
+        [
+          "جهازك",
+          17.32,
+          17.88
+        ],
+        [
+          "ولا",
+          17.88,
+          18.44
+        ],
+        [
+          "شيء",
+          18.44,
+          18.76
+        ],
+        [
+          "يرفع.",
+          18.76,
+          19.04
+        ]
+      ],
+      "from": 7.2,
+      "to": 15.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-gif-ar-voice.wav",
+      "text": "الدردشة تقبل GIF فقط؟ GIF من أي مقطع. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. البداية، والمدة، ومعدل الإطارات، والعرض. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-gif-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-gif-ar-916.mp4",
+  "poster": "out/video-to-gif-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "542b5c7b3f0e555a8414434cf97e36b5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

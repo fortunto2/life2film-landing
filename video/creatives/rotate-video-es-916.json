@@ -1,0 +1,445 @@
+{
+  "title": "Rotate Video: free, online, in your browser — tool demo 9:16",
+  "product": "rotate-video-es",
+  "format": "9:16",
+  "hook": "Derecho, sin recodificar 90°",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Lo grabaste de lado?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "sideways",
+        "label": "De lado"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Derecho, sin recodificar",
+      "value": "90°",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Rotar video · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/sideways.mp4",
+        "after": "assets/fixtures/out/rotate-video.mp4",
+        "labels": [
+          "De lado",
+          "Derecho"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-es-run-916.mp4",
+      "from": 1.345,
+      "to": 3.404,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-rotate-video-es-run-916.mp4",
+      "from": 3.404,
+      "to": 6.497,
+      "step": 2,
+      "text": "Gíralo",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/rotate-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "90°",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.899999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Lo",
+          0.0,
+          0.24
+        ],
+        [
+          "grabaste",
+          0.24,
+          0.66
+        ],
+        [
+          "de",
+          0.66,
+          0.78
+        ],
+        [
+          "lado?",
+          0.78,
+          0.98
+        ],
+        [
+          "Derecho,",
+          2.44,
+          3.04
+        ],
+        [
+          "sin",
+          3.08,
+          3.38
+        ],
+        [
+          "recodificar.",
+          3.38,
+          4.0
+        ],
+        [
+          "Gratis",
+          4.44,
+          5.04
+        ],
+        [
+          "en",
+          5.04,
+          5.18
+        ],
+        [
+          "tu",
+          5.18,
+          5.32
+        ],
+        [
+          "navegador.",
+          5.32,
+          5.84
+        ],
+        [
+          "Suelta",
+          6.44,
+          7.04
+        ],
+        [
+          "un",
+          7.04,
+          7.16
+        ],
+        [
+          "video.",
+          7.16,
+          7.38
+        ],
+        [
+          "Nunca",
+          7.76,
+          8.36
+        ],
+        [
+          "sale",
+          8.36,
+          8.56
+        ],
+        [
+          "de",
+          8.56,
+          8.72
+        ],
+        [
+          "tu",
+          8.72,
+          8.8
+        ],
+        [
+          "equipo.",
+          8.8,
+          9.08
+        ],
+        [
+          "Rota",
+          9.9,
+          10.5
+        ],
+        [
+          "o",
+          10.5,
+          10.74
+        ],
+        [
+          "voltea,",
+          10.74,
+          11.36
+        ],
+        [
+          "sin",
+          11.36,
+          11.7
+        ],
+        [
+          "recodificar",
+          11.7,
+          12.18
+        ],
+        [
+          "nada.",
+          12.18,
+          12.54
+        ],
+        [
+          "Gratis",
+          13.56,
+          14.16
+        ],
+        [
+          "y",
+          14.16,
+          14.24
+        ],
+        [
+          "privado.",
+          14.24,
+          14.78
+        ],
+        [
+          "Se",
+          14.8,
+          15.2
+        ],
+        [
+          "ejecuta",
+          15.2,
+          15.74
+        ],
+        [
+          "en",
+          15.74,
+          15.78
+        ],
+        [
+          "tu",
+          15.78,
+          15.86
+        ],
+        [
+          "equipo",
+          15.86,
+          16.18
+        ],
+        [
+          "y",
+          16.18,
+          16.46
+        ],
+        [
+          "no",
+          16.46,
+          16.68
+        ],
+        [
+          "se",
+          16.68,
+          16.84
+        ],
+        [
+          "sube",
+          16.84,
+          17.14
+        ],
+        [
+          "nada.",
+          17.14,
+          17.26
+        ]
+      ],
+      "from": 6.5,
+      "to": 13.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/rotate-video-es-voice.wav",
+      "text": "¿Lo grabaste de lado? Derecho, sin recodificar. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Rota o voltea, sin recodificar nada. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.549999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "rotate-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/rotate-video-es-916.mp4",
+  "poster": "out/rotate-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1d9c4193b60013881e242e293fc08b93"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

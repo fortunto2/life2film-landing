@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-reverse-video-run-916.mp4",
+  "rights": "own",
+  "product": "reverse-video",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/reverse-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.308,
+      "run": 3.77,
+      "saved": 7.311,
+      "end": 8.912
+    },
+    "downloads": {
+      "assets/fixtures/out/reverse-video.bin": 6.706
+    }
+  },
+  "kind": "asset",
+  "id": "capture-reverse-video-run-916"
+}

@@ -1,0 +1,479 @@
+{
+  "title": "Add Progress Bar to Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-progress-bar-pt",
+  "format": "9:16",
+  "hook": "Uma barra que prende 100%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Gente sai cedo demais?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "plain",
+        "label": "Passou direto"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Uma barra que prende",
+      "value": "100%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Barra de progresso para vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/video-progress-bar.mp4",
+        "labels": [
+          "",
+          "Barra"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-pt-run-916.mp4",
+      "from": 1.31,
+      "to": 4.304,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-pt-run-916.mp4",
+      "from": 4.304,
+      "to": 9.726,
+      "step": 2,
+      "text": "Ponha a barra",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/video-progress-bar",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "100%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "As",
+          0.0,
+          0.22
+        ],
+        [
+          "pessoas",
+          0.22,
+          0.44
+        ],
+        [
+          "saem",
+          0.44,
+          0.9
+        ],
+        [
+          "do",
+          0.9,
+          1.02
+        ],
+        [
+          "seu",
+          1.02,
+          1.14
+        ],
+        [
+          "vídeo",
+          1.14,
+          1.4
+        ],
+        [
+          "cedo",
+          1.4,
+          1.88
+        ],
+        [
+          "demais?",
+          1.88,
+          2.04
+        ],
+        [
+          "Uma",
+          2.74,
+          3.26
+        ],
+        [
+          "barra",
+          3.26,
+          3.66
+        ],
+        [
+          "que",
+          3.66,
+          3.78
+        ],
+        [
+          "prende",
+          3.78,
+          4.22
+        ],
+        [
+          "quem",
+          4.22,
+          4.34
+        ],
+        [
+          "assiste.",
+          4.34,
+          4.9
+        ],
+        [
+          "Grátis,",
+          5.24,
+          5.76
+        ],
+        [
+          "direto",
+          5.76,
+          6.48
+        ],
+        [
+          "no",
+          6.48,
+          6.58
+        ],
+        [
+          "navegador.",
+          6.58,
+          7.04
+        ],
+        [
+          "Solte",
+          7.76,
+          8.28
+        ],
+        [
+          "o",
+          8.28,
+          8.3
+        ],
+        [
+          "vídeo",
+          8.3,
+          8.5
+        ],
+        [
+          "aqui.",
+          8.5,
+          8.66
+        ],
+        [
+          "Ele",
+          8.86,
+          9.34
+        ],
+        [
+          "nunca",
+          9.34,
+          9.8
+        ],
+        [
+          "sai",
+          9.8,
+          10.16
+        ],
+        [
+          "do",
+          10.16,
+          10.34
+        ],
+        [
+          "seu",
+          10.34,
+          10.44
+        ],
+        [
+          "computador.",
+          10.44,
+          10.96
+        ],
+        [
+          "Ela",
+          11.46,
+          11.98
+        ],
+        [
+          "enche",
+          11.98,
+          12.46
+        ],
+        [
+          "enquanto",
+          12.46,
+          12.62
+        ],
+        [
+          "o",
+          12.62,
+          12.82
+        ],
+        [
+          "vídeo",
+          12.82,
+          13.04
+        ],
+        [
+          "toca.",
+          13.04,
+          13.32
+        ],
+        [
+          "Grátis",
+          14.8,
+          15.32
+        ],
+        [
+          "e",
+          15.32,
+          15.4
+        ],
+        [
+          "privado.",
+          15.4,
+          15.98
+        ],
+        [
+          "Roda",
+          16.06,
+          16.56
+        ],
+        [
+          "no",
+          16.56,
+          16.6
+        ],
+        [
+          "seu",
+          16.6,
+          16.76
+        ],
+        [
+          "computador",
+          16.76,
+          17.3
+        ],
+        [
+          "e",
+          17.3,
+          17.52
+        ],
+        [
+          "nada",
+          17.52,
+          17.94
+        ],
+        [
+          "é",
+          17.94,
+          18.08
+        ],
+        [
+          "enviado.",
+          18.08,
+          18.52
+        ]
+      ],
+      "from": 7.7,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-progress-bar-pt-voice.wav",
+      "text": "As pessoas saem do seu vídeo cedo demais? Uma barra que prende quem assiste. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Ela enche enquanto o vídeo toca. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-progress-bar-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-progress-bar-pt-916.mp4",
+  "poster": "out/video-progress-bar-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7be90873287d74173b8ad57fcefac3b8"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

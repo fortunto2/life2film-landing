@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/video-speed/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Lento demais?",
+  "line": "Seu vídeo se arrasta?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "12:05",
+   "label": "Se arrasta"
+  }
+ },
+ "hook": {
+  "text": "Mais rápido ou lento",
+  "value": "2×",
+  "unit": "",
+  "line": "Mais rápido ou lento. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/shots.mp4",
+   "after": "assets/fixtures/out/video-speed.mp4",
+   "labels": [
+    "Original",
+    "4× rápido"
+   ]
+  },
+  "tag": "Velocidade do vídeo · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "De um quarto a oito vezes.",
+   "text": "Escolha o ritmo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Speed: free, online, in your browser",
+  "description": "Speed a video up to 8× or slow it down to 0.25×, with or without its sound.",
+  "tags": [
+   "video speed",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

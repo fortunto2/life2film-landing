@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/id/tools/video-filters/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Terlalu gelap untuk ditonton?",
+  "line": "Videonya jadi terlalu gelap?",
+  "icon": "clock",
+  "scene": {
+   "kind": "dark",
+   "label": "Terlalu gelap"
+  }
+ },
+ "hook": {
+  "text": "Lebih terang, lebih hangat",
+  "value": "+40%",
+  "unit": "",
+  "line": "Lebih terang, lebih hangat, tampilan apa pun. Gratis, langsung di browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina-dark.mp4",
+   "after": "assets/fixtures/out/video-filters.mp4",
+   "labels": [
+    "Asli",
+    "Dengan filter"
+   ]
+  },
+  "tag": "Filter Video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Masukkan video. Tidak keluar dari komputer Anda.",
+   "text": "Masukkan video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Dengan pratinjau langsung.",
+   "text": "Pilih filter",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+  "text": "Gratis · privat · tanpa unggah"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Filters: free, online, in your browser",
+  "description": "Brighten a dark video, make it black and white, warmer or more vivid, with a live preview.",
+  "tags": [
+   "video filters",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "id",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privat",
+   "icon": "Private"
+  },
+  {
+   "text": "Jalan di komputer Anda",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Tanpa unggah",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Bisa lewat agen AI Anda",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+  "title": "Add Border to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-border-to-video-ar",
+  "format": "9:16",
+  "hook": "الصورة كاملة، بأي شكل 1:1",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "يُقصّ فيديوك؟",
+      "dur": 2.6,
+      "scene": {
+        "kind": "feed-crop",
+        "label": "مقصوص"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "الصورة كاملة، بأي شكل",
+      "value": "1:1",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "أضف إطارًا إلى الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-border-to-video.mp4",
+        "labels": [
+          "عريض",
+          "كاملة، بإطار"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-border-to-video-ar-run-916.mp4",
+      "from": 1.309,
+      "to": 3.353,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-border-to-video-ar-run-916.mp4",
+      "from": 3.353,
+      "to": 8.526,
+      "step": 2,
+      "text": "أضف إطارًا",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/add-border-to-video",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1:1",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "إنستجرام",
+          0.0,
+          0.68
+        ],
+        [
+          "يقص",
+          0.68,
+          1.1
+        ],
+        [
+          "فيديوك",
+          1.1,
+          1.5
+        ],
+        [
+          "دائماً؟",
+          1.5,
+          2.42
+        ],
+        [
+          "الصورة",
+          2.42,
+          3.14
+        ],
+        [
+          "كاملة",
+          3.14,
+          3.58
+        ],
+        [
+          "بأي",
+          3.58,
+          4.1
+        ],
+        [
+          "شكل",
+          4.1,
+          4.56
+        ],
+        [
+          "مجاناً",
+          4.56,
+          5.52
+        ],
+        [
+          "مباشرة",
+          5.52,
+          6.26
+        ],
+        [
+          "في",
+          6.26,
+          6.5
+        ],
+        [
+          "متصفحك؟",
+          6.5,
+          7.32
+        ],
+        [
+          "أفلت",
+          7.74,
+          8.22
+        ],
+        [
+          "فيديو",
+          8.22,
+          8.54
+        ],
+        [
+          "هنا،",
+          8.54,
+          8.86
+        ],
+        [
+          "لا",
+          8.86,
+          9.22
+        ],
+        [
+          "يغادر",
+          9.22,
+          9.8
+        ],
+        [
+          "جهازك",
+          9.8,
+          10.24
+        ],
+        [
+          "أبداً.",
+          10.24,
+          10.8
+        ],
+        [
+          "اختر",
+          11.34,
+          11.82
+        ],
+        [
+          "لوناً",
+          11.82,
+          12.18
+        ],
+        [
+          "ويحتفظ",
+          12.18,
+          12.9
+        ],
+        [
+          "الإطار",
+          12.9,
+          13.34
+        ],
+        [
+          "بالصورة",
+          13.34,
+          13.84
+        ],
+        [
+          "كاملة.",
+          13.84,
+          14.38
+        ],
+        [
+          "مجاني",
+          14.72,
+          15.68
+        ],
+        [
+          "وخاص،",
+          15.68,
+          16.26
+        ],
+        [
+          "يعمل",
+          16.26,
+          16.74
+        ],
+        [
+          "على",
+          16.74,
+          16.82
+        ],
+        [
+          "جهازك،",
+          16.82,
+          17.52
+        ],
+        [
+          "ولا",
+          17.52,
+          17.96
+        ],
+        [
+          "شيء",
+          17.96,
+          18.26
+        ],
+        [
+          "يرفع.",
+          18.26,
+          18.56
+        ]
+      ],
+      "from": 7.700000000000001,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-border-to-video-ar-voice.wav",
+      "text": "إنستغرام يقصّ فيديوك دائمًا؟ الصورة كاملة، بأي شكل. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. اختر لونًا، ويحتفظ الإطار بالصورة كاملة. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-border-to-video-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-border-to-video-ar-916.mp4",
+  "poster": "out/add-border-to-video-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "956d0fa016cf88d9e1e5bb78cdf8086d"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

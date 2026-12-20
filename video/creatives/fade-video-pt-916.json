@@ -1,0 +1,485 @@
+{
+  "title": "Fade In / Fade Out Video: free, online, in your browser — tool demo 9:16",
+  "product": "fade-video-pt",
+  "format": "9:16",
+  "hook": "Entra do preto, sai para o preto Fade",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Começo e fim bruscos?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "abrupt",
+        "label": "Brusco"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Entra do preto, sai para o preto",
+      "value": "Fade",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Fade in e fade out em vídeo · grátis, online",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/fade-video.mp4",
+        "labels": [
+          "Brusco",
+          "Com fade"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-pt-run-916.mp4",
+      "from": 1.31,
+      "to": 3.356,
+      "step": 1,
+      "text": "Solte um vídeo",
+      "dur": 3.9
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-fade-video-pt-run-916.mp4",
+      "from": 3.356,
+      "to": 8.604,
+      "step": 2,
+      "text": "Adicione os fades",
+      "dur": 3.3
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/fade-video",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Fade",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.000000000000002,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Seu",
+          0.0,
+          0.34
+        ],
+        [
+          "vídeo",
+          0.34,
+          0.54
+        ],
+        [
+          "começa",
+          0.54,
+          0.92
+        ],
+        [
+          "e",
+          0.92,
+          1.32
+        ],
+        [
+          "termina",
+          1.32,
+          1.82
+        ],
+        [
+          "de",
+          1.82,
+          1.9
+        ],
+        [
+          "forma",
+          1.9,
+          2.08
+        ],
+        [
+          "brusca?",
+          2.08,
+          2.52
+        ],
+        [
+          "Entra",
+          3.0,
+          3.6
+        ],
+        [
+          "do",
+          3.6,
+          3.7
+        ],
+        [
+          "preto,",
+          3.7,
+          4.12
+        ],
+        [
+          "sai",
+          4.12,
+          4.54
+        ],
+        [
+          "para",
+          4.54,
+          4.8
+        ],
+        [
+          "o",
+          4.8,
+          4.9
+        ],
+        [
+          "preto.",
+          4.9,
+          5.32
+        ],
+        [
+          "Grátis,",
+          5.56,
+          6.16
+        ],
+        [
+          "direto",
+          6.16,
+          6.84
+        ],
+        [
+          "no",
+          6.84,
+          6.92
+        ],
+        [
+          "navegador.",
+          6.92,
+          7.4
+        ],
+        [
+          "Solte",
+          7.98,
+          8.58
+        ],
+        [
+          "o",
+          8.58,
+          8.6
+        ],
+        [
+          "vídeo",
+          8.6,
+          8.82
+        ],
+        [
+          "aqui.",
+          8.82,
+          8.98
+        ],
+        [
+          "Ele",
+          9.16,
+          9.64
+        ],
+        [
+          "nunca",
+          9.64,
+          10.08
+        ],
+        [
+          "sai",
+          10.08,
+          10.46
+        ],
+        [
+          "do",
+          10.46,
+          10.64
+        ],
+        [
+          "seu",
+          10.64,
+          10.74
+        ],
+        [
+          "computador.",
+          10.74,
+          11.26
+        ],
+        [
+          "Imagem",
+          12.04,
+          12.64
+        ],
+        [
+          "e",
+          12.64,
+          12.76
+        ],
+        [
+          "som",
+          12.76,
+          13.0
+        ],
+        [
+          "fazem",
+          13.0,
+          13.48
+        ],
+        [
+          "fad",
+          13.48,
+          13.96
+        ],
+        [
+          "juntos.",
+          13.96,
+          14.14
+        ],
+        [
+          "Grátis",
+          15.54,
+          16.14
+        ],
+        [
+          "e",
+          16.14,
+          16.2
+        ],
+        [
+          "privado.",
+          16.2,
+          16.78
+        ],
+        [
+          "Roda",
+          16.82,
+          17.36
+        ],
+        [
+          "no",
+          17.36,
+          17.4
+        ],
+        [
+          "seu",
+          17.4,
+          17.56
+        ],
+        [
+          "computador",
+          17.56,
+          18.1
+        ],
+        [
+          "e",
+          18.1,
+          18.32
+        ],
+        [
+          "nada",
+          18.32,
+          18.74
+        ],
+        [
+          "é",
+          18.74,
+          18.88
+        ],
+        [
+          "enviado.",
+          18.88,
+          19.34
+        ]
+      ],
+      "from": 8.000000000000002,
+      "to": 15.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/fade-video-pt-voice.wav",
+      "text": "Seu vídeo começa e termina de forma brusca? Entra do preto, sai para o preto. Grátis, direto no navegador. Solte o vídeo aqui. Ele nunca sai do seu computador. Imagem e som fazem fade juntos. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.650000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "fade-video-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/fade-video-pt-916.mp4",
+  "poster": "out/fade-video-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e2b5137ca78552386724a94619b4a05b"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

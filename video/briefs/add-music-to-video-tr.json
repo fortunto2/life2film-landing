@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/add-music-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Sessiz video, editör yok mu?",
+  "line": "Videoya şarkı koymak istiyorsun ama editör yok mu?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Müzik yok"
+  }
+ },
+ "hook": {
+  "text": "Videonun altına müzik",
+  "value": "+1",
+  "unit": "şarkı",
+  "line": "Videonun altına müzik. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/alina.mp4",
+   "after": "assets/fixtures/out/add-music-to-video.mp4",
+   "labels": [
+    "Önce",
+    "Sonra"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/silence.wav",
+   "after": "assets/fixtures/out/add-music-to-video.bin",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Videoya müzik ekle · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Videoyu buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Videoyu bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Şarkıyı bırak. Senin için kırpılır ve sona doğru kısılır.",
+   "text": "Şarkıyı ekle",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Music to Video: free, online, in your browser",
+  "description": "Put a song under a video, trimmed to its length and faded out, without re-encoding the picture.",
+  "tags": [
+   "add music to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

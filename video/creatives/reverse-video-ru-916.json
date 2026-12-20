@@ -1,0 +1,445 @@
+{
+  "title": "Reverse Video: free, online, in your browser — tool demo 9:16",
+  "product": "reverse-video-ru",
+  "format": "9:16",
+  "hook": "Задом наперёд, в один клик REV",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Хотите задом наперёд?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "plain",
+        "label": "Пустить задом наперёд?"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Задом наперёд, в один клик",
+      "value": "REV",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Видео задом наперёд · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip4.mp4",
+        "after": "assets/fixtures/out/reverse-video.mp4",
+        "labels": [
+          "Клип",
+          "Наоборот"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-ru-run-916.mp4",
+      "from": 1.309,
+      "to": 3.78,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-ru-run-916.mp4",
+      "from": 3.78,
+      "to": 9.012,
+      "step": 2,
+      "text": "Разверните",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/reverse-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "REV",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Хотите,",
+          0.0,
+          0.54
+        ],
+        [
+          "чтобы",
+          0.56,
+          0.9
+        ],
+        [
+          "клип",
+          0.9,
+          1.28
+        ],
+        [
+          "шел",
+          1.28,
+          1.54
+        ],
+        [
+          "задом",
+          1.54,
+          1.92
+        ],
+        [
+          "наперед?",
+          1.92,
+          2.36
+        ],
+        [
+          "Задом",
+          2.88,
+          3.56
+        ],
+        [
+          "наперед",
+          3.56,
+          4.06
+        ],
+        [
+          "в",
+          4.06,
+          4.28
+        ],
+        [
+          "один",
+          4.28,
+          4.48
+        ],
+        [
+          "клик.",
+          4.48,
+          4.94
+        ],
+        [
+          "Бесплатно,",
+          5.08,
+          5.76
+        ],
+        [
+          "прямо",
+          5.76,
+          6.12
+        ],
+        [
+          "в",
+          6.12,
+          6.34
+        ],
+        [
+          "браузере.",
+          6.34,
+          6.8
+        ],
+        [
+          "Бросьте",
+          7.42,
+          8.1
+        ],
+        [
+          "видео",
+          8.1,
+          8.38
+        ],
+        [
+          "сюда.",
+          8.38,
+          8.68
+        ],
+        [
+          "Оно",
+          8.88,
+          9.32
+        ],
+        [
+          "не",
+          9.32,
+          9.4
+        ],
+        [
+          "покинет",
+          9.4,
+          9.92
+        ],
+        [
+          "ваш",
+          9.92,
+          10.06
+        ],
+        [
+          "компьютер.",
+          10.06,
+          10.64
+        ],
+        [
+          "Звук",
+          11.02,
+          11.7
+        ],
+        [
+          "тоже",
+          11.7,
+          11.86
+        ],
+        [
+          "или",
+          11.86,
+          12.42
+        ],
+        [
+          "нет?",
+          12.42,
+          12.66
+        ],
+        [
+          "Бесплатно",
+          14.14,
+          14.82
+        ],
+        [
+          "и",
+          14.82,
+          14.92
+        ],
+        [
+          "приватно.",
+          14.92,
+          15.54
+        ],
+        [
+          "Все",
+          15.6,
+          16.04
+        ],
+        [
+          "работает",
+          16.04,
+          16.46
+        ],
+        [
+          "на",
+          16.46,
+          16.68
+        ],
+        [
+          "вашем",
+          16.68,
+          16.98
+        ],
+        [
+          "компьютере.",
+          16.98,
+          17.5
+        ],
+        [
+          "Ничего",
+          17.54,
+          18.04
+        ],
+        [
+          "не",
+          18.04,
+          18.28
+        ],
+        [
+          "загружается.",
+          18.28,
+          18.8
+        ]
+      ],
+      "from": 7.4,
+      "to": 14.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/reverse-video-ru-voice.wav",
+      "text": "Хотите, чтобы клип шёл задом наперёд? Задом наперёд, в один клик. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Звук тоже, или нет. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "reverse-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/reverse-video-ru-916.mp4",
+  "poster": "out/reverse-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "2139a3715b5243e9550cbcda6fadd1e7"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-editor-run-916.mp4",
+  "rights": "own",
+  "product": "video-editor",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/video-editor/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.312,
+      "run": 7.456,
+      "saved": 13.229,
+      "end": 15.537
+    },
+    "downloads": {
+      "assets/fixtures/out/video-editor.bin": 12.523
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-editor-run-916"
+}

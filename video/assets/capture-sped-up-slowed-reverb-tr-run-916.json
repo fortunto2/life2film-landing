@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-sped-up-slowed-reverb-tr-run-916.mp4",
+  "rights": "own",
+  "product": "sped-up-slowed-reverb-tr",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tr/tools/sped-up-slowed-reverb/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.307,
+      "run": 3.355,
+      "saved": 5.233,
+      "end": 6.837
+    },
+    "downloads": {
+      "assets/fixtures/out/sped-up-slowed-reverb-tr.bin": 4.627
+    }
+  },
+  "kind": "asset",
+  "id": "capture-sped-up-slowed-reverb-tr-run-916"
+}

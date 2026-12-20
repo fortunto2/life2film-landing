@@ -1,0 +1,410 @@
+{
+  "title": "Change Key of a Song: free, online, in your browser — tool demo 9:16",
+  "product": "change-key-tr",
+  "format": "9:16",
+  "hook": "Aynı tempo, yeni ton −2",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Söylemek için çok mu tiz?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "uneven",
+        "label": "Söylemek için fazla tiz"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Aynı tempo, yeni ton",
+      "value": "−2",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Şarkının tonunu değiştir · ücretsiz, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/change-key-tr-hear-before.wav",
+        "after": "assets/change-key-tr-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-tr-run-916.mp4",
+      "from": 1.307,
+      "to": 4.444,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-change-key-tr-run-916.mp4",
+      "from": 4.444,
+      "to": 8.449,
+      "step": 2,
+      "text": "Tonu kaydır",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/change-key",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−2",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Şarkıya",
+          0.0,
+          0.62
+        ],
+        [
+          "eşlik",
+          0.62,
+          0.96
+        ],
+        [
+          "etmek",
+          0.96,
+          1.18
+        ],
+        [
+          "için",
+          1.18,
+          1.4
+        ],
+        [
+          "fazla",
+          1.4,
+          1.72
+        ],
+        [
+          "tiz",
+          1.72,
+          2.08
+        ],
+        [
+          "mi?",
+          2.08,
+          2.14
+        ],
+        [
+          "Şarkıyı",
+          8.96,
+          9.64
+        ],
+        [
+          "buraya",
+          9.64,
+          9.82
+        ],
+        [
+          "bırak.",
+          9.82,
+          10.08
+        ],
+        [
+          "Bilgisayarından",
+          10.32,
+          11.0
+        ],
+        [
+          "çıkmaz.",
+          11.0,
+          11.48
+        ],
+        [
+          "Yukarıya",
+          12.18,
+          12.86
+        ],
+        [
+          "da",
+          12.86,
+          12.96
+        ],
+        [
+          "aşağı",
+          12.96,
+          13.32
+        ],
+        [
+          "kaydır,",
+          13.32,
+          13.8
+        ],
+        [
+          "tempo",
+          13.98,
+          14.44
+        ],
+        [
+          "aynı",
+          14.44,
+          14.78
+        ],
+        [
+          "kalır.",
+          14.78,
+          15.24
+        ],
+        [
+          "Ücretsiz",
+          15.98,
+          16.66
+        ],
+        [
+          "ve",
+          16.66,
+          16.88
+        ],
+        [
+          "özel.",
+          16.88,
+          17.3
+        ],
+        [
+          "Bilgisayarında",
+          17.62,
+          18.3
+        ],
+        [
+          "çalışır,",
+          18.3,
+          18.84
+        ],
+        [
+          "hiçbir",
+          18.96,
+          19.28
+        ],
+        [
+          "şey",
+          19.28,
+          19.52
+        ],
+        [
+          "yüklenmez.",
+          19.52,
+          20.02
+        ]
+      ],
+      "from": 9.0,
+      "to": 15.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/change-key-tr-voice.wav",
+      "text": "Şarkıya eşlik etmek için fazla tiz mi? Aynı tempo, yeni ton. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. Yukarı ya da aşağı kaydır, tempo aynı kalır. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.35,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/change-key-tr-hear-before.wav",
+        "at": 3.4,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/change-key-tr-hear-after.wav",
+        "at": 6.1499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.25,
+        8.649999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "change-key-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/change-key-tr-916.mp4",
+  "poster": "out/change-key-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6b45a36233cc0368adec81fdc1a67ff3"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

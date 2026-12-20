@@ -1,0 +1,435 @@
+{
+  "title": "Reverse Video: free, online, in your browser — tool demo 9:16",
+  "product": "reverse-video-id",
+  "format": "9:16",
+  "hook": "Mundur, dengan satu klik REV",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Mau diputar mundur?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Putar mundur?"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Mundur, dengan satu klik",
+      "value": "REV",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Balik Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip4.mp4",
+        "after": "assets/fixtures/out/reverse-video.mp4",
+        "labels": [
+          "Klip",
+          "Dibalik"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-id-run-916.mp4",
+      "from": 1.309,
+      "to": 3.824,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-id-run-916.mp4",
+      "from": 3.824,
+      "to": 9.176,
+      "step": 2,
+      "text": "Balik",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/reverse-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "REV",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Mau",
+          0.0,
+          0.24
+        ],
+        [
+          "klip",
+          0.24,
+          0.58
+        ],
+        [
+          "di",
+          0.58,
+          0.66
+        ],
+        [
+          "puter",
+          0.66,
+          0.86
+        ],
+        [
+          "mundur?",
+          0.86,
+          1.24
+        ],
+        [
+          "Mundur",
+          2.34,
+          3.02
+        ],
+        [
+          "dengan",
+          3.02,
+          3.38
+        ],
+        [
+          "satu",
+          3.38,
+          3.7
+        ],
+        [
+          "klik.",
+          3.7,
+          4.12
+        ],
+        [
+          "Gratis,",
+          4.22,
+          4.9
+        ],
+        [
+          "langsung",
+          4.9,
+          5.42
+        ],
+        [
+          "di",
+          5.42,
+          5.48
+        ],
+        [
+          "browser.",
+          5.48,
+          5.68
+        ],
+        [
+          "Masukkan",
+          6.4,
+          7.08
+        ],
+        [
+          "video,",
+          7.08,
+          7.34
+        ],
+        [
+          "tidak",
+          7.56,
+          7.94
+        ],
+        [
+          "keluar",
+          7.94,
+          8.24
+        ],
+        [
+          "dari",
+          8.24,
+          8.62
+        ],
+        [
+          "komputer",
+          8.62,
+          8.98
+        ],
+        [
+          "Anda.",
+          8.98,
+          9.2
+        ],
+        [
+          "Suaranya",
+          10.02,
+          10.7
+        ],
+        [
+          "ikut",
+          10.7,
+          11.0
+        ],
+        [
+          "dibalik,",
+          11.0,
+          11.58
+        ],
+        [
+          "atau",
+          11.58,
+          11.94
+        ],
+        [
+          "tidak?",
+          11.94,
+          12.28
+        ],
+        [
+          "Gratis",
+          13.22,
+          13.9
+        ],
+        [
+          "dan",
+          13.9,
+          14.06
+        ],
+        [
+          "privat.",
+          14.06,
+          14.46
+        ],
+        [
+          "Jalan",
+          14.78,
+          15.28
+        ],
+        [
+          "di",
+          15.28,
+          15.4
+        ],
+        [
+          "komputer",
+          15.4,
+          15.72
+        ],
+        [
+          "Anda,",
+          15.72,
+          15.94
+        ],
+        [
+          "tidak",
+          16.12,
+          16.52
+        ],
+        [
+          "ada",
+          16.52,
+          16.74
+        ],
+        [
+          "yang",
+          16.74,
+          16.9
+        ],
+        [
+          "diunggah.",
+          16.9,
+          17.32
+        ]
+      ],
+      "from": 6.5,
+      "to": 13.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/reverse-video-id-voice.wav",
+      "text": "Mau klip diputar mundur? Mundur, dengan satu klik. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Suaranya ikut dibalik, atau tidak. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.65,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "reverse-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/reverse-video-id-916.mp4",
+  "poster": "out/reverse-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "5c1f49e7dc5a636a5f4de3519c27f1ff"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

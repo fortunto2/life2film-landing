@@ -1,0 +1,67 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/tiktok-captions/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Captions like the big creators?",
+  "line": "Want the big bold captions the creators use?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted"
+  }
+ },
+ "hook": {
+  "text": "Bold words, as you speak",
+  "value": "Aa",
+  "unit": "",
+  "line": "Bold words, as you speak. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/tiktok-captions.mp4",
+   "labels": [
+    "Before",
+    "After"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "A few words at a time, right in the middle.",
+   "text": "It listens",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "TikTok-style Captions: free, online, in your browser",
+  "description": "Big bold captions, a few words at a time in the middle of the frame, made from the speech.",
+  "tags": [
+   "tiktok-style captions",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

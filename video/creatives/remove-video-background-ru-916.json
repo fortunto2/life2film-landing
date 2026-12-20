@@ -1,0 +1,430 @@
+{
+  "title": "Remove Video Background: free, online, in your browser — tool demo 9:16",
+  "product": "remove-video-background-ru",
+  "format": "9:16",
+  "hook": "Вы на любом фоне NEW фон",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Нет хромакея?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "plain",
+        "label": "Нет хромакея"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Вы на любом фоне",
+      "value": "NEW",
+      "unit": "фон",
+      "beat0": 0.0,
+      "tag": "Удалить фон с видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/remove-video-background.mp4",
+        "labels": [
+          "До",
+          "После"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-video-background-ru-run-916.mp4",
+      "from": 1.311,
+      "to": 3.352,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-video-background-ru-run-916.mp4",
+      "from": 3.352,
+      "to": 10.206,
+      "step": 2,
+      "text": "Выберите фон",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/remove-video-background",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "NEW",
+            "sub": "фон"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Дома",
+          0.0,
+          0.54
+        ],
+        [
+          "нет",
+          0.54,
+          0.66
+        ],
+        [
+          "хромакея?",
+          0.66,
+          1.18
+        ],
+        [
+          "Вы",
+          2.34,
+          2.68
+        ],
+        [
+          "на",
+          2.68,
+          3.02
+        ],
+        [
+          "любом",
+          3.02,
+          3.4
+        ],
+        [
+          "фоне.",
+          3.4,
+          3.74
+        ],
+        [
+          "Бесплатно.",
+          3.92,
+          4.6
+        ],
+        [
+          "Прямо",
+          4.6,
+          5.08
+        ],
+        [
+          "в",
+          5.08,
+          5.1
+        ],
+        [
+          "браузере.",
+          5.1,
+          5.58
+        ],
+        [
+          "Бросьте",
+          6.22,
+          6.9
+        ],
+        [
+          "видео",
+          6.9,
+          7.18
+        ],
+        [
+          "сюда.",
+          7.18,
+          7.48
+        ],
+        [
+          "Оно",
+          7.72,
+          8.1
+        ],
+        [
+          "не",
+          8.1,
+          8.2
+        ],
+        [
+          "покинет",
+          8.2,
+          8.72
+        ],
+        [
+          "ваш",
+          8.72,
+          8.86
+        ],
+        [
+          "компьютер.",
+          8.86,
+          9.44
+        ],
+        [
+          "Размытие,",
+          10.22,
+          10.9
+        ],
+        [
+          "цвет,",
+          10.9,
+          11.24
+        ],
+        [
+          "зеленый",
+          11.58,
+          12.26
+        ],
+        [
+          "или",
+          12.26,
+          12.48
+        ],
+        [
+          "картинка.",
+          12.48,
+          13.06
+        ],
+        [
+          "Бесплатно",
+          13.84,
+          14.52
+        ],
+        [
+          "и",
+          14.52,
+          14.62
+        ],
+        [
+          "приватно.",
+          14.62,
+          15.24
+        ],
+        [
+          "Все",
+          15.3,
+          15.74
+        ],
+        [
+          "работает",
+          15.74,
+          16.16
+        ],
+        [
+          "на",
+          16.16,
+          16.38
+        ],
+        [
+          "вашем",
+          16.38,
+          16.68
+        ],
+        [
+          "компьютере.",
+          16.68,
+          17.2
+        ],
+        [
+          "Ничего",
+          17.24,
+          17.74
+        ],
+        [
+          "не",
+          17.74,
+          17.98
+        ],
+        [
+          "загружается.",
+          17.98,
+          18.5
+        ]
+      ],
+      "from": 6.2,
+      "to": 13.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-video-background-ru-voice.wav",
+      "text": "Дома нет хромакея? Вы на любом фоне. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Размытие, цвет, зелёный или картинка. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "remove-video-background-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-video-background-ru-916.mp4",
+  "poster": "out/remove-video-background-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "78b3fdb4e943d9fdb78c6fe38b782c57"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

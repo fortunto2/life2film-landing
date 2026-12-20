@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/key-finder/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "ما مقام هذه الأغنية؟",
+  "line": "تمزج أغنيتين، لكن ما مقامهما؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "تخمين بالأذن"
+  }
+ },
+ "hook": {
+  "text": "المقام ورمز Camelot",
+  "value": "8A",
+  "unit": "",
+  "line": "المقام ورمز Camelot. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/key-finder-ar.png",
+   "labels": [
+    "",
+    "وُجد المقام"
+   ]
+  },
+  "tag": "مقام الأغنية · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "يسمع المقام ويعطيك رمز Camelot.",
+   "text": "أفلت الأغنية",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Song Key Finder: free, online, in your browser",
+  "description": "Find a song's key and its Camelot code for harmonic mixing, with a second guess when it is close.",
+  "tags": [
+   "song key finder",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

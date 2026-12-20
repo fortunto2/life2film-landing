@@ -1,0 +1,435 @@
+{
+  "title": "Add Subtitles to Video: free, online, in your browser — tool demo 9:16",
+  "product": "burn-subtitles",
+  "format": "9:16",
+  "hook": "Captions burned in SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Subtitles vanish on upload?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "muted",
+        "label": "Subtitles gone"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Captions burned in",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Add Subtitles to Video · free, online",
+      "at": 0.35,
+      "dur": 3.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/burn-subtitles.mp4",
+        "labels": [
+          "Before",
+          "After"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-run-916.mp4",
+      "from": 1.308,
+      "to": 3.791,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-burn-subtitles-run-916.mp4",
+      "from": 3.791,
+      "to": 9.873,
+      "step": 2,
+      "text": "Burn them in",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/burn-subtitles",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.300000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 12.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Your",
+          0.0,
+          0.42
+        ],
+        [
+          "subtitles",
+          0.42,
+          0.8
+        ],
+        [
+          "disappear",
+          0.8,
+          1.22
+        ],
+        [
+          "once",
+          1.22,
+          1.6
+        ],
+        [
+          "you",
+          1.6,
+          1.74
+        ],
+        [
+          "upload?",
+          1.74,
+          2.0
+        ],
+        [
+          "Captions",
+          2.72,
+          3.28
+        ],
+        [
+          "burned",
+          3.28,
+          3.48
+        ],
+        [
+          "in.",
+          3.48,
+          3.74
+        ],
+        [
+          "Free,",
+          3.9,
+          4.36
+        ],
+        [
+          "right",
+          4.54,
+          4.96
+        ],
+        [
+          "in",
+          4.96,
+          5.1
+        ],
+        [
+          "your",
+          5.1,
+          5.18
+        ],
+        [
+          "browser.",
+          5.18,
+          5.52
+        ],
+        [
+          "Drop",
+          6.1,
+          6.66
+        ],
+        [
+          "a",
+          6.66,
+          6.76
+        ],
+        [
+          "video",
+          6.76,
+          7.02
+        ],
+        [
+          "in.",
+          7.02,
+          7.3
+        ],
+        [
+          "It",
+          7.44,
+          7.72
+        ],
+        [
+          "never",
+          7.72,
+          8.08
+        ],
+        [
+          "leaves",
+          8.08,
+          8.38
+        ],
+        [
+          "your",
+          8.38,
+          8.56
+        ],
+        [
+          "computer.",
+          8.56,
+          8.84
+        ],
+        [
+          "Drop",
+          9.54,
+          10.1
+        ],
+        [
+          "the",
+          10.1,
+          10.24
+        ],
+        [
+          "video",
+          10.24,
+          10.48
+        ],
+        [
+          "and",
+          10.48,
+          10.82
+        ],
+        [
+          "the",
+          10.82,
+          11.0
+        ],
+        [
+          "subtitle",
+          11.0,
+          11.54
+        ],
+        [
+          "file.",
+          11.54,
+          11.66
+        ],
+        [
+          "Free",
+          12.3,
+          12.86
+        ],
+        [
+          "and",
+          12.86,
+          13.16
+        ],
+        [
+          "private.",
+          13.16,
+          13.58
+        ],
+        [
+          "It",
+          13.78,
+          14.08
+        ],
+        [
+          "runs",
+          14.08,
+          14.28
+        ],
+        [
+          "on",
+          14.28,
+          14.44
+        ],
+        [
+          "your",
+          14.44,
+          14.54
+        ],
+        [
+          "computer",
+          14.54,
+          14.94
+        ],
+        [
+          "and",
+          14.94,
+          15.28
+        ],
+        [
+          "nothing",
+          15.28,
+          15.62
+        ],
+        [
+          "is",
+          15.62,
+          15.82
+        ],
+        [
+          "uploaded.",
+          15.82,
+          16.08
+        ]
+      ],
+      "from": 6.200000000000001,
+      "to": 12.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/burn-subtitles-voice.wav",
+      "text": "Your subtitles disappear once you upload? Captions burned in. Free, right in your browser. Drop a video in. It never leaves your computer. Drop the video and the subtitle file. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "burn-subtitles-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/burn-subtitles-916.mp4",
+  "poster": "out/burn-subtitles-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "98c0841ee6f8b4fd484c238b1eac6cd9"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.92013,
+      "changed": 0.03754227941176471,
+      "why": "pictures differ (ssim 0.920, 3.8% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.92013,
+        "changed": 0.03754227941176471,
+        "labels": [
+          "Before",
+          "After"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/blur-background-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Vídeo horizontal, feed vertical?",
+  "line": "Um vídeo horizontal num feed vertical?",
+  "icon": "clock",
+  "scene": {
+   "kind": "letterbox",
+   "label": "Minúsculo no feed"
+  }
+ },
+ "hook": {
+  "text": "Vertical, sem cortar nada",
+  "value": "9:16",
+  "unit": "",
+  "line": "Vertical, sem cortar nada. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/clip1-sound.mp4",
+   "after": "assets/fixtures/out/blur-background-video.mp4",
+   "labels": [
+    "Largo",
+    "Vertical, fundo desfocado"
+   ],
+   "row": true
+  },
+  "tag": "Vídeo vertical com fundo desfocado · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "A cópia desfocada preenche o quadro, nada é cortado.",
+   "text": "Preencha com blur",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Blurred Background Video: free, online, in your browser",
+  "description": "Make a horizontal video vertical (or square) without cutting it: blurred background fills the rest.",
+  "tags": [
+   "blurred background video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

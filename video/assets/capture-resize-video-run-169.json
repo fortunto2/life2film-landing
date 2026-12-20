@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-resize-video-run-169.mp4",
+  "rights": "own",
+  "product": "resize-video",
+  "format": "16:9",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tools/resize-video/",
+      "scenario": "run",
+      "viewport": [
+        960,
+        540,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.921,
+      "run": 3.768,
+      "saved": 6.705,
+      "end": 8.307
+    },
+    "downloads": {
+      "assets/fixtures/out/resize-video.bin": 6.705
+    }
+  },
+  "kind": "asset",
+  "id": "capture-resize-video-run-169"
+}

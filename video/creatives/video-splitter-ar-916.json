@@ -1,0 +1,406 @@
+{
+  "title": "Video Splitter: free, online, in your browser — tool demo 9:16",
+  "product": "video-splitter-ar",
+  "format": "9:16",
+  "hook": "يتقسّم عند تغيّر اللقطات 3 لقطات مكتشفة",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "فيديو طويل، وشورتس كثيرة؟",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "0:23",
+        "label": "فيديو طويل واحد"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "يتقسّم عند تغيّر اللقطات",
+      "value": "3",
+      "unit": "لقطات مكتشفة",
+      "beat0": 0.0,
+      "tag": "تقسيم الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.1,
+      "mark": true,
+      "sub": "لقطات مكتشفة",
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-ar-run-916.mp4",
+      "from": 1.31,
+      "to": 3.392,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-ar-run-916.mp4",
+      "from": 3.392,
+      "to": 10.307,
+      "step": 2,
+      "text": "أفلت الفيديو",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-splitter",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "glyph": {
+            "text": "3"
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 8.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديو",
+          0.0,
+          0.48
+        ],
+        [
+          "طويل",
+          0.48,
+          0.94
+        ],
+        [
+          "لكنك",
+          0.94,
+          1.58
+        ],
+        [
+          "تحتاج",
+          1.58,
+          1.92
+        ],
+        [
+          "شورتس؟",
+          1.92,
+          2.5
+        ],
+        [
+          "يتقسم",
+          3.14,
+          3.6
+        ],
+        [
+          "عند",
+          3.6,
+          3.78
+        ],
+        [
+          "تغير",
+          3.78,
+          4.24
+        ],
+        [
+          "اللقطات",
+          4.24,
+          4.86
+        ],
+        [
+          "مجاناً",
+          4.86,
+          5.72
+        ],
+        [
+          "مباشرة",
+          5.72,
+          6.42
+        ],
+        [
+          "في",
+          6.42,
+          6.66
+        ],
+        [
+          "متصفحك.",
+          6.66,
+          7.48
+        ],
+        [
+          "أفلت",
+          8.06,
+          8.52
+        ],
+        [
+          "فيديو",
+          8.52,
+          8.84
+        ],
+        [
+          "هنا.",
+          8.84,
+          9.0
+        ],
+        [
+          "لا",
+          9.16,
+          9.52
+        ],
+        [
+          "يغادر",
+          9.52,
+          10.1
+        ],
+        [
+          "جهازك",
+          10.1,
+          10.54
+        ],
+        [
+          "أبداً.",
+          10.54,
+          10.98
+        ],
+        [
+          "يتقسم",
+          11.38,
+          12.3
+        ],
+        [
+          "حيث",
+          12.3,
+          12.52
+        ],
+        [
+          "تتغير",
+          12.52,
+          13.04
+        ],
+        [
+          "اللقطات.",
+          13.04,
+          13.66
+        ],
+        [
+          "مجاني",
+          14.16,
+          15.08
+        ],
+        [
+          "وخاص.",
+          15.08,
+          15.58
+        ],
+        [
+          "يعمل",
+          15.66,
+          16.14
+        ],
+        [
+          "على",
+          16.14,
+          16.22
+        ],
+        [
+          "جهازك.",
+          16.22,
+          16.88
+        ],
+        [
+          "ولا",
+          16.92,
+          17.38
+        ],
+        [
+          "شيء",
+          17.38,
+          17.66
+        ],
+        [
+          "يرفع.",
+          17.66,
+          17.94
+        ]
+      ],
+      "from": 8.0,
+      "to": 14.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-splitter-ar-voice.wav",
+      "text": "فيديو طويل، لكنك تحتاج Shorts؟ يتقسّم عند تغيّر اللقطات. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. يتقسّم حيث تتغير اللقطات. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-splitter-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-splitter-ar-916.mp4",
+  "poster": "out/video-splitter-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7b09cfb1608730897324baa6ce5ccfe7"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

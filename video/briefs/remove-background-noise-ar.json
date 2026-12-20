@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/remove-background-noise/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "طنين مروحة في كل لقطة؟",
+  "line": "مروحة تطنّ تحت كل لقطة؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "noise",
+   "label": "طنين"
+  }
+ },
+ "hook": {
+  "text": "الكلام، بلا الطنين",
+  "value": "−20",
+  "unit": "dB",
+  "line": "الكلام، بلا الطنين. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "labels": [
+    "مع طنين",
+    "نظيف"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk-hum.mp4",
+   "after": "assets/fixtures/out/remove-background-noise.m4a",
+   "each": 2.8,
+   "from": 2.0
+  },
+  "tag": "إزالة ضوضاء الخلفية · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت فيديو هنا. لا يغادر جهازك أبدًا.",
+   "text": "أفلت فيديو",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "الطنين والريح وضوضاء الغرفة، تختفي.",
+   "text": "نظّفه",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Remove Background Noise: free, online, in your browser",
+  "description": "Clean fan hum, wind and room noise out of speech, in a video or a recording.",
+  "tags": [
+   "remove background noise",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

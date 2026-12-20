@@ -1,0 +1,465 @@
+{
+  "title": "TikTok-style Captions: free, online, in your browser — tool demo 9:16",
+  "product": "tiktok-captions-ru",
+  "format": "9:16",
+  "hook": "Крупные слова, как вы говорите Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Субтитры как у блогеров?",
+      "dur": 3.6,
+      "scene": {
+        "kind": "muted",
+        "label": "Без звука"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Крупные слова, как вы говорите",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Субтитры как в TikTok · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 5.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/tiktok-captions.mp4",
+        "labels": [
+          "До",
+          "После"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-ru-run-916.mp4",
+      "from": 1.308,
+      "to": 3.361,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-tiktok-captions-ru-run-916.mp4",
+      "from": 3.361,
+      "to": 41.995,
+      "step": 2,
+      "text": "Он слушает",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/tiktok-captions",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Хотите",
+          0.0,
+          0.46
+        ],
+        [
+          "крупные",
+          0.46,
+          1.06
+        ],
+        [
+          "яркие",
+          1.06,
+          1.52
+        ],
+        [
+          "субтитры,",
+          1.52,
+          2.14
+        ],
+        [
+          "как",
+          2.14,
+          2.38
+        ],
+        [
+          "у",
+          2.38,
+          2.46
+        ],
+        [
+          "блогеров?",
+          2.46,
+          2.92
+        ],
+        [
+          "Крупные",
+          3.5,
+          4.2
+        ],
+        [
+          "слова",
+          4.2,
+          4.46
+        ],
+        [
+          "прямо",
+          4.46,
+          5.06
+        ],
+        [
+          "пока",
+          5.06,
+          5.36
+        ],
+        [
+          "вы",
+          5.36,
+          5.58
+        ],
+        [
+          "говорите.",
+          5.58,
+          6.1
+        ],
+        [
+          "Бесплатно,",
+          6.4,
+          7.1
+        ],
+        [
+          "прямо",
+          7.1,
+          7.44
+        ],
+        [
+          "в",
+          7.44,
+          7.64
+        ],
+        [
+          "браузере.",
+          7.64,
+          8.04
+        ],
+        [
+          "Бросьте",
+          8.74,
+          9.44
+        ],
+        [
+          "видео",
+          9.44,
+          9.68
+        ],
+        [
+          "сюда,",
+          9.68,
+          9.98
+        ],
+        [
+          "оно",
+          10.2,
+          10.56
+        ],
+        [
+          "не",
+          10.56,
+          10.72
+        ],
+        [
+          "покинет",
+          10.72,
+          11.2
+        ],
+        [
+          "ваш",
+          11.2,
+          11.36
+        ],
+        [
+          "компьютер.",
+          11.36,
+          11.94
+        ],
+        [
+          "По",
+          12.37,
+          12.72
+        ],
+        [
+          "несколько",
+          12.72,
+          12.92
+        ],
+        [
+          "слов",
+          12.92,
+          13.36
+        ],
+        [
+          "ровно",
+          13.36,
+          14.1
+        ],
+        [
+          "по",
+          14.1,
+          14.22
+        ],
+        [
+          "центру.",
+          14.22,
+          14.68
+        ],
+        [
+          "Бесплатно",
+          15.42,
+          16.12
+        ],
+        [
+          "и",
+          16.12,
+          16.22
+        ],
+        [
+          "приватно.",
+          16.22,
+          16.84
+        ],
+        [
+          "Все",
+          16.9,
+          17.34
+        ],
+        [
+          "работает",
+          17.34,
+          17.76
+        ],
+        [
+          "на",
+          17.76,
+          17.98
+        ],
+        [
+          "вашем",
+          17.98,
+          18.28
+        ],
+        [
+          "компьютере,",
+          18.28,
+          18.82
+        ],
+        [
+          "ничего",
+          18.86,
+          19.3
+        ],
+        [
+          "не",
+          19.3,
+          19.58
+        ],
+        [
+          "загружается.",
+          19.58,
+          20.1
+        ]
+      ],
+      "from": 8.700000000000001,
+      "to": 15.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/tiktok-captions-ru-voice.wav",
+      "text": "Хотите крупные яркие субтитры, как у блогеров? Крупные слова, прямо пока вы говорите. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. По несколько слов, ровно по центру. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "tiktok-captions-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/tiktok-captions-ru-916.mp4",
+  "poster": "out/tiktok-captions-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "86d53ef7dedf19a24586fe6f71d028bf"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

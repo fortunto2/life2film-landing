@@ -1,0 +1,442 @@
+{
+  "title": "Convert Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-converter-ar",
+  "format": "9:16",
+  "hook": "أي فيديو، بأي صيغة MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "ملف MOV لا يعمل؟",
+      "dur": 3.0,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mov",
+        "size": "1.6 MB",
+        "label": "لا يعمل"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أي فيديو، بأي صيغة",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "محوّل الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.1,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip.mov",
+        "after": "assets/fixtures/out/video-converter.mp4",
+        "labels": [
+          "MOV · 1.6 MB · لا يعمل",
+          "MP4 · 1.2 MB · يعمل في كل مكان"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-ar-run-916.mp4",
+      "from": 1.305,
+      "to": 3.359,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-converter-ar-run-916.mp4",
+      "from": 3.359,
+      "to": 6.063,
+      "step": 2,
+      "text": "اختر الصيغة",
+      "dur": 4.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-converter",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "ملف",
+          0.0,
+          0.48
+        ],
+        [
+          "MOV",
+          0.48,
+          1.02
+        ],
+        [
+          "لا",
+          1.02,
+          1.24
+        ],
+        [
+          "يعمل",
+          1.24,
+          1.68
+        ],
+        [
+          "في",
+          1.68,
+          1.78
+        ],
+        [
+          "أي",
+          1.78,
+          1.94
+        ],
+        [
+          "مكان؟",
+          1.94,
+          2.46
+        ],
+        [
+          "أي",
+          2.75,
+          3.22
+        ],
+        [
+          "فيديو",
+          3.22,
+          3.86
+        ],
+        [
+          "بأي",
+          3.86,
+          4.34
+        ],
+        [
+          "صيغة",
+          4.34,
+          4.88
+        ],
+        [
+          "مجاناً",
+          4.88,
+          5.74
+        ],
+        [
+          "مباشرة",
+          5.74,
+          6.5
+        ],
+        [
+          "في",
+          6.5,
+          6.72
+        ],
+        [
+          "متصفحك.",
+          6.72,
+          7.5
+        ],
+        [
+          "أفلت",
+          8.05,
+          8.52
+        ],
+        [
+          "فيديو",
+          8.52,
+          8.84
+        ],
+        [
+          "هنا.",
+          8.84,
+          8.98
+        ],
+        [
+          "لا",
+          9.16,
+          9.52
+        ],
+        [
+          "يغادر",
+          9.52,
+          10.1
+        ],
+        [
+          "جهازك",
+          10.1,
+          10.54
+        ],
+        [
+          "أبداً.",
+          10.54,
+          11.08
+        ],
+        [
+          "MP4",
+          11.64,
+          12.58
+        ],
+        [
+          "أو",
+          12.58,
+          13.12
+        ],
+        [
+          "WebM",
+          13.12,
+          13.72
+        ],
+        [
+          "أو",
+          13.72,
+          14.0
+        ],
+        [
+          "MOV",
+          14.0,
+          14.68
+        ],
+        [
+          "كما",
+          14.68,
+          15.16
+        ],
+        [
+          "تشاء.",
+          15.16,
+          15.54
+        ],
+        [
+          "مجاني",
+          15.84,
+          16.78
+        ],
+        [
+          "وخاص.",
+          16.78,
+          17.28
+        ],
+        [
+          "يعمل",
+          17.36,
+          17.84
+        ],
+        [
+          "على",
+          17.84,
+          17.92
+        ],
+        [
+          "جهازك.",
+          17.92,
+          18.52
+        ],
+        [
+          "ولا",
+          18.62,
+          19.08
+        ],
+        [
+          "شيء",
+          19.08,
+          19.36
+        ],
+        [
+          "يرفع.",
+          19.36,
+          19.66
+        ]
+      ],
+      "from": 8.0,
+      "to": 16.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-converter-ar-voice.wav",
+      "text": "ملف MOV لا يعمل في أي مكان؟ أي فيديو، بأي صيغة. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. MP4 أو WebM أو MOV، كما تشاء. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-converter-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-converter-ar-916.mp4",
+  "poster": "out/video-converter-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "6fc2bb2d35b02e01e634c2b8dec490a4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "title": "Video Splitter: free, online, in your browser — tool demo 9:16",
+  "product": "video-splitter",
+  "format": "9:16",
+  "hook": "Split on the shot changes 3 shots found",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Long video, many Shorts?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "long",
+        "size": "0:23",
+        "label": "One long video"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Split on the shot changes",
+      "value": "3",
+      "unit": "shots found",
+      "beat0": 0.0,
+      "tag": "Video Splitter · free, online",
+      "at": 0.35,
+      "dur": 3.7,
+      "mark": true,
+      "sub": "shots found",
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-run-916.mp4",
+      "from": 1.306,
+      "to": 3.362,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-splitter-run-916.mp4",
+      "from": 3.362,
+      "to": 9.068,
+      "step": 2,
+      "text": "Drop the video",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/video-splitter",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "glyph": {
+            "text": "3"
+          },
+          "pulse": false,
+          "wave": false,
+          "morph": 0.6
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.1,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "One",
+          0.0,
+          0.42
+        ],
+        [
+          "long",
+          0.42,
+          0.66
+        ],
+        [
+          "video,",
+          0.66,
+          1.02
+        ],
+        [
+          "but",
+          1.22,
+          1.52
+        ],
+        [
+          "you",
+          1.52,
+          1.78
+        ],
+        [
+          "need",
+          1.78,
+          1.98
+        ],
+        [
+          "shorts?",
+          1.98,
+          2.28
+        ],
+        [
+          "Split",
+          3.02,
+          3.58
+        ],
+        [
+          "on,",
+          3.58,
+          3.78
+        ],
+        [
+          "the",
+          3.86,
+          3.96
+        ],
+        [
+          "shot",
+          3.96,
+          4.16
+        ],
+        [
+          "changes.",
+          4.16,
+          4.44
+        ],
+        [
+          "Free,",
+          4.72,
+          5.14
+        ],
+        [
+          "right",
+          5.3,
+          5.64
+        ],
+        [
+          "in",
+          5.64,
+          5.74
+        ],
+        [
+          "your",
+          5.74,
+          5.86
+        ],
+        [
+          "browser.",
+          5.86,
+          6.16
+        ],
+        [
+          "Drop",
+          6.7,
+          7.26
+        ],
+        [
+          "a",
+          7.26,
+          7.36
+        ],
+        [
+          "video",
+          7.36,
+          7.64
+        ],
+        [
+          "in,",
+          7.64,
+          7.9
+        ],
+        [
+          "it",
+          8.04,
+          8.32
+        ],
+        [
+          "never",
+          8.32,
+          8.68
+        ],
+        [
+          "leaves",
+          8.68,
+          8.98
+        ],
+        [
+          "your",
+          8.98,
+          9.16
+        ],
+        [
+          "computer.",
+          9.16,
+          9.46
+        ],
+        [
+          "It",
+          10.22,
+          10.5
+        ],
+        [
+          "splits",
+          10.5,
+          10.7
+        ],
+        [
+          "where",
+          10.7,
+          11.18
+        ],
+        [
+          "the",
+          11.18,
+          11.32
+        ],
+        [
+          "shots",
+          11.32,
+          11.6
+        ],
+        [
+          "change.",
+          11.6,
+          11.92
+        ],
+        [
+          "Free",
+          12.9,
+          13.46
+        ],
+        [
+          "and",
+          13.46,
+          13.76
+        ],
+        [
+          "private.",
+          13.76,
+          14.14
+        ],
+        [
+          "It",
+          14.38,
+          14.7
+        ],
+        [
+          "runs",
+          14.7,
+          14.88
+        ],
+        [
+          "on",
+          14.88,
+          15.04
+        ],
+        [
+          "your",
+          15.04,
+          15.14
+        ],
+        [
+          "computer",
+          15.14,
+          15.54
+        ],
+        [
+          "and",
+          15.54,
+          15.88
+        ],
+        [
+          "nothing",
+          15.88,
+          16.22
+        ],
+        [
+          "is",
+          16.22,
+          16.42
+        ],
+        [
+          "uploaded.",
+          16.42,
+          16.68
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 13.1
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-splitter-voice.wav",
+      "text": "One long video, but you need Shorts? Split on the shot changes. Free, right in your browser. Drop a video in. It never leaves your computer. It splits where the shots change. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-splitter-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-splitter-916.mp4",
+  "poster": "out/video-splitter-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b9e61bb7ff6a3929ff8f95d7133d1e0a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "no example on this film",
+      "measured": {
+        "kind": "none"
+      }
+    }
+  }
+}

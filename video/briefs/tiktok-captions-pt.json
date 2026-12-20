@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/pt/tools/tiktok-captions/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Legendas de criador grande?",
+  "line": "Quer as legendas grandes e fortes que os criadores usam?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Sem som"
+  }
+ },
+ "hook": {
+  "text": "Palavras fortes, ao falar",
+  "value": "Aa",
+  "unit": "",
+  "line": "Palavras fortes, ao falar. Grátis, direto no navegador.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/tiktok-captions.mp4",
+   "labels": [
+    "Antes",
+    "Depois"
+   ]
+  },
+  "tag": "Legendas estilo TikTok · grátis, online"
+ },
+ "steps": [
+  {
+   "line": "Solte o vídeo aqui. Ele nunca sai do seu computador.",
+   "text": "Solte um vídeo",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Poucas palavras por vez, bem no meio.",
+   "text": "Ele escuta",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Grátis e privado. Roda no seu computador e nada é enviado.",
+  "text": "Grátis · privado · sem envio"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "TikTok-style Captions: free, online, in your browser",
+  "description": "Big bold captions, a few words at a time in the middle of the frame, made from the speech.",
+  "tags": [
+   "tiktok-style captions",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "pt",
+ "trust": [
+  {
+   "text": "Grátis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Roda no seu computador",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Nada é enviado",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona com seu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+  "title": "Reverse Video: free, online, in your browser — tool demo 9:16",
+  "product": "reverse-video-es",
+  "format": "9:16",
+  "hook": "Al revés, con un clic REV",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Lo quieres al revés?",
+      "dur": 2.5,
+      "scene": {
+        "kind": "plain",
+        "label": "¿Reproducirlo al revés?"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Al revés, con un clic",
+      "value": "REV",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Invertir video · gratis, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip4.mp4",
+        "after": "assets/fixtures/out/reverse-video.mp4",
+        "labels": [
+          "Clip",
+          "Invertido"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-es-run-916.mp4",
+      "from": 1.306,
+      "to": 3.764,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-reverse-video-es-run-916.mp4",
+      "from": 3.764,
+      "to": 9.094,
+      "step": 2,
+      "text": "Inviértelo",
+      "dur": 3.5
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/reverse-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "REV",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Quieres",
+          0.0,
+          0.44
+        ],
+        [
+          "que",
+          0.44,
+          0.48
+        ],
+        [
+          "un",
+          0.48,
+          0.6
+        ],
+        [
+          "clip",
+          0.6,
+          0.86
+        ],
+        [
+          "se",
+          0.86,
+          1.04
+        ],
+        [
+          "vea",
+          1.04,
+          1.28
+        ],
+        [
+          "al",
+          1.28,
+          1.32
+        ],
+        [
+          "revés?",
+          1.32,
+          1.82
+        ],
+        [
+          "Al",
+          2.28,
+          2.76
+        ],
+        [
+          "revés,",
+          2.76,
+          3.24
+        ],
+        [
+          "con",
+          3.26,
+          3.5
+        ],
+        [
+          "un",
+          3.5,
+          3.66
+        ],
+        [
+          "clic,",
+          3.66,
+          3.86
+        ],
+        [
+          "gratis,",
+          4.1,
+          4.92
+        ],
+        [
+          "en",
+          4.92,
+          5.14
+        ],
+        [
+          "tu",
+          5.14,
+          5.24
+        ],
+        [
+          "navegador.",
+          5.24,
+          5.76
+        ],
+        [
+          "Suelta",
+          6.46,
+          6.94
+        ],
+        [
+          "un",
+          6.94,
+          7.06
+        ],
+        [
+          "video.",
+          7.06,
+          7.28
+        ],
+        [
+          "Nunca",
+          7.78,
+          8.26
+        ],
+        [
+          "sale",
+          8.26,
+          8.46
+        ],
+        [
+          "de",
+          8.46,
+          8.62
+        ],
+        [
+          "tu",
+          8.62,
+          8.7
+        ],
+        [
+          "equipo.",
+          8.7,
+          8.96
+        ],
+        [
+          "Con",
+          9.54,
+          10.02
+        ],
+        [
+          "el",
+          10.02,
+          10.14
+        ],
+        [
+          "sonido",
+          10.14,
+          10.46
+        ],
+        [
+          "invertido",
+          10.46,
+          10.94
+        ],
+        [
+          "también,",
+          10.94,
+          11.18
+        ],
+        [
+          "o",
+          11.42,
+          11.74
+        ],
+        [
+          "sin",
+          11.74,
+          12.06
+        ],
+        [
+          "invertir.",
+          12.06,
+          12.62
+        ],
+        [
+          "Gratis",
+          13.58,
+          14.06
+        ],
+        [
+          "y",
+          14.06,
+          14.14
+        ],
+        [
+          "privado.",
+          14.14,
+          14.68
+        ],
+        [
+          "Se",
+          14.7,
+          15.1
+        ],
+        [
+          "ejecuta",
+          15.1,
+          15.64
+        ],
+        [
+          "en",
+          15.64,
+          15.66
+        ],
+        [
+          "tu",
+          15.66,
+          15.76
+        ],
+        [
+          "equipo",
+          15.76,
+          16.08
+        ],
+        [
+          "y",
+          16.08,
+          16.36
+        ],
+        [
+          "no",
+          16.36,
+          16.58
+        ],
+        [
+          "se",
+          16.58,
+          16.74
+        ],
+        [
+          "sube",
+          16.74,
+          17.04
+        ],
+        [
+          "nada.",
+          17.04,
+          17.16
+        ]
+      ],
+      "from": 6.4,
+      "to": 13.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/reverse-video-es-voice.wav",
+      "text": "¿Quieres que un clip se vea al revés? Al revés, con un clic. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Con el sonido invertido también, o sin invertir. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "reverse-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/reverse-video-es-916.mp4",
+  "poster": "out/reverse-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b521245da6eff9c673949ac01aa663be"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

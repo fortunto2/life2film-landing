@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-crop-video-ru-run-916.mp4",
+  "rights": "own",
+  "product": "crop-video-ru",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/ru/tools/crop-video/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.318,
+      "run": 3.408,
+      "saved": 9.004,
+      "end": 10.605
+    },
+    "downloads": {
+      "assets/fixtures/out/crop-video-ru.bin": 8.402
+    }
+  },
+  "kind": "asset",
+  "id": "capture-crop-video-ru-run-916"
+}

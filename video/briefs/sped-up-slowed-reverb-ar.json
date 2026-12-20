@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/sped-up-slowed-reverb/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "تريد نسخة سريعة؟",
+  "line": "تريد النسخة السريعة من أغنيتك؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "ساعات في محرر"
+  }
+ },
+ "hook": {
+  "text": "سريعة، أو بطيئة مع صدى",
+  "value": "1.25×",
+  "unit": "",
+  "line": "سريعة، أو بطيئة مع صدى. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "labels": [
+    "الأصل",
+    "مسرّعة · 1.25×"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/sped-up-slowed-reverb.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "تسريع وإبطاء الأغنية · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت أغنية هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت أغنية",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "مسرّعة، أو بطيئة مع صدى.",
+   "text": "اختر السرعة",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser",
+  "description": "Make the sped up or slowed + reverb version of a song, or any speed in between.",
+  "tags": [
+   "sped up & slowed + reverb",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

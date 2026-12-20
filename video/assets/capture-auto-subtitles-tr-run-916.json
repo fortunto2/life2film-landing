@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-auto-subtitles-tr-run-916.mp4",
+  "rights": "own",
+  "product": "auto-subtitles-tr",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/tr/tools/auto-subtitles/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.312,
+      "run": 3.374,
+      "saved": 94.401,
+      "end": 96.435
+    },
+    "downloads": {
+      "assets/fixtures/out/auto-subtitles-tr.bin": 94.832
+    }
+  },
+  "kind": "asset",
+  "id": "capture-auto-subtitles-tr-run-916"
+}

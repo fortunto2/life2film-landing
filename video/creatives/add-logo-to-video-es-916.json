@@ -1,0 +1,490 @@
+{
+  "title": "Add Logo to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-logo-to-video-es",
+  "format": "9:16",
+  "hook": "Tu logo, en una esquina PNG",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Tu logo, a mano?",
+      "dur": 2.8,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Tu logo, a mano, otra vez"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Tu logo, en una esquina",
+      "value": "PNG",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Añadir logo al video · gratis, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-logo-to-video.mp4",
+        "labels": [
+          "Antes",
+          "Después"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-es-run-916.mp4",
+      "from": 1.311,
+      "to": 4.729,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-logo-to-video-es-run-916.mp4",
+      "from": 4.729,
+      "to": 10.354,
+      "step": 2,
+      "text": "Coloca tu logo",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/add-logo-to-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "PNG",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Pones",
+          0.0,
+          0.36
+        ],
+        [
+          "tu",
+          0.36,
+          0.54
+        ],
+        [
+          "logo",
+          0.54,
+          0.88
+        ],
+        [
+          "a",
+          0.88,
+          1.06
+        ],
+        [
+          "mano",
+          1.06,
+          1.32
+        ],
+        [
+          "en",
+          1.32,
+          1.5
+        ],
+        [
+          "cada",
+          1.5,
+          1.7
+        ],
+        [
+          "video?",
+          1.7,
+          2.0
+        ],
+        [
+          "Tu",
+          2.5,
+          3.02
+        ],
+        [
+          "logo",
+          3.02,
+          3.32
+        ],
+        [
+          "en",
+          3.32,
+          3.76
+        ],
+        [
+          "una",
+          3.76,
+          3.88
+        ],
+        [
+          "esquina.",
+          3.88,
+          4.32
+        ],
+        [
+          "Gratis",
+          4.7,
+          5.22
+        ],
+        [
+          "en",
+          5.22,
+          5.4
+        ],
+        [
+          "tu",
+          5.4,
+          5.54
+        ],
+        [
+          "navegador.",
+          5.54,
+          6.04
+        ],
+        [
+          "Suelta",
+          6.72,
+          7.24
+        ],
+        [
+          "un",
+          7.24,
+          7.36
+        ],
+        [
+          "video.",
+          7.36,
+          7.58
+        ],
+        [
+          "Nunca",
+          8.04,
+          8.56
+        ],
+        [
+          "sale",
+          8.56,
+          8.76
+        ],
+        [
+          "de",
+          8.76,
+          8.92
+        ],
+        [
+          "tu",
+          8.92,
+          9.0
+        ],
+        [
+          "equipo.",
+          9.0,
+          9.26
+        ],
+        [
+          "Suelta",
+          10.18,
+          10.7
+        ],
+        [
+          "el",
+          10.7,
+          10.74
+        ],
+        [
+          "logo.",
+          10.74,
+          11.02
+        ],
+        [
+          "Elige",
+          11.22,
+          11.74
+        ],
+        [
+          "la",
+          11.74,
+          11.84
+        ],
+        [
+          "esquina",
+          11.84,
+          12.34
+        ],
+        [
+          "y",
+          12.34,
+          12.48
+        ],
+        [
+          "el",
+          12.48,
+          12.6
+        ],
+        [
+          "tamaño.",
+          12.6,
+          13.06
+        ],
+        [
+          "Gratis",
+          14.04,
+          14.56
+        ],
+        [
+          "y",
+          14.56,
+          14.64
+        ],
+        [
+          "privado.",
+          14.64,
+          15.18
+        ],
+        [
+          "Se",
+          15.2,
+          15.6
+        ],
+        [
+          "ejecuta",
+          15.6,
+          16.14
+        ],
+        [
+          "en",
+          16.14,
+          16.18
+        ],
+        [
+          "tu",
+          16.18,
+          16.26
+        ],
+        [
+          "equipo",
+          16.26,
+          16.56
+        ],
+        [
+          "y",
+          16.56,
+          16.86
+        ],
+        [
+          "no",
+          16.86,
+          17.08
+        ],
+        [
+          "se",
+          17.08,
+          17.24
+        ],
+        [
+          "sube",
+          17.24,
+          17.54
+        ],
+        [
+          "nada.",
+          17.54,
+          17.66
+        ]
+      ],
+      "from": 6.7,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-logo-to-video-es-voice.wav",
+      "text": "¿Pones tu logo a mano en cada video? Tu logo, en una esquina. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Suelta el logo, elige la esquina y el tamaño. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.4499999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-logo-to-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-logo-to-video-es-916.mp4",
+  "poster": "out/add-logo-to-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b6db56500852e2deb186a36d3842095c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

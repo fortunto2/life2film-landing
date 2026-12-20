@@ -1,0 +1,469 @@
+{
+  "title": "Auto Subtitles: free, online, in your browser — tool demo 9:16",
+  "product": "auto-subtitles-es",
+  "format": "9:16",
+  "hook": "Subtítulos desde la voz SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Subtítulos a mano?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Escribiendo cada palabra"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Subtítulos desde la voz",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Subtítulos automáticos · gratis, online",
+      "at": 0.35,
+      "dur": 4.1,
+      "mark": true,
+      "show": {
+        "kind": "captions",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "text": [
+          "Hi, this is a quick video about our trip to Chicago.",
+          "We walked all day and the city was beautiful.",
+          "Tomorrow we take the train to San Francisco."
+        ],
+        "labels": [
+          "",
+          "Subtítulos"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-es-run-916.mp4",
+      "from": 1.316,
+      "to": 3.38,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-es-run-916.mp4",
+      "from": 3.38,
+      "to": 96.454,
+      "step": 2,
+      "text": "Escucha",
+      "dur": 3.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/auto-subtitles",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Sigues",
+          0.0,
+          0.52
+        ],
+        [
+          "escribiendo",
+          0.52,
+          0.96
+        ],
+        [
+          "los",
+          0.96,
+          1.14
+        ],
+        [
+          "subtítulos",
+          1.14,
+          1.68
+        ],
+        [
+          "a",
+          1.68,
+          1.8
+        ],
+        [
+          "mano?",
+          1.8,
+          1.98
+        ],
+        [
+          "Subtítulos",
+          3.02,
+          3.52
+        ],
+        [
+          "desde",
+          3.52,
+          3.74
+        ],
+        [
+          "la",
+          3.74,
+          3.94
+        ],
+        [
+          "voz.",
+          3.94,
+          4.12
+        ],
+        [
+          "Gratis,",
+          4.74,
+          5.24
+        ],
+        [
+          "en",
+          5.24,
+          5.42
+        ],
+        [
+          "tu",
+          5.42,
+          5.54
+        ],
+        [
+          "navegador.",
+          5.54,
+          6.06
+        ],
+        [
+          "Suelta",
+          6.74,
+          7.24
+        ],
+        [
+          "un",
+          7.24,
+          7.36
+        ],
+        [
+          "video.",
+          7.36,
+          7.58
+        ],
+        [
+          "Nunca",
+          8.06,
+          8.56
+        ],
+        [
+          "sale",
+          8.56,
+          8.76
+        ],
+        [
+          "de",
+          8.76,
+          8.92
+        ],
+        [
+          "tu",
+          8.92,
+          9.0
+        ],
+        [
+          "equipo.",
+          9.0,
+          9.26
+        ],
+        [
+          "Whisper",
+          10.2,
+          10.7
+        ],
+        [
+          "escribe",
+          10.7,
+          11.2
+        ],
+        [
+          "cada",
+          11.2,
+          11.34
+        ],
+        [
+          "palabra",
+          11.34,
+          11.86
+        ],
+        [
+          "en",
+          11.86,
+          12.3
+        ],
+        [
+          "tu",
+          12.3,
+          12.42
+        ],
+        [
+          "navegador.",
+          12.42,
+          12.9
+        ],
+        [
+          "Gratis",
+          13.96,
+          14.46
+        ],
+        [
+          "y",
+          14.46,
+          14.54
+        ],
+        [
+          "privado.",
+          14.54,
+          15.08
+        ],
+        [
+          "Se",
+          15.12,
+          15.5
+        ],
+        [
+          "ejecuta",
+          15.5,
+          16.04
+        ],
+        [
+          "en",
+          16.04,
+          16.08
+        ],
+        [
+          "tu",
+          16.08,
+          16.16
+        ],
+        [
+          "equipo",
+          16.16,
+          16.48
+        ],
+        [
+          "y",
+          16.48,
+          16.76
+        ],
+        [
+          "no",
+          16.76,
+          16.98
+        ],
+        [
+          "se",
+          16.98,
+          17.14
+        ],
+        [
+          "sube",
+          17.14,
+          17.44
+        ],
+        [
+          "nada.",
+          17.44,
+          17.56
+        ]
+      ],
+      "from": 6.7,
+      "to": 13.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/auto-subtitles-es-voice.wav",
+      "text": "¿Sigues escribiendo los subtítulos a mano? Subtítulos desde la voz. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Whisper escribe cada palabra, en tu navegador. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.25,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "auto-subtitles-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/auto-subtitles-es-916.mp4",
+  "poster": "out/auto-subtitles-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "0e3c00247201c0b9bcfe908161690233"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

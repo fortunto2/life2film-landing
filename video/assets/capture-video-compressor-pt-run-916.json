@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-video-compressor-pt-run-916.mp4",
+  "rights": "own",
+  "product": "video-compressor-pt",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/pt/tools/video-compressor/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.316,
+      "run": 3.41,
+      "saved": 94.429,
+      "end": 96.487
+    },
+    "downloads": {
+      "assets/fixtures/out/video-compressor-pt.bin": 94.884
+    }
+  },
+  "kind": "asset",
+  "id": "capture-video-compressor-pt-run-916"
+}

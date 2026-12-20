@@ -1,0 +1,404 @@
+{
+  "title": "Auto Subtitles: free, online, in your browser — tool demo 9:16",
+  "product": "auto-subtitles-tr",
+  "format": "9:16",
+  "hook": "Konuşmadan altyazı SRT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Altyazıyı elle mi yazıyorsun?",
+      "dur": 2.6,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Her kelimeyi yazmak"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Konuşmadan altyazı",
+      "value": "SRT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Otomatik altyazı · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "captions",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "text": [
+          "Hi, this is a quick video about our trip to Chicago.",
+          "We walked all day and the city was beautiful.",
+          "Tomorrow we take the train to San Francisco."
+        ],
+        "labels": [
+          "",
+          "Altyazı"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-tr-run-916.mp4",
+      "from": 1.312,
+      "to": 3.374,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-auto-subtitles-tr-run-916.mp4",
+      "from": 3.374,
+      "to": 96.435,
+      "step": 2,
+      "text": "Dinliyor",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/auto-subtitles",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.6,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "SRT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.8,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Hala",
+          0.0,
+          0.52
+        ],
+        [
+          "altyazıyı",
+          0.52,
+          1.08
+        ],
+        [
+          "elle",
+          1.08,
+          1.32
+        ],
+        [
+          "mi",
+          1.32,
+          1.44
+        ],
+        [
+          "yazıyorsun?",
+          1.44,
+          1.78
+        ],
+        [
+          "Konuşmadan",
+          2.32,
+          3.16
+        ],
+        [
+          "altyazı.",
+          3.16,
+          3.78
+        ],
+        [
+          "Ücretsiz,",
+          3.98,
+          4.82
+        ],
+        [
+          "doğrudan",
+          4.84,
+          5.56
+        ],
+        [
+          "tarayıcında.",
+          5.56,
+          6.06
+        ],
+        [
+          "Videoyu",
+          6.48,
+          7.32
+        ],
+        [
+          "buraya",
+          7.32,
+          7.56
+        ],
+        [
+          "bırak.",
+          7.56,
+          7.84
+        ],
+        [
+          "Bilgisayarından",
+          8.06,
+          8.78
+        ],
+        [
+          "çıkmaz.",
+          8.78,
+          9.28
+        ],
+        [
+          "Whisper",
+          10.2,
+          10.62
+        ],
+        [
+          "her",
+          10.62,
+          10.86
+        ],
+        [
+          "kelimeyi",
+          10.86,
+          11.44
+        ],
+        [
+          "yazar.",
+          11.44,
+          11.86
+        ],
+        [
+          "Tam",
+          11.94,
+          12.34
+        ],
+        [
+          "tarayıcında.",
+          12.34,
+          12.94
+        ],
+        [
+          "Ücretsiz",
+          13.86,
+          14.7
+        ],
+        [
+          "ve",
+          14.7,
+          14.84
+        ],
+        [
+          "özel.",
+          14.84,
+          15.28
+        ],
+        [
+          "Bilgisayarında",
+          15.46,
+          16.3
+        ],
+        [
+          "çalışır,",
+          16.3,
+          16.84
+        ],
+        [
+          "hiçbir",
+          16.96,
+          17.26
+        ],
+        [
+          "şey",
+          17.26,
+          17.52
+        ],
+        [
+          "yüklenmez.",
+          17.52,
+          18.02
+        ]
+      ],
+      "from": 6.700000000000001,
+      "to": 13.8
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/auto-subtitles-tr-voice.wav",
+      "text": "Hâlâ altyazıyı elle mi yazıyorsun? Konuşmadan altyazı. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Whisper her kelimeyi yazar, tam tarayıcında. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.350000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "auto-subtitles-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/auto-subtitles-tr-916.mp4",
+  "poster": "out/auto-subtitles-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "0dd210e3668f6a30651e35baeab5a38c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

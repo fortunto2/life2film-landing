@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-info/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Qué hay en este archivo?",
+  "line": "¿Por qué no se sube este archivo?",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "clip.mp4",
+   "size": "96 MB",
+   "label": "Falló la subida"
+  }
+ },
+ "hook": {
+  "text": "Cada detalle de un archivo",
+  "value": "30",
+  "unit": "fps",
+  "line": "Cada detalle de un archivo. Gratis, en tu navegador.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/video-info-es.png",
+   "labels": [
+    "",
+    "Qué hay en este archivo"
+   ]
+  },
+  "tag": "Información del video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Códec, bitrate, fotogramas por segundo, en un segundo.",
+   "text": "Mira el archivo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Info: free, online, in your browser",
+  "description": "Bitrate, codec, frame rate, resolution and audio details of any video or audio file.",
+  "tags": [
+   "video info",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

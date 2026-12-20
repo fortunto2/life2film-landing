@@ -1,0 +1,405 @@
+{
+  "title": "Video Filters: free, online, in your browser — tool demo 9:16",
+  "product": "video-filters-ar",
+  "format": "9:16",
+  "hook": "أسطع، وأدفأ، بأي مظهر +40%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "مظلم جدًا للمشاهدة؟",
+      "dur": 2.5,
+      "scene": {
+        "kind": "dark",
+        "label": "مظلم جدًا"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "أسطع، وأدفأ، بأي مظهر",
+      "value": "+40%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "فلاتر الفيديو · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 5.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/alina-dark.mp4",
+        "after": "assets/fixtures/out/video-filters.mp4",
+        "labels": [
+          "الأصل",
+          "بفلتر"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-ar-run-916.mp4",
+      "from": 1.307,
+      "to": 9.556,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-filters-ar-run-916.mp4",
+      "from": 9.556,
+      "to": 14.842,
+      "step": 2,
+      "text": "اختر فلترًا",
+      "dur": 2.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/video-filters",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "+40%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.399999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "فيديوك",
+          0.0,
+          0.66
+        ],
+        [
+          "خرج",
+          0.66,
+          0.92
+        ],
+        [
+          "مظلماً",
+          0.92,
+          1.44
+        ],
+        [
+          "جداً؟",
+          1.44,
+          1.96
+        ],
+        [
+          "استر",
+          2.46,
+          3.0
+        ],
+        [
+          "وادفع",
+          3.0,
+          3.92
+        ],
+        [
+          "بأي",
+          3.92,
+          4.42
+        ],
+        [
+          "مظهر",
+          4.42,
+          4.96
+        ],
+        [
+          "مجاناً",
+          4.96,
+          5.76
+        ],
+        [
+          "مباشرة",
+          5.76,
+          6.52
+        ],
+        [
+          "في",
+          6.52,
+          6.76
+        ],
+        [
+          "متصفحك.",
+          6.76,
+          7.52
+        ],
+        [
+          "أفلت",
+          7.98,
+          8.52
+        ],
+        [
+          "فيديو",
+          8.52,
+          8.84
+        ],
+        [
+          "هنا",
+          8.84,
+          8.98
+        ],
+        [
+          "لا",
+          8.98,
+          9.54
+        ],
+        [
+          "يغادر",
+          9.54,
+          10.1
+        ],
+        [
+          "جهازك",
+          10.1,
+          10.54
+        ],
+        [
+          "أبداً.",
+          10.54,
+          11.1
+        ],
+        [
+          "مع",
+          11.36,
+          11.9
+        ],
+        [
+          "معايا",
+          11.9,
+          12.28
+        ],
+        [
+          "مباشرة",
+          12.28,
+          13.02
+        ],
+        [
+          "مجاني",
+          13.02,
+          15.08
+        ],
+        [
+          "وخاص",
+          15.08,
+          15.58
+        ],
+        [
+          "يعمل",
+          15.58,
+          16.14
+        ],
+        [
+          "على",
+          16.14,
+          16.22
+        ],
+        [
+          "جهازك",
+          16.22,
+          16.76
+        ],
+        [
+          "ولا",
+          16.76,
+          17.36
+        ],
+        [
+          "شيء",
+          17.36,
+          17.66
+        ],
+        [
+          "يرفع.",
+          17.66,
+          17.94
+        ]
+      ],
+      "from": 8.0,
+      "to": 14.399999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-filters-ar-voice.wav",
+      "text": "فيديوك خرج مظلمًا جدًا؟ أسطع، وأدفأ، بأي مظهر. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. مع معاينة مباشرة. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-filters-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-filters-ar-916.mp4",
+  "poster": "out/video-filters-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "20f46cf7980b6aad0749fad7d65a9627"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

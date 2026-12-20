@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/change-key/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿Muy aguda para cantar?",
+  "line": "¿La canción es muy aguda para cantarla?",
+  "icon": "clock",
+  "scene": {
+   "kind": "uneven",
+   "label": "Muy aguda para cantar"
+  }
+ },
+ "hook": {
+  "text": "Mismo tempo, otro tono",
+  "value": "−2",
+  "unit": "",
+  "line": "Mismo tempo, otro tono. Gratis, en tu navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 1.4 MB"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/change-key.mp3",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Cambiar el tono de una canción · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un audio. Nunca sale de tu equipo.",
+   "text": "Suelta un audio",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Súbela o bájala, el tempo se queda igual.",
+   "text": "Cambia el tono",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Change Key of a Song: free, online, in your browser",
+  "description": "Move a song up or down by semitones without changing its tempo.",
+  "tags": [
+   "change key of a song",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

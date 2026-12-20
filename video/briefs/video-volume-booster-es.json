@@ -1,0 +1,98 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/es/tools/video-volume-booster/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "¿No se oye nada?",
+  "line": "¿Tu video suena demasiado bajo?",
+  "icon": "clock",
+  "scene": {
+   "kind": "quiet",
+   "label": "No se oye"
+  }
+ },
+ "hook": {
+  "text": "Más fuerte, sin ruido",
+  "value": "+12",
+  "unit": "dB",
+  "line": "Más fuerte, sin ruido. Gratis, en tu navegador.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/clips/talk-quiet.mp4",
+   "after": "assets/fixtures/out/video-volume-booster.m4a",
+   "labels": [
+    "Muy bajo",
+    "Más fuerte"
+   ]
+  },
+  "hear": {
+   "before": "assets/fixtures/clips/talk-quiet.mp4",
+   "after": "assets/fixtures/out/video-volume-booster.m4a",
+   "each": 2.4,
+   "from": 0.0
+  },
+  "tag": "Subir el volumen del video · gratis, online"
+ },
+ "steps": [
+  {
+   "line": "Suelta un video. Nunca sale de tu equipo.",
+   "text": "Suelta un video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Más volumen sin distorsión, imagen intacta.",
+   "text": "Súbelo",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+  "text": "Gratis · privado · sin subir nada"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Video Volume Booster: free, online, in your browser",
+  "description": "Make a quiet video louder without crackle, or turn a loud one down. The picture is not touched.",
+  "tags": [
+   "video volume booster",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "es",
+ "trust": [
+  {
+   "text": "Gratis",
+   "icon": "Free"
+  },
+  {
+   "text": "Privado",
+   "icon": "Private"
+  },
+  {
+   "text": "Se ejecuta en tu equipo",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "No se sube nada",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Funciona con tu agente de IA",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

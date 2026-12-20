@@ -1,0 +1,31 @@
+{
+  "type": "screen_recording",
+  "file": "assets/capture-normalize-audio-id-run-916.mp4",
+  "rights": "own",
+  "product": "normalize-audio-id",
+  "format": "9:16",
+  "source": {
+    "capture": {
+      "web": "https://life2film.com/id/tools/normalize-audio/",
+      "scenario": "run",
+      "viewport": [
+        470,
+        665,
+        2
+      ]
+    }
+  },
+  "analysis": {
+    "marks": {
+      "drop": 1.309,
+      "run": 3.35,
+      "saved": 5.327,
+      "end": 6.929
+    },
+    "downloads": {
+      "assets/fixtures/out/normalize-audio-id.bin": 4.723
+    }
+  },
+  "kind": "asset",
+  "id": "capture-normalize-audio-id-run-916"
+}

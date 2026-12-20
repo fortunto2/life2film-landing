@@ -1,0 +1,496 @@
+{
+  "title": "Audio Cutter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-cutter-pt",
+  "format": "9:16",
+  "hook": "Só o trecho que você precisa 0:10",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Só dez segundos da música?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "long",
+        "size": "3:42",
+        "label": "Você precisa de dez segundos"
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Só o trecho que você precisa",
+      "value": "0:10",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Cortar áudio · grátis, online",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-cutter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 704 KB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-pt-run-916.mp4",
+      "from": 1.305,
+      "to": 3.358,
+      "step": 1,
+      "text": "Solte a faixa",
+      "dur": 3.6
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-cutter-pt-run-916.mp4",
+      "from": 3.358,
+      "to": 6.693,
+      "step": 2,
+      "text": "Corte o trecho",
+      "dur": 4.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/pt/tools/audio-cutter",
+      "line": "Grátis · privado · sem envio",
+      "dur": 4.8,
+      "trust": [
+        {
+          "text": "Grátis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Roda no seu computador",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Nada é enviado",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona com seu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:10",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.2,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Você",
+          0.0,
+          0.28
+        ],
+        [
+          "só",
+          0.28,
+          0.44
+        ],
+        [
+          "precisa",
+          0.44,
+          0.74
+        ],
+        [
+          "de",
+          0.74,
+          0.98
+        ],
+        [
+          "10",
+          0.98,
+          1.28
+        ],
+        [
+          "segundos",
+          1.28,
+          1.68
+        ],
+        [
+          "dessa",
+          1.68,
+          1.96
+        ],
+        [
+          "música?",
+          1.96,
+          2.28
+        ],
+        [
+          "Só",
+          2.74,
+          3.3
+        ],
+        [
+          "o",
+          3.3,
+          3.46
+        ],
+        [
+          "trecho",
+          3.46,
+          3.76
+        ],
+        [
+          "que",
+          3.76,
+          3.88
+        ],
+        [
+          "você",
+          3.88,
+          4.04
+        ],
+        [
+          "precisa.",
+          4.04,
+          4.4
+        ],
+        [
+          "Grátis,",
+          4.88,
+          5.44
+        ],
+        [
+          "direto",
+          5.44,
+          6.16
+        ],
+        [
+          "no",
+          6.16,
+          6.26
+        ],
+        [
+          "navegador.",
+          6.26,
+          6.78
+        ],
+        [
+          "Solte",
+          7.46,
+          8.02
+        ],
+        [
+          "a",
+          8.02,
+          8.02
+        ],
+        [
+          "música",
+          8.02,
+          8.36
+        ],
+        [
+          "aqui.",
+          8.36,
+          8.56
+        ],
+        [
+          "Ela",
+          8.7,
+          9.04
+        ],
+        [
+          "nunca",
+          9.04,
+          9.42
+        ],
+        [
+          "sai",
+          9.42,
+          9.68
+        ],
+        [
+          "do",
+          9.68,
+          9.82
+        ],
+        [
+          "seu",
+          9.82,
+          9.92
+        ],
+        [
+          "computador.",
+          9.92,
+          10.4
+        ],
+        [
+          "Escolha",
+          11.1,
+          11.66
+        ],
+        [
+          "o",
+          11.66,
+          11.7
+        ],
+        [
+          "início",
+          11.7,
+          12.0
+        ],
+        [
+          "e",
+          12.0,
+          12.42
+        ],
+        [
+          "a",
+          12.42,
+          12.52
+        ],
+        [
+          "duração,",
+          12.52,
+          13.12
+        ],
+        [
+          "com",
+          13.16,
+          13.38
+        ],
+        [
+          "fad",
+          13.38,
+          13.84
+        ],
+        [
+          "suave.",
+          13.84,
+          14.5
+        ],
+        [
+          "Grátis",
+          15.48,
+          16.04
+        ],
+        [
+          "e",
+          16.04,
+          16.1
+        ],
+        [
+          "privado.",
+          16.1,
+          16.68
+        ],
+        [
+          "Roda",
+          16.74,
+          17.26
+        ],
+        [
+          "no",
+          17.26,
+          17.3
+        ],
+        [
+          "seu",
+          17.3,
+          17.48
+        ],
+        [
+          "computador",
+          17.48,
+          18.0
+        ],
+        [
+          "e",
+          18.0,
+          18.22
+        ],
+        [
+          "nada",
+          18.22,
+          18.64
+        ],
+        [
+          "é",
+          18.64,
+          18.78
+        ],
+        [
+          "enviado.",
+          18.78,
+          19.22
+        ]
+      ],
+      "from": 7.4,
+      "to": 15.2
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-cutter-pt-voice.wav",
+      "text": "Você só precisa de dez segundos dessa música? Só o trecho que você precisa. Grátis, direto no navegador. Solte a música aqui. Ela nunca sai do seu computador. Escolha o início e a duração, com fade suave. Grátis e privado. Roda no seu computador e nada é enviado.",
+      "at": 0.0,
+      "lang": "pt"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.75,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-cutter-pt-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-cutter-pt-916.mp4",
+  "poster": "out/audio-cutter-pt-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "78c5d866445e5b7ba91debd81e24a211"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

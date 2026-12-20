@@ -1,0 +1,400 @@
+{
+  "title": "Remove Audio: free, online, in your browser — tool demo 9:16",
+  "product": "remove-audio-from-video-tr",
+  "format": "9:16",
+  "hook": "Sessiz, görüntüye dokunulmadı MUTE",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Utandıran arka plan sesi?",
+      "dur": 3.2,
+      "scene": {
+        "kind": "noise",
+        "label": "Duyulmasın"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sessiz, görüntüye dokunulmadı",
+      "value": "MUTE",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sesi kaldır videodan · ücretsiz, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-audio-from-video-tr-hear-before.wav",
+        "after": "assets/remove-audio-from-video-tr-hear-after.wav",
+        "labels": [
+          "Sesli",
+          "Sessiz"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-tr-run-916.mp4",
+      "from": 1.314,
+      "to": 3.379,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-tr-run-916.mp4",
+      "from": 3.379,
+      "to": 6.082,
+      "step": 2,
+      "text": "Sesi kaldır",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/remove-audio-from-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MUTE",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Arka",
+          0.0,
+          0.34
+        ],
+        [
+          "planda",
+          0.34,
+          0.68
+        ],
+        [
+          "duyulmasını",
+          0.68,
+          1.24
+        ],
+        [
+          "istemediğin",
+          1.24,
+          1.82
+        ],
+        [
+          "bir",
+          1.82,
+          1.92
+        ],
+        [
+          "şey",
+          1.92,
+          2.16
+        ],
+        [
+          "mi",
+          2.16,
+          2.28
+        ],
+        [
+          "var?",
+          2.28,
+          2.46
+        ],
+        [
+          "Videoyu",
+          9.28,
+          9.92
+        ],
+        [
+          "buraya",
+          9.92,
+          10.16
+        ],
+        [
+          "bırak.",
+          10.16,
+          10.44
+        ],
+        [
+          "Bilgisayarından",
+          10.74,
+          11.38
+        ],
+        [
+          "çıkmaz.",
+          11.38,
+          11.88
+        ],
+        [
+          "Görüntü",
+          12.86,
+          13.5
+        ],
+        [
+          "olduğu",
+          13.5,
+          13.74
+        ],
+        [
+          "gibi",
+          13.74,
+          14.2
+        ],
+        [
+          "kopyalanır.",
+          14.2,
+          14.9
+        ],
+        [
+          "Ücretsiz",
+          15.82,
+          16.46
+        ],
+        [
+          "ve",
+          16.46,
+          16.64
+        ],
+        [
+          "özel.",
+          16.64,
+          17.08
+        ],
+        [
+          "Bilgisayarında",
+          17.44,
+          18.08
+        ],
+        [
+          "çalışır,",
+          18.08,
+          18.64
+        ],
+        [
+          "hiçbir",
+          18.76,
+          19.06
+        ],
+        [
+          "şey",
+          19.06,
+          19.32
+        ],
+        [
+          "yüklenmez.",
+          19.32,
+          19.82
+        ]
+      ],
+      "from": 9.3,
+      "to": 15.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-audio-from-video-tr-voice.wav",
+      "text": "Arka planda duyulmasını istemediğin bir şey mi var? Sessiz, görüntüye dokunulmadı. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Görüntü olduğu gibi kopyalanır. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.15,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-audio-from-video-tr-hear-before.wav",
+        "at": 3.7,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-audio-from-video-tr-hear-after.wav",
+        "at": 6.449999999999999,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.5500000000000003,
+        8.95
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-audio-from-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-audio-from-video-tr-916.mp4",
+  "poster": "out/remove-audio-from-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "5688b6691a7d0924383d59656ab2edc4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

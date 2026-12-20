@@ -1,0 +1,456 @@
+{
+  "title": "Song Key Finder: free, online, in your browser — tool demo 9:16",
+  "product": "key-finder",
+  "format": "9:16",
+  "hook": "Key and Camelot code 8A",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Which key is this song?",
+      "dur": 3.4,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Guessing by ear"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Key and Camelot code",
+      "value": "8A",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Song Key Finder · free, online",
+      "at": 0.35,
+      "dur": 3.8,
+      "mark": true,
+      "show": {
+        "kind": "image",
+        "after": "assets/fixtures/out/key-finder.png",
+        "labels": [
+          "",
+          "The key, found"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-run-916.mp4",
+      "from": 1.306,
+      "to": 3.484,
+      "step": 1,
+      "text": "Drop a song",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-key-finder-run-916.mp4",
+      "from": 3.484,
+      "to": 5.69,
+      "step": 2,
+      "text": "Drop the song",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/key-finder",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "8A",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.199999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.599999999999998,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Mixing",
+          0.0,
+          0.54
+        ],
+        [
+          "two",
+          0.54,
+          0.7
+        ],
+        [
+          "songs?",
+          0.7,
+          1.14
+        ],
+        [
+          "But",
+          1.42,
+          1.6
+        ],
+        [
+          "which",
+          1.6,
+          1.98
+        ],
+        [
+          "key",
+          1.98,
+          2.22
+        ],
+        [
+          "are",
+          2.22,
+          2.38
+        ],
+        [
+          "they",
+          2.38,
+          2.52
+        ],
+        [
+          "in?",
+          2.52,
+          2.74
+        ],
+        [
+          "Key",
+          3.18,
+          3.74
+        ],
+        [
+          "and",
+          3.74,
+          3.96
+        ],
+        [
+          "Camelot",
+          3.96,
+          4.46
+        ],
+        [
+          "code.",
+          4.46,
+          4.66
+        ],
+        [
+          "Free.",
+          4.94,
+          5.32
+        ],
+        [
+          "Right",
+          5.5,
+          5.84
+        ],
+        [
+          "in",
+          5.84,
+          6.02
+        ],
+        [
+          "your",
+          6.02,
+          6.08
+        ],
+        [
+          "browser.",
+          6.08,
+          6.4
+        ],
+        [
+          "Drop",
+          7.0,
+          7.56
+        ],
+        [
+          "a",
+          7.56,
+          7.68
+        ],
+        [
+          "song",
+          7.68,
+          7.88
+        ],
+        [
+          "in.",
+          7.88,
+          8.1
+        ],
+        [
+          "It",
+          8.26,
+          8.48
+        ],
+        [
+          "never",
+          8.48,
+          8.84
+        ],
+        [
+          "leaves",
+          8.84,
+          9.12
+        ],
+        [
+          "your",
+          9.12,
+          9.3
+        ],
+        [
+          "computer.",
+          9.3,
+          9.58
+        ],
+        [
+          "It",
+          10.32,
+          10.6
+        ],
+        [
+          "hears",
+          10.6,
+          10.88
+        ],
+        [
+          "the",
+          10.88,
+          11.06
+        ],
+        [
+          "key",
+          11.06,
+          11.26
+        ],
+        [
+          "and",
+          11.26,
+          11.58
+        ],
+        [
+          "gives",
+          11.58,
+          11.86
+        ],
+        [
+          "the",
+          11.86,
+          12.08
+        ],
+        [
+          "Camelot",
+          12.08,
+          12.5
+        ],
+        [
+          "code.",
+          12.5,
+          12.76
+        ],
+        [
+          "Free",
+          13.4,
+          13.96
+        ],
+        [
+          "and",
+          13.96,
+          14.26
+        ],
+        [
+          "private.",
+          14.26,
+          14.6
+        ],
+        [
+          "It",
+          14.88,
+          15.2
+        ],
+        [
+          "runs",
+          15.2,
+          15.38
+        ],
+        [
+          "on",
+          15.38,
+          15.54
+        ],
+        [
+          "your",
+          15.54,
+          15.66
+        ],
+        [
+          "computer",
+          15.66,
+          16.04
+        ],
+        [
+          "and",
+          16.04,
+          16.36
+        ],
+        [
+          "nothing",
+          16.36,
+          16.72
+        ],
+        [
+          "is",
+          16.72,
+          16.92
+        ],
+        [
+          "uploaded.",
+          16.92,
+          17.18
+        ]
+      ],
+      "from": 7.1,
+      "to": 13.599999999999998
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/key-finder-voice.wav",
+      "text": "Mixing two songs, but which key are they in? Key and Camelot code. Free, right in your browser. Drop a song in. It never leaves your computer. It hears the key and gives the Camelot code. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.249999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "key-finder-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/key-finder-916.mp4",
+  "poster": "out/key-finder-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7fb677688c32355ab867bea1a9ebeb33"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "why": "one picture: the result alone",
+      "measured": {
+        "kind": "alone"
+      }
+    }
+  }
+}

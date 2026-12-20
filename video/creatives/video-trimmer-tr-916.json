@@ -1,0 +1,396 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer-tr",
+  "format": "9:16",
+  "hook": "Sadece istediğin kısım 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Uzun mu?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "Çok uzun"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sadece istediğin kısım",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video Kesme · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.4,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-tr-run-916.mp4",
+      "from": 1.317,
+      "to": 6.461,
+      "step": 1,
+      "text": "Videoyu bırak",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-tr-run-916.mp4",
+      "from": 6.461,
+      "to": 99.169,
+      "step": 2,
+      "text": "Tutamaçları sürükle",
+      "dur": 3.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/video-trimmer",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.800000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.3,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videon",
+          0.0,
+          0.48
+        ],
+        [
+          "çok",
+          0.48,
+          0.64
+        ],
+        [
+          "mu",
+          0.64,
+          0.84
+        ],
+        [
+          "uzun?",
+          0.84,
+          1.24
+        ],
+        [
+          "Sadece",
+          2.16,
+          2.92
+        ],
+        [
+          "istediğin",
+          2.92,
+          3.48
+        ],
+        [
+          "kısım.",
+          3.48,
+          3.86
+        ],
+        [
+          "Ücretsiz,",
+          4.08,
+          4.84
+        ],
+        [
+          "doğrudan",
+          4.84,
+          5.56
+        ],
+        [
+          "tarayıcında.",
+          5.56,
+          6.06
+        ],
+        [
+          "Videoyu",
+          6.56,
+          7.32
+        ],
+        [
+          "buraya",
+          7.32,
+          7.58
+        ],
+        [
+          "bırak.",
+          7.58,
+          7.84
+        ],
+        [
+          "Bilgisayarından",
+          8.06,
+          8.78
+        ],
+        [
+          "çıkmaz.",
+          8.78,
+          9.28
+        ],
+        [
+          "Ön",
+          10.06,
+          10.44
+        ],
+        [
+          "izle,",
+          10.44,
+          10.64
+        ],
+        [
+          "kaydet,",
+          10.84,
+          11.5
+        ],
+        [
+          "ses",
+          11.68,
+          12.06
+        ],
+        [
+          "senkron.",
+          12.06,
+          12.58
+        ],
+        [
+          "Ücretsiz",
+          13.44,
+          14.2
+        ],
+        [
+          "ve",
+          14.2,
+          14.34
+        ],
+        [
+          "özel.",
+          14.34,
+          14.8
+        ],
+        [
+          "Bilgisayarında",
+          15.02,
+          15.78
+        ],
+        [
+          "çalışır,",
+          15.78,
+          16.3
+        ],
+        [
+          "hiçbir",
+          16.46,
+          16.76
+        ],
+        [
+          "şey",
+          16.76,
+          17.02
+        ],
+        [
+          "yüklenmez.",
+          17.02,
+          17.52
+        ]
+      ],
+      "from": 6.700000000000001,
+      "to": 13.3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-tr-voice.wav",
+      "text": "Videon çok mu uzun? Sadece istediğin kısım. Ücretsiz, doğrudan tarayıcında. Videoyu buraya bırak. Bilgisayarından çıkmaz. Önizle, kaydet, ses senkron. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.850000000000001,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-tr-916.mp4",
+  "poster": "out/video-trimmer-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f20e937a0da7867c3530cb07d0b30307"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

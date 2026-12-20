@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/tr/tools/audio-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "YouTube MP3 almıyor mu?",
+  "line": "YouTube tek başına MP3 kabul etmiyor.",
+  "icon": "clock",
+  "scene": {
+   "kind": "format",
+   "file": "track.mp3",
+   "size": "6.1 MB",
+   "label": "Sadece video"
+  }
+ },
+ "hook": {
+  "text": "Sesin, video olarak",
+  "value": "MP4",
+  "unit": "",
+  "line": "Sesin, video olarak. Ücretsiz, doğrudan tarayıcında.",
+  "show": {
+   "kind": "video",
+   "after": "assets/fixtures/out/audio-to-video.mp4",
+   "labels": [
+    "",
+    "Sesin, video olarak"
+   ]
+  },
+  "tag": "Sesten videoya · ücretsiz, online"
+ },
+ "steps": [
+  {
+   "line": "Şarkıyı buraya bırak. Bilgisayarından çıkmaz.",
+   "text": "Şarkıyı bırak",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Sesin, bir kapak ve onunla oynayan çubuklar.",
+   "text": "Videoyu yap",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+  "text": "Ücretsiz · özel · yüklenmez"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio to Video: free, online, in your browser",
+  "description": "Turn an MP3 into an MP4 for YouTube: a cover image, your sound, and bars that move with it.",
+  "tags": [
+   "audio to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "tr",
+ "trust": [
+  {
+   "text": "Ücretsiz",
+   "icon": "Free"
+  },
+  {
+   "text": "Özel",
+   "icon": "Private"
+  },
+  {
+   "text": "Bilgisayarında çalışır",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Yüklenmez",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "AI ajanınla çalışır",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

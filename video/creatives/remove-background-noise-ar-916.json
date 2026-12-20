@@ -1,0 +1,400 @@
+{
+  "title": "Remove Background Noise: free, online, in your browser — tool demo 9:16",
+  "product": "remove-background-noise-ar",
+  "format": "9:16",
+  "hook": "الكلام، بلا الطنين −20 dB",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "طنين مروحة في كل لقطة؟",
+      "dur": 2.5,
+      "scene": {
+        "kind": "noise",
+        "label": "طنين"
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "الكلام، بلا الطنين",
+      "value": "−20",
+      "unit": "dB",
+      "beat0": 0.0,
+      "tag": "إزالة ضوضاء الخلفية · مجاني، أونلاين",
+      "at": 0.35,
+      "dur": 7.0,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-background-noise-ar-hear-before.wav",
+        "after": "assets/remove-background-noise-ar-hear-after.wav",
+        "labels": [
+          "مع طنين",
+          "نظيف"
+        ]
+      },
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.8,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-ar-run-916.mp4",
+      "from": 1.312,
+      "to": 3.382,
+      "step": 1,
+      "text": "أفلت فيديو",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-background-noise-ar-run-916.mp4",
+      "from": 3.382,
+      "to": 9.276,
+      "step": 2,
+      "text": "نظّفه",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ar/tools/remove-background-noise",
+      "line": "مجاني · خاص · لا شيء يُرفع",
+      "dur": 4.2,
+      "trust": [
+        {
+          "text": "مجاني",
+          "icon": "Free"
+        },
+        {
+          "text": "خاص",
+          "icon": "Private"
+        },
+        {
+          "text": "يعمل على جهازك",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "لا شيء يُرفع",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "يعمل مع وكيل الذكاء الاصطناعي",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "−20",
+            "sub": "dB"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.7,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "مرواحة",
+          0.0,
+          0.6
+        ],
+        [
+          "الطن",
+          0.6,
+          1.0
+        ],
+        [
+          "تحت",
+          1.0,
+          1.2
+        ],
+        [
+          "كل",
+          1.2,
+          1.4
+        ],
+        [
+          "لقطة؟",
+          1.4,
+          2.08
+        ],
+        [
+          "أفلت",
+          8.94,
+          9.92
+        ],
+        [
+          "فيديو",
+          9.92,
+          10.24
+        ],
+        [
+          "هنا",
+          10.24,
+          10.38
+        ],
+        [
+          "لا",
+          10.38,
+          10.92
+        ],
+        [
+          "يغادر",
+          10.92,
+          11.5
+        ],
+        [
+          "جهازك",
+          11.5,
+          11.94
+        ],
+        [
+          "أبداً.",
+          11.94,
+          12.4
+        ],
+        [
+          "الطنين",
+          12.72,
+          13.7
+        ],
+        [
+          "والرير",
+          13.7,
+          14.18
+        ],
+        [
+          "وضوضاء",
+          14.18,
+          14.72
+        ],
+        [
+          "الغرفة",
+          14.72,
+          15.26
+        ],
+        [
+          "تختفي.",
+          15.26,
+          15.98
+        ],
+        [
+          "مجاني",
+          16.89,
+          17.38
+        ],
+        [
+          "وخاص،",
+          17.38,
+          17.94
+        ],
+        [
+          "يعمل",
+          17.94,
+          18.44
+        ],
+        [
+          "على",
+          18.44,
+          18.52
+        ],
+        [
+          "جهازك",
+          18.52,
+          19.08
+        ],
+        [
+          "ولا",
+          19.08,
+          19.64
+        ],
+        [
+          "شيء",
+          19.64,
+          19.96
+        ],
+        [
+          "يرفع.",
+          19.96,
+          20.24
+        ]
+      ],
+      "from": 9.4,
+      "to": 16.7
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-background-noise-ar-voice.wav",
+      "text": "مروحة تطنّ تحت كل لقطة؟ الكلام، بلا الطنين. مجانًا، مباشرة في متصفحك. أفلت فيديو هنا. لا يغادر جهازك أبدًا. الطنين والريح وضوضاء الغرفة، تختفي. مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+      "at": 0.0,
+      "lang": "ar"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.349999999999998,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 17.25,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-background-noise-ar-hear-before.wav",
+        "at": 3.0,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-background-noise-ar-hear-after.wav",
+        "at": 6.1499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        2.85,
+        9.049999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-background-noise-ar-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-background-noise-ar-916.mp4",
+  "poster": "out/remove-background-noise-ar-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "980bae0d70b820185b4501966de51e74"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

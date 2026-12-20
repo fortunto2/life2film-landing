@@ -1,0 +1,430 @@
+{
+  "title": "Remove Audio: free, online, in your browser — tool demo 9:16",
+  "product": "remove-audio-from-video-id",
+  "format": "9:16",
+  "hook": "Dibisukan, gambar utuh MUTE",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Bising latar yang memalukan?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "noise",
+        "label": "Tak mau terdengar"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Dibisukan, gambar utuh",
+      "value": "MUTE",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Hapus Audio dari Video · gratis, online",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/remove-audio-from-video-id-hear-before.wav",
+        "after": "assets/remove-audio-from-video-id-hear-after.wav",
+        "labels": [
+          "Dengan suara",
+          "Dibisukan"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-id-run-916.mp4",
+      "from": 1.309,
+      "to": 3.351,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-remove-audio-from-video-id-run-916.mp4",
+      "from": 3.351,
+      "to": 6.012,
+      "step": 2,
+      "text": "Buang suaranya",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/remove-audio-from-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MUTE",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.9,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Ada",
+          0.0,
+          0.26
+        ],
+        [
+          "suara",
+          0.26,
+          0.68
+        ],
+        [
+          "di",
+          0.68,
+          0.8
+        ],
+        [
+          "latar",
+          0.8,
+          1.2
+        ],
+        [
+          "yang",
+          1.2,
+          1.3
+        ],
+        [
+          "tak",
+          1.3,
+          1.5
+        ],
+        [
+          "mau",
+          1.5,
+          1.72
+        ],
+        [
+          "Anda",
+          1.72,
+          1.86
+        ],
+        [
+          "perdengarkan?",
+          1.86,
+          2.36
+        ],
+        [
+          "Masukkan",
+          9.18,
+          9.78
+        ],
+        [
+          "video,",
+          9.78,
+          10.04
+        ],
+        [
+          "tidak",
+          10.26,
+          10.62
+        ],
+        [
+          "keluar",
+          10.62,
+          10.92
+        ],
+        [
+          "dari",
+          10.92,
+          11.3
+        ],
+        [
+          "komputer",
+          11.3,
+          11.68
+        ],
+        [
+          "Anda.",
+          11.68,
+          11.92
+        ],
+        [
+          "Gambarnya",
+          13.2,
+          13.8
+        ],
+        [
+          "disalin",
+          13.8,
+          14.4
+        ],
+        [
+          "apa",
+          14.4,
+          14.7
+        ],
+        [
+          "adanya.",
+          14.7,
+          15.12
+        ],
+        [
+          "Gratis",
+          16.1,
+          16.7
+        ],
+        [
+          "dan",
+          16.7,
+          16.86
+        ],
+        [
+          "privat.",
+          16.86,
+          17.28
+        ],
+        [
+          "Jalan",
+          17.58,
+          18.06
+        ],
+        [
+          "di",
+          18.06,
+          18.2
+        ],
+        [
+          "komputer",
+          18.2,
+          18.52
+        ],
+        [
+          "Anda,",
+          18.52,
+          18.76
+        ],
+        [
+          "tidak",
+          18.92,
+          19.32
+        ],
+        [
+          "ada",
+          19.32,
+          19.54
+        ],
+        [
+          "yang",
+          19.54,
+          19.68
+        ],
+        [
+          "diunggah.",
+          19.68,
+          20.14
+        ]
+      ],
+      "from": 9.200000000000001,
+      "to": 15.9
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/remove-audio-from-video-id-voice.wav",
+      "text": "Ada suara di latar yang tak mau Anda perdengarkan? Dibisukan, gambar utuh. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Gambarnya disalin apa adanya. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.45,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/remove-audio-from-video-id-hear-before.wav",
+        "at": 3.6,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/remove-audio-from-video-id-hear-after.wav",
+        "at": 6.35,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.45,
+        8.85
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "remove-audio-from-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/remove-audio-from-video-id-916.mp4",
+  "poster": "out/remove-audio-from-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "d5147acfbff9bae89ae76fa7f3a9eefe"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

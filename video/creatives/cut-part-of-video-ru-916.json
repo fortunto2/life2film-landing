@@ -1,0 +1,441 @@
+{
+  "title": "Remove Part of a Video: free, online, in your browser — tool demo 9:16",
+  "product": "cut-part-of-video-ru",
+  "format": "9:16",
+  "hook": "Вырезано, остальное склеено CUT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Один плохой момент всё портит?",
+      "dur": 3.4,
+      "scene": {
+        "kind": "long",
+        "size": "4:20",
+        "label": "Один плохой момент"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Вырезано, остальное склеено",
+      "value": "CUT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Вырезать кусок из видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/cut-part-of-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:08.3 · −4.8 с"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-ru-run-916.mp4",
+      "from": 1.312,
+      "to": 4.563,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-ru-run-916.mp4",
+      "from": 4.563,
+      "to": 10.218,
+      "step": 2,
+      "text": "Вырежьте",
+      "dur": 2.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/cut-part-of-video",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "CUT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.200000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Один",
+          0.0,
+          0.46
+        ],
+        [
+          "плохой",
+          0.46,
+          0.8
+        ],
+        [
+          "момент",
+          0.8,
+          1.04
+        ],
+        [
+          "посередине",
+          1.04,
+          1.74
+        ],
+        [
+          "портит",
+          1.74,
+          2.12
+        ],
+        [
+          "все",
+          2.12,
+          2.28
+        ],
+        [
+          "видео.",
+          2.28,
+          2.62
+        ],
+        [
+          "Вырезано,",
+          3.28,
+          3.96
+        ],
+        [
+          "остальное",
+          4.08,
+          4.64
+        ],
+        [
+          "склеено.",
+          4.64,
+          5.04
+        ],
+        [
+          "Бесплатно,",
+          5.28,
+          5.96
+        ],
+        [
+          "прямо",
+          5.96,
+          6.3
+        ],
+        [
+          "в",
+          6.3,
+          6.48
+        ],
+        [
+          "браузере.",
+          6.48,
+          6.88
+        ],
+        [
+          "Бросьте",
+          7.56,
+          8.24
+        ],
+        [
+          "видео",
+          8.24,
+          8.48
+        ],
+        [
+          "сюда,",
+          8.48,
+          8.76
+        ],
+        [
+          "оно",
+          9.0,
+          9.36
+        ],
+        [
+          "не",
+          9.36,
+          9.5
+        ],
+        [
+          "покинет",
+          9.5,
+          10.02
+        ],
+        [
+          "ваш",
+          10.02,
+          10.16
+        ],
+        [
+          "компьютер.",
+          10.16,
+          10.74
+        ],
+        [
+          "Отметьте",
+          11.24,
+          11.92
+        ],
+        [
+          "кусок,",
+          11.92,
+          12.38
+        ],
+        [
+          "остальное",
+          12.4,
+          12.9
+        ],
+        [
+          "склеится.",
+          12.9,
+          13.4
+        ],
+        [
+          "Бесплатно",
+          14.34,
+          15.02
+        ],
+        [
+          "и",
+          15.02,
+          15.12
+        ],
+        [
+          "приватно.",
+          15.12,
+          15.74
+        ],
+        [
+          "Все",
+          15.8,
+          16.24
+        ],
+        [
+          "работает",
+          16.24,
+          16.66
+        ],
+        [
+          "на",
+          16.66,
+          16.88
+        ],
+        [
+          "вашем",
+          16.88,
+          17.18
+        ],
+        [
+          "компьютере,",
+          17.18,
+          17.72
+        ],
+        [
+          "ничего",
+          17.76,
+          18.18
+        ],
+        [
+          "не",
+          18.18,
+          18.48
+        ],
+        [
+          "загружается.",
+          18.48,
+          19.0
+        ]
+      ],
+      "from": 7.5,
+      "to": 14.200000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/cut-part-of-video-ru-voice.wav",
+      "text": "Один плохой момент посередине портит всё видео? Вырезано, остальное склеено. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Отметьте кусок, остальное склеится. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.850000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.750000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "cut-part-of-video-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/cut-part-of-video-ru-916.mp4",
+  "poster": "out/cut-part-of-video-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "4c2dde5b2b237b208cb20a4e2f003dbf"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

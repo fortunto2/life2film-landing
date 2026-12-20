@@ -1,0 +1,93 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ar/tools/photos-to-video/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "صور لا أحد يتصفحها؟",
+  "line": "مجلد صور لا أحد يتصفحه؟",
+  "icon": "clock",
+  "scene": {
+   "kind": "many",
+   "label": "صور لا أحد يفتحها"
+  }
+ },
+ "hook": {
+  "text": "من الصور إلى فيلم",
+  "value": "0:15",
+  "unit": "",
+  "line": "من الصور إلى فيلم. مجانًا، مباشرة في متصفحك.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/photos/p1.jpg",
+   "after": "assets/fixtures/out/photos-to-video.mp4",
+   "labels": [
+    "4 صور",
+    "فيلم واحد · 0:12.0"
+   ],
+   "row": true
+  },
+  "tag": "فيديو من الصور · مجاني، أونلاين"
+ },
+ "steps": [
+  {
+   "line": "أفلت صورك هنا. لا تغادر جهازك أبدًا.",
+   "text": "أفلت صورك",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "تقريب بطيء لكل صورة، على إيقاع أغنيتك.",
+   "text": "أضف أغنية",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "مجاني وخاص. يعمل على جهازك، ولا شيء يُرفع.",
+  "text": "مجاني · خاص · لا شيء يُرفع"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Photos to Video: free, online, in your browser",
+  "description": "Turn photos and a song into a video for Reels, Stories or YouTube, with a slow zoom and soft cuts.",
+  "tags": [
+   "photos to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ar",
+ "trust": [
+  {
+   "text": "مجاني",
+   "icon": "Free"
+  },
+  {
+   "text": "خاص",
+   "icon": "Private"
+  },
+  {
+   "text": "يعمل على جهازك",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "لا شيء يُرفع",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "يعمل مع وكيل الذكاء الاصطناعي",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

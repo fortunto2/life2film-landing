@@ -1,0 +1,67 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/key-finder/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Which key is this song?",
+  "line": "Mixing two songs, but which key are they in?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "Guessing by ear"
+  }
+ },
+ "hook": {
+  "text": "Key and Camelot code",
+  "value": "8A",
+  "unit": "",
+  "line": "Key and Camelot code. Free, right in your browser.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/key-finder.png",
+   "labels": [
+    "",
+    "The key, found"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "It hears the key and gives the Camelot code.",
+   "text": "Drop the song",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Song Key Finder: free, online, in your browser",
+  "description": "Find a song's key and its Camelot code for harmonic mixing, with a second guess when it is close.",
+  "tags": [
+   "song key finder",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

@@ -1,0 +1,436 @@
+{
+  "title": "Trim Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-trimmer-id",
+  "format": "9:16",
+  "hook": "Hanya bagian yang Anda mau 0:15",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Terlalu panjang?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "long",
+        "size": "6:30",
+        "label": "Terlalu panjang"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Hanya bagian yang Anda mau",
+      "value": "0:15",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Potong Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.0,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/video-trimmer.mp4",
+        "labels": [
+          "0:13.1",
+          "0:03.2 · −9.9 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-id-run-916.mp4",
+      "from": 1.307,
+      "to": 6.399,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-trimmer-id-run-916.mp4",
+      "from": 6.399,
+      "to": 99.068,
+      "step": 2,
+      "text": "Geser pegangannya",
+      "dur": 3.7
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/video-trimmer",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "0:15",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.600000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Videonya",
+          0.0,
+          0.46
+        ],
+        [
+          "terlalu",
+          0.46,
+          0.8
+        ],
+        [
+          "panjang?",
+          0.8,
+          1.28
+        ],
+        [
+          "Hanya",
+          2.43,
+          2.78
+        ],
+        [
+          "bagian",
+          2.78,
+          3.2
+        ],
+        [
+          "yang",
+          3.2,
+          3.32
+        ],
+        [
+          "Anda",
+          3.32,
+          3.48
+        ],
+        [
+          "mau.",
+          3.48,
+          3.8
+        ],
+        [
+          "Gratis,",
+          4.0,
+          4.7
+        ],
+        [
+          "langsung",
+          4.7,
+          5.22
+        ],
+        [
+          "di",
+          5.22,
+          5.28
+        ],
+        [
+          "browser.",
+          5.28,
+          5.5
+        ],
+        [
+          "Masukkan",
+          6.18,
+          6.88
+        ],
+        [
+          "video,",
+          6.88,
+          7.12
+        ],
+        [
+          "tidak",
+          7.38,
+          7.74
+        ],
+        [
+          "keluar",
+          7.74,
+          8.02
+        ],
+        [
+          "dari",
+          8.02,
+          8.42
+        ],
+        [
+          "komputer",
+          8.42,
+          8.78
+        ],
+        [
+          "Anda.",
+          8.78,
+          9.0
+        ],
+        [
+          "Perhatikan",
+          9.82,
+          10.34
+        ],
+        [
+          "jauh,",
+          10.34,
+          10.8
+        ],
+        [
+          "simpan,",
+          10.8,
+          11.46
+        ],
+        [
+          "suara",
+          11.62,
+          12.2
+        ],
+        [
+          "tetap",
+          12.2,
+          12.46
+        ],
+        [
+          "sinkron.",
+          12.46,
+          12.9
+        ],
+        [
+          "Gratis",
+          13.7,
+          14.4
+        ],
+        [
+          "dan",
+          14.4,
+          14.56
+        ],
+        [
+          "privat.",
+          14.56,
+          14.94
+        ],
+        [
+          "Jalan",
+          15.3,
+          15.78
+        ],
+        [
+          "di",
+          15.78,
+          15.9
+        ],
+        [
+          "komputer",
+          15.9,
+          16.22
+        ],
+        [
+          "Anda,",
+          16.22,
+          16.44
+        ],
+        [
+          "tidak",
+          16.62,
+          17.02
+        ],
+        [
+          "ada",
+          17.02,
+          17.24
+        ],
+        [
+          "yang",
+          17.24,
+          17.4
+        ],
+        [
+          "diunggah.",
+          17.4,
+          17.84
+        ]
+      ],
+      "from": 6.300000000000001,
+      "to": 13.600000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-trimmer-id-voice.wav",
+      "text": "Videonya terlalu panjang? Hanya bagian yang Anda mau. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Pratinjau, simpan, suara tetap sinkron. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.050000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.250000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.150000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-trimmer-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-trimmer-id-916.mp4",
+  "poster": "out/video-trimmer-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f3b6e72628cfdb8d44a5204693f8e946"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

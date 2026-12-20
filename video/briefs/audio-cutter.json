@@ -1,0 +1,69 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/audio-cutter/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Need ten seconds of a song?",
+  "line": "You only need ten seconds of that song?",
+  "icon": "clock",
+  "scene": {
+   "kind": "long",
+   "size": "3:42",
+   "label": "You need ten seconds"
+  }
+ },
+ "hook": {
+  "text": "Just the part you need",
+  "value": "0:10",
+  "unit": "",
+  "line": "Just the part you need. Free, right in your browser.",
+  "show": {
+   "kind": "audio",
+   "before": "assets/fixtures/party-track.m4a",
+   "after": "assets/fixtures/out/audio-cutter.mp3",
+   "labels": [
+    "M4A · 1.4 MB",
+    "MP3 · 704 KB"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a song in. It never leaves your computer.",
+   "text": "Drop a song",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Pick the start and the length, with a soft fade.",
+   "text": "Cut the piece",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Audio Cutter: free, online, in your browser",
+  "description": "Cut a piece out of a song for a ringtone, a reel or an edit, with a soft fade.",
+  "tags": [
+   "audio cutter",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}

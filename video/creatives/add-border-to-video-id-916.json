@@ -1,0 +1,450 @@
+{
+  "title": "Add Border to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-border-to-video-id",
+  "format": "9:16",
+  "hook": "Gambar utuh, bentuk apa pun 1:1",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Video Anda terpotong?",
+      "dur": 2.7,
+      "scene": {
+        "kind": "feed-crop",
+        "label": "Terpotong"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Gambar utuh, bentuk apa pun",
+      "value": "1:1",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Tambah Bingkai ke Video · gratis, online",
+      "at": 0.35,
+      "dur": 4.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-border-to-video.mp4",
+        "labels": [
+          "Lebar",
+          "Utuh, dengan bingkai"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-border-to-video-id-run-916.mp4",
+      "from": 1.312,
+      "to": 3.364,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-border-to-video-id-run-916.mp4",
+      "from": 3.364,
+      "to": 8.583,
+      "step": 2,
+      "text": "Tambah bingkai",
+      "dur": 3.8
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/add-border-to-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1:1",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.2,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Instagram",
+          0.0,
+          0.52
+        ],
+        [
+          "terus",
+          0.52,
+          1.04
+        ],
+        [
+          "memotong",
+          1.04,
+          1.48
+        ],
+        [
+          "video",
+          1.48,
+          1.66
+        ],
+        [
+          "Anda?",
+          1.66,
+          1.92
+        ],
+        [
+          "Gambar",
+          2.46,
+          3.16
+        ],
+        [
+          "utuh,",
+          3.16,
+          3.58
+        ],
+        [
+          "bentuk",
+          3.58,
+          4.02
+        ],
+        [
+          "apapun,",
+          4.02,
+          4.58
+        ],
+        [
+          "gratis",
+          4.6,
+          5.4
+        ],
+        [
+          "langsung",
+          5.4,
+          6.0
+        ],
+        [
+          "di",
+          6.0,
+          6.06
+        ],
+        [
+          "browser.",
+          6.06,
+          6.26
+        ],
+        [
+          "Masukkan",
+          6.98,
+          7.68
+        ],
+        [
+          "video,",
+          7.68,
+          7.94
+        ],
+        [
+          "tidak",
+          8.16,
+          8.54
+        ],
+        [
+          "keluar",
+          8.54,
+          8.84
+        ],
+        [
+          "dari",
+          8.84,
+          9.22
+        ],
+        [
+          "komputer",
+          9.22,
+          9.58
+        ],
+        [
+          "Anda.",
+          9.58,
+          9.8
+        ],
+        [
+          "Pilih",
+          10.38,
+          11.08
+        ],
+        [
+          "warna",
+          11.08,
+          11.52
+        ],
+        [
+          "dan",
+          11.52,
+          11.86
+        ],
+        [
+          "bingkai",
+          11.86,
+          12.34
+        ],
+        [
+          "menjaga",
+          12.34,
+          12.68
+        ],
+        [
+          "gambar",
+          12.68,
+          13.2
+        ],
+        [
+          "tetap",
+          13.2,
+          13.5
+        ],
+        [
+          "utuh.",
+          13.5,
+          13.84
+        ],
+        [
+          "Gratis",
+          14.6,
+          15.3
+        ],
+        [
+          "dan",
+          15.3,
+          15.46
+        ],
+        [
+          "privat,",
+          15.46,
+          15.86
+        ],
+        [
+          "jalan",
+          16.2,
+          16.68
+        ],
+        [
+          "di",
+          16.68,
+          16.8
+        ],
+        [
+          "komputer",
+          16.8,
+          17.12
+        ],
+        [
+          "Anda,",
+          17.12,
+          17.34
+        ],
+        [
+          "tidak",
+          17.52,
+          17.92
+        ],
+        [
+          "ada",
+          17.92,
+          18.14
+        ],
+        [
+          "yang",
+          18.14,
+          18.3
+        ],
+        [
+          "diunggah.",
+          18.3,
+          18.74
+        ]
+      ],
+      "from": 7.1000000000000005,
+      "to": 14.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-border-to-video-id-voice.wav",
+      "text": "Instagram terus memotong video Anda? Gambar utuh, bentuk apa pun. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Pilih warna, dan bingkai menjaga gambar tetap utuh. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.8500000000000005,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-border-to-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-border-to-video-id-916.mp4",
+  "poster": "out/add-border-to-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "f5ffbbbd4ff7a1e54b9bc1f4e147136c"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

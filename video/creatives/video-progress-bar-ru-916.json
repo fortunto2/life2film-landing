@@ -1,0 +1,449 @@
+{
+  "title": "Add Progress Bar to Video: free, online, in your browser — tool demo 9:16",
+  "product": "video-progress-bar-ru",
+  "format": "9:16",
+  "hook": "Полоса, что удерживает 100%",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Зрители уходят слишком рано?",
+      "dur": 3.5,
+      "scene": {
+        "kind": "plain",
+        "label": "Смахнули"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Полоса, что удерживает",
+      "value": "100%",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Полоса прогресса на видео · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 4.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/video-progress-bar.mp4",
+        "labels": [
+          "",
+          "Полоса прогресса"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-ru-run-916.mp4",
+      "from": 1.316,
+      "to": 4.301,
+      "step": 1,
+      "text": "Добавьте видео",
+      "dur": 3.7
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-progress-bar-ru-run-916.mp4",
+      "from": 4.301,
+      "to": 9.695,
+      "step": 2,
+      "text": "Добавьте полосу",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/video-progress-bar",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.5,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "100%",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.100000000000001,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Зрители",
+          0.0,
+          0.54
+        ],
+        [
+          "уходят",
+          0.54,
+          1.16
+        ],
+        [
+          "из",
+          1.16,
+          1.26
+        ],
+        [
+          "вашего",
+          1.26,
+          1.64
+        ],
+        [
+          "видео",
+          1.64,
+          1.9
+        ],
+        [
+          "слишком",
+          1.9,
+          2.24
+        ],
+        [
+          "рано?",
+          2.24,
+          2.82
+        ],
+        [
+          "Полоса,",
+          3.42,
+          4.18
+        ],
+        [
+          "которая",
+          4.18,
+          4.56
+        ],
+        [
+          "удерживает",
+          4.56,
+          5.34
+        ],
+        [
+          "зрителя.",
+          5.34,
+          5.78
+        ],
+        [
+          "Бесплатно,",
+          5.96,
+          6.72
+        ],
+        [
+          "прямо",
+          6.72,
+          7.04
+        ],
+        [
+          "в",
+          7.04,
+          7.26
+        ],
+        [
+          "браузере.",
+          7.26,
+          7.68
+        ],
+        [
+          "Бросьте",
+          8.24,
+          9.0
+        ],
+        [
+          "видео",
+          9.0,
+          9.28
+        ],
+        [
+          "сюда.",
+          9.28,
+          9.56
+        ],
+        [
+          "Оно",
+          9.78,
+          10.22
+        ],
+        [
+          "не",
+          10.22,
+          10.3
+        ],
+        [
+          "покинет",
+          10.3,
+          10.82
+        ],
+        [
+          "ваш",
+          10.82,
+          10.94
+        ],
+        [
+          "компьютер.",
+          10.94,
+          11.54
+        ],
+        [
+          "Она",
+          12.0,
+          12.38
+        ],
+        [
+          "заполняется,",
+          12.38,
+          13.06
+        ],
+        [
+          "пока",
+          13.1,
+          13.42
+        ],
+        [
+          "идет",
+          13.42,
+          13.84
+        ],
+        [
+          "видео.",
+          13.84,
+          14.22
+        ],
+        [
+          "Бесплатно",
+          15.16,
+          15.92
+        ],
+        [
+          "и",
+          15.92,
+          16.02
+        ],
+        [
+          "приватно.",
+          16.02,
+          16.64
+        ],
+        [
+          "Все",
+          16.7,
+          17.14
+        ],
+        [
+          "работает",
+          17.14,
+          17.56
+        ],
+        [
+          "на",
+          17.56,
+          17.78
+        ],
+        [
+          "вашем",
+          17.78,
+          18.08
+        ],
+        [
+          "компьютере.",
+          18.08,
+          18.6
+        ],
+        [
+          "Ничего",
+          18.64,
+          19.14
+        ],
+        [
+          "не",
+          19.14,
+          19.38
+        ],
+        [
+          "загружается.",
+          19.38,
+          19.88
+        ]
+      ],
+      "from": 8.3,
+      "to": 15.100000000000001
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-progress-bar-ru-voice.wav",
+      "text": "Зрители уходят из вашего видео слишком рано? Полоса, которая удерживает зрителя. Бесплатно, прямо в браузере. Бросьте видео сюда. Оно не покинет ваш компьютер. Она заполняется, пока идёт видео. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.650000000000002,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-progress-bar-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-progress-bar-ru-916.mp4",
+  "poster": "out/video-progress-bar-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3f27ee0aa6d00e79d82a14835c57811a"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

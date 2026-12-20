@@ -1,0 +1,595 @@
+{
+  "title": "Your 2026 in one video: free year recap maker — tool demo 16:9",
+  "product": "holiday-video-maker",
+  "format": "16:9",
+  "hook": "Your 2026 in 30 seconds 12 months",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Your year, lost in your phone?",
+      "dur": 4.8,
+      "scene": {
+        "kind": "many",
+        "label": "A year nobody scrolls",
+        "pics": [
+          "assets/fixtures/year/m01.jpg",
+          "assets/fixtures/year/m04.jpg",
+          "assets/fixtures/year/m07.jpg",
+          "assets/fixtures/year/m10.jpg",
+          "assets/fixtures/year/m12.jpg"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Nothing uploaded",
+        "iPhone app makes it for you"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Your 2026 in 30 seconds",
+      "value": "12",
+      "unit": "months",
+      "beat0": 0.0,
+      "tag": "Your 2026 in one video · free, online",
+      "at": 0.35,
+      "dur": 5.5,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/year/all.jpg",
+        "after": "assets/fixtures/out/holiday-video-maker.mp4",
+        "labels": [
+          "12 photos",
+          "One film"
+        ],
+        "row": true
+      },
+      "sub": "months",
+      "trust": [
+        "Free",
+        "Private",
+        "Nothing uploaded",
+        "iPhone app makes it for you"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-holiday-video-maker-run-169.mp4",
+      "from": 1.314,
+      "to": 3.578,
+      "step": 1,
+      "text": "Drop 12 months",
+      "dur": 3.1
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-holiday-video-maker-run-169.mp4",
+      "from": 3.578,
+      "to": 6.805,
+      "step": 2,
+      "text": "Add your title",
+      "dur": 4.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-holiday-video-maker-run-169.mp4",
+      "from": 6.805,
+      "to": 25.674,
+      "step": 3,
+      "text": "Cut to the music",
+      "dur": 3.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/holiday-video-maker",
+      "line": "Free · private · nothing uploaded",
+      "dur": 7.1,
+      "trust": [
+        "Free",
+        "Private",
+        "Nothing uploaded",
+        "iPhone app makes it for you"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.8,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "12"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 13.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 17.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "music"
+          }
+        },
+        {
+          "t": 21.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Twelve",
+          0.306,
+          0.786
+        ],
+        [
+          "months",
+          0.786,
+          1.106
+        ],
+        [
+          "of",
+          1.106,
+          1.266
+        ],
+        [
+          "photos,",
+          1.266,
+          1.886
+        ],
+        [
+          "and",
+          1.906,
+          2.146
+        ],
+        [
+          "nobody",
+          2.146,
+          2.626
+        ],
+        [
+          "will",
+          2.626,
+          2.786
+        ],
+        [
+          "ever",
+          2.786,
+          2.946
+        ],
+        [
+          "scroll",
+          2.946,
+          3.346
+        ],
+        [
+          "back",
+          3.346,
+          3.506
+        ],
+        [
+          "to",
+          3.506,
+          3.666
+        ],
+        [
+          "January.",
+          3.666,
+          4.526
+        ],
+        [
+          "Your",
+          4.962,
+          6.162
+        ],
+        [
+          "2026",
+          6.162,
+          6.162
+        ],
+        [
+          "in",
+          6.162,
+          6.322
+        ],
+        [
+          "thirty",
+          6.322,
+          6.722
+        ],
+        [
+          "seconds.",
+          6.722,
+          7.442
+        ],
+        [
+          "January",
+          7.442,
+          8.002
+        ],
+        [
+          "to",
+          8.002,
+          8.162
+        ],
+        [
+          "December,",
+          8.162,
+          8.722
+        ],
+        [
+          "every",
+          8.722,
+          9.042
+        ],
+        [
+          "cut",
+          9.042,
+          9.282
+        ],
+        [
+          "on",
+          9.282,
+          9.362
+        ],
+        [
+          "the",
+          9.362,
+          9.442
+        ],
+        [
+          "beat.",
+          9.442,
+          10.062
+        ],
+        [
+          "Drop",
+          10.466,
+          10.866
+        ],
+        [
+          "twelve",
+          10.866,
+          11.346
+        ],
+        [
+          "photos,",
+          11.346,
+          11.986
+        ],
+        [
+          "one",
+          11.986,
+          12.146
+        ],
+        [
+          "for",
+          12.146,
+          12.306
+        ],
+        [
+          "every",
+          12.306,
+          12.546
+        ],
+        [
+          "month.",
+          12.546,
+          13.166
+        ],
+        [
+          "Write",
+          13.57,
+          13.89
+        ],
+        [
+          "your",
+          13.89,
+          14.05
+        ],
+        [
+          "title",
+          14.05,
+          14.37
+        ],
+        [
+          "and",
+          14.37,
+          14.53
+        ],
+        [
+          "the",
+          14.53,
+          14.77
+        ],
+        [
+          "last",
+          14.77,
+          15.01
+        ],
+        [
+          "line:",
+          15.01,
+          15.49
+        ],
+        [
+          "Happy",
+          15.49,
+          15.89
+        ],
+        [
+          "New",
+          15.89,
+          16.13
+        ],
+        [
+          "Year",
+          16.13,
+          16.45
+        ],
+        [
+          "2027.",
+          16.45,
+          17.63
+        ],
+        [
+          "One",
+          18.082,
+          18.482
+        ],
+        [
+          "tap,",
+          18.482,
+          18.782
+        ],
+        [
+          "and",
+          18.802,
+          19.042
+        ],
+        [
+          "the",
+          19.042,
+          19.122
+        ],
+        [
+          "year",
+          19.122,
+          19.442
+        ],
+        [
+          "is",
+          19.442,
+          19.602
+        ],
+        [
+          "cut",
+          19.602,
+          19.842
+        ],
+        [
+          "to",
+          19.842,
+          20.002
+        ],
+        [
+          "the",
+          20.002,
+          20.082
+        ],
+        [
+          "music.",
+          20.082,
+          20.782
+        ],
+        [
+          "Free",
+          21.25,
+          21.65
+        ],
+        [
+          "in",
+          21.25,
+          21.65
+        ],
+        [
+          "your",
+          21.65,
+          21.81
+        ],
+        [
+          "browser",
+          21.81,
+          22.13
+        ],
+        [
+          "at",
+          22.13,
+          22.21
+        ],
+        [
+          "life2film.com.",
+          22.21,
+          23.71
+        ],
+        [
+          "Or",
+          23.81,
+          24.05
+        ],
+        [
+          "let",
+          24.05,
+          24.21
+        ],
+        [
+          "the",
+          24.21,
+          24.29
+        ],
+        [
+          "Life2Film",
+          24.29,
+          25.25
+        ],
+        [
+          "iPhone",
+          25.25,
+          25.65
+        ],
+        [
+          "app",
+          25.65,
+          25.89
+        ],
+        [
+          "make",
+          25.89,
+          26.05
+        ],
+        [
+          "your",
+          26.05,
+          26.29
+        ],
+        [
+          "year",
+          26.29,
+          26.61
+        ],
+        [
+          "film",
+          26.61,
+          26.91
+        ],
+        [
+          "by",
+          26.93,
+          27.09
+        ],
+        [
+          "itself.",
+          27.09,
+          27.71
+        ]
+      ],
+      "from": 10.200000000000001,
+      "to": 21.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/holiday-video-maker-voice.wav",
+      "text": "Twelve months of photos, and nobody will ever scroll back to January. Your 2026 in thirty seconds. January to December, every cut on the beat. Drop twelve photos, one for every month. Write your title and the last line: Happy New Year 2027. One tap, and the year is cut to the music. Free in your browser at life2film.com. Or let the Life2Film iPhone app make your year film by itself.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 4.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.950000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 17.549999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 20.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 21.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "qc": {
+    "readback": {
+      "ok": false,
+      "missing": [
+        {
+          "line": 1,
+          "word": "2026",
+          "at": 6.16
+        }
+      ],
+      "loops": []
+    },
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "54295427452374b3fbabf917481dcd4b"
+    }
+  },
+  "kind": "creative",
+  "id": "holiday-video-maker-169",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/holiday-video-maker-169.mp4",
+  "poster": "out/holiday-video-maker-169/poster.jpg"
+}

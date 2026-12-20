@@ -1,0 +1,457 @@
+{
+  "title": "Video to GIF: free, online, in your browser — tool demo 9:16",
+  "product": "video-to-gif-es",
+  "format": "9:16",
+  "hook": "Un GIF de cualquier clip GIF",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Lo quieres en GIF?",
+      "dur": 2.4,
+      "scene": {
+        "kind": "format",
+        "file": "clip.mp4",
+        "size": "38 MB",
+        "label": "El chat pide un GIF"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Un GIF de cualquier clip",
+      "value": "GIF",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Video a GIF · gratis, online",
+      "at": 0.35,
+      "dur": 3.7,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/video-to-gif.mp4",
+        "labels": [
+          "MP4",
+          "GIF"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-es-run-916.mp4",
+      "from": 1.311,
+      "to": 3.37,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-video-to-gif-es-run-916.mp4",
+      "from": 3.37,
+      "to": 11.049,
+      "step": 2,
+      "text": "Elige el momento",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/video-to-gif",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.4,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "GIF",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 9.399999999999999,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.299999999999999,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿El",
+          0.0,
+          0.24
+        ],
+        [
+          "chat",
+          0.24,
+          0.56
+        ],
+        [
+          "solo",
+          0.56,
+          0.94
+        ],
+        [
+          "acepta",
+          0.94,
+          1.46
+        ],
+        [
+          "GIF?",
+          1.46,
+          1.66
+        ],
+        [
+          "Un",
+          2.1,
+          2.66
+        ],
+        [
+          "GIF",
+          2.66,
+          2.96
+        ],
+        [
+          "de",
+          2.96,
+          3.1
+        ],
+        [
+          "cualquier",
+          3.1,
+          3.32
+        ],
+        [
+          "clip.",
+          3.32,
+          3.66
+        ],
+        [
+          "Gratis,",
+          4.02,
+          4.58
+        ],
+        [
+          "en",
+          4.58,
+          4.76
+        ],
+        [
+          "tu",
+          4.76,
+          4.86
+        ],
+        [
+          "navegador.",
+          4.86,
+          5.32
+        ],
+        [
+          "Suelta",
+          5.98,
+          6.54
+        ],
+        [
+          "un",
+          6.54,
+          6.66
+        ],
+        [
+          "video.",
+          6.66,
+          6.88
+        ],
+        [
+          "Nunca",
+          7.3,
+          7.86
+        ],
+        [
+          "sale",
+          7.86,
+          8.06
+        ],
+        [
+          "de",
+          8.06,
+          8.22
+        ],
+        [
+          "tu",
+          8.22,
+          8.3
+        ],
+        [
+          "equipo.",
+          8.3,
+          8.56
+        ],
+        [
+          "Inicio,",
+          9.66,
+          10.22
+        ],
+        [
+          "duración,",
+          10.22,
+          10.78
+        ],
+        [
+          "FPS",
+          11.06,
+          11.46
+        ],
+        [
+          "y",
+          11.46,
+          12.14
+        ],
+        [
+          "ancho.",
+          12.14,
+          12.6
+        ],
+        [
+          "Gratis",
+          13.5,
+          14.06
+        ],
+        [
+          "y",
+          14.06,
+          14.14
+        ],
+        [
+          "privado.",
+          14.14,
+          14.68
+        ],
+        [
+          "Se",
+          14.7,
+          15.1
+        ],
+        [
+          "ejecuta",
+          15.1,
+          15.64
+        ],
+        [
+          "en",
+          15.64,
+          15.66
+        ],
+        [
+          "tu",
+          15.66,
+          15.76
+        ],
+        [
+          "equipo",
+          15.76,
+          16.08
+        ],
+        [
+          "y",
+          16.08,
+          16.36
+        ],
+        [
+          "no",
+          16.36,
+          16.58
+        ],
+        [
+          "se",
+          16.58,
+          16.74
+        ],
+        [
+          "sube",
+          16.74,
+          17.04
+        ],
+        [
+          "nada.",
+          17.04,
+          17.16
+        ]
+      ],
+      "from": 6.0,
+      "to": 13.299999999999999
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/video-to-gif-es-voice.wav",
+      "text": "¿El chat solo acepta GIF? Un GIF de cualquier clip. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Inicio, duración, fps y ancho. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 5.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.049999999999999,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 13.85,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "video-to-gif-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/video-to-gif-es-916.mp4",
+  "poster": "out/video-to-gif-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "dfef04b6bbd183e30e7cb5d3c60fd1a1"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

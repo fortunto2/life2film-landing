@@ -1,0 +1,490 @@
+{
+  "title": "Add Text to Video: free, online, in your browser — tool demo 9:16",
+  "product": "add-text-to-video-es",
+  "format": "9:16",
+  "hook": "Un texto legible en todas partes Aa",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Nadie lo ve con sonido?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "muted",
+        "label": "Sin sonido"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Un texto legible en todas partes",
+      "value": "Aa",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Añadir texto al video · gratis, online",
+      "at": 0.35,
+      "dur": 4.8,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/clip1-sound.mp4",
+        "after": "assets/fixtures/out/add-text-to-video.mp4",
+        "labels": [
+          "Antes",
+          "Después"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-es-run-916.mp4",
+      "from": 1.307,
+      "to": 4.993,
+      "step": 1,
+      "text": "Suelta un video",
+      "dur": 3.3
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-add-text-to-video-es-run-916.mp4",
+      "from": 4.993,
+      "to": 10.949,
+      "step": 2,
+      "text": "Escribe tu texto",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/add-text-to-video",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "Aa",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "La",
+          0.0,
+          0.24
+        ],
+        [
+          "mayoría",
+          0.24,
+          0.46
+        ],
+        [
+          "ve",
+          0.46,
+          0.88
+        ],
+        [
+          "los",
+          0.88,
+          1.08
+        ],
+        [
+          "videos",
+          1.08,
+          1.38
+        ],
+        [
+          "sin",
+          1.38,
+          1.7
+        ],
+        [
+          "sonido.",
+          1.7,
+          2.22
+        ],
+        [
+          "Un",
+          2.92,
+          3.22
+        ],
+        [
+          "texto",
+          3.22,
+          3.5
+        ],
+        [
+          "legible",
+          3.5,
+          4.14
+        ],
+        [
+          "en",
+          4.14,
+          4.36
+        ],
+        [
+          "todas",
+          4.36,
+          4.66
+        ],
+        [
+          "partes.",
+          4.66,
+          5.1
+        ],
+        [
+          "Gratis,",
+          5.58,
+          6.18
+        ],
+        [
+          "en",
+          6.18,
+          6.42
+        ],
+        [
+          "tu",
+          6.42,
+          6.54
+        ],
+        [
+          "navegador.",
+          6.54,
+          7.06
+        ],
+        [
+          "Suelta",
+          7.64,
+          8.24
+        ],
+        [
+          "un",
+          8.24,
+          8.36
+        ],
+        [
+          "video.",
+          8.36,
+          8.58
+        ],
+        [
+          "Nunca",
+          8.96,
+          9.56
+        ],
+        [
+          "sale",
+          9.56,
+          9.76
+        ],
+        [
+          "de",
+          9.76,
+          9.92
+        ],
+        [
+          "tu",
+          9.92,
+          10.0
+        ],
+        [
+          "equipo.",
+          10.0,
+          10.26
+        ],
+        [
+          "Escríbelo.",
+          11.2,
+          11.8
+        ],
+        [
+          "Elige",
+          11.8,
+          12.3
+        ],
+        [
+          "arriba",
+          12.3,
+          12.54
+        ],
+        [
+          "o",
+          12.54,
+          12.9
+        ],
+        [
+          "abajo",
+          12.9,
+          13.2
+        ],
+        [
+          "y",
+          13.2,
+          13.58
+        ],
+        [
+          "se",
+          13.58,
+          13.7
+        ],
+        [
+          "lee",
+          13.7,
+          13.96
+        ],
+        [
+          "bien.",
+          13.96,
+          14.2
+        ],
+        [
+          "Gratis",
+          15.16,
+          15.76
+        ],
+        [
+          "y",
+          15.76,
+          15.84
+        ],
+        [
+          "privado.",
+          15.84,
+          16.38
+        ],
+        [
+          "Se",
+          16.4,
+          16.8
+        ],
+        [
+          "ejecuta",
+          16.8,
+          17.34
+        ],
+        [
+          "en",
+          17.34,
+          17.38
+        ],
+        [
+          "tu",
+          17.38,
+          17.46
+        ],
+        [
+          "equipo",
+          17.46,
+          17.76
+        ],
+        [
+          "y",
+          17.76,
+          18.06
+        ],
+        [
+          "no",
+          18.06,
+          18.28
+        ],
+        [
+          "se",
+          18.28,
+          18.44
+        ],
+        [
+          "sube",
+          18.44,
+          18.74
+        ],
+        [
+          "nada.",
+          18.74,
+          18.86
+        ]
+      ],
+      "from": 7.7,
+      "to": 15.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/add-text-to-video-es-voice.wav",
+      "text": "La mayoría ve los videos sin sonido. Un texto legible en todas partes. Gratis, en tu navegador. Suelta un video. Nunca sale de tu equipo. Escríbelo, elige arriba o abajo, y se lee bien. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.45,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.55,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "add-text-to-video-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/add-text-to-video-es-916.mp4",
+  "poster": "out/add-text-to-video-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "3ba2364eff7538109f7e0079d1685f20"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

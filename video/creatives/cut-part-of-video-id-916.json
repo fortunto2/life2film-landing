@@ -1,0 +1,436 @@
+{
+  "title": "Remove Part of a Video: free, online, in your browser — tool demo 9:16",
+  "product": "cut-part-of-video-id",
+  "format": "9:16",
+  "hook": "Hilang, sisanya menyambung CUT",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Satu momen merusak?",
+      "dur": 3.1,
+      "scene": {
+        "kind": "long",
+        "size": "4:20",
+        "label": "Satu momen buruk"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Hilang, sisanya menyambung",
+      "value": "CUT",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Hapus Bagian dari Video · gratis, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/talk.mp4",
+        "after": "assets/fixtures/out/cut-part-of-video.mp4",
+        "labels": [
+          "0:13.1",
+          "0:08.3 · −4.8 s"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-id-run-916.mp4",
+      "from": 1.31,
+      "to": 4.529,
+      "step": 1,
+      "text": "Masukkan video",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-cut-part-of-video-id-run-916.mp4",
+      "from": 4.529,
+      "to": 10.078,
+      "step": 2,
+      "text": "Potong keluar",
+      "dur": 3.0
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/id/tools/cut-part-of-video",
+      "line": "Gratis · privat · tanpa unggah",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privat",
+          "icon": "Private"
+        },
+        {
+          "text": "Jalan di komputer Anda",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Tanpa unggah",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Bisa lewat agen AI Anda",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.1,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "CUT",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.0,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 13.5,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Satu",
+          0.0,
+          0.54
+        ],
+        [
+          "momen",
+          0.54,
+          0.8
+        ],
+        [
+          "buruk",
+          0.8,
+          1.18
+        ],
+        [
+          "di",
+          1.18,
+          1.24
+        ],
+        [
+          "tengah",
+          1.24,
+          1.54
+        ],
+        [
+          "merusak",
+          1.54,
+          1.96
+        ],
+        [
+          "videonya?",
+          1.96,
+          2.4
+        ],
+        [
+          "Hilang,",
+          2.92,
+          3.64
+        ],
+        [
+          "sisanya",
+          3.66,
+          4.1
+        ],
+        [
+          "menyambung.",
+          4.1,
+          4.64
+        ],
+        [
+          "Gratis,",
+          4.7,
+          5.38
+        ],
+        [
+          "langsung",
+          5.38,
+          5.92
+        ],
+        [
+          "di",
+          5.92,
+          6.0
+        ],
+        [
+          "browser.",
+          6.0,
+          6.18
+        ],
+        [
+          "Masukkan",
+          6.76,
+          7.48
+        ],
+        [
+          "video,",
+          7.48,
+          7.72
+        ],
+        [
+          "tidak",
+          7.98,
+          8.34
+        ],
+        [
+          "keluar",
+          8.34,
+          8.64
+        ],
+        [
+          "dari",
+          8.64,
+          9.02
+        ],
+        [
+          "komputer",
+          9.02,
+          9.38
+        ],
+        [
+          "Anda.",
+          9.38,
+          9.6
+        ],
+        [
+          "Tandai",
+          10.22,
+          10.94
+        ],
+        [
+          "bagiannya,",
+          10.94,
+          11.6
+        ],
+        [
+          "sisanya",
+          11.68,
+          12.28
+        ],
+        [
+          "menyambung.",
+          12.28,
+          12.86
+        ],
+        [
+          "Gratis",
+          13.58,
+          14.3
+        ],
+        [
+          "dan",
+          14.3,
+          14.4
+        ],
+        [
+          "privat.",
+          14.4,
+          14.84
+        ],
+        [
+          "Jalan",
+          15.18,
+          15.68
+        ],
+        [
+          "di",
+          15.68,
+          15.8
+        ],
+        [
+          "komputer",
+          15.8,
+          16.12
+        ],
+        [
+          "Anda,",
+          16.12,
+          16.34
+        ],
+        [
+          "tidak",
+          16.52,
+          16.92
+        ],
+        [
+          "ada",
+          16.92,
+          17.14
+        ],
+        [
+          "yang",
+          17.14,
+          17.28
+        ],
+        [
+          "diunggah.",
+          17.28,
+          17.74
+        ]
+      ],
+      "from": 6.9,
+      "to": 13.5
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/cut-part-of-video-id-voice.wav",
+      "text": "Satu momen buruk di tengah merusak videonya? Hilang, sisanya menyambung. Gratis, langsung di browser. Masukkan video. Tidak keluar dari komputer Anda. Tandai bagiannya, sisanya menyambung. Gratis dan privat. Jalan di komputer Anda, tidak ada yang diunggah.",
+      "at": 0.0,
+      "lang": "id"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 13.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 14.05,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "cut-part-of-video-id-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/cut-part-of-video-id-916.mp4",
+  "poster": "out/cut-part-of-video-id-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "e490e1a8a59d8638052340334a561458"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

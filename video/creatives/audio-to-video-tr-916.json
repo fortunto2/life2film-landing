@@ -1,0 +1,416 @@
+{
+  "title": "Audio to Video: free, online, in your browser — tool demo 9:16",
+  "product": "audio-to-video-tr",
+  "format": "9:16",
+  "hook": "Sesin, video olarak MP4",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "YouTube MP3 almıyor mu?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "format",
+        "file": "track.mp3",
+        "size": "6.1 MB",
+        "label": "Sadece video"
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Sesin, video olarak",
+      "value": "MP4",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Sesten videoya · ücretsiz, online",
+      "at": 0.35,
+      "dur": 4.6,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "after": "assets/fixtures/out/audio-to-video.mp4",
+        "labels": [
+          "",
+          "Sesin, video olarak"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-tr-run-916.mp4",
+      "from": 1.309,
+      "to": 3.366,
+      "step": 1,
+      "text": "Şarkıyı bırak",
+      "dur": 3.2
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-to-video-tr-run-916.mp4",
+      "from": 3.366,
+      "to": 13.065,
+      "step": 2,
+      "text": "Videoyu yap",
+      "dur": 3.9
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tr/tools/audio-to-video",
+      "line": "Ücretsiz · özel · yüklenmez",
+      "dur": 5.0,
+      "trust": [
+        {
+          "text": "Ücretsiz",
+          "icon": "Free"
+        },
+        {
+          "text": "Özel",
+          "icon": "Private"
+        },
+        {
+          "text": "Bilgisayarında çalışır",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Yüklenmez",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "AI ajanınla çalışır",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP4",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 7.5,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.7,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 14.6,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "YouTube",
+          0.0,
+          0.42
+        ],
+        [
+          "tek",
+          0.42,
+          0.7
+        ],
+        [
+          "başına",
+          0.7,
+          1.1
+        ],
+        [
+          "mp3",
+          1.1,
+          1.48
+        ],
+        [
+          "kabul",
+          1.48,
+          1.7
+        ],
+        [
+          "etmiyor.",
+          1.7,
+          2.1
+        ],
+        [
+          "Sisin",
+          2.7,
+          3.5
+        ],
+        [
+          "video",
+          3.5,
+          3.9
+        ],
+        [
+          "olarak.",
+          3.9,
+          4.26
+        ],
+        [
+          "Ücretsiz",
+          4.68,
+          5.48
+        ],
+        [
+          "doğrudan",
+          5.48,
+          6.18
+        ],
+        [
+          "tarayıcında.",
+          6.18,
+          6.74
+        ],
+        [
+          "Şarkıyı",
+          7.24,
+          8.04
+        ],
+        [
+          "buraya",
+          8.04,
+          8.22
+        ],
+        [
+          "bırak.",
+          8.22,
+          8.48
+        ],
+        [
+          "Bilgisayarından",
+          8.68,
+          9.4
+        ],
+        [
+          "çıkmaz.",
+          9.4,
+          9.86
+        ],
+        [
+          "Sisin",
+          10.56,
+          11.36
+        ],
+        [
+          "bir",
+          11.36,
+          11.7
+        ],
+        [
+          "kapak",
+          11.7,
+          12.26
+        ],
+        [
+          "ve",
+          12.26,
+          12.4
+        ],
+        [
+          "onunla",
+          12.4,
+          12.92
+        ],
+        [
+          "oynayan",
+          12.92,
+          13.34
+        ],
+        [
+          "çubuklar.",
+          13.34,
+          13.88
+        ],
+        [
+          "Ücretsiz",
+          14.66,
+          15.46
+        ],
+        [
+          "ve",
+          15.46,
+          15.66
+        ],
+        [
+          "özel.",
+          15.66,
+          16.1
+        ],
+        [
+          "Bilgisayarında",
+          16.3,
+          17.1
+        ],
+        [
+          "çalışır,",
+          17.1,
+          17.64
+        ],
+        [
+          "hiçbir",
+          17.74,
+          18.06
+        ],
+        [
+          "şey",
+          18.06,
+          18.32
+        ],
+        [
+          "yüklenmez.",
+          18.32,
+          18.82
+        ]
+      ],
+      "from": 7.4,
+      "to": 14.6
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-to-video-tr-voice.wav",
+      "text": "YouTube tek başına MP3 kabul etmiyor. Sesin, video olarak. Ücretsiz, doğrudan tarayıcında. Şarkıyı buraya bırak. Bilgisayarından çıkmaz. Sesin, bir kapak ve onunla oynayan çubuklar. Ücretsiz ve özel. Bilgisayarında çalışır, hiçbir şey yüklenmez.",
+      "at": 0.0,
+      "lang": "tr"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 7.15,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.15,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-to-video-tr-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-to-video-tr-916.mp4",
+  "poster": "out/audio-to-video-tr-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "c320f47bafb5ce3c3b35ff71b0f674da"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

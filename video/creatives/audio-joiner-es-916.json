@@ -1,0 +1,470 @@
+{
+  "title": "Audio Joiner: free, online, in your browser — tool demo 9:16",
+  "product": "audio-joiner-es",
+  "format": "9:16",
+  "hook": "Unidos, en tu orden 1 archivo",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Tres grabaciones, un archivo?",
+      "dur": 3.7,
+      "scene": {
+        "kind": "many",
+        "label": "3 grabaciones"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Unidos, en tu orden",
+      "value": "1",
+      "unit": "archivo",
+      "beat0": 0.0,
+      "tag": "Unir audio · gratis, online",
+      "at": 0.35,
+      "dur": 7.4,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/audio-joiner-es-hear-before.wav",
+        "after": "assets/audio-joiner-es-hear-after.wav",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.6 MB"
+        ]
+      },
+      "sub": "archivo",
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 3.0,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-es-run-916.mp4",
+      "from": 1.313,
+      "to": 3.384,
+      "step": 1,
+      "text": "Suelta un audio",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-joiner-es-run-916.mp4",
+      "from": 3.384,
+      "to": 7.129,
+      "step": 2,
+      "text": "Únelos",
+      "dur": 4.2
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/audio-joiner",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.7,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1"
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 11.100000000000001,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 14.500000000000002,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 18.700000000000003,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿Tres",
+          0.0,
+          0.38
+        ],
+        [
+          "grabaciones",
+          0.38,
+          1.0
+        ],
+        [
+          "que",
+          1.0,
+          1.3
+        ],
+        [
+          "deberían",
+          1.3,
+          1.7
+        ],
+        [
+          "ser",
+          1.7,
+          1.94
+        ],
+        [
+          "un",
+          1.94,
+          2.24
+        ],
+        [
+          "solo",
+          2.24,
+          2.56
+        ],
+        [
+          "archivo?",
+          2.56,
+          3.08
+        ],
+        [
+          "Suelta",
+          11.08,
+          11.68
+        ],
+        [
+          "un",
+          11.68,
+          11.76
+        ],
+        [
+          "audio.",
+          11.76,
+          12.02
+        ],
+        [
+          "Nunca",
+          12.34,
+          12.94
+        ],
+        [
+          "sale",
+          12.94,
+          13.16
+        ],
+        [
+          "de",
+          13.16,
+          13.34
+        ],
+        [
+          "tu",
+          13.34,
+          13.4
+        ],
+        [
+          "equipo.",
+          13.4,
+          13.66
+        ],
+        [
+          "Define",
+          14.48,
+          15.08
+        ],
+        [
+          "el",
+          15.08,
+          15.2
+        ],
+        [
+          "orden,",
+          15.2,
+          15.5
+        ],
+        [
+          "añade",
+          15.7,
+          16.18
+        ],
+        [
+          "un",
+          16.18,
+          16.28
+        ],
+        [
+          "fundido",
+          16.28,
+          16.78
+        ],
+        [
+          "y",
+          16.78,
+          17.0
+        ],
+        [
+          "guarda",
+          17.0,
+          17.44
+        ],
+        [
+          "un",
+          17.44,
+          17.5
+        ],
+        [
+          "archivo.",
+          17.5,
+          17.9
+        ],
+        [
+          "Gratis",
+          18.86,
+          19.46
+        ],
+        [
+          "y",
+          19.46,
+          19.54
+        ],
+        [
+          "privado.",
+          19.54,
+          20.08
+        ],
+        [
+          "Se",
+          20.1,
+          20.5
+        ],
+        [
+          "ejecuta",
+          20.5,
+          21.04
+        ],
+        [
+          "en",
+          21.04,
+          21.06
+        ],
+        [
+          "tu",
+          21.06,
+          21.16
+        ],
+        [
+          "equipo",
+          21.16,
+          21.48
+        ],
+        [
+          "y",
+          21.48,
+          21.76
+        ],
+        [
+          "no",
+          21.76,
+          21.98
+        ],
+        [
+          "se",
+          21.98,
+          22.14
+        ],
+        [
+          "sube",
+          22.14,
+          22.44
+        ],
+        [
+          "nada.",
+          22.44,
+          22.56
+        ]
+      ],
+      "from": 11.000000000000002,
+      "to": 18.700000000000003
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-joiner-es-voice.wav",
+      "text": "¿Tres grabaciones que deberían ser un solo archivo? Unidos, en tu orden. Gratis, en tu navegador. Suelta un audio. Nunca sale de tu equipo. Define el orden, añade un fundido y guarda un archivo. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 10.750000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 14.150000000000002,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 18.35,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 19.250000000000004,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/audio-joiner-es-hear-before.wav",
+        "at": 4.2,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/audio-joiner-es-hear-after.wav",
+        "at": 7.55,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        4.05,
+        10.649999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "audio-joiner-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-joiner-es-916.mp4",
+  "poster": "out/audio-joiner-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "b75cb3a616cbb74777d2f218caf426d4"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

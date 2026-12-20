@@ -1,0 +1,420 @@
+{
+  "title": "Sped Up & Slowed + Reverb: free, online, in your browser — tool demo 9:16",
+  "product": "sped-up-slowed-reverb-ru",
+  "format": "9:16",
+  "hook": "Ускорено или замедлено 1.25×",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "Нужна версия sped up?",
+      "dur": 2.9,
+      "scene": {
+        "kind": "by-hand",
+        "label": "Часы в редакторе"
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Ускорено или замедлено",
+      "value": "1.25×",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Ускорить или замедлить песню · бесплатно, онлайн",
+      "at": 0.35,
+      "dur": 6.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/sped-up-slowed-reverb-ru-hear-before.wav",
+        "after": "assets/sped-up-slowed-reverb-ru-hear-after.wav",
+        "labels": [
+          "Оригинал",
+          "Ускорено · 1.25×"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ],
+      "hear": {
+        "at": 0.5,
+        "each": 2.4,
+        "gap": 0.35
+      }
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-ru-run-916.mp4",
+      "from": 1.31,
+      "to": 3.347,
+      "step": 1,
+      "text": "Добавьте песню",
+      "dur": 3.5
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-sped-up-slowed-reverb-ru-run-916.mp4",
+      "from": 3.347,
+      "to": 7.08,
+      "step": 2,
+      "text": "Выберите скорость",
+      "dur": 3.4
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/ru/tools/sped-up-slowed-reverb",
+      "line": "Бесплатно · приватно · без загрузки",
+      "dur": 5.7,
+      "trust": [
+        {
+          "text": "Бесплатно",
+          "icon": "Free"
+        },
+        {
+          "text": "Приватно",
+          "icon": "Private"
+        },
+        {
+          "text": "На вашем компьютере",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "Ничего не загружается",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Работает с ИИ-агентом",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 2.9,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "1.25×",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 9.1,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 12.6,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.0,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "Нужна",
+          0.0,
+          0.48
+        ],
+        [
+          "ускоренная",
+          0.48,
+          1.0
+        ],
+        [
+          "версия",
+          1.0,
+          1.5
+        ],
+        [
+          "вашей",
+          1.5,
+          1.8
+        ],
+        [
+          "песни?",
+          1.8,
+          2.24
+        ],
+        [
+          "Бросьте",
+          8.92,
+          9.62
+        ],
+        [
+          "песню",
+          9.62,
+          9.94
+        ],
+        [
+          "сюда.",
+          9.94,
+          10.14
+        ],
+        [
+          "Она",
+          10.26,
+          10.62
+        ],
+        [
+          "не",
+          10.62,
+          10.76
+        ],
+        [
+          "покинет",
+          10.76,
+          11.22
+        ],
+        [
+          "ваш",
+          11.22,
+          11.38
+        ],
+        [
+          "компьютер.",
+          11.38,
+          12.02
+        ],
+        [
+          "Ускорить",
+          12.62,
+          13.32
+        ],
+        [
+          "или",
+          13.32,
+          13.66
+        ],
+        [
+          "замедлить",
+          13.66,
+          14.38
+        ],
+        [
+          "с",
+          14.38,
+          14.46
+        ],
+        [
+          "реверберацией?",
+          14.46,
+          15.3
+        ],
+        [
+          "Бесплатно",
+          16.12,
+          16.82
+        ],
+        [
+          "и",
+          16.82,
+          16.92
+        ],
+        [
+          "приватно.",
+          16.92,
+          17.56
+        ],
+        [
+          "Все",
+          17.62,
+          18.04
+        ],
+        [
+          "работает",
+          18.04,
+          18.46
+        ],
+        [
+          "на",
+          18.46,
+          18.68
+        ],
+        [
+          "вашем",
+          18.68,
+          18.98
+        ],
+        [
+          "компьютере.",
+          18.98,
+          19.52
+        ],
+        [
+          "Ничего",
+          19.56,
+          20.04
+        ],
+        [
+          "не",
+          20.04,
+          20.28
+        ],
+        [
+          "загружается.",
+          20.28,
+          20.82
+        ]
+      ],
+      "from": 9.0,
+      "to": 16.0
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/sped-up-slowed-reverb-ru-voice.wav",
+      "text": "Нужна ускоренная версия вашей песни? Ускоренная, или замедленная с реверберацией. Бесплатно, прямо в браузере. Бросьте песню сюда. Она не покинет ваш компьютер. Ускорить, или замедлить с реверберацией. Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+      "at": 0.0,
+      "lang": "ru"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.55,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.75,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 12.25,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.55,
+        "gain": 0.5
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-ru-hear-before.wav",
+        "at": 3.4,
+        "gain": 1.0
+      },
+      {
+        "sound": "assets/sped-up-slowed-reverb-ru-hear-after.wav",
+        "at": 6.1499999999999995,
+        "gain": 1.0
+      }
+    ],
+    "quiet": [
+      [
+        3.25,
+        8.649999999999999
+      ]
+    ]
+  },
+  "kind": "creative",
+  "id": "sped-up-slowed-reverb-ru-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/sped-up-slowed-reverb-ru-916.mp4",
+  "poster": "out/sped-up-slowed-reverb-ru-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "1746e2d1b66a28ca84db8c851cbd1fbd"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

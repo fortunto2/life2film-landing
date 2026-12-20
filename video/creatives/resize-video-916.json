@@ -1,0 +1,441 @@
+{
+  "title": "Resize Video: free, online, in your browser — tool demo 9:16",
+  "product": "resize-video",
+  "format": "9:16",
+  "hook": "Smaller, same shape 720p",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "File too big to send?",
+      "dur": 3.0,
+      "scene": {
+        "kind": "too-big",
+        "file": "clip-4k.mp4",
+        "size": "4.1 GB"
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Smaller, same shape",
+      "value": "720p",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Resize Video · free, online",
+      "at": 0.35,
+      "dur": 3.9,
+      "mark": true,
+      "show": {
+        "kind": "video",
+        "before": "assets/fixtures/clips/big.mp4",
+        "after": "assets/fixtures/out/resize-video.mp4",
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1280×720 · 6.2 MB · −64%"
+        ]
+      },
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-run-916.mp4",
+      "from": 1.305,
+      "to": 3.349,
+      "step": 1,
+      "text": "Drop a video",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-resize-video-run-916.mp4",
+      "from": 3.349,
+      "to": 9.127,
+      "step": 2,
+      "text": "Pick the size",
+      "dur": 5.1
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/tools/resize-video",
+      "line": "Free · private · nothing uploaded",
+      "dur": 4.4,
+      "trust": [
+        "Free",
+        "Private",
+        "Runs on your computer",
+        "Nothing uploaded",
+        "Works with your AI agent"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 3.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "720p",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 6.9,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 10.3,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 15.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "A",
+          0.0,
+          0.24
+        ],
+        [
+          "4K",
+          0.24,
+          0.68
+        ],
+        [
+          "file",
+          0.68,
+          0.98
+        ],
+        [
+          "too",
+          0.98,
+          1.3
+        ],
+        [
+          "big",
+          1.3,
+          1.54
+        ],
+        [
+          "to",
+          1.54,
+          1.72
+        ],
+        [
+          "send",
+          1.72,
+          1.92
+        ],
+        [
+          "anywhere?",
+          1.92,
+          2.2
+        ],
+        [
+          "Smaller,",
+          3.12,
+          3.68
+        ],
+        [
+          "same",
+          3.68,
+          4.08
+        ],
+        [
+          "shape.",
+          4.08,
+          4.4
+        ],
+        [
+          "Free,",
+          4.62,
+          5.0
+        ],
+        [
+          "right",
+          5.2,
+          5.54
+        ],
+        [
+          "in",
+          5.54,
+          5.72
+        ],
+        [
+          "your",
+          5.72,
+          5.8
+        ],
+        [
+          "browser.",
+          5.8,
+          6.12
+        ],
+        [
+          "Drop",
+          6.7,
+          7.26
+        ],
+        [
+          "a",
+          7.26,
+          7.38
+        ],
+        [
+          "video",
+          7.38,
+          7.62
+        ],
+        [
+          "in.",
+          7.62,
+          7.9
+        ],
+        [
+          "It",
+          8.04,
+          8.32
+        ],
+        [
+          "never",
+          8.32,
+          8.68
+        ],
+        [
+          "leaves",
+          8.68,
+          8.98
+        ],
+        [
+          "your",
+          8.98,
+          9.16
+        ],
+        [
+          "computer.",
+          9.16,
+          9.44
+        ],
+        [
+          "4K",
+          10.36,
+          10.92
+        ],
+        [
+          "to",
+          10.92,
+          11.26
+        ],
+        [
+          "1080p,",
+          11.26,
+          12.04
+        ],
+        [
+          "1080p",
+          12.26,
+          13.22
+        ],
+        [
+          "to",
+          13.22,
+          13.5
+        ],
+        [
+          "720p.",
+          13.5,
+          14.62
+        ],
+        [
+          "Free",
+          15.2,
+          15.76
+        ],
+        [
+          "and",
+          15.76,
+          16.06
+        ],
+        [
+          "private.",
+          16.06,
+          16.46
+        ],
+        [
+          "It",
+          16.56,
+          16.98
+        ],
+        [
+          "runs",
+          16.98,
+          17.18
+        ],
+        [
+          "on",
+          17.18,
+          17.34
+        ],
+        [
+          "your",
+          17.34,
+          17.44
+        ],
+        [
+          "computer",
+          17.44,
+          17.84
+        ],
+        [
+          "and",
+          17.84,
+          18.16
+        ],
+        [
+          "nothing",
+          18.16,
+          18.52
+        ],
+        [
+          "is",
+          18.52,
+          18.72
+        ],
+        [
+          "uploaded.",
+          18.72,
+          18.98
+        ]
+      ],
+      "from": 6.800000000000001,
+      "to": 15.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/resize-video-voice.wav",
+      "text": "A 4K file too big to send anywhere? Smaller, same shape. Free, right in your browser. Drop a video in. It never leaves your computer. 4K to 1080p, 1080p to 720p. Free and private. It runs on your computer, and nothing is uploaded.",
+      "at": 0.0,
+      "lang": "en"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 2.65,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 6.550000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 9.95,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 15.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 15.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "resize-video-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/resize-video-916.mp4",
+  "poster": "out/resize-video-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "7672a84afcb3cd7c1a2fa5202aed54e5"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null,
+    "proof": {
+      "ok": true,
+      "ssim": 0.9971,
+      "changed": 0.0,
+      "why": "pictures differ (ssim 0.997, 0.0% of the frame changed)",
+      "measured": {
+        "kind": "picture",
+        "ssim": 0.9971,
+        "changed": 0.0,
+        "labels": [
+          "1920×1080 · 17.4 MB",
+          "1280×720 · 6.2 MB · −64%"
+        ]
+      }
+    }
+  }
+}

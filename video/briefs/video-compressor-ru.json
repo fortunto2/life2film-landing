@@ -1,0 +1,92 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/video-compressor/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Слишком большое, не отправить?",
+  "line": "Видео слишком большое, чтобы отправить?",
+  "icon": "clock",
+  "scene": {
+   "kind": "too-big",
+   "label": "Слишком большой"
+  }
+ },
+ "hook": {
+  "text": "Меньше, и видно цену",
+  "value": "−70%",
+  "unit": "",
+  "line": "Меньше, и видно, чего это стоило. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/big.mp4",
+   "after": "assets/fixtures/out/video-compressor.mp4",
+   "labels": [
+    "1920×1080 · 17.4 МБ",
+    "1920×1080 · 9.3 МБ · −47%"
+   ]
+  },
+  "tag": "Сжать видео · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте видео сюда. Оно не покинет ваш компьютер.",
+   "text": "Добавьте видео",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Без лимита на размер, ведь сервера нет.",
+   "text": "Сожмите",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Compress Video: free, online, in your browser",
+  "description": "Make a file smaller and see exactly what it cost. No size limit, because there is no server.",
+  "tags": [
+   "compress video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

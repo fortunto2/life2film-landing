@@ -1,0 +1,492 @@
+{
+  "title": "Audio Converter: free, online, in your browser — tool demo 9:16",
+  "product": "audio-converter-es",
+  "format": "9:16",
+  "hook": "Todo audio, todo formato MP3",
+  "hook_type": "result",
+  "slides": [
+    {
+      "type": "rings",
+      "act": "problem",
+      "mark": true,
+      "text": "¿Otra vez el formato incorrecto?",
+      "dur": 4.2,
+      "scene": {
+        "kind": "format",
+        "file": "song.m4a",
+        "size": "7.8 MB",
+        "label": "La app pide MP3"
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "text": "Todo audio, todo formato",
+      "value": "MP3",
+      "unit": "",
+      "beat0": 0.0,
+      "tag": "Convertidor de audio · gratis, online",
+      "at": 0.35,
+      "dur": 4.2,
+      "mark": true,
+      "show": {
+        "kind": "audio",
+        "before": "assets/fixtures/party-track.m4a",
+        "after": "assets/fixtures/out/audio-converter.mp3",
+        "labels": [
+          "M4A · 1.4 MB",
+          "MP3 · 1.4 MB"
+        ]
+      },
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-es-run-916.mp4",
+      "from": 1.31,
+      "to": 3.349,
+      "step": 1,
+      "text": "Suelta un audio",
+      "dur": 3.4
+    },
+    {
+      "type": "web",
+      "asset": "assets/capture-audio-converter-es-run-916.mp4",
+      "from": 3.349,
+      "to": 6.612,
+      "step": 2,
+      "text": "Elige el formato",
+      "dur": 4.6
+    },
+    {
+      "type": "rings",
+      "act": "end",
+      "mark": true,
+      "url": "life2film.com/es/tools/audio-converter",
+      "line": "Gratis · privado · sin subir nada",
+      "dur": 4.7,
+      "trust": [
+        {
+          "text": "Gratis",
+          "icon": "Free"
+        },
+        {
+          "text": "Privado",
+          "icon": "Private"
+        },
+        {
+          "text": "Se ejecuta en tu equipo",
+          "icon": "Runs on your computer"
+        },
+        {
+          "text": "No se sube nada",
+          "icon": "Nothing uploaded"
+        },
+        {
+          "text": "Funciona con tu agente de IA",
+          "icon": "Works with your AI agent"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "mark",
+      "keys": [
+        {
+          "t": 0.0,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "icon": "clock"
+          },
+          "emit": 0,
+          "disc": 0
+        },
+        {
+          "t": 4.2,
+          "at": "hero",
+          "r": 1,
+          "glyph": {
+            "text": "MP3",
+            "sub": ""
+          },
+          "emit": 0,
+          "disc": 0,
+          "morph": 0.3
+        },
+        {
+          "t": 8.4,
+          "at": "badge",
+          "glyph": {
+            "icon": "drop"
+          }
+        },
+        {
+          "t": 11.8,
+          "at": "badge",
+          "glyph": {
+            "icon": "spark"
+          }
+        },
+        {
+          "t": 16.4,
+          "at": "logo",
+          "glyph": {
+            "icon": "play",
+            "breathe": true
+          },
+          "pulse": false,
+          "morph": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "captions",
+      "words": [
+        [
+          "¿La",
+          0.0,
+          0.24
+        ],
+        [
+          "app",
+          0.24,
+          0.5
+        ],
+        [
+          "pide",
+          0.5,
+          1.0
+        ],
+        [
+          "MP3",
+          1.0,
+          1.74
+        ],
+        [
+          "y",
+          1.74,
+          2.18
+        ],
+        [
+          "tú",
+          2.18,
+          2.32
+        ],
+        [
+          "tienes",
+          2.32,
+          2.6
+        ],
+        [
+          "M4A?",
+          2.6,
+          3.46
+        ],
+        [
+          "Todo",
+          3.92,
+          4.48
+        ],
+        [
+          "audio,",
+          4.48,
+          4.9
+        ],
+        [
+          "todo",
+          5.1,
+          5.42
+        ],
+        [
+          "formato,",
+          5.42,
+          6.06
+        ],
+        [
+          "gratis",
+          6.12,
+          6.9
+        ],
+        [
+          "en",
+          6.9,
+          7.06
+        ],
+        [
+          "tu",
+          7.06,
+          7.2
+        ],
+        [
+          "navegador.",
+          7.2,
+          7.7
+        ],
+        [
+          "Suelta",
+          8.44,
+          9.0
+        ],
+        [
+          "un",
+          9.0,
+          9.06
+        ],
+        [
+          "audio.",
+          9.06,
+          9.34
+        ],
+        [
+          "Nunca",
+          9.7,
+          10.26
+        ],
+        [
+          "sale",
+          10.26,
+          10.46
+        ],
+        [
+          "de",
+          10.46,
+          10.62
+        ],
+        [
+          "tu",
+          10.62,
+          10.7
+        ],
+        [
+          "equipo.",
+          10.7,
+          10.96
+        ],
+        [
+          "Elige",
+          11.92,
+          12.48
+        ],
+        [
+          "MP3,",
+          12.48,
+          13.04
+        ],
+        [
+          "WAV",
+          13.38,
+          13.8
+        ],
+        [
+          "u",
+          13.8,
+          13.96
+        ],
+        [
+          "OGG",
+          13.96,
+          14.5
+        ],
+        [
+          "y",
+          14.5,
+          14.88
+        ],
+        [
+          "la",
+          14.88,
+          14.98
+        ],
+        [
+          "tasa",
+          14.98,
+          15.34
+        ],
+        [
+          "de",
+          15.34,
+          15.36
+        ],
+        [
+          "beats.",
+          15.36,
+          15.58
+        ],
+        [
+          "Gratis",
+          16.6,
+          17.16
+        ],
+        [
+          "y",
+          17.16,
+          17.24
+        ],
+        [
+          "privado.",
+          17.24,
+          17.78
+        ],
+        [
+          "Se",
+          17.8,
+          18.2
+        ],
+        [
+          "ejecuta",
+          18.2,
+          18.74
+        ],
+        [
+          "en",
+          18.74,
+          18.78
+        ],
+        [
+          "tu",
+          18.78,
+          18.86
+        ],
+        [
+          "equipo",
+          18.86,
+          19.16
+        ],
+        [
+          "y",
+          19.16,
+          19.46
+        ],
+        [
+          "no",
+          19.46,
+          19.68
+        ],
+        [
+          "se",
+          19.68,
+          19.84
+        ],
+        [
+          "sube",
+          19.84,
+          20.14
+        ],
+        [
+          "nada.",
+          20.14,
+          20.26
+        ]
+      ],
+      "from": 8.3,
+      "to": 16.4
+    }
+  ],
+  "audio": {
+    "voice": {
+      "file": "assets/audio-converter-es-voice.wav",
+      "text": "¿La app pide MP3 y tú tienes M4A? Todo audio, todo formato. Gratis, en tu navegador. Suelta un audio. Nunca sale de tu equipo. Elige MP3, WAV u OGG y la tasa de bits. Gratis y privado. Se ejecuta en tu equipo y no se sube nada.",
+      "at": 0.0,
+      "lang": "es"
+    },
+    "music": "lib:music/beat-128.m4a",
+    "music_gain": 0.12,
+    "sfx": [
+      {
+        "sound": "synth:hit",
+        "at": 0.0,
+        "gain": 0.45
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 3.85,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 8.05,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 11.450000000000001,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:whoosh",
+        "at": 16.049999999999997,
+        "gain": 0.3
+      },
+      {
+        "sound": "synth:pop",
+        "at": 16.95,
+        "gain": 0.5
+      }
+    ],
+    "quiet": []
+  },
+  "kind": "creative",
+  "id": "audio-converter-es-916",
+  "status": "rendered",
+  "generation": 1,
+  "out": "out/audio-converter-es-916.mp4",
+  "poster": "out/audio-converter-es-916/poster.jpg",
+  "qc": {
+    "render": {
+      "ok": true,
+      "broken": [],
+      "film": "9f415ed0ade6d9f4630c4ad63442a722"
+    },
+    "voice": null,
+    "safe_zone": null,
+    "captions": null,
+    "faces": null,
+    "hook_frame": null,
+    "critic": null,
+    "gate": null
+  }
+}

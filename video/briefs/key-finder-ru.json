@@ -1,0 +1,91 @@
+{
+ "draft": false,
+ "url": "https://life2film.com/ru/tools/key-finder/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "В какой тональности песня?",
+  "line": "Сводите две песни, а в какой они тональности?",
+  "icon": "clock",
+  "scene": {
+   "kind": "by-hand",
+   "label": "На слух, наугад"
+  }
+ },
+ "hook": {
+  "text": "Тональность и код Camelot",
+  "value": "8A",
+  "unit": "",
+  "line": "Тональность и код Camelot. Бесплатно, прямо в браузере.",
+  "show": {
+   "kind": "image",
+   "after": "assets/fixtures/out/key-finder-ru.png",
+   "labels": [
+    "",
+    "Тональность найдена"
+   ]
+  },
+  "tag": "Тональность песни · бесплатно, онлайн"
+ },
+ "steps": [
+  {
+   "line": "Бросьте песню сюда. Она не покинет ваш компьютер.",
+   "text": "Добавьте песню",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Он слышит тональность и даёт код Camelot.",
+   "text": "Бросьте песню",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Бесплатно и приватно. Всё работает на вашем компьютере, ничего не загружается.",
+  "text": "Бесплатно · приватно · без загрузки"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Song Key Finder: free, online, in your browser",
+  "description": "Find a song's key and its Camelot code for harmonic mixing, with a second guess when it is close.",
+  "tags": [
+   "song key finder",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ },
+ "lang": "ru",
+ "trust": [
+  {
+   "text": "Бесплатно",
+   "icon": "Free"
+  },
+  {
+   "text": "Приватно",
+   "icon": "Private"
+  },
+  {
+   "text": "На вашем компьютере",
+   "icon": "Runs on your computer"
+  },
+  {
+   "text": "Ничего не загружается",
+   "icon": "Nothing uploaded"
+  },
+  {
+   "text": "Работает с ИИ-агентом",
+   "icon": "Works with your AI agent"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "draft": true,
+ "url": "https://life2film.com/tools/burn-subtitles/",
+ "voice": "lib:voices/cartesia-molly",
+ "formats": [
+  "9:16"
+ ],
+ "fixtures": [],
+ "problem": {
+  "text": "Subtitles vanish on upload?",
+  "line": "Your subtitles disappear once you upload?",
+  "icon": "clock",
+  "scene": {
+   "kind": "muted",
+   "label": "Subtitles gone"
+  }
+ },
+ "hook": {
+  "text": "Captions burned in",
+  "value": "SRT",
+  "unit": "",
+  "line": "Captions burned in. Free, right in your browser.",
+  "show": {
+   "kind": "video",
+   "before": "assets/fixtures/clips/talk.mp4",
+   "after": "assets/fixtures/out/burn-subtitles.mp4",
+   "labels": [
+    "Before",
+    "After"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "line": "Drop a video in. It never leaves your computer.",
+   "text": "Drop a video",
+   "icon": "drop",
+   "from": "drop",
+   "to": "run"
+  },
+  {
+   "line": "Drop the video and the subtitle file.",
+   "text": "Burn them in",
+   "icon": "spark",
+   "from": "run",
+   "to": "end"
+  }
+ ],
+ "end": {
+  "line": "Free and private. It runs on your computer, and nothing is uploaded.",
+  "text": "Free · private · nothing uploaded"
+ },
+ "music": {
+  "file": "lib:music/beat-128.m4a",
+  "gain": 0.12
+ },
+ "youtube": {
+  "title": "Add Subtitles to Video: free, online, in your browser",
+  "description": "Burn an SRT or VTT file into a video, so the captions show everywhere it plays.",
+  "tags": [
+   "add subtitles to video",
+   "free",
+   "online",
+   "no upload"
+  ],
+  "links": []
+ }
+}
