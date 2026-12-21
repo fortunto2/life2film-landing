@@ -73,7 +73,16 @@ export function cannotDecodeVideoMessage(): string {
 export const DECODER_STOPPED_MESSAGE =
   "This browser's video decoder stopped partway through that file. Reload the page and try once more; if it stops again, convert the file to MP4 (H.264, 1080p or smaller) and choose it again.";
 
+/**
+ * The browser opened the video but its decoder failed when asked for a later frame (`seek` in
+ * `frames.ts`): the file is damaged there or its codec trips this decoder midway. Reached people as
+ * «seek to 6.52s failed» on scene-detector (Chrome 159 / Windows, 7 days to 21 Dec 2026).
+ */
+export const SEEK_FAILED_MESSAGE =
+  'The browser could not read part of that video (the file may be damaged there, or its codec trips this browser). Convert it to MP4 (H.264) and choose it again.';
+
 export function explainFailure(error: unknown): string | null {
+  if (error instanceof Error && error.name === 'SeekError') return SEEK_FAILED_MESSAGE;
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
   if (error instanceof Error && error.name === 'EncodingError' && /decod/i.test(error.message)) return DECODER_STOPPED_MESSAGE;

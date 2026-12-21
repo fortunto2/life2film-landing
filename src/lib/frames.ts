@@ -55,7 +55,11 @@ export function seek(video: HTMLVideoElement, seconds: number): Promise<void> {
     const failed = () => {
       video.removeEventListener('seeked', done);
       video.removeEventListener('error', failed);
-      reject(new Error(`seek to ${target.toFixed(2)}s failed`));
+      // Named, so `explainFailure` can turn it into a sentence: «seek to 6.52s failed» reached people raw
+      // on /pt/tools/scene-detector/ (Chrome 159 / Windows, 2 events, 7 days to 21 Dec 2026).
+      const error = new Error(`seek to ${target.toFixed(2)}s failed`);
+      error.name = 'SeekError';
+      reject(error);
     };
 
     video.addEventListener('seeked', done);

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODERS_BUSY_MESSAGE, explainFailure, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
+import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODERS_BUSY_MESSAGE, explainFailure, SEEK_FAILED_MESSAGE, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
 import { FILE_LOST_MESSAGE, STALE_PAGE_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
@@ -20,6 +20,10 @@ describe('explainFailure', () => {
     expect(explainFailure(err('QuotaExceededError', 'The operation failed because it would cause the application to exceed its storage quota.'))).toBe(STORAGE_FULL_MESSAGE);
     expect(explainFailure(err('QuotaExceededError', 'The system ran out of platform encoders.'))).toBe(ENCODERS_BUSY_MESSAGE);
     expect(explainFailure(err('UnknownError', 'The operation failed for an unknown transient reason (e.g. out of memory).'))).toBe(OUT_OF_MEMORY_MESSAGE);
+  });
+  test('a seek the decoder could not reach gets a sentence', () => {
+    expect(explainFailure(err('SeekError', 'seek to 6.52s failed'))).toBe(SEEK_FAILED_MESSAGE);
+    expect(explainFailure(new Error('seek to 6.52s failed'))).toBeNull();
   });
   test('errors that already speak are left alone', () => {
     expect(explainFailure(new Error('The timeline is empty.'))).toBeNull();
