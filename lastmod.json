@@ -404,8 +404,8 @@
   "lastmod": "2026-12-17"
  },
  "/blog/": {
-  "hash": "27d29e53d29ecfb4",
-  "lastmod": "2026-12-17"
+  "hash": "dc39f2741fdb1112",
+  "lastmod": "2026-12-21"
  },
  "/blog/auto-beat-sync-apps/": {
   "hash": "27d0310f2d299678",
@@ -492,8 +492,8 @@
   "lastmod": "2026-12-17"
  },
  "/es/blog/": {
-  "hash": "c447af748de44d39",
-  "lastmod": "2026-12-18"
+  "hash": "c7a6ce2658e7801f",
+  "lastmod": "2026-12-21"
  },
  "/es/guides/christmas-greeting-video/": {
   "hash": "4b737c32a4088bf5",
@@ -511,9 +511,13 @@
   "hash": "10f9275ba1cda4bb",
   "lastmod": "2026-12-17"
  },
+ "/es/guides/new-year-video/": {
+  "hash": "3bc2c9291d92439c",
+  "lastmod": "2026-12-21"
+ },
  "/es/guides/year-in-review-video/": {
-  "hash": "97257e614e0d88c5",
-  "lastmod": "2026-12-17"
+  "hash": "a29e41a65a5d5c0d",
+  "lastmod": "2026-12-21"
  },
  "/es/privacy/": {
   "hash": "86de69ade0efdda9",
@@ -560,8 +564,8 @@
   "lastmod": "2026-12-17"
  },
  "/es/tools/auto-montage/": {
-  "hash": "d69bade9cbe4c734",
-  "lastmod": "2026-12-18"
+  "hash": "74de852fe5c48342",
+  "lastmod": "2026-12-21"
  },
  "/es/tools/auto-subtitles/": {
   "hash": "ea5675944e634bc2",
@@ -576,8 +580,8 @@
   "lastmod": "2026-12-18"
  },
  "/es/tools/bpm-detector/": {
-  "hash": "3a7a8726f28a2c0a",
-  "lastmod": "2026-12-17"
+  "hash": "eeac02fd15960e1e",
+  "lastmod": "2026-12-21"
  },
  "/es/tools/burn-subtitles/": {
   "hash": "035271ef40b7abf5",
@@ -600,8 +604,8 @@
   "lastmod": "2026-12-17"
  },
  "/es/tools/holiday-video-maker/": {
-  "hash": "f162b645ee67d83e",
-  "lastmod": "2026-12-18"
+  "hash": "73dd51a203ebab58",
+  "lastmod": "2026-12-21"
  },
  "/es/tools/key-finder/": {
   "hash": "528df9a7e5a55ec6",
@@ -620,8 +624,8 @@
   "lastmod": "2026-12-17"
  },
  "/es/tools/photos-to-video/": {
-  "hash": "e49333176eda1d81",
-  "lastmod": "2026-12-17"
+  "hash": "d53e1ce3ce0851db",
+  "lastmod": "2026-12-21"
  },
  "/es/tools/remove-audio-from-video/": {
   "hash": "82ff9f3c4785dbfe",
@@ -907,6 +911,10 @@
   "hash": "40c463a59a3e1b6e",
   "lastmod": "2026-12-17"
  },
+ "/guides/new-year-video/": {
+  "hash": "e5e536c745bcc016",
+  "lastmod": "2026-12-21"
+ },
  "/id/": {
   "hash": "693cf10341e6f601",
   "lastmod": "2026-12-17"
@@ -916,8 +924,8 @@
   "lastmod": "2026-12-17"
  },
  "/id/blog/": {
-  "hash": "09b706b058d95819",
-  "lastmod": "2026-12-17"
+  "hash": "100fc442105347eb",
+  "lastmod": "2026-12-21"
  },
  "/id/guides/edit-video-with-ai-agents/": {
   "hash": "c1264efaff37dad7",
@@ -930,6 +938,10 @@
  "/id/guides/edit-video-with-claude-code/": {
   "hash": "51fdb776495189fc",
   "lastmod": "2026-12-17"
+ },
+ "/id/guides/year-in-review-video/": {
+  "hash": "d71d017ec274a2df",
+  "lastmod": "2026-12-21"
  },
  "/id/privacy/": {
   "hash": "2dd047cb440745a0",
@@ -988,8 +1000,8 @@
   "lastmod": "2026-12-17"
  },
  "/id/tools/bpm-detector/": {
-  "hash": "40d61a7bfce395d1",
-  "lastmod": "2026-12-17"
+  "hash": "8fe9b373d2d217f4",
+  "lastmod": "2026-12-21"
  },
  "/id/tools/burn-subtitles/": {
   "hash": "1b9608110c8e95f0",
@@ -1028,8 +1040,8 @@
   "lastmod": "2026-12-17"
  },
  "/id/tools/photos-to-video/": {
-  "hash": "2fb76412909be502",
-  "lastmod": "2026-12-17"
+  "hash": "b1e78a3645cbca44",
+  "lastmod": "2026-12-21"
  },
  "/id/tools/remove-audio-from-video/": {
   "hash": "a6c8f48d7fb19c06",
@@ -1312,8 +1324,8 @@
   "lastmod": "2026-12-17"
  },
  "/pt/blog/": {
-  "hash": "508ffc10a634e57c",
-  "lastmod": "2026-12-18"
+  "hash": "ffe93bd890385fac",
+  "lastmod": "2026-12-21"
  },
  "/pt/guides/christmas-greeting-video/": {
   "hash": "7f79cf51e7ff15ea",
@@ -1331,9 +1343,13 @@
   "hash": "823213eef043f46f",
   "lastmod": "2026-12-17"
  },
+ "/pt/guides/new-year-video/": {
+  "hash": "050f9e3ee439a99b",
+  "lastmod": "2026-12-21"
+ },
  "/pt/guides/year-in-review-video/": {
-  "hash": "4232fd28229a47f3",
-  "lastmod": "2026-12-17"
+  "hash": "4f50f4bddd892838",
+  "lastmod": "2026-12-21"
  },
  "/pt/privacy/": {
   "hash": "7da920664b7d74a8",
@@ -1380,8 +1396,8 @@
   "lastmod": "2026-12-17"
  },
  "/pt/tools/auto-montage/": {
-  "hash": "1b6f3061d18decc3",
-  "lastmod": "2026-12-18"
+  "hash": "b98c7f2c029d9664",
+  "lastmod": "2026-12-21"
  },
  "/pt/tools/auto-subtitles/": {
   "hash": "c01c248dc22aa9d0",
@@ -1396,8 +1412,8 @@
   "lastmod": "2026-12-18"
  },
  "/pt/tools/bpm-detector/": {
-  "hash": "4320cb7f5c6ae7bb",
-  "lastmod": "2026-12-17"
+  "hash": "9cfcff822a9a5865",
+  "lastmod": "2026-12-21"
  },
  "/pt/tools/burn-subtitles/": {
   "hash": "50229864436fb5ff",
@@ -1420,8 +1436,8 @@
   "lastmod": "2026-12-17"
  },
  "/pt/tools/holiday-video-maker/": {
-  "hash": "f75e73b02abe68d8",
-  "lastmod": "2026-12-18"
+  "hash": "a008b7ea1c70f2ca",
+  "lastmod": "2026-12-21"
  },
  "/pt/tools/key-finder/": {
   "hash": "aa3938e17f014489",
@@ -1440,8 +1456,8 @@
   "lastmod": "2026-12-17"
  },
  "/pt/tools/photos-to-video/": {
-  "hash": "bbafabe2aee17dd2",
-  "lastmod": "2026-12-17"
+  "hash": "4a6f181f8f870844",
+  "lastmod": "2026-12-21"
  },
  "/pt/tools/remove-audio-from-video/": {
   "hash": "4a9b792a03de8233",
@@ -1736,12 +1752,12 @@
   "lastmod": "2026-12-17"
  },
  "/ru/guides/new-year-video/": {
-  "hash": "f27867e09c7a51bd",
-  "lastmod": "2026-12-17"
+  "hash": "4d92379867b89131",
+  "lastmod": "2026-12-21"
  },
  "/ru/guides/year-in-review-video/": {
-  "hash": "064038ef2e433511",
-  "lastmod": "2026-12-17"
+  "hash": "cc5491e2e7e1e9d4",
+  "lastmod": "2026-12-21"
  },
  "/ru/privacy/": {
   "hash": "3beaa42f02a79442",
@@ -1840,8 +1856,8 @@
   "lastmod": "2026-12-17"
  },
  "/ru/tools/holiday-video-maker/": {
-  "hash": "cec00a398cf2677c",
-  "lastmod": "2026-12-18"
+  "hash": "932ba5869a277b9a",
+  "lastmod": "2026-12-21"
  },
  "/ru/tools/key-finder/": {
   "hash": "d12788ecac1cac7e",
@@ -1980,184 +1996,188 @@
   "lastmod": "2026-12-17"
  },
  "/ru/watch/add-border-to-video/": {
-  "hash": "37d62271a4e4576f",
-  "lastmod": "2026-12-17"
+  "hash": "71048eaff525ff38",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/add-logo-to-video/": {
-  "hash": "60393bdc9354c4c5",
-  "lastmod": "2026-12-17"
+  "hash": "7ccd8cb63596cfb8",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/add-music-to-video/": {
-  "hash": "7390bd44348235d9",
-  "lastmod": "2026-12-17"
+  "hash": "cf32badc41ef7b27",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/add-text-to-video/": {
-  "hash": "b288fc274ae514a7",
-  "lastmod": "2026-12-17"
+  "hash": "48d9537ef68b993a",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/audio-converter/": {
-  "hash": "dcc1efe6c2f905d9",
-  "lastmod": "2026-12-17"
+  "hash": "ff530056e092a798",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/audio-cutter/": {
-  "hash": "bb8b6792ce58fc9a",
-  "lastmod": "2026-12-17"
+  "hash": "8911413593fbd87a",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/audio-joiner/": {
-  "hash": "664a7763c82adad8",
-  "lastmod": "2026-12-17"
+  "hash": "b3fe7a7a6e9c7f13",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/audio-to-video/": {
-  "hash": "9d300104c32557ee",
-  "lastmod": "2026-12-17"
+  "hash": "98e4deeccbe69d46",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/auto-subtitles/": {
-  "hash": "a260812289a1e6dc",
-  "lastmod": "2026-12-17"
+  "hash": "34aa0f63bddfa3a1",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/blur-background-video/": {
-  "hash": "69bf769b3e024178",
-  "lastmod": "2026-12-17"
+  "hash": "9c237cf0d2dbd6f7",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/boomerang-video/": {
-  "hash": "20ec43622c7b020a",
-  "lastmod": "2026-12-17"
+  "hash": "510373623067ade3",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/burn-subtitles/": {
-  "hash": "95c333d60850025d",
-  "lastmod": "2026-12-17"
+  "hash": "bf5dbeb5c6ad2667",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/change-key/": {
-  "hash": "20143799356e9a48",
-  "lastmod": "2026-12-17"
+  "hash": "849ba3997dbd0513",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/crop-video/": {
-  "hash": "7f90dd86bc3fa5d5",
-  "lastmod": "2026-12-17"
+  "hash": "a0d5e36a67822cfc",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/cut-part-of-video/": {
-  "hash": "714881f8d3726123",
-  "lastmod": "2026-12-17"
+  "hash": "c6072a99daa60983",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/fade-video/": {
-  "hash": "28a518a822537ea3",
-  "lastmod": "2026-12-17"
+  "hash": "63cd6f888403dda8",
+  "lastmod": "2026-12-21"
+ },
+ "/ru/watch/holiday-video-maker/": {
+  "hash": "1a903fea1de1be06",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/key-finder/": {
-  "hash": "7a0654f47a657e25",
-  "lastmod": "2026-12-17"
+  "hash": "fb36c1aef9926725",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/loop-video/": {
-  "hash": "efc02813eddb77d2",
-  "lastmod": "2026-12-17"
+  "hash": "bde1660824e71571",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/merge-videos/": {
-  "hash": "8b6305205492a3f9",
-  "lastmod": "2026-12-17"
+  "hash": "13e50fdabc7ca77e",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/normalize-audio/": {
-  "hash": "3534e1f0a3f6506e",
-  "lastmod": "2026-12-17"
+  "hash": "4f33a9a55bed033c",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/photos-to-video/": {
-  "hash": "95beffc307595972",
-  "lastmod": "2026-12-17"
+  "hash": "41e20c563fdd5f19",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/remove-audio-from-video/": {
-  "hash": "5d4c09827bebd644",
-  "lastmod": "2026-12-17"
+  "hash": "b3f847f9806179be",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/remove-background-noise/": {
-  "hash": "cb5bf18b96704390",
-  "lastmod": "2026-12-17"
+  "hash": "044f92e984272f25",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/remove-silence-from-video/": {
-  "hash": "53a4425822affc29",
-  "lastmod": "2026-12-17"
+  "hash": "b21e36d5cd59a355",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/remove-video-background/": {
-  "hash": "23dd58560dd35722",
-  "lastmod": "2026-12-17"
+  "hash": "89f3acb1c6fc420a",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/resize-video/": {
-  "hash": "61c0ed6683a65a8d",
-  "lastmod": "2026-12-17"
+  "hash": "b9cdc5b6e0af0d3c",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/reverse-video/": {
-  "hash": "a032ceeebe02027a",
-  "lastmod": "2026-12-17"
+  "hash": "e1bece25e95ad5f7",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/rotate-video/": {
-  "hash": "1a9e217250ad45c0",
-  "lastmod": "2026-12-17"
+  "hash": "4c4afc0014285341",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/sped-up-slowed-reverb/": {
-  "hash": "1c4953d21b156797",
-  "lastmod": "2026-12-17"
+  "hash": "2044a470b84cbf0a",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/split-screen-video/": {
-  "hash": "d04eab0f60194879",
-  "lastmod": "2026-12-17"
+  "hash": "f5563ce154b90fe6",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/tiktok-captions/": {
-  "hash": "119b28d53d3cd366",
-  "lastmod": "2026-12-17"
+  "hash": "24d0b9a8ed63b9ab",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-collage/": {
-  "hash": "96b3f4fab6ed8868",
-  "lastmod": "2026-12-17"
+  "hash": "d94f508cca74147d",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-compressor/": {
-  "hash": "c0836d50ee6ba745",
-  "lastmod": "2026-12-17"
+  "hash": "2f976ed84182c01c",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-converter/": {
-  "hash": "3e60fc4a45e998b7",
-  "lastmod": "2026-12-17"
+  "hash": "31a58eeb05ad8b04",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-editor/": {
-  "hash": "f19de1ce32cee67b",
-  "lastmod": "2026-12-17"
+  "hash": "06cccd86f0f06ab8",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-filters/": {
-  "hash": "03afa427655d39f4",
-  "lastmod": "2026-12-17"
+  "hash": "b16ef993b91713ea",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-info/": {
-  "hash": "17dbd72a2d7c7542",
-  "lastmod": "2026-12-17"
+  "hash": "bf7e58afbe732a9c",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-progress-bar/": {
-  "hash": "64176cd584ae16f8",
-  "lastmod": "2026-12-17"
+  "hash": "3cf186ffc8ffb6d0",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-speed/": {
-  "hash": "c2c305710d7398a1",
-  "lastmod": "2026-12-17"
+  "hash": "e3e3c92774ae3388",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-splitter/": {
-  "hash": "0dd59c0064f94ca9",
-  "lastmod": "2026-12-17"
+  "hash": "b2f412d51abeeb35",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-to-frames/": {
-  "hash": "22b58cbdcef1f9c7",
-  "lastmod": "2026-12-17"
+  "hash": "a6f8257b6b05f991",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-to-gif/": {
-  "hash": "7cbf6e0855980460",
-  "lastmod": "2026-12-17"
+  "hash": "ae606d8f383d69af",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-to-mp3/": {
-  "hash": "9608792be922f234",
-  "lastmod": "2026-12-17"
+  "hash": "5c4184402a063656",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-trimmer/": {
-  "hash": "d7bb67d603f69927",
-  "lastmod": "2026-12-17"
+  "hash": "266dba6f9e677882",
+  "lastmod": "2026-12-21"
  },
  "/ru/watch/video-volume-booster/": {
-  "hash": "a3ea1a11945c2e0f",
-  "lastmod": "2026-12-17"
+  "hash": "33a204ab6930f7a7",
+  "lastmod": "2026-12-21"
  },
  "/studio/": {
   "hash": "39a7951eaf6d9568",
@@ -2256,8 +2276,8 @@
   "lastmod": "2026-12-17"
  },
  "/tools/holiday-video-maker/": {
-  "hash": "550221b4623708ce",
-  "lastmod": "2026-12-18"
+  "hash": "b70c2da9ad816d9b",
+  "lastmod": "2026-12-21"
  },
  "/tools/key-finder/": {
   "hash": "3848ca05fa0f273d",
@@ -2420,12 +2440,12 @@
   "lastmod": "2026-12-17"
  },
  "/tr/guides/new-year-video/": {
-  "hash": "6d8431b8033b5f53",
-  "lastmod": "2026-12-18"
+  "hash": "7ba1d182c6b30385",
+  "lastmod": "2026-12-21"
  },
  "/tr/guides/year-in-review-video/": {
-  "hash": "e25785eb9a3f5fb2",
-  "lastmod": "2026-12-17"
+  "hash": "b19a3847ede8cbe8",
+  "lastmod": "2026-12-21"
  },
  "/tr/privacy/": {
   "hash": "3c8a85e0c2f1a3ca",
@@ -2516,8 +2536,8 @@
   "lastmod": "2026-12-17"
  },
  "/tr/tools/holiday-video-maker/": {
-  "hash": "5f214cfc03008e31",
-  "lastmod": "2026-12-18"
+  "hash": "75ba30148de6e780",
+  "lastmod": "2026-12-21"
  },
  "/tr/tools/key-finder/": {
   "hash": "0d42c5e01f51df2d",
@@ -2808,211 +2828,215 @@
   "lastmod": "2026-12-17"
  },
  "/watch/add-border-to-video/": {
-  "hash": "d27aa8cde8c7f33a",
-  "lastmod": "2026-12-17"
+  "hash": "cc03d403175dafe9",
+  "lastmod": "2026-12-21"
  },
  "/watch/add-logo-to-video/": {
-  "hash": "9f38fe22287f6ff4",
-  "lastmod": "2026-12-17"
+  "hash": "3adaf6f10a81991f",
+  "lastmod": "2026-12-21"
  },
  "/watch/add-music-to-video/": {
-  "hash": "0af8ddf4f9b6ea55",
-  "lastmod": "2026-12-17"
+  "hash": "93c5f80fb795d327",
+  "lastmod": "2026-12-21"
  },
  "/watch/add-text-to-video/": {
-  "hash": "08fd0f0d3013a68a",
-  "lastmod": "2026-12-17"
+  "hash": "aedcc7c69e66ac0f",
+  "lastmod": "2026-12-21"
  },
  "/watch/audio-converter/": {
-  "hash": "7f6fee23b7363835",
-  "lastmod": "2026-12-17"
+  "hash": "a29660ac9e5c7c03",
+  "lastmod": "2026-12-21"
  },
  "/watch/audio-cutter/": {
-  "hash": "6ca73c27b13c1fc9",
-  "lastmod": "2026-12-17"
+  "hash": "bbabae537907049f",
+  "lastmod": "2026-12-21"
  },
  "/watch/audio-joiner/": {
-  "hash": "e7bf9d2cd60eeaa0",
-  "lastmod": "2026-12-17"
+  "hash": "b8596471381daf42",
+  "lastmod": "2026-12-21"
  },
  "/watch/audio-to-video/": {
-  "hash": "23beec8283f52417",
-  "lastmod": "2026-12-17"
+  "hash": "d1b9c9fce51678a2",
+  "lastmod": "2026-12-21"
  },
  "/watch/auto-montage/": {
-  "hash": "24dd80a45912402f",
-  "lastmod": "2026-12-17"
+  "hash": "1ffe66b4879b8318",
+  "lastmod": "2026-12-21"
  },
  "/watch/auto-subtitles/": {
-  "hash": "a712c5e45e4ad670",
-  "lastmod": "2026-12-17"
+  "hash": "5fa0cc992e4ae6bc",
+  "lastmod": "2026-12-21"
  },
  "/watch/blur-background-video/": {
-  "hash": "85dbd64d84259a77",
-  "lastmod": "2026-12-17"
+  "hash": "fff146166d7dc158",
+  "lastmod": "2026-12-21"
  },
  "/watch/boomerang-video/": {
-  "hash": "d8fee4b21f048b7e",
-  "lastmod": "2026-12-17"
+  "hash": "82c852224bc3a999",
+  "lastmod": "2026-12-21"
  },
  "/watch/bpm-detector/": {
-  "hash": "0ce4c8ec713a8815",
-  "lastmod": "2026-12-17"
+  "hash": "3858cfed30295eed",
+  "lastmod": "2026-12-21"
  },
  "/watch/burn-subtitles/": {
-  "hash": "b32e2fc1429877fa",
-  "lastmod": "2026-12-17"
+  "hash": "d76563e63a90a562",
+  "lastmod": "2026-12-21"
  },
  "/watch/change-key/": {
-  "hash": "f91166f9f1ad9d89",
-  "lastmod": "2026-12-17"
+  "hash": "d5ef84e8fbfcaa7a",
+  "lastmod": "2026-12-21"
  },
  "/watch/crop-video/": {
-  "hash": "86dea9093c14094b",
-  "lastmod": "2026-12-17"
+  "hash": "f8431b4ca5b46e3d",
+  "lastmod": "2026-12-21"
  },
  "/watch/cut-part-of-video/": {
-  "hash": "fd176f4f1bed4a1e",
-  "lastmod": "2026-12-17"
+  "hash": "f2fd1fd5884cffaa",
+  "lastmod": "2026-12-21"
  },
  "/watch/fade-video/": {
-  "hash": "282df881f8f0ccbd",
-  "lastmod": "2026-12-17"
+  "hash": "91bb58770ddfe8e9",
+  "lastmod": "2026-12-21"
+ },
+ "/watch/holiday-video-maker/": {
+  "hash": "6d494fba5a231c16",
+  "lastmod": "2026-12-21"
  },
  "/watch/key-finder/": {
-  "hash": "ea759ae65980b65a",
-  "lastmod": "2026-12-17"
+  "hash": "a036b0a2e802cb97",
+  "lastmod": "2026-12-21"
  },
  "/watch/loop-video/": {
-  "hash": "e610cd6155ec456f",
-  "lastmod": "2026-12-17"
+  "hash": "13b4cfe52d6270b8",
+  "lastmod": "2026-12-21"
  },
  "/watch/merge-videos/": {
-  "hash": "46a2492364262680",
-  "lastmod": "2026-12-17"
+  "hash": "4f5e6738a6fbba9c",
+  "lastmod": "2026-12-21"
  },
  "/watch/normalize-audio/": {
-  "hash": "1838f7591d2bda13",
-  "lastmod": "2026-12-17"
+  "hash": "b665ec1a82bd1c11",
+  "lastmod": "2026-12-21"
  },
  "/watch/photos-to-video/": {
-  "hash": "6f1250805c2f5c0e",
-  "lastmod": "2026-12-17"
+  "hash": "27f9a67f07d9bc4d",
+  "lastmod": "2026-12-21"
  },
  "/watch/remove-audio-from-video/": {
-  "hash": "6216f23063f260a3",
-  "lastmod": "2026-12-17"
+  "hash": "08a440a55b8d7909",
+  "lastmod": "2026-12-21"
  },
  "/watch/remove-background-noise/": {
-  "hash": "4139c8860870e458",
-  "lastmod": "2026-12-17"
+  "hash": "3c8f30a99baf91c1",
+  "lastmod": "2026-12-21"
  },
  "/watch/remove-silence-from-video/": {
-  "hash": "bb60171c5322272e",
-  "lastmod": "2026-12-17"
+  "hash": "0656b04eb12d61a7",
+  "lastmod": "2026-12-21"
  },
  "/watch/remove-video-background/": {
-  "hash": "b956ecffb2d99b30",
-  "lastmod": "2026-12-17"
+  "hash": "ecd3157199013ce4",
+  "lastmod": "2026-12-21"
  },
  "/watch/resize-video/": {
-  "hash": "c7117e19f7cded2e",
-  "lastmod": "2026-12-17"
+  "hash": "6489b60cdc97f766",
+  "lastmod": "2026-12-21"
  },
  "/watch/reverse-video/": {
-  "hash": "7960f0cc1d2ca89e",
-  "lastmod": "2026-12-17"
+  "hash": "9d03f1e9d3c6acd2",
+  "lastmod": "2026-12-21"
  },
  "/watch/rotate-video/": {
-  "hash": "41c1a3c3ab7bd8b8",
-  "lastmod": "2026-12-17"
+  "hash": "c4eaec3a62fc07d4",
+  "lastmod": "2026-12-21"
  },
  "/watch/scene-detector/": {
-  "hash": "ddcb325de790f5f4",
-  "lastmod": "2026-12-17"
+  "hash": "0ffeff5b7fc185a0",
+  "lastmod": "2026-12-21"
  },
  "/watch/screen-recorder/": {
-  "hash": "af7bf207a8cbb8f9",
-  "lastmod": "2026-12-17"
+  "hash": "2126b78cf1f97049",
+  "lastmod": "2026-12-21"
  },
  "/watch/sped-up-slowed-reverb/": {
-  "hash": "376db13846fb21f0",
-  "lastmod": "2026-12-17"
+  "hash": "6dc8423909868cc5",
+  "lastmod": "2026-12-21"
  },
  "/watch/split-screen-video/": {
-  "hash": "5f64e916421e4ca3",
-  "lastmod": "2026-12-17"
+  "hash": "87d106e467f0adb2",
+  "lastmod": "2026-12-21"
  },
  "/watch/tap-tempo/": {
-  "hash": "28a43c334023237e",
-  "lastmod": "2026-12-17"
+  "hash": "cda543015ec1e661",
+  "lastmod": "2026-12-21"
  },
  "/watch/tiktok-captions/": {
-  "hash": "9d6e443be1935bda",
-  "lastmod": "2026-12-17"
+  "hash": "9686742acec40ae6",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-collage/": {
-  "hash": "9106dd9efee3d93c",
-  "lastmod": "2026-12-17"
+  "hash": "0ce8c9c7463b17b9",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-compressor/": {
-  "hash": "b11d2dafdbd25522",
-  "lastmod": "2026-12-17"
+  "hash": "163c89dfcb8e3ee4",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-converter/": {
-  "hash": "ff4ca61c87009d24",
-  "lastmod": "2026-12-17"
+  "hash": "fa6537ab376be18e",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-editor/": {
-  "hash": "da635ca0e7b30a49",
-  "lastmod": "2026-12-17"
+  "hash": "fb0639080764bafd",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-filters/": {
-  "hash": "9e85a7c6e8b08abb",
-  "lastmod": "2026-12-17"
+  "hash": "e52f38de9a788635",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-info/": {
-  "hash": "3d3005afcb4529e7",
-  "lastmod": "2026-12-17"
+  "hash": "a004af3cfa86b117",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-progress-bar/": {
-  "hash": "b6d6aa939e76d218",
-  "lastmod": "2026-12-17"
+  "hash": "996d2bce0a1faa93",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-speed/": {
-  "hash": "7dacf1611e624b88",
-  "lastmod": "2026-12-17"
+  "hash": "e60ae13541b2a450",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-splitter/": {
-  "hash": "60caabdd37ba02e8",
-  "lastmod": "2026-12-17"
+  "hash": "f5c163a40f653a33",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-to-frames/": {
-  "hash": "e74c146b82e16529",
-  "lastmod": "2026-12-17"
+  "hash": "68fb7d93d16543dc",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-to-gif/": {
-  "hash": "723b2aeed5216f8c",
-  "lastmod": "2026-12-17"
+  "hash": "476a1eae13f042fc",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-to-mp3/": {
-  "hash": "5d2f39efbb649cc4",
-  "lastmod": "2026-12-17"
+  "hash": "abfdfc0ffe86153c",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-trimmer/": {
-  "hash": "f0cbb70fe98262ca",
-  "lastmod": "2026-12-17"
+  "hash": "a4dc4bc1c5c7412b",
+  "lastmod": "2026-12-21"
  },
  "/watch/video-volume-booster/": {
-  "hash": "d22502e8d1ca9add",
-  "lastmod": "2026-12-17"
+  "hash": "b64346df1d3524e9",
+  "lastmod": "2026-12-21"
  },
  "/watch/voice-recorder/": {
-  "hash": "f3696ba32dae1af7",
-  "lastmod": "2026-12-17"
+  "hash": "0428221230908f2e",
+  "lastmod": "2026-12-21"
  },
  "/watch/webcam-recorder/": {
-  "hash": "bc611241e0600d7a",
-  "lastmod": "2026-12-17"
+  "hash": "364cd21d28dd4404",
+  "lastmod": "2026-12-21"
  }
 }
