@@ -3,7 +3,7 @@ import type { VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
-import { explainFailure } from './failure-text';
+import { explainFailure, isEncoderFailure } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -251,7 +251,7 @@ export function copyableCodecs(container: Container): VideoCodec[] {
  * −0.0000023 s — rounding in the resampler, one sample before zero.
  */
 export interface Attempt {
-  acceleration: 'prefer-hardware' | 'no-preference';
+  acceleration: 'prefer-hardware' | 'no-preference' | 'prefer-software';
   /** Start a millisecond in, so a sample rounded to just below zero is dropped, not fatal. */
   nudgeStart: boolean;
   /**
@@ -282,6 +282,11 @@ export function nextAttempt(error: unknown, current: Attempt, canCopy = false): 
   const message = error instanceof Error ? error.message : String(error);
   if (current.acceleration === 'prefer-hardware' && HARDWARE_REFUSAL.test(message)) {
     return { ...current, acceleration: 'no-preference' };
+  }
+  // The hardware encoder took the configuration and died at work. 'no-preference' may pick the same
+  // one again, so this retry names software.
+  if (isEncoderFailure(error) && !current.copy && current.acceleration !== 'prefer-software') {
+    return { ...current, acceleration: 'prefer-software' };
   }
   if (!current.nudgeStart && /timestamps must be non-negative/i.test(message)) {
     return { ...current, nudgeStart: true };
@@ -662,6 +667,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   let buffer: PieceSink | null = null;
   let startedEarly: number | undefined;
   const tried: string[] = [];
+  // The software retry may be refused in words of its own; the person reads about the first failure.
+  let encoderFailure: unknown;
   while (attempt) {
     tried.push(describeAttempt(attempt, facts));
     try {
@@ -674,12 +681,13 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       }
       break;
     } catch (error) {
+      if (isEncoderFailure(error)) encoderFailure ??= error;
       const next = nextAttempt(error, attempt, canCopy);
       if (next) {
         attempt = next;
         continue;
       }
-      throw describeFailure(error, tried);
+      throw describeFailure(encoderFailure ?? error, tried);
     }
   }
   if (!buffer) throw new Error('The encoder produced no data.');

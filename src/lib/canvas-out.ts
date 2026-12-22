@@ -49,7 +49,7 @@ export interface CanvasMp4 {
 }
 
 /** An MP4 being written from a `width`x`height` canvas at FPS, with a stereo track when `withAudio`. */
-export async function canvasMp4(width: number, height: number, withAudio: boolean): Promise<CanvasMp4> {
+export async function canvasMp4(width: number, height: number, withAudio: boolean, acceleration: 'no-preference' | 'prefer-software' = 'no-preference'): Promise<CanvasMp4> {
   const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH } = await loadMediabunny();
   const format = new Mp4OutputFormat();
   const vcodec = await encodableCodec('mp4', { width, height });
@@ -60,7 +60,7 @@ export async function canvasMp4(width: number, height: number, withAudio: boolea
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
   const sink = new PieceSink();
   const output = new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2 });
+  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2, hardwareAcceleration: acceleration });
   output.addVideoTrack(vsource, { frameRate: FPS });
   const asource = acodec ? new AudioBufferSource({ codec: acodec, bitrate: 192_000 }) : null;
   if (asource) output.addAudioTrack(asource);

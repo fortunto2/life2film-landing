@@ -81,11 +81,38 @@ export const DECODER_STOPPED_MESSAGE =
 export const SEEK_FAILED_MESSAGE =
   'The browser could not read part of that video (the file may be damaged there, or its codec trips this browser). Convert it to MP4 (H.264) and choose it again.';
 
+/**
+ * The video encoder accepted the size and codec, then failed on the frames: a hardware encoder that
+ * gave up. Reached people raw as «OperationError: Encoding error.» (add-border, fade, blur-background,
+ * compressor; Chrome on Windows and Android, 5 people in the 30 days to 22 Dec 2026), «Encoder
+ * initialization error» and «Encoder creation failed». `withSoftwareRetry` and `nextAttempt` first try
+ * once more in software; this is what a person reads when that failed too.
+ */
+export const ENCODER_FAILED_MESSAGE =
+  "This device's video encoder stopped while writing the result. Close other video tabs and apps and try again; if it stops again, use a smaller or shorter video.";
+
+export function isEncoderFailure(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  // «Encoding error. (Failed to initialize video encode accelerator.)» has its own retry in `nextAttempt`.
+  return /^encoding error\.?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
+}
+
+/** Run a canvas render; when the encoder fails, once more with the software one. The first error is the one kept. */
+export async function withSoftwareRetry<T>(run: (acceleration: 'no-preference' | 'prefer-software') => Promise<T>): Promise<T> {
+  try {
+    return await run('no-preference');
+  } catch (error) {
+    if (!isEncoderFailure(error)) throw error;
+    return run('prefer-software').catch(() => { throw error; });
+  }
+}
+
 export function explainFailure(error: unknown): string | null {
   if (error instanceof Error && error.name === 'SeekError') return SEEK_FAILED_MESSAGE;
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
   if (error instanceof Error && error.name === 'EncodingError' && /decod/i.test(error.message)) return DECODER_STOPPED_MESSAGE;
+  if (isEncoderFailure(error)) return ENCODER_FAILED_MESSAGE;
   const quota = explainQuota(error);
   if (quota) return quota;
   if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;

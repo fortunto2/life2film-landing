@@ -113,6 +113,13 @@ describe('a codec that passes the probe and fails on the first frame', async () 
     expect(nextAttempt(safari, hardware, true)).toEqual({ ...hardware, copy: true });
   });
 
+  test('a hardware encoder dying mid-stream is retried once, in software by name', () => {
+    const dying = new DOMException('Encoding error.', 'OperationError');
+    const next = nextAttempt(dying, hardware, false);
+    expect(next).toEqual({ ...hardware, acceleration: 'prefer-software' });
+    expect(nextAttempt(dying, next!, false)).toBeNull();
+  });
+
   test('a network error is not a codec problem', () => {
     expect(nextAttempt(new TypeError('network error'), hardware, true)).toBeNull();
     expect(isCodecRefusal(new TypeError('network error'))).toBe(false);

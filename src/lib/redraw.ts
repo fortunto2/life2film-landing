@@ -5,6 +5,7 @@
 import { loadMediabunny } from './encode';
 import { pushStereo, trackStereo } from './audio-io';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
+import { withSoftwareRetry } from './failure-text';
 
 export { FPS };
 
@@ -17,11 +18,17 @@ export function fadeGain(t: number, duration: number, fin: number, fout: number)
 
 export type Decorate = (ctx: OffscreenCanvasRenderingContext2D, t: number, duration: number, width: number, height: number) => void;
 
-export async function redrawVideo(file: File, o: { fin?: number; fout?: number; decorate?: Decorate; inset?: number; background?: string }, onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
+export interface RedrawOptions { fin?: number; fout?: number; decorate?: Decorate; inset?: number; background?: string }
+
+export function redrawVideo(file: File, o: RedrawOptions, onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
+  return withSoftwareRetry((acceleration) => redrawOnce(file, o, acceleration, onProgress));
+}
+
+async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-preference' | 'prefer-software', onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
   const fin = o.fin ?? 0, fout = o.fout ?? 0;
   const { CanvasSink } = await loadMediabunny();
   const { video, audio, duration, width, height } = await openVideo(file);
-  const out = await canvasMp4(width, height, !!audio);
+  const out = await canvasMp4(width, height, !!audio, acceleration);
   const { ctx, vsource, asource } = out;
 
   const count = Math.max(1, Math.floor(duration * FPS));

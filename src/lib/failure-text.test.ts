@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODERS_BUSY_MESSAGE, explainFailure, SEEK_FAILED_MESSAGE, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
+import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODER_FAILED_MESSAGE, ENCODERS_BUSY_MESSAGE, explainFailure, withSoftwareRetry, SEEK_FAILED_MESSAGE, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
 import { FILE_LOST_MESSAGE, STALE_PAGE_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
@@ -33,6 +33,29 @@ describe('explainFailure', () => {
     expect(explainFailure(new TypeError('Importing a module script failed.'))).toBe(STALE_PAGE_MESSAGE);
     expect(explainFailure(new TypeError('error loading dynamically imported module: x'))).toBe(STALE_PAGE_MESSAGE);
     expect(explainFailure(new TypeError('Load failed'))).toBeNull();
+  });
+});
+
+describe('an encoder that stopped mid-file', () => {
+  const dead = err('OperationError', 'Encoding error.');
+  test('its exceptions get a sentence', () => {
+    for (const message of ['Encoding error.', 'Encoder initialization error.', 'Encoder creation failed']) {
+      expect(explainFailure(err('OperationError', message))).toBe(ENCODER_FAILED_MESSAGE);
+    }
+  });
+  test('the render runs once more in software', async () => {
+    const asked: string[] = [];
+    const out = await withSoftwareRetry(async (a) => { asked.push(a); if (a !== 'prefer-software') throw dead; return 'file'; });
+    expect(out).toBe('file');
+    expect(asked).toEqual(['no-preference', 'prefer-software']);
+  });
+  test('when software fails too, the first error is reported', async () => {
+    await expect(withSoftwareRetry(async (a) => { throw a === 'prefer-software' ? new Error('other') : dead; })).rejects.toBe(dead);
+  });
+  test('any other error is not retried', async () => {
+    let runs = 0;
+    await expect(withSoftwareRetry(async () => { runs++; throw lost; })).rejects.toBe(lost);
+    expect(runs).toBe(1);
   });
 });
 
