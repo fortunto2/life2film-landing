@@ -137,6 +137,14 @@ const feats = [
             <a class="btn" href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-season&mt=8" target="_blank" rel="noopener"
               data-sda-event="app_store_opened" data-sda-placement="site-season">{season.year.cta}</a>
           </div>
+          {season.recap && (
+            <div class="card">
+              <h3>{season.recap.t}</h3>
+              <p>{season.recap.d}</p>
+              <a class="seasonlink" href={toolPath(lang, 'year-recap-video-maker')}
+                data-sda-event="cta_click" data-sda-placement="site-season-recap">{season.recap.cta} <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          )}
           {season.greeting && (
             <div class="card">
               <h3>{season.greeting.t}</h3>
@@ -145,12 +153,14 @@ const feats = [
                 data-sda-event="cta_click" data-sda-placement="site-season-tool">{season.greeting.cta} <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           )}
-          <div class="card">
-            <h3>{season.guide.t}</h3>
-            <p>{season.guide.d}</p>
-            <a class="seasonlink" href={guidePath(lang, season.guide.slug)}
-              data-sda-event="cta_click" data-sda-placement="site-season-guide">{season.guide.cta} <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
+          {season.guide && (
+            <div class="card">
+              <h3>{season.guide.t}</h3>
+              <p>{season.guide.d}</p>
+              <a class="seasonlink" href={guidePath(lang, season.guide.slug)}
+                data-sda-event="cta_click" data-sda-placement="site-season-guide">{season.guide.cta} <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -11,12 +11,13 @@ import type { Lang } from '../i18n';
 export const SEASON_ENDS = '2027-01-10';
 export const inSeason = (now = new Date()): boolean => now.toISOString().slice(0, 10) <= SEASON_ENDS;
 
-/** `guide` is the locale's own seasonal guide; `greeting` is absent where the holiday tool has no translation. */
+/** Three cards each. `recap` and `greeting` exist where the tool is translated; without `recap` the locale's seasonal guide takes its place (the tool's own page links the guide). */
 interface Season {
   title: string;
   year: { t: string; d: string; cta: string };
   greeting?: { t: string; d: string; cta: string };
-  guide: { slug: 'new-year-video' | 'year-in-review-video'; t: string; d: string; cta: string };
+  recap?: { t: string; d: string; cta: string };
+  guide?: { slug: 'new-year-video' | 'year-in-review-video'; t: string; d: string; cta: string };
 }
 
 export const SEASON: Partial<Record<Lang, Season>> = {
@@ -24,13 +25,13 @@ export const SEASON: Partial<Record<Lang, Season>> = {
     title: 'Your 2026 as a film, before midnight',
     year: { t: 'The whole year, on your iPhone', d: 'The app goes through the year’s clips, picks moments from every month and cuts them to music on the phone. The film of your year is free.', cta: 'Make my year film' },
     greeting: { t: 'A holiday greeting, in the browser', d: 'Photos and clips, a carol or your own song, your words on the first shot. It saves an MP4 and uploads nothing.', cta: 'Open the holiday video maker' },
-    guide: { slug: 'new-year-video', t: 'The New Year video: which one, and when', d: 'One minute of the year to send the family before the party, and the party cut to music after 1 January.', cta: 'Read the New Year guide' },
+    recap: { t: 'Your year recap, in the browser', d: 'Pick photos and clips from the year. They line up month by month, each month named, cut to music. It saves an MP4 and uploads nothing.', cta: 'Make a year recap video' },
   },
   ru: {
     title: 'Ваш 2026-й: фильм до боя курантов',
     year: { t: 'Весь год, на iPhone', d: 'Приложение само просмотрит ролики за год, возьмёт моменты из каждого месяца и смонтирует их под музыку прямо на телефоне. Фильм года бесплатный.', cta: 'Собрать фильм года' },
     greeting: { t: 'Поздравление, в браузере', d: 'Фото и ролики, новогодняя мелодия или своя песня, ваши слова на первом кадре. Сохраняется MP4, на сервер ничего не уходит.', cta: 'Сделать новогоднее видео' },
-    guide: { slug: 'new-year-video', t: 'Новогодний ролик: какой и когда', d: 'Минута года для родных до праздника и клип самого праздника под музыку после 1 января.', cta: 'Читать, как сделать' },
+    recap: { t: 'Итоги года, в браузере', d: 'Выберите фото и ролики за год. Они встанут по месяцам, с подписью каждого, и порежутся под музыку. Сохраняется MP4, на сервер ничего не уходит.', cta: 'Сделать видео итогов года' },
   },
   es: {
     title: 'Tu 2026 hecho película, antes de las uvas',

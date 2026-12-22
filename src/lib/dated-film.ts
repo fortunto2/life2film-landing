@@ -1,7 +1,7 @@
 /**
- * What makes a travel film more than a slideshow: the shots go in the order they were taken, and each
- * new day says so. The date is read from the file itself (a photo's EXIF, a phone clip's MP4/MOV header),
- * in the browser. The film is cut by `makeHolidayVideo` (holiday-video-maker.ts), as on the holiday page.
+ * Films ordered by the date each shot was taken, read from the file itself (a photo's EXIF, a phone clip's
+ * MP4/MOV header) in the browser: a trip with its days (travel-video-maker), a year with its months
+ * (year-recap-video-maker). The film is cut by `makeHolidayVideo` (holiday-video-maker.ts).
  */
 import { isPhoto } from './holiday-video-maker';
 import type { Lang } from '../i18n';
@@ -88,6 +88,47 @@ export function dayCaptions(shots: Shot[], word: (n: number) => string): string[
     last = d;
     return word(d - first + 1);
   });
+}
+
+const monthKey = (s: Shot) => (s.at ? s.at.getFullYear() * 12 + s.at.getMonth() : null);
+
+/**
+ * At most `max` shots with the months sharing them equally: a month with less than its share gives the rest
+ * to the others, and inside a month the picks are even. Undated files count as one more month.
+ */
+export function spreadMonths(shots: Shot[], max: number): Shot[] {
+  if (shots.length <= max) return shots;
+  const months = new Map<number | null, Shot[]>();
+  for (const s of shots) months.set(monthKey(s), [...(months.get(monthKey(s)) ?? []), s]);
+  const quota = new Map([...months.keys()].map((m) => [m, 0]));
+  for (let left = max; left > 0;) {
+    for (const [m, all] of months) {
+      if (left > 0 && quota.get(m)! < all.length) { quota.set(m, quota.get(m)! + 1); left--; }
+    }
+  }
+  return [...months].flatMap(([m, all]) => {
+    const n = quota.get(m)!;
+    return n === 1 ? [all[Math.floor(all.length / 2)]] : n === 0 ? [] : spread(all, n);
+  });
+}
+
+/** The month's name on its first shot, '' elsewhere; one month in all: no captions. */
+export function monthCaptions(shots: Shot[], lang: Lang): string[] {
+  const months = shots.map(monthKey);
+  if (new Set(months.filter((m) => m !== null)).size < 2) return shots.map(() => '');
+  return shots.map((s, i) => {
+    if (!s.at || months.indexOf(months[i]) !== i) return '';
+    const name = s.at.toLocaleDateString(lang, { month: 'long' });
+    return name[0].toLocaleUpperCase(lang) + name.slice(1);
+  });
+}
+
+/** The year the film is about: the one most shots come from; undated ones say the year that is ending. */
+export function recapYear(shots: Shot[], now: Date): number {
+  const count = new Map<number, number>();
+  for (const s of shots) if (s.at) count.set(s.at.getFullYear(), (count.get(s.at.getFullYear()) ?? 0) + 1);
+  const top = [...count].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+  return top ? top[0] : now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear();
 }
 
 /** «Our trip, June 2026» from the shots' dates; without dates, the words alone. */

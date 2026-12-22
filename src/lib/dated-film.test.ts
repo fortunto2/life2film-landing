@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayCaptions, exifDate, inOrder, movieDate, shotDate, spread, tripTitle, type Shot } from './travel-video-maker';
+import { dayCaptions, exifDate, inOrder, monthCaptions, movieDate, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
 
 const shot = (name: string, at: Date | null): Shot => ({ file: new File([], name), at });
 const june = (d: number, h = 12) => new Date(2026, 5, d, h);
@@ -61,5 +61,33 @@ describe('the order and the days', () => {
     expect(tripTitle([shot('b', new Date(2026, 6, 2)), shot('a', june(28))], 'en', 'Our trip')).toBe('Our trip, June 2026');
     expect(tripTitle([shot('a', june(3))], 'ru', 'Наша поездка')).toBe('Наша поездка, июнь 2026');
     expect(tripTitle([shot('a', null)], 'en', 'Our trip')).toBe('Our trip');
+  });
+});
+
+describe('a year by months', () => {
+  const inMonth = (m: number, n: number) => Array.from({ length: n }, (_, i) => shot(`${m}-${i}`, new Date(2026, m, 1 + (i % 28), i % 24)));
+  const perMonth = (s: Shot[]) => s.reduce<Record<string, number>>((a, x) => { const k = x.at ? String(x.at.getMonth()) : 'none'; a[k] = (a[k] ?? 0) + 1; return a; }, {});
+  it('the months share the film: a July of 200 does not push out a March of one', () => {
+    const picked = spreadMonths(inOrder([...inMonth(0, 40), ...inMonth(2, 1), ...inMonth(6, 200), shot('u', null)]), 30);
+    expect(perMonth(picked)).toEqual({ 0: 14, 2: 1, 6: 14, none: 1 });
+    expect(new Set(picked).size).toBe(30);
+    expect(inOrder(picked)).toEqual(picked);
+  });
+  it('more months than shots: one from each until the film is full; few files: all of them', () => {
+    expect(perMonth(spreadMonths([...inMonth(0, 5), ...inMonth(1, 5), ...inMonth(2, 5)], 2))).toEqual({ 0: 1, 1: 1 });
+    expect(spreadMonths(inMonth(0, 3), 30)).toHaveLength(3);
+  });
+  it('a month is named on its first shot, in the page language, capitalised', () => {
+    const s = [...inMonth(0, 2), ...inMonth(4, 2), shot('u', null)];
+    expect(monthCaptions(s, 'en')).toEqual(['January', '', 'May', '', '']);
+    expect(monthCaptions(s, 'ru')).toEqual(['Январь', '', 'Май', '', '']);
+    expect(monthCaptions(inMonth(0, 2), 'en')).toEqual(['', '']);
+    // two Januaries are two months
+    expect(monthCaptions([shot('a', new Date(2025, 0, 3)), shot('b', new Date(2026, 0, 3))], 'en')).toEqual(['January', 'January']);
+  });
+  it('the year is the one most shots come from; without dates, the one that is ending', () => {
+    expect(recapYear([shot('old', new Date(2019, 1, 1)), ...inMonth(3, 2)], new Date(2027, 0, 5))).toBe(2026);
+    expect(recapYear([], new Date(2027, 0, 5))).toBe(2026);
+    expect(recapYear([], new Date(2026, 11, 22))).toBe(2026);
   });
 });

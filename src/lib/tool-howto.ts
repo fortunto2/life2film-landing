@@ -113,6 +113,19 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
     ],
   },
+  'year-recap-video-maker': {
+    heading: "How to make a year recap video",
+    steps: [
+      "Pick five to ten photos and clips you like from each month, and drop them all on the box together. The page reads the date of each file and puts the year in order.",
+      "Look down the strip: remove the doubles, and use the arrows to place the files that had no date.",
+      "Check the title and the last line. The year comes from your files; write the family name or the city if you like. Keep the month names on or switch them off.",
+      "Pick a track or My own song, press Make the video and save the MP4.",
+    ],
+    sections: [
+      { h: "What makes a year watchable", p: "People before views, one ordinary day for every holiday, and something from the dull months: February is what makes July look like July. More of it in our <a href=\"/blog/year-in-review-video-ideas/\">year in review video ideas</a>." },
+      { h: "When another tool fits better", p: "Only one trip: the <a href=\"/tools/travel-video-maker/\">travel video maker</a> captions its days. A greeting with a carol for the family: the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>." },
+    ],
+  },
   'travel-video-maker': {
     heading: "How to make a travel video from photos and clips",
     steps: [

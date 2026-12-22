@@ -34,7 +34,7 @@ place = [
 ]
 folder = []
 listed = []
-crowded = [{ dir = "public/video/tools", allowed = 643 }, { dir = "src/components/tools", allowed = 53 }, { dir = "src/lib", allowed = 158 }, { dir = "src/pages/[lang]/tools", allowed = 56 }, { dir = "src/pages/tools", allowed = 58 }, { dir = "video/factory/youtube", allowed = 46 }, { dir = "video/assets", allowed = 341 }, { dir = "video/briefs", allowed = 305 }, { dir = "video/creatives", allowed = 314 }, { dir = "video/products", allowed = 306 }]   # baseline of 3cc1d42 (tool-promo-videos merged 2026-12-20, 1262 files); AI-TODO: group video/* by tool; src/pages/tools is one route file per tool, +1 with travel-video-maker (2026-12-22)
+crowded = [{ dir = "public/video/tools", allowed = 643 }, { dir = "src/components/tools", allowed = 53 }, { dir = "src/lib", allowed = 158 }, { dir = "src/pages/[lang]/tools", allowed = 57 }, { dir = "src/pages/tools", allowed = 59 }, { dir = "video/factory/youtube", allowed = 46 }, { dir = "video/assets", allowed = 341 }, { dir = "video/briefs", allowed = 305 }, { dir = "video/creatives", allowed = 314 }, { dir = "video/products", allowed = 306 }]   # baseline of 3cc1d42 (tool-promo-videos merged 2026-12-20, 1262 files); AI-TODO: group video/* by tool; src/pages/tools and its [lang] twin hold one route file per tool: +1 with travel-video-maker and year-recap-video-maker (2026-12-22)
 owned = []   # the language list is typed in several places (video/factory, src/i18n.ts), but as short literals a count cannot tell apart; left to the candidates
 
 [repo]

@@ -1,0 +1,16 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import Tool from '../../../components/tools/HolidayVideoMaker.astro';
+import { toolLangPaths } from '../../../lib/tools/index';
+
+// Its own file so the bundler ships only this tool's styles: see toolLangPaths.
+export function getStaticPaths() {
+  return toolLangPaths('year-recap-video-maker');
+}
+
+const { lang } = Astro.props;
+---
+
+<ToolPage slug="year-recap-video-maker" lang={lang}>
+  <Tool kind="year" slot="tool" lang={lang} />
+</ToolPage>
