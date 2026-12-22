@@ -7,6 +7,7 @@
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { decodeAnyAudio } from './audio-io';
+import { openPhoto } from './photo';
 
 export type Shape = '9:16' | '16:9' | '1:1';
 export const SHAPES: Record<Shape, [number, number]> = { '9:16': [1080, 1920], '16:9': [1920, 1080], '1:1': [1080, 1080] };
@@ -37,9 +38,7 @@ export function slideAt(t: number, per: number, count: number): { index: number;
 }
 
 async function prepare(file: File, w: number, h: number): Promise<OffscreenCanvas> {
-  const bitmap = await createImageBitmap(file).catch(() => {
-    throw new Error(`${file.name}: this browser cannot open it. JPG, PNG and WebP work everywhere; HEIC only in Safari.`);
-  });
+  const bitmap = await openPhoto(file);
   // Cover the frame at full zoom, then forget the full-size bitmap.
   const s = Math.max((w * (1 + ZOOM)) / bitmap.width, (h * (1 + ZOOM)) / bitmap.height);
   const c = new OffscreenCanvas(Math.ceil(bitmap.width * s), Math.ceil(bitmap.height * s));

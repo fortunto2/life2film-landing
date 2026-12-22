@@ -95,6 +95,10 @@ export const HOLIDAY_TOOLS: Tool[] = [
         a: 'From the date inside the file. A phone writes it into each photo (EXIF) and into the header of each video, and the page reads it in your browser. Screenshots and pictures saved from a messenger usually have none: they go to the end, and the arrows move them.',
       },
       {
+        q: 'Do iPhone HEIC photos work?',
+        a: 'Yes, in every browser. Safari opens HEIC by itself; in Chrome, Edge and Firefox the page turns each one into a JPG on your device first, a second or two a photo. The decoder is libheif, free software under the LGPL, and it is downloaded only when you add a HEIC.',
+      },
+      {
         q: 'I have a thousand photos. Which ones get in?',
         a: 'Up to 30 shots, about a minute, shared equally between the months. A month with few photos gives its share to the others. The page does not judge which photo is better, so pick ten or so favourites a month first, and it keeps two or three of them.',
       },
@@ -153,6 +157,10 @@ export const HOLIDAY_TOOLS: Tool[] = [
       {
         q: 'Some of my photos went to the end. Why?',
         a: 'They carry no date. Screenshots and pictures saved from a messenger usually lose it. Move them with the arrows under each picture, or use the originals from the phone that took them.',
+      },
+      {
+        q: 'Do iPhone HEIC photos work?',
+        a: 'Yes, in every browser. Safari opens HEIC by itself; in Chrome, Edge and Firefox the page turns each one into a JPG on your device first, a second or two a photo. The decoder is libheif, free software under the LGPL, and it is downloaded only when you add a HEIC.',
       },
       {
         q: 'I have two hundred photos. Which ones get in?',
@@ -268,7 +276,7 @@ export const HOLIDAY_TOOLS: Tool[] = [
       },
       {
         q: 'Can I add snow to a photo?',
-        a: 'Yes. Drop a JPG, PNG or WebP (HEIC in Safari) and you get an 8-second MP4 of the photo with snow falling over it, the photo’s own shape kept, up to 1920 px on the long edge. Send it as a card, or put a carol under it with Add Christmas Music to Video.',
+        a: 'Yes. Drop a JPG, PNG, WebP or HEIC and you get an 8-second MP4 of the photo with snow falling over it, the photo’s own shape kept, up to 1920 px on the long edge. Send it as a card, or put a carol under it with Add Christmas Music to Video.',
       },
       {
         q: 'How much snow is «Blizzard»?',

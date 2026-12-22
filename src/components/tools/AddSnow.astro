@@ -52,6 +52,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { showable } from '../../lib/photo';
   import { addSnow, drawSnow, isPhotoFile, PHOTO_SECONDS, type Density, type FlakeSize, type SnowOptions, type When } from '../../lib/snow';
 
   const w = toolWords();
@@ -71,7 +72,11 @@ const words = WORDS[lang] ?? WORDS.en!;
     url = URL.createObjectURL(f);
     photo = isPhotoFile(f);
     video.hidden = photo; img.hidden = !photo;
-    if (photo) { video.removeAttribute('src'); video.load(); img.src = url; }
+    if (photo) {
+      video.removeAttribute('src'); video.load(); img.src = url;
+      const mine = url;
+      void showable(f).then((b) => { if (b !== f && url === mine) { URL.revokeObjectURL(url); img.src = url = URL.createObjectURL(b); } }, () => {});
+    }
     else { video.src = url; void video.play().catch(() => {}); }
     since = performance.now();
     el('stage').hidden = false;

@@ -7,6 +7,7 @@
 import { redrawVideo } from './redraw';
 import { FPS, canvasMp4 } from './canvas-out';
 import { cover } from './blur-fill';
+import { openPhoto } from './photo';
 
 export type Density = 'light' | 'medium' | 'heavy';
 export type FlakeSize = 'small' | 'medium' | 'large';
@@ -128,9 +129,7 @@ export async function addSnow(file: File, o: SnowOptions, onProgress?: (f: numbe
     const r = await redrawVideo(file, { decorate: (ctx, t, duration, w, h) => drawSnow(ctx, t, duration, w, h, o) }, onProgress);
     return { ...r, photo: false };
   }
-  const bitmap = await createImageBitmap(file).catch(() => {
-    throw new Error(`${file.name}: this browser cannot open it. JPG, PNG and WebP work everywhere; HEIC only in Safari.`);
-  });
+  const bitmap = await openPhoto(file);
   const [W, H] = photoFrame(bitmap.width, bitmap.height);
   const still = new OffscreenCanvas(W, H);
   const r = cover(bitmap.width, bitmap.height, W, H);

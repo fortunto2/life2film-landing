@@ -940,7 +940,7 @@ Reference implementation: https://life2film.com/tools/audio-cutter/`,
     faq: [
       {
         q: 'Can I use iPhone photos?',
-        a: 'Yes, when they are JPG — which is what iPhone sends when you share or AirDrop to a computer with «Most Compatible» on. HEIC opens only in Safari; elsewhere export as JPG first.',
+        a: 'Yes, JPG and HEIC both. HEIC is the iPhone’s own format, and only Safari opens it by itself; in Chrome, Edge and Firefox the page turns each one into a JPG on your device first, a second or two a photo.',
       },
       {
         q: 'How long will the video be?',

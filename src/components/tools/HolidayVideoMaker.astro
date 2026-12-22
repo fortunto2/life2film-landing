@@ -98,6 +98,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { explainFailure } from '../../lib/failure-text';
   import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
   import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type Shape } from '../../lib/holiday-video-maker';
+  import { openPhoto, showable } from '../../lib/photo';
   import { fetchTrack } from '../../lib/site-tracks';
   import { dayCaptions, inOrder, monthCaptions, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
   import type { Lang } from '../../i18n';
@@ -148,7 +149,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     firstPicture = null;
     if (!f) return;
     if (isPhoto(f)) {
-      const b = await createImageBitmap(f).catch(() => null);
+      const b = await openPhoto(f).catch(() => null);
       if (b && items[0] === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
     } else {
       const v = document.createElement('video');
@@ -167,6 +168,12 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     list.replaceChildren(...items.map((f, i) => {
       const li = document.createElement('li');
       const pic = isPhoto(f) ? Object.assign(document.createElement('img'), { src: urls[i], alt: '' }) : Object.assign(document.createElement('video'), { src: `${urls[i]}#t=1`, muted: true, playsInline: true, preload: 'metadata' });
+      // a HEIC the browser cannot show gets its picture when the JPEG is ready
+      if (pic instanceof HTMLImageElement) void showable(f).then((b) => {
+        if (b === f || !li.isConnected) return;
+        urls.push(URL.createObjectURL(b));
+        pic.src = urls[urls.length - 1];
+      }, () => {});
       const n = Object.assign(document.createElement('span'), { className: 'n', textContent: String(i + 1) });
       const acts = Object.assign(document.createElement('div'), { className: 'acts' });
       const mk = (label: string, text: string, act: () => void, off = false) => {

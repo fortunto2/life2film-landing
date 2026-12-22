@@ -103,7 +103,7 @@ export const HOWTO: Record<string, HowTo> = {
   'holiday-video-maker': {
     heading: "How to make a Christmas video from photos",
     steps: [
-      "Drop your photos and clips on the box, or choose them. JPG, PNG, HEIC (in Safari) and phone videos all go in together; nothing is uploaded.",
+      "Drop your photos and clips on the box, or choose them. JPG, PNG, HEIC and phone videos all go in together; nothing is uploaded.",
       "Put them in order: the arrows under each one move it, the cross removes it. The first one carries the title, so make it a good one.",
       "Check the title and the end line in the preview. It says Merry Christmas until 26 December and Happy New Year after; write anything you like instead.",
       "Pick a track: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls or Silent Night, or My own song. Then press Make the video and save the MP4.",

@@ -13,6 +13,7 @@ import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
 import { zoomAt } from './slideshow';
+import { openPhoto } from './photo';
 import { loadEngine } from './engine';
 import { beatEnergies, firstDrop } from './music-cue';
 import type { Lang } from '../i18n';
@@ -178,9 +179,7 @@ async function songBeats(song: File, ours: boolean): Promise<Beats> {
 }
 
 async function photoCanvas(file: File, W: number, H: number): Promise<OffscreenCanvas> {
-  const bitmap = await createImageBitmap(file).catch(() => {
-    throw new Error(`${file.name}: this browser cannot open it. JPG, PNG and WebP work everywhere; HEIC only in Safari.`);
-  });
+  const bitmap = await openPhoto(file);
   // cover the frame at full zoom, then forget the full-size bitmap (as the slideshow does)
   const s = Math.max((W * zoomAt(1)) / bitmap.width, (H * zoomAt(1)) / bitmap.height);
   const c = new OffscreenCanvas(Math.ceil(bitmap.width * s), Math.ceil(bitmap.height * s));
@@ -198,8 +197,7 @@ export function frameFor(shape: Shape, sizes: { width: number; height: number }[
 
 async function sizeOf(f: File): Promise<{ width: number; height: number }> {
   if (isPhoto(f)) {
-    const b = await createImageBitmap(f).catch(() => null);
-    if (!b) return { width: 1080, height: 1920 };
+    const b = await openPhoto(f);
     const s = { width: b.width, height: b.height };
     b.close();
     return s;
