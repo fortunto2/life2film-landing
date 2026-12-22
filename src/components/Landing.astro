@@ -4,11 +4,15 @@ import CalendarWheel from './CalendarWheel.astro';
 import { CHROME } from '../lib/tools-i18n';
 import { localePath, useTranslations, type Lang } from '../i18n';
 import { homeNote } from '../lib/related';
+import { guidePath } from '../lib/guides';
+import { toolPath } from '../lib/tools/index';
+import { SEASON, inSeason } from '../data/season';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const note = homeNote(lang);
+const season = inSeason() ? SEASON[lang] : undefined;
 // A computer reads the hero's App Store button as a web page it cannot install from: ChatGPT's desktop
 // visitors (13 days to 3 Dec) opened the store 1 time in 30, phones 13 in 48. Desktop gets the QR the
 // tool pages already show, with its own `ct` so App Store Connect counts the installs it brings.
@@ -121,6 +125,36 @@ const feats = [
       </figure>
     </div>
   </section>
+
+  {season && (
+    <section class="season">
+      <div class="wrap">
+        <h2>{season.title}</h2>
+        <div class="seasoncards">
+          <div class="card">
+            <h3>{season.year.t}</h3>
+            <p>{season.year.d}</p>
+            <a class="btn" href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=site-season&mt=8" target="_blank" rel="noopener"
+              data-sda-event="app_store_opened" data-sda-placement="site-season">{season.year.cta}</a>
+          </div>
+          {season.greeting && (
+            <div class="card">
+              <h3>{season.greeting.t}</h3>
+              <p>{season.greeting.d}</p>
+              <a class="seasonlink" href={toolPath(lang, 'holiday-video-maker')}
+                data-sda-event="cta_click" data-sda-placement="site-season-tool">{season.greeting.cta} <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          )}
+          <div class="card">
+            <h3>{season.guide.t}</h3>
+            <p>{season.guide.d}</p>
+            <a class="seasonlink" href={guidePath(lang, season.guide.slug)}
+              data-sda-event="cta_click" data-sda-placement="site-season-guide">{season.guide.cta} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section>
     <div class="wrap">
@@ -321,6 +355,16 @@ const feats = [
   @media (max-width: 899px) { .heroshot { width: min(260px, 64vw); } }
 
   .sda-mark { display: inline-block; width: 0; height: 0; overflow: hidden; }
+
+  /* The year-end block (src/data/season.ts): one lit button, two quiet links, so the app stays the first door. */
+  .seasoncards { display: grid; gap: 16px; margin-top: 32px; }
+  @media (min-width: 900px) { .seasoncards { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+  .seasoncards .card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .seasoncards .card h3 { margin: 0; }
+  .seasoncards .card p { flex: 1; font-size: var(--text-base); }
+  .seasonlink { color: var(--color-accent); font-weight: 500; text-decoration: none; padding: 12px 0; }
+  .seasonlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .seasonlink:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-xl); }
 
   .howgrid { display: grid; gap: 32px; margin-top: 32px; align-items: center; }
   @media (min-width: 900px) { .howgrid { grid-template-columns: 0.9fr 1.1fr; } }
