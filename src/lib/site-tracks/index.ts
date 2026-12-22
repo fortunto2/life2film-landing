@@ -1,13 +1,15 @@
 /**
- * Our Christmas tracks: public-domain melodies arranged and recorded by us (CC0), listed in
- * christmas-tracks.json by scripts/christmas-music/carols.py; sources in
- * public/audio/christmas/SOURCES.md. The holiday video maker and add-christmas-music read them here.
+ * Our own recordings (CC0), listed in tracks.json by scripts/site-music/render.py: Christmas carols and
+ * travel tunes. Sources in public/audio/<set>/SOURCES.md. The tools take a set through `tracksOf`.
  */
-import list from './christmas-tracks.json';
-import type { Lang } from '../i18n';
+import list from './tracks.json';
+import type { Lang } from '../../i18n';
 
-export interface ChristmasTrack {
+export type TrackSet = 'christmas' | 'travel';
+
+export interface SiteTrack {
   id: string;
+  set: string;
   title: Record<string, string>;
   file: string;
   mood: string;
@@ -16,10 +18,12 @@ export interface ChristmasTrack {
   work: string;
 }
 
-export const TRACKS: ChristmasTrack[] = list;
+export const TRACKS: SiteTrack[] = list;
+
+export const tracksOf = (set: TrackSet): SiteTrack[] => TRACKS.filter((t) => t.set === set);
 
 /** A track's name in `lang`, the English one where no translation was written. */
-export const trackName = (t: ChristmasTrack, lang: Lang): string => t.title[lang] ?? t.title.en;
+export const trackName = (t: SiteTrack, lang: Lang): string => t.title[lang] ?? t.title.en;
 
 /** Download one of our tracks as a File, so it goes through the same decoders as a song the person picked. */
 export async function fetchTrack(id: string): Promise<File> {

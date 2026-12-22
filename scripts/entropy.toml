@@ -29,12 +29,12 @@ place = [
   { glob = "docs/plan/**", who = "people and agents: plans", whose = "docs" },
   { glob = "docs/*.md", who = "people and agents: tool films, wasm, marketing, research", whose = "docs" },
   { glob = "scripts/hooks/pre-commit", who = "git, copied to .git/hooks (line guard + the structure sensor)", whose = "tool" },
-  { glob = "scripts/christmas-music/*", who = "a person: rebuilding public/audio/christmas", whose = "tool" },
+  { glob = "scripts/site-music/*", who = "a person: rebuilding public/audio", whose = "tool" },
   { glob = "scripts/*", who = "npm scripts (package.json): design gate, links check, new tool, bump tools, eval", whose = "tool" },
 ]
 folder = []
 listed = []
-crowded = [{ dir = "public/video/tools", allowed = 643 }, { dir = "src/components/tools", allowed = 53 }, { dir = "src/lib", allowed = 159 }, { dir = "src/pages/[lang]/tools", allowed = 56 }, { dir = "src/pages/tools", allowed = 57 }, { dir = "video/factory/youtube", allowed = 46 }, { dir = "video/assets", allowed = 341 }, { dir = "video/briefs", allowed = 305 }, { dir = "video/creatives", allowed = 314 }, { dir = "video/products", allowed = 306 }]   # baseline of 3cc1d42 (tool-promo-videos merged 2026-12-20, 1262 files); AI-TODO: group video/* by tool
+crowded = [{ dir = "public/video/tools", allowed = 643 }, { dir = "src/components/tools", allowed = 53 }, { dir = "src/lib", allowed = 158 }, { dir = "src/pages/[lang]/tools", allowed = 56 }, { dir = "src/pages/tools", allowed = 58 }, { dir = "video/factory/youtube", allowed = 46 }, { dir = "video/assets", allowed = 341 }, { dir = "video/briefs", allowed = 305 }, { dir = "video/creatives", allowed = 314 }, { dir = "video/products", allowed = 306 }]   # baseline of 3cc1d42 (tool-promo-videos merged 2026-12-20, 1262 files); AI-TODO: group video/* by tool; src/pages/tools is one route file per tool, +1 with travel-video-maker (2026-12-22)
 owned = []   # the language list is typed in several places (video/factory, src/i18n.ts), but as short literals a count cannot tell apart; left to the candidates
 
 [repo]

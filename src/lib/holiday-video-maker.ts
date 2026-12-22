@@ -116,10 +116,10 @@ export function wrapWords(text: string, max: number, measure: (s: string) => num
  * The festive line, centred low in the frame, white with a soft shadow, large for a title.
  * Shared by the live preview and the render, so what you see is what is saved.
  */
-export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, text: string, W: number, H: number, kind: 'title' | 'end', alpha: number): void {
+export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, text: string, W: number, H: number, kind: 'title' | 'end' | 'caption', alpha: number): void {
   if (!text.trim() || alpha <= 0) return;
   const short = Math.min(W, H);
-  const px = Math.round(short * (kind === 'title' ? 0.11 : 0.07));
+  const px = Math.round(short * (kind === 'title' ? 0.11 : kind === 'end' ? 0.07 : 0.06));
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.font = `700 ${px}px "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
@@ -127,7 +127,7 @@ export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderin
   ctx.textBaseline = 'middle';
   const rows = wrapWords(text, W * 0.86, (s) => ctx.measureText(s).width);
   const lh = px * 1.15;
-  const middle = kind === 'title' ? H * 0.62 : H * 0.5;
+  const middle = H * (kind === 'title' ? 0.62 : kind === 'end' ? 0.5 : 0.8);
   const top = middle - (lh * rows.length) / 2;
   // a dark wash behind the words so they read on snow and on a bright window alike
   const g = ctx.createLinearGradient(0, top - lh, 0, top + lh * (rows.length + 1));
@@ -148,6 +148,8 @@ export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderin
 export interface HolidayOptions {
   title: string;
   end: string;
+  /** A short line low on shot i («Day 2» on the travel page); none on the holiday one. */
+  captions?: string[];
   shape: Shape;
   /** Our own track (starts at 0) or the person's song (starts at its first drop). */
   songIsOurs: boolean;
@@ -251,6 +253,8 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
       await draw(k);
       if (shot.item === 0) drawLine(ctx, o.title, W, H, 'title', lineAlpha(t, 0.3, plan.length > 1 ? shot.end + 0.3 : duration - 1.2));
       if (shot.item === plan.length - 1 && plan.length > 1) drawLine(ctx, o.end, W, H, 'end', lineAlpha(t, shot.start + 0.3, duration));
+      const into = t - shot.start;
+      drawLine(ctx, o.captions?.[shot.item] ?? '', W, H, 'caption', lineAlpha(into, 0.1, length));
       // the film fades to black over its last second
       const fade = Math.min(1, Math.max(0, duration - t));
       if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }

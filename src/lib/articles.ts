@@ -45,7 +45,7 @@ const AGENT_TOOLS = ['video-splitter', 'scene-detector', 'bpm-detector', 'video-
 
 export const ARTICLES: Article[] = [
   { key: 'blog/year-in-review-video-iphone', topic: 'life-films', tools: ['auto-montage', 'photos-to-video', 'video-collage', 'add-music-to-video', 'bpm-detector'] },
-  { key: 'blog/travel-recap-video-app', topic: 'life-films', tools: ['auto-montage', 'merge-videos', 'add-music-to-video', 'video-splitter', 'bpm-detector'] },
+  { key: 'blog/travel-recap-video-app', topic: 'life-films', tools: ['travel-video-maker', 'auto-montage', 'add-music-to-video', 'video-splitter', 'bpm-detector'] },
   { key: 'blog/baby-first-year-video-montage', topic: 'life-films', tools: ['photos-to-video', 'auto-montage', 'video-collage', 'video-to-frames', 'add-text-to-video'] },
   { key: 'blog/birthday-video-montage-from-your-phone', topic: 'life-films', tools: ['auto-montage', 'photos-to-video', 'add-music-to-video', 'bpm-detector', 'video-to-frames'] },
   { key: 'blog/christmas-video-montage', topic: 'life-films', tools: ['holiday-video-maker', 'add-christmas-music-to-video', 'auto-montage', 'photos-to-video', 'add-music-to-video', 'add-text-to-video', 'bpm-detector'] },

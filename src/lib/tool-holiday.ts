@@ -65,6 +65,67 @@ export const HOLIDAY_TOOLS: Tool[] = [
     agentJob: 'Making a holiday greeting video from photos, clips and a song, locally',
   },
   {
+    // 22 Dec 2026, Rustam: a year-round sibling of the holiday maker. Google Autocomplete that day: «travel
+    // video maker (online free)», «trip video maker online», «vacation video maker», «travel recap video
+    // maker». In Russian it returned nothing about making one, so the page is English only.
+    slug: 'travel-video-maker',
+    group: 'create',
+    after: 'photos',
+    name: 'Travel Video Maker',
+    appName: 'Travel Video Maker',
+    blurb: 'A trip’s photos and clips, put in the order they were taken, with Day 1, Day 2 on screen, cut to music.',
+
+    searchPhrase: 'Travel Video Maker Online Free',
+    title: 'Travel Video Maker Online Free | photos + clips by day, no upload',
+    description: 'Travel video maker, free and online: drop the photos and clips of a trip, they line up by the date they were taken, each new day gets its caption, and every cut lands on the music. Saves an MP4 in your browser; nothing is uploaded, no watermark.',
+    heading: 'Travel',
+    accent: 'video maker',
+    lede: 'Drop the whole trip in. It comes out in order, day by day, cut to the music. Your files stay on your device.',
+    featureList: [
+      'Photos and clips sorted by the date they were taken',
+      '«Day 1», «Day 2» on the first shot of each day, or no captions',
+      'Every cut on a beat of the song',
+      'Three travel tracks of ours, free to post anywhere, or your own song',
+      'A long trip is sampled from start to end, up to 30 shots',
+      '9:16 for Reels and Stories, 16:9 for a TV or YouTube, or 1:1',
+      'Nothing uploaded, no watermark, no sign-up',
+    ],
+    faq: [
+      {
+        q: 'How does it know the order of my photos?',
+        a: 'From the files themselves. A phone writes the date into each photo (EXIF) and into the header of each video, and the page reads it in your browser. Files from two phones or a camera mix into one line, as long as their clocks agree.',
+      },
+      {
+        q: 'Some of my photos went to the end. Why?',
+        a: 'They carry no date. Screenshots and pictures saved from a messenger usually lose it. Move them with the arrows under each picture, or use the originals from the phone that took them.',
+      },
+      {
+        q: 'I have two hundred photos. Which ones get in?',
+        a: 'A film takes up to 30 shots, about a minute. With more files than that, the page picks them evenly from the first day to the last, so the trip does not stop at day two. It does not judge which photo is better: remove the weak ones with the cross first.',
+      },
+      {
+        q: 'Can I post the video on Instagram, TikTok or YouTube?',
+        a: 'Yes. Open Road, Coastline and Last Train Home were written and recorded by us with our own synthesizers and are released under CC0, so no credit is needed. A song from your own library is different: a social network may mute it.',
+      },
+      {
+        q: 'Does it draw a route on a map?',
+        a: 'No. It makes the film of the trip, not an animated map. The days are the thread: each one opens with its number on the screen.',
+      },
+      {
+        q: 'Is anything uploaded?',
+        a: 'No. Your browser reads the dates, decodes the photos and clips, draws each frame and encodes the MP4. Only our music file is downloaded, once, when you make the video with it.',
+      },
+    ],
+
+    summary: 'Travel video in the browser: photos and clips sorted by capture date (EXIF, MP4/MOV header), a «Day N» caption at each new day, cut on the beats of a song (3 original CC0 tracks or your own), MP4 at 1080p, 30 fps.',
+    facts: [
+      'Reads the capture date from EXIF in JPEG and HEIC and from the movie header in MP4 and MOV; undated files go last.',
+      'About 2.2 s per shot, the title shot 4.4 s; up to 30 shots, sampled evenly across a longer trip; every cut snapped to the nearest detected beat.',
+      'Built-in tracks: Open Road (118 BPM, 75 s), Coastline (104 BPM, 85 s), Last Train Home (84 BPM, 59 s); original compositions, CC0.',
+    ],
+    agentJob: 'Making a travel recap video from photos, clips and a song, in date order, locally',
+  },
+  {
     // 17 Dec 2026, Rustam: a seasonal sibling of add-music-to-video (the site's best GSC tool page). Autocomplete:
     // «add christmas music to video (online) free», «how to add christmas music to iphone video»; ru «новогодняя
     // музыка для видео без авторских прав», «наложить новогоднюю музыку на видео». Same component and engine as

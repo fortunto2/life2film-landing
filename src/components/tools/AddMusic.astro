@@ -3,7 +3,7 @@ import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
-import { TRACKS, trackName } from '../../lib/christmas-tracks';
+import { tracksOf, trackName } from '../../lib/site-tracks';
 
 // `tracks`: the Christmas page (add-christmas-music-to-video) puts our own recordings in front of the
 // file picker. Without it this renders exactly the add-music page (its layout is under an A/B, read 28 Dec).
@@ -35,7 +35,7 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
     <div class="controls">
       {tracks && (
         <label class="control"><span class="muted">{words.track}</span>
-          <select id="track">{TRACKS.map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t, lang)}</option>)}<option value="own">{words.ownSong}</option></select></label>
+          <select id="track">{tracksOf('christmas').map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t, lang)}</option>)}<option value="own">{words.ownSong}</option></select></label>
       )}
       <label class="control" hidden={tracks || undefined}>
         <span class="muted">{words.music}</span>
@@ -71,7 +71,7 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
   import { loadEngine } from '../../lib/engine';
   import { decodeAnyAudio } from '../../lib/audio-io';
   import { beatEnergies, firstDrop } from '../../lib/music-cue';
-  import { fetchTrack } from '../../lib/christmas-tracks';
+  import { fetchTrack } from '../../lib/site-tracks';
 
   const say = toolStrings();
   const w = toolWords();

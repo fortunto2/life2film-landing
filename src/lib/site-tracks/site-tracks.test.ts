@@ -1,13 +1,13 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { TRACKS, trackName } from './christmas-tracks';
+import { TRACKS, tracksOf, trackName, type TrackSet } from './index';
 
-describe('our Christmas tracks', () => {
-  it('each is a file on the site, a minute or more long, with its composition named in SOURCES.md', () => {
-    const sources = readFileSync('public/audio/christmas/SOURCES.md', 'utf8');
-    expect(TRACKS.length).toBeGreaterThanOrEqual(4);
-    for (const t of TRACKS) {
-      expect(t.file).toMatch(/^\/audio\/christmas\/[a-z-]+\.m4a$/);
+describe('our tracks', () => {
+  it.each<[TrackSet, number]>([['christmas', 4], ['travel', 3]])('%s: each is a file on the site, a minute or so long, with its composition named in SOURCES.md', (set, atLeast) => {
+    const sources = readFileSync(`public/audio/${set}/SOURCES.md`, 'utf8');
+    expect(tracksOf(set).length).toBeGreaterThanOrEqual(atLeast);
+    for (const t of tracksOf(set)) {
+      expect(t.file).toBe(`/audio/${set}/${t.id}.m4a`);
       expect(statSync(`public${t.file}`).size).toBeGreaterThan(500_000);
       expect(t.seconds).toBeGreaterThan(50);
       expect(sources).toContain(`${t.id}.m4a | ${t.work}`);

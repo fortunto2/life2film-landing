@@ -1,6 +1,7 @@
 [
   {
     "id": "jingle-bells",
+    "set": "christmas",
     "title": {
       "en": "Jingle Bells",
       "ru": "Jingle Bells (Бубенцы)"
@@ -13,6 +14,7 @@
   },
   {
     "id": "we-wish-you-a-merry-christmas",
+    "set": "christmas",
     "title": {
       "en": "We Wish You a Merry Christmas",
       "ru": "We Wish You a Merry Christmas"
@@ -25,6 +27,7 @@
   },
   {
     "id": "deck-the-halls",
+    "set": "christmas",
     "title": {
       "en": "Deck the Halls",
       "ru": "Deck the Halls"
@@ -37,6 +40,7 @@
   },
   {
     "id": "silent-night",
+    "set": "christmas",
     "title": {
       "en": "Silent Night",
       "ru": "Тихая ночь (Silent Night)"
@@ -46,5 +50,44 @@
     "bpm": 84,
     "seconds": 62.0,
     "work": "Stille Nacht (Silent Night), Franz Xaver Gruber, 1818"
+  },
+  {
+    "id": "open-road",
+    "set": "travel",
+    "title": {
+      "en": "Open Road",
+      "ru": "Дорога (Open Road)"
+    },
+    "file": "/audio/travel/open-road.m4a",
+    "mood": "upbeat",
+    "bpm": 118,
+    "seconds": 75.2,
+    "work": "Open Road, original composition for Life2Film, 2026"
+  },
+  {
+    "id": "coastline",
+    "set": "travel",
+    "title": {
+      "en": "Coastline",
+      "ru": "Берег (Coastline)"
+    },
+    "file": "/audio/travel/coastline.m4a",
+    "mood": "bright",
+    "bpm": 104,
+    "seconds": 85.1,
+    "work": "Coastline, original composition for Life2Film, 2026"
+  },
+  {
+    "id": "last-train-home",
+    "set": "travel",
+    "title": {
+      "en": "Last Train Home",
+      "ru": "Последний поезд (Last Train Home)"
+    },
+    "file": "/audio/travel/last-train-home.m4a",
+    "mood": "calm",
+    "bpm": 84,
+    "seconds": 59.1,
+    "work": "Last Train Home, original composition for Life2Film, 2026"
   }
 ]

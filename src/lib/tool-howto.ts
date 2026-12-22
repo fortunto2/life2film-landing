@@ -113,6 +113,19 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
     ],
   },
+  'travel-video-maker': {
+    heading: "How to make a travel video from photos and clips",
+    steps: [
+      "Drop everything from the trip on the box: photos and phone videos together, in any order. The page reads the date of each file and lines them up.",
+      "Look down the strip. Remove what you would skip in an album, and use the arrows to place the files that had no date.",
+      "Check the title and the end line in the preview: it names the month of the trip, and you can write the place instead. Keep «Day 1», «Day 2» on or switch them off.",
+      "Pick Open Road, Coastline or Last Train Home, or My own song. Press Make the video and save the MP4.",
+    ],
+    sections: [
+      { h: "What to keep from a week away", p: "Arrivals, one meal, one window of a bus or a train, and the people you went with. Views are easy to find later; the faces are not. Our post on <a href=\"/blog/travel-recap-video-app/\">what a travel recap needs</a> goes through it shot by shot." },
+      { h: "When another tool fits better", p: "One long video from the trip, and you want its best moments: <a href=\"/tools/auto-montage/\">auto montage</a> finds them. Photos only, with soft crossfades and a fixed time for each: <a href=\"/tools/photos-to-video/\">photos to video</a>." },
+    ],
+  },
   'add-christmas-music-to-video': {
     heading: "How to add Christmas music to a video",
     steps: [

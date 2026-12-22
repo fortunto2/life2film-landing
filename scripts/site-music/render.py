@@ -1,14 +1,15 @@
-"""Render the site's Christmas tracks from public-domain melodies with our own synths.
+"""Render the site's own music with our own synths: a set of tracks per kind of video.
 
-Every melody here is a public-domain composition (traditional, or published before 1900); the
-arrangement and the recording are ours, made by `sdsp-chain` (SuperDuper DSP instruments: wave, pad,
-drum) with no third-party samples, so the files are released CC0. Output:
+`christmas`: public-domain melodies (traditional, or published before 1900). `travel`: melodies written
+for this site. The arrangement and the recording are ours, made by `sdsp-chain` (SuperDuper DSP
+instruments: wave, pad, drum) with no third-party samples, so the files are released CC0. Output:
 
-  public/audio/christmas/<id>.m4a     AAC 160 kb/s, 48 kHz stereo
-  public/audio/christmas/SOURCES.md   composition, year, licence of each track
-  src/lib/christmas-tracks.json       the list the tools read (id, title, file, bpm, seconds)
+  public/audio/<set>/<id>.m4a     AAC 160 kb/s, 48 kHz stereo
+  public/audio/<set>/SOURCES.md   composition, year, licence of each track
+  src/lib/site-tracks/tracks.json        the list the tools read (id, set, title, file, bpm, seconds)
 
-Run: python3 scripts/christmas-music/carols.py   (needs sdsp-chain and ffmpeg on PATH)
+Run: python3 scripts/site-music/render.py travel   (needs sdsp-chain and ffmpeg on PATH)
+Only the named set is rendered; the other sets keep their files and their rows.
 """
 
 from __future__ import annotations
@@ -21,8 +22,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "public/audio/christmas"
-LIST = ROOT / "src/lib/christmas-tracks.json"
+AUDIO = ROOT / "public/audio"
+LIST = ROOT / "src/lib/site-tracks/tracks.json"
 
 NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
@@ -56,7 +57,7 @@ def melody(spec: str) -> list[tuple[str, float]]:
 
 
 # Each song: melody (notes in beats), chords (one per `chord_beats`), beats per bar, tempo, passes.
-SONGS = [
+CHRISTMAS = [
     {
         "id": "jingle-bells",
         "title": {"en": "Jingle Bells", "ru": "Jingle Bells (Бубенцы)"},
@@ -108,6 +109,53 @@ SONGS = [
         "chords": "C C C C G7 G7 C C F F C C F F C C G7 G7 C C C G7 C C", "chord_beats": 3, "tonic": "C",
     },
 ]
+
+ORIGINAL = "original composition for Life2Film, 2026"
+TRAVEL = [
+    {
+        "id": "open-road",
+        "title": {"en": "Open Road", "ru": "Дорога (Open Road)"},
+        "work": f"Open Road, {ORIGINAL}",
+        "mood": "upbeat",
+        "bpm": 118, "bar": 4, "pickup": 0, "passes": 2, "drums": True,
+        "melody": melody("""
+            D4:1 G4:1 B4:1.5 A4:0.5 | A4:1 F#4:1 D4:2 | E4:1 G4:1 B4:1.5 D5:0.5 | C5:1 B4:1 G4:2 |
+            D5:1 B4:1 G4:1 B4:1 | A4:1.5 B4:0.5 A4:2 | G4:1 B4:1 E5:1.5 D5:0.5 | A4:4 |
+            E4:1 G4:1 C5:2 | B4:1 G4:1 D4:2 | C5:1 B4:0.5 A4:0.5 E4:2 | F#4:1 A4:1 D5:2 |
+            E5:1 D5:0.5 C5:0.5 G4:2 | B4:1.5 D5:0.5 B4:2 | A4:1 B4:0.5 A4:0.5 F#4:1 A4:1 | G4:4"""),
+        "chords": "G D Em C G D Em D C G Am D C G D G", "chord_beats": 4, "tonic": "G",
+    },
+    {
+        "id": "coastline",
+        "title": {"en": "Coastline", "ru": "Берег (Coastline)"},
+        "work": f"Coastline, {ORIGINAL}",
+        "mood": "bright",
+        "bpm": 104, "bar": 4, "pickup": 0, "passes": 2, "drums": True,
+        "melody": melody("""
+            E4:1.5 G4:0.5 C5:2 | C5:1 B4:0.5 A4:0.5 E4:2 | F4:1 A4:1 C5:1.5 A4:0.5 | G4:4 |
+            E4:1.5 G4:0.5 C5:1 D5:1 | E5:1.5 C5:0.5 A4:2 | F4:1 A4:1 C5:1 D5:1 | B4:2 G4:2 |
+            A4:1 C5:1 F5:2 | D5:1 B4:1 G4:2 | E5:1 B4:1 G4:2 | C5:1.5 B4:0.5 A4:2 |
+            A4:1 F4:1 C5:2 | D5:1 A4:1 F4:2 | G4:1 A4:0.5 B4:0.5 D5:2 | C5:4"""),
+        "chords": "C Am F G C Am F G F G Em Am F Dm G C", "chord_beats": 4, "tonic": "C",
+    },
+    {
+        "id": "last-train-home",
+        "title": {"en": "Last Train Home", "ru": "Последний поезд (Last Train Home)"},
+        "work": f"Last Train Home, {ORIGINAL}",
+        "mood": "calm",
+        "bpm": 84, "bar": 4, "pickup": 0, "passes": 1, "drums": False,
+        "melody": melody("""
+            G4:3 E4:1 | D4:2 G4:2 | C5:3 B4:1 | A4:4 | E5:2 D5:1 C5:1 | B4:2 D5:2 | C5:1.5 A4:0.5 F4:2 | G4:4 |
+            A4:2 C5:1 E5:1 | B4:3 G4:1 | A4:1.5 C5:0.5 F5:2 | E5:3 C5:1 | D5:2 A4:1 F4:1 | G4:1 B4:1 D5:2 | C5:2 A4:2 | G4:4"""),
+        "chords": "C G Am F C G F G Am Em F C Dm G F C", "chord_beats": 4, "tonic": "C",
+    },
+]
+
+# set -> (songs, what SOURCES.md says the melodies are, why each may be given away)
+SETS = {
+    "christmas": (CHRISTMAS, "a public-domain composition", "composed before 1900; the composer died over 100 years ago, or the tune is traditional"),
+    "travel": (TRAVEL, "a melody written for this site", "ours, released with the recording"),
+}
 
 INTRO_BARS = 2
 
@@ -210,11 +258,13 @@ def lufs(wav: Path) -> float:
     return float(m[-1])
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+def main(name: str) -> None:
+    songs, melodies, why = SETS[name]
+    out = AUDIO / name
+    out.mkdir(parents=True, exist_ok=True)
     listed = []
     with tempfile.TemporaryDirectory() as tmp:
-        for s in SONGS:
+        for s in songs:
             wav = Path(tmp) / f"{s['id']}.wav"
             text, length = config(s, wav)
             cfg = Path(tmp) / f"{s['id']}.toml"
@@ -222,26 +272,27 @@ def main() -> None:
             subprocess.run(["sdsp-chain", str(cfg)], check=True, capture_output=True)
             # one loudness for every track (-14 LUFS, streaming level), then AAC
             gain = -14.0 - lufs(wav)
-            m4a = OUT / f"{s['id']}.m4a"
+            m4a = out / f"{s['id']}.m4a"
             subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav), "-t", f"{length + 2.0:.2f}",
                             "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false,afade=t=out:st={length + 0.5:.2f}:d=1.5",
                             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(m4a)], check=True)
             dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(m4a)],
                                        capture_output=True, text=True, check=True).stdout)
-            listed.append({"id": s["id"], "title": s["title"], "file": f"/audio/christmas/{s['id']}.m4a", "mood": s["mood"],
+            listed.append({"id": s["id"], "set": name, "title": s["title"], "file": f"/audio/{name}/{s['id']}.m4a", "mood": s["mood"],
                            "bpm": s["bpm"], "seconds": round(dur, 1), "work": s["work"]})
             print(f"{s['id']}: {dur:.1f} s, {m4a.stat().st_size // 1024} KB, gain {gain:+.1f} dB", file=sys.stderr)
-    LIST.write_text(json.dumps(listed, ensure_ascii=False, indent=2) + "\n")
-    lines = ["# Christmas tracks: sources and licence", "",
-             "Each file here is our own arrangement and recording of a public-domain composition, rendered by",
-             "`scripts/christmas-music/carols.py` with the SuperDuper DSP synths (wave, pad, drum). No third-party",
+    others = [t for t in json.loads(LIST.read_text()) if t["set"] != name]
+    LIST.write_text(json.dumps(others + listed, ensure_ascii=False, indent=2) + "\n")
+    lines = [f"# {name.capitalize()} tracks: sources and licence", "",
+             f"Each file here is our own arrangement and recording of {melodies}, rendered by",
+             "`scripts/site-music/render.py` with the SuperDuper DSP synths (wave, pad, drum). No third-party",
              "recording or sample is used. The recordings are dedicated to the public domain under CC0 1.0",
              "(https://creativecommons.org/publicdomain/zero/1.0/): use them anywhere, no credit needed.", "",
-             "| File | Composition | Why it is public domain |", "|---|---|---|"]
+             "| File | Composition | Why it is free to use |", "|---|---|---|"]
     for t in listed:
-        lines.append(f"| {t['id']}.m4a | {t['work']} | composed before 1900; the composer died over 100 years ago, or the tune is traditional |")
-    (OUT / "SOURCES.md").write_text("\n".join(lines) + "\n")
+        lines.append(f"| {t['id']}.m4a | {t['work']} | {why} |")
+    (out / "SOURCES.md").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1])

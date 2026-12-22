@@ -130,6 +130,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
       'remove-video-background': 'Saved. Life2Film turns your clips into a finished film cut to music, on your iPhone.',
       'add-christmas-music-to-video': 'Saved. Life2Film on iPhone cuts your clips to a track by itself, and from 1 to 24 December its Merry Christmas row turns the whole year into a greeting film.',
       'add-snow-to-video': 'Saved. Life2Film on iPhone turns a winter’s photos and clips into one film cut to music, by itself, with nothing uploaded.',
+      'travel-video-maker': 'Saved. In Life2Film on iPhone, set the dates of the trip and choose Travel: it picks the moments from your whole camera roll, keeps the days in order and cuts them to music.',
       'holiday-video-maker': 'Saved. Life2Film on iPhone cuts your whole year into a film by itself: from 1 to 24 December a Merry Christmas row sits under the year film, ready in one tap.',
     },
     qrNote: 'On your computer? Scan to open Life2Film on your iPhone.',
