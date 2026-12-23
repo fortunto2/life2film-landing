@@ -34,6 +34,11 @@ describe('explainFailure', () => {
     expect(explainFailure(new TypeError('error loading dynamically imported module: x'))).toBe(STALE_PAGE_MESSAGE);
     expect(explainFailure(new TypeError('Load failed'))).toBeNull();
   });
+  test('a frame the decoder handed back empty or broken gets the decoder sentence', () => {
+    expect(explainFailure(err('InvalidStateError', 'Buffer has no frame'))).toBe(DECODER_STOPPED_MESSAGE);
+    expect(explainFailure(err('InvalidStateError', 'OffscreenCanvasRenderingContext2D.drawImage: Passed-in video frame is "broken"'))).toBe(DECODER_STOPPED_MESSAGE);
+    expect(explainFailure(err('InvalidStateError', 'The object is in an invalid state.'))).toBeNull();
+  });
 });
 
 describe('an encoder that stopped mid-file', () => {

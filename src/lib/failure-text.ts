@@ -74,6 +74,16 @@ export const DECODER_STOPPED_MESSAGE =
   "This browser's video decoder stopped partway through that file. Reload the page and try once more; if it stops again, convert the file to MP4 (H.264, 1080p or smaller) and choose it again.";
 
 /**
+ * The decoder handed back a frame with no picture in it, and drawing it threw «InvalidStateError».
+ * Reached people raw as «Buffer has no frame» (fade-video, Safari 27 / iOS, 2160x3838, 21 Dec 2026)
+ * and «drawImage: Passed-in video frame is "broken"» (video-splitter, Firefox, 8 Dec 2026). Same way
+ * out as a decoder that stopped: reload once, then a smaller MP4.
+ */
+export function isBrokenFrame(error: unknown): boolean {
+  return error instanceof Error && error.name === 'InvalidStateError' && /has no frame|frame is "?broken/i.test(error.message);
+}
+
+/**
  * The browser opened the video but its decoder failed when asked for a later frame (`seek` in
  * `frames.ts`): the file is damaged there or its codec trips this decoder midway. Reached people as
  * «seek to 6.52s failed» on scene-detector (Chrome 159 / Windows, 7 days to 21 Dec 2026).
@@ -112,6 +122,7 @@ export function explainFailure(error: unknown): string | null {
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
   if (error instanceof Error && error.name === 'EncodingError' && /decod/i.test(error.message)) return DECODER_STOPPED_MESSAGE;
+  if (isBrokenFrame(error)) return DECODER_STOPPED_MESSAGE;
   if (isEncoderFailure(error)) return ENCODER_FAILED_MESSAGE;
   const quota = explainQuota(error);
   if (quota) return quota;
