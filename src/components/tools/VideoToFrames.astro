@@ -91,6 +91,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
 </div>
 
 <style>
+  .tool { --sdt-border: var(--color-line-strong); --sdt-muted: var(--color-fg-muted); --sdt-accent: var(--color-accent); }
   .summary { font-size: var(--text-sm); color: var(--color-fg-soft); }
   .summary :global(b) { color: var(--color-fg); }
   .frames { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 16px; }
