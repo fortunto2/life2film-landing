@@ -2,6 +2,7 @@
 title: Google Photos stuck on Processing video? Fixes, and how to make a highlight video
 description: Why Google Photos says Processing video or Your video will be ready soon and never finishes, the fixes that work, then how to create a highlight video from an album, change its music and clips, and what to use when you want control.
 date: 2026-10-17
+updated: 2026-12-24
 source: wiki/google-photos-highlight-video.md
 ---
 
@@ -62,10 +63,14 @@ true of their whole library. If it is not, that is the trade you are making.
 ## When you want control
 
 [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-google-photos&mt=8) is the
-iPhone app we make for the other half of this. Pick the day or month on a calendar, say what the film
-should be in plain words, choose the music, and it cuts to the beat. Ask for a different length or
-mood and it re-cuts in seconds. The analysis runs on the phone, so it works offline and nothing is
-uploaded; there is no account to make.
+iPhone app we make for the other half of this. Pick the day or month on a calendar, choose a preset and
+the music, and it cuts to the beat. Change the length or the track and it re-cuts in seconds. The
+analysis runs on the phone, so it works offline and no footage is uploaded; there is no account to
+make. Films up to a minute are free, and so is a film of a year at any length; other longer films need
+Pro.
+Editing in words is an optional chat (Apple's on-device model, ours with a subscription after a
+one-time free allowance, or your own key); a cloud model receives your messages and text about the
+clips, and, if you ask about what was said, the transcript of the clip, and small frames only if you switch that on.
 
 If you have a long clip and only want it split at the shot changes, the free
 [video splitter](/tools/video-splitter/) on this site does that in the browser, with nothing

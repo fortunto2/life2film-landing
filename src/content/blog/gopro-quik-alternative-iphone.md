@@ -2,6 +2,7 @@
 title: "GoPro Quik alternatives for iPhone: what each one actually does"
 description: Quik makes a decent automatic edit but lives inside a subscription built for GoPro owners. Four alternatives for phone footage, including two already on your iPhone, and what each one gives up.
 date: 2026-10-17
+updated: 2026-12-24
 source: wiki/gopro-quik-alternative-iphone.md
 ---
 
@@ -20,8 +21,9 @@ Open an album, tap More, choose **Play Memory Movie**. Photos picks the clips, a
 renders a vertical movie. You can change the mix, the length (short, medium, long) and which photos
 are included, and with Apple Music you can choose almost any song.
 
-What it gives up: you cannot say what the film is about, cuts are not placed on the beat, and the
-output is one shape. There is a longer walkthrough in
+On an iPhone with Apple Intelligence you can also tap Create under Memories and describe the film you
+want. What it gives up: you get one result and then adjust it by hand, you cannot talk it through
+("shorter, skip the drive"), and you do not place the cuts. There is a longer walkthrough in
 [our Memories post](/blog/make-your-own-memories-video-iphone/).
 
 ## Google Photos highlight video (free, needs backup)
@@ -44,16 +46,19 @@ editor you may have been trying to avoid. Some templates and features process on
 free exports have carried a closing card at various points. Read the current terms before relying
 on it for anything you would not want uploaded.
 
-## Life2Film (free montage, on-device)
+## Life2Film (on-device, free up to a minute)
 
-Declaring the interest: this is ours. Spin a calendar to a day, a trip or a month, say what you want
-in plain words, pick music, and it cuts on the beat. If the first cut misses, ask for shorter or a
-different mood and it re-cuts in seconds. Scene detection, quality scoring and beat analysis run on
-the iPhone, so nothing is uploaded and there is no account. It also imports from a DJI Osmo Pocket
+Declaring the interest: this is ours. Spin a calendar to a day, a trip or a month, choose a preset,
+pick music, and it cuts on the beat. If the first cut misses, change the length or the track and it
+re-cuts in seconds. Scene detection, quality scoring and beat analysis run on the iPhone, so the
+footage is not uploaded and there is no account. It also imports from a DJI Osmo Pocket
 directly, which is the camera people who left GoPro tend to have.
 
 What it gives up: it is iPhone (and a Mac beta), not Android, and it has no template library.
-Montage is free; the paid part is a chat director that edits by conversation.
+Films up to a minute are free, and so is a film of a year at any length; other longer films need
+Pro. Editing in words is an optional chat (Apple's on-device model, ours with a subscription after a
+one-time free allowance, or your own key); a cloud model receives your messages and text about the
+clips, and, if you ask about what was said, the transcript of the clip, and small frames only if you switch that on.
 [App Store](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-quik&mt=8).
 
 ## Which one
@@ -61,7 +66,7 @@ Montage is free; the paid part is a chat director that edits by conversation.
 - Footage is already in Google Photos and you do not mind the upload: Google.
 - You want zero setup and a decent result now: Photos Memories.
 - You want the cuts on the beat and are willing to finish in a timeline: CapCut.
-- You want to say what the film is about and keep the footage on the phone: Life2Film.
+- You want to argue with the draft and keep the footage on the phone: Life2Film.
 
 Quik itself remains the right answer for one group: people with a GoPro who want the camera's own
 stabilisation and highlight tags to carry into the edit. If that is you, the subscription is

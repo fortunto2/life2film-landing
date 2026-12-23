@@ -2,7 +2,7 @@
 title: "Beat cut: cut your video to the beat, free in the browser"
 description: "Beat cut online: drop up to 10 clips and a song, get a montage cut on the beat, nothing uploaded. Plus CapCut, Filmora, GoPro Quik compared, and how to cut to the beat by hand."
 date: 2026-07-31
-updated: 2026-12-08
+updated: 2026-12-24
 source: wiki/cut-video-to-the-beat.md
 ---
 
@@ -13,7 +13,7 @@ whole camera roll, on the phone; in a browser, the free
 [auto montage](/tools/auto-montage/) takes up to 10 clips and a song and cuts the best moments onto
 its beats, nothing uploaded. To find a song's tempo and every beat first, the free
 [BPM detector](/tools/bpm-detector/) runs in the browser. The rest of this page is how to do it by
-hand. *Updated 20 Nov 2026.* More on the automatic route: [Auto beat sync](/blog/auto-beat-sync-apps/).
+hand. *Updated 24 Dec 2026.* More on the automatic route: [Auto beat sync](/blog/auto-beat-sync-apps/).
 
 Two montages of the same holiday, same clips, same song. One feels like a film. The other feels like
 a slideshow. The usual difference is not colour grading or transitions. It is whether the cuts land
@@ -93,9 +93,11 @@ peaks by hand at 2 a.m. does not.
 
 ## Trying it
 
-In [Life2Film](/), pick a track and the edits land on its downbeats. Tempo and beat positions come from
-analysing the audio on the phone, and the same analysis decides where in each clip to cut. If you
-disagree with a placement, ask for a different length or a different mood and it re-cuts.
+In [Life2Film](/), pick a track and the edits land on its beats. Tempo and beat positions come from
+analysing the audio on the phone. It does not reliably know which beat starts a bar (in our August
+2026 test its downbeat guess was usually wrong), so when the downbeat matters, check those cuts. If
+you disagree with a placement, change the length or the track and it re-cuts. Films up to a minute
+are free, as is a film of a year; other longer films need Pro.
 
 Worth knowing either way: once you have marked beats by hand a few times, you stop being able to
 un-hear a montage that ignores them.

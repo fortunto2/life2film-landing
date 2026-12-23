@@ -2,6 +2,7 @@
 title: "Birthday video montage from the clips on your phone: ideas, structure, and the one-tap version"
 description: "How to turn a day of birthday clips into a two-minute film people actually watch: what to keep, how to order it, where the music goes, and how Life2Film's Happy birthday preset does it in one tap."
 date: 2026-10-17
+updated: 2026-12-24
 source: wiki/birthday-video-montage-from-your-phone.md
 ---
 
@@ -45,21 +46,23 @@ be muted.
 
 In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-birthday&mt=8), spin the
 calendar to the day and choose **Happy birthday**. The preset sets a family-friendly cut, a
-one-minute starting length with 30, 60 and 120 second options, and a "Happy birthday" title you can
+one-minute starting length with 30, 60 and 120 second options (up to a minute is free, two minutes
+of one day needs Pro), and a "Happy birthday" title you can
 edit. Pick a track and the cuts land on its beats; the shot with the candles is found by scoring
 every clip for faces, motion and sharpness, not by you scrubbing through forty files.
 
-If the first cut keeps the wrong things, say so: "shorter, more of the kids, skip the kitchen" and
-it re-cuts in seconds. Everything runs on the phone, so the party footage is never uploaded.
+If the first cut keeps the wrong things, swap shots by hand or tell the optional chat "shorter, more
+of the kids, skip the kitchen". The analysis runs on the phone, so the party footage is not uploaded;
+a cloud chat model receives your messages and text about the clips, and, if you ask about what was said, the transcript of the clip, and frames only if you allow it.
 
 One honest limit: the preset does not yet know whose birthday it is. Faces are grouped on the
 device, but "the film about Anna" is a thing you steer with words, not a setting.
 
 ## Birthday montage ideas, when the day itself is thin
 
-- **A year of them.** Set the period to the twelve months since the last birthday and pick the
-  **Chronicle** preset: everything in the order it was filmed, up to ten minutes, no music, the
-  dates on screen. It plays like a diary.
+- **A year of them.** Choose the last twelve months and the **Chronicle** preset ("The year in
+  frames"): everything in the order it was filmed, up to ten minutes, free because it is a year.
+  Skip the music and it plays like a diary.
 - **The same shot, every year.** If you have a tradition of filming the candles, cut only those,
   oldest first. Thirty seconds, no music, the ages as captions.
 - **Messages from people who were not there.** Collect ten-second clips, drop them into one album,

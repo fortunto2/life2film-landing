@@ -2,7 +2,7 @@
 title: "Which tools cut video to the beat automatically? 8 tools, with links"
 description: "Tools that cut video clips to the beat of music automatically: CapCut Auto Cut, Filmora Auto Beat Sync, GoPro Quik, Life2Film, a free browser auto montage, and the editors that only mark beats (Final Cut Pro, Premiere with BeatEdit). What each does, where it runs, reference links."
 date: 2026-10-17
-updated: 2026-12-09
+updated: 2026-12-24
 tool:
   href: /tools/auto-montage/
   label: Cut my clips to the beat
@@ -98,7 +98,12 @@ A smaller set of apps run the detection and the selection together, so you get a
 rather than a marked timeline. [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-beat-sync&mt=8)
 is ours: pick a day or a trip, choose a track, and it reads the clips for sharpness, faces and
 motion, decides which seconds to keep, and places the cuts on the beats, with shot length following
-the music. It re-cuts on request, and the analysis runs on the iPhone with nothing uploaded. CapCut's
+the music. It re-cuts when you change the length or the track, and the analysis runs on the iPhone, so no
+footage is uploaded. Films up to a minute are free, and so is a film of a year at any length; other longer films need
+Pro.
+Editing in words is an optional chat (Apple's on-device model, ours with a subscription after a
+one-time free allowance, or your own key); a cloud model receives your messages and text about the
+clips, and, if you ask about what was said, the transcript of the clip, and small frames only if you switch that on. CapCut's
 Auto Cut and Filmora's Auto Beat Sync are the equivalents inside a timeline editor, if you intend
 to finish by hand.
 

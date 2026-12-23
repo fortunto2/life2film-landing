@@ -2,6 +2,7 @@
 title: "Travel recap video: how to make one from a week of phone clips, with the days in order"
 description: A trip leaves a hundred clips and the recap never gets made. What a travel recap needs that a party montage does not, how to keep the days readable, and the preset that does it in one tap, with DJI Osmo Pocket import.
 date: 2026-10-17
+updated: 2026-12-24
 source: wiki/travel-recap-video-app.md
 ---
 
@@ -38,11 +39,13 @@ good seconds.
 In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-travel&mt=8), set the
 period to the trip's dates and choose **Travel**. It keeps the days in order, burns a caption in at
 every change of shooting day, starts at a minute with 30, 60 and 120 second options, and cuts to
-the track you pick. The picks are spread across the days, so the one afternoon you filmed too much of
-does not take over the film. "More of the coast, less of the airport" re-cuts it in seconds.
+the track you pick. One minute of a trip is free; longer needs Pro. The picks are spread across the days, so the one afternoon you filmed too much of
+does not take over the film. To steer it in words ("more of the coast, less of the airport") there is
+an optional chat.
 
-For the long version, the same period with **Chronicle**: every clip in order, up to ten minutes,
-no music, dates on screen. It is the film the people who were there want.
+For the long version, the same period with **Chronicle** (Pro beyond a minute): every clip in order,
+up to ten minutes; skip the Music step to keep the live sound. It is the film the people who were
+there want.
 
 ## If you shot on a DJI Osmo Pocket
 
@@ -55,7 +58,8 @@ for the camera most people who left GoPro ended up with.
 
 Travel footage is a map of where you were and who with. Most automatic recap tools upload it before
 they cut it. Life2Film's analysis runs on the iPhone, so it works offline, on the plane, with
-nothing leaving the phone and no account. [The comparison](/blog/where-your-footage-goes/) covers the
+the footage staying on the phone and no account. A cloud chat model, if you turn one on, receives
+your messages and text about the clips, and, if you ask about what was said, the transcript of the clip. [The comparison](/blog/where-your-footage-goes/) covers the
 others.
 
 The Travel preset is explained in [what each Life2Film preset does](/blog/life2film-presets/), and the

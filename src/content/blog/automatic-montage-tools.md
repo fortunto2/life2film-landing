@@ -2,6 +2,7 @@
 title: The automatic montage tools that came and went
 description: Magisto, GoPro Quik, Google Photos and the idea that software should pick your clips for you — what worked, what closed, and why the problem is still open.
 date: 2026-07-31
+updated: 2026-12-24
 source: wiki/automatic-montage-tools.md
 ---
 
@@ -73,8 +74,12 @@ launched in the last year. And Life2Film, which is where we should declare the i
 of these.
 
 Our angle is the original Magisto problem, the whole library rather than one long video and photos
-alongside footage, with the constraint removed. Analysis on the phone, nothing uploaded, and a
-calendar you spin to any month you filmed. There is a desktop version for archives that have been
+alongside footage, with the constraint removed. Analysis on the phone, no footage uploaded, and a
+calendar you spin to any month you filmed. Films up to a minute are free, and so is a film of a year at any length; other longer films need
+Pro.
+Editing in words is an optional chat (Apple's on-device model, ours with a subscription after a
+one-time free allowance, or your own key); a cloud model receives your messages and text about the
+clips, and, if you ask about what was said, the transcript of the clip, and small frames only if you switch that on. There is a desktop version for archives that have been
 piling up for years, where a phone is the wrong tool.
 
 We are not claiming to replace Magisto. It was a web service, and it did some things we do not: a

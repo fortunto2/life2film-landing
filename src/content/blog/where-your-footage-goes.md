@@ -2,6 +2,7 @@
 title: Where your footage actually goes when you edit on your phone
 description: Most video editors upload your clips before they touch them. Here is which ones do it, what it means in practice, and how to tell without reading a privacy policy.
 date: 2026-07-31
+updated: 2026-12-24
 source: wiki/where-your-footage-goes.md
 ---
 
@@ -14,10 +15,10 @@ whether you were told, and whether you would have agreed if you had been.
 
 ## Who uploads what
 
-**Web tools upload everything, by definition.** Opus Clip, Vizard, Klap, Vimeo Create: you hand over
-the whole file, it is processed on their servers, you download the result. There is no other way for
-a browser tab to analyse an hour of 4K. These services say so plainly, and their pricing reflects the
-compute they pay for.
+**The big web editors upload everything.** Opus Clip, Vizard, Klap, Vimeo Create: you hand over the
+whole file, it is processed on their servers, you download the result. They say so plainly, and their
+pricing reflects the compute they pay for. A browser tab can also work on a file without sending it,
+as small single-purpose tools do; the page should tell you which kind it is.
 
 **CapCut is the interesting case**, because it is the default for most people and it is not obvious.
 Basic trimming happens on the device. But the AI features that make it worth using (auto-captions,
@@ -52,8 +53,9 @@ what accumulates in a camera roll.
 You do not need to read the privacy policy. Two tests, one minute each.
 
 **Airplane mode.** Turn it on, then ask the app to do its clever thing. If the feature fails or
-spins, it needs a server. If it works, it does not. This is unambiguous, and it tests behaviour
-rather than claims.
+spins, it needs a server, or the clip itself is still in iCloud and has to be downloaded first: try
+one you filmed today. If it works, that feature runs on the phone. This tests behaviour rather than
+claims, though not what the app sends once you are back online.
 
 **Watch the battery and the timer.** On-device analysis is heavy: the phone warms up, and the time
 scales with how much footage you gave it. Cloud processing is the opposite: a fast upload, a wait
@@ -81,9 +83,11 @@ and did not in 2015, when everything had to be a cloud service.
 Anyone who films their family should know which of their apps upload and which do not. Not because
 uploading is wrong, but because it should be a choice you made rather than a default you inherited.
 
-Life2Film is built the local way: the analysis runs on the phone, originals never leave it, and the
-only thing that can go out, if you set up an AI provider with your own key, is a text description
-of clips. Details are in the [privacy policy](/privacy/), and the airplane-mode test works on us too.
+Life2Film is built the local way: the analysis runs on the phone and the app never sends a video
+anywhere. The optional chat agent is the exception to know about. If you turn it on, with our hosted
+model or with your own key, your messages and text about your clips (counts, dates, file names) go to
+that model, and, if you ask about what was said, the transcript of the clip, and small still frames go too only if you switch on "Show frames to the model". Details
+are in the [privacy policy](/privacy/), and the airplane-mode test works on us too.
 
 The free [video tools in the browser](/tools/) follow the same rule: the file is processed on your
 device and never sent anywhere.

@@ -2,14 +2,15 @@
 title: "How to make a year in review video on iPhone: the recap, the chronicle, and the one for Instagram"
 description: "Three shapes of a year recap video and how to make each from the clips already on your phone: a two-minute best-of to music, a ten-minute chronicle in order, and a fifteen-second vertical for Instagram."
 date: 2026-10-17
+updated: 2026-12-24
 source: wiki/year-in-review-video-iphone.md
 ---
 
 **How do you make a year in review video on iPhone?** Pick the year's best clips, put them in order
 or to one song, and export a vertical or a wide film. Apple Photos can make a Memory from an album
 by date; Life2Film, an iPhone app, picks the moments by what is in them and cuts the whole year
-month by month on the phone, with nothing uploaded. A film of your year is free. *Updated 19 Dec
-2026.*
+month by month on the phone, with nothing uploaded. A film of your year is free at any length.
+*Updated 24 Dec 2026.*
 
 By December a phone holds a year: a few hundred clips, most never watched twice. A year in review
 video is the one piece of editing almost everyone wants to have done and almost nobody does,
@@ -27,20 +28,20 @@ that matter regardless of month. Order by date, not by quality. Put the song's l
 one. Export at the shape of the majority of the footage.
 
 In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review&mt=8), set the
-period to the **year** and choose the summary row, which carries the year as its title. The default
-length is a minute, with 30, 60 and 120 second options; the app scores every clip for sharpness,
-faces and motion and spreads the picks across the year rather than clustering on the one trip you
-filmed too much of. Pick a track; the cuts land on its beats.
+period to the **year** and choose **Your year in film**. It keeps the shooting order, puts the month
+on screen and carries the year as its title. It starts at a minute, with 60, 120 and 180 second
+options, and is free at any length. The app scores every clip for sharpness, faces and motion. Pick a
+track; the cuts land on its beats. From 1 December to 15 January it leads the year list.
 
-## 2. The chronicle: everything, in order, no music
+## 2. The chronicle: everything, in order
 
 The one people do not think to make and then keep forever. Every clip of the year, in the order it
-was shot, trimmed to its best seconds, up to ten minutes. No music, just the sound that was there.
+was shot, trimmed to its best seconds, up to ten minutes. Without music you hear the sound that was there.
 It is not for posting. It is for the family, and for yourself in ten years.
 
-Life2Film's **Chronicle** preset is this film. For a year it leads the list, because ten minutes of
-everything is what a year is actually for. It keeps capture order, ignores the beat grid, and can
-carry the dates on screen so you know which week you are watching.
+Life2Film's **Chronicle** preset is this film, listed as "The year in frames" for a year. It leads the
+year list except from 1 December to 15 January. It keeps capture order and ignores the beat grid;
+skip the Music step to keep the live sound.
 
 ## 3. The one for Instagram: fifteen seconds, vertical
 
@@ -68,9 +69,10 @@ version.
 
 ## Where the footage goes
 
-Every automatic year recap you have seen so far was made on someone's server from a library you
-uploaded. Life2Film's analysis runs on the iPhone, so the year's footage stays on the phone, there is
-no account, and it works on a plane. [How that compares](/blog/where-your-footage-goes/).
+Many automatic year recaps are made on someone's server from a library you uploaded. Life2Film's analysis runs on the iPhone, so the year's footage stays on the phone, there is
+no account, and it works on a plane. The optional chat is the exception: a cloud model receives your
+messages and text about the clips, and, if you ask about what was said, the transcript of the clip, and small
+frames only if you switch that on. [How that compares](/blog/where-your-footage-goes/).
 
 For the holiday cut of the same footage, see [Christmas video montage from your phone](/blog/christmas-video-montage/),
 and for the options in each preset, [what each Life2Film preset does](/blog/life2film-presets/).

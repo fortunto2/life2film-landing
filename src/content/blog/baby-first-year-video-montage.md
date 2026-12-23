@@ -2,6 +2,7 @@
 title: "Baby's first year video montage: how to make one from the clips you already have"
 description: A first-year video is three hundred clips and no time. How to shape it, which clips to keep, how to keep the dates visible, and how to make it on the phone without uploading a year of your child.
 date: 2026-10-17
+updated: 2026-12-24
 source: wiki/baby-first-year-video-montage.md
 ---
 
@@ -40,25 +41,27 @@ rarely happens.
 
 ## Making it on the phone
 
-In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-baby&mt=8), set a
-**custom period** from the birth date to the birthday and choose the summary row for the recap: it
-scores every clip for faces, sharpness and motion, spreads the picks across the twelve months rather
+In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-baby&mt=8), around the
+first birthday choose the **last twelve months** and the summary row for the recap. A year's film is
+free at any length. (Custom dates from the birth to the birthday work too, but over one minute they
+need Pro.) It scores every clip for faces, sharpness and motion, spreads the picks across the twelve months rather
 than clustering on the weeks you filmed most, and cuts to the track you choose. The default is a
 minute, with 30, 60 and 120 second options. The **Travel** preset is worth knowing here too: it was
 built for day-by-day trips, but its one trick, a caption at every change of day, is exactly what a
 first-year film wants.
 
-For the chronicle, same period, **Chronicle** preset. Everything in order, up to ten minutes, dates
-on screen, no music.
+For the chronicle, same period, **Chronicle** preset (called "The year in frames" for a year).
+Everything in order, up to ten minutes; skip the Music step to keep the live sound.
 
 Faces are grouped on the device, so a film about one child in a house with two is something you
-steer with words: "more of the baby, less of the dog" re-cuts in seconds.
+steer with words in the optional chat: "more of the baby, less of the dog".
 
 ## Why on the phone matters here
 
-A year of a newborn is the most private footage a person will ever hold. Every automatic montage
-service so far has needed it uploaded first. Life2Film's analysis runs on the iPhone: no account,
-no server, nothing leaves the phone. [What the alternatives do](/blog/where-your-footage-goes/) is
+A year of a newborn is the most private footage a person will ever hold. Many automatic
+montage services need it uploaded first. Life2Film's analysis runs on the iPhone: no account, no
+upload, and the video never leaves the phone. (If you turn the chat on with a cloud model, your
+messages and text about the clips go to it, and, if you ask about what was said, the transcript of the clip, and small frames only if you allow them.) [What the alternatives do](/blog/where-your-footage-goes/) is
 worth a read before you hand a year of your child to any app, including ours.
 
 ## Songs

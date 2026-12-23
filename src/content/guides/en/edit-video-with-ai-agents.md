@@ -1,7 +1,8 @@
 ---
 title: "Edit video with an AI assistant: Claude Code, ChatGPT and Codex"
-description: "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. No upload, no timeline."
+description: "Step by step for non-programmers: install an AI assistant, add two free skills, and tell it in plain words to cut your clips to the beat. Your video files stay on your disk, no timeline."
 date: 2026-11-05
+updated: 2026-12-24
 source: wiki/edit-video-with-ai-agents.md
 ---
 
@@ -77,7 +78,7 @@ What happens next:
 
 1. **Transcribe.** The assistant runs `solo-transcribe` on every clip. On an Apple Silicon Mac that is about four times faster than real time. On Windows or Linux it runs on the CPU and takes longer.
 2. **Read the day as text.** All speech goes into one file in shooting order. The assistant reads it like a scriptwriter and proposes the story. You can say "no, make it about the food".
-3. **Find the beat.** It detects the tempo and downbeats of your track, so cuts land on the music. You can try this part alone with the free [BPM detector](/tools/bpm-detector/).
+3. **Find the beat.** It detects the tempo and beats of your track, so cuts land on the music. You can try this part alone with the free [BPM detector](/tools/bpm-detector/).
 4. **Write the cut as a script.** Not a timeline. A short file that says which sentence of which clip plays, and which shot covers it. A complaint like "you mention the Bean but never show it" becomes a one-line fix.
 5. **Render.** ffmpeg builds the mp4. The assistant checks that length, codec and sound match the plan.
 
@@ -120,7 +121,7 @@ How the Chicago films were cut, the exact rules and the numbers behind them are 
 
 **Can ChatGPT edit video?** The chat in the browser cannot edit files on your computer. The ChatGPT desktop app in Codex mode can, because it works in a folder and runs commands. See the [ChatGPT and Codex page](/guides/edit-video-with-chatgpt-codex/).
 
-**Is my footage uploaded?** The skills run on your computer. The assistant itself sees the text of the transcript and the commands it runs. It does not need the video files uploaded to answer.
+**Is my footage uploaded?** The video files stay on your disk, and the skills run there. A cloud assistant (Claude, ChatGPT) does receive what it reads and looks at: the transcript, file names, command output, and every frame or contact sheet it opens. Those go to the model provider. If a clip must not be seen, keep it out of the folder.
 
 **Does it work on Windows?** Yes. Install ffmpeg with winget. Transcription runs on the CPU there.
 
