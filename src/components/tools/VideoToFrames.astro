@@ -21,6 +21,7 @@ const WORDS = {
     perSecond: '{n} per second', everyN: 'every {n} s', taking: 'Taking frame {i} of {n}…',
     summary: '<b>{n}</b> frames, one every {step} s', widened: ' — widened to stay under 600 frames',
     zipping: 'Packing the archive…', saved: 'Saved {n} frames.', shown: 'Showing the first {n}.',
+    unreadable: 'The phone did not let the browser read that video. Choose it again: this time the file list opens, look for it in Videos or Downloads. If it is only in Google Photos or Drive, download it to the phone first.',
   },
   ru: {
     hint: 'MP4, MOV (H.264), WebM · до 600 кадров за раз',
@@ -29,6 +30,7 @@ const WORDS = {
     perSecond: '{n} в секунду', everyN: 'каждые {n} с', taking: 'Кадр {i} из {n}…',
     summary: 'Кадров: <b>{n}</b>, по одному каждые {step} с', widened: ' — шаг увеличен, чтобы уложиться в 600 кадров',
     zipping: 'Собираю архив…', saved: 'Сохранено кадров: {n}.', shown: 'Показаны первые {n}.',
+    unreadable: 'Телефон не дал браузеру прочитать это видео. Выберите его ещё раз: теперь откроется список файлов, ищите в «Видео» или «Загрузках». Если оно только в Google Фото или на Диске, сначала скачайте его на телефон.',
   },
 };
 const words = lang === 'ru' ? WORDS.ru : WORDS.en;
@@ -104,9 +106,9 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { openVideo, type VideoSource } from '../../lib/frames';
   import { frameTimes, frameName, baseName, extensionFor } from 'superduper-tools/video-to-frames';
-  import { fileFromEvent } from 'superduper-tools/shell';
+  import { fileFromEvent, keepReadable, newPick } from 'superduper-tools/shell';
   import { zipStoredBlob } from '../../lib/zip';
-  import { showStatus as status, hideStatus } from '../../lib/tool-dom';
+  import { filesPicker, showStatus as status, hideStatus, unreadable } from '../../lib/tool-dom';
 
   const say = toolStrings();
   const w = JSON.parse(el('words').dataset.strings!) as Record<string, string>;
@@ -117,6 +119,11 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   const PREVIEW = 120;
 
   let file: File | null = null;
+  // The OPFS copy of the picked file, being written while the page shows the original's facts. Android
+  // Chrome stops letting a page read a picked video seconds to minutes later: 28 days to 23 Dec 2026,
+  // 24 of this page's 44 unreadable-file failures came at Run, after the same file had opened.
+  let keeping: Promise<void> = Promise.resolve();
+  let lastPick = '';
   let duration = 0;
   let images: { name: string; blob: Blob }[] = [];
   let busy = false;
@@ -127,9 +134,18 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
     grid.replaceChildren();
   }
 
+  function refuse(stage: 'open' | 'run', error: unknown, f: File | null) {
+    toolFailed(stage, error, f);
+    const lost = unreadable(error);
+    if (lost) filesPicker(el('drop').querySelector('input')!);
+    status(lost ? w.unreadable : error instanceof Error ? error.message : 'Could not read that file.', 1, true);
+  }
+
   async function open(chosen: File) {
     if (busy) return;
     file = chosen;
+    const pick = (lastPick = newPick());
+    keeping = keepReadable([chosen], pick).then(([kept]) => { if (pick === lastPick) file = kept; });
     images = [];
     clearPreviews();
     el('result').hidden = true;
@@ -145,8 +161,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
       el('editor').hidden = false;
       hideStatus();
     } catch (error) {
-      toolFailed('open', error, chosen);
-      status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
+      refuse('open', error, chosen);
     } finally {
       source?.release();
     }
@@ -159,6 +174,8 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
     el('result').hidden = true;
     clearPreviews();
     images = [];
+    status(say.reading);
+    await keeping;
 
     const type = el<HTMLSelectElement>('format').value as 'image/jpeg' | 'image/png';
     const width = Number(el<HTMLSelectElement>('width').value) || 0;
@@ -205,8 +222,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
         duration_s: Math.round(duration),
       });
     } catch (error) {
-      toolFailed('run', error, file);
-      status(error instanceof Error ? error.message : 'Failed.', 1, true);
+      refuse('run', error, file);
     } finally {
       source?.release();
       busy = false;

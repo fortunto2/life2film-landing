@@ -51,3 +51,17 @@ export function onPick(input: HTMLInputElement, take: (files: File[]) => void): 
   input.addEventListener('change', fire);
   if (input.files?.length) queueMicrotask(fire);
 }
+
+/** Whether an open failed because the browser could not read the file's bytes at all (`openVideo` puts `head=unreadable:…` in the context). */
+export const unreadable = (error: unknown): boolean =>
+  /head=unreadable/.test(String((error as { context?: unknown } | null)?.context ?? ''));
+
+/**
+ * After an unreadable pick, make the next one open the phone's file list instead of its photo picker:
+ * Android Chrome shows the photo picker when `accept` holds only pictures and video. 28 days to 23 Dec
+ * 2026, Android: 18 of 245 people on `video/*` pages picked a file the browser could not read, 0 of 92
+ * on pages that also take audio.
+ */
+export function filesPicker(input: { accept: string }): void {
+  if (!/audio\//.test(input.accept)) input.accept += ',audio/*';
+}

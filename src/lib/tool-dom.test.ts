@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dropHover, hideStatus, showStatus } from './tool-dom';
+import { dropHover, filesPicker, hideStatus, showStatus, unreadable } from './tool-dom';
 
 /** The elements ToolStatus.astro renders, as plain objects: vitest runs without a DOM. */
 function fakePage({ bar = true }: { bar?: boolean } = {}) {
@@ -98,5 +98,20 @@ describe('dropHover', () => {
       expect(classes.has('over')).toBe(over);
     }
     expect(prevented).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe('an unreadable pick', () => {
+  it('is told by the context openVideo attaches, not by the sentence', () => {
+    expect(unreadable(Object.assign(new Error('x'), { context: 'type=video/mp4 mb=40 head=unreadable:NotReadableError' }))).toBe(true);
+    expect(unreadable(Object.assign(new Error('x'), { context: 'type=video/mp4 mb=40 head=ftyp:isom' }))).toBe(false);
+    expect(unreadable(new Error('head=unreadable'))).toBe(false);
+    expect(unreadable(null)).toBe(false);
+  });
+  it('adds audio to the accept list once, which opens the file list on Android', () => {
+    const input = { accept: 'video/*' };
+    filesPicker(input);
+    filesPicker(input);
+    expect(input.accept).toBe('video/*,audio/*');
   });
 });
