@@ -7,7 +7,7 @@ allowBuilds:
   protobufjs: false
   # Our own shared package, a git dependency that builds itself on install. pnpm 11 matches a git
   # dependency only by its full spec with the commit, so this line changes when the package moves.
-  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#eaac7dadb907e1dc702200657bdcb21f1f2fcadf: true
+  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#8196ea9dc100cbf904b528eae34dfb8ba07c9203: true
   superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#1714502071bf968249168beea0596c12a0aa12fc: true
   superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#539252ed0792a1c440f8cc40ba87c35ed31b6a20: set this to true or false
   superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#1011b7162519ef4db3c73123c77d70bb95320a3c: set this to true or false

@@ -173,6 +173,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Guardado. Life2Film monta solo los vídeos de tu iPhone al ritmo de una canción como esta: tú eliges la canción, él elige los momentos.',
     appAfterPhotos: 'Guardado. Life2Film hace esto solo con las fotos y los vídeos de tu iPhone juntos: tú eliges la canción, él elige los momentos y corta al ritmo.',
     appAfterBy: {
+      'year-recap-video-maker': 'Guardado. Life2Film en el iPhone hace esto con toda la galería: recorre el año, elige momentos de cada mes y los corta con la música. La película de tu año es gratis.',
       'holiday-video-maker': 'Guardado. Life2Film en el iPhone monta solo todo tu año en una película: del 1 al 24 de diciembre una fila de Feliz Navidad espera bajo la película del año, lista en un toque.',
     },
   },
@@ -213,6 +214,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Salvo. O Life2Film monta sozinho os vídeos do seu iPhone no ritmo de uma música como esta: você escolhe a música, ele escolhe os momentos.',
     appAfterPhotos: 'Salvo. O Life2Film faz isso sozinho com as fotos e os vídeos do seu iPhone juntos: você escolhe a música, ele escolhe os momentos e corta no ritmo.',
     appAfterBy: {
+      'year-recap-video-maker': 'Salvo. O Life2Film no iPhone faz isso com a galeria inteira: percorre o ano, escolhe momentos de cada mês e corta no ritmo da música. O filme do seu ano é grátis.',
       'holiday-video-maker': 'Salvo. O Life2Film no iPhone monta sozinho o seu ano inteiro num filme: de 1 a 24 de dezembro uma linha de Feliz Natal espera sob o filme do ano, pronta num toque.',
     },
   },

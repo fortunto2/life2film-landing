@@ -37,13 +37,13 @@ export const SEASON: Partial<Record<Lang, Season>> = {
     title: 'Tu 2026 hecho película, antes de las uvas',
     year: { t: 'Todo el año, en tu iPhone', d: 'La app revisa los clips del año, elige momentos de cada mes y los monta con música en el propio teléfono. La película de tu año es gratis.', cta: 'Hacer la película de mi año' },
     greeting: { t: 'Una felicitación, en el navegador', d: 'Fotos y clips, un villancico o tu canción, tus palabras en el primer plano. Guarda un MP4 y no sube nada.', cta: 'Hacer un video de Navidad' },
-    guide: { slug: 'new-year-video', t: 'El video de Año Nuevo: cuál y cuándo', d: 'Un minuto del año para la familia antes de la fiesta, y la fiesta con música después del 1 de enero.', cta: 'Leer la guía de Año Nuevo' },
+    recap: { t: 'El resumen de tu año, en el navegador', d: 'Elige fotos y clips del año. Se ordenan mes a mes, cada mes con su nombre, cortados con la música. Guarda un MP4 y no sube nada.', cta: 'Hacer el video resumen del año' },
   },
   pt: {
     title: 'O seu 2026 em filme, antes da virada',
     year: { t: 'O ano inteiro, no iPhone', d: 'O app passa pelos vídeos do ano, escolhe momentos de cada mês e monta tudo com música no próprio celular. O filme do seu ano é grátis.', cta: 'Fazer o filme do meu ano' },
     greeting: { t: 'Uma mensagem de festas, no navegador', d: 'Fotos e clipes, uma música natalina ou a sua, as suas palavras na primeira cena. Salva um MP4 e não envia nada.', cta: 'Fazer um vídeo de Natal' },
-    guide: { slug: 'new-year-video', t: 'O vídeo de Ano Novo: qual e quando', d: 'Um minuto do ano para a família antes da festa, e o réveillon com música depois do dia 1º.', cta: 'Ler o guia de Ano Novo' },
+    recap: { t: 'A retrospectiva do seu ano, no navegador', d: 'Escolha fotos e clipes do ano. Eles entram mês a mês, cada mês com o nome na tela, cortados no ritmo da música. Salva um MP4 e não envia nada.', cta: 'Fazer o vídeo retrospectiva' },
   },
   tr: {
     title: '2026’nız bir film, gece yarısından önce',

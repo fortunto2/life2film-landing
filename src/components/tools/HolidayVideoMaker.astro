@@ -25,6 +25,8 @@ const TRAVEL: Record<string, string> = {
 const YEAR: Partial<Record<Lang, Record<string, string>>> = {
   en: { opening: 'Our {y}', closing: 'See you in {next}', captions: 'Write the month where it changes', count: '{n} photos and clips, in the order they were taken', undated: '{n} without a date went to the end: move them with the arrows.', guide: 'The New Year video: which one, and when', some: '{n} shots fit, shared equally between the months.' },
   ru: { opening: 'Наш {y}-й', closing: 'До встречи в {next}-м', captions: 'Подписывать месяцы', count: 'Фото и видео: {n}, в порядке съёмки', undated: 'Без даты съёмки: {n}, они в конце, их можно передвинуть стрелками.', guide: 'Новогодний ролик: какой и когда', some: 'В фильм вошло {n}, поровну из каждого месяца.' },
+  es: { opening: 'Nuestro {y}', closing: 'Nos vemos en {next}', captions: 'Escribir el mes donde cambia', count: '{n} fotos y clips, en el orden en que se tomaron', undated: '{n} sin fecha quedaron al final: muévelos con las flechas.', guide: 'El video de Año Nuevo: cuál y cuándo', some: 'Entraron {n} tomas, repartidas por igual entre los meses.' },
+  pt: { opening: 'O nosso {y}', closing: 'Nos vemos em {next}', captions: 'Escrever o mês onde ele muda', count: '{n} fotos e clipes, na ordem em que foram feitos', undated: '{n} sem data foram para o fim: mova com as setas.', guide: 'O vídeo de Ano Novo: qual e quando', some: 'Entraram {n} cenas, divididas por igual entre os meses.' },
 };
 const own = { christmas: {}, travel: TRAVEL, year: YEAR[lang] ?? YEAR.en! }[kind];
 const words: Record<string, string> = { ...(WORDS[lang] ?? WORDS.en!), ...own };

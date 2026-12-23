@@ -597,4 +597,31 @@ export const ptText: ToolTranslations = {
       { q: 'Alguma coisa é enviada?', a: 'Não. Seu navegador decodifica as fotos e os clipes, desenha cada quadro e codifica o MP4. Só o nosso arquivo de música é baixado, uma vez, quando você faz o vídeo com ele.' },
     ],
   },
+  'year-recap-video-maker': {
+    searchPhrase: 'Fazer vídeo de retrospectiva do ano com fotos e música grátis',
+    title: 'Fazer vídeo de retrospectiva do ano grátis online | mês a mês, com música',
+    description:
+      'Faça o vídeo de retrospectiva do ano grátis e online: adicione as fotos e os clipes do ano, eles entram mês a mês, cada mês com o nome na tela e a mesma parte do vídeo, e os cortes caem na música. Salva um MP4 no seu navegador; nada é enviado e não há marca d’água.',
+    heading: 'Vídeo de retrospectiva',
+    accent: 'do ano',
+    lede: 'Solte o ano aqui. Ele sai mês a mês, cortado no ritmo da música. Seus arquivos ficam no seu aparelho.',
+    blurb: 'Um ano de fotos e clipes, mês a mês, com o nome de cada mês na tela e cortado no ritmo da música.',
+    featureList: [
+      'Fotos e clipes na ordem da data em que foram feitos',
+      'O nome de cada mês na primeira cena dele, ou sem legendas',
+      'A mesma parte para cada mês: uma viagem não toma o vídeo inteiro',
+      'Cada corte numa batida da música',
+      'Três músicas nossas, livres para postar em qualquer lugar, ou a sua',
+      '9:16 para Reels e Stories, 16:9 para a TV ou o YouTube, ou 1:1',
+      'Nada enviado, sem marca d’água, sem cadastro',
+    ],
+    faq: [
+      { q: 'Como a página sabe de que mês é uma foto?', a: 'Pela data dentro do arquivo. O celular grava essa data em cada foto (EXIF) e no cabeçalho de cada vídeo, e a página lê no seu navegador. Capturas de tela e imagens salvas de conversas quase nunca têm data: vão para o fim, e as setas movem.' },
+      { q: 'As fotos HEIC do iPhone funcionam?', a: 'Sim, em qualquer navegador. O Safari abre HEIC sozinho; no Chrome, Edge e Firefox a página antes transforma cada foto em JPG no seu aparelho, um ou dois segundos por foto. O decodificador é o libheif, software livre sob LGPL, e só é baixado se você adicionar um HEIC.' },
+      { q: 'Tenho mil fotos. Quais entram?', a: 'Até 30 cenas, cerca de um minuto, divididas por igual entre os meses. Um mês com poucas fotos passa a parte dele para os outros. A página não julga qual foto é melhor, então escolha antes umas dez favoritas por mês: dessas ela usa duas ou três.' },
+      { q: 'Posso fazer a retrospectiva de um mês só, ou do ano passado?', a: 'Sim. O título traz o ano da maioria dos seus arquivos, e você pode mudar. Se todos forem do mesmo mês, os nomes dos meses não aparecem, só o seu título e a frase final.' },
+      { q: 'Posso postar o vídeo no Instagram, TikTok ou YouTube?', a: 'Sim. Open Road, Coastline e Last Train Home foram compostas e gravadas por nós, com nossos próprios sintetizadores, e liberadas sob CC0: não precisa dar crédito. Uma música da sua biblioteca é diferente: uma rede social pode silenciá-la.' },
+      { q: 'Alguma coisa é enviada?', a: 'Não. Seu navegador lê as datas, decodifica as fotos e os clipes, desenha cada quadro e codifica o MP4. Só o nosso arquivo de música é baixado, uma vez, quando você faz o vídeo com ele.' },
+    ],
+  },
 };
