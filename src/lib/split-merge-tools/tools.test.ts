@@ -185,6 +185,23 @@ describe('merge videos', () => {
   });
 });
 
+describe('merge videos: the picker', () => {
+  it('takes the files picked before its script loaded, and clears the input for the next pick', async () => {
+    const mergeVideos = vi.fn(async (_files: File[]) => ({ blob: new Blob(['out']), width: 2, height: 2, duration: 1 }));
+    const tool = mount('MergeVideos', table('MergeVideos', 'WORDS').en, { merge: { mergeVideos } }, (el) => {
+      el('file').files = [video('a.mp4'), video('b.mp4')];
+      el('file').value = 'C:\\fakepath\\a.mp4';
+    });
+    await settle();
+    expect(tool.el('file').value).toBe('');
+    tool.el('more').files = [video('c.mp4')];
+    tool.el('more').fire('change');
+    tool.el('run').fire('click');
+    await settle();
+    expect(mergeVideos.mock.calls[0][0].map((f) => f.name)).toEqual(['a.mp4', 'b.mp4', 'c.mp4']);
+  });
+});
+
 describe('scene detector', () => {
   function page() {
     const openVideo = vi.fn(async (_file: File) => ({
