@@ -7,13 +7,13 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { start: 'Start recording', stop: 'Stop', mic: 'Record the microphone too', recording: 'Recording… {t}', saved: 'Saved — {size}, {t}.', denied: 'Screen sharing was not allowed, so nothing is being recorded.', unsupported: 'This browser cannot record the screen. Chrome, Edge and Firefox on a computer can; phones cannot.', failed: 'Recording failed — {msg}', note: 'The browser asks which screen, window or tab to share. System sound can be shared from a Chrome tab or, on Windows, the whole screen.' },
-  ru: { start: 'Начать запись', stop: 'Стоп', mic: 'Записывать и микрофон', recording: 'Идёт запись… {t}', saved: 'Сохранено — {size}, {t}.', denied: 'Доступ к экрану не дан, поэтому ничего не записывается.', unsupported: 'Этот браузер не умеет записывать экран. На компьютере умеют Chrome, Edge и Firefox, на телефоне — нет.', failed: 'Запись не удалась — {msg}', note: 'Браузер спросит, какой экран, окно или вкладку показать. Системный звук можно записать со вкладки Chrome или, в Windows, со всего экрана.' },
-  es: { start: 'Empezar a grabar', stop: 'Detener', mic: 'Grabar también el micrófono', recording: 'Grabando… {t}', saved: 'Guardado — {size}, {t}.', denied: 'No se permitió compartir la pantalla, así que no se graba nada.', unsupported: 'Este navegador no puede grabar la pantalla. En un ordenador pueden Chrome, Edge y Firefox; en el móvil no.', failed: 'La grabación falló — {msg}', note: 'El navegador pregunta qué pantalla, ventana o pestaña compartir.' },
-  pt: { start: 'Começar a gravar', stop: 'Parar', mic: 'Gravar também o microfone', recording: 'Gravando… {t}', saved: 'Salvo — {size}, {t}.', denied: 'O compartilhamento de tela não foi permitido, então nada está sendo gravado.', unsupported: 'Este navegador não grava a tela. No computador, Chrome, Edge e Firefox gravam; no celular, não.', failed: 'A gravação falhou — {msg}', note: 'O navegador pergunta qual tela, janela ou aba compartilhar.' },
-  id: { start: 'Mulai merekam', stop: 'Berhenti', mic: 'Rekam juga mikrofon', recording: 'Merekam… {t}', saved: 'Tersimpan — {size}, {t}.', denied: 'Berbagi layar tidak diizinkan, jadi tidak ada yang direkam.', unsupported: 'Browser ini tidak bisa merekam layar. Di komputer, Chrome, Edge dan Firefox bisa; di ponsel tidak.', failed: 'Perekaman gagal — {msg}', note: 'Browser akan menanyakan layar, jendela atau tab mana yang dibagikan.' },
-  tr: { start: 'Kaydı başlat', stop: 'Durdur', mic: 'Mikrofonu da kaydet', recording: 'Kaydediliyor… {t}', saved: 'Kaydedildi — {size}, {t}.', denied: 'Ekran paylaşımına izin verilmedi, bu yüzden hiçbir şey kaydedilmiyor.', unsupported: 'Bu tarayıcı ekranı kaydedemez. Bilgisayarda Chrome, Edge ve Firefox kaydeder; telefonda kaydedemez.', failed: 'Kayıt başarısız — {msg}', note: 'Tarayıcı hangi ekranın, pencerenin ya da sekmenin paylaşılacağını sorar.' },
-  ar: { start: 'ابدأ التسجيل', stop: 'إيقاف', mic: 'سجّل الميكروفون أيضًا', recording: 'جارٍ التسجيل… {t}', saved: 'تم الحفظ — {size}، {t}.', denied: 'لم يُسمح بمشاركة الشاشة، لذلك لا يُسجَّل شيء.', unsupported: 'هذا المتصفح لا يستطيع تسجيل الشاشة. على الحاسوب يستطيع Chrome وEdge وFirefox، وعلى الهاتف لا.', failed: 'فشل التسجيل — {msg}', note: 'سيسألك المتصفح أي شاشة أو نافذة أو علامة تبويب تريد مشاركتها.' },
+  en: { start: 'Start recording', stop: 'Stop', mic: 'Record the microphone too', recording: 'Recording… {t}', saved: 'Saved — {size}, {t}.', denied: 'Screen sharing was not allowed, so nothing is being recorded.', unsupported: 'This browser cannot record the screen. Chrome, Edge and Firefox on a computer can; phones cannot.', failed: 'Recording failed — {msg}', note: 'The browser asks which screen, window or tab to share. System sound can be shared from a Chrome tab or, on Windows, the whole screen.', noMic: 'The browser did not get the microphone, so nothing is being recorded. Allow it in the address bar, or untick “Record the microphone too”, and start again.', again: 'Save again' },
+  ru: { start: 'Начать запись', stop: 'Стоп', mic: 'Записывать и микрофон', recording: 'Идёт запись… {t}', saved: 'Сохранено — {size}, {t}.', denied: 'Доступ к экрану не дан, поэтому ничего не записывается.', unsupported: 'Этот браузер не умеет записывать экран. На компьютере умеют Chrome, Edge и Firefox, на телефоне — нет.', failed: 'Запись не удалась — {msg}', note: 'Браузер спросит, какой экран, окно или вкладку показать. Системный звук можно записать со вкладки Chrome или, в Windows, со всего экрана.', noMic: 'Браузер не получил микрофон, поэтому ничего не записывается. Разрешите его в адресной строке или снимите галочку «Записывать и микрофон» и начните снова.', again: 'Сохранить ещё раз' },
+  es: { start: 'Empezar a grabar', stop: 'Detener', mic: 'Grabar también el micrófono', recording: 'Grabando… {t}', saved: 'Guardado — {size}, {t}.', denied: 'No se permitió compartir la pantalla, así que no se graba nada.', unsupported: 'Este navegador no puede grabar la pantalla. En un ordenador pueden Chrome, Edge y Firefox; en el móvil no.', failed: 'La grabación falló — {msg}', note: 'El navegador pregunta qué pantalla, ventana o pestaña compartir.', noMic: 'El navegador no obtuvo el micrófono, así que no se graba nada. Permítelo en la barra de direcciones o desmarca «Grabar también el micrófono» y empieza de nuevo.', again: 'Guardar otra vez' },
+  pt: { start: 'Começar a gravar', stop: 'Parar', mic: 'Gravar também o microfone', recording: 'Gravando… {t}', saved: 'Salvo — {size}, {t}.', denied: 'O compartilhamento de tela não foi permitido, então nada está sendo gravado.', unsupported: 'Este navegador não grava a tela. No computador, Chrome, Edge e Firefox gravam; no celular, não.', failed: 'A gravação falhou — {msg}', note: 'O navegador pergunta qual tela, janela ou aba compartilhar.', noMic: 'O navegador não obteve o microfone, então nada está sendo gravado. Permita na barra de endereço ou desmarque “Gravar também o microfone” e comece de novo.', again: 'Salvar de novo' },
+  id: { start: 'Mulai merekam', stop: 'Berhenti', mic: 'Rekam juga mikrofon', recording: 'Merekam… {t}', saved: 'Tersimpan — {size}, {t}.', denied: 'Berbagi layar tidak diizinkan, jadi tidak ada yang direkam.', unsupported: 'Browser ini tidak bisa merekam layar. Di komputer, Chrome, Edge dan Firefox bisa; di ponsel tidak.', failed: 'Perekaman gagal — {msg}', note: 'Browser akan menanyakan layar, jendela atau tab mana yang dibagikan.', noMic: 'Browser tidak mendapat mikrofon, jadi tidak ada yang direkam. Izinkan di bilah alamat, atau hapus centang “Rekam juga mikrofon”, lalu mulai lagi.', again: 'Simpan lagi' },
+  tr: { start: 'Kaydı başlat', stop: 'Durdur', mic: 'Mikrofonu da kaydet', recording: 'Kaydediliyor… {t}', saved: 'Kaydedildi — {size}, {t}.', denied: 'Ekran paylaşımına izin verilmedi, bu yüzden hiçbir şey kaydedilmiyor.', unsupported: 'Bu tarayıcı ekranı kaydedemez. Bilgisayarda Chrome, Edge ve Firefox kaydeder; telefonda kaydedemez.', failed: 'Kayıt başarısız — {msg}', note: 'Tarayıcı hangi ekranın, pencerenin ya da sekmenin paylaşılacağını sorar.', noMic: 'Tarayıcı mikrofona erişemedi, bu yüzden hiçbir şey kaydedilmiyor. Adres çubuğundan izin verin ya da “Mikrofonu da kaydet” işaretini kaldırıp yeniden başlatın.', again: 'Yeniden indir' },
+  ar: { start: 'ابدأ التسجيل', stop: 'إيقاف', mic: 'سجّل الميكروفون أيضًا', recording: 'جارٍ التسجيل… {t}', saved: 'تم الحفظ — {size}، {t}.', denied: 'لم يُسمح بمشاركة الشاشة، لذلك لا يُسجَّل شيء.', unsupported: 'هذا المتصفح لا يستطيع تسجيل الشاشة. على الحاسوب يستطيع Chrome وEdge وFirefox، وعلى الهاتف لا.', failed: 'فشل التسجيل — {msg}', note: 'سيسألك المتصفح أي شاشة أو نافذة أو علامة تبويب تريد مشاركتها.', noMic: 'لم يحصل المتصفح على الميكروفون، لذلك لا يُسجَّل شيء. اسمح به من شريط العنوان، أو ألغِ تحديد «سجّل الميكروفون أيضًا»، ثم ابدأ من جديد.', again: 'احفظ مرة أخرى' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -28,6 +28,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       <span class="spacer"></span>
       <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.start}</button>
       <button id="stop" type="button" class="ghost" hidden>{words.stop}</button>
+      <button id="again" type="button" class="ghost" hidden>{words.again}</button>
     </div>
   </div>
   <ToolStatus />
@@ -50,6 +51,12 @@ const words = WORDS[lang] ?? WORDS.en!;
   let started = 0;
   let timer = 0;
 
+  // Closing the tab loses what is being recorded: the browser asks first, from Start until the file is saved.
+  const askFirst = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+  // The browser may refuse a download, or the person its dialog, and a recording cannot be made twice.
+  let saveLast = () => {};
+  el('again').addEventListener('click', () => saveLast());
+
   function status(message: string, isError = false) {
     statusEl.hidden = false;
     statusEl.classList.toggle('err', isError);
@@ -68,6 +75,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     for (const s of streams) for (const t of s.getTracks()) t.stop();
     streams = [];
     clearInterval(timer);
+    removeEventListener('beforeunload', askFirst);
     el<HTMLVideoElement>('live').srcObject = null;
     el('live').hidden = true;
     el('run').hidden = false;
@@ -91,7 +99,13 @@ const words = WORDS[lang] ?? WORDS.en!;
         const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
         streams.push(mic);
         sounds.push(...mic.getAudioTracks());
-      } catch { /* no microphone: record without it */ }
+      } catch (error) {
+        // Asked for and not given: a recording without the voice would be found out only after it is made.
+        cleanup();
+        toolFailed('run', error);
+        status(w.noMic, true);
+        return;
+      }
     }
     // MediaRecorder takes one audio track: mix screen sound and microphone when there are both.
     if (sounds.length > 1) {
@@ -120,7 +134,9 @@ const words = WORDS[lang] ?? WORDS.en!;
       const now = new Date();
       const pad = (n: number) => String(n).padStart(2, '0');
       const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
-      saveBlob(blob, `screen-${stamp}.${ext}`);
+      saveLast = () => saveBlob(blob, `screen-${stamp}.${ext}`);
+      saveLast();
+      el('again').hidden = false;
       track('result_shown', { placement: 'result', format: ext });
       track('result_saved', { placement: 'result', format: ext }, { size_mb: Math.round(blob.size / 104_857.6) / 10, seconds: Math.round(seconds) });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{t}', preciseClock(seconds)));
@@ -134,6 +150,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     void live.play().catch(() => {});
     recorder.start(1000);
     started = Date.now();
+    addEventListener('beforeunload', askFirst);
+    el('again').hidden = true;
     el('run').hidden = true;
     el('stop').hidden = false;
     timer = window.setInterval(() => status(w.recording.replace('{t}', preciseClock((Date.now() - started) / 1000))), 500);

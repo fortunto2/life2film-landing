@@ -221,3 +221,77 @@ describe('a failure that names a file', () => {
     expect(tool.toolFailed.mock.calls[0][1]).toMatchObject({ fileNames: ['our wedding.mp3'] });
   });
 });
+
+describe('the recorders', () => {
+  const track = (kind: string) => { const t = { kind, stopped: false, stop() { t.stopped = true; }, addEventListener() {} }; return t; };
+  class FakeStream {
+    readonly tracks: ReturnType<typeof track>[];
+    constructor(tracks: ReturnType<typeof track>[] = []) { this.tracks = tracks; }
+    getTracks() { return this.tracks; }
+    getVideoTracks() { return this.tracks.filter((t) => t.kind === 'video'); }
+    getAudioTracks() { return this.tracks.filter((t) => t.kind === 'audio'); }
+  }
+  /** A recorder page in a browser that shares the screen and the camera; `microphone` answers for the microphone alone. */
+  function page(component: 'ScreenRecorder' | 'WebcamRecorder', microphone: () => Promise<FakeStream> = async () => new FakeStream([track('audio')])) {
+    const screen = new FakeStream([track('video')]);
+    const recorders: unknown[] = [];
+    vi.stubGlobal('navigator', { mediaDevices: {
+      getDisplayMedia: async () => screen,
+      getUserMedia: (o: { video?: object }) => (o.video ? Promise.resolve(new FakeStream([track('video'), track('audio')])) : microphone()),
+    } });
+    vi.stubGlobal('MediaStream', FakeStream);
+    vi.stubGlobal('MediaRecorder', class {
+      static isTypeSupported() { return true; }
+      state = 'inactive';
+      ondataavailable!: (e: { data: Blob }) => void;
+      onstop!: () => void;
+      constructor() { recorders.push(this); }
+      start() { this.state = 'recording'; }
+      stop() { this.state = 'inactive'; this.ondataavailable({ data: new Blob(['film']) }); this.onstop(); }
+    });
+    vi.stubGlobal('window', { setInterval: () => 1 });
+    const guards = new Set<(e: unknown) => void>();
+    vi.stubGlobal('addEventListener', (type: string, fn: () => void) => { if (type === 'beforeunload') guards.add(fn); });
+    vi.stubGlobal('removeEventListener', (type: string, fn: () => void) => { if (type === 'beforeunload') guards.delete(fn); });
+    const tool = mount(component, {}, (el) => { el('again').hidden = true; });
+    /** Whether the browser asks before it closes the tab now. */
+    const asks = () => { const e = { preventDefault: vi.fn() }; guards.forEach((fn) => fn(e)); return e.preventDefault.mock.calls.length > 0; };
+    return { ...tool, screen, recorders, asks };
+  }
+
+  it('the screen is not recorded without the microphone that was asked for: sharing stops and the page says why', async () => {
+    const refused = new DOMException('Permission denied', 'NotAllowedError');
+    const tool = page('ScreenRecorder', async () => { throw refused; });
+    tool.el('mic').checked = true;
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.recorders).toHaveLength(0);
+    expect(tool.screen.tracks.map((t) => t.stopped)).toEqual([true]);
+    expect(tool.status()).toBe(wordsOf('ScreenRecorder').en.noMic);
+    expect(tool.toolFailed).toHaveBeenCalledWith('run', refused);
+  });
+
+  it.each(['ScreenRecorder', 'WebcamRecorder'] as const)('%s: closing the tab asks first while it records, and a finished recording can be saved again', async (component) => {
+    const tool = page(component);
+    if (component === 'WebcamRecorder') { tool.el('on').fire('click'); await settle(); }
+    expect(tool.asks()).toBe(false);
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.asks()).toBe(true);
+    tool.el('stop').fire('click');
+    expect(tool.asks()).toBe(false);
+    expect(tool.saved).toHaveLength(1);
+    expect(tool.el('again').hidden).toBe(false);
+    tool.el('again').fire('click');
+    expect(tool.saved).toEqual([tool.saved[0], tool.saved[0]]);
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.el('again').hidden).toBe(true);
+  });
+
+  it('has its new words in all seven languages', () => {
+    for (const w of Object.values(wordsOf('ScreenRecorder'))) expect([w.noMic, w.again]).not.toContain(undefined);
+    for (const w of Object.values(wordsOf('WebcamRecorder'))) expect(w.again).toBeTruthy();
+    expect(Object.keys(wordsOf('ScreenRecorder'))).toHaveLength(7);
+  });
+});
