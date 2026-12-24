@@ -60,7 +60,7 @@ export const ui = {
 
     privTitle: 'Privacy is the architecture',
     privLede: 'Scene detection, face grouping and scoring run on your iPhone. Originals are never uploaded, and nothing trains a model.',
-    privNote: 'The AI director plans the cut from a text description of the clips (timings, short labels), never from the video.',
+    privNote: 'The AI director plans the cut from a text description of the clips (timings, short labels). The video is never uploaded. The optional chat sees a few small still frames only if you turn that on.',
     privLink: 'Read the privacy policy',
 
     screensTitle: 'Inside the app',
@@ -94,7 +94,7 @@ export const ui = {
       'Once you have several films, they can become one. Take a fragment from each and you get a film about a month; from months, a year; from years, a life. The calendar wheel is that idea made usable. Spin to any point in time and see what is there.',
     aboutH4: 'Why it stays on your device',
     aboutP5:
-      'This only works if you can trust it with everything: the unflattering takes, the family, the home. So the analysis runs on your iPhone and the footage never leaves it. Not a policy we could change later: there is no server to send it to.',
+      'This only works if you can trust it with everything: the unflattering takes, the family, the home. So the analysis runs on your iPhone, and your videos are never uploaded. The chat is optional: it sends text about your clips, and small still frames only if you switch them on.',
     aboutH5: 'Who makes it',
     aboutP6:
       'Life2Film is built by SuperDuperAi, Corp., a Delaware company. Bugs, questions and feature requests all go to the same inbox, and a person reads them.',
@@ -155,7 +155,7 @@ export const ui = {
 
     privTitle: 'La privacidad es la arquitectura',
     privLede: 'La detección de escenas, el agrupado de caras y la puntuación se ejecutan en tu iPhone. Los originales nunca se suben y nada entrena a ningún modelo.',
-    privNote: 'El director de IA planea el montaje con una descripción en texto de los clips (tiempos, etiquetas cortas), nunca con el video.',
+    privNote: 'El director de IA planea el montaje con una descripción en texto de los clips (tiempos, etiquetas cortas). El video nunca se sube. El chat es opcional y ve unos pocos fotogramas pequeños solo si tú lo activas.',
     privLink: 'Leer la política de privacidad',
 
     footerLlms: 'Para asistentes de IA',
@@ -180,7 +180,7 @@ export const ui = {
       'Cuando tienes varias películas, pueden volverse una. Toma un fragmento de cada una y sale la película de un mes; de los meses, la de un año; de los años, la de una vida. La rueda del calendario es esa idea hecha usable: gira a cualquier punto del tiempo y mira qué hay.',
     aboutH4: 'Por qué todo se queda en tu dispositivo',
     aboutP5:
-      'Esto solo funciona si puedes confiarle todo: las tomas poco favorecedoras, la familia, la casa. Por eso el análisis se ejecuta en tu iPhone y las grabaciones no salen de ahí. No es una política que podamos cambiar después: no hay servidor al que enviarlas.',
+      'Esto solo funciona si puedes confiarle todo: las tomas poco favorecedoras, la familia, la casa. Por eso el análisis se ejecuta en tu iPhone y tus videos nunca se suben. El chat es opcional: envía texto sobre tus clips, y fotogramas pequeños solo si los activas.',
     aboutH5: 'Quién lo hace',
     aboutP6:
       'Life2Film lo desarrolla SuperDuperAi, Corp., una empresa de Delaware. Errores, preguntas y peticiones llegan al mismo buzón, y los lee una persona.',
@@ -241,7 +241,7 @@ export const ui = {
 
     privTitle: 'A privacidade é a arquitetura',
     privLede: 'Detecção de cenas, agrupamento de rostos e pontuação rodam no seu iPhone. Os originais nunca são enviados e nada treina modelo nenhum.',
-    privNote: 'O diretor de IA planeja o corte a partir de uma descrição em texto dos clipes (tempos, rótulos curtos), nunca do vídeo.',
+    privNote: 'O diretor de IA planeja o corte a partir de uma descrição em texto dos clipes (tempos, rótulos curtos). O vídeo nunca é enviado. O chat é opcional e só vê alguns quadros pequenos se você ativar isso.',
     privLink: 'Ler a política de privacidade',
 
     footerLlms: 'Para assistentes de IA',
@@ -266,7 +266,7 @@ export const ui = {
       'Quando você tem vários filmes, eles podem virar um. Pegue um trecho de cada e sai o filme de um mês; dos meses, o de um ano; dos anos, o de uma vida. A roda do calendário é essa ideia em forma usável: gire até qualquer ponto do tempo e veja o que tem lá.',
     aboutH4: 'Por que tudo fica no seu aparelho',
     aboutP5:
-      'Isso só funciona se você puder confiar tudo a ele: as tomadas ruins, a família, a casa. Por isso a análise roda no seu iPhone e as gravações não saem dali. Não é uma política que possamos mudar depois: não existe servidor para onde enviar.',
+      'Isso só funciona se você puder confiar tudo a ele: as tomadas ruins, a família, a casa. Por isso a análise roda no seu iPhone e seus vídeos nunca são enviados. O chat é opcional: ele envia texto sobre os seus clipes, e quadros pequenos só se você ativar.',
     aboutH5: 'Quem faz',
     aboutP6:
       'O Life2Film é desenvolvido pela SuperDuperAi, Corp., empresa de Delaware. Erros, dúvidas e pedidos chegam na mesma caixa, e uma pessoa lê.',
@@ -327,7 +327,7 @@ export const ui = {
 
     privTitle: 'Privasi ada di arsitekturnya',
     privLede: 'Deteksi adegan, pengelompokan wajah dan penilaian berjalan di iPhone Anda. File asli tidak pernah diunggah dan tidak melatih model apa pun.',
-    privNote: 'Sutradara AI menyusun potongan dari deskripsi teks klip (durasi, label singkat), bukan dari videonya.',
+    privNote: 'Sutradara AI menyusun potongan dari deskripsi teks klip (durasi, label singkat). Videonya tidak pernah diunggah. Chat bersifat opsional dan hanya melihat beberapa gambar diam kecil jika Anda mengaktifkannya.',
     privLink: 'Baca kebijakan privasi',
 
     footerLlms: 'Untuk asisten AI',
@@ -352,7 +352,7 @@ export const ui = {
       'Begitu Anda punya beberapa film, semuanya bisa jadi satu. Ambil sepotong dari tiap film dan jadilah film satu bulan; dari bulan-bulan itu, film satu tahun; dari tahun-tahun itu, film satu kehidupan. Roda kalender adalah gagasan itu dalam bentuk yang bisa dipakai: putar ke titik waktu mana pun dan lihat apa yang ada di sana.',
     aboutH4: 'Kenapa semuanya tetap di perangkat Anda',
     aboutP5:
-      'Ini hanya berhasil kalau Anda bisa mempercayakan semuanya: take yang jelek, keluarga, rumah. Karena itu analisisnya berjalan di iPhone Anda dan rekamannya tidak keluar dari sana. Ini bukan kebijakan yang bisa kami ubah nanti: tidak ada server untuk mengirimnya.',
+      'Ini hanya berhasil kalau Anda bisa mempercayakan semuanya: take yang jelek, keluarga, rumah. Karena itu analisisnya berjalan di iPhone Anda dan video Anda tidak pernah diunggah. Chat bersifat opsional: yang dikirim adalah teks tentang klip Anda, dan gambar diam kecil hanya jika Anda mengaktifkannya.',
     aboutH5: 'Siapa yang membuat',
     aboutP6:
       'Life2Film dibuat oleh SuperDuperAi, Corp., perusahaan asal Delaware. Laporan bug, pertanyaan dan permintaan fitur masuk ke kotak surat yang sama, dan dibaca oleh manusia.',
@@ -413,7 +413,7 @@ export const ui = {
 
     privTitle: 'الخصوصية هي البنية نفسها',
     privLede: 'اكتشاف المشاهد وتجميع الوجوه والتقييم كلها تعمل على الآيفون. الملفات الأصلية لا تُرفع أبدًا ولا يُدرَّب عليها أي نموذج.',
-    privNote: 'يخطط المخرج الذكي للتركيب من وصف نصي للمقاطع (توقيتات وعناوين قصيرة)، لا من الفيديو نفسه.',
+    privNote: 'يخطط المخرج الذكي للتركيب من وصف نصي للمقاطع (توقيتات وعناوين قصيرة). ولا يُرفع الفيديو أبدًا. الدردشة اختيارية، ولا ترى بضع صور ثابتة صغيرة إلا إذا فعّلت ذلك بنفسك.',
     privLink: 'اقرأ سياسة الخصوصية',
 
     footerLlms: 'لمساعدي الذكاء الاصطناعي',
@@ -438,7 +438,7 @@ export const ui = {
       'حين تجتمع لديك عدة أفلام يمكن أن تصير فيلمًا واحدًا. خذ مقطعًا من كل واحد فيخرج فيلم عن شهر، ومن الشهور فيلم عن سنة، ومن السنوات فيلم عن حياة. عجلة التقويم هي هذه الفكرة في صورة عملية: أدرها إلى أي نقطة في الزمن وانظر ماذا هناك.',
     aboutH4: 'لماذا يبقى كل شيء على جهازك',
     aboutP5:
-      'هذا لا ينجح إلا إذا كان بإمكانك أن تأتمنه على كل شيء: اللقطات غير الموفقة، والعائلة، والبيت. لذلك يجري التحليل على الآيفون ولا تغادره التسجيلات. وهذه ليست سياسة يمكننا تغييرها لاحقًا: لا يوجد أصلًا خادم تُرسل إليه.',
+      'هذا لا ينجح إلا إذا كان بإمكانك أن تأتمنه على كل شيء: اللقطات غير الموفقة، والعائلة، والبيت. لذلك يجري التحليل على الآيفون ولا تُرفع مقاطعك أبدًا. الدردشة اختيارية: ترسل نصًا عن مقاطعك، ولا ترسل صورًا ثابتة صغيرة إلا إذا فعّلتها.',
     aboutH5: 'من يصنعه',
     aboutP6:
       'يطوّر Life2Film شركة SuperDuperAi, Corp. المسجّلة في ديلاوير. تصل البلاغات والأسئلة والاقتراحات إلى البريد نفسه، ويقرأها إنسان.',
@@ -489,7 +489,7 @@ export const ui = {
 
     privTitle: 'Приватность заложена в архитектуру',
     privLede: 'Разбор сцен, группировка лиц и оценка кадров идут на самом iPhone. Оригиналы никуда не загружаются, на них не обучают модели.',
-    privNote: 'ИИ-режиссёр планирует монтаж по текстовому описанию клипов (тайминги, короткие метки), а не по видео.',
+    privNote: 'ИИ-режиссёр планирует монтаж по текстовому описанию клипов (время, короткие метки). Видео никуда не загружается. Чат, если вы им пользуетесь, увидит несколько маленьких кадров, только если вы сами это включите.',
     privLink: 'Политика конфиденциальности',
 
     screensTitle: 'Как это выглядит',
@@ -523,7 +523,7 @@ export const ui = {
       'Когда фильмов становится несколько, из них получается один. Берём фрагмент из каждого — выходит фильм о месяце; из месяцев — о годе; из лет — о жизни. Круглый календарь и есть эта идея в рабочем виде: крутите к любой точке во времени и смотрите, что там.',
     aboutH4: 'Почему всё остаётся на устройстве',
     aboutP5:
-      'Это работает, только если приложению можно доверить всё — неудачные дубли, семью, дом. Поэтому анализ идёт на самом iPhone, а записи никуда не уходят. Это не обещание, которое можно потом изменить: отправлять их просто некуда, сервера нет.',
+      'Это работает, только если приложению можно доверить всё: неудачные дубли, семью, дом. Поэтому анализ идёт на самом iPhone, а видео никуда не загружаются. Чат необязателен: он отправляет текст о ваших клипах, а маленькие кадры только если вы это включите.',
     aboutH5: 'Кто делает',
     aboutP6:
       'Life2Film делает SuperDuperAi, Corp., компания из штата Делавэр. Ошибки, вопросы и пожелания идут в один и тот же ящик, и их читает человек.',
@@ -574,7 +574,7 @@ export const ui = {
 
     privTitle: 'Gizlilik mimarinin kendisi',
     privLede: 'Sahne analizi, yüz gruplama ve puanlama iPhone’unuzda çalışır. Orijinaller hiçbir zaman yüklenmez ve hiçbir model eğitilmez.',
-    privNote: 'Yapay zekâ yönetmen kurguyu kliplerin metin açıklamasından (süreler, kısa etiketler) planlar, videonun kendisinden asla.',
+    privNote: 'Yapay zekâ yönetmen kurguyu kliplerin metin açıklamasından (süreler, kısa etiketler) planlar. Video hiçbir zaman yüklenmez. Sohbet isteğe bağlıdır ve yalnızca siz açarsanız birkaç küçük durağan kare görür.',
     privLink: 'Gizlilik politikasını okuyun',
 
     screensTitle: 'Uygulamanın içi',
@@ -608,7 +608,7 @@ export const ui = {
       'Elinizde birkaç film olunca hepsi tek bir filme dönüşebilir. Her birinden bir parça alın: bir ayın filmi çıkar; aylardan bir yılın; yıllardan bir ömrün. Takvim çarkı bu fikrin çalışan hâli — zamanda istediğiniz noktaya çevirin ve orada ne varsa görün.',
     aboutH4: 'Neden her şey cihazınızda kalıyor',
     aboutP5:
-      'Bu ancak uygulamaya her şeyi emanet edebiliyorsanız işe yarar — kötü çekimleri, aileyi, evi. Bu yüzden analiz iPhone’unuzda çalışır ve görüntüler cihazdan çıkmaz. Sonradan değiştirilebilecek bir vaat değil: gönderilecek bir sunucu zaten yok.',
+      'Bu ancak uygulamaya her şeyi emanet edebiliyorsanız işe yarar: kötü çekimleri, aileyi, evi. Bu yüzden analiz iPhone’unuzda çalışır ve videolarınız hiçbir zaman yüklenmez. Sohbet isteğe bağlıdır: klipleriniz hakkında metin gönderir, küçük durağan kareleri ise yalnızca siz açarsanız.',
     aboutH5: 'Kim yapıyor',
     aboutP6:
       'Life2Film, Delaware merkezli SuperDuperAi, Corp. tarafından geliştiriliyor. Hatalar, sorular ve istekler aynı posta kutusuna gidiyor ve hepsini bir insan okuyor.',

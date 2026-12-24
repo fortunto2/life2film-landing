@@ -36,9 +36,9 @@ Two products, one engine:
 
 What makes it different from other video editors:
 
-- The analysis is local. Original video and photos never leave the device; there is no server they
-  could be sent to. The only thing that can leave, and only if the user configures an LLM provider
-  with their own API key, is a text description of clips — timings and short scene labels.
+- The analysis is local. Original video and photos stay on the device and are never uploaded. The
+  optional chat sends text about the clips to the model the user chose (our hosted one, or a provider
+  with their own API key), and small still frames only if the user switches that on.
 - Cuts land on the beat. Tempo and downbeats are detected, and edits are placed where the music
   turns rather than at fixed intervals.
 - The calendar wheel replaces the endless scroll: spin to any month or day and see what was actually

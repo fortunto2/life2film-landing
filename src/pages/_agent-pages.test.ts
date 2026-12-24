@@ -49,3 +49,16 @@ describe('what the site tells agents', () => {
     for (const name of names) expect(agentPolicyText()).toContain(name);
   });
 });
+
+describe('what the site says about the app and your footage', () => {
+  it('names the optional chat instead of claiming there is nowhere to send anything', async () => {
+    const { ui } = await import('../i18n');
+    for (const [lang, t] of Object.entries(ui)) {
+      expect(t.aboutP5, lang).not.toMatch(/no server|servidor|tidak ada server|sunucu|خادم|сервера нет/);
+      expect(t.privNote.split(/[.!] /).length, lang).toBeGreaterThanOrEqual(3); // plan, upload, chat
+    }
+    const analysis = (await page(llms)).split('- The analysis is local.')[1].split('\n- ')[0];
+    expect(analysis).toContain('optional chat');
+    expect(analysis).not.toContain('no server');
+  });
+});

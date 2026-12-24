@@ -71,7 +71,7 @@ async function page(code) {
   <div class="mark" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#fff" stroke-width="2.6" stroke-dasharray="62 26" stroke-linecap="round"/><path d="M17 14.5v11l9-5.5z" fill="#fff"/></svg></div>
   <h1>Life2Film</h1>
   <div class="tag">A personal video director for your memories</div>
-  <p>Pick a day you filmed. The phone watches every second, keeps the best moments and cuts a short film to music in about a minute. Nothing leaves the phone.</p>
+  <p>Pick a day you filmed. The phone watches every second, keeps the best moments and cuts a short film to music in about a minute. Your videos stay on the phone.</p>
   <div class="code" aria-label="Invite code">${code}</div>
   <a class="get" href="${store}" data-sda-event="app_store_opened" data-sda-placement="r-${code}">Get Life2Film on the App Store</a>
   <div class="desk"><span aria-hidden="true">${qr}</span><p>${CHROME.en.qrNote}</p></div>
