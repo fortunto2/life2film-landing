@@ -160,6 +160,66 @@ describe.each(TOOLS)('%s: the picked file', (tool) => {
   });
 });
 
+describe.each(TOOLS)('%s: a second pick', (tool) => {
+  /** Pick a.mp4 (a minute long), then b.mp4 (two), and let b open first. */
+  async function overtaken() {
+    const first = deferred<object>();
+    const page = start(tool, { probe: async (file) => (file.name === 'a.mp4' ? first.promise : { ...PROBE, duration: 120 }) });
+    page.pick(video('a.mp4'));
+    await settle();
+    page.pick(video('b.mp4'));
+    await settle();
+    return { page, first };
+  }
+  it('wins over a first one that opens later', async () => {
+    const { page, first } = await overtaken();
+    first.resolve(PROBE);
+    await settle();
+    expect(page.el('facts').innerHTML).toContain('2:00.0');
+    page.run();
+    await settle();
+    expect(page.encode.mock.calls[0][0].name).toBe('b.mp4');
+  });
+  it('is not told that the first one could not be read', async () => {
+    const { page, first } = await overtaken();
+    first.reject(new Error('Unknown format.'));
+    await settle();
+    expect(page.toolFailed).not.toHaveBeenCalled();
+    expect(page.el('status').hidden).toBe(true);
+  });
+  it('made while the first is encoding does not take over its failure', async () => {
+    const page = start(tool);
+    const encoding = deferred<Blob>();
+    page.encode.mockReturnValueOnce(encoding.promise);
+    page.pick(video('a.mp4'));
+    await settle();
+    page.run();
+    page.pick(video('b.mp4'));
+    await settle();
+    encoding.reject(new Error('Boom'));
+    await settle();
+    expect(page.toolFailed.mock.calls.map(([stage, , file]) => [stage, file.name])).toEqual([['run', 'a.mp4']]);
+  });
+});
+
+describe('VideoTrimmer', () => {
+  it('reports the length it cut, not that of a file picked meanwhile', async () => {
+    const page = start('VideoTrimmer', { probe: async (file) => ({ ...PROBE, duration: file.name === 'a.mp4' ? 60 : 120 }) });
+    page.el('mode').value = 'reencode';
+    const encoding = deferred<Blob>();
+    page.encode.mockReturnValueOnce(encoding.promise);
+    page.pick(video('a.mp4'));
+    await settle();
+    page.run();
+    page.pick(video('b.mp4'));
+    await settle();
+    encoding.resolve(new Blob(['out']));
+    await settle();
+    expect(page.saveBlob.mock.calls[0][1]).toBe('a-trimmed.mp4');
+    expect(page.el('statusText').textContent).toBe('Saved — 3 B, 60.0s.');
+  });
+});
+
 describe('VideoConverter: what happens to the picture', () => {
   /** Open a file with `videoCodec`, choose the output, press Convert. */
   async function convert(videoCodec: string, container: string, { decodes = true, resolution = '0', fail = false } = {}) {

@@ -193,6 +193,7 @@ const { runLabel = words.run } = Astro.props;
       status(say.reading);
       const kept = await picks.keep(chosen, pick);
       const probed = await probe(kept);
+      if (!picks.isLatest(pick)) return; // a newer pick won
 
       if (!probed.hasAudio) {
         throw new Error(say.noAudio);
@@ -210,6 +211,7 @@ const { runLabel = words.run } = Astro.props;
 
       refreshEstimate();
     } catch (error) {
+      if (!picks.isLatest(pick)) return;
       toolFailed('open', error, chosen);
       status(fill(say.cannotRead, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     }
@@ -225,13 +227,14 @@ const { runLabel = words.run } = Astro.props;
     const release = picks.hold();
     el<HTMLButtonElement>('run').disabled = true;
 
+    const source = file;
     const format = container();
-    const name = baseName(file.name, 'audio');
+    const name = baseName(source.name, 'audio');
 
     try {
       status(format === 'mp3' ? w.loading : w.extracting, 0);
 
-      const blob = await encode(file, {
+      const blob = await encode(source, {
         container: format,
         discardVideo: true,
         ...(format === 'wav' ? {} : { audioBitrate: bitrate() }),
@@ -244,7 +247,7 @@ const { runLabel = words.run } = Astro.props;
       status(fill(say.saved, { size: `${formatBytes(blob.size)} ${format.toUpperCase()}` }), 1);
       setTimeout(() => { hideStatus(); }, 5000);
     } catch (error) {
-      toolFailed('run', error, file);
+      toolFailed('run', error, source);
       status(fill(say.failed, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     } finally {
       busy = false;

@@ -373,6 +373,7 @@ const words = WORDS[lang];
       status(say.reading);
       const kept = await picks.keep(chosen, pick);
       const probed = await probe(kept);
+      if (!picks.isLatest(pick)) return; // a newer pick won
       file = kept;
       info = probed;
 
@@ -395,6 +396,7 @@ const words = WORDS[lang];
 
       draw();
     } catch (error) {
+      if (!picks.isLatest(pick)) return;
       toolFailed('open', error, chosen);
       status(readFailure(chosen, error, say.cannotRead, w.empty), 1, true);
     }
@@ -505,10 +507,13 @@ const words = WORDS[lang];
     const release = picks.hold();
     el<HTMLButtonElement>('save').disabled = true;
 
+    // What is encoded now, whatever is picked or dragged before it ends.
+    const source = file;
+    const seconds = selectionLength();
     const current = mode();
     const muted = el<HTMLInputElement>('mute').checked;
     const trim = { start: inPoint, end: outPoint };
-    const name = baseName(file.name, 'video');
+    const name = baseName(source.name, 'video');
 
     // Copying can only go into a container that already accepts the source codec. MP4 holds H.264
     // and HEVC, which is what a browser can open anyway, so it is the safe destination.
@@ -520,10 +525,10 @@ const words = WORDS[lang];
       let copied = false;
 
       if (current === 'size') {
-        blob = await trimToSize(file, trim, container, muted);
+        blob = await trimToSize(source, trim, container, muted);
       } else {
         status(fill(say.encoding, { n: 0 }), 0);
-        const result = await encodeDetailed(file, {
+        const result = await encodeDetailed(source, {
           container,
           trim,
           discardAudio: muted,
@@ -541,21 +546,21 @@ const words = WORDS[lang];
       saveBlob(blob, `${name}-trimmed.${CONTAINER_EXTENSION[container]}`);
       report('result_saved', { placement: 'result', mode: current, format: container }, {
         size_mb: Math.round(blob.size / 104_857.6) / 10,
-        seconds: Math.round(selectionLength() * 10) / 10,
+        seconds: Math.round(seconds * 10) / 10,
       });
 
       status(
         current === 'copy'
-          ? `Saved — ${formatBytes(blob.size)}, ${selectionLength().toFixed(1)}s` +
+          ? `Saved — ${formatBytes(blob.size)}, ${seconds.toFixed(1)}s` +
               (copied
                 ? ', copied without re-encoding.'
                 : '. Re-encoded: the browser can only copy a cut that starts at the beginning of the file.')
-          : fill(w.saved, { size: formatBytes(blob.size), s: selectionLength().toFixed(1) }),
+          : fill(w.saved, { size: formatBytes(blob.size), s: seconds.toFixed(1) }),
         1,
       );
       setTimeout(() => { hideStatus(); }, 6000);
     } catch (error) {
-      toolFailed('run', error, file);
+      toolFailed('run', error, source);
       status(fill(say.failed, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     } finally {
       busy = false;

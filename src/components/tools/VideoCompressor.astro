@@ -338,8 +338,10 @@ const words = WORDS[lang];
     try {
       status(say.reading);
       const kept = await picks.keep(chosen, pick);
-      info = await probe(kept);
+      const probed = await probe(kept);
+      if (!picks.isLatest(pick)) return; // a newer pick won
       file = kept;
+      info = probed;
 
       el('editor').hidden = false;
       hideStatus();
@@ -356,6 +358,7 @@ const words = WORDS[lang];
 
       refreshEstimate();
     } catch (error) {
+      if (!picks.isLatest(pick)) return;
       toolFailed('open', error, chosen);
       status(
         fill(say.cannotRead, { reason: error instanceof Error ? error.message : '?' }),

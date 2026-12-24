@@ -237,7 +237,9 @@ const words = WORDS[lang];
       status(say.reading);
       const kept = await picks.keep(chosen, pick);
       const probed = await probe(kept);
-      hevcToH264 = probed.videoCodec === 'hevc' && (await canBecomeH264(kept, probed));
+      const canEncode = probed.videoCodec === 'hevc' && (await canBecomeH264(kept, probed));
+      if (!picks.isLatest(pick)) return; // a newer pick won
+      hevcToH264 = canEncode;
       file = kept;
       info = probed;
 
@@ -251,6 +253,7 @@ const words = WORDS[lang];
 
       await showPlan();
     } catch (error) {
+      if (!picks.isLatest(pick)) return;
       toolFailed('open', error, chosen);
       status(readFailure(chosen, error, say.cannotRead, w.empty, w.camera), 1, true);
     }
@@ -274,7 +277,7 @@ const words = WORDS[lang];
     const source = file;
     const longEdge = width();
     const forceTranscode = container === 'mp4' && !longEdge && info?.videoCodec === 'hevc' && hevcToH264;
-    const name = baseName(file.name, 'file');
+    const name = baseName(source.name, 'file');
 
     try {
       status(fill(say.working, { n: 0 }), 0);
@@ -296,7 +299,7 @@ const words = WORDS[lang];
       status(fill(say.saved, { size: `${formatBytes(blob.size)} ${container.toUpperCase()}` }), 1);
       setTimeout(() => { hideStatus(); }, 5000);
     } catch (error) {
-      toolFailed('run', error, file);
+      toolFailed('run', error, source);
       status(fill(say.failed, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     } finally {
       busy = false;
