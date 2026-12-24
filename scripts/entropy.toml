@@ -11,7 +11,6 @@ place = [
   { glob = ".npmrc", who = "pnpm", whose = "tool" },
   { glob = "wrangler.toml", who = "wrangler: the Cloudflare Pages deploy", whose = "tool" },
   { glob = "lastmod.json", who = "the sitemap's last-modified dates", whose = "data" },
-  { glob = ".github/workflows/*.yml", who = "GitHub Actions", whose = "tool" },
   { glob = "_work/**", who = "a session's scratch, not part of the site", whose = "foreign" },
   { glob = "functions/**", who = "Cloudflare Pages Functions: API, short links, MCP", whose = "engine" },
   { glob = "src/pages/**", who = "Astro routes: landing, tools (en and [lang]), blog, guides", whose = "engine" },

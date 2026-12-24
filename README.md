@@ -45,11 +45,11 @@ rough edges. Bugs and requests: <info@superduperai.co>.
 pnpm install
 pnpm dev        # localhost:4321
 pnpm build      # → dist/
-pnpm deploy     # build + wrangler pages deploy
+npm run deploy  # build + wrangler pages deploy, from the Mac: the only way to production
 ```
 
-Pushing to `main` deploys through GitHub Actions once `CLOUDFLARE_API_TOKEN` is set in repository
-secrets (`CLOUDFLARE_ACCOUNT_ID` already is).
+A push to `main` deploys nothing (Rustam, 2026-12-25: one deploy path). A Studio release shows on the
+site after the next `npm run deploy`.
 
 Structure:
 
