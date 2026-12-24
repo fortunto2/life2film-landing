@@ -13,7 +13,7 @@ export const idText: ToolTranslations = {
     blurb: 'Ucapan ke SRT atau VTT di browser dengan Whisper, lalu tanamkan sekali klik.',
     featureList: [
       'Whisper base (cepat) atau small (lebih akurat) di tab',
-      'Bahasa terdeteksi atau dipilih',
+      'Ucapan dalam 15 bahasa, dipilih dari daftar',
       'SRT dan WebVTT berwaktu, baris mudah dibaca',
       'Video tidak diunggah; model diunduh sekali',
     ],
@@ -318,7 +318,7 @@ export const idText: ToolTranslations = {
     featureList: [
       'Waktu per kata dari Whisper, 1–4 kata',
       'Putih tebal bergaris tepi, di tengah',
-      '99 bahasa',
+      'Ucapan dalam 15 bahasa, dipilih dari daftar',
       'Tanpa unggah dan watermark',
     ],
     faq: [

@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { captionPx, cueAt, parseCues, wrap } from './subtitles';
+import { TOOLS } from './tools';
+import { TRANSLATIONS } from './tools/index';
+import * as strings from './strings';
+import * as toolDom from './tool-dom';
+import * as transcribeLib from './transcribe';
+import { SPEECH_LANGUAGES, speechLanguage } from './transcribe';
 
 const SRT = `1
 00:00:01,000 --> 00:00:02,500
@@ -87,5 +95,146 @@ describe('one speech model per size for the whole site', () => {
     expect(gpuDtype(gpu(true))).toEqual({ encoder_model: 'fp16', decoder_model_merged: 'q4f16' });
     expect(gpuDtype(gpu(false))).toEqual({ encoder_model: 'fp32', decoder_model_merged: 'q4' });
     expect(gpuDtype(null)).toBe('q8');
+  });
+});
+
+/**
+ * The client scripts of Auto Subtitles, Short Captions and Burn Subtitles, run as they are written in
+ * the components: the script and the words are read out of the .astro file, the page is plain objects
+ * (vitest has no DOM), and only the edges are stubbed (the speech model, the encoder, analytics).
+ */
+
+/** Calls the stubbed speech model got: the options of each transcription. */
+const asr = vi.hoisted(() => ({ calls: [] as Record<string, unknown>[] }));
+vi.mock('./audio-io', () => ({ decodeAnyAudio: async () => ({ duration: 1 }) }));
+vi.mock('./cdn-pins', () => ({
+  TRANSFORMERS_URL: `data:text/javascript,${encodeURIComponent('export const pipeline = (...a) => globalThis.fakePipeline(...a);')}`,
+}));
+
+const PAGE_LANGS = ['en', 'ru', 'es', 'pt', 'id', 'tr', 'ar'];
+
+class FakeElement {
+  hidden = false;
+  disabled = false;
+  value = '';
+  files: File[] = [];
+  textContent = '';
+  style: Record<string, string> = {};
+  dataset: Record<string, string> = {};
+  children: FakeElement[] = [];
+  classList = { add() {}, remove() {}, toggle() {} };
+  #listeners: Record<string, ((e: unknown) => void)[]> = {};
+  addEventListener(type: string, fn: (e: unknown) => void) { (this.#listeners[type] ??= []).push(fn); }
+  replaceChildren(...nodes: FakeElement[]) { this.children = nodes; }
+  fire(type: string, event: object = {}) { for (const fn of this.#listeners[type] ?? []) fn({ target: this, preventDefault() {}, ...event }); }
+}
+
+/** The language list as the page renders it: the page's own language is the default option. */
+class LanguageSelect extends FakeElement {
+  constructor(private preset: string) { super(); this.value = preset; }
+  get selectedOptions() { return [{ defaultSelected: this.value === this.preset }]; }
+}
+
+const compile = (code: string) => ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+
+interface Page { lang?: string; browser?: string[]; modules?: Record<string, object>; before?: (el: (id: string) => FakeElement) => void }
+
+function openPage(component: string, { lang = 'en', browser = [], modules = {}, before }: Page = {}) {
+  const source = readFileSync(`src/components/tools/${component}.astro`, 'utf8');
+  const table = source.match(/const WORDS[^=]*= (\{[\s\S]*?\n\});/)![1];
+  const words = (new Function(`return ${table}`)() as Record<string, Record<string, string>>)[lang];
+  const nodes = new Map<string, FakeElement>();
+  const el = (id: string) => {
+    if (!nodes.has(id)) nodes.set(id, id === 'language' ? new LanguageSelect(lang) : new FakeElement());
+    return nodes.get(id)!;
+  };
+  el('words').dataset.words = JSON.stringify(words);
+  el('i18n').dataset.strings = JSON.stringify({ working: 'Working {n}%' });
+  el('model').value = 'base';
+  el('per').value = '3';
+  vi.stubGlobal('document', { documentElement: { lang }, getElementById: el, createElement: () => new FakeElement() });
+  vi.stubGlobal('navigator', { languages: browser });
+  before?.(el);
+
+  const track = { fileChosen: vi.fn(), toolFailed: vi.fn(), track: vi.fn() };
+  const shell = {
+    mountTool: vi.fn(),
+    messageOf: String,
+    newPick: (() => { let n = 0; return () => `pick-${++n}`; })(),
+    keepReadable: vi.fn(async (files: File[], _pick: string, _keep?: string[]) => files),
+    ...modules['superduper-tools/shell'],
+  };
+  const known: Record<string, object> = {
+    '../../lib/track': track,
+    '../../lib/strings': strings,
+    '../../lib/tool-dom': toolDom,
+    '../../lib/failure-text': { explainFailure: () => null },
+    '../../lib/encode': { saveBlob: vi.fn(), formatBytes: String, preciseClock: String },
+    '../../lib/transcribe': transcribeLib,
+    ...modules,
+    'superduper-tools/shell': shell,
+  };
+  const load = (name: string) => { if (!known[name]) throw new Error(`${component} imports ${name}: give the page a stub`); return known[name]; };
+  new Function('require', 'exports', compile(source.match(/<script>([\s\S]*)<\/script>/)![1]))(load, {});
+  return { el, words, track, shell, status: () => el('statusText').textContent };
+}
+
+const clip = (name = 'clip.mp4') => new File(['x'], name, { type: 'video/mp4' });
+const pick = (input: FakeElement, ...files: File[]) => { input.files = files; input.fire('change'); };
+
+beforeEach(() => {
+  asr.calls.length = 0;
+  vi.stubGlobal('fakePipeline', async () => async (_audio: Float32Array, options: Record<string, unknown>) => {
+    asr.calls.push(options);
+    return { text: 'hi', chunks: [{ timestamp: [0, 1], text: 'hi' }] };
+  });
+  vi.stubGlobal('AudioContext', class { close() {} });
+  vi.stubGlobal('OfflineAudioContext', class {
+    createBufferSource() { return { connect() {}, start() {} }; }
+    async startRendering() { return { getChannelData: () => new Float32Array(16_000) }; }
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe('the spoken language', () => {
+  // Without `language` transformers.js transcribes as English, whatever was said (24 Dec 2026).
+  it.each(PAGE_LANGS)('Auto Subtitles on a %s page tells the speech model that language', async (lang) => {
+    const page = openPage('AutoSubtitles', { lang });
+    pick(page.el('file'), clip());
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(asr.calls).toHaveLength(1));
+    expect(asr.calls[0].language).toBe(lang);
+  });
+  it.each(PAGE_LANGS)('Short Captions on a %s page tells the speech model that language', async (lang) => {
+    const page = openPage('ShortCaptions', { lang, modules: { '../../lib/subtitles': { burnSubtitles: async () => ({ blob: new Blob(['x']) }) } } });
+    await page.shell.mountTool.mock.calls[0][0].run({ file: clip(), status: () => {} });
+    expect(asr.calls[0].language).toBe(lang);
+  });
+  it.each(['AutoSubtitles', 'ShortCaptions'])('%s offers no «detect» entry', (component) => {
+    const source = readFileSync(`src/components/tools/${component}.astro`, 'utf8');
+    expect(source.match(/<select id="language">[\s\S]*?<\/select>/)![0]).not.toMatch(/value=""|words\./);
+  });
+  it('on the English page the browser decides, on a translated page the page does', () => {
+    expect(speechLanguage('en', ['ru-RU', 'en-US'])).toBe('ru');
+    expect(speechLanguage('en', ['zh-Hant-TW'])).toBe('zh');
+    expect(speechLanguage('en', ['nl', 'de-AT'])).toBe('de');
+    expect(speechLanguage('en', ['nl'])).toBe('en');
+    expect(speechLanguage('en', [])).toBe('en');
+    expect(speechLanguage('tr', ['en-US'])).toBe('tr');
+  });
+  it('a language chosen before the script loaded stays', () => {
+    const page = openPage('AutoSubtitles', { browser: ['ru'], before: (el) => { el('language').value = 'fr'; } });
+    expect(page.el('language').value).toBe('fr');
+    expect(openPage('AutoSubtitles', { browser: ['ru'] }).el('language').value).toBe('ru');
+  });
+  it('the feature lists state the number of languages the list has, in every language', () => {
+    for (const slug of ['auto-subtitles', 'tiktok-captions']) {
+      const lists = [TOOLS.find((t) => t.slug === slug)!.featureList, ...Object.values(TRANSLATIONS).map((t) => t?.[slug]?.featureList)].filter((l) => !!l);
+      expect(lists).toHaveLength(PAGE_LANGS.length);
+      for (const list of lists) {
+        expect(list.filter((line) => new RegExp(`(^|\\D)${SPEECH_LANGUAGES.length}\\D`).test(line)), list.join('\n')).toHaveLength(1);
+        expect(list.join('\n')).not.toMatch(/\b99\b/);
+      }
+    }
   });
 });

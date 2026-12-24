@@ -30,6 +30,34 @@ export const MODELS: Record<ModelSize, string> = {
   small: 'onnx-community/whisper-small_timestamped',
 };
 
+/**
+ * The spoken languages the subtitle tools offer, by ISO code. There is no «detect»: transformers.js
+ * 4.3.2 has none and takes English when no language is given, so Russian or Arabic speech came out
+ * as English words with no error. The tool pages state this list's length.
+ */
+export const SPEECH_LANGUAGES: readonly (readonly [code: string, name: string])[] = [
+  ['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], ['pt', 'Português'], ['id', 'Bahasa Indonesia'],
+  ['tr', 'Türkçe'], ['ar', 'العربية'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'],
+  ['uk', 'Українська'], ['ja', '日本語'], ['zh', '中文'], ['ko', '한국어'], ['hi', 'हिन्दी'],
+];
+
+/**
+ * The language to preselect. A translated page says it itself; the English page is also where
+ * everybody else lands, so there the browser's first language on the list decides.
+ */
+export function speechLanguage(page: string, browser: readonly string[]): string {
+  const code = (tag: string) => tag.toLowerCase().split('-')[0];
+  const offered = (tag: string) => SPEECH_LANGUAGES.some(([c]) => c === tag);
+  const wanted = code(page) === 'en' ? browser.map(code) : [code(page)];
+  return wanted.find(offered) ?? 'en';
+}
+
+/** Preselect in the page's language list, unless the person chose before this script loaded. */
+export function preselectLanguage(select: HTMLSelectElement): void {
+  if (!select.selectedOptions[0]?.defaultSelected) return;
+  select.value = speechLanguage(document.documentElement.lang, navigator.languages);
+}
+
 const stamp = (t: number) => {
   const ms = Math.max(0, Math.round(t * 1000));
   const h = Math.floor(ms / 3_600_000);
@@ -128,8 +156,8 @@ async function pcm16k(file: File): Promise<Float32Array> {
 
 export interface TranscribeOptions {
   model: ModelSize;
-  /** ISO code ('en', 'ru'…) or null to let Whisper detect it. */
-  language: string | null;
+  /** ISO code from SPEECH_LANGUAGES. Required: without one the library transcribes as English. */
+  language: string;
   /** Word-level timestamps instead of phrase chunks (for short, punchy captions). */
   words?: boolean;
   /** With `words`: how many words per caption (default 3). */
@@ -179,7 +207,7 @@ export async function transcribe(file: File, o: TranscribeOptions): Promise<{ cu
     chunk_length_s: 30,
     stride_length_s: 5,
     task: 'transcribe',
-    ...(o.language ? { language: o.language } : {}),
+    language: o.language,
   })) as { chunks?: { timestamp: [number, number | null]; text: string }[]; text: string };
   await asr.dispose?.();
   const chunks = result.chunks?.length ? result.chunks : [{ timestamp: [0, duration] as [number, number], text: result.text }];

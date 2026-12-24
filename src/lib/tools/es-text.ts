@@ -13,7 +13,7 @@ export const esText: ToolTranslations = {
     blurb: 'Voz a SRT o VTT en el navegador con Whisper, y luego incrustarlos con un clic.',
     featureList: [
       'Whisper base (rápido) o small (más preciso) en la pestaña',
-      'Idioma detectado o elegido',
+      'Voz en 15 idiomas, a elegir en la lista',
       'SRT y WebVTT con tiempos y líneas legibles',
       'El video no se sube; el modelo se descarga una vez',
     ],
@@ -318,7 +318,7 @@ export const esText: ToolTranslations = {
     featureList: [
       'Tiempos por palabra con Whisper, 1–4 palabras',
       'Blanco en negrita con contorno, centrado',
-      '99 idiomas',
+      'Voz en 15 idiomas, a elegir en la lista',
       'Sin subidas ni marca de agua',
     ],
     faq: [

@@ -13,7 +13,7 @@ export const trText: ToolTranslations = {
     blurb: 'Whisper ile tarayıcıda konuşmadan SRT veya VTT, sonra tek tıkla videoya gömün.',
     featureList: [
       'Sekmede Whisper base (hızlı) veya small (daha doğru)',
-      'Dil algılanır ya da seçilir',
+      '15 dilde konuşma, dil listeden seçilir',
       'Zamanlamalı, okunur satırlı SRT ve WebVTT',
       'Video yüklenmez; model bir kez iner',
     ],
@@ -318,7 +318,7 @@ export const trText: ToolTranslations = {
     featureList: [
       'Whisper ile kelime zamanlaması, 1–4 kelime',
       'Kenarlı kalın beyaz, ortada',
-      '99 dil',
+      '15 dilde konuşma, dil listeden seçilir',
       'Yükleme ve filigran yok',
     ],
     faq: [
