@@ -51,6 +51,8 @@ describe('ARTICLES', () => {
  *   included, is free up to one minute;
  * - en, es, pt and id phones keep Christmas as the winter holiday: no "Happy New Year" row, a
  *   "Christmas" row from 25 December to 10 January. ru and tr phones keep New Year;
+ * - a phone set to a New Year region (TR, JP) has "New Year holidays" instead, from 1 to 10 January
+ *   only and titled "Happy New Year": it never shares the Christmas row's dates or title;
  * - "Your year in film" leads the year list from 1 December to 15 January, the chronicle otherwise;
  * - a free film ends with a two-second Life2Film card.
  */
@@ -87,6 +89,17 @@ describe('holiday articles say what the app does', () => {
     expect(text).not.toContain(absent);
     expect(text).toContain(year);
     expect(text).toContain(recap);
+  });
+
+  test.each([
+    ['en', '**Christmas**', 'from 25 December to 10 January', '«Merry Christmas»', 'New Year holidays'],
+    ['es', '**Navidad**', 'del 25 de diciembre al 10 de enero', '«Feliz Navidad»', 'Fiestas de Año Nuevo'],
+    ['pt', '**Natal**', 'de 25 de dezembro a 10 de janeiro', '«Feliz Natal»', 'Feriados de Ano Novo'],
+  ])('%s New Year guide: the Christmas row has its own dates and title, not the New Year row\'s', (lang, row, dates, title, other) => {
+    const recap = read(`guides/${lang}/new-year-video`).split('\n').find((p) => p.includes(row));
+    expect(recap).toContain(dates);
+    expect(recap).toContain(title);
+    expect(recap).not.toContain(other);
   });
 
   test.each([

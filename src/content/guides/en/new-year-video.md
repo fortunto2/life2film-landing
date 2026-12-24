@@ -25,7 +25,7 @@ The second video is made from the holiday days: 31 December, the night, the firs
 
 By hand: drop what was shot in a pocket or in the dark, keep three to five seconds of each moment, and put the showiest shot (the countdown, the fireworks, the presents) where the song lifts. Put vertical clips into a vertical video; otherwise half the screen is black.
 
-In Life2Film, from 25 December to 10 January, the lists for a month and for a day have a **Christmas** row right under the first one (**New Year holidays** on phones set to a country where New Year is the main winter holiday, such as Turkey or Japan). Choose January and it cuts what you have shot since the 1st, to music, days on screen; for the night of the 31st, choose that day. The title starts as «Merry Christmas»; change it to «Happy New Year» in the editor. The film is free up to one minute, longer ones need Pro. And all of December every day has the **New Year** preset: a family cut titled «New Year» for a single evening, like the office party or the school concert.
+In Life2Film, from 25 December to 10 January, the lists for a month and for a day have a **Christmas** row right under the first one. Choose January and it cuts what you have shot since the 1st, to music, days on screen; for the night of the 31st, choose that day. The title starts as «Merry Christmas»; change it to «Happy New Year» in the editor. The film is free up to one minute, longer ones need Pro. And all of December every day has the **New Year** preset: a family cut titled «New Year» for a single evening, like the office party or the school concert.
 
 ## Music for a New Year video
 
