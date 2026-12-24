@@ -72,8 +72,25 @@ export function fileFacts(file: File, via: 'picker' | 'drop'): { props: Props; m
   };
 }
 
-/** An error as a short reason, with the file's name taken out — names are personal. */
-export function failureReason(error: unknown, fileName?: string): string {
+type Picked = File | readonly File[] | null;
+
+/**
+ * Take visitors' file names out of a text: the ones the caller passes and the ones the error carries
+ * as `fileNames` (a library that puts a name in its message adds it: `Object.assign(new Error(message),
+ * { fileNames: [file.name] })`). Longest first, so removing `b.mov` does not leave the `Anna ` of `Anna b.mov` behind.
+ * Call it before any slicing: a name cut in half no longer matches.
+ */
+function withoutNames(text: string, error: unknown, passed: readonly string[]): string {
+  const own = (error as { fileNames?: unknown } | null | undefined)?.fileNames;
+  const names = [...passed, ...(Array.isArray(own) ? own : [])]
+    .filter((name): name is string => typeof name === 'string' && name !== '')
+    .sort((a, b) => b.length - a.length);
+  for (const name of names) text = text.split(name).join('<file>');
+  return text;
+}
+
+/** An error as a short reason, with the files' names taken out — names are personal. */
+export function failureReason(error: unknown, ...fileNames: string[]): string {
   let text: string;
   if (error instanceof Error || (typeof DOMException !== 'undefined' && error instanceof DOMException)) {
     const e = error as Error;
@@ -84,8 +101,7 @@ export function failureReason(error: unknown, fileName?: string): string {
   } else {
     text = '';
   }
-  if (fileName) text = text.split(fileName).join('<file>');
-  return text.trim().slice(0, MAX_REASON) || 'unknown';
+  return withoutNames(text, error, fileNames).trim().slice(0, MAX_REASON) || 'unknown';
 }
 
 export function fileChosen(file: File, via: 'picker' | 'drop'): void {
@@ -124,20 +140,24 @@ export function browserOf(userAgent: string): string {
 
 type Stage = 'open' | 'analyse' | 'run' | 'save';
 
-export function toolFailed(stage: Stage, error: unknown, file?: File | null): void {
-  track('tool_failed', toolFailedProps(stage, error, file));
+/** `picked`: the file the run read, or every file of a tool that takes several. */
+export function toolFailed(stage: Stage, error: unknown, picked?: Picked): void {
+  track('tool_failed', toolFailedProps(stage, error, picked));
 }
 
 /** The props of a failure: the sentence the person read as `reason`, the raw exception in `cfg`. */
-export function toolFailedProps(stage: Stage, error: unknown, file?: File | null): Props {
-  const raw = failureReason(error, file?.name);
+export function toolFailedProps(stage: Stage, error: unknown, picked?: Picked): Props {
+  const files = picked ? [picked].flat() : [];
+  const file = files[0];
+  const names = files.map((f) => f.name);
+  const raw = failureReason(error, ...names);
   const sentence = explainFailure(error);
   const props: Props = { stage, reason: sentence ? sentence.slice(0, MAX_REASON) : raw };
   if (typeof navigator !== 'undefined') props.ua = browserOf(navigator.userAgent);
   // The encoder attaches what it tried and what the file held (codec strings, sizes); see `describeFailure`.
   const context = error instanceof Error ? (error as Error & { context?: unknown }).context : undefined;
   if (typeof context === 'string') {
-    props.cfg = (file?.name ? context.split(file.name).join('<file>') : context).slice(0, 200);
+    props.cfg = withoutNames(context, error, names).slice(0, 200);
   } else if (lastSource()) {
     props.cfg = `src=${lastSource()}`;
   }
