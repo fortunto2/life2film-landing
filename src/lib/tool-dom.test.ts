@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dropHover, filesPicker, hideStatus, showStatus, unreadable } from './tool-dom';
+import { dropHover, filesPicker, hideStatus, readFailure, showStatus, unreadable } from './tool-dom';
 
 /** The elements ToolStatus.astro renders, as plain objects: vitest runs without a DOM. */
 function fakePage({ bar = true }: { bar?: boolean } = {}) {
@@ -113,5 +113,17 @@ describe('an unreadable pick', () => {
     filesPicker(input);
     filesPicker(input);
     expect(input.accept).toBe('video/*,audio/*');
+  });
+});
+
+describe('readFailure', () => {
+  const file = new File(['x'], 'a.mov');
+  it('puts the reason into the page’s sentence with one full stop, then the hint', () => {
+    expect(readFailure(file, new Error('Unknown format..'), 'Не удалось прочитать файл: {reason}', 'Пустой.', 'Подсказка.'))
+      .toBe('Не удалось прочитать файл: Unknown format. Подсказка.');
+    expect(readFailure(file, null, 'No — {reason}', 'Empty.')).toBe('No — ?.');
+  });
+  it('says an empty file is empty, whatever the error', () => {
+    expect(readFailure(new File([], 'a.mov'), new Error('boom'), 'No — {reason}', 'Empty.', 'Hint.')).toBe('Empty.');
   });
 });

@@ -10,7 +10,64 @@ interface Props {
   runLabel?: string;
 }
 
-const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
+/**
+ * The tool's own words. Every language has every word: cut-tools.test.ts.
+ */
+const WORDS = {
+  en: {
+    format: 'Format', mp3: 'plays everywhere', wav: 'uncompressed', ogg: 'smaller than MP3',
+    bitrate: 'Bitrate', kbps: 'kbps', b320: 'maximum', b192: 'music', b128: 'general', b96: 'speech', b64: 'smallest', mono: 'Mono', run: 'Extract audio',
+    overkill: 'A higher bitrate than the source was recorded at makes the file larger without making it sound better — the detail the first encoder discarded is gone. 192 kbps is transparent for most material.',
+    audio: 'Audio', unknown: 'unknown', length: 'Length', file: 'File', video: 'Video', discarded: 'discarded',
+    loading: 'Loading the MP3 encoder…', extracting: 'Extracting…',
+  },
+  es: {
+    format: 'Formato', mp3: 'se abre en todas partes', wav: 'sin comprimir', ogg: 'más pequeño que MP3',
+    bitrate: 'Bitrate', kbps: 'kbps', b320: 'máximo', b192: 'música', b128: 'general', b96: 'voz', b64: 'el más pequeño', mono: 'Mono', run: 'Extraer audio',
+    overkill: 'Un bitrate mayor que el de la grabación original agranda el archivo sin que suene mejor: el detalle que descartó el primer codificador ya no está. 192 kbps es transparente para casi todo.',
+    audio: 'Audio', unknown: 'desconocido', length: 'Duración', file: 'Archivo', video: 'Vídeo', discarded: 'se descarta',
+    loading: 'Cargando el codificador MP3…', extracting: 'Extrayendo…',
+  },
+  pt: {
+    format: 'Formato', mp3: 'abre em qualquer lugar', wav: 'sem compressão', ogg: 'menor que MP3',
+    bitrate: 'Bitrate', kbps: 'kbps', b320: 'máximo', b192: 'música', b128: 'geral', b96: 'voz', b64: 'o menor', mono: 'Mono', run: 'Extrair áudio',
+    overkill: 'Um bitrate maior que o da gravação original aumenta o arquivo sem melhorar o som: o detalhe que o primeiro codificador descartou não volta. 192 kbps é transparente para quase tudo.',
+    audio: 'Áudio', unknown: 'desconhecido', length: 'Duração', file: 'Arquivo', video: 'Vídeo', discarded: 'descartado',
+    loading: 'Carregando o codificador MP3…', extracting: 'Extraindo…',
+  },
+  id: {
+    format: 'Format', mp3: 'bisa diputar di mana saja', wav: 'tanpa kompresi', ogg: 'lebih kecil dari MP3',
+    bitrate: 'Bitrate', kbps: 'kbps', b320: 'maksimum', b192: 'musik', b128: 'umum', b96: 'suara bicara', b64: 'terkecil', mono: 'Mono', run: 'Ambil audio',
+    overkill: 'Bitrate yang lebih tinggi daripada rekaman sumbernya membuat berkas lebih besar tanpa membuatnya terdengar lebih baik: detail yang dibuang pengode pertama sudah hilang. 192 kbps sudah transparan untuk kebanyakan materi.',
+    audio: 'Audio', unknown: 'tidak diketahui', length: 'Durasi', file: 'Berkas', video: 'Video', discarded: 'dibuang',
+    loading: 'Memuat pengode MP3…', extracting: 'Mengambil audio…',
+  },
+  ar: {
+    format: 'الصيغة', mp3: 'يعمل في كل مكان', wav: 'بلا ضغط', ogg: 'أصغر من MP3',
+    bitrate: 'معدّل البت', kbps: 'كيلوبت/ث', b320: 'الأقصى', b192: 'موسيقى', b128: 'عام', b96: 'كلام', b64: 'الأصغر', mono: 'أحادي القناة', run: 'استخرج الصوت',
+    overkill: 'معدّل بت أعلى مما سُجّل به المصدر يكبّر الملف دون أن يحسّن صوته: التفاصيل التي حذفها المرمّز الأول لا تعود. 192 كيلوبت/ث شفاف لمعظم المواد.',
+    audio: 'الصوت', unknown: 'غير معروف', length: 'المدة', file: 'الملف', video: 'الفيديو', discarded: 'يُحذف',
+    loading: 'جارٍ تحميل مرمّز MP3…', extracting: 'جارٍ الاستخراج…',
+  },
+  ru: {
+    format: 'Формат', mp3: 'открывается везде', wav: 'без сжатия', ogg: 'меньше, чем MP3',
+    bitrate: 'Битрейт', kbps: 'кбит/с', b320: 'максимум', b192: 'музыка', b128: 'универсальный', b96: 'речь', b64: 'самый маленький', mono: 'Моно', run: 'Извлечь звук',
+    overkill: 'Битрейт выше, чем у исходной записи, увеличивает файл, но не улучшает звук: детали, которые отбросил первый кодировщик, не вернуть. 192 кбит/с прозрачны почти для любого материала.',
+    audio: 'Звук', unknown: 'неизвестен', length: 'Длительность', file: 'Файл', video: 'Видео', discarded: 'отбрасывается',
+    loading: 'Загружаем кодировщик MP3…', extracting: 'Извлекаем…',
+  },
+  tr: {
+    format: 'Biçim', mp3: 'her yerde açılır', wav: 'sıkıştırılmamış', ogg: 'MP3 dosyasından küçük',
+    bitrate: 'Bit hızı', kbps: 'kbps', b320: 'en yüksek', b192: 'müzik', b128: 'genel', b96: 'konuşma', b64: 'en küçük', mono: 'Mono', run: 'Sesi çıkar',
+    overkill: 'Kaynağın kaydedildiğinden yüksek bir bit hızı dosyayı büyütür ama sesi iyileştirmez: ilk kodlayıcının attığı ayrıntı geri gelmez. 192 kbps çoğu malzeme için şeffaftır.',
+    audio: 'Ses', unknown: 'bilinmiyor', length: 'Süre', file: 'Dosya', video: 'Video', discarded: 'atılır',
+    loading: 'MP3 kodlayıcı yükleniyor…', extracting: 'Ses çıkarılıyor…',
+  },
+} satisfies Record<Lang, Record<string, string>>;
+
+const { lang = 'en' } = Astro.props;
+const words = WORDS[lang];
+const { runLabel = words.run } = Astro.props;
 
 /**
  * The video-to-mp3 interface: markup and behaviour, with no page metadata.
@@ -21,7 +78,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 ---
 
 <div class="tool" slot="tool" data-film="subject">
-    <ToolStrings lang={lang} />
+    <ToolStrings lang={lang} words={words} />
     <ToolDrop lang={lang} accept="video/*,audio/*" formats="MP4, MOV, WebM, M4A" />
 
     <div id="editor" hidden>
@@ -30,28 +87,28 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 
       <div class="controls">
         <label class="control">
-          <span class="muted">Format</span>
+          <span class="muted">{words.format}</span>
           <select id="container">
-            <option value="mp3" selected>MP3 — plays everywhere</option>
-            <option value="wav">WAV — uncompressed</option>
-            <option value="ogg">OGG — smaller than MP3</option>
+            <option value="mp3" selected>MP3 — {words.mp3}</option>
+            <option value="wav">WAV — {words.wav}</option>
+            <option value="ogg">OGG — {words.ogg}</option>
           </select>
         </label>
 
         <label class="control" id="bitrateWrap">
-          <span class="muted">Bitrate</span>
+          <span class="muted">{words.bitrate}</span>
           <select id="bitrate">
-            <option value="320000">320 kbps — maximum</option>
-            <option value="192000" selected>192 kbps — music</option>
-            <option value="128000">128 kbps — general</option>
-            <option value="96000">96 kbps — speech</option>
-            <option value="64000">64 kbps — smallest</option>
+            <option value="320000">320 {words.kbps} — {words.b320}</option>
+            <option value="192000" selected>192 {words.kbps} — {words.b192}</option>
+            <option value="128000">128 {words.kbps} — {words.b128}</option>
+            <option value="96000">96 {words.kbps} — {words.b96}</option>
+            <option value="64000">64 {words.kbps} — {words.b64}</option>
           </select>
         </label>
 
         <label class="control checkbox">
           <input type="checkbox" id="mono" />
-          <span>Mono</span>
+          <span>{words.mono}</span>
         </label>
 
         <span class="spacer"></span>
@@ -66,14 +123,16 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { toolStrings, toolWords, fill, el, baseName } from '../../lib/strings';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
   } from '../../lib/encode';
 
   const say = toolStrings();
+  const w = toolWords();
 
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -81,6 +140,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
   let file: File | null = null;
   let info: Probe | null = null;
   let busy = false;
+  const picks = onePick({ newPick, keepReadable });
 
   const container = () => el<HTMLSelectElement>('container').value as Container;
   const bitrate = () => Number(el<HTMLSelectElement>('bitrate').value) || 192_000;
@@ -117,43 +177,43 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
     if (format !== 'wav' && sourceAudioBits > 0 && bitrate() > sourceAudioBits * 1.25) {
       el('verdict').hidden = false;
       el('verdict').className = 'verdict warn';
-      el('verdict').textContent =
-        'A higher bitrate than the source was recorded at makes the file larger without making it ' +
-        'sound better — the detail the first encoder discarded is gone. 192 kbps is transparent for ' +
-        'most material.';
+      el('verdict').textContent = w.overkill;
     } else {
       el('verdict').hidden = true;
     }
   }
 
   async function open(chosen: File) {
-    file = chosen;
+    // The previous file's copy goes with this pick, so nothing of it stays runnable.
+    file = null;
+    info = null;
+    el('editor').hidden = true;
+    const pick = picks.begin();
     try {
       status(say.reading);
-      info = await probe(chosen);
+      const kept = await picks.keep(chosen, pick);
+      const probed = await probe(kept);
+      if (!picks.isLatest(pick)) return; // a newer pick won
 
-      if (!info.hasAudio) {
+      if (!probed.hasAudio) {
         throw new Error(say.noAudio);
       }
+      file = kept;
+      info = probed;
 
       el('editor').hidden = false;
       hideStatus();
       el('facts').innerHTML =
-        `<span>Audio: <b>${info.audioCodec ?? 'unknown'}</b></span>` +
-        `<span>Length: <b>${preciseClock(info.duration)}</b></span>` +
-        `<span>File: <b>${formatBytes(info.size)}</b></span>` +
-        (info.width ? `<span>Video: <b>${info.width}×${info.height}</b> (discarded)</span>` : '');
+        `<span>${w.audio}: <b>${info.audioCodec ?? w.unknown}</b></span>` +
+        `<span>${w.length}: <b>${preciseClock(info.duration)}</b></span>` +
+        `<span>${w.file}: <b>${formatBytes(info.size)}</b></span>` +
+        (info.width ? `<span>${w.video}: <b>${info.width}×${info.height}</b> (${w.discarded})</span>` : '');
 
       refreshEstimate();
     } catch (error) {
+      if (!picks.isLatest(pick)) return;
       toolFailed('open', error, chosen);
-      status(
-        error instanceof Error
-          ? `Could not read that file — ${error.message}`
-          : 'Could not read that file.',
-        1,
-        true,
-      );
+      status(fill(say.cannotRead, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     }
   }
 
@@ -164,15 +224,17 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (!file || !info || busy) return;
     busy = true;
+    const release = picks.hold();
     el<HTMLButtonElement>('run').disabled = true;
 
+    const source = file;
     const format = container();
-    const name = baseName(file.name, 'audio');
+    const name = baseName(source.name, 'audio');
 
     try {
-      status(format === 'mp3' ? 'Loading the MP3 encoder…' : 'Extracting…', 0);
+      status(format === 'mp3' ? w.loading : w.extracting, 0);
 
-      const blob = await encode(file, {
+      const blob = await encode(source, {
         container: format,
         discardVideo: true,
         ...(format === 'wav' ? {} : { audioBitrate: bitrate() }),
@@ -182,17 +244,14 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 
       saveBlob(blob, `${name}.${CONTAINER_EXTENSION[format]}`);
       track('result_saved', { placement: 'result', format }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
-      status(`Saved — ${formatBytes(blob.size)} ${format.toUpperCase()}.`, 1);
+      status(fill(say.saved, { size: `${formatBytes(blob.size)} ${format.toUpperCase()}` }), 1);
       setTimeout(() => { hideStatus(); }, 5000);
     } catch (error) {
-      toolFailed('run', error, file);
-      status(
-        error instanceof Error ? `Extraction failed — ${error.message}` : 'Extraction failed.',
-        1,
-        true,
-      );
+      toolFailed('run', error, source);
+      status(fill(say.failed, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     } finally {
       busy = false;
+      release();
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

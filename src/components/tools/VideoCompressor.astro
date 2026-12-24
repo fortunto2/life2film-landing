@@ -11,6 +11,91 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 
 /**
+ * The tool's own words. A label a FAQ quotes («fit a size», «remove audio») reads here as it reads there:
+ * cut-tools.test.ts compares the two.
+ */
+const WORDS = {
+  en: {
+    fit: 'Fit a size', pick: 'Pick a quality', target: 'Target', resolution: 'Resolution', auto: 'Auto', keep: 'Keep original', quality: 'Quality',
+    high: 'High — barely touched', medium: 'Medium — recommended', low: 'Low — small file', veryLow: 'Very low — smallest',
+    mute: 'Remove audio', run: 'Compress', download: 'Download', custom: 'Custom…', email: 'email',
+    impossible: '{size} is not possible for {time} of video — the smallest watchable result is about {floor}.',
+    under: '≈ {size}, already under {limit}',
+    alreadyUnder: 'This file is already {size}, under {limit}. Compressing keeps it about the same size; pick a smaller limit to actually shrink it.',
+    sizeAt: '≈ {size} at {kbps} kbps, {w}p wide',
+    packed: 'This file is already at {kbps} kbps for {w}×{h} — well below what that resolution usually needs. Re-encoding may make it larger, not smaller. Reducing the resolution is the only reliable saving left.',
+    now: 'Now', length: 'Length', bitrate: 'Bitrate', mbps: '{n} Mbps',
+  },
+  es: {
+    fit: 'Ajustar a un tamaño', pick: 'Elegir la calidad', target: 'Límite', resolution: 'Resolución', auto: 'Automática', keep: 'Mantener la original', quality: 'Calidad',
+    high: 'Alta — casi intacta', medium: 'Media — recomendada', low: 'Baja — archivo pequeño', veryLow: 'Muy baja — el más pequeño',
+    mute: 'Quitar audio', run: 'Comprimir', download: 'Descargar', custom: 'Otro…', email: 'email',
+    impossible: '{size} no es posible para {time} de vídeo: el resultado mínimo que se puede ver ocupa unos {floor}.',
+    under: '≈ {size}, ya por debajo de {limit}',
+    alreadyUnder: 'Este archivo ya ocupa {size}, menos de {limit}. Comprimirlo lo deja casi igual; elige un límite menor para reducirlo de verdad.',
+    sizeAt: '≈ {size} a {kbps} kbps, {w}p de ancho',
+    packed: 'Este archivo ya está a {kbps} kbps para {w}×{h}, muy por debajo de lo que esa resolución suele necesitar. Recodificarlo puede hacerlo más grande, no más pequeño. Bajar la resolución es el único ahorro seguro que queda.',
+    now: 'Ahora', length: 'Duración', bitrate: 'Bitrate', mbps: '{n} Mbps',
+  },
+  pt: {
+    fit: 'Caber num tamanho', pick: 'Escolher a qualidade', target: 'Limite', resolution: 'Resolução', auto: 'Automática', keep: 'Manter a original', quality: 'Qualidade',
+    high: 'Alta — quase intacta', medium: 'Média — recomendada', low: 'Baixa — arquivo pequeno', veryLow: 'Muito baixa — o menor',
+    mute: 'Remover áudio', run: 'Comprimir', download: 'Baixar', custom: 'Outro…', email: 'email',
+    impossible: '{size} não é possível para {time} de vídeo: o menor resultado que ainda dá para assistir tem cerca de {floor}.',
+    under: '≈ {size}, já abaixo de {limit}',
+    alreadyUnder: 'Este arquivo já tem {size}, abaixo de {limit}. Comprimir o deixa quase do mesmo tamanho; escolha um limite menor para reduzi-lo de verdade.',
+    sizeAt: '≈ {size} a {kbps} kbps, {w}p de largura',
+    packed: 'Este arquivo já está a {kbps} kbps para {w}×{h}, bem abaixo do que essa resolução costuma precisar. Recodificar pode deixá-lo maior, não menor. Reduzir a resolução é a única economia garantida que resta.',
+    now: 'Agora', length: 'Duração', bitrate: 'Bitrate', mbps: '{n} Mbps',
+  },
+  id: {
+    fit: 'Pas ke sebuah ukuran', pick: 'Pilih kualitas', target: 'Batas', resolution: 'Resolusi', auto: 'Otomatis', keep: 'Tetap seperti asli', quality: 'Kualitas',
+    high: 'Tinggi — nyaris tak berubah', medium: 'Sedang — disarankan', low: 'Rendah — berkas kecil', veryLow: 'Sangat rendah — terkecil',
+    mute: 'Hapus audio', run: 'Kompres', download: 'Unduh', custom: 'Lainnya…', email: 'email',
+    impossible: '{size} tidak mungkin untuk video {time}: hasil terkecil yang masih layak ditonton sekitar {floor}.',
+    under: '≈ {size}, sudah di bawah {limit}',
+    alreadyUnder: 'Berkas ini sudah {size}, di bawah {limit}. Kompresi membuatnya tetap kira-kira sama besar; pilih batas yang lebih kecil agar benar-benar menyusut.',
+    sizeAt: '≈ {size} pada {kbps} kbps, lebar {w}p',
+    packed: 'Berkas ini sudah {kbps} kbps untuk {w}×{h}, jauh di bawah kebutuhan resolusi itu. Pengodean ulang bisa membuatnya lebih besar, bukan lebih kecil. Menurunkan resolusi adalah satu-satunya penghematan yang pasti.',
+    now: 'Sekarang', length: 'Durasi', bitrate: 'Bitrate', mbps: '{n} Mbps',
+  },
+  ar: {
+    fit: 'اضبط على حجم', pick: 'اختر الجودة', target: 'الحد', resolution: 'الدقة', auto: 'تلقائي', keep: 'أبقِ الأصلية', quality: 'الجودة',
+    high: 'عالية — شبه مطابقة', medium: 'متوسطة — موصى بها', low: 'منخفضة — ملف صغير', veryLow: 'منخفضة جدًا — الأصغر',
+    mute: 'إزالة الصوت', run: 'اضغط الفيديو', download: 'تنزيل', custom: 'حجم آخر…', email: 'البريد',
+    impossible: 'لا يمكن بلوغ {size} لفيديو مدته {time}: أصغر نتيجة صالحة للمشاهدة نحو {floor}.',
+    under: '≈ {size}، وهو دون {limit} أصلًا',
+    alreadyUnder: 'حجم هذا الملف {size} أصلًا، أي دون {limit}. الضغط يبقيه بالحجم نفسه تقريبًا؛ اختر حدًّا أصغر لتصغيره فعلًا.',
+    sizeAt: '≈ {size} بمعدّل {kbps} كيلوبت/ث، بعرض {w}p',
+    packed: 'معدّل هذا الملف {kbps} كيلوبت/ث لدقة {w}×{h}، وهو أقل بكثير مما تحتاجه هذه الدقة عادةً. قد تجعله إعادة الترميز أكبر لا أصغر. خفض الدقة هو التوفير المضمون الوحيد المتبقي.',
+    now: 'الآن', length: 'المدة', bitrate: 'معدّل البت', mbps: '{n} ميجابت/ث',
+  },
+  ru: {
+    fit: 'Уложиться в размер', pick: 'Выбрать качество', target: 'Лимит', resolution: 'Разрешение', auto: 'Авто', keep: 'Как в исходнике', quality: 'Качество',
+    high: 'Высокое — почти без изменений', medium: 'Среднее — рекомендуем', low: 'Низкое — маленький файл', veryLow: 'Очень низкое — самый маленький',
+    mute: 'Убрать звук', run: 'Сжать', download: 'Скачать', custom: 'Другой…', email: 'почта',
+    impossible: '{size} не получится для видео длиной {time}: самый маленький файл, который ещё можно смотреть, — около {floor}.',
+    under: '≈ {size}, уже меньше {limit}',
+    alreadyUnder: 'Этот файл уже весит {size}, меньше {limit}. После сжатия размер почти не изменится; чтобы его уменьшить, выберите лимит поменьше.',
+    sizeAt: '≈ {size}, {kbps} кбит/с, ширина {w}p',
+    packed: 'У этого файла уже {kbps} кбит/с при {w}×{h}, намного меньше, чем обычно нужно такому разрешению. Перекодирование может его увеличить, а не уменьшить. Надёжно сэкономить можно только снижением разрешения.',
+    now: 'Сейчас', length: 'Длительность', bitrate: 'Битрейт', mbps: '{n} Мбит/с',
+  },
+  tr: {
+    fit: 'Bir boyuta sığdır', pick: 'Kalite seç', target: 'Sınır', resolution: 'Çözünürlük', auto: 'Otomatik', keep: 'Özgün hâliyle kalsın', quality: 'Kalite',
+    high: 'Yüksek — neredeyse aynı', medium: 'Orta — önerilen', low: 'Düşük — küçük dosya', veryLow: 'Çok düşük — en küçük',
+    mute: 'Sesi kaldır', run: 'Sıkıştır', download: 'İndir', custom: 'Başka…', email: 'e-posta',
+    impossible: '{time} süren bir video için {size} mümkün değil: izlenebilir en küçük sonuç yaklaşık {floor}.',
+    under: '≈ {size}, zaten {limit} altında',
+    alreadyUnder: 'Bu dosya zaten {size}, yani {limit} altında. Sıkıştırmak boyutu pek değiştirmez; gerçekten küçültmek için daha küçük bir sınır seçin.',
+    sizeAt: '≈ {size}, {kbps} kbps, {w}p genişlik',
+    packed: 'Bu dosya {w}×{h} için zaten {kbps} kbps hızında; bu, o çözünürlüğün genellikle gerektirdiğinin çok altında. Yeniden kodlamak onu küçültmek yerine büyütebilir. Geriye kalan tek güvenilir tasarruf, çözünürlüğü düşürmek.',
+    now: 'Şu an', length: 'Süre', bitrate: 'Bit hızı', mbps: '{n} Mbps',
+  },
+} satisfies Record<Lang, Record<string, string>>;
+const words = WORDS[lang];
+
+/**
  * The video-compressor interface: markup and behaviour, with no page metadata.
  *
  * Separated from the page so the localised routes can render exactly the same tool. The
@@ -19,7 +104,7 @@ const { lang = 'en' } = Astro.props;
 ---
 
 <div class="tool" slot="tool" data-film="subject">
-    <ToolStrings lang={lang} />
+    <ToolStrings lang={lang} words={words} />
     <ToolDrop lang={lang} accept="video/*" video formats="MP4, MOV (H.264), WebM" />
 
     <div id="editor" hidden>
@@ -27,13 +112,13 @@ const { lang = 'en' } = Astro.props;
       <div id="verdict" class="verdict" hidden></div>
 
       <div class="modes" role="tablist">
-        <button id="modeSize" type="button" class="mode on" role="tab">Fit a size</button>
-        <button id="modeQuality" type="button" class="mode" role="tab">Pick a quality</button>
+        <button id="modeSize" type="button" class="mode on" role="tab">{words.fit}</button>
+        <button id="modeQuality" type="button" class="mode" role="tab">{words.pick}</button>
       </div>
 
       <div class="controls" id="sizeControls">
         <label class="control">
-          <span class="muted">Target</span>
+          <span class="muted">{words.target}</span>
           <select id="preset"></select>
         </label>
 
@@ -43,9 +128,9 @@ const { lang = 'en' } = Astro.props;
         </label>
 
         <label class="control">
-          <span class="muted">Resolution</span>
+          <span class="muted">{words.resolution}</span>
           <select id="sizeResolution">
-            <option value="0" selected>Auto</option>
+            <option value="0" selected>{words.auto}</option>
             <option value="1920">1080p</option>
             <option value="1280">720p</option>
             <option value="854">480p</option>
@@ -56,9 +141,9 @@ const { lang = 'en' } = Astro.props;
 
       <div class="controls" id="qualityControls" hidden>
         <label class="control">
-          <span class="muted">Resolution</span>
+          <span class="muted">{words.resolution}</span>
           <select id="resolution">
-            <option value="0">Keep original</option>
+            <option value="0">{words.keep}</option>
             <option value="1920">1080p</option>
             <option value="1280" selected>720p</option>
             <option value="854">480p</option>
@@ -67,12 +152,12 @@ const { lang = 'en' } = Astro.props;
         </label>
 
         <label class="control">
-          <span class="muted">Quality</span>
+          <span class="muted">{words.quality}</span>
           <select id="quality">
-            <option value="high">High — barely touched</option>
-            <option value="medium" selected>Medium — recommended</option>
-            <option value="low">Low — small file</option>
-            <option value="very_low">Very low — smallest</option>
+            <option value="high">{words.high}</option>
+            <option value="medium" selected>{words.medium}</option>
+            <option value="low">{words.low}</option>
+            <option value="very_low">{words.veryLow}</option>
           </select>
         </label>
       </div>
@@ -80,12 +165,12 @@ const { lang = 'en' } = Astro.props;
       <div class="controls">
         <label class="control checkbox">
           <input type="checkbox" id="mute" />
-          <span>Remove audio</span>
+          <span>{words.mute}</span>
         </label>
 
         <span class="spacer"></span>
         <span class="estimate muted" id="estimate"></span>
-        <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">Compress</button>
+        <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
       </div>
 
       <div id="outcome" class="outcome" hidden>
@@ -96,7 +181,7 @@ const { lang = 'en' } = Astro.props;
           <span class="saved" id="saved"></span>
         </div>
         <div class="controls">
-          <button id="save" type="button" class="ghost primary">Download</button>
+          <button id="save" type="button" class="ghost primary">{words.download}</button>
           <span class="muted" id="outcomeNote"></span>
         </div>
       </div>
@@ -131,15 +216,17 @@ const { lang = 'en' } = Astro.props;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill, el, baseName } from '../../lib/strings';
+  import { toolStrings, toolWords, fill, el, baseName } from '../../lib/strings';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
   import { probe, encode, saveBlob, formatBytes, preciseClock, type QualityName, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
     budgetFor, bytesFor, sourceBitrate, reasonableBitrate, aimFor, autoLongEdge,
     encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE,
   } from '../../lib/bitrate';
 
   const say = toolStrings();
+  const w = toolWords();
 
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -149,8 +236,9 @@ const { lang = 'en' } = Astro.props;
   let result: Blob | null = null;
   let busy = false;
   let mode: 'size' | 'quality' = 'size';
+  const picks = onePick({ newPick, keepReadable });
 
-  el('preset').innerHTML = presetOptions();
+  el('preset').innerHTML = presetOptions().replace('Custom…', w.custom).replace('email', w.email);
 
   const muted = () => el<HTMLInputElement>('mute').checked;
   const audioCost = () => (muted() || !info?.hasAudio ? 0 : AUDIO_BITRATE);
@@ -179,8 +267,7 @@ const { lang = 'en' } = Astro.props;
       if (!budget.achievable) {
         el('estimate').textContent = '';
         setVerdict(
-          `${formatBytes(target)} is not possible for ${preciseClock(info.duration)} of video — ` +
-            `the smallest watchable result is about ${formatBytes(budget.floorBytes)}.`,
+          fill(w.impossible, { size: formatBytes(target), time: preciseClock(info.duration), floor: formatBytes(budget.floorBytes) }),
           'bad',
         );
         el<HTMLButtonElement>('run').disabled = true;
@@ -193,16 +280,12 @@ const { lang = 'en' } = Astro.props;
       if (info.size <= target) {
         // Already under the limit: the honest estimate is "about this size", and the useful hint
         // is the smaller preset, not a re-encode that can only hold or lose quality.
-        el('estimate').textContent = `≈ ${formatBytes(info.size)}, already under ${formatBytes(target)}`;
-        setVerdict(
-          `This file is already ${formatBytes(info.size)}, under ${formatBytes(target)}. Compressing keeps it about ` +
-            `the same size; pick a smaller limit to actually shrink it.`,
-          'warn',
-        );
+        el('estimate').textContent = fill(w.under, { size: formatBytes(info.size), limit: formatBytes(target) });
+        setVerdict(fill(w.alreadyUnder, { size: formatBytes(info.size), limit: formatBytes(target) }), 'warn');
         return;
       }
       el('estimate').textContent =
-        `≈ ${formatBytes(target)} at ${Math.round(budget.videoBitrate / 1000)} kbps, ${chosen}p wide`;
+        fill(w.sizeAt, { size: formatBytes(target), kbps: Math.round(budget.videoBitrate / 1000), w: chosen });
       describeSource();
       return;
     }
@@ -234,12 +317,7 @@ const { lang = 'en' } = Astro.props;
     const expected = reasonableBitrate(longEdge());
 
     if (current < expected * 0.5) {
-      setVerdict(
-        `This file is already at ${Math.round(current / 1000)} kbps for ${info.width}×${info.height} — ` +
-          `well below what that resolution usually needs. Re-encoding may make it larger, not smaller. ` +
-          `Reducing the resolution is the only reliable saving left.`,
-        'warn',
-      );
+      setVerdict(fill(w.packed, { kbps: Math.round(current / 1000), w: info.width, h: info.height }), 'warn');
     } else {
       setVerdict('');
     }
@@ -249,29 +327,38 @@ const { lang = 'en' } = Astro.props;
     // A file dropped mid-encode used to replace `file` while `result` was still the old file's,
     // so the outcome ratio and the download name belonged to the new one.
     if (busy) return;
-    file = chosen;
+    // The previous file's copy goes with this pick, so nothing of it stays runnable.
+    file = null;
+    info = null;
     result = null;
+    el('editor').hidden = true;
     el('outcome').hidden = true;
+    const pick = picks.begin();
 
     try {
       status(say.reading);
-      info = await probe(chosen);
+      const kept = await picks.keep(chosen, pick);
+      const probed = await probe(kept);
+      if (!picks.isLatest(pick)) return; // a newer pick won
+      file = kept;
+      info = probed;
 
       el('editor').hidden = false;
       hideStatus();
 
       const bitrate = sourceBitrate(info.size, info.duration);
       el('facts').innerHTML =
-        `<span>Now: <b>${formatBytes(info.size)}</b></span>` +
-        `<span>Resolution: <b>${info.width}×${info.height}</b></span>` +
-        `<span>Length: <b>${preciseClock(info.duration)}</b></span>` +
-        `<span>Bitrate: <b>${(bitrate / 1_000_000).toFixed(1)} Mbps</b></span>`;
+        `<span>${w.now}: <b>${formatBytes(info.size)}</b></span>` +
+        `<span>${w.resolution}: <b>${info.width}×${info.height}</b></span>` +
+        `<span>${w.length}: <b>${preciseClock(info.duration)}</b></span>` +
+        `<span>${w.bitrate}: <b>${fill(w.mbps, { n: (bitrate / 1_000_000).toFixed(1) })}</b></span>`;
 
       el<HTMLSelectElement>('resolution').value =
         info.width >= 3000 ? '1920' : info.width >= 1900 ? '1280' : '0';
 
       refreshEstimate();
     } catch (error) {
+      if (!picks.isLatest(pick)) return;
       toolFailed('open', error, chosen);
       status(
         fill(say.cannotRead, { reason: error instanceof Error ? error.message : '?' }),
