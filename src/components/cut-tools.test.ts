@@ -289,8 +289,7 @@ describe.each(TOOLS)('%s: its words', (tool) => {
       { ...PROBE, duration: 36_000 }, // ten hours do not fit any preset
       { ...PROBE, width: 0, height: 0, videoCodec: null, size: 300_000 }, // sound only
     ];
-    // What the trimmer says about copying waits for the owner (item 15): only its other modes are read here.
-    const modes = tool === 'VideoTrimmer' ? ['reencode', 'size'] : [''];
+    const modes = tool === 'VideoTrimmer' ? ['copy', 'reencode', 'size'] : [''];
     for (const lang of ['ru', 'ar'] as const) for (const mode of modes) for (const probed of FILES) {
       const page = start(tool, { lang, probe: async () => probed });
       page.el('mode').value = mode;

@@ -102,7 +102,7 @@ export const TOOLS: Tool[] = [
   },
   {
     q: 'Does trimming lose quality?',
-    a: 'Not when the picture is copied. "Same quality: no re-encode" passes the video through untouched when the cut starts at the beginning of the file, so there is no generation loss and it finishes several times faster: 0.2 seconds against 0.6 for a re-encode of the same clip. When the in-point is later in the file, the browser pipeline cannot copy from mid-stream and re-encodes at high quality instead; the status line says which happened.',
+    a: 'Not in the default mode. "Same quality: no re-encode" passes the picture through untouched, so there is no generation loss and it finishes several times faster: 0.2 seconds against 0.6 for a re-encode of the same clip. The price is size: video is stored in groups that start with a keyframe, so when the cut begins inside a group the file also carries the frames back to that keyframe. Playback still starts where you set it.',
   },
   {
     q: 'When should I re-encode instead?',
@@ -130,7 +130,7 @@ export const TOOLS: Tool[] = [
     facts: [
       'Three modes: copy (no re-encode), re-encode (smaller file), and fit a target size.',
       'Copying passes the picture through untouched: measured 0.20s against 0.60s for a re-encode of the same 3 seconds.',
-      'A copy is only possible when the cut starts at the beginning of the file (mediabunny 1.54 re-encodes any trim whose in-point is past the first packet); the result reports which happened.',
+      'A copy begins at the keyframe at or before the in-point (mediabunny 1.66 hides the lead-in with an edit list): those frames stay in the file. Re-encode when they must not.',
       'Re-encoding requires forceTranscode: true, or mediabunny will correctly decide the transcode is unnecessary and copy instead.',
       'Accepts times as 12.5, 1:04 or 1:04.5.',
     ],

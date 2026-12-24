@@ -558,11 +558,10 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   // nothing else asked for one; otherwise the "conversion" is a remux that plays only in Chrome.
   const sourceCodec = sourceTrack?.codec ?? null;
   const foreign = Boolean(sourceCodec && !copyableCodecs(options.container).includes(sourceCodec));
-  // mediabunny 1.54 cannot copy a trim whose in-point is past the first packet (conversion.js:
-  // `needsTranscode` when `firstTimestamp < trim.start`), so it re-encodes, silently and without
-  // our codec and hardware hints. Knowing that up front lets us pass the hints and tell the truth.
-  const trimmedStart = (options.trim?.start ?? 0) > 0.001;
-  const reencode = transcode || foreign || (trimmedStart && !dropVideo);
+  // A plain trim is a copy too: mediabunny 1.66 starts it at the keyframe before the in-point and hides
+  // the lead-in with an edit list. Naming a codec for it re-encoded HEVC (the usual iPhone clip) in the
+  // mode that promises a copy, and called a copied H.264 clip re-encoded (measured 25 Dec 2026).
+  const reencode = transcode || foreign;
   // "Longest edge", literally, and never upward. A 1080×1920 Reel asked for "720p" used to come out
   // 1280×2276: 2.8× the pixels, a forced transcode, a larger file.
   const srcW = sourceTrack?.displayWidth ?? 0;

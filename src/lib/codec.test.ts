@@ -259,3 +259,16 @@ describe('a cut copied without decoding', () => {
     expect(await track!.getFlip()).toBe(true);
   });
 });
+
+describe('a plain trim from the middle of a film', () => {
+  test('is a copy from the keyframe before the cut, and says so', async () => {
+    const { encodeDetailed } = await import('./encode');
+    const source = await clip({});
+    const { blob, copiedVideo } = await encodeDetailed(source, { container: 'mp4', trim: { start: 1.5, end: 5 } });
+    expect(copiedVideo).toBe(true);
+    const track = await open(blob).getPrimaryVideoTrack();
+    const packets: number[] = [];
+    for await (const p of new mediabunny.EncodedPacketSink(track!).packets()) packets.push(p.timestamp);
+    expect(packets[0]).toBeCloseTo(-0.5, 2); // the lead-in stays in the file, before its zero
+  });
+});
