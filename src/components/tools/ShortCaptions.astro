@@ -3,21 +3,21 @@ import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
+import { SPEECH_LANGUAGES } from '../../lib/transcribe';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { per: 'Words per caption', model: 'Model', base: 'Fast (~100 MB once)', small: 'Accurate (~300 MB once)', language: 'Language', auto: 'Detect', run: 'Add captions', audio: 'Reading the sound…', loading: 'Loading the speech model, once: {n}%', listening: 'Listening…', burning: 'Drawing captions… {n}%', saved: 'Saved — {size}, {n} captions.', failed: 'Could not add captions — {msg}', note: 'Speech is recognised by Whisper in your browser; the model downloads once. Your video is not uploaded.' },
-  ru: { per: 'Слов в титре', model: 'Модель', base: 'Быстрая (~100 МБ один раз)', small: 'Точная (~300 МБ один раз)', language: 'Язык', auto: 'Определить', run: 'Добавить субтитры', audio: 'Читаем звук…', loading: 'Загружаем модель речи, один раз: {n}%', listening: 'Слушаем…', burning: 'Рисуем субтитры… {n}%', saved: 'Сохранено — {size}, титров: {n}.', failed: 'Не удалось добавить субтитры — {msg}', note: 'Речь распознаёт Whisper прямо в браузере; модель скачивается один раз. Видео никуда не загружается.' },
-  es: { per: 'Palabras por subtítulo', model: 'Modelo', base: 'Rápido (~100 MB una vez)', small: 'Preciso (~300 MB una vez)', language: 'Idioma', auto: 'Detectar', run: 'Añadir subtítulos', audio: 'Leyendo el sonido…', loading: 'Cargando el modelo, una vez: {n}%', listening: 'Escuchando…', burning: 'Dibujando subtítulos… {n}%', saved: 'Guardado — {size}, {n} subtítulos.', failed: 'No se pudieron añadir — {msg}', note: 'Whisper reconoce la voz en tu navegador; el modelo se descarga una vez. Tu video no se sube.' },
-  pt: { per: 'Palavras por legenda', model: 'Modelo', base: 'Rápido (~100 MB uma vez)', small: 'Preciso (~300 MB uma vez)', language: 'Idioma', auto: 'Detectar', run: 'Adicionar legendas', audio: 'Lendo o som…', loading: 'Carregando o modelo, uma vez: {n}%', listening: 'Ouvindo…', burning: 'Desenhando legendas… {n}%', saved: 'Salvo — {size}, {n} legendas.', failed: 'Não foi possível adicionar — {msg}', note: 'O Whisper reconhece a fala no navegador; o modelo baixa uma vez. Seu vídeo não é enviado.' },
-  id: { per: 'Kata per caption', model: 'Model', base: 'Cepat (~100 MB sekali)', small: 'Akurat (~300 MB sekali)', language: 'Bahasa', auto: 'Deteksi', run: 'Tambah caption', audio: 'Membaca suara…', loading: 'Memuat model, sekali: {n}%', listening: 'Mendengarkan…', burning: 'Menggambar caption… {n}%', saved: 'Tersimpan — {size}, {n} caption.', failed: 'Gagal menambah caption — {msg}', note: 'Whisper mengenali ucapan di browser; model diunduh sekali. Video Anda tidak diunggah.' },
-  tr: { per: 'Altyazı başına kelime', model: 'Model', base: 'Hızlı (bir kez ~100 MB)', small: 'Doğru (bir kez ~300 MB)', language: 'Dil', auto: 'Algıla', run: 'Altyazı ekle', audio: 'Ses okunuyor…', loading: 'Model bir kez yükleniyor: %{n}', listening: 'Dinleniyor…', burning: 'Altyazılar çiziliyor… %{n}', saved: 'Kaydedildi — {size}, {n} altyazı.', failed: 'Altyazı eklenemedi — {msg}', note: 'Konuşmayı Whisper tarayıcıda tanır; model bir kez iner. Videonuz yüklenmez.' },
-  ar: { per: 'كلمات لكل سطر', model: 'النموذج', base: 'سريع (~100 ميغابايت مرة واحدة)', small: 'دقيق (~300 ميغابايت مرة واحدة)', language: 'اللغة', auto: 'اكتشاف', run: 'أضف الترجمة', audio: 'جارٍ قراءة الصوت…', loading: 'جارٍ تحميل النموذج مرة واحدة: {n}%', listening: 'جارٍ الاستماع…', burning: 'جارٍ رسم الترجمة… {n}%', saved: 'تم الحفظ — {size}، {n} سطرًا.', failed: 'تعذّرت إضافة الترجمة — {msg}', note: 'يتعرف Whisper على الكلام في متصفحك؛ يُنزَّل النموذج مرة واحدة. لا يُرفع الفيديو.' },
+  en: { per: 'Words per caption', model: 'Model', base: 'Fast (~100 MB once)', small: 'Accurate (~300 MB once)', language: 'Language', run: 'Add captions', audio: 'Reading the sound…', loading: 'Loading the speech model, once: {n}%', listening: 'Listening…', burning: 'Drawing captions… {n}%', saved: 'Saved — {size}, {n} captions.', failed: 'Could not add captions — {msg}', note: 'Speech is recognised by Whisper in your browser; the model downloads once. Your video is not uploaded.' },
+  ru: { per: 'Слов в титре', model: 'Модель', base: 'Быстрая (~100 МБ один раз)', small: 'Точная (~300 МБ один раз)', language: 'Язык', run: 'Добавить субтитры', audio: 'Читаем звук…', loading: 'Загружаем модель речи, один раз: {n}%', listening: 'Слушаем…', burning: 'Рисуем субтитры… {n}%', saved: 'Сохранено — {size}, титров: {n}.', failed: 'Не удалось добавить субтитры — {msg}', note: 'Речь распознаёт Whisper прямо в браузере; модель скачивается один раз. Видео никуда не загружается.' },
+  es: { per: 'Palabras por subtítulo', model: 'Modelo', base: 'Rápido (~100 MB una vez)', small: 'Preciso (~300 MB una vez)', language: 'Idioma', run: 'Añadir subtítulos', audio: 'Leyendo el sonido…', loading: 'Cargando el modelo, una vez: {n}%', listening: 'Escuchando…', burning: 'Dibujando subtítulos… {n}%', saved: 'Guardado — {size}, {n} subtítulos.', failed: 'No se pudieron añadir — {msg}', note: 'Whisper reconoce la voz en tu navegador; el modelo se descarga una vez. Tu video no se sube.' },
+  pt: { per: 'Palavras por legenda', model: 'Modelo', base: 'Rápido (~100 MB uma vez)', small: 'Preciso (~300 MB uma vez)', language: 'Idioma', run: 'Adicionar legendas', audio: 'Lendo o som…', loading: 'Carregando o modelo, uma vez: {n}%', listening: 'Ouvindo…', burning: 'Desenhando legendas… {n}%', saved: 'Salvo — {size}, {n} legendas.', failed: 'Não foi possível adicionar — {msg}', note: 'O Whisper reconhece a fala no navegador; o modelo baixa uma vez. Seu vídeo não é enviado.' },
+  id: { per: 'Kata per caption', model: 'Model', base: 'Cepat (~100 MB sekali)', small: 'Akurat (~300 MB sekali)', language: 'Bahasa', run: 'Tambah caption', audio: 'Membaca suara…', loading: 'Memuat model, sekali: {n}%', listening: 'Mendengarkan…', burning: 'Menggambar caption… {n}%', saved: 'Tersimpan — {size}, {n} caption.', failed: 'Gagal menambah caption — {msg}', note: 'Whisper mengenali ucapan di browser; model diunduh sekali. Video Anda tidak diunggah.' },
+  tr: { per: 'Altyazı başına kelime', model: 'Model', base: 'Hızlı (bir kez ~100 MB)', small: 'Doğru (bir kez ~300 MB)', language: 'Dil', run: 'Altyazı ekle', audio: 'Ses okunuyor…', loading: 'Model bir kez yükleniyor: %{n}', listening: 'Dinleniyor…', burning: 'Altyazılar çiziliyor… %{n}', saved: 'Kaydedildi — {size}, {n} altyazı.', failed: 'Altyazı eklenemedi — {msg}', note: 'Konuşmayı Whisper tarayıcıda tanır; model bir kez iner. Videonuz yüklenmez.' },
+  ar: { per: 'كلمات لكل سطر', model: 'النموذج', base: 'سريع (~100 ميغابايت مرة واحدة)', small: 'دقيق (~300 ميغابايت مرة واحدة)', language: 'اللغة', run: 'أضف الترجمة', audio: 'جارٍ قراءة الصوت…', loading: 'جارٍ تحميل النموذج مرة واحدة: {n}%', listening: 'جارٍ الاستماع…', burning: 'جارٍ رسم الترجمة… {n}%', saved: 'تم الحفظ — {size}، {n} سطرًا.', failed: 'تعذّرت إضافة الترجمة — {msg}', note: 'يتعرف Whisper على الكلام في متصفحك؛ يُنزَّل النموذج مرة واحدة. لا يُرفع الفيديو.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
-const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], ['pt', 'Português'], ['id', 'Bahasa Indonesia'], ['tr', 'Türkçe'], ['ar', 'العربية'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'], ['uk', 'Українська'], ['ja', '日本語'], ['zh', '中文'], ['ko', '한국어'], ['hi', 'हिन्दी']];
 ---
 
 <div class="tool" slot="tool" data-film="subject">
@@ -29,7 +29,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
     <label class="control"><span class="muted">{words.model}</span>
       <select id="model"><option value="base" selected>{words.base}</option><option value="small">{words.small}</option></select></label>
     <label class="control"><span class="muted">{words.language}</span>
-      <select id="language"><option value="" selected>{words.auto}</option>{LANGS.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
+      <select id="language">{SPEECH_LANGUAGES.map(([v, n]) => <option value={v} selected={v === lang}>{n}</option>)}</select></label>
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
@@ -46,11 +46,12 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
   import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes } from '../../lib/encode';
-  import { transcribe, type ModelSize } from '../../lib/transcribe';
+  import { transcribe, preselectLanguage, type ModelSize } from '../../lib/transcribe';
   import { burnSubtitles } from '../../lib/subtitles';
   import { el, toolWords, baseName } from '../../lib/strings';
 
   const w = toolWords();
+  preselectLanguage(el<HTMLSelectElement>('language'));
 
   mountTool({
     onFiles: ([f], via, status) => { fileChosen(f, via); status(f.name); },
@@ -58,7 +59,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
     run: async ({ file, status }) => {
       const per = Number(el<HTMLSelectElement>('per').value);
       const model = el<HTMLSelectElement>('model').value as ModelSize;
-      const language = el<HTMLSelectElement>('language').value || null;
+      const language = el<HTMLSelectElement>('language').value;
       const t = await transcribe(file, {
         model,
         language,
@@ -73,7 +74,7 @@ const LANGS = [['en', 'English'], ['ru', 'Русский'], ['es', 'Español'], 
       const cues = t.cues;
       const { blob } = await burnSubtitles(file, cues, { size: 'xl', position: 'middle', weight: 800, onProgress: (f) => status(w.burning.replace('{n}', String(Math.round(f * 100))), 0.5 + f * 0.5) });
       saveBlob(blob, `${baseName(file.name)}-captions.mp4`);
-      track('result_saved', { placement: 'result', model, device: t.device, language: language ?? 'auto' }, { seconds: Math.round(t.duration), captions: cues.length, per });
+      track('result_saved', { placement: 'result', model, device: t.device, language }, { seconds: Math.round(t.duration), captions: cues.length, per });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{n}', String(cues.length)), 1);
     },
   });

@@ -1,5 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { captionPx, cueAt, parseCues, wrap } from './subtitles';
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as subtitlesLib from './subtitles';
+import { captionPx, cueAt, decodeSubtitles, parseCues, wrap } from './subtitles';
+import { TOOLS } from './tools';
+import { TRANSLATIONS } from './tools/index';
+import * as encode from './encode';
+import * as strings from './strings';
+import * as toolDom from './tool-dom';
+import * as transcribeLib from './transcribe';
+import { SPEECH_LANGUAGES, speechLanguage } from './transcribe';
 
 const SRT = `1
 00:00:01,000 --> 00:00:02,500
@@ -87,5 +97,328 @@ describe('one speech model per size for the whole site', () => {
     expect(gpuDtype(gpu(true))).toEqual({ encoder_model: 'fp16', decoder_model_merged: 'q4f16' });
     expect(gpuDtype(gpu(false))).toEqual({ encoder_model: 'fp32', decoder_model_merged: 'q4' });
     expect(gpuDtype(null)).toBe('q8');
+  });
+});
+
+/**
+ * The client scripts of Auto Subtitles, Short Captions and Burn Subtitles, run as they are written in
+ * the components: the script and the words are read out of the .astro file, the page is plain objects
+ * (vitest has no DOM), and only the edges are stubbed (the speech model, the encoder, analytics).
+ */
+
+/** Calls the stubbed speech model got: the options of each transcription. */
+const asr = vi.hoisted(() => ({ calls: [] as Record<string, unknown>[] }));
+vi.mock('./audio-io', () => ({ decodeAnyAudio: async () => ({ duration: 1 }) }));
+vi.mock('./encode', async (actual) => ({ ...(await actual<typeof encode>()), loadMediabunny: vi.fn(), encodableCodec: vi.fn() }));
+vi.mock('./cdn-pins', () => ({
+  TRANSFORMERS_URL: `data:text/javascript,${encodeURIComponent('export const pipeline = (...a) => globalThis.fakePipeline(...a);')}`,
+}));
+
+const PAGE_LANGS = ['en', 'ru', 'es', 'pt', 'id', 'tr', 'ar'];
+
+class FakeElement {
+  hidden = false;
+  disabled = false;
+  value = '';
+  files: File[] = [];
+  textContent = '';
+  style: Record<string, string> = {};
+  dataset: Record<string, string> = {};
+  children: FakeElement[] = [];
+  classList = { add() {}, remove() {}, toggle() {} };
+  #listeners: Record<string, ((e: unknown) => void)[]> = {};
+  addEventListener(type: string, fn: (e: unknown) => void) { (this.#listeners[type] ??= []).push(fn); }
+  replaceChildren(...nodes: FakeElement[]) { this.children = nodes; }
+  fire(type: string, event: object = {}) { for (const fn of this.#listeners[type] ?? []) fn({ target: this, preventDefault() {}, ...event }); }
+}
+
+/** The language list as the page renders it: the page's own language is the default option. */
+class LanguageSelect extends FakeElement {
+  constructor(private preset: string) { super(); this.value = preset; }
+  get selectedOptions() { return [{ defaultSelected: this.value === this.preset }]; }
+}
+
+const compile = (code: string) => ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+
+interface Page { lang?: string; browser?: string[]; modules?: Record<string, object>; before?: (el: (id: string) => FakeElement) => void }
+
+function openPage(component: string, { lang = 'en', browser = [], modules = {}, before }: Page = {}) {
+  const source = readFileSync(`src/components/tools/${component}.astro`, 'utf8');
+  const table = source.match(/const WORDS[^=]*= (\{[\s\S]*?\n\});/)![1];
+  const words = (new Function(`return ${table}`)() as Record<string, Record<string, string>>)[lang];
+  const nodes = new Map<string, FakeElement>();
+  const el = (id: string) => {
+    if (!nodes.has(id)) nodes.set(id, id === 'language' ? new LanguageSelect(lang) : new FakeElement());
+    return nodes.get(id)!;
+  };
+  el('words').dataset.words = JSON.stringify(words);
+  el('i18n').dataset.strings = JSON.stringify({ working: 'Working {n}%' });
+  el('model').value = 'base';
+  el('per').value = '3';
+  vi.stubGlobal('document', { documentElement: { lang }, getElementById: el, createElement: () => new FakeElement() });
+  vi.stubGlobal('navigator', { languages: browser });
+  before?.(el);
+
+  const track = { fileChosen: vi.fn(), toolFailed: vi.fn(), track: vi.fn() };
+  const shell = {
+    mountTool: vi.fn(),
+    messageOf: String,
+    newPick: (() => { let n = 0; return () => `pick-${++n}`; })(),
+    keepReadable: vi.fn(async (files: File[], _pick: string, _keep?: string[]) => files),
+    ...modules['superduper-tools/shell'],
+  };
+  const known: Record<string, object> = {
+    '../../lib/track': track,
+    '../../lib/strings': strings,
+    '../../lib/tool-dom': toolDom,
+    '../../lib/failure-text': { explainFailure: () => null },
+    '../../lib/encode': { saveBlob: vi.fn(), formatBytes: String, preciseClock: String },
+    '../../lib/transcribe': transcribeLib,
+    ...modules,
+    'superduper-tools/shell': shell,
+  };
+  const load = (name: string) => { if (!known[name]) throw new Error(`${component} imports ${name}: give the page a stub`); return known[name]; };
+  new Function('require', 'exports', compile(source.match(/<script>([\s\S]*)<\/script>/)![1]))(load, {});
+  return { el, words, track, shell, status: () => el('statusText').textContent };
+}
+
+const clip = (name = 'clip.mp4') => new File(['x'], name, { type: 'video/mp4' });
+const pick = (input: FakeElement, ...files: File[]) => { input.files = files; input.fire('change'); };
+
+beforeEach(() => {
+  asr.calls.length = 0;
+  vi.stubGlobal('fakePipeline', async () => async (_audio: Float32Array, options: Record<string, unknown>) => {
+    asr.calls.push(options);
+    return { text: 'hi', chunks: [{ timestamp: [0, 1], text: 'hi' }] };
+  });
+  vi.stubGlobal('AudioContext', class { close() {} });
+  vi.stubGlobal('OfflineAudioContext', class {
+    createBufferSource() { return { connect() {}, start() {} }; }
+    async startRendering() { return { getChannelData: () => new Float32Array(16_000) }; }
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe('the spoken language', () => {
+  // Without `language` transformers.js transcribes as English, whatever was said (24 Dec 2026).
+  it.each(PAGE_LANGS)('Auto Subtitles on a %s page tells the speech model that language', async (lang) => {
+    const page = openPage('AutoSubtitles', { lang });
+    pick(page.el('file'), clip());
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(asr.calls).toHaveLength(1));
+    expect(asr.calls[0].language).toBe(lang);
+  });
+  it.each(PAGE_LANGS)('Short Captions on a %s page tells the speech model that language', async (lang) => {
+    const page = openPage('ShortCaptions', { lang, modules: { '../../lib/subtitles': { burnSubtitles: async () => ({ blob: new Blob(['x']) }) } } });
+    await page.shell.mountTool.mock.calls[0][0].run({ file: clip(), status: () => {} });
+    expect(asr.calls[0].language).toBe(lang);
+  });
+  it.each(['AutoSubtitles', 'ShortCaptions'])('%s offers no «detect» entry', (component) => {
+    const source = readFileSync(`src/components/tools/${component}.astro`, 'utf8');
+    expect(source.match(/<select id="language">[\s\S]*?<\/select>/)![0]).not.toMatch(/value=""|words\./);
+  });
+  it('on the English page the browser decides, on a translated page the page does', () => {
+    expect(speechLanguage('en', ['ru-RU', 'en-US'])).toBe('ru');
+    expect(speechLanguage('en', ['zh-Hant-TW'])).toBe('zh');
+    expect(speechLanguage('en', ['nl', 'de-AT'])).toBe('de');
+    expect(speechLanguage('en', ['nl'])).toBe('en');
+    expect(speechLanguage('en', [])).toBe('en');
+    expect(speechLanguage('tr', ['en-US'])).toBe('tr');
+  });
+  it.each(['AutoSubtitles', 'ShortCaptions'])('%s preselects the browser language, and one chosen before the script loaded stays', (component) => {
+    const modules = { '../../lib/subtitles': subtitlesLib };
+    expect(openPage(component, { browser: ['ru'], modules }).el('language').value).toBe('ru');
+    const page = openPage(component, { browser: ['ru'], modules, before: (el) => { el('language').value = 'fr'; } });
+    expect(page.el('language').value).toBe('fr');
+  });
+  it('the feature lists state the number of languages the list has, in every language', () => {
+    for (const slug of ['auto-subtitles', 'tiktok-captions']) {
+      const lists = [TOOLS.find((t) => t.slug === slug)!.featureList, ...Object.values(TRANSLATIONS).map((t) => t?.[slug]?.featureList)].filter((l) => !!l);
+      expect(lists).toHaveLength(PAGE_LANGS.length);
+      for (const list of lists) {
+        expect(list.filter((line) => new RegExp(`(^|\\D)${SPEECH_LANGUAGES.length}\\D`).test(line)), list.join('\n')).toHaveLength(1);
+        expect(list.join('\n')).not.toMatch(/\b99\b/);
+      }
+    }
+  });
+});
+
+describe('a file the phone withdraws after the pick', () => {
+  // Android Chrome: minutes after the pick the original cannot be read, a copy in OPFS can.
+  const isCopy = (f: File) => f.name.startsWith('copy of ');
+  const keeping = () => ({ keepReadable: vi.fn(async ([f]: File[], _pick: string, _keep?: string[]) => [new File(['x'], `copy of ${f.name}`)]) });
+  const srt = () => new File([SRT], 'a.srt');
+
+  it('Auto Subtitles transcribes the copy, and a pick made meanwhile spares it', async () => {
+    let finish!: (v: object) => void;
+    const transcribe = vi.fn((_file: File) => new Promise((resolve) => { finish = resolve; }));
+    const page = openPage('AutoSubtitles', { modules: { 'superduper-tools/shell': keeping(), '../../lib/transcribe': { ...transcribeLib, transcribe } } });
+    pick(page.el('file'), clip('a.mp4'));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(transcribe).toHaveBeenCalledOnce());
+    expect(transcribe.mock.calls[0][0].name).toBe('copy of a.mp4');
+    pick(page.el('file'), clip('b.mp4'));
+    expect(page.shell.keepReadable.mock.calls.map((c) => [c[1], c[2]])).toEqual([['pick-1', []], ['pick-2', ['pick-1']]]);
+    finish({ cues: [], duration: 1, device: 'wasm' });
+    await vi.waitFor(() => expect(page.el('run').disabled).toBe(false));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(transcribe).toHaveBeenCalledTimes(2));
+    expect(transcribe.mock.calls[1][0].name).toBe('copy of b.mp4');
+  });
+  it('Burn Subtitles renders the copy, and a pick made meanwhile spares it', async () => {
+    let finish!: (v: object) => void;
+    const burnSubtitles = vi.fn((_file: File) => new Promise((resolve) => { finish = resolve; }));
+    const saveBlob = vi.fn();
+    const page = openPage('BurnSubtitles', { modules: {
+      'superduper-tools/shell': keeping(),
+      '../../lib/subtitles': { ...subtitlesLib, burnSubtitles },
+      '../../lib/encode': { saveBlob, formatBytes: String },
+    } });
+    pick(page.el('file'), clip('a.mp4'), srt());
+    await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(3)); // video, subtitles, their first line
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(burnSubtitles).toHaveBeenCalledOnce());
+    expect(isCopy(burnSubtitles.mock.calls[0][0])).toBe(true);
+    pick(page.el('file'), clip('b.mp4'));
+    expect(page.shell.keepReadable.mock.calls.map((c) => [c[1], c[2]])).toEqual([['pick-1', []], ['pick-2', ['pick-1']]]);
+    finish({ blob: new Blob(['x']), shown: 1 });
+    // …and the saved file is named after the video that was burned, not after the one picked meanwhile.
+    await vi.waitFor(() => expect(saveBlob).toHaveBeenCalledOnce());
+    expect(saveBlob.mock.calls[0][1]).toBe('copy of a-subtitled.mp4');
+  });
+  it.each(['AutoSubtitles', 'BurnSubtitles'])('%s: a slow copy of an earlier pick does not replace the latest one', async (component) => {
+    const copied: Record<string, () => void> = {};
+    const keepReadable = vi.fn(([f]: File[]) => new Promise<File[]>((resolve) => { copied[f.name] = () => resolve([new File(['x'], `copy of ${f.name}`)]); }));
+    const work = vi.fn((_file: File) => new Promise(() => {}));
+    const page = openPage(component, { modules: {
+      'superduper-tools/shell': { keepReadable },
+      '../../lib/transcribe': { ...transcribeLib, transcribe: work },
+      '../../lib/subtitles': { ...subtitlesLib, burnSubtitles: work },
+    } });
+    if (component === 'BurnSubtitles') {
+      pick(page.el('subs'), srt());
+      await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(2)); // subtitles, their first line
+    }
+    pick(page.el('file'), clip('a.mp4'));
+    pick(page.el('file'), clip('b.mp4'));
+    copied['b.mp4']();
+    copied['a.mp4']();
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(work).toHaveBeenCalledOnce());
+    expect(work.mock.calls[0][0].name).toBe('copy of b.mp4');
+  });
+});
+
+describe('the sound of a burned video', () => {
+  // A WebM kept its Opus inside the MP4: silent on iPhone and in QuickTime.
+  const burnWith = async (codec: string | null, { canDecode = true, discarded = [] as number[] } = {}) => {
+    const init = vi.fn(async (_options: { audio?: object }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
+    vi.mocked(encode.encodableCodec).mockResolvedValue('avc');
+    vi.mocked(encode.loadMediabunny).mockResolvedValue({
+      Input: class {
+        async getPrimaryVideoTrack() { return { id: 1, displayWidth: 640, displayHeight: 360, canDecode: async () => true }; }
+        async getPrimaryAudioTrack() { return { id: 2, codec, canDecode: async () => canDecode }; }
+      },
+      BlobSource: class {}, Output: class {}, StreamTarget: class {}, Mp4OutputFormat: class {},
+      Conversion: { init },
+    } as never);
+    vi.stubGlobal('OffscreenCanvas', class { getContext() { return {}; } });
+    const failure = await subtitlesLib.burnSubtitles(clip('a.webm'), parseCues(SRT), { size: 'm', position: 'bottom' }).then(() => '', (e: Error) => e.message);
+    return { audio: init.mock.calls[0][0].audio, failure };
+  };
+  it('turns Opus and Vorbis into AAC and copies what every player takes', async () => {
+    expect((await burnWith('opus')).audio).toEqual({ codec: 'aac' });
+    expect((await burnWith('vorbis')).audio).toEqual({ codec: 'aac' });
+    expect((await burnWith('aac')).audio).toBeUndefined();
+    expect((await burnWith('mp3')).audio).toBeUndefined();
+  });
+  it('copies sound this browser cannot decode instead of dropping it', async () => {
+    expect((await burnWith('ac3', { canDecode: false })).audio).toBeUndefined();
+  });
+  it('refuses to save a silent film when the sound was discarded, not when a second track was', async () => {
+    expect((await burnWith(null, { canDecode: false, discarded: [2] })).failure).toMatch(/silent/);
+    expect((await burnWith('aac', { discarded: [3] })).failure).not.toMatch(/silent/);
+  });
+});
+
+describe('Auto Subtitles before a file and before its script', () => {
+  it('takes a file picked before the script loaded', async () => {
+    const page = openPage('AutoSubtitles', { before: (el) => { el('file').files = [clip('early.mp4')]; } });
+    await vi.waitFor(() => expect(page.track.fileChosen).toHaveBeenCalledOnce());
+    expect(page.status()).toBe('early.mp4');
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(asr.calls).toHaveLength(1));
+  });
+  it.each(PAGE_LANGS)('says to choose a file on a %s page and reports the refusal', (lang) => {
+    const page = openPage('AutoSubtitles', { lang });
+    page.el('run').fire('click');
+    expect(page.words.need).toBeTruthy();
+    expect(page.status()).toBe(page.words.need);
+    expect(page.track.toolFailed).toHaveBeenCalledOnce();
+  });
+});
+
+describe('a subtitle file that is not UTF-8', () => {
+  const RU = '1\r\n00:00:01,000 --> 00:00:02,500\r\nПривет, мир\r\n';
+  const ES = '1\n00:00:01,000 --> 00:00:02,500\n¿Qué?\n';
+  const utf8 = new TextEncoder().encode(RU);
+  const utf16 = (bigEndian: boolean, mark: boolean) => {
+    const text = (mark ? '\uFEFF' : '') + RU;
+    const view = new DataView(new ArrayBuffer(text.length * 2));
+    [...text].forEach((c, i) => view.setUint16(i * 2, c.charCodeAt(0), !bigEndian));
+    return new Uint8Array(view.buffer);
+  };
+  /** Any single-byte code page, written by reversing the decoder. */
+  const legacy = (text: string, encoding: string) => {
+    const table = new TextDecoder(encoding).decode(Uint8Array.from({ length: 256 }, (_, i) => i));
+    return Uint8Array.from(text, (c) => table.indexOf(c));
+  };
+  const cues = [{ start: 1, end: 2.5, text: 'Привет, мир' }];
+
+  it('reads the same cues from UTF-8, UTF-16 and windows-1251', () => {
+    for (const bytes of [utf8, utf16(false, true), utf16(true, true), utf16(false, false), utf16(true, false)]) {
+      const read = decodeSubtitles(bytes, ['es']);
+      expect(parseCues(read.text)).toEqual(cues);
+      expect(read.guessed).toBe(false);
+    }
+    const read = decodeSubtitles(legacy(RU, 'windows-1251'), ['ru']);
+    expect(parseCues(read.text)).toEqual(cues);
+    expect(read).toMatchObject({ encoding: 'windows-1251', guessed: true });
+  });
+  it('guesses the code page by the first language that has one, else Western', () => {
+    const guess = (...languages: string[]) => decodeSubtitles(legacy(ES, 'windows-1252'), languages).encoding;
+    expect(guess('en', 'en-US', 'ru-RU')).toBe('windows-1251');
+    expect(guess('tr')).toBe('windows-1254');
+    expect(guess('en', 'zh-Hant-TW')).toBe('big5');
+    expect(guess('en', 'zh-CN')).toBe('gb18030');
+    expect(guess('es', 'es-MX')).toBe('windows-1252');
+    expect(parseCues(decodeSubtitles(legacy(ES, 'windows-1252'), ['es']).text)[0].text).toBe('¿Qué?');
+  });
+  it('an empty file is no subtitles, not a crash', () => {
+    expect(parseCues(decodeSubtitles(new Uint8Array(), []).text)).toEqual([]);
+  });
+
+  it('Burn Subtitles shows the first line, and the choice of encoding only after a guess', async () => {
+    const burnSubtitles = vi.fn(async (_file: File, _cues: unknown) => ({ blob: new Blob(['x']), shown: 1 }));
+    const page = openPage('BurnSubtitles', { modules: { '../../lib/subtitles': { ...subtitlesLib, burnSubtitles } } });
+    const first = () => page.el('facts').children.at(-1)?.textContent;
+    page.el('encWrap').hidden = true;
+    pick(page.el('subs'), new File([utf8], 'a.srt'));
+    await vi.waitFor(() => expect(first()).toBe('“Привет, мир”'));
+    expect(page.el('encWrap').hidden).toBe(true);
+
+    // An English page and browser: the guess is Western, the first line shows it is wrong.
+    pick(page.el('subs'), new File([legacy(RU, 'windows-1251')], 'b.srt'));
+    await vi.waitFor(() => expect(first()).toBe('“Ïðèâåò, ìèð”'));
+    expect(page.el('encWrap').hidden).toBe(false);
+    expect(page.el('enc').value).toBe('windows-1252');
+    page.el('enc').value = 'windows-1251';
+    page.el('enc').fire('change');
+    expect(first()).toBe('“Привет, мир”');
+
+    pick(page.el('file'), clip());
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(burnSubtitles).toHaveBeenCalledOnce());
+    expect(burnSubtitles.mock.calls[0][1]).toEqual(cues);
   });
 });

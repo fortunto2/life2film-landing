@@ -1,11 +1,11 @@
 /**
  * Burn subtitles (SRT or WebVTT) into a video: every frame is drawn to a canvas, the cue showing at
  * that moment is drawn on top (white, black outline, wrapped to 90% of the width), and the result
- * is encoded once. The sound is copied as it is.
+ * is encoded once. Sound every player takes in an MP4 is copied as it is; Opus and Vorbis become AAC.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
-import { loadMediabunny, encodableCodec } from './encode';
+import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { noteInput } from './source-facts';
 
 export interface Cue {
@@ -42,6 +42,47 @@ export function parseCues(text: string): Cue[] {
     if (body) cues.push({ start, end, text: body });
   }
   return cues.sort((x, y) => x.start - y.start);
+}
+
+/**
+ * The legacy code pages subtitle files are still saved in, each with the languages it is guessed for.
+ * windows-1252 has none: it is the guess when no language names another.
+ */
+export const SUBTITLE_ENCODINGS: readonly { id: string; name: string; langs: readonly string[] }[] = [
+  { id: 'windows-1251', name: 'Русский, Українська', langs: ['ru', 'uk', 'be', 'bg', 'sr', 'mk', 'kk'] },
+  { id: 'windows-1254', name: 'Türkçe', langs: ['tr', 'az'] },
+  { id: 'windows-1256', name: 'العربية', langs: ['ar', 'fa', 'ur'] },
+  { id: 'windows-1250', name: 'Polski, Čeština', langs: ['pl', 'cs', 'sk', 'hu', 'ro', 'hr', 'sl', 'bs'] },
+  { id: 'windows-1253', name: 'Ελληνικά', langs: ['el'] },
+  { id: 'windows-1255', name: 'עברית', langs: ['he', 'iw'] },
+  { id: 'big5', name: '繁體中文', langs: ['zh-tw', 'zh-hk', 'zh-mo', 'zh-hant'] },
+  { id: 'gb18030', name: '简体中文', langs: ['zh'] },
+  { id: 'shift_jis', name: '日本語', langs: ['ja'] },
+  { id: 'euc-kr', name: '한국어', langs: ['ko'] },
+  { id: 'windows-1252', name: 'English, Español, Português', langs: [] },
+];
+
+/**
+ * The text of a subtitle file and the encoding it was read in. A byte order mark is a fact, valid
+ * UTF-8 as good as one; anything else is a guess by `languages` (the page's, then the browser's), so
+ * `guessed` tells the page to offer the choice. The first language with a page of its own wins: a
+ * Russian whose browser lists English first still has Russian files.
+ */
+export function decodeSubtitles(bytes: Uint8Array, languages: readonly string[]): { text: string; encoding: string; guessed: boolean } {
+  const read = (encoding: string, guessed = false) => ({ text: new TextDecoder(encoding).decode(bytes), encoding, guessed });
+  const [a, b] = bytes;
+  // Without a mark, a cue number or «WEBVTT» in UTF-16 has a zero byte next to its first character.
+  if ((a === 0xff && b === 0xfe) || (a && b === 0)) return read('utf-16le');
+  if ((a === 0xfe && b === 0xff) || (a === 0 && b)) return read('utf-16be');
+  try {
+    return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), encoding: 'utf-8', guessed: false };
+  } catch {
+    for (const tag of languages.map((l) => l.toLowerCase())) {
+      const page = SUBTITLE_ENCODINGS.find((e) => e.langs.some((l) => tag === l || tag.startsWith(`${l}-`)));
+      if (page) return read(page.id, true);
+    }
+    return read('windows-1252', true);
+  }
 }
 
 /** The cue on screen at `t`, if any (binary search over starts, then a short walk back for overlaps). */
@@ -102,6 +143,10 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   const codec = await encodableCodec('mp4', { width, height });
   if (!codec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
 
+  // Sound this browser cannot decode (AC-3) is still copied: asked for AAC, it would be dropped.
+  const sound = await input.getPrimaryAudioTrack();
+  const soundToAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (await sound.canDecode());
+
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
@@ -143,8 +188,12 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
         return canvas;
       },
     },
+    ...(soundToAac && { audio: { codec: 'aac' as const } }),
   });
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
+    throw new Error('This browser cannot put the sound of that file into an MP4, so the result would be silent.');
+  }
   conversion.onProgress = (p) => o.onProgress?.(p);
   await conversion.execute();
   if (!sink.size) throw new Error('Nothing was written.');

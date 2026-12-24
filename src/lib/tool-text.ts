@@ -22,7 +22,7 @@ export const TEXT_TOOLS: Tool[] = [
     lede: 'Turn speech into timed subtitles without sending the video anywhere.',
     featureList: [
       'Whisper base (fast) or small (more accurate), running in the tab',
-      'Language detected, or chosen from the list',
+      'Speech in 15 languages, chosen from the list',
       'SRT and WebVTT with timing, lines split to a readable length; or a plain-text transcript',
       'GPU through WebGPU where the browser has it, CPU otherwise',
       'The video is not uploaded; the model downloads once',
@@ -487,7 +487,7 @@ export const TEXT_TOOLS: Tool[] = [
       'Word-level timing from Whisper, 1 to 4 words per caption',
       'Bold white captions with a dark outline, centred',
       'New caption at every sentence end or pause',
-      '99 languages, detected or chosen',
+      'Speech in 15 languages, chosen from the list',
       'No upload, no watermark',
     ],
     faq: [

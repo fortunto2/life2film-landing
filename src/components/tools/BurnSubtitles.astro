@@ -3,18 +3,19 @@ import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
+import { SUBTITLE_ENCODINGS } from '../../lib/subtitles';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { video: 'Video', subs: 'Subtitles (.srt or .vtt)', pickSubs: 'Choose subtitles', size: 'Text size', s: 'small', m: 'medium', l: 'large', pos: 'Position', bottom: 'bottom', top: 'top', run: 'Burn in', found: '{n} subtitles read.', saved: 'Saved — {size}, {n} subtitles on screen.', failed: 'Could not burn the subtitles — {msg}', need: 'Choose a video and a subtitle file.' },
-  ru: { video: 'Видео', subs: 'Субтитры (.srt или .vtt)', pickSubs: 'Выбрать субтитры', size: 'Размер текста', s: 'мелкий', m: 'средний', l: 'крупный', pos: 'Где', bottom: 'внизу', top: 'вверху', run: 'Вшить', found: 'Прочитано субтитров: {n}.', saved: 'Сохранено — {size}, субтитров на экране: {n}.', failed: 'Не удалось вшить субтитры — {msg}', need: 'Выберите видео и файл субтитров.' },
-  es: { video: 'Video', subs: 'Subtítulos (.srt o .vtt)', pickSubs: 'Elegir subtítulos', size: 'Tamaño', s: 'pequeño', m: 'mediano', l: 'grande', pos: 'Posición', bottom: 'abajo', top: 'arriba', run: 'Incrustar', found: '{n} subtítulos leídos.', saved: 'Guardado — {size}, {n} subtítulos en pantalla.', failed: 'No se pudieron incrustar — {msg}', need: 'Elige un video y un archivo de subtítulos.' },
-  pt: { video: 'Vídeo', subs: 'Legendas (.srt ou .vtt)', pickSubs: 'Escolher legendas', size: 'Tamanho', s: 'pequeno', m: 'médio', l: 'grande', pos: 'Posição', bottom: 'embaixo', top: 'em cima', run: 'Embutir', found: '{n} legendas lidas.', saved: 'Salvo — {size}, {n} legendas na tela.', failed: 'Não foi possível embutir — {msg}', need: 'Escolha um vídeo e um arquivo de legendas.' },
-  id: { video: 'Video', subs: 'Subtitle (.srt atau .vtt)', pickSubs: 'Pilih subtitle', size: 'Ukuran teks', s: 'kecil', m: 'sedang', l: 'besar', pos: 'Posisi', bottom: 'bawah', top: 'atas', run: 'Tanamkan', found: '{n} subtitle terbaca.', saved: 'Tersimpan — {size}, {n} subtitle di layar.', failed: 'Gagal menanamkan subtitle — {msg}', need: 'Pilih video dan file subtitle.' },
-  tr: { video: 'Video', subs: 'Altyazı (.srt veya .vtt)', pickSubs: 'Altyazı seç', size: 'Yazı boyutu', s: 'küçük', m: 'orta', l: 'büyük', pos: 'Konum', bottom: 'alt', top: 'üst', run: 'Göm', found: '{n} altyazı okundu.', saved: 'Kaydedildi — {size}, ekranda {n} altyazı.', failed: 'Altyazı gömülemedi — {msg}', need: 'Bir video ve bir altyazı dosyası seçin.' },
-  ar: { video: 'الفيديو', subs: 'الترجمة (.srt أو .vtt)', pickSubs: 'اختر ملف الترجمة', size: 'حجم النص', s: 'صغير', m: 'متوسط', l: 'كبير', pos: 'الموضع', bottom: 'أسفل', top: 'أعلى', run: 'دمج الترجمة', found: 'تمت قراءة {n} ترجمة.', saved: 'تم الحفظ — {size}، {n} ترجمة على الشاشة.', failed: 'تعذّر دمج الترجمة — {msg}', need: 'اختر فيديو وملف ترجمة.' },
+  en: { enc: 'Encoding', video: 'Video', subs: 'Subtitles (.srt or .vtt)', pickSubs: 'Choose subtitles', size: 'Text size', s: 'small', m: 'medium', l: 'large', pos: 'Position', bottom: 'bottom', top: 'top', run: 'Burn in', found: '{n} subtitles read.', saved: 'Saved — {size}, {n} subtitles on screen.', failed: 'Could not burn the subtitles — {msg}', need: 'Choose a video and a subtitle file.' },
+  ru: { enc: 'Кодировка', video: 'Видео', subs: 'Субтитры (.srt или .vtt)', pickSubs: 'Выбрать субтитры', size: 'Размер текста', s: 'мелкий', m: 'средний', l: 'крупный', pos: 'Где', bottom: 'внизу', top: 'вверху', run: 'Вшить', found: 'Прочитано субтитров: {n}.', saved: 'Сохранено — {size}, субтитров на экране: {n}.', failed: 'Не удалось вшить субтитры — {msg}', need: 'Выберите видео и файл субтитров.' },
+  es: { enc: 'Codificación', video: 'Video', subs: 'Subtítulos (.srt o .vtt)', pickSubs: 'Elegir subtítulos', size: 'Tamaño', s: 'pequeño', m: 'mediano', l: 'grande', pos: 'Posición', bottom: 'abajo', top: 'arriba', run: 'Incrustar', found: '{n} subtítulos leídos.', saved: 'Guardado — {size}, {n} subtítulos en pantalla.', failed: 'No se pudieron incrustar — {msg}', need: 'Elige un video y un archivo de subtítulos.' },
+  pt: { enc: 'Codificação', video: 'Vídeo', subs: 'Legendas (.srt ou .vtt)', pickSubs: 'Escolher legendas', size: 'Tamanho', s: 'pequeno', m: 'médio', l: 'grande', pos: 'Posição', bottom: 'embaixo', top: 'em cima', run: 'Embutir', found: '{n} legendas lidas.', saved: 'Salvo — {size}, {n} legendas na tela.', failed: 'Não foi possível embutir — {msg}', need: 'Escolha um vídeo e um arquivo de legendas.' },
+  id: { enc: 'Pengodean', video: 'Video', subs: 'Subtitle (.srt atau .vtt)', pickSubs: 'Pilih subtitle', size: 'Ukuran teks', s: 'kecil', m: 'sedang', l: 'besar', pos: 'Posisi', bottom: 'bawah', top: 'atas', run: 'Tanamkan', found: '{n} subtitle terbaca.', saved: 'Tersimpan — {size}, {n} subtitle di layar.', failed: 'Gagal menanamkan subtitle — {msg}', need: 'Pilih video dan file subtitle.' },
+  tr: { enc: 'Kodlama', video: 'Video', subs: 'Altyazı (.srt veya .vtt)', pickSubs: 'Altyazı seç', size: 'Yazı boyutu', s: 'küçük', m: 'orta', l: 'büyük', pos: 'Konum', bottom: 'alt', top: 'üst', run: 'Göm', found: '{n} altyazı okundu.', saved: 'Kaydedildi — {size}, ekranda {n} altyazı.', failed: 'Altyazı gömülemedi — {msg}', need: 'Bir video ve bir altyazı dosyası seçin.' },
+  ar: { enc: 'الترميز', video: 'الفيديو', subs: 'الترجمة (.srt أو .vtt)', pickSubs: 'اختر ملف الترجمة', size: 'حجم النص', s: 'صغير', m: 'متوسط', l: 'كبير', pos: 'الموضع', bottom: 'أسفل', top: 'أعلى', run: 'دمج الترجمة', found: 'تمت قراءة {n} ترجمة.', saved: 'تم الحفظ — {size}، {n} ترجمة على الشاشة.', failed: 'تعذّر دمج الترجمة — {msg}', need: 'اختر فيديو وملف ترجمة.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -25,6 +26,8 @@ const words = WORDS[lang] ?? WORDS.en!;
   <div class="facts" id="facts"></div>
   <div class="controls">
     <label class="ghost" for="subs">{words.pickSubs}<input type="file" id="subs" accept=".srt,.vtt,text/vtt,application/x-subrip" hidden /></label>
+    <label class="control" id="encWrap" hidden><span class="muted">{words.enc}</span>
+      <select id="enc">{SUBTITLE_ENCODINGS.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
     <label class="control"><span class="muted">{words.size}</span>
       <select id="size"><option value="s">{words.s}</option><option value="m" selected>{words.m}</option><option value="l">{words.l}</option></select></label>
     <label class="control"><span class="muted">{words.pos}</span>
@@ -42,9 +45,10 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { saveBlob, formatBytes } from '../../lib/encode';
-  import { burnSubtitles, parseCues, type Cue } from '../../lib/subtitles';
+  import { burnSubtitles, decodeSubtitles, parseCues, type Cue } from '../../lib/subtitles';
   import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
 
   const say = toolStrings();
@@ -53,23 +57,38 @@ const words = WORDS[lang] ?? WORDS.en!;
   let video: File | null = null;
   let cues: Cue[] = [];
   let subsName = '';
+  /** The subtitle file as picked, to read it again in another encoding. */
+  let subsBytes = new Uint8Array();
   let busy = false;
+  // Android Chrome stops letting the page read the picked file minutes later, so the run reads a copy
+  // in OPFS. A pick made during a run must not delete the copy that run reads.
+  let lastPick = '';
+  let runningPick = '';
+  let ready: Promise<void> = Promise.resolve();
 
   function facts() {
     const parts: string[] = [];
     if (video) parts.push(`${w.video}: ${video.name}`);
     if (subsName) parts.push(`${subsName} — ${w.found.replace('{n}', String(cues.length))}`);
+    // The first line as it will be drawn: a wrong encoding shows before the render, not after it.
+    if (cues.length) parts.push(`“${cues[0].text.replace(/\n/g, ' ')}”`);
     el('facts').replaceChildren(...parts.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
   }
 
   async function take(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     for (const f of [...(list ?? [])]) {
       if (/\.(srt|vtt)$/i.test(f.name)) {
-        cues = parseCues(await f.text());
+        subsBytes = new Uint8Array(await f.arrayBuffer());
+        const read = decodeSubtitles(subsBytes, [document.documentElement.lang, ...navigator.languages]);
+        cues = parseCues(read.text);
+        el('encWrap').hidden = !read.guessed;
+        if (read.guessed) el<HTMLSelectElement>('enc').value = read.encoding;
         subsName = f.name;
       } else if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
         video = f;
         fileChosen(f, how);
+        const pick = (lastPick = newPick());
+        ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) video = kept; });
       }
     }
     hideStatus();
@@ -81,25 +100,34 @@ const words = WORDS[lang] ?? WORDS.en!;
     if (!video || !cues.length) { status(w.need, 1, true); return; }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    status(fill(say.working, { n: 0 }), 0);
+    let copying: Promise<void> | undefined;
+    while (copying !== ready) { copying = ready; await copying; }
+    runningPick = lastPick;
+    const source = video; // `video` may change while this run is in flight
     try {
-      status(fill(say.working, { n: 0 }), 0);
-      const result = await burnSubtitles(video, cues, {
+      const result = await burnSubtitles(source, cues, {
         size: el<HTMLSelectElement>('size').value as 's' | 'm' | 'l',
         position: el<HTMLSelectElement>('pos').value as 'bottom' | 'top',
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
       });
-      saveBlob(result.blob, `${baseName(video.name, 'video')}-subtitled.mp4`);
+      saveBlob(result.blob, `${baseName(source.name, 'video')}-subtitled.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10, cues: cues.length });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{n}', String(result.shown)), 1);
     } catch (error) {
-      toolFailed('run', error, video);
+      toolFailed('run', error, source);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      runningPick = '';
       el<HTMLButtonElement>('run').disabled = false;
     }
   });
 
+  el<HTMLSelectElement>('enc').addEventListener('change', (e) => {
+    cues = parseCues(new TextDecoder((e.target as HTMLSelectElement).value).decode(subsBytes));
+    facts();
+  });
   onPick(el<HTMLInputElement>('file'), (fs) => void take(fs, 'picker'));
   onPick(el<HTMLInputElement>('subs'), (fs) => void take(fs, 'picker'));
   dropHover(drop);

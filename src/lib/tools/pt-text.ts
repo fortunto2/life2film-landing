@@ -13,7 +13,7 @@ export const ptText: ToolTranslations = {
     blurb: 'Fala para SRT ou VTT no navegador com Whisper, e depois embutir com um clique.',
     featureList: [
       'Whisper base (rápido) ou small (mais preciso) na aba',
-      'Idioma detectado ou escolhido',
+      'Fala em 15 idiomas, à escolha na lista',
       'SRT e WebVTT com tempos e linhas legíveis',
       'O vídeo não é enviado; o modelo baixa uma vez',
     ],
@@ -318,7 +318,7 @@ export const ptText: ToolTranslations = {
     featureList: [
       'Tempo por palavra com Whisper, 1–4 palavras',
       'Branco em negrito com contorno, centralizado',
-      '99 idiomas',
+      'Fala em 15 idiomas, à escolha na lista',
       'Sem upload nem marca d’água',
     ],
     faq: [
