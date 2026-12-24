@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PieceSink, type DiskFile } from './sink';
+import { toolFailed, track } from './track';
 
 const bytes = async (b: Blob) => new Uint8Array(await b.arrayBuffer());
 
@@ -81,7 +82,7 @@ describe('PieceSink', () => {
   });
 });
 
-/** The site's private folder (OPFS), Web Locks and `tool:started`, as every tab of one browser sees them. */
+/** The site's private folder (OPFS), Web Locks and the page's `tool:*` events, as every tab of one browser sees them. */
 function browser() {
   const files = new Set<string>(), locks = new Set<string>();
   const events = new EventTarget();
@@ -116,6 +117,8 @@ function browser() {
     return { ...sink, write, save };
   };
   const press = () => events.dispatchEvent(new CustomEvent('tool:started', { detail: 'tool_run' }));
+  // What the tools call, so the events are the ones the page really sends.
+  vi.stubGlobal('window', { sda: () => {}, dispatchEvent: events.dispatchEvent.bind(events) });
   return { files, locks, tab, press };
 }
 
@@ -154,6 +157,42 @@ describe('results on disk', () => {
     await w.close();
     s.blob('video/mp4');
     await vi.waitFor(() => expect(b.files.size).toBe(1));
+  });
+
+  it('a page without a run button (trimmer, splitter): a save ends the run, so the next finished one replaces it', async () => {
+    const b = browser(), t = await b.tab();
+    await t.save();
+    await t.save(); // two clips of one press of the splitter, reported as one save
+    expect(b.files.size).toBe(2);
+    track('result_saved');
+    await t.save();
+    await vi.waitFor(() => expect(b.files.size).toBe(1));
+  });
+
+  it('shots written side by side: the one that finishes leaves the one still being written', async () => {
+    const b = browser(), t = await b.tab();
+    const slow = await t.write();
+    const [open] = b.files;
+    track('result_saved');
+    await t.save();
+    await new Promise((done) => setTimeout(done));
+    expect(b.files).toContain(open);
+    await slow.w.close();
+    expect(slow.s.blob('video/mp4').size).toBe(2);
+  });
+
+  it('a run that throws and closes nothing leaves no half-written file; the finished result stays', async () => {
+    const b = browser(), t = await b.tab();
+    await t.save();
+    const [finished] = b.files;
+    await t.write();
+    expect(b.files.size).toBe(2);
+    toolFailed('open', new Error('another pick')); // not this job
+    toolFailed('save', new Error('another shot'));
+    await new Promise((done) => setTimeout(done));
+    expect(b.files.size).toBe(2);
+    toolFailed('run', new Error('Decoding error.'));
+    await vi.waitFor(() => expect([...b.files]).toEqual([finished]));
   });
 
   it('a cancelled output, closed and never asked for, is deleted; a finished one is not', async () => {

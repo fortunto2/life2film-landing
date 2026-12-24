@@ -39,23 +39,37 @@ export interface SinkOptions {
   openDisk?: () => Promise<DiskFile | null>;
 }
 
-/** A result this page holds on disk, and the press of the run button it came from. */
+/** A result this page holds on disk, the run it came from, and whether that run finished it. */
 interface DiskResult {
   disk: DiskFile;
   run: number;
+  claimed: boolean;
 }
 const onDisk = new Set<DiskResult>();
 /** Which file on disk a handed-out result reads from. */
 const fileOf = new WeakMap<Blob, DiskResult>();
 
 /**
- * Presses of the page's run button (`tool:started`, sent by ToolPage). The splitter and the scene
- * detector save several files from one job, the trimmer one per press, and none has that button: all
- * their files count as one run and stay until the tab closes.
+ * Runs of this page. One starts at a press of the run button (`tool:started`, sent by ToolPage) and
+ * after a save (`tool:saved`, sent by `track`): the trimmer, the splitter and the scene detector have
+ * no run button and hand each result over at once. The splitter reports one save for all the clips
+ * of a press, so those are one run.
  */
 let runs = 0;
 globalThis.addEventListener?.('tool:started', (e) => {
   if ((e as CustomEvent).detail === 'tool_run') runs++;
+});
+globalThis.addEventListener?.('tool:saved', () => { runs++; });
+
+/**
+ * A run that threw closes nothing: most writers drive mediabunny's Output themselves, and it keeps the
+ * half-written file open. The page reports the failure, and a page runs one such job at a time. Other
+ * stages say nothing about the job: a pick can fail to open during it, and the scene detector ('save')
+ * writes several shots at once.
+ */
+globalThis.addEventListener?.('tool:failed', (e) => {
+  if ((e as CustomEvent).detail !== 'run') return;
+  for (const h of onDisk) if (!h.claimed) void drop(h);
 });
 
 function drop(h: DiskResult): Promise<void> {
@@ -90,7 +104,6 @@ export class PieceSink {
   private pieces: Piece[] = [];
   private disk: DiskFile | null = null;
   private kept: DiskResult | null = null;
-  private claimed = false;
   private readonly run = runs;
   private diskTried = false;
   private diskEnd = 0;
@@ -144,7 +157,7 @@ export class PieceSink {
     this.diskTried = true;
     const disk = await this.openDisk().catch(() => null);
     if (!disk) return;
-    onDisk.add((this.kept = { disk, run: this.run }));
+    onDisk.add((this.kept = { disk, run: this.run, claimed: false }));
     for (const p of this.pieces) await this.orDrop(disk.write(p.start, p.bytes));
     this.diskEnd = this.pieces.reduce((n, p) => Math.max(n, p.start + p.bytes.length), 0);
     this.pieces = [];
@@ -176,7 +189,7 @@ export class PieceSink {
     if (!this.disk) return;
     this.finished = await this.orDrop(this.disk.close());
     this.disk = null;
-    setTimeout(() => { if (!this.claimed && this.kept) void drop(this.kept); }, UNCLAIMED_MS);
+    setTimeout(() => { if (this.kept && !this.kept.claimed) void drop(this.kept); }, UNCLAIMED_MS);
   }
 
   /**
@@ -185,8 +198,9 @@ export class PieceSink {
    */
   blob(type: string): Blob {
     if (this.disk) throw new Error('The result is still being written.');
-    this.claimed = true;
-    for (const h of onDisk) if (h.run < this.run) void drop(h);
+    if (this.kept) this.kept.claimed = true;
+    // Unclaimed ones may still be written: the scene detector saves shots side by side.
+    for (const h of onDisk) if (h.claimed && h.run < this.run) void drop(h);
     if (this.finished) {
       const out = this.finished.slice(0, this.diskEnd, type);
       if (this.kept) fileOf.set(out, this.kept);
