@@ -368,10 +368,16 @@ describe('video to frames', () => {
 describe('video splitter', () => {
   const WORDS = table('VideoSplitter', 'WORDS') as Record<Lang, Record<string, string>>;
   const DEFAULTS = { mode: 'scenes', parts: '2', every: '60', target: '30' };
-  function page({ lang = 'en' as Lang, duration = 60, settings = {} as Partial<typeof DEFAULTS> } = {}) {
-    const openVideo = vi.fn(async (_file: File) => ({
-      duration, release() {}, frameAt: async () => ({ width: 1, height: 1, rgb24: new Uint8Array(3) }), thumbnailAt: vi.fn(async () => 'data:'),
-    }));
+  /** `hold` is asked before each step of the video: `open`, `frame` or `thumbnail`. */
+  function page({ lang = 'en' as Lang, duration = 60, settings = {} as Partial<typeof DEFAULTS>, hold = async (_step: string): Promise<unknown> => undefined } = {}) {
+    const openVideo = vi.fn(async (_file: File) => {
+      await hold('open');
+      return {
+        duration, release() {},
+        frameAt: async () => { await hold('frame'); return { width: 1, height: 1, rgb24: new Uint8Array(3) }; },
+        thumbnailAt: async () => { await hold('thumbnail'); return 'data:'; },
+      };
+    });
     const encode = vi.fn(async (_file: File, options: { trim: { start: number; end: number }; onProgress: (p: number) => void }) => {
       options.onProgress(0.5);
       return new Blob(['part']);
@@ -424,5 +430,113 @@ describe('video splitter', () => {
     const markup = source('VideoSplitter').split(/^---$/m)[2].replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/g, '');
     const text = (markup.match(/>[^<>]+</g) ?? []).map((piece: string) => piece.replace(/\{[^}]*\}/g, ''));
     expect(text.flatMap(latin)).toEqual([]);
+  });
+
+  /** Waits at the first `step` until `go`; later ones pass. */
+  function gate(step: string) {
+    const door = later<void>();
+    let shut = true;
+    return {
+      go: () => door.resolve(),
+      hold: async (at: string) => { if (at === step && shut) { shut = false; await door.promise; } },
+    };
+  }
+
+  it('a part length chosen while the thumbnails load is applied, not dropped', async () => {
+    const { hold, go } = gate('thumbnail');
+    const tool = page({ hold, settings: { mode: 'every', every: '30' } });
+    tool.drop(video('a.mp4'));
+    await settle();
+    tool.change('every', '15');
+    go();
+    await settle();
+    expect(tool.cards()).toHaveLength(4);
+    expect(tool.el('summary').text()).toMatch(/4\s+parts/);
+    expect(tool.track.mock.calls.filter(([name]) => name === 'result_shown')).toHaveLength(1);
+  });
+
+  it('so is a clip length, while the clips of the scene pass are drawn', async () => {
+    const { hold, go } = gate('thumbnail');
+    const tool = page({ hold });
+    tool.drop(video('a.mp4'));
+    await settle();
+    tool.change('target', '15');
+    go();
+    await settle();
+    expect(tool.cards()).toHaveLength(3); // the three shots of 20 s; at 30 s two of them share a clip
+  });
+
+  it('while the scenes are looked for the mode can be changed: the pass ends and the video is cut into parts', async () => {
+    const { hold, go } = gate('frame');
+    const tool = page({ hold });
+    tool.el('controls').hidden = true;
+    tool.drop(video('a.mp4'));
+    await settle();
+    expect(tool.el('controls').hidden).toBe(false);
+    expect(tool.el('downloadAll').disabled).toBe(true);
+    tool.change('mode', 'parts');
+    tool.change('parts', '3');
+    go();
+    await settle();
+    expect(tool.cards()).toHaveLength(3);
+    expect(tool.el('downloadAll').disabled).toBe(false);
+    expect(tool.status()).toBe('');
+    expect(tool.track.mock.calls.filter(([name]) => name === 'result_shown').map(([, props]) => props.mode)).toEqual(['parts']);
+    expect(tool.toolFailed).not.toHaveBeenCalled();
+  });
+
+  it('a mode chosen before a long video has opened is kept, not replaced by a part a minute', async () => {
+    const { hold, go } = gate('open');
+    const tool = page({ hold, duration: 1200 });
+    tool.drop(video('a.mp4'));
+    await settle();
+    tool.change('mode', 'parts');
+    go();
+    await settle();
+    expect(tool.el('mode').value).toBe('parts');
+    expect(tool.cards()).toHaveLength(2);
+  });
+
+  it('scenes chosen while the parts are drawn start the analysis', async () => {
+    for (const step of ['open', 'thumbnail']) {
+      const { hold, go } = gate(step);
+      const tool = page({ hold, settings: { mode: 'parts' } });
+      tool.drop(video('a.mp4'));
+      await settle();
+      tool.change('mode', 'scenes');
+      go();
+      await settle();
+      expect(tool.el('summary').text(), step).toMatch(/2\s+clips from\s+3\s+shots/);
+    }
+  });
+
+  it('a change during an export waits for it: the parts are saved as they were cut', async () => {
+    const tool = page({ settings: { mode: 'parts' } });
+    tool.drop(video('a.mp4'));
+    await settle();
+    const work = later<Blob>();
+    tool.encode.mockReturnValueOnce(work.promise);
+    tool.el('downloadAll').fire('click');
+    tool.change('parts', '3');
+    await settle();
+    expect(tool.cards()).toHaveLength(2);
+    work.resolve(new Blob(['part']));
+    await settle();
+    expect(tool.encode.mock.calls.map(([, o]) => [o.trim.start, o.trim.end])).toEqual([[0, 30], [30, 60]]);
+    expect(tool.cards()).toHaveLength(3);
+    expect(tool.status()).toBe('Done — files saved: 2.');
+  });
+
+  it('an analysis that fails is reported once and not started again by itself', async () => {
+    const { hold, go } = gate('frame');
+    const tool = page({ hold: async (step) => { await hold(step); if (step === 'frame') throw new Error('seek failed'); } });
+    tool.drop(video('a.mp4'));
+    await settle();
+    tool.change('target', '15');
+    go();
+    await settle();
+    expect(tool.toolFailed).toHaveBeenCalledTimes(1);
+    expect(tool.status()).toBe('Could not read that file — seek failed');
+    expect(tool.el('controls').hidden).toBe(true);
   });
 });

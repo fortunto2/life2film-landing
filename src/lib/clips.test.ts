@@ -119,6 +119,12 @@ describe('equal parts', () => {
     expect(clips.map((c) => [c.start, c.end])).toEqual([[0, 30], [30, 61]]);
   });
 
+  test('N parts are N parts, however short the video', () => {
+    const clips = equalClips(15, { parts: 10 });
+    expect(clips).toHaveLength(10);
+    for (const clip of clips) expect(clip.end - clip.start).toBeCloseTo(1.5, 6);
+  });
+
   test('asking for more pieces than the video can hold still gives at least one part', () => {
     expect(equalClips(5, { every: 30 })).toEqual([{ start: 0, end: 5, shots: 1, score: 0 }]);
     expect(equalClips(0, { parts: 3 })).toEqual([]);

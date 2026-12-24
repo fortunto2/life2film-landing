@@ -123,8 +123,8 @@ export function stars(clip: Clip, best: number): number {
  * Cut on the clock instead of on the picture: N equal parts, or a part every N seconds.
  *
  * What people actually search for — «разделить видео на 2 части», "split video into equal parts" —
- * and the only mode that needs no analysis, so it has no length limit. A tail shorter than
- * `minTail` is folded into the previous part: nobody wants a 0.4-second file.
+ * and the only mode that needs no analysis, so it has no length limit. With `every`, a tail shorter than
+ * `minTail` is folded into the previous part: nobody wants a 0.4-second file. N parts are always N.
  */
 export function equalClips(
   duration: number,
@@ -142,7 +142,7 @@ export function equalClips(
     clips.push({ start, end, shots: 1, score: 0 });
   }
   const last = clips[clips.length - 1];
-  if (clips.length > 1 && last.end - last.start < minTail) {
+  if ('every' in by && clips.length > 1 && last.end - last.start < minTail) {
     clips.pop();
     clips[clips.length - 1].end = duration;
   }
