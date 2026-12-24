@@ -5,7 +5,7 @@
  * or kept under the music at `keepOwn` (and carried on alone where the music runs out).
  */
 import { PieceSink } from './sink';
-import { loadMediabunny } from './encode';
+import { copyableCodecs, loadMediabunny } from './encode';
 import { AudioPuller, mixInto, type PcmChunk } from './audio-mix';
 import { noteInput } from './source-facts';
 
@@ -52,8 +52,9 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   const duration = await vin.computeDuration();
   const vcodec = vtrack.codec;
   if (!vcodec) throw new Error('The video codec is not one this tool can copy.');
-  // VP8 only lives in WebM; everything else goes into MP4, which plays everywhere.
-  const webm = vcodec === 'vp8';
+  // The picture is copied, so its codec picks the container: VP8, VP9 and AV1 go into WebM (an MP4 with
+  // them does not play on iPhone or in QuickTime), H.264 and HEVC into MP4, which plays everywhere.
+  const webm = copyableCodecs('webm').includes(vcodec);
   const format = webm ? new WebMOutputFormat() : new Mp4OutputFormat();
   const acodec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), {
     numberOfChannels: Math.min(2, atrack.numberOfChannels),
