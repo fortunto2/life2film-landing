@@ -17,6 +17,46 @@ const sp = SPLITTER[lang];
 const initialMode = lang === 'ru' ? 'parts' : 'scenes';
 const fill = (t: string, n: number) => t.replace('{n}', String(n));
 
+/** What the script says while it reads, cuts and saves; the controls' words are in `splitter-i18n.ts`. */
+const WORDS: Record<Lang, Record<string, string>> = {
+  en: {
+    longReels: 'long Reels', frames: 'Reading the video — {i} of {n} frames', finding: 'Finding the shot changes…', placing: 'Placing cut {i} of {n}…',
+    summary: '<b>{n}</b> clips from <b>{shots}</b> shots · {length} of video · best clip is #{best}', best: 'BEST', clip: 'Clip {n}', include: 'Include clip {n}',
+    oneShot: '1 shot', shots: '{n} shots', encoding: 'Encoding {i} of {n} — {p}%', done: 'Done — files saved: {n}.',
+  },
+  es: {
+    longReels: 'Reels largos', frames: 'Leyendo el vídeo: fotograma {i} de {n}', finding: 'Buscando los cambios de escena…', placing: 'Ajustando el corte {i} de {n}…',
+    summary: 'Clips: <b>{n}</b>, escenas: <b>{shots}</b> · {length} de vídeo · el mejor es el n.º {best}', best: 'MEJOR', clip: 'Clip {n}', include: 'Incluir el clip {n}',
+    oneShot: '1 escena', shots: '{n} escenas', encoding: 'Codificando {i} de {n}: {p}%', done: 'Listo, archivos guardados: {n}.',
+  },
+  pt: {
+    longReels: 'Reels longos', frames: 'Lendo o vídeo: quadro {i} de {n}', finding: 'Procurando as mudanças de cena…', placing: 'Ajustando o corte {i} de {n}…',
+    summary: 'Clipes: <b>{n}</b>, cenas: <b>{shots}</b> · {length} de vídeo · o melhor é o n.º {best}', best: 'MELHOR', clip: 'Clipe {n}', include: 'Incluir o clipe {n}',
+    oneShot: '1 cena', shots: '{n} cenas', encoding: 'Codificando {i} de {n}: {p}%', done: 'Pronto, arquivos salvos: {n}.',
+  },
+  id: {
+    longReels: 'Reels panjang', frames: 'Membaca video: frame {i} dari {n}', finding: 'Mencari pergantian adegan…', placing: 'Menepatkan potongan {i} dari {n}…',
+    summary: 'Klip: <b>{n}</b>, adegan: <b>{shots}</b> · video {length} · klip terbaik #{best}', best: 'TERBAIK', clip: 'Klip {n}', include: 'Sertakan klip {n}',
+    oneShot: '1 adegan', shots: '{n} adegan', encoding: 'Mengodekan {i} dari {n}: {p}%', done: 'Selesai, berkas tersimpan: {n}.',
+  },
+  ar: {
+    longReels: 'Reels طويلة', frames: 'جارٍ قراءة الفيديو: الإطار {i} من {n}', finding: 'جارٍ البحث عن تغيّرات المشهد…', placing: 'جارٍ ضبط القص {i} من {n}…',
+    summary: 'المقاطع: <b>{n}</b>، المشاهد: <b>{shots}</b> · فيديو مدته {length} · أفضل مقطع #{best}', best: 'الأفضل', clip: 'المقطع {n}', include: 'تضمين المقطع {n}',
+    oneShot: 'مشهد واحد', shots: 'المشاهد: {n}', encoding: 'جارٍ ترميز {i} من {n}: {p}%', done: 'تم. الملفات المحفوظة: {n}.',
+  },
+  ru: {
+    longReels: 'длинный Reels', frames: 'Читаем видео: кадр {i} из {n}', finding: 'Ищем смены плана…', placing: 'Уточняем склейку {i} из {n}…',
+    summary: 'Клипов: <b>{n}</b>, планов: <b>{shots}</b> · {length} видео · лучший клип — №{best}', best: 'ЛУЧШИЙ', clip: 'Клип {n}', include: 'Взять клип {n}',
+    oneShot: 'планов: 1', shots: 'планов: {n}', encoding: 'Кодируем {i} из {n}: {p}%', done: 'Готово, сохранено файлов: {n}.',
+  },
+  tr: {
+    longReels: 'uzun Reels', frames: 'Video okunuyor: kare {i} / {n}', finding: 'Sahne geçişleri aranıyor…', placing: 'Kesim yeri ayarlanıyor: {i} / {n}…',
+    summary: '<b>{n}</b> klip, <b>{shots}</b> sahne · {length} video · en iyi klip #{best}', best: 'EN İYİ', clip: 'Klip {n}', include: '{n}. klibi dahil et',
+    oneShot: '1 sahne', shots: '{n} sahne', encoding: 'Kodlanıyor: {i} / {n}, %{p}', done: 'Bitti, kaydedilen dosya: {n}.',
+  },
+};
+const words = WORDS[lang];
+
 /**
  * The video-splitter interface: markup and behaviour, with no page metadata.
  *
@@ -26,7 +66,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
 ---
 
 <div class="tool" slot="tool" data-film="subject">
-    <ToolStrings lang={lang} />
+    <ToolStrings lang={lang} words={words} />
     <span id="sp" data-strings={JSON.stringify(sp)} hidden></span>
           <ToolDrop lang={lang} accept="video/*" video formats={sp.hint} />
 
@@ -58,10 +98,9 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
             <label class="control" id="targetWrap">
               <span class="muted">{sp.clipLength}</span>
               <select id="target">
-                <option value="15">~15s — Stories</option>
-                <option value="30" selected>~30s — Reels, TikTok</option>
-                <option value="60">~60s — Shorts</option>
-                <option value="90">~90s — long Reels</option>
+                {[[15, 'Stories'], [30, 'Reels, TikTok'], [60, 'Shorts'], [90, words.longReels]].map(([n, use]) => (
+                  <option value={n} selected={n === 30}>~{n} {sp.seconds} — {use}</option>
+                ))}
               </select>
             </label>
 
@@ -124,7 +163,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
 <script>
     import { fileChosen, toolFailed, track } from '../../lib/track';
     import { keepReadable, newPick } from 'superduper-tools/shell';
-    import { toolStrings, el, baseName } from '../../lib/strings';
+    import { toolStrings, toolWords, fill, el, baseName } from '../../lib/strings';
     import { encode, saveBlob } from '../../lib/encode';
     import { loadEngine } from '../../lib/engine';
     import { openVideo, samplePlan, centerPixel, refineBoundary, type VideoSource } from '../../lib/frames';
@@ -136,6 +175,8 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
     import { dropHover, showStatus as status, hideStatus, onPick } from '../../lib/tool-dom';
 
     const say = toolStrings();
+    const w = toolWords();
+    const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
     const sp = JSON.parse(document.getElementById('sp')!.dataset.strings!) as SplitterChrome;
 
     const drop = el<HTMLLabelElement>('drop');
@@ -202,7 +243,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
         else hideStatus();
       } catch (error) {
         toolFailed('open', error, file);
-        status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
+        status(fill(say.cannotRead, { reason: reasonOf(error) }), 1, true);
       } finally {
         source?.release();
         busy = false;
@@ -266,10 +307,10 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
           // vector so the two series stay aligned with `timestamps`.
           vectors.push(scored.vector ?? []);
 
-          if (i % 8 === 0) status(`Reading the video — ${i + 1} of ${plan.length} frames`, ((i + 1) / plan.length) * 0.75);
+          if (i % 8 === 0) status(fill(w.frames, { i: i + 1, n: plan.length }), ((i + 1) / plan.length) * 0.75);
         }
 
-        status('Finding the shot changes…', 0.8);
+        status(w.finding, 0.8);
 
         const ranges = detectShots(engine, { pixels, vectors, timestamps, duration: source.duration });
 
@@ -279,7 +320,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
         const starts = ranges.slice(1).map(([start]) => start);
         for (const [i, start] of starts.entries()) {
           stillWanted();
-          status(`Placing cut ${i + 1} of ${starts.length}…`, 0.82 + (i / starts.length) * 0.16);
+          status(fill(w.placing, { i: i + 1, n: starts.length }), 0.82 + (i / starts.length) * 0.16);
           moved.set(start, await refineBoundary(source, start, coarseStep, ANALYSIS_WIDTH, {
             previous: starts[i - 1] ?? 0,
             next: starts[i + 1] ?? source.duration,
@@ -307,7 +348,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
       } catch (error) {
         if (error instanceof Cancelled) return;
         toolFailed('analyse', error, file);
-        status(error instanceof Error ? error.message : 'Could not read that file.', 1, true);
+        status(fill(say.cannotRead, { reason: reasonOf(error) }), 1, true);
       } finally {
         source?.release();
         busy = false;
@@ -333,9 +374,8 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
 
       el('summary').hidden = false;
       el('summary').innerHTML = scenes
-        ? `<b>${clips.length}</b> clips from <b>${shots.length}</b> shots · ` +
-          `${clock(videoDuration)} of video · best clip is #${order[0] + 1}`
-        : sp.summaryParts.replace('{n}', String(clips.length)).replace('{length}', clock(videoDuration));
+        ? fill(w.summary, { n: clips.length, shots: shots.length, length: clock(videoDuration), best: order[0] + 1 })
+        : fill(sp.summaryParts, { n: clips.length, length: clock(videoDuration) });
 
       grid.replaceChildren();
 
@@ -345,13 +385,13 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
         card.className = 'clip on';
         card.innerHTML = `
           <div class="shell">
-            <img alt="Clip ${i + 1}" loading="lazy" />
-            <input class="pick" type="checkbox" checked aria-label="Include clip ${i + 1}" />
-            ${scenes ? `<span class="rank">${'★'.repeat(stars(clip, best))}${rank === 1 ? ' BEST' : ''}</span>` : ''}
+            <img alt="${fill(w.clip, { n: i + 1 })}" loading="lazy" />
+            <input class="pick" type="checkbox" checked aria-label="${fill(w.include, { n: i + 1 })}" />
+            ${scenes ? `<span class="rank">${'★'.repeat(stars(clip, best))}${rank === 1 ? ` ${w.best}` : ''}</span>` : ''}
           </div>
           <div class="info">
             <span class="tc">${clock(clip.start)} – ${clock(clip.end)}</span>
-            <span class="len">#${i + 1} · ${(clip.end - clip.start).toFixed(1)}s${scenes ? ` · ${clip.shots} shot${clip.shots > 1 ? 's' : ''}` : ''}</span>
+            <span class="len">#${i + 1} · ${(clip.end - clip.start).toFixed(1)} ${sp.seconds}${scenes ? ` · ${clip.shots === 1 ? w.oneShot : fill(w.shots, { n: clip.shots })}` : ''}</span>
           </div>
           <div class="act"><button type="button">${sp.download}</button></div>`;
 
@@ -392,8 +432,9 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
       try {
         for (const [n, index] of indices.entries()) {
           const clip = clips[index];
-          const label = `${kind} ${n + 1} of ${indices.length}`;
-          status(`Encoding ${label}…`, n / indices.length);
+          const encoding = (progress: number) =>
+            status(fill(w.encoding, { i: n + 1, n: indices.length, p: Math.round(progress * 100) }), (n + progress) / indices.length);
+          encoding(0);
 
           // Through `encode`, not mediabunny by hand: the H.264-first codec choice, the hardware
           // hint and the readable "cannot encode" reasons all live there.
@@ -401,8 +442,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
             container: 'mp4',
             trim: { start: clip.start, end: clip.end },
             ...(vertical ? { width: 1080, height: 1920, fit: 'cover' as const } : {}),
-            onProgress: (progress) =>
-              status(`Encoding ${label} — ${Math.round(progress * 100)}%`, (n + progress) / indices.length),
+            onProgress: encoding,
           });
 
           saveBlob(blob, `${name}-${kind}-${index + 1}${vertical ? '-9x16' : ''}.mp4`);
@@ -413,17 +453,11 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
           { placement: indices.length === 1 && clips.length > 1 ? 'clip' : 'result', mode: mode(), vertical: String(wantsVertical()) },
           { clips: indices.length },
         );
-        status(`Done — ${indices.length} clip${indices.length > 1 ? 's' : ''} saved.`, 1);
+        status(fill(w.done, { n: indices.length }), 1);
         setTimeout(() => { hideStatus(); }, 4000);
       } catch (error) {
         toolFailed('save', error, sourceFile);
-        status(
-          error instanceof Error
-            ? `Encoding failed — ${error.message}`
-            : 'Encoding failed.',
-          1,
-          true,
-        );
+        status(fill(say.failed, { reason: reasonOf(error) }), 1, true);
       } finally {
         busy = false;
         setButtons(true);
@@ -460,7 +494,7 @@ const fill = (t: string, n: number) => t.replace('{n}', String(n));
         await rebuild(source);
       } catch (error) {
         toolFailed('open', error, sourceFile);
-        status(error instanceof Error ? error.message : 'Could not reopen that file.', 1, true);
+        status(fill(say.cannotRead, { reason: reasonOf(error) }), 1, true);
       } finally {
         source?.release();
         busy = false;

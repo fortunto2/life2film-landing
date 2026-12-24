@@ -8,7 +8,12 @@ import ts from 'typescript';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as strings from '../strings';
 import * as toolDom from '../tool-dom';
+import * as clips from '../clips';
+import * as modeSwitch from '../mode-switch';
+import { SPLITTER } from '../splitter-i18n';
+import * as timeline from '../timeline-export';
 import { STATUS } from '../tools-i18n';
+import type { Lang } from '../../i18n';
 
 const source = (component: string) => readFileSync(`src/components/tools/${component}.astro`, 'utf8');
 
@@ -39,13 +44,20 @@ class FakeElement {
   getAttribute() { return this.src; }
   append(...nodes: FakeElement[]) { this.children.push(...nodes); }
   replaceChildren(...nodes: FakeElement[]) { this.children = nodes; }
-  /** A node inside this one's innerHTML: one per selector, the same one each time. */
-  querySelector(selector: string) { return (this.parts[selector] ??= new FakeElement()); }
+  /** A node inside this one's innerHTML: one per selector, the same one each time; a box is ticked when the markup says so. */
+  querySelector(selector: string) {
+    return (this.parts[selector] ??= Object.assign(new FakeElement(), { checked: / checked\b/.test(this.innerHTML) }));
+  }
   /** The same node inside each child: what a grid of cards answers. */
   querySelectorAll(selector: string) { return this.children.map((child) => child.querySelector(selector)); }
   pause() {}
   load() {}
   play() { return Promise.resolve(); }
+  /** All the text put on the page through this node, tags stripped, labels kept. */
+  text(): string {
+    const labels = [...this.innerHTML.matchAll(/(?:alt|aria-label)="([^"]*)"/g)].map((m) => m[1]);
+    return [this.textContent, this.innerHTML.replace(/<[^>]+>/g, ' '), ...labels, ...this.children.map((c) => c.text())].join('\n');
+  }
   fire(type: string, event: Record<string, unknown> = {}) {
     for (const fn of this.handlers[type] ?? []) fn({ target: this, preventDefault() {}, ...event });
   }
@@ -272,5 +284,67 @@ describe('video to GIF', () => {
     tool.el('len').value = '0.1';
     tool.el('run').fire('click');
     await vi.waitFor(() => expect(tool.saved.map((s) => s.name)).toEqual(['a.gif', 'b.gif']));
+  });
+});
+
+describe('video splitter', () => {
+  const WORDS = table('VideoSplitter', 'WORDS') as Record<Lang, Record<string, string>>;
+  const DEFAULTS = { mode: 'scenes', parts: '2', every: '60', target: '30' };
+  function page({ lang = 'en' as Lang, duration = 60, settings = {} as Partial<typeof DEFAULTS> } = {}) {
+    const openVideo = vi.fn(async (_file: File) => ({
+      duration, release() {}, frameAt: async () => ({ width: 1, height: 1, rgb24: new Uint8Array(3) }), thumbnailAt: vi.fn(async () => 'data:'),
+    }));
+    const encode = vi.fn(async (_file: File, options: { trim: { start: number; end: number }; onProgress: (p: number) => void }) => {
+      options.onProgress(0.5);
+      return new Blob(['part']);
+    });
+    const said: string[] = [];
+    const tool = mount('VideoSplitter', WORDS[lang], {
+      clips, 'mode-switch': modeSwitch, 'timeline-export': timeline, encode: { encode },
+      'tool-dom': { ...toolDom, showStatus: (...args: Parameters<typeof toolDom.showStatus>) => { said.push(args[0]); toolDom.showStatus(...args); } },
+      frames: { openVideo, samplePlan: () => [0, duration / 2], centerPixel: () => ({ r: 0, g: 0, b: 0 }), refineBoundary: async (_: unknown, at: number) => at },
+      engine: { loadEngine: async () => ({ score_frame: () => '{"score":1,"vector":[1]}' }) },
+      shots: { detectShots: () => [[0, 20], [20, 40], [40, duration]] },
+    }, (el) => {
+      for (const [id, value] of Object.entries({ ...DEFAULTS, ...settings })) el(id).value = value;
+      el('controls').hidden = true;
+      el('sp').dataset.strings = JSON.stringify(SPLITTER[lang]);
+      el('i18n').dataset.strings = JSON.stringify(STATUS[lang]);
+    });
+    const change = (id: keyof typeof DEFAULTS, value: string) => { tool.el(id).value = value; tool.el(id).fire('change'); };
+    return { ...tool, openVideo, encode, said, change, cards: () => tool.el('clipGrid').children };
+  }
+
+  it('has the same words, with the same slots, in every language', () => {
+    const slots = (t: string) => (t.match(/\{\w+\}/g) ?? []).sort();
+    expect(Object.keys(WORDS).sort()).toEqual(Object.keys(STATUS).sort());
+    for (const [lang, words] of Object.entries(WORDS)) {
+      expect(Object.keys(words), lang).toEqual(Object.keys(WORDS.en));
+      for (const [key, text] of Object.entries(words)) expect(key === 'oneShot' ? [] : slots(text), `${lang} ${key}`).toEqual(slots(WORDS.en[key]));
+    }
+  });
+
+  it('shows a Russian and an Arabic visitor nothing in English, from the pick to the saved clips', async () => {
+    const latin = (text: string) => text.replace(/\b(?:Stories|Reels|TikTok|Shorts|MP4)\b/g, '').match(/[A-Za-z]{2,}/g) ?? [];
+    for (const lang of ['ru', 'ar'] as const) for (const mode of ['scenes', 'parts']) {
+      const tool = page({ lang, settings: { mode } });
+      tool.drop(video('a.mp4'));
+      await settle();
+      expect(tool.cards().length, lang).toBeGreaterThan(0);
+      tool.el('downloadAll').fire('click');
+      await settle();
+      expect(tool.saved, lang).toHaveLength(tool.cards().length);
+      tool.encode.mockRejectedValueOnce(new Error('99'));
+      tool.el('downloadAll').fire('click');
+      await settle();
+      const shown = [...tool.said, tool.el('summary').text(), tool.el('clipGrid').text()].join('\n');
+      expect(tool.said.at(-1)).toContain('99');
+      expect(latin(shown), lang).toEqual([]);
+      expect(shown).not.toMatch(/[{}]|undefined/);
+    }
+    // The same for the options written into the markup.
+    const markup = source('VideoSplitter').split(/^---$/m)[2].replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/g, '');
+    const text = (markup.match(/>[^<>]+</g) ?? []).map((piece: string) => piece.replace(/\{[^}]*\}/g, ''));
+    expect(text.flatMap(latin)).toEqual([]);
   });
 });
