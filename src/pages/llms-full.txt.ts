@@ -12,7 +12,7 @@ import { SKILL } from '../lib/skill';
 export const GET: APIRoute = () => {
   const body = `# Life2Film — full reference for agents
 
-On-device video montage. Seven browser tools and the analysis engine behind them, all running
+On-device video montage. ${TOOLS.length} browser tools and the analysis engine behind them, all running
 client-side through WebCodecs and WebAssembly: no upload, no account, no size limit imposed by a
 plan, no watermark.
 

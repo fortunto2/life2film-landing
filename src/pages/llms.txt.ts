@@ -106,9 +106,9 @@ Technical write-up from the same work: https://rustman.org/wiki/creative-video-w
 
 const TAIL = `## Install
 
-- iPhone: App Store (submitted, pending review)
+- iPhone: [Life2Film on the App Store](https://apps.apple.com/app/id6761656888?pt=128499174&ct=llms&mt=8)
 - macOS: \`brew install --cask fortunto2/tap/life2film-studio\`, or the DMG from
-  https://github.com/fortunto2/life2film-landing/releases — Apple Silicon, macOS 13+, signed and
+  https://github.com/fortunto2/life2film-landing/releases — Apple Silicon, macOS 15+, signed and
   notarised.
 
 ## Maker

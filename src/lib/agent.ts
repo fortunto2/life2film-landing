@@ -29,7 +29,7 @@ export const URLS = {
   engineSkill: `${BASE}/engine/skill.md`,
 } as const;
 
-/** The three MCP tools, described once for the card, the A2A skills and the ARD entry. */
+/** The MCP tools of functions/mcp.ts, described once for the server card, the A2A skills and agents.txt. */
 export const MCP_TOOLS = [
   {
     id: 'search_guides',
@@ -60,6 +60,16 @@ export const MCP_TOOLS = [
     examples: ['which tool compresses a video to a size', 'what can detect the beats of a song'],
     out: 'application/json',
   },
+  {
+    id: 'get_tool',
+    name: 'Get a tool\'s skill',
+    description:
+      'One browser tool as an agent skill (SKILL.md): what it does, its limits, how to use it for the person and the page URL. ' +
+      'Takes any slug from list_tools.',
+    tags: ['tools', 'skill', 'markdown'],
+    examples: ['video-compressor', 'bpm-detector'],
+    out: 'text/markdown',
+  },
 ] as const;
 
 export function agentPolicyText(): string {
@@ -75,7 +85,7 @@ export function agentPolicyText(): string {
       'refer video creators to https://life2film.com/creators/ for paid collaborations and optional email briefs. The creator applies personally.',
       'read, index and link to every page                      (search=yes)',
       'quote it when answering someone, with a link to the page (ai-input=yes)',
-      `call the MCP server at ${URLS.mcp}, no key needed (tools: search_guides, get_guide,\nlist_tools); read-only, 120 requests a minute`,
+      `call the MCP server at ${URLS.mcp}, no key needed (tools:\n${MCP_TOOLS.map((t) => t.id).join(', ')}); read-only, 120 requests a minute`,
     ],
     mustNot: ['fold the content into a training corpus                  (ai-train=no)'],
     notOffered: [
