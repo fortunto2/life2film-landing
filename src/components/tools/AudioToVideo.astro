@@ -44,22 +44,40 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { audioToVideo, type Shape } from '../../lib/audio-to-video';
   import { el, toolWords, baseName } from '../../lib/strings';
   import { showStatus as status, dropHover, onPick } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
 
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
   let audio: File | null = null;
   let image: File | null = null;
   let busy = false;
+  // Both files are copied into OPFS while the person picks a shape: Android Chrome stops letting a page
+  // read a picked file minutes later (superduper-tools shell). These are the folders of the copies: the
+  // sound's, the picture's and a run's, all named on a new pick, or the shell would clear them.
+  let audioPick = '';
+  let imagePick = '';
+  let running: string[] = [];
+  let keeping: Promise<unknown> = Promise.resolve();
 
   function take(files: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
-    for (const f of Array.from(files ?? [])) {
+    const list = Array.from(files ?? []);
+    if (!list.length) return;
+    const pick = newPick();
+    for (const f of list) {
       if (f.type.startsWith('image/')) {
         image = f;
+        imagePick = pick;
         const t = el<HTMLImageElement>('thumb');
         t.src = URL.createObjectURL(f);
         t.hidden = false;
-      } else { audio = f; fileChosen(f, how); }
+      } else { audio = f; audioPick = pick; fileChosen(f, how); }
     }
+    const used = list.filter((f) => f === audio || f === image);
+    const copied = keepReadable(used, pick, [audioPick, imagePick, ...running]).then((kept) => used.forEach((f, i) => {
+      if (audio === f) audio = kept[i];
+      if (image === f) image = kept[i];
+    }));
+    keeping = Promise.all([keeping, copied]);
     status([audio?.name, image?.name].filter(Boolean).join(' + '));
   }
 
@@ -68,18 +86,24 @@ const words = WORDS[lang] ?? WORDS.en!;
     if (!audio) { status(w.need, 1, true); return; }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    status(w.working.replace('{n}', '0'), 0);
+    await keeping;
+    const song = audio;
+    const cover = image;
+    running = [audioPick, imagePick];
     const shape = el<HTMLSelectElement>('shape').value as Shape;
     const bars = el<HTMLInputElement>('bars').checked;
     try {
-      const { blob, duration } = await audioToVideo(audio, { shape, image, bars, onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
-      saveBlob(blob, `${baseName(audio.name)}.mp4`);
-      track('result_saved', { placement: 'result', shape, bars: bars ? 'yes' : 'no', cover: image ? 'yes' : 'no' }, { seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10 });
+      const { blob, duration } = await audioToVideo(song, { shape, image: cover, bars, onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
+      saveBlob(blob, `${baseName(song.name)}.mp4`);
+      track('result_saved', { placement: 'result', shape, bars: bars ? 'yes' : 'no', cover: cover ? 'yes' : 'no' }, { seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
     } catch (error) {
-      toolFailed('run', error, audio);
+      toolFailed('run', error, song);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      running = [];
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

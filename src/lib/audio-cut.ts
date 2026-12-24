@@ -18,13 +18,21 @@ export interface CutOptions {
   onProgress?: (fraction: number) => void;
 }
 
-export async function cutAudio(file: File, o: CutOptions): Promise<{ blob: Blob; duration: number }> {
+/**
+ * Everything `cutAudio` fetches from the site. The voice recorder calls it before it records: a page
+ * opened before a deploy, or offline, must fail while nothing has been said yet.
+ */
+export async function loadCutter(format: CutOptions['format']) {
   const mb = await loadMediabunny();
-  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp3OutputFormat, WavOutputFormat, AudioBufferSink, AudioBufferSource } = mb;
-  if (o.format === 'mp3') {
+  if (format === 'mp3') {
     const { registerMp3Encoder } = await import('@mediabunny/mp3-encoder');
     registerMp3Encoder();
   }
+  return mb;
+}
+
+export async function cutAudio(file: File, o: CutOptions): Promise<{ blob: Blob; duration: number }> {
+  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp3OutputFormat, WavOutputFormat, AudioBufferSink, AudioBufferSource } = await loadCutter(o.format);
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);

@@ -64,6 +64,7 @@ const res = RESULT[lang];
                 <em>BPM</em>
               </div>
               <div class="meta">
+                <div class="muted" id="song"></div>
                 <div><span id="beatCount">0</span> {res.beats}</div>
                 <div>{res.long} <span id="duration">0:00</span></div>
                 <div class="muted" id="alt"></div>
@@ -122,6 +123,7 @@ const res = RESULT[lang];
     }
     .bpm em { font-style: normal; font-size: var(--text-sm); color: var(--color-fg-muted); letter-spacing: .08em; }
     .meta { font-size: var(--text-sm); color: var(--color-fg-soft); display: grid; gap: 2px; }
+    #song { overflow-wrap: anywhere; }
 
     canvas { width: 100%; height: 120px; display: block; border-radius: var(--radius-xl); background: var(--color-surface-overlay); }
 
@@ -315,6 +317,9 @@ const res = RESULT[lang];
       draw();
     }
 
+    // The latest pick, and whether it is still being read: a track that another pick overtook must not
+    // show its answer.
+    let latest: File | null = null;
     let busy = false;
     if ('modelContext' in document || 'modelContext' in navigator) {
       void import('superduper-site-kit/webmcp').then(({ registerLocalTool, z }) => {
@@ -332,9 +337,8 @@ const res = RESULT[lang];
 
 
     async function analyse(file: File) {
-      if (busy) return;
+      latest = file;
       busy = true;
-      fileName = baseName(file.name, 'track');
       resultEl.hidden = true;
       status(say.reading);
 
@@ -344,16 +348,21 @@ const res = RESULT[lang];
       try {
         status(say.decoding);
 
-        audioBuffer = await decodeAnyAudio(file, ctx);
+        const decoded = await decodeAnyAudio(file, ctx);
+        if (file !== latest) return;
 
         status(say.loadingAnalyser);
         const engine = await loadEngine();
+        if (file !== latest) return;
 
         status(R('finding'));
-        const mono = await toMono(audioBuffer);
+        const mono = await toMono(decoded);
+        if (file !== latest) return;
         const raw = engine.detect_beats(mono, 22050, null);
         const parsed = JSON.parse(raw) as { beats: number[]; bpm: number; pulse_strength?: number };
 
+        audioBuffer = decoded;
+        fileName = baseName(file.name, 'track');
         beats = parsed.beats ?? [];
         bpm = parsed.bpm ?? 0;
 
@@ -366,6 +375,7 @@ const res = RESULT[lang];
           return;
         }
 
+        el('song').textContent = file.name;
         el('bpm').textContent = bpm.toFixed(1);
         el('beatCount').textContent = String(beats.length);
         el('duration').textContent = clock(audioBuffer.duration);
@@ -385,6 +395,7 @@ const res = RESULT[lang];
           duration_s: Math.round(audioBuffer.duration),
         });
       } catch (error) {
+        if (file !== latest) return;
         toolFailed('open', error, file);
         status(
           R('cannot', { reason: error instanceof Error ? error.message : 'unknown error' }),
@@ -392,7 +403,7 @@ const res = RESULT[lang];
         );
       } finally {
         void ctx.close();
-        busy = false;
+        if (file === latest) busy = false;
       }
     }
 

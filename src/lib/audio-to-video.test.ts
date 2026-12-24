@@ -1,5 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { barsAt, peakFrameRms } from './audio-to-video';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { audioToVideo, barsAt, peakFrameRms } from './audio-to-video';
+
+vi.mock('./encode', () => ({
+  loadMediabunny: async () => ({ Mp4OutputFormat: class { getSupportedAudioCodecs() { return ['aac']; } }, getFirstEncodableAudioCodec: async () => 'aac' }),
+  encodableCodec: async () => 'avc',
+}));
+vi.mock('./audio-io', () => ({ decodeAnyAudio: async () => ({ numberOfChannels: 1, sampleRate: 48_000 }) }));
 
 const SR = 48_000;
 /** 1 s of silence, then 1 s of a 0.5-amplitude tone. */
@@ -19,5 +25,16 @@ describe('bars', () => {
   });
   it('reads zeros past the end instead of failing', () => {
     expect(barsAt(x, SR, 5, 8, 0.3).every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe('a cover that cannot be opened', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('names itself to the person, and carries the name apart so that analytics can take it out', async () => {
+    vi.stubGlobal('AudioContext', class { close() {} });
+    vi.stubGlobal('OffscreenCanvas', class { getContext() { return { fillRect() {} }; } });
+    vi.stubGlobal('createImageBitmap', () => Promise.reject(new Error('decode')));
+    const error = await audioToVideo(new File([], 'song.mp3'), { shape: '1:1', image: new File([], 'Anna passport.heic'), bars: false }).catch((e: unknown) => e);
+    expect(error).toMatchObject({ message: expect.stringContaining('Anna passport.heic'), fileNames: ['Anna passport.heic'] });
   });
 });

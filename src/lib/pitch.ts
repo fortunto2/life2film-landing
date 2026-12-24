@@ -11,14 +11,17 @@ import { decodeAnyAudio } from './audio-io';
 export const ratioOf = (semitones: number) => 2 ** (semitones / 12);
 
 /**
- * Time-stretch `x` so the result is `factor` times as long, at the same pitch.
- * `win` is the grain length in samples (~50 ms), `seek` how far a grain may slide to match.
+ * Time-stretch a song's channels (all one length) so the result is `factor` times as long, at the same
+ * pitch. `win` is the grain length in samples (~50 ms), `seek` how far a grain may slide to match.
+ * A grain is taken from the same place in every channel, the best match over all of them together: placed
+ * one channel at a time, left and right drift up to `seek` apart and a voice in the middle smears.
  */
-export function wsola(x: Float32Array, factor: number, win = 2048, seek = 512): Float32Array {
+export function wsola(channels: Float32Array[], factor: number, win = 2048, seek = 512): Float32Array[] {
+  const inLen = channels[0].length;
   const hopOut = win / 2;
   const hopIn = hopOut / factor;
-  const outLen = Math.round(x.length * factor);
-  const y = new Float32Array(outLen + win);
+  const outLen = Math.round(inLen * factor);
+  const ys = channels.map(() => new Float32Array(outLen + win));
   const norm = new Float32Array(outLen + win);
   const w = new Float32Array(win);
   for (let i = 0; i < win; i++) w[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / win);
@@ -33,21 +36,23 @@ export function wsola(x: Float32Array, factor: number, win = 2048, seek = 512): 
       const len = Math.min(win / 2, 512);
       for (let d = -seek; d <= seek; d += 4) {
         const s = nominal + d;
-        if (s < 0 || s + win > x.length || target + len > x.length) continue;
+        if (s < 0 || s + win > inLen || target + len > inLen) continue;
         let score = 0;
-        for (let i = 0; i < len; i += 2) score += x[s + i] * x[target + i];
+        for (const x of channels) for (let i = 0; i < len; i += 2) score += x[s + i] * x[target + i];
         if (score > bestScore) { bestScore = score; best = s; }
       }
     }
-    best = Math.max(0, Math.min(best, x.length - 1));
-    for (let i = 0; i < win && best + i < x.length; i++) {
-      y[out + i] += x[best + i] * w[i];
-      norm[out + i] += w[i];
-    }
+    best = Math.max(0, Math.min(best, inLen - 1));
+    const n = Math.min(win, inLen - best);
+    channels.forEach((x, c) => {
+      const y = ys[c];
+      for (let i = 0; i < n; i++) y[out + i] += x[best + i] * w[i];
+    });
+    for (let i = 0; i < n; i++) norm[out + i] += w[i];
     prev = best;
   }
-  for (let i = 0; i < outLen; i++) if (norm[i] > 1e-3) y[i] /= norm[i];
-  return y.subarray(0, outLen);
+  for (const y of ys) for (let i = 0; i < outLen; i++) if (norm[i] > 1e-3) y[i] /= norm[i];
+  return ys.map((y) => y.subarray(0, outLen));
 }
 
 /** Linear resampling to `length` samples. */
@@ -63,14 +68,14 @@ export function resample(x: Float32Array, length: number): Float32Array {
   return y;
 }
 
-/** Shift pitch by `semitones`, same length. */
-export function shiftPitch(x: Float32Array, semitones: number): Float32Array {
-  if (semitones === 0) return x.slice();
+/** Shift the pitch of a song's channels by `semitones`, same length. */
+export function shiftPitch(channels: Float32Array[], semitones: number): Float32Array[] {
+  if (semitones === 0) return channels.map((x) => x.slice());
   const r = ratioOf(semitones);
-  return resample(wsola(x, r), x.length);
+  return wsola(channels, r).map((y) => resample(y, channels[0].length));
 }
 
-/** Decode a song, shift every channel, encode MP3 or WAV. Browser only. */
+/** Decode a song, shift it, encode MP3 or WAV. Browser only. */
 export async function changeKey(file: File, semitones: number, format: 'mp3' | 'wav', onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
   const { PieceSink } = await import('./sink');
   const { loadMediabunny } = await import('./encode');
@@ -86,12 +91,10 @@ export async function changeKey(file: File, semitones: number, format: 'mp3' | '
     void ctx.close();
   }
   const channels = Math.min(2, raw.numberOfChannels);
-  const out: Float32Array[] = [];
-  for (let c = 0; c < channels; c++) {
-    await new Promise((r) => setTimeout(r, 0)); // let the progress bar paint between channels
-    out.push(shiftPitch(raw.getChannelData(c), semitones));
-    onProgress?.(((c + 1) / channels) * 0.8);
-  }
+  onProgress?.(0.1);
+  await new Promise((r) => setTimeout(r, 0)); // let the progress bar paint: the shift holds the page
+  const out = shiftPitch(Array.from({ length: channels }, (_, c) => raw.getChannelData(c)), semitones);
+  onProgress?.(0.8);
   const sink = new PieceSink();
   const output = new Output({ format: format === 'mp3' ? new Mp3OutputFormat() : new WavOutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
   const source = new AudioBufferSource(format === 'mp3' ? { codec: 'mp3', bitrate: 192_000 } : { codec: 'pcm-s16' });
