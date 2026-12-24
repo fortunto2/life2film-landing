@@ -7,10 +7,16 @@
  * token is `r-<CODE>`, so App Analytics counts installs and proceeds per code;
  * and it counts the visit itself in KV, per code, so «how many came through
  * ANNA's link» is one request (GET /api/r/ANNA) rather than a dashboard.
+ * A computer also gets the same store link as a QR code, and Android a link to
+ * the waitlist; both keep the code. A code is upper-case, as the app writes it:
+ * /r/anna is ANNA's link.
  *
  * Nothing about the visitor is kept: no IP, no cookie, no user agent — a
  * counter and the day it started.
  */
+import QRCode from 'qrcode';
+import { CHROME, PHONE_LINK } from '../../src/lib/tools-i18n';
+
 const CODE = /^[A-Za-z0-9_-]{3,24}$/;
 const APP_ID = '6761656888';
 const PROVIDER_TOKEN = '128499174';
@@ -18,6 +24,9 @@ const PROVIDER_TOKEN = '128499174';
 export function appStoreURL(code) {
   return `https://apps.apple.com/app/id${APP_ID}?pt=${PROVIDER_TOKEN}&ct=r-${encodeURIComponent(code)}&mt=8`;
 }
+
+/** The home page with the code as the campaign, so a waitlist sign-up still names who sent it. */
+const siteURL = (code) => `/?utm_source=invite&amp;utm_campaign=r-${code}`;
 
 async function count(env, code) {
   if (!env.REFERRALS) return;
@@ -30,8 +39,9 @@ async function count(env, code) {
   }
 }
 
-function page(code) {
+async function page(code) {
   const store = appStoreURL(code);
+  const qr = await QRCode.toString(store, { type: 'svg', margin: 1, width: 112, color: { dark: '#000000', light: '#ffffff' } });
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -51,6 +61,9 @@ function page(code) {
   .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.12em;color:#A1A1AA;border:1px solid #27272A;border-radius:999px;padding:6px 14px}
   .get{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:16px 26px;border-radius:22px;background:linear-gradient(90deg,#22D3EE,#7C5CDC 40%,#EC4899 72%,#F59E0B);color:#fff;font-size:17px;font-weight:700;text-decoration:none}
   .more{font-size:14px;color:#A78BFA;text-decoration:none}
+  .desk{display:none}
+  .desk svg{display:block;width:112px;height:112px;border-radius:14px}
+  @media (hover:hover) and (pointer:fine){.desk{display:flex;flex-direction:column;align-items:center;gap:10px}}
 </style>
 </head>
 <body>
@@ -60,8 +73,10 @@ function page(code) {
   <div class="tag">A personal video director for your memories</div>
   <p>Pick a day you filmed. The phone watches every second, keeps the best moments and cuts a short film to music in about a minute. Nothing leaves the phone.</p>
   <div class="code" aria-label="Invite code">${code}</div>
-  <a class="get" href="${store}">Get Life2Film on the App Store</a>
-  <a class="more" href="/">life2film.com</a>
+  <a class="get" href="${store}" data-sda-event="app_store_opened" data-sda-placement="r-${code}">Get Life2Film on the App Store</a>
+  <div class="desk"><span aria-hidden="true">${qr}</span><p>${CHROME.en.qrNote}</p></div>
+  <a class="more" href="${siteURL(code)}#waitlist">${PHONE_LINK.en.android}</a>
+  <a class="more" href="${siteURL(code)}">life2film.com</a>
 </main>
 <script defer src="https://analytics.superduperai.co/sda.js" data-source="life2film"></script>
 </body>
@@ -69,12 +84,12 @@ function page(code) {
 }
 
 export async function onRequestGet(context) {
-  const code = String(context.params.code ?? '');
+  const code = String(context.params.code ?? '').toUpperCase();
   if (!CODE.test(code)) {
     return Response.redirect(new URL('/', context.request.url).toString(), 302);
   }
   context.waitUntil(count(context.env, code));
-  return new Response(page(code), {
+  return new Response(await page(code), {
     status: 200,
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
   });

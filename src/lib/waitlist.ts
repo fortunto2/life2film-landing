@@ -67,20 +67,40 @@ export function confirmationHourKey(now: Date): string {
   return `confirm:${now.toISOString().slice(0, 13)}`;
 }
 
+/** A confirmation link in Mailroom's letter lives seven days; after that the address may ask again. */
+export const CONFIRMATION_TTL_S = 7 * 86_400;
+
 /**
- * Whether this sign-up may make Mailroom email the address: once per address and list (a repeat
- * sign-up sends nothing), only to a deliverable address, and only while the hour's cap has room.
+ * The KV record that Mailroom accepted a confirmation email for this address and list: `{reason}`,
+ * kept CONFIRMATION_TTL_S. It is written only after Mailroom answers ok, so a sign-up that met the
+ * hourly cap or a Mailroom error gets its email on the next try.
+ */
+export function confirmedKey(reason: Reason, emailHash: string): string {
+  return `confirmed:${reason}:${emailHash}`;
+}
+
+/**
+ * Whether this sign-up may make Mailroom email the address: only while no confirmation is on record
+ * for it and the list (`sent`, read from confirmedKey), only to a deliverable address, and only while
+ * the hour's cap has room.
  */
 export function mayConfirm(
   email: string,
   reason: Reason,
-  prior: { reason?: string } | null,
+  sent: { reason?: string } | null,
   sentThisHour: number,
   cap = CONFIRMATIONS_PER_HOUR,
 ): boolean {
-  if (prior && prior.reason === reason) return false;
+  if (sent && sent.reason === reason) return false;
   if (!deliverable(email)) return false;
   return sentThisHour < cap;
+}
+
+/** The lists a stored row is on, each with the time it joined. A row written before `reasons` names one. */
+export function listsOf(
+  row: { reason?: string; since?: string; reasons?: Record<string, string> } | null,
+): Record<string, string> {
+  return row?.reasons ?? (row?.reason ? { [row.reason]: row.since ?? '' } : {});
 }
 
 /** Which device a user agent is, for the after-save card. Mirrors the inline script in ToolPage.astro. */
