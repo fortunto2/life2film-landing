@@ -139,7 +139,8 @@ const { lang = 'en' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track as report } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
     probe, encodeDetailed, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -163,6 +164,7 @@ const { lang = 'en' } = Astro.props;
   let inPoint = 0;
   let outPoint = 0;
   let busy = false;
+  const picks = onePick({ newPick, keepReadable });
 
   el('preset').innerHTML = presetOptions();
 
@@ -281,10 +283,12 @@ const { lang = 'en' } = Astro.props;
     file = null;
     info = null;
     el('editor').hidden = true;
+    const pick = picks.begin();
     try {
       status(say.reading);
-      const probed = await probe(chosen);
-      file = chosen;
+      const kept = await picks.keep(chosen, pick);
+      const probed = await probe(kept);
+      file = kept;
       info = probed;
 
       duration = info.duration;
@@ -292,7 +296,7 @@ const { lang = 'en' } = Astro.props;
       outPoint = duration;
 
       if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = URL.createObjectURL(chosen);
+      objectUrl = URL.createObjectURL(kept);
       video.src = objectUrl;
 
       el('editor').hidden = false;
@@ -412,6 +416,7 @@ const { lang = 'en' } = Astro.props;
   el<HTMLButtonElement>('save').addEventListener('click', async () => {
     if (!file || !info || busy) return;
     busy = true;
+    const release = picks.hold();
     el<HTMLButtonElement>('save').disabled = true;
 
     const current = mode();
@@ -472,6 +477,7 @@ const { lang = 'en' } = Astro.props;
       );
     } finally {
       busy = false;
+      release();
       el<HTMLButtonElement>('save').disabled = false;
     }
   });

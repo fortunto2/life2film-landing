@@ -67,7 +67,8 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
@@ -81,6 +82,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
   let file: File | null = null;
   let info: Probe | null = null;
   let busy = false;
+  const picks = onePick({ newPick, keepReadable });
 
   const container = () => el<HTMLSelectElement>('container').value as Container;
   const bitrate = () => Number(el<HTMLSelectElement>('bitrate').value) || 192_000;
@@ -127,14 +129,21 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
   }
 
   async function open(chosen: File) {
-    file = chosen;
+    // The previous file's copy goes with this pick, so nothing of it stays runnable.
+    file = null;
+    info = null;
+    el('editor').hidden = true;
+    const pick = picks.begin();
     try {
       status(say.reading);
-      info = await probe(chosen);
+      const kept = await picks.keep(chosen, pick);
+      const probed = await probe(kept);
 
-      if (!info.hasAudio) {
+      if (!probed.hasAudio) {
         throw new Error(say.noAudio);
       }
+      file = kept;
+      info = probed;
 
       el('editor').hidden = false;
       hideStatus();
@@ -164,6 +173,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (!file || !info || busy) return;
     busy = true;
+    const release = picks.hold();
     el<HTMLButtonElement>('run').disabled = true;
 
     const format = container();
@@ -193,6 +203,7 @@ const { lang = 'en', runLabel = 'Extract audio' } = Astro.props;
       );
     } finally {
       busy = false;
+      release();
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

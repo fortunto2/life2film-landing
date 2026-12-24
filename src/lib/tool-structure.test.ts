@@ -22,6 +22,18 @@ describe('tool structure', () => {
     const unmarked = readdirSync('src/components/tools').filter((f) => !/<div class="tool" slot="tool" data-film="subject">/.test(readFileSync(`src/components/tools/${f}`, 'utf8')));
     expect(unmarked).toEqual([]);
   });
+  it('a tool that takes a file works on a copy of it (Android Chrome withdraws the picked file before the save)', () => {
+    // A ratchet: a tool that gains `mountTool` or `keepReadable` leaves this list in the same change, none joins it.
+    const NOT_YET = [
+      'AddLogo', 'AddTextToVideo', 'AudioJoiner', 'AudioToVideo', 'AutoSubtitles', 'BpmDetector', 'BurnSubtitles', 'HolidayVideoMaker',
+      'KeyFinder', 'MergeVideos', 'PhotosToVideo', 'SceneDetector', 'SplitScreen', 'VideoCollage', 'VideoInfo',
+    ];
+    const original = readdirSync('src/components/tools').filter((f) => {
+      const src = readFileSync(`src/components/tools/${f}`, 'utf8');
+      return /<ToolDrop\b|<Dropzone\b/.test(src) && !/\bmountTool\s*\(|\bkeepReadable\b/.test(src);
+    }).map((f) => f.slice(0, -6));
+    expect(original).toEqual(NOT_YET);
+  });
   it('the component each page names exists', () => {
     const broken = [...en].filter((s) => {
       const m = readFileSync(`src/pages/tools/${s}.astro`, 'utf8').match(/components\/tools\/(\w+)\.astro/);

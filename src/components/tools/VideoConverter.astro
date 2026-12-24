@@ -64,7 +64,8 @@ const { lang = 'en' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, encodableCodec, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container,
@@ -78,6 +79,7 @@ const { lang = 'en' } = Astro.props;
 
   let file: File | null = null;
   let busy = false;
+  const picks = onePick({ newPick, keepReadable });
 
   /**
    * Ask the browser whether it can encode into the chosen container before starting.
@@ -116,10 +118,12 @@ const { lang = 'en' } = Astro.props;
     // pick after a good one used to leave Convert armed with the old file (tester, 7 Dec 2026).
     file = null;
     el('editor').hidden = true;
+    const pick = picks.begin();
     try {
       status(say.reading);
-      const info = await probe(chosen);
-      file = chosen;
+      const kept = await picks.keep(chosen, pick);
+      const info = await probe(kept);
+      file = kept;
 
       el('editor').hidden = false;
       hideStatus();
@@ -146,6 +150,7 @@ const { lang = 'en' } = Astro.props;
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (!file || busy) return;
     busy = true;
+    const release = picks.hold();
     el<HTMLButtonElement>('run').disabled = true;
 
     const container = el<HTMLSelectElement>('container').value as Container;
@@ -173,6 +178,7 @@ const { lang = 'en' } = Astro.props;
       );
     } finally {
       busy = false;
+      release();
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

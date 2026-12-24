@@ -52,6 +52,29 @@ export function onPick(input: HTMLInputElement, take: (files: File[]) => void): 
   if (input.files?.length) queueMicrotask(fire);
 }
 
+/**
+ * The picks of a tool that opens one file at a time. `keep` hands back a copy in OPFS to use instead of
+ * the picked File: Android Chrome may withdraw that one while the person sets handles and sizes, and the
+ * save then failed with NotReadableError (the splitter, one week: 43 saves, 7 people). `keepReadable`
+ * removes this page's earlier copies, so a run calls `hold` first: a file picked while it encodes must
+ * not delete the copy it reads. The shell's two functions come from the caller: vitest cannot load them.
+ */
+export function onePick({ newPick, keepReadable }: Pick<typeof import('superduper-tools/shell'), 'newPick' | 'keepReadable'>) {
+  let latest = '';
+  let held = '';
+  return {
+    begin: (): string => (latest = newPick()),
+    /** False once a newer file was picked: whatever was read from this one is dropped. */
+    isLatest: (pick: string): boolean => pick === latest,
+    keep: async (file: File, pick: string): Promise<File> => (await keepReadable([file], pick, held ? [held] : []))[0],
+    /** Keep the open file's copy until the returned function is called. */
+    hold: (): (() => void) => {
+      held = latest;
+      return () => { held = ''; };
+    },
+  };
+}
+
 /** Whether an open failed because the browser could not read the file's bytes at all (`openVideo` puts `head=unreadable:…` in the context). */
 export const unreadable = (error: unknown): boolean =>
   /head=unreadable/.test(String((error as { context?: unknown } | null)?.context ?? ''));

@@ -132,8 +132,9 @@ const { lang = 'en' } = Astro.props;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { toolStrings, fill, el, baseName } from '../../lib/strings';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
   import { probe, encode, saveBlob, formatBytes, preciseClock, type QualityName, type Probe } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
     budgetFor, bytesFor, sourceBitrate, reasonableBitrate, aimFor, autoLongEdge,
     encodeToTargetSize, presetOptions, parseTarget, AUDIO_BITRATE,
@@ -149,6 +150,7 @@ const { lang = 'en' } = Astro.props;
   let result: Blob | null = null;
   let busy = false;
   let mode: 'size' | 'quality' = 'size';
+  const picks = onePick({ newPick, keepReadable });
 
   el('preset').innerHTML = presetOptions();
 
@@ -249,13 +251,19 @@ const { lang = 'en' } = Astro.props;
     // A file dropped mid-encode used to replace `file` while `result` was still the old file's,
     // so the outcome ratio and the download name belonged to the new one.
     if (busy) return;
-    file = chosen;
+    // The previous file's copy goes with this pick, so nothing of it stays runnable.
+    file = null;
+    info = null;
     result = null;
+    el('editor').hidden = true;
     el('outcome').hidden = true;
+    const pick = picks.begin();
 
     try {
       status(say.reading);
-      info = await probe(chosen);
+      const kept = await picks.keep(chosen, pick);
+      info = await probe(kept);
+      file = kept;
 
       el('editor').hidden = false;
       hideStatus();
