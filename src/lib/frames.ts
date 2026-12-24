@@ -70,17 +70,21 @@ export function seek(video: HTMLVideoElement, seconds: number): Promise<void> {
 
 /**
  * `<video>` first: it is everywhere and fast to seek. When it refuses the file, WebCodecs
- * (`frames-webcodecs.ts`), which reaches decoders and containers `<video>` does not.
+ * (`frames-webcodecs.ts`), which reaches decoders and containers `<video>` does not. That includes a
+ * file `<video>` opens without a length (a WebM a browser recorded says Infinity) or without a picture
+ * (HEVC whose sound it plays). Only a browser with no canvas is final: the second way needs one too.
  */
 export async function openVideo(file: File): Promise<VideoSource> {
   try {
     return await openVideoElement(file);
   } catch (error) {
-    if (!(error instanceof Error) || !error.message.startsWith('The browser could not decode')) throw error;
+    if (error instanceof NoCanvasError) throw error;
     const { openVideoWebCodecs } = await import('./frames-webcodecs');
     return openVideoWebCodecs(file);
   }
 }
+
+class NoCanvasError extends Error {}
 
 function openVideoElement(file: File): Promise<VideoSource> {
   return new Promise((resolve, reject) => {
@@ -95,9 +99,9 @@ function openVideoElement(file: File): Promise<VideoSource> {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d', { willReadFrequently: true });
 
-    const fail = (message: string) => {
+    const fail = (message: string, Refusal: new (message: string) => Error = Error) => {
       URL.revokeObjectURL(url);
-      reject(new Error(message));
+      reject(new Refusal(message));
     };
 
     video.addEventListener('error', () =>
@@ -107,7 +111,7 @@ function openVideoElement(file: File): Promise<VideoSource> {
     video.addEventListener('loadedmetadata', () => {
       const { videoWidth: width, videoHeight: height, duration } = video;
 
-      if (!context) return fail('Canvas is unavailable in this browser.');
+      if (!context) return fail('Canvas is unavailable in this browser.', NoCanvasError);
       if (!width || !height) return fail('That file has no video track.');
       if (!Number.isFinite(duration) || duration <= 0) {
         return fail('That video has no duration the browser can read.');

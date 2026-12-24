@@ -1,5 +1,8 @@
-import { describe, expect, test } from 'vitest';
-import { locateCut } from './frames';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { locateCut, openVideo } from './frames';
+
+const second = { duration: 7 };
+vi.mock('./frames-webcodecs', () => ({ openVideoWebCodecs: async () => second }));
 
 /** A video as a function: flat colour per shot, cuts at the given instants. */
 function shots(cuts: number[], colours: number[]) {
@@ -34,5 +37,37 @@ describe('locateCut', () => {
     const at = await locateCut(video, 0.3, 0.1, { lo: 0, hi: 3 });
     expect(at).toBeGreaterThanOrEqual(0);
     expect(Math.abs(at - 0.05)).toBeLessThanOrEqual(0.011);
+  });
+});
+
+describe('openVideo', () => {
+  /** A page whose `<video>` reads these facts from any file. */
+  const page = (facts: { videoWidth: number; videoHeight: number; duration: number }, canvas = true) => {
+    vi.stubGlobal('URL', { createObjectURL: () => 'blob:x', revokeObjectURL() {} });
+    vi.stubGlobal('document', {
+      createElement: (tag: string) => tag === 'canvas'
+        ? { getContext: () => (canvas ? {} : null) }
+        : {
+            ...facts,
+            addEventListener(name: string, heard: () => void) { if (name === 'loadedmetadata') queueMicrotask(heard); },
+          },
+    });
+  };
+  afterEach(() => vi.unstubAllGlobals());
+  const file = new File(['x'], 'clip.webm');
+  const whole = { videoWidth: 640, videoHeight: 360, duration: 3 };
+
+  test('a recording with no length and a picture `<video>` cannot see go to WebCodecs', async () => {
+    page({ ...whole, duration: Infinity });
+    expect(await openVideo(file)).toBe(second);
+    page({ ...whole, videoWidth: 0, videoHeight: 0 });
+    expect(await openVideo(file)).toBe(second);
+  });
+
+  test('a file `<video>` reads stays with it, and a missing canvas is final', async () => {
+    page(whole);
+    expect((await openVideo(file)).duration).toBe(3);
+    page(whole, false);
+    await expect(openVideo(file)).rejects.toThrow('Canvas is unavailable');
   });
 });

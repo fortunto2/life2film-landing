@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bigMp4Message, fileShape, headSignature, refusalMessage, undecodableMessage, FILE_UNREADABLE_MESSAGE } from './frames-webcodecs';
+import { bigMp4Message, fileShape, headSignature, refusalMessage, openVideoWebCodecs, undecodableMessage, FILE_UNREADABLE_MESSAGE } from './frames-webcodecs';
 
 describe('fileShape', () => {
   it('names the kind of file, never the file', () => {
@@ -60,5 +60,17 @@ describe('refusalMessage', () => {
     expect(refusalMessage('unreadable:NotReadableError', true, 9e6)).toBe(FILE_UNREADABLE_MESSAGE);
     expect(refusalMessage('empty', false, 0)).toMatch(/empty/);
     expect(refusalMessage('html', false, 9e4)).toMatch(/web page/);
+  });
+});
+
+describe('openVideoWebCodecs', () => {
+  it('a file with sound and no picture is called that, not an unknown video', async () => {
+    // A tenth of a second of 8 kHz mono 16-bit silence as a WAV, named as a video.
+    const bytes = new Uint8Array(44 + 1600), v = new DataView(bytes.buffer);
+    const ascii = (at: number, s: string) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+    ascii(0, 'RIFF'); v.setUint32(4, 36 + 1600, true); ascii(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16_000, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); ascii(36, 'data'); v.setUint32(40, 1600, true);
+    await expect(openVideoWebCodecs(new File([bytes], 'memo.mp4'))).rejects.toThrow('That file has no video track.');
   });
 });

@@ -129,7 +129,9 @@ export async function openVideoWebCodecs(file: File): Promise<VideoSource> {
     const { head, lost } = await readHead(file);
     // `context` is what `toolFailed` sends as `cfg`.
     const context = `${fileShape(file)} format=${format} head=${head} track=${trackError}`;
-    const message = refusalMessage(head, lost, file.size);
+    // A song or a voice memo in an .mp4 opened fine: it has sound and nothing to look at.
+    const sound = lost ? null : await input.getPrimaryAudioTrack().catch(() => null);
+    const message = sound ? 'That file has no video track.' : refusalMessage(head, lost, file.size);
     throw Object.assign(new Error(message), { context });
   }
   if (!(await track.canDecode().catch(() => false))) throw new Error(undecodableMessage(track.codec));
