@@ -1,11 +1,11 @@
 /**
  * Burn subtitles (SRT or WebVTT) into a video: every frame is drawn to a canvas, the cue showing at
  * that moment is drawn on top (white, black outline, wrapped to 90% of the width), and the result
- * is encoded once. The sound is copied as it is.
+ * is encoded once. Sound every player takes in an MP4 is copied as it is; Opus and Vorbis become AAC.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
-import { loadMediabunny, encodableCodec } from './encode';
+import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { noteInput } from './source-facts';
 
 export interface Cue {
@@ -102,6 +102,10 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   const codec = await encodableCodec('mp4', { width, height });
   if (!codec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
 
+  // Sound this browser cannot decode (AC-3) is still copied: asked for AAC, it would be dropped.
+  const sound = await input.getPrimaryAudioTrack();
+  const soundToAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (await sound.canDecode());
+
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
@@ -143,8 +147,12 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
         return canvas;
       },
     },
+    ...(soundToAac && { audio: { codec: 'aac' as const } }),
   });
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
+    throw new Error('This browser cannot put the sound of that file into an MP4, so the result would be silent.');
+  }
   conversion.onProgress = (p) => o.onProgress?.(p);
   await conversion.execute();
   if (!sink.size) throw new Error('Nothing was written.');

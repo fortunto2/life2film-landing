@@ -5,6 +5,7 @@ import * as subtitlesLib from './subtitles';
 import { captionPx, cueAt, parseCues, wrap } from './subtitles';
 import { TOOLS } from './tools';
 import { TRANSLATIONS } from './tools/index';
+import * as encode from './encode';
 import * as strings from './strings';
 import * as toolDom from './tool-dom';
 import * as transcribeLib from './transcribe';
@@ -108,6 +109,7 @@ describe('one speech model per size for the whole site', () => {
 /** Calls the stubbed speech model got: the options of each transcription. */
 const asr = vi.hoisted(() => ({ calls: [] as Record<string, unknown>[] }));
 vi.mock('./audio-io', () => ({ decodeAnyAudio: async () => ({ duration: 1 }) }));
+vi.mock('./encode', async (actual) => ({ ...(await actual<typeof encode>()), loadMediabunny: vi.fn(), encodableCodec: vi.fn() }));
 vi.mock('./cdn-pins', () => ({
   TRANSFORMERS_URL: `data:text/javascript,${encodeURIComponent('export const pipeline = (...a) => globalThis.fakePipeline(...a);')}`,
 }));
@@ -282,5 +284,37 @@ describe('a file the phone withdraws after the pick', () => {
     // …and the saved file is named after the video that was burned, not after the one picked meanwhile.
     await vi.waitFor(() => expect(saveBlob).toHaveBeenCalledOnce());
     expect(saveBlob.mock.calls[0][1]).toBe('copy of a-subtitled.mp4');
+  });
+});
+
+describe('the sound of a burned video', () => {
+  // A WebM kept its Opus inside the MP4: silent on iPhone and in QuickTime.
+  const burnWith = async (codec: string | null, { canDecode = true, discarded = [] as number[] } = {}) => {
+    const init = vi.fn(async (_options: { audio?: object }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
+    vi.mocked(encode.encodableCodec).mockResolvedValue('avc');
+    vi.mocked(encode.loadMediabunny).mockResolvedValue({
+      Input: class {
+        async getPrimaryVideoTrack() { return { id: 1, displayWidth: 640, displayHeight: 360, canDecode: async () => true }; }
+        async getPrimaryAudioTrack() { return { id: 2, codec, canDecode: async () => canDecode }; }
+      },
+      BlobSource: class {}, Output: class {}, StreamTarget: class {}, Mp4OutputFormat: class {},
+      Conversion: { init },
+    } as never);
+    vi.stubGlobal('OffscreenCanvas', class { getContext() { return {}; } });
+    const failure = await subtitlesLib.burnSubtitles(clip('a.webm'), parseCues(SRT), { size: 'm', position: 'bottom' }).then(() => '', (e: Error) => e.message);
+    return { audio: init.mock.calls[0][0].audio, failure };
+  };
+  it('turns Opus and Vorbis into AAC and copies what every player takes', async () => {
+    expect((await burnWith('opus')).audio).toEqual({ codec: 'aac' });
+    expect((await burnWith('vorbis')).audio).toEqual({ codec: 'aac' });
+    expect((await burnWith('aac')).audio).toBeUndefined();
+    expect((await burnWith('mp3')).audio).toBeUndefined();
+  });
+  it('copies sound this browser cannot decode instead of dropping it', async () => {
+    expect((await burnWith('ac3', { canDecode: false })).audio).toBeUndefined();
+  });
+  it('refuses to save a silent film when the sound was discarded, not when a second track was', async () => {
+    expect((await burnWith(null, { canDecode: false, discarded: [2] })).failure).toMatch(/silent/);
+    expect((await burnWith('aac', { discarded: [3] })).failure).not.toMatch(/silent/);
   });
 });
