@@ -2,7 +2,7 @@
  * The client scripts of the audio tools, run as they are written in the `.astro` files against a small
  * fake page: which file is read, saved or shown when a pick, a click or a conversion goes wrong.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as strings from '../strings';
@@ -236,5 +236,32 @@ describe('tools that hold picked files until Run read copies the phone cannot wi
     expect(names([sound, image])).toEqual(['demo.mp3', 'cover.png']);
     expect([sound, image].map(opfs.readable)).toEqual([true, true]);
     expect(page.saved.map((s) => s.name)).toEqual(['demo.mp4']);
+  });
+});
+
+/** What BPM Detector and Key Finder use of the browser: contexts that count, and an instant render. */
+function listening() {
+  const contexts: Array<{ close: ReturnType<typeof vi.fn> }> = [];
+  vi.stubGlobal('AudioContext', class { close = vi.fn(); constructor() { contexts.push(this); } });
+  vi.stubGlobal('OfflineAudioContext', class {
+    createBufferSource() { return { connect() {}, start() {} }; }
+    startRendering() { return Promise.resolve({ getChannelData: () => new Float32Array(8) }); }
+  });
+  return contexts;
+}
+
+describe('sound is read through decodeAnyAudio', () => {
+  it('no tool component calls decodeAudioData itself: Safari refuses .mov and some .mp4 there', () => {
+    const offenders = readdirSync('src/components/tools').filter((f) => /\.decodeAudioData\(/.test(readFileSync(`src/components/tools/${f}`, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+
+  it('key finder: a file that cannot be decoded leaves no context open (Safari allows about four)', async () => {
+    const contexts = listening();
+    const page = mount('KeyFinder', { 'audio-io': { decodeAnyAudio: async () => { throw new Error('This browser cannot decode the sound of that file.'); } } });
+    pick(page, 'file', new File(['m'], 'IMG_0001.mov', { type: 'video/quicktime' }));
+    await settle();
+    expect(page.status()).toContain('cannot decode the sound');
+    expect(contexts.map((c) => c.close.mock.calls.length)).toEqual([1]);
   });
 });

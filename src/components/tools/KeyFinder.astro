@@ -43,6 +43,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { chromagram, detectKey, camelot, NOTE_NAMES, type KeyGuess } from '../../lib/key';
+  import { decodeAnyAudio } from '../../lib/audio-io';
   import { el, toolWords } from '../../lib/strings';
   import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
 
@@ -64,8 +65,7 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
     try {
       status(w.listening, 0.1);
       const ctx = new AudioContext();
-      const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
-      void ctx.close();
+      const decoded = await decodeAnyAudio(file, ctx).finally(() => void ctx.close());
       // Mono at 22 050 Hz: enough for pitch classes up to 2 kHz, a quarter of the work.
       const seconds = Math.min(decoded.duration, 15 * 60);
       const off = new OfflineAudioContext(1, Math.max(1, Math.round(seconds * RATE)), RATE);
