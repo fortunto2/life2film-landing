@@ -318,3 +318,20 @@ describe('the sound of a burned video', () => {
     expect((await burnWith('aac', { discarded: [3] })).failure).not.toMatch(/silent/);
   });
 });
+
+describe('Auto Subtitles before a file and before its script', () => {
+  it('takes a file picked before the script loaded', async () => {
+    const page = openPage('AutoSubtitles', { before: (el) => { el('file').files = [clip('early.mp4')]; } });
+    await vi.waitFor(() => expect(page.track.fileChosen).toHaveBeenCalledOnce());
+    expect(page.status()).toBe('early.mp4');
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(asr.calls).toHaveLength(1));
+  });
+  it.each(PAGE_LANGS)('says to choose a file on a %s page and reports the refusal', (lang) => {
+    const page = openPage('AutoSubtitles', { lang });
+    page.el('run').fire('click');
+    expect(page.words.need).toBeTruthy();
+    expect(page.status()).toBe(page.words.need);
+    expect(page.track.toolFailed).toHaveBeenCalledOnce();
+  });
+});
