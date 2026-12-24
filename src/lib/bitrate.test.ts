@@ -9,6 +9,7 @@ import {
   reasonableBitrate,
   MIN_VIDEO_BITRATE,
 } from './bitrate';
+import { PieceSink } from './sink';
 
 const MB = 1024 * 1024;
 
@@ -256,5 +257,37 @@ describe('choosing between two passes', () => {
       run: async () => new Blob([new Uint8Array((++n === 1 ? 30 : 15) * MB)]),
     });
     expect(blob.size).toBe(15 * MB);
+  });
+
+  /** A pass whose result went to disk: `weight` megabytes, recorded in `removed` when its file goes. */
+  const onDisk = async (weight: number, removed: number[]) => {
+    const sink = new PieceSink({
+      spillAt: 1,
+      openDisk: async () => ({ write: async () => {}, close: async () => new Blob([new Uint8Array(weight * MB)]), remove: async () => { removed.push(weight); } }),
+    });
+    const w = sink.stream().getWriter();
+    await w.write({ data: new Uint8Array(weight * MB), position: 0 });
+    await w.close();
+    return sink.blob('video/mp4');
+  };
+
+  test('the losing pass is deleted from the disk, whichever it is', async () => {
+    for (const [first, second, loser] of [[8, 9, 8], [12, 9, 12], [9, 12, 12]]) {
+      const removed: number[] = [];
+      let n = 0;
+      const blob = await encodeToTargetSize({ targetBytes: 10 * MB, duration: 60, audioBitrate: 0, run: () => onDisk(++n === 1 ? first : second, removed) });
+      expect(removed).toEqual([loser]);
+      expect(blob.size).toBe((first + second - loser) * MB);
+    }
+  });
+
+  test('a second pass that fails takes the first one’s file with it', async () => {
+    const removed: number[] = [];
+    let n = 0;
+    await expect(encodeToTargetSize({
+      targetBytes: 10 * MB, duration: 60, audioBitrate: 0,
+      run: () => (++n === 1 ? onDisk(12, removed) : Promise.reject(new Error('encoder'))),
+    })).rejects.toThrow('encoder');
+    expect(removed).toEqual([12]);
   });
 });
