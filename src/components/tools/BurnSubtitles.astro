@@ -42,6 +42,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { burnSubtitles, parseCues, type Cue } from '../../lib/subtitles';
@@ -54,6 +55,11 @@ const words = WORDS[lang] ?? WORDS.en!;
   let cues: Cue[] = [];
   let subsName = '';
   let busy = false;
+  // Android Chrome stops letting the page read the picked file minutes later, so the run reads a copy
+  // in OPFS. A pick made during a run must not delete the copy that run reads.
+  let lastPick = '';
+  let runningPick = '';
+  let ready: Promise<void> = Promise.resolve();
 
   function facts() {
     const parts: string[] = [];
@@ -70,6 +76,8 @@ const words = WORDS[lang] ?? WORDS.en!;
       } else if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
         video = f;
         fileChosen(f, how);
+        const pick = (lastPick = newPick());
+        ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) video = kept; });
       }
     }
     hideStatus();
@@ -81,21 +89,26 @@ const words = WORDS[lang] ?? WORDS.en!;
     if (!video || !cues.length) { status(w.need, 1, true); return; }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    status(fill(say.working, { n: 0 }), 0);
+    let copying: Promise<void> | undefined;
+    while (copying !== ready) { copying = ready; await copying; }
+    runningPick = lastPick;
+    const source = video; // `video` may change while this run is in flight
     try {
-      status(fill(say.working, { n: 0 }), 0);
-      const result = await burnSubtitles(video, cues, {
+      const result = await burnSubtitles(source, cues, {
         size: el<HTMLSelectElement>('size').value as 's' | 'm' | 'l',
         position: el<HTMLSelectElement>('pos').value as 'bottom' | 'top',
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
       });
-      saveBlob(result.blob, `${baseName(video.name, 'video')}-subtitled.mp4`);
+      saveBlob(result.blob, `${baseName(source.name, 'video')}-subtitled.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10, cues: cues.length });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{n}', String(result.shown)), 1);
     } catch (error) {
-      toolFailed('run', error, video);
+      toolFailed('run', error, source);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      runningPick = '';
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

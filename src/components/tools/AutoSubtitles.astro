@@ -53,6 +53,7 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
   import { saveBlob, preciseClock } from '../../lib/encode';
   import { transcribe, preselectLanguage, toSrt, toVtt, type Chunk, type ModelSize } from '../../lib/transcribe';
   import { el, toolWords, baseName } from '../../lib/strings';
@@ -66,14 +67,23 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
   /** The file the cues on screen were made from: a file picked afterwards must not lend them its name. */
   let cuesFrom = '';
   let busy = false;
+  // Android Chrome stops letting the page read the picked file minutes later, so the run reads a copy
+  // in OPFS. A pick made during a run must not delete the copy that run reads.
+  let lastPick = '';
+  let runningPick = '';
+  let ready: Promise<void> = Promise.resolve();
 
   const base = () => baseName(cuesFrom, 'subtitles');
 
   async function run() {
     if (!file || busy) return;
-    const source = file; // `file` may change while this run is in flight
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    status(w.audio, 0.02);
+    let copying: Promise<void> | undefined;
+    while (copying !== ready) { copying = ready; await copying; }
+    runningPick = lastPick;
+    const source = file; // `file` may change while this run is in flight
     el('result').hidden = true;
     const model = el<HTMLSelectElement>('model').value as ModelSize;
     const language = el<HTMLSelectElement>('language').value;
@@ -99,6 +109,7 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      runningPick = '';
       el<HTMLButtonElement>('run').disabled = false;
     }
   }
@@ -117,7 +128,14 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
   });
   el('run').addEventListener('click', () => void run());
 
-  const take = (f: File | undefined, how: 'picker' | 'drop') => { if (!f) return; file = f; fileChosen(f, how); status(f.name); };
+  function take(f: File | undefined, how: 'picker' | 'drop') {
+    if (!f) return;
+    file = f;
+    fileChosen(f, how);
+    status(f.name);
+    const pick = (lastPick = newPick());
+    ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) file = kept; });
+  }
   el<HTMLInputElement>('file').addEventListener('change', (e) => take((e.target as HTMLInputElement).files?.[0], 'picker'));
   dropHover(drop);
   drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files?.[0], 'drop'));

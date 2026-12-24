@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as subtitlesLib from './subtitles';
 import { captionPx, cueAt, parseCues, wrap } from './subtitles';
 import { TOOLS } from './tools';
 import { TRANSLATIONS } from './tools/index';
@@ -236,5 +237,50 @@ describe('the spoken language', () => {
         expect(list.join('\n')).not.toMatch(/\b99\b/);
       }
     }
+  });
+});
+
+describe('a file the phone withdraws after the pick', () => {
+  // Android Chrome: minutes after the pick the original cannot be read, a copy in OPFS can.
+  const isCopy = (f: File) => f.name.startsWith('copy of ');
+  const keeping = () => ({ keepReadable: vi.fn(async ([f]: File[], _pick: string, _keep?: string[]) => [new File(['x'], `copy of ${f.name}`)]) });
+  const srt = () => new File([SRT], 'a.srt');
+
+  it('Auto Subtitles transcribes the copy, and a pick made meanwhile spares it', async () => {
+    let finish!: (v: object) => void;
+    const transcribe = vi.fn((_file: File) => new Promise((resolve) => { finish = resolve; }));
+    const page = openPage('AutoSubtitles', { modules: { 'superduper-tools/shell': keeping(), '../../lib/transcribe': { ...transcribeLib, transcribe } } });
+    pick(page.el('file'), clip('a.mp4'));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(transcribe).toHaveBeenCalledOnce());
+    expect(transcribe.mock.calls[0][0].name).toBe('copy of a.mp4');
+    pick(page.el('file'), clip('b.mp4'));
+    expect(page.shell.keepReadable.mock.calls.map((c) => [c[1], c[2]])).toEqual([['pick-1', []], ['pick-2', ['pick-1']]]);
+    finish({ cues: [], duration: 1, device: 'wasm' });
+    await vi.waitFor(() => expect(page.el('run').disabled).toBe(false));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(transcribe).toHaveBeenCalledTimes(2));
+    expect(transcribe.mock.calls[1][0].name).toBe('copy of b.mp4');
+  });
+  it('Burn Subtitles renders the copy, and a pick made meanwhile spares it', async () => {
+    let finish!: (v: object) => void;
+    const burnSubtitles = vi.fn((_file: File) => new Promise((resolve) => { finish = resolve; }));
+    const saveBlob = vi.fn();
+    const page = openPage('BurnSubtitles', { modules: {
+      'superduper-tools/shell': keeping(),
+      '../../lib/subtitles': { ...subtitlesLib, burnSubtitles },
+      '../../lib/encode': { saveBlob, formatBytes: String },
+    } });
+    pick(page.el('file'), clip('a.mp4'), srt());
+    await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(2));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(burnSubtitles).toHaveBeenCalledOnce());
+    expect(isCopy(burnSubtitles.mock.calls[0][0])).toBe(true);
+    pick(page.el('file'), clip('b.mp4'));
+    expect(page.shell.keepReadable.mock.calls.map((c) => [c[1], c[2]])).toEqual([['pick-1', []], ['pick-2', ['pick-1']]]);
+    finish({ blob: new Blob(['x']), shown: 1 });
+    // …and the saved file is named after the video that was burned, not after the one picked meanwhile.
+    await vi.waitFor(() => expect(saveBlob).toHaveBeenCalledOnce());
+    expect(saveBlob.mock.calls[0][1]).toBe('copy of a-subtitled.mp4');
   });
 });
