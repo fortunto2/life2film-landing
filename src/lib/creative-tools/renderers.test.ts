@@ -4,9 +4,11 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { autoMontage } from '../auto-montage';
+import { blurFill } from '../blur-fill';
 import * as encode from '../encode';
 import { makeHolidayVideo } from '../holiday-video-maker';
 import { collage, splitScreen } from '../split-screen';
+import { PRESETS, filterVideo } from '../video-filter';
 import { addWatermark } from '../watermark';
 
 vi.mock('../encode', async (actual) => ({ ...(await actual<typeof encode>()), loadMediabunny: vi.fn(), encodableCodec: async () => 'avc' }));
@@ -66,5 +68,42 @@ describe('an error that names a picked file carries the name as fileNames, which
     const error = await failure(run());
     expect(error.message).toContain(name);
     expect(error.fileNames).toEqual([name]);
+  });
+});
+
+describe.each<[string, () => Promise<Blob>]>([
+  ['logo', () => addWatermark(file('a.webm', 'video/webm'), file('logo.png', 'image/png'), { corner: 'br', size: 0.2, opacity: 1 })],
+  ['filters', () => filterVideo(file('a.webm', 'video/webm'), PRESETS.bw)],
+  ['blur fill', () => blurFill(file('a.webm', 'video/webm'), '9:16')],
+])('the sound of a video redrawn into an MP4: %s', (_, render) => {
+  /** What the conversion is asked to do with a track in `codec`, and how the render ends when it discards the tracks `discarded`. */
+  const soundOf = async (codec: string | null, { canDecode = true, discarded = [] as number[] } = {}) => {
+    const init = vi.fn(async (_options: { audio?: object }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
+    vi.mocked(encode.loadMediabunny).mockResolvedValue({
+      Input: class {
+        async getPrimaryVideoTrack() { return { id: 1, displayWidth: 640, displayHeight: 360, canDecode: async () => true }; }
+        async getPrimaryAudioTrack() { return { id: 2, codec, canDecode: async () => canDecode }; }
+      },
+      BlobSource: class {}, Output: class {}, StreamTarget: class {}, Mp4OutputFormat: class {},
+      Conversion: { init },
+    } as never);
+    vi.stubGlobal('OffscreenCanvas', class { getContext() { return {}; } });
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 1, height: 1, close() {} }));
+    const { message } = await failure(render()); // the stand-in writes nothing, so every render ends in an error
+    return { audio: init.mock.calls[0][0].audio, message };
+  };
+
+  it('turns Opus and Vorbis, which iPhone and QuickTime leave silent, into AAC and copies the rest', async () => {
+    expect((await soundOf('opus')).audio).toEqual({ codec: 'aac' });
+    expect((await soundOf('vorbis')).audio).toEqual({ codec: 'aac' });
+    expect((await soundOf('aac')).audio).toBeUndefined();
+    expect((await soundOf('mp3')).audio).toBeUndefined();
+  });
+  it('copies sound this browser cannot decode instead of dropping it', async () => {
+    expect((await soundOf('ac3', { canDecode: false })).audio).toBeUndefined();
+  });
+  it('refuses to save a silent film when the sound was discarded, not when a second track was', async () => {
+    expect((await soundOf(null, { canDecode: false, discarded: [2] })).message).toMatch(/silent/);
+    expect((await soundOf('aac', { discarded: [3] })).message).toBe('Nothing was written.');
   });
 });
