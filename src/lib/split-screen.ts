@@ -79,10 +79,25 @@ export function shrinkToSources(
   return { width, height, cells: frame.cells.map((r) => ({ x: r.x * sx, y: r.y * sy, w: r.w * sx, h: r.h * sy })) };
 }
 
+/**
+ * `work` on files a person picked. What it throws may name one of them («b.mov: this browser cannot
+ * decode it»): the person reads which, and the error carries the name as `fileNames`, which track.ts
+ * takes out of the text before the failure is counted; names are personal.
+ */
+export async function namingFiles<T>(files: File[], work: Promise<T>): Promise<T> {
+  try {
+    return await work;
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    const fileNames = files.map((f) => f.name).filter((name) => error.message.includes(name));
+    throw fileNames.length ? Object.assign(error, { fileNames }) : error;
+  }
+}
+
 /** Draw each clip into its cell (cropped to cover) for as long as the shortest; mix the chosen sounds. */
 async function compose(files: File[], frame: { width: number; height: number; cells: Rect[] }, soundFrom: number[], onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
   const { CanvasSink } = await loadMediabunny();
-  const clips = await Promise.all(files.map((f) => openVideo(f, true)));
+  const clips = await Promise.all(files.map((f) => namingFiles([f], openVideo(f, true))));
   const duration = Math.min(...clips.map((c) => c.duration));
   frame = shrinkToSources(frame, clips);
   const { width, height } = frame;

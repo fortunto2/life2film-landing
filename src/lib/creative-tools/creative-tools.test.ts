@@ -7,6 +7,7 @@ import ts from 'typescript';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as datedFilm from '../dated-film';
 import * as holidayVideoMaker from '../holiday-video-maker';
+import * as splitScreen from '../split-screen';
 import * as strings from '../strings';
 import * as toolDom from '../tool-dom';
 import { STATUS } from '../tools-i18n';
@@ -123,7 +124,7 @@ const TOOLS = {
   VideoCollage: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
     mount('VideoCollage', { 'split-screen': { collage: (files: File[]) => render(files).then(() => film) } }, before),
   PhotosToVideo: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
-    mount('PhotosToVideo', { slideshow: { makeSlideshow: (files: File[], o: { music?: File }) => render(o.music ? [...files, o.music] : files).then(() => film) } }, (el) => { el('shape').value = '9:16'; before?.(el); }),
+    mount('PhotosToVideo', { 'split-screen': splitScreen, slideshow: { makeSlideshow: (files: File[], o: { music?: File }) => render(o.music ? [...files, o.music] : files).then(() => film) } }, (el) => { el('shape').value = '9:16'; before?.(el); }),
   HolidayVideoMaker: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
     mount('HolidayVideoMaker', {
       'holiday-video-maker': { ...holidayVideoMaker, drawLine() {}, makeHolidayVideo: (files: File[], song: File) => render([...files, song]).then(() => film) },
@@ -191,5 +192,16 @@ describe.each(Object.keys(TOOLS) as Array<keyof typeof TOOLS>)('%s and a file th
     const [next] = render.mock.calls[1];
     expect(names(next)).not.toEqual(names(files));
     expect(next.map(tool.readable)).toEqual(next.map(() => true));
+  });
+});
+
+describe('a failure that names a file', () => {
+  it('Photos to Video, whose slideshow names the photo or the song it could not open, hands the name on as fileNames', async () => {
+    const tool = TOOLS.PhotosToVideo(async (files) => { throw new Error(`${files.at(-1)!.name}: this browser cannot decode it.`); });
+    tool.drop(image('a.png'), sound('our wedding.mp3'));
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.status()).toContain('our wedding.mp3');
+    expect(tool.toolFailed.mock.calls[0][1]).toMatchObject({ fileNames: ['our wedding.mp3'] });
   });
 });

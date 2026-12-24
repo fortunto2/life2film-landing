@@ -52,6 +52,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { toolStrings, fill, el, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { makeSlideshow, type Shape } from '../../lib/slideshow';
+  import { namingFiles } from '../../lib/split-screen';
   import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
   import { keepReadable, newPick } from 'superduper-tools/shell';
 
@@ -123,7 +124,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     const files = shown.map((e) => e.file);
     try {
       const shape = el<HTMLSelectElement>('shape').value as Shape;
-      const result = await makeSlideshow(files, { shape, perPhoto: Number(el<HTMLSelectElement>('per').value) || 3, music: song?.file, onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p) });
+      const making = makeSlideshow(files, { shape, perPhoto: Number(el<HTMLSelectElement>('per').value) || 3, music: song?.file, onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p) });
+      const result = await namingFiles(song ? [...files, song.file] : files, making);
       saveBlob(result.blob, `photos-${files.length}.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), music: String(!!song), clips: String(Math.min(files.length, 50)) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);

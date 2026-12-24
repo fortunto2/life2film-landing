@@ -12,6 +12,7 @@ import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
+import { namingFiles } from './split-screen';
 import { zoomAt } from './slideshow';
 import { openPhoto } from './photo';
 import { loadEngine } from './engine';
@@ -164,7 +165,7 @@ interface Beats { beats: number[]; bpm: number; cue: number; seconds: number }
 async function songBeats(song: File, ours: boolean): Promise<Beats> {
   const ac = new AudioContext();
   let raw: AudioBuffer;
-  try { raw = await decodeAnyAudio(song, ac); } catch { throw new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`); } finally { void ac.close(); }
+  try { raw = await decodeAnyAudio(song, ac); } catch { throw Object.assign(new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`), { fileNames: [song.name] }); } finally { void ac.close(); }
   const rate = 22_050;
   const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * rate)), rate);
   const n = off.createBufferSource();
@@ -179,7 +180,7 @@ async function songBeats(song: File, ours: boolean): Promise<Beats> {
 }
 
 async function photoCanvas(file: File, W: number, H: number): Promise<OffscreenCanvas> {
-  const bitmap = await openPhoto(file);
+  const bitmap = await namingFiles([file], openPhoto(file));
   // cover the frame at full zoom, then forget the full-size bitmap (as the slideshow does)
   const s = Math.max((W * zoomAt(1)) / bitmap.width, (H * zoomAt(1)) / bitmap.height);
   const c = new OffscreenCanvas(Math.ceil(bitmap.width * s), Math.ceil(bitmap.height * s));
@@ -197,12 +198,12 @@ export function frameFor(shape: Shape, sizes: { width: number; height: number }[
 
 async function sizeOf(f: File): Promise<{ width: number; height: number }> {
   if (isPhoto(f)) {
-    const b = await openPhoto(f);
+    const b = await namingFiles([f], openPhoto(f));
     const s = { width: b.width, height: b.height };
     b.close();
     return s;
   }
-  const v = await openVideo(f, true);
+  const v = await namingFiles([f], openVideo(f, true));
   return { width: v.width, height: v.height };
 }
 
@@ -233,7 +234,7 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
         ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
       };
     } else {
-      const clip: OpenedVideo = await openVideo(f, true);
+      const clip: OpenedVideo = await namingFiles([f], openVideo(f, true));
       // the middle of the clip, where a phone video is steady and something is happening
       const from = Math.max(0, (clip.duration - length) / 2);
       const times = Array.from({ length: n }, (_, k) => Math.min(clip.duration - 1e-3, from + ((k / FPS) % Math.max(0.1, clip.duration))));

@@ -14,6 +14,7 @@ import { openVideo, type OpenedVideo } from './canvas-out';
 import { frameSchedule, renderShots, type Shot } from './render-shots';
 import type { Cut } from './edit-export';
 import { decodeAnyAudio } from './audio-io';
+import { namingFiles } from './split-screen';
 
 export { frameSchedule, type Shot };
 
@@ -95,7 +96,7 @@ async function scoreClip(p: Planner, clip: OpenedVideo, onFrame: () => void): Pr
 async function songBeats(p: Planner, song: File): Promise<{ beats: number[]; bpm: number; duration: number }> {
   const ac = new AudioContext();
   let raw: AudioBuffer;
-  try { raw = await decodeAnyAudio(song, ac); } catch { throw new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`); } finally { void ac.close(); }
+  try { raw = await decodeAnyAudio(song, ac); } catch { throw Object.assign(new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`), { fileNames: [song.name] }); } finally { void ac.close(); }
   const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * 22_050)), 22_050);
   const n = off.createBufferSource();
   n.buffer = raw; n.connect(off.destination); n.start();
@@ -128,7 +129,7 @@ export async function autoMontage(
   if (!clips.length) throw new Error('Add at least one clip.');
   onStage('engine', 0);
   const p = await loadPlanner();
-  const opened = await Promise.all(clips.map((f) => openVideo(f, true)));
+  const opened = await Promise.all(clips.map((f) => namingFiles([f], openVideo(f, true))));
   const totalFrames = opened.reduce((s, c) => s + Math.ceil(c.duration * SAMPLE_FPS), 0);
   let done = 0;
   const segments: Segment[] = [];
