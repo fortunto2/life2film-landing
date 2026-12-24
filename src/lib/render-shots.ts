@@ -7,6 +7,7 @@ import { loadMediabunny } from './encode';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { FPS, canvasMp4, type OpenedVideo } from './canvas-out';
 import { cover } from './blur-fill';
+import { canvasesAt } from './decode/frames-at';
 
 export interface Shot { trim_start: number; trim_end: number; output_start: number; speed: number; segment_id: number; source_id: number }
 
@@ -40,12 +41,11 @@ export async function renderShots(opened: OpenedVideo[], shots: Shot[], o: Rende
   const clipSound = !!o.keepClipSound && shots.some((s) => opened[s.source_id - 1]?.audio);
   const out = await canvasMp4(W, H, !!o.song || clipSound);
   const { ctx, vsource, asource } = out;
-  const { CanvasSink } = await loadMediabunny();
   const schedule = frameSchedule(shots);
   // One decoder per clip, fed only that clip's times, in output order.
   const iters = opened.map((c, i) => {
     const ts = schedule.filter((f) => f.source === i).map((f) => Math.min(c.duration - 1e-3, f.t));
-    return ts.length ? new CanvasSink(c.video, { poolSize: 2 }).canvasesAtTimestamps(ts)[Symbol.asyncIterator]() : null;
+    return ts.length ? canvasesAt(c, ts) : null;
   });
   for (const [k, f] of schedule.entries()) {
     const next = await iters[f.source]!.next();

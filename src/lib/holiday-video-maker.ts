@@ -12,6 +12,7 @@ import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
+import { canvasesAt } from './decode/frames-at';
 import { zoomAt } from './slideshow';
 import { openPhoto } from './photo';
 import { loadEngine } from './engine';
@@ -217,7 +218,6 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
 
   const out = await canvasMp4(W, H, true);
   const { ctx, vsource, asource } = out;
-  const { CanvasSink } = await loadMediabunny();
   const frames = Math.max(1, Math.round(duration * FPS));
   let frame = 0;
   for (const shot of plan) {
@@ -237,7 +237,7 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
       // the middle of the clip, where a phone video is steady and something is happening
       const from = Math.max(0, (clip.duration - length) / 2);
       const times = Array.from({ length: n }, (_, k) => Math.min(clip.duration - 1e-3, from + ((k / FPS) % Math.max(0.1, clip.duration))));
-      const it = new CanvasSink(clip.video, { poolSize: 2 }).canvasesAtTimestamps(times)[Symbol.asyncIterator]();
+      const it = canvasesAt(clip, times);
       draw = async () => {
         const next = await it.next();
         const c = next.value?.canvas as OffscreenCanvas | undefined;

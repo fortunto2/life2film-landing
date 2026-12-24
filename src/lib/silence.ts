@@ -7,6 +7,7 @@ import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { noteInput } from './source-facts';
+import { canvasesAt } from './decode/frames-at';
 
 export const WINDOW = 0.02;
 
@@ -81,9 +82,9 @@ export async function removeSilence(file: File, thresholdDb: number, minSilence:
  * sound together, 5 ms ramps at every join. `pcm` skips decoding the sound again when the caller has it.
  */
 export async function renderRanges(file: File, ranges: [number, number][], onProgress?: (f: number) => void, pcm?: [Float32Array, Float32Array]): Promise<{ blob: Blob; before: number; after: number }> {
-  const { CanvasSink } = await loadMediabunny();
   const rate = RATE;
-  const { video, audio, duration: before, width, height } = await openVideo(file);
+  const clip = await openVideo(file);
+  const { audio, duration: before, width, height } = clip;
   ranges = ranges.map(([a, b]) => [Math.max(0, a), Math.min(before, b)] as [number, number]).filter(([a, b]) => b - a > 1 / FPS);
   if (!ranges.length) throw new Error('Nothing would be left.');
   const [L, R] = pcm ?? (audio && (await trackStereo(audio, before))) ?? [new Float32Array(0), new Float32Array(0)];
@@ -101,7 +102,7 @@ export async function renderRanges(file: File, ranges: [number, number][], onPro
     times.push(Math.min(before - 1e-3, ranges[ri][0] + (t - acc)));
   }
   let k = 0;
-  for await (const wrapped of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(times)) {
+  for await (const wrapped of canvasesAt(clip, times, { width, height })) {
     if (wrapped) ctx.drawImage(wrapped.canvas as OffscreenCanvas, 0, 0, width, height);
     await vsource.add(k / FPS, 1 / FPS);
     if (k % 15 === 0) onProgress?.(Math.min(0.9, (k / count) * 0.9));

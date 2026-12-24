@@ -7,7 +7,7 @@
 import type { ImageSegmenter } from '@mediapipe/tasks-vision';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { pushStereo, trackStereo } from './audio-io';
-import { loadMediabunny } from './encode';
+import { canvasesAt } from './decode/frames-at';
 import { cover } from './blur-fill';
 
 export type Backdrop = { kind: 'blur'; radius: number } | { kind: 'color'; color: string } | { kind: 'image'; image: ImageBitmap };
@@ -67,7 +67,6 @@ export function outputSize(w: number, h: number): [number, number] {
 export async function replaceBackground(file: File, backdrop: Backdrop, onProgress?: (stage: 'model' | 'render', f: number) => void): Promise<{ blob: Blob; duration: number }> {
   onProgress?.('model', 0);
   const seg = await loadSegmenter();
-  const { CanvasSink } = await loadMediabunny();
   const src = await openVideo(file);
   const duration = Math.min(MAX_SECONDS, src.duration);
   const [W, H] = outputSize(src.width, src.height);
@@ -88,7 +87,7 @@ export async function replaceBackground(file: File, backdrop: Backdrop, onProgre
   for (let t = 0; t < duration - 1e-6; t += 1 / FPS) times.push(t);
   let k = 0;
   const base = lastStamp;
-  for await (const wrapped of new CanvasSink(src.video, { width: W, height: H, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(times)) {
+  for await (const wrapped of canvasesAt(src, times, { width: W, height: H })) {
     const frame = wrapped?.canvas as OffscreenCanvas | undefined;
     if (frame) {
       sctx.drawImage(frame, 0, 0, MASK, mh);

@@ -9,7 +9,7 @@
  * shot decoded from its clip at 30 fps onto one canvas, cover-fit → the song under it, faded out.
  */
 import { coverFrame } from './frame-size';
-import { loadMediabunny } from './encode';
+import { canvasesAt } from './decode/frames-at';
 import { openVideo, type OpenedVideo } from './canvas-out';
 import { frameSchedule, renderShots, type Shot } from './render-shots';
 import type { Cut } from './edit-export';
@@ -72,14 +72,13 @@ export function clipOf(s: { source_id: number; source_file?: string }, clips: nu
 }
 
 async function scoreClip(p: Planner, clip: OpenedVideo, onFrame: () => void): Promise<{ t: number; score: number }[]> {
-  const { CanvasSink } = await loadMediabunny();
   const w = 160, h = Math.max(2, Math.round((160 * clip.height) / clip.width / 2) * 2);
   const times: number[] = [];
   for (let t = 0.25; t < clip.duration; t += 1 / SAMPLE_FPS) times.push(t);
   const frames: { t: number; score: number }[] = [];
   const rgb = new Uint8Array(w * h * 3);
   let i = 0;
-  for await (const c of new CanvasSink(clip.video, { width: w, height: h, fit: 'fill', poolSize: 1 }).canvasesAtTimestamps(times)) {
+  for await (const c of canvasesAt(clip, times, { width: w, height: h })) {
     const t = times[i++];
     onFrame();
     if (!c) continue;

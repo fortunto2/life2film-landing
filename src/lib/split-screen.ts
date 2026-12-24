@@ -3,8 +3,8 @@
  * (cropped to cover, never stretched), playing together for as long as the shorter one lasts. Sound
  * from the first, the second, or both mixed. In the browser.
  */
-import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
+import { canvasesAt } from './decode/frames-at';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { cover, type Rect } from './blur-fill';
 import { coverFactor, frameScale, scaled } from './frame-size';
@@ -81,7 +81,6 @@ export function shrinkToSources(
 
 /** Draw each clip into its cell (cropped to cover) for as long as the shortest; mix the chosen sounds. */
 async function compose(files: File[], frame: { width: number; height: number; cells: Rect[] }, soundFrom: number[], onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
-  const { CanvasSink } = await loadMediabunny();
   const clips = await Promise.all(files.map((f) => openVideo(f, true)));
   const duration = Math.min(...clips.map((c) => c.duration));
   frame = shrinkToSources(frame, clips);
@@ -91,7 +90,7 @@ async function compose(files: File[], frame: { width: number; height: number; ce
 
   const count = Math.max(1, Math.floor(duration * FPS));
   const times = Array.from({ length: count }, (_, i) => i / FPS);
-  const iters = clips.map((c) => new CanvasSink(c.video, { poolSize: 2 }).canvasesAtTimestamps(times)[Symbol.asyncIterator]());
+  const iters = clips.map((c) => canvasesAt(c, times));
   const draw = (c: OffscreenCanvas | HTMLCanvasElement, cell: Rect) => {
     const r = cover(c.width, c.height, cell.w, cell.h);
     ctx.save();

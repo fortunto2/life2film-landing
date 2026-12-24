@@ -13,6 +13,7 @@ import { decodeElsewhereHint } from './failure-text';
 export const FPS = 30;
 
 export interface OpenedVideo {
+  file: File;
   input: Input;
   video: InputVideoTrack;
   /** Null when the file has no sound or this browser cannot decode it. */
@@ -36,7 +37,7 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
   const duration = await input.computeDuration();
   const codec = (await video.getCodecParameterString().catch(() => null)) ?? video.codec ?? '?';
   noteSource(sourceFacts(codec, width, height, duration, track?.codec ?? null));
-  return { input, video, audio, duration, width, height };
+  return { file, input, video, audio, duration, width, height };
 }
 
 export interface CanvasMp4 {

@@ -2,10 +2,10 @@
  * Redraw every frame of a video on a canvas and keep its sound, optionally faded with the picture.
  * Fade, progress bar and border are each a few options on this one loop. In the browser.
  */
-import { loadMediabunny } from './encode';
 import { pushStereo, trackStereo } from './audio-io';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { withSoftwareRetry } from './failure-text';
+import { canvasesAt } from './decode/frames-at';
 
 export { FPS };
 
@@ -26,15 +26,15 @@ export function redrawVideo(file: File, o: RedrawOptions, onProgress?: (f: numbe
 
 async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-preference' | 'prefer-software', onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
   const fin = o.fin ?? 0, fout = o.fout ?? 0;
-  const { CanvasSink } = await loadMediabunny();
-  const { video, audio, duration, width, height } = await openVideo(file);
+  const clip = await openVideo(file);
+  const { audio, duration, width, height } = clip;
   const out = await canvasMp4(width, height, !!audio, acceleration);
   const { ctx, vsource, asource } = out;
 
   const count = Math.max(1, Math.floor(duration * FPS));
   const times = Array.from({ length: count }, (_, i) => i / FPS);
   let i = 0;
-  for await (const wrapped of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvasesAtTimestamps(times)) {
+  for await (const wrapped of canvasesAt(clip, times, { width, height })) {
     const t = i / FPS;
     ctx.fillStyle = o.background ?? '#000';
     ctx.fillRect(0, 0, width, height);

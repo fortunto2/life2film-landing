@@ -83,6 +83,12 @@ export function isBrokenFrame(error: unknown): boolean {
   return error instanceof Error && error.name === 'InvalidStateError' && /has no frame|frame is "?broken/i.test(error.message);
 }
 
+/** The video decoder gave up on a frame it had been given: `canvasesAt` tries again, then the player. */
+export function isDecoderStop(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return (error.name === 'EncodingError' && /decod/i.test(error.message)) || /^(decoder failure|decoding error)\.?$/i.test(error.message.trim()) || isBrokenFrame(error);
+}
+
 /**
  * The browser opened the video but its decoder failed when asked for a later frame (`seek` in
  * `frames.ts`): the file is damaged there or its codec trips this decoder midway. Reached people as
@@ -121,8 +127,7 @@ export function explainFailure(error: unknown): string | null {
   if (error instanceof Error && error.name === 'SeekError') return SEEK_FAILED_MESSAGE;
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
-  if (error instanceof Error && error.name === 'EncodingError' && /decod/i.test(error.message)) return DECODER_STOPPED_MESSAGE;
-  if (isBrokenFrame(error)) return DECODER_STOPPED_MESSAGE;
+  if (isDecoderStop(error)) return DECODER_STOPPED_MESSAGE;
   if (isEncoderFailure(error)) return ENCODER_FAILED_MESSAGE;
   const quota = explainQuota(error);
   if (quota) return quota;
