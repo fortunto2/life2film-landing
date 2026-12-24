@@ -63,7 +63,7 @@ export async function trackStereo(
     s.connect(into);
     s.start(when, offset);
   };
-  const decoded: AudioBuffer[] = [];
+  const decoded: Placed[] = [];
   let end = from;
   let stopped: Stereo['stopped'];
   const onStop = (error: unknown) => {
@@ -72,38 +72,50 @@ export async function trackStereo(
   };
   for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(track).buffers(from, from + duration), onStop)) {
     end = timestamp + buffer.duration;
-    // From a later point, buffers go by their timestamps, since the first one decoded usually starts before `from`.
-    if (from > 0) {
-      const p = placeBuffer(timestamp, from);
-      if (p.offset < buffer.duration) play(buffer, p.when, p.offset);
-    }
-    decoded.push(buffer);
+    decoded.push({ buffer, timestamp });
   }
   if (!decoded.length) return null;
-  // From 0, buffers are laid end to end (as every renderer here always did), joined into ONE source:
-  // one node per AAC frame (~8,400 for 3 minutes) made startRendering take 52 of the 68 s that
-  // remove-background-noise needed for a 3-min MP4 (10 Dec 2026), and people left at a frozen bar.
-  if (from === 0) for (const b of joined(decoded)) play(b.buffer, b.when);
+  // Joined into a few long sources: one node per AAC frame (~8,400 for 3 minutes) made startRendering
+  // take 52 of the 68 s that remove-background-noise needed for a 3-min MP4 (10 Dec 2026), and people
+  // left at a frozen bar.
+  for (const run of joined(decoded, from)) play(run.buffer, run.when - from, run.offset);
   return Object.assign(await finish(off), stopped && { stopped });
 }
 
-/** Runs of buffers with one rate and channel count, each copied into a single AudioBuffer placed end to end. */
-function joined(list: AudioBuffer[]): Array<{ buffer: AudioBuffer; when: number }> {
-  const out: Array<{ buffer: AudioBuffer; when: number }> = [];
-  let at = 0;
+interface Placed { buffer: AudioBuffer; timestamp: number }
+
+/** How far a buffer may sit from the end of the one before it and still follow it: timestamps are rounded. */
+const JITTER = 0.02;
+
+/**
+ * Buffers that follow each other, copied into one AudioBuffer per run, each at its own second of the
+ * track: `when`, skipping `offset` of its head where sound before it (or before `from`) already is.
+ * Until 24 Dec 2026 they were laid end to end from 0, so sound that starts late or has a hole ran
+ * ahead of the picture by the length of every hole before it.
+ */
+function joined(list: Placed[], from: number): Array<{ buffer: AudioBuffer; when: number; offset: number }> {
+  const out: Array<{ buffer: AudioBuffer; when: number; offset: number }> = [];
+  let end = from;
   for (let i = 0; i < list.length; ) {
-    const { sampleRate, numberOfChannels } = list[i];
+    const { sampleRate, numberOfChannels } = list[i].buffer;
+    const start = list[i].timestamp;
+    const follows = ({ buffer: b, timestamp }: Placed, at: number) =>
+      b.sampleRate === sampleRate && b.numberOfChannels === numberOfChannels && Math.abs(timestamp - at) <= JITTER;
     let j = i, length = 0;
-    while (j < list.length && list[j].sampleRate === sampleRate && list[j].numberOfChannels === numberOfChannels) length += list[j++].length;
+    while (j < list.length && follows(list[j], start + length / sampleRate)) length += list[j++].buffer.length;
+    const run = list.slice(i, j);
+    i = j;
+    const { when, offset } = placeBuffer(start, end);
+    const heard = length / sampleRate - offset;
+    if (heard <= 0) continue;
     const buffer = new AudioBuffer({ length, numberOfChannels, sampleRate });
     for (let c = 0; c < numberOfChannels; c++) {
       const dst = buffer.getChannelData(c);
       let o = 0;
-      for (let k = i; k < j; k++) { dst.set(list[k].getChannelData(c), o); o += list[k].length; }
+      for (const { buffer: b } of run) { dst.set(b.getChannelData(c), o); o += b.length; }
     }
-    out.push({ buffer, when: at });
-    at += buffer.duration;
-    i = j;
+    out.push({ buffer, when: end + when, offset });
+    end += when + heard;
   }
   return out;
 }

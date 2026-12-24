@@ -217,3 +217,30 @@ describe('a decoder that stops at 2 s of 10 s', () => {
     expect(heard(rms(), 100 * WINDOW, undefined).every((v) => v === 0)).toBe(true);
   });
 });
+
+describe('sound goes at its own second of the track', () => {
+  const left = async (pieces: Piece[], from = 0) => {
+    fake.pieces = pieces;
+    return (await trackStereo(track, 4, undefined, from))![0];
+  };
+
+  it('sound that starts late, and sound after a hole, are not pulled forward', async () => {
+    const x = await left([[0.5, 0.5], [2, 0.5]]);
+    expect([0.25, 0.75, 1.5, 2.25, 2.75].map((s) => at(x, s))).toEqual([0, LEVEL, 0, LEVEL, 0]);
+  });
+
+  it('where two buffers overlap, the sound is not doubled', async () => {
+    const x = await left([[0, 1], [0.5, 1], [0.6, 0.2]]);
+    expect([0.25, 0.75, 1.25, 1.75].map((s) => at(x, s))).toEqual([LEVEL, LEVEL, LEVEL, 0]);
+  });
+
+  it('timestamps rounded to the millisecond leave no hole and no overlap', async () => {
+    const x = await left([[0, 0.5], [0.503, 0.5], [0.999, 0.5]]);
+    expect(x.subarray(0, 1.5 * RATE).every((v) => v === LEVEL)).toBe(true);
+  });
+
+  it('a render from a later second takes the sound of that second', async () => {
+    const x = await left([[0.5, 1], [2, 0.5]], 1);
+    expect([0.25, 0.75, 1.25, 1.75].map((s) => at(x, s))).toEqual([LEVEL, 0, LEVEL, 0]);
+  });
+});
