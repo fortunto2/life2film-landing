@@ -42,10 +42,17 @@ export interface ClipIntakeOptions<C> {
  * and deletes the earlier ones, which is right for a tool that replaces its file. The editor adds: a
  * second pick deleted the first clips' copies and Export failed with a lost file. So the editor turns
  * the shell's copying off and copies here, naming every pick whose clips are still in the film.
+ *
+ * One pick at a time: a small second pick used to land before a large first one, and both counted the
+ * same free places. `settled` is what Export waits for: every pick has landed, those added meanwhile
+ * included. False when a file was refused during the wait, so a film is never saved without a clip
+ * the person has not yet been told about.
  */
-export function clipIntake<C>(o: ClipIntakeOptions<C>): { add: (files: File[]) => Promise<void> } {
+export function clipIntake<C>(o: ClipIntakeOptions<C>): { add: (files: File[]) => Promise<void>; settled: () => Promise<boolean> } {
   const inUse = new Set<string>();
-  const add = async (files: File[]) => {
+  let last: Promise<unknown> = Promise.resolve();
+  let refusals = 0;
+  const take = async (files: File[]) => {
     const wanted = files.slice(0, Math.max(0, o.room()));
     const clips: C[] = [], refused: { file: File; error: unknown }[] = [];
     if (wanted.length) {
@@ -57,9 +64,21 @@ export function clipIntake<C>(o: ClipIntakeOptions<C>): { add: (files: File[]) =
       }
       if (!clips.length) inUse.delete(pick);
     }
+    refusals += refused.length;
     o.land({ clips, refused, leftOut: files.length - wanted.length });
   };
-  return { add };
+  return {
+    add: (files) => {
+      const turn = last.then(() => take(files));
+      last = turn.catch(() => undefined);
+      return turn;
+    },
+    settled: async () => {
+      const before = refusals;
+      for (let seen: unknown = null; seen !== last;) { seen = last; await last; }
+      return refusals === before;
+    },
+  };
 }
 
 export interface EditorExport { blob: Blob; duration: number; shots: number; clipsUsed: number }

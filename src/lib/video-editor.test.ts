@@ -61,6 +61,37 @@ describe('clips on their way into the timeline', () => {
     expect([...t.copies]).toEqual(['pick-2']);
     expect(t.said).toEqual([{ refused: ['bad.avi'], leftOut: 0 }, { refused: [], leftOut: 2 }]);
   });
+  it('picks land in the order they were made, and share one count of free places', async () => {
+    const slow = Promise.withResolvers<void>();
+    const t = intake({ open: async (f) => { if (f.name === 'large.mp4') await slow.promise; return f.name; } });
+    const first = t.add([file('large.mp4')]);
+    const second = t.add(Array.from({ length: 10 }, (_, i) => file(`${i}.mp4`)));
+    setTimeout(slow.resolve, 5);
+    await Promise.all([first, second]);
+    expect(t.landed).toEqual(['large.mp4', '0.mp4', '1.mp4', '2.mp4', '3.mp4', '4.mp4', '5.mp4', '6.mp4', '7.mp4', '8.mp4']);
+    expect(t.said[1].leftOut).toBe(1);
+  });
+  it('Export waits for clips still opening, also for a pick made during the wait', async () => {
+    const slow = Promise.withResolvers<void>();
+    const t = intake({ open: async (f) => { await slow.promise; return f.name; } });
+    void t.add([file('a.mp4')]);
+    let ready: boolean | null = null;
+    const wait = t.settled().then((r) => { ready = r; });
+    void t.add([file('b.mp4')]);
+    await new Promise((r) => setTimeout(r, 5));
+    expect(ready).toBeNull();
+    slow.resolve();
+    await wait;
+    expect(ready).toBe(true);
+    expect(t.landed).toEqual(['a.mp4', 'b.mp4']);
+  });
+  it('a clip refused while Export waits stops that export; the next press goes on without it', async () => {
+    const t = intake({ open: async (f) => { if (f.name === 'bad.avi') throw new Error('refused'); return f.name; } });
+    void t.add([file('a.mp4'), file('bad.avi')]);
+    expect(await t.settled()).toBe(false);
+    expect(await t.settled()).toBe(true);
+    expect(EDITOR).toMatch(/run: async \(\{ status \}\) => \{\s*(\/\/[^\n]*\s*)*if \(!\(await intake\.settled\(\)\)\) return;/);
+  });
   it('the page turns off the shell\u2019s own copying, which deletes the earlier clips on every pick', () => {
     expect(EDITOR).toMatch(/mountTool\(\{[^}]*?keepReadable: false/);
     expect(EDITOR).toMatch(/copy: keepReadable,/);

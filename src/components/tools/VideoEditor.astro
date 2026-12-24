@@ -146,17 +146,27 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
+  /** A <video> that neither opens nor fails would hold every later clip, and Export, forever. */
+  const OPEN_LIMIT_MS = 30_000;
+
   /** Duration and a thumbnail from the clip's own <video>, which then serves the preview. */
   function loadClip(file: File): Promise<Clip> {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const video = document.createElement('video');
       video.preload = 'auto'; video.playsInline = true; video.src = url;
-      video.onerror = () => reject(new Error('video element refused the file'));
+      const refuse = (why: string) => {
+        clearTimeout(limit);
+        video.onerror = video.onloadedmetadata = video.onseeked = null;
+        reject(new Error(why));
+      };
+      const limit = setTimeout(() => refuse('video element did not open the file'), OPEN_LIMIT_MS);
+      video.onerror = () => refuse('video element refused the file');
       video.onloadedmetadata = () => { video.currentTime = Math.min(0.5, video.duration / 2); };
       video.onseeked = () => {
+        if (video.duration < MIN_SHOT) { refuse('clip too short'); return; }
+        clearTimeout(limit);
         video.onseeked = null;
-        if (video.duration < MIN_SHOT) { reject(new Error('clip too short')); return; }
         const aspect = video.videoWidth / Math.max(1, video.videoHeight) || 16 / 9;
         stage.appendChild(video);
         const clip: Clip = { file, url, duration: video.duration, aspect, stills: [{ t: video.currentTime, url: grab(video, aspect) }], video };
@@ -406,6 +416,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     },
     onError: (error, [f]) => { toolFailed('run', error, clips[0]?.file ?? f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ status }) => {
+      // The shell waits for the pick, not for the clips to open. A refusal is on the status line already.
+      if (!(await intake.settled())) return;
       stop();
       const shape = el<HTMLSelectElement>('shape').value as EditorShape;
       const r = await exportFilm(clips.map((c) => c.file), shots, {
