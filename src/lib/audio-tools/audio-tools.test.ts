@@ -272,3 +272,53 @@ it('audio joiner takes the files picked before its script ran', async () => {
   expect(page.el('clips').children).toHaveLength(2);
   expect(page.track.fileChosen).toHaveBeenCalledTimes(1);
 });
+
+describe('a second song picked while the first is still being read', () => {
+  /** Each song's decode is settled by the test, in the order it wants. */
+  function page(component: 'BpmDetector' | 'KeyFinder') {
+    listening();
+    vi.stubGlobal('navigator', {});
+    const reads = new Map<string, ReturnType<typeof later<object>>>();
+    const guess = { tonic: 0, mode: 'major' };
+    const tool = mount(component, {
+      'audio-io': { decodeAnyAudio: (f: File) => { const read = later<object>(); reads.set(f.name, read); return read.promise; } },
+      engine: { loadEngine: async () => ({ detect_beats: () => JSON.stringify({ beats: [0, 1], bpm: 60, pulse_strength: 1 }) }) },
+      'timeline-export': { clock: (s: number) => `${s}s` },
+      key: { chromagram: () => [], detectKey: () => ({ best: guess, runnerUp: guess, margin: 1 }), camelot: () => '8B', NOTE_NAMES: ['C'] },
+    });
+    const buffer = (duration: number) => ({ duration, sampleRate: 8, getChannelData: () => new Float32Array(8) });
+    return { ...tool, reads, buffer };
+  }
+
+  for (const component of ['BpmDetector', 'KeyFinder'] as const) {
+    it(`${component}: the answer is the second song’s, under its name, whichever is read first`, async () => {
+      for (const order of [['a.mp3', 'b.mp3'], ['b.mp3', 'a.mp3']]) {
+        const tool = page(component);
+        pick(tool, 'file', song('a.mp3'));
+        pick(tool, 'file', song('b.mp3'));
+        for (const name of order) {
+          tool.reads.get(name)!.resolve(tool.buffer(name === 'a.mp3' ? 100 : 200));
+          await settle();
+          if (name === 'a.mp3' && order[0] === name) expect(tool.el('result').hidden).toBe(true);
+        }
+        expect(tool.el('result').hidden).toBe(false);
+        expect(tool.el('song').textContent).toBe('b.mp3');
+        expect(tool.track.track.mock.calls.map(([event]) => event)).toEqual(['result_shown']);
+        if (component === 'BpmDetector') expect(tool.el('duration').textContent).toBe('200s');
+      }
+    });
+
+    it(`${component}: the first song failing late does not replace the second one’s answer`, async () => {
+      const tool = page(component);
+      pick(tool, 'file', song('a.mp3'));
+      pick(tool, 'file', song('b.mp3'));
+      tool.reads.get('b.mp3')!.resolve(tool.buffer(200));
+      await settle();
+      tool.reads.get('a.mp3')!.reject(new Error('cannot decode'));
+      await settle();
+      expect(tool.track.toolFailed).not.toHaveBeenCalled();
+      expect(tool.el('status').hidden).toBe(true);
+      expect(tool.el('song').textContent).toBe('b.mp3');
+    });
+  }
+});
