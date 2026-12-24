@@ -110,9 +110,9 @@ compares CapCut, Filmora and the rest.
 
 ### Which tools cut video clips to the beat of music automatically?
 
-On a phone: CapCut (AutoCut and beat templates), GoPro Quik, Splice and [Life2Film](/), which picks the
+On a phone: CapCut (Auto Cut and beat templates), GoPro Quik, Splice and [Life2Film](/), which picks the
 moments as well as the cut points. On a desktop: Premiere Pro's Remix and Beat Edit, DaVinci Resolve with
-markers from a beat script, Filmora's Beat Sync. In the browser with nothing uploaded:
+markers from a beat script, Filmora's Auto Beat Sync. In the browser with nothing uploaded:
 [the automatic montage tool](/tools/auto-montage/) here takes several clips and a song and cuts them on
 its beats. The comparison is in [how the automatic apps place cuts](/blog/auto-beat-sync-apps/).
 
