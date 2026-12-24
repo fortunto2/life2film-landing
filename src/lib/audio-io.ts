@@ -99,6 +99,12 @@ async function finish(off: OfflineAudioContext): Promise<[Float32Array, Float32A
 
 /** Give stereo samples to the encoder in one-second AudioBuffers, then close it. */
 export async function pushStereo(source: AudioBufferSource, L: Float32Array, R: Float32Array): Promise<void> {
+  await addStereo(source, L, R);
+  source.close();
+}
+
+/** The same, leaving the encoder open for the next piece of sound. */
+export async function addStereo(source: AudioBufferSource, L: Float32Array, R: Float32Array): Promise<void> {
   for (let o = 0; o < L.length; o += RATE) {
     const len = Math.min(RATE, L.length - o);
     const b = new AudioBuffer({ length: len, numberOfChannels: 2, sampleRate: RATE });
@@ -106,7 +112,6 @@ export async function pushStereo(source: AudioBufferSource, L: Float32Array, R: 
     b.getChannelData(1).set(R.subarray(o, o + len));
     await source.add(b);
   }
-  source.close();
 }
 
 /** A video container by type or name: its sound is read through mediabunny before decodeAudioData. */

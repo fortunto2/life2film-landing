@@ -113,6 +113,19 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
     ],
   },
+  'one-second-a-day-video-maker': {
+    heading: "How to make a one second a day video",
+    steps: [
+      "Film something every day with your phone's camera. Three or four seconds is enough, and hold the phone the same way each time.",
+      "Drop the month, or the whole year, on the box. The page reads the date of each file, puts the days in order and keeps one shot from each.",
+      "Look down the strip: every tile carries its date. The cross removes one, the arrows move the files that had no date.",
+      "Keep the clips' own sound or pick a song, press Make the video and save the MP4.",
+    ],
+    sections: [
+      { h: "What to film when nothing happens", p: "The kettle, the bus stop, the same window in January and in June, whoever sits across the table. The dull days are what you will look for later. For the months themselves, one name on screen each, there is the <a href=\"/tools/year-recap-video-maker/\">year recap video maker</a>." },
+      { h: "When another tool fits better", p: "A trip, with Day 1 and Day 2 on screen: the <a href=\"/tools/travel-video-maker/\">travel video maker</a>. One long clip, and you want its best moments: <a href=\"/tools/auto-montage/\">auto montage</a>." },
+    ],
+  },
   'year-recap-video-maker': {
     heading: "How to make a year recap video",
     steps: [
@@ -123,7 +136,7 @@ export const HOWTO: Record<string, HowTo> = {
     ],
     sections: [
       { h: "What makes a year watchable", p: "People before views, one ordinary day for every holiday, and something from the dull months: February is what makes July look like July. More of it in our <a href=\"/blog/year-in-review-video-ideas/\">year in review video ideas</a>." },
-      { h: "When another tool fits better", p: "Only one trip: the <a href=\"/tools/travel-video-maker/\">travel video maker</a> captions its days. A greeting with a carol for the family: the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>." },
+      { h: "When another tool fits better", p: "Only one trip: the <a href=\"/tools/travel-video-maker/\">travel video maker</a> captions its days. A second from every day, with its date: the <a href=\"/tools/one-second-a-day-video-maker/\">one second a day video maker</a>. A greeting with a carol for the family: the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>." },
     ],
   },
   'travel-video-maker': {

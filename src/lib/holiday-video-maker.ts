@@ -10,7 +10,7 @@
  */
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
-import { decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
+import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
 import { zoomAt } from './slideshow';
@@ -61,6 +61,8 @@ export interface PlannedShot { item: number; start: number; end: number }
 
 /** Seconds a shot aims for; the first holds twice as long under the title, the last 1.5x under the end line. */
 export const PER_SHOT = 2.2;
+/** The end line needs this long to be read before the film fades: it matters where a shot is one second. */
+const END_SHOT = 2.5;
 /** No shot shorter than this: a flash of a photo reads as a glitch. */
 export const MIN_SHOT = 1;
 
@@ -74,7 +76,7 @@ export function planShots(items: number, beats: number[], songSeconds: number, p
   // a song too short for every item keeps the first ones at a second each or more (the title shot counts twice)
   const count = Math.min(items, Math.max(1, Math.floor(songSeconds / (MIN_SHOT * 1.25)) - 2));
   if (count < 1) return [];
-  const weights = Array.from({ length: count }, (_, i) => (i === 0 ? 2 : i === count - 1 && count > 1 ? 1.5 : 1));
+  const weights = Array.from({ length: count }, (_, i) => (i === 0 ? 2 : i === count - 1 && count > 1 ? Math.max(1.5, END_SHOT / per) : 1));
   const want = weights.reduce((a, b) => a + b, 0) * per;
   const total = Math.min(want, songSeconds);
   const scale = total / want;
@@ -148,6 +150,10 @@ export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderin
 // --- rendering ---
 
 export interface HolidayOptions {
+  /** Seconds a shot aims for (PER_SHOT unless given): one on the second-a-day page. */
+  per?: number;
+  /** Most shots the film takes (MAX_SHOTS unless given). */
+  max?: number;
   title: string;
   end: string;
   /** A short line low on shot i («Day 2» on the travel page); none on the holiday one. */
@@ -189,6 +195,22 @@ async function photoCanvas(file: File, W: number, H: number): Promise<OffscreenC
   return c;
 }
 
+/**
+ * One shot's own sound, exactly as long as its `n` pictures, its edges softened so a cut does not click.
+ * Silence for a photo, a clip without sound, and whatever a clip shorter than its shot leaves over.
+ */
+export async function shotSound(clip: Pick<OpenedVideo, 'audio'> | null, from: number, n: number): Promise<[Float32Array, Float32Array]> {
+  const length = Math.round((n / FPS) * RATE);
+  const pcm = clip && (await trackStereo(clip.audio, n / FPS, undefined, from));
+  return [0, 1].map((c) => {
+    const out = new Float32Array(length);
+    if (pcm) out.set(pcm[c].subarray(0, length));
+    const edge = Math.min(480, length >> 1);
+    for (let i = 0; i < edge; i++) { out[i] *= i / edge; out[length - 1 - i] *= i / edge; }
+    return out;
+  }) as [Float32Array, Float32Array];
+}
+
 /** Output size: the shape asked for, or the majority of the items (ties portrait, the app's rule). */
 export function frameFor(shape: Shape, sizes: { width: number; height: number }[]): [number, number] {
   if (shape !== 'auto') return FRAME[shape];
@@ -207,14 +229,18 @@ async function sizeOf(f: File): Promise<{ width: number; height: number }> {
   return { width: v.width, height: v.height };
 }
 
-export async function makeHolidayVideo(items: File[], song: File, o: HolidayOptions): Promise<HolidayResult> {
+/** `song` null: every clip keeps its own sound, and nothing but `max` bounds the length. */
+export async function makeHolidayVideo(items: File[], song: File | null, o: HolidayOptions): Promise<HolidayResult> {
   if (!items.length) throw new Error('Add at least one photo or clip.');
-  const used = items.slice(0, MAX_SHOTS);
-  o.onStage?.('music', 0);
-  const music = await songBeats(song, o.songIsOurs);
-  const plan = planShots(used.length, music.beats, music.seconds);
+  const { per = PER_SHOT, max = MAX_SHOTS } = o;
+  const used = items.slice(0, max);
+  if (song) o.onStage?.('music', 0);
+  const music: Beats = song ? await songBeats(song, o.songIsOurs) : { beats: [], bpm: 0, cue: 0, seconds: Infinity };
+  const plan = planShots(used.length, music.beats, music.seconds, per);
   const duration = plan[plan.length - 1].end;
-  const [W, H] = frameFor(o.shape, await Promise.all(used.map(sizeOf)));
+  // the majority of up to MAX_SHOTS files spread over the film: a year of days is not opened twice
+  const step = Math.ceil(used.length / MAX_SHOTS);
+  const [W, H] = frameFor(o.shape, await Promise.all(used.filter((_, i) => i % step === 0).map(sizeOf)));
 
   const out = await canvasMp4(W, H, true);
   const { ctx, vsource, asource } = out;
@@ -225,6 +251,7 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
     const n = Math.round(shot.end * FPS) - Math.round(shot.start * FPS);
     const length = n / FPS;
     let draw: (k: number) => Promise<void>;
+    let sound: [OpenedVideo, number] | null = null;
     if (isPhoto(f)) {
       const img = await photoCanvas(f, W, H);
       draw = async (k) => {
@@ -236,6 +263,7 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
       const clip: OpenedVideo = await openVideo(f, true);
       // the middle of the clip, where a phone video is steady and something is happening
       const from = Math.max(0, (clip.duration - length) / 2);
+      sound = [clip, from];
       const times = Array.from({ length: n }, (_, k) => Math.min(clip.duration - 1e-3, from + ((k / FPS) % Math.max(0.1, clip.duration))));
       const it = canvasesAt(clip, times);
       draw = async () => {
@@ -244,6 +272,7 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
         if (c) { const r = cover(c.width, c.height, W, H); ctx.drawImage(c, r.x, r.y, r.w, r.h); }
       };
     }
+    if (!song && asource) await addStereo(asource, ...(await shotSound(sound?.[0] ?? null, sound?.[1] ?? 0, n)));
     for (let k = 0; k < n; k++) {
       const t = frame / FPS;
       ctx.fillStyle = '#000';
@@ -252,7 +281,8 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
       if (shot.item === 0) drawLine(ctx, o.title, W, H, 'title', lineAlpha(t, 0.3, plan.length > 1 ? shot.end + 0.3 : duration - 1.2));
       if (shot.item === plan.length - 1 && plan.length > 1) drawLine(ctx, o.end, W, H, 'end', lineAlpha(t, shot.start + 0.3, duration));
       const into = t - shot.start;
-      drawLine(ctx, o.captions?.[shot.item] ?? '', W, H, 'caption', lineAlpha(into, 0.1, length));
+      // a one-second shot has no time to fade a date in and out
+      drawLine(ctx, o.captions?.[shot.item] ?? '', W, H, 'caption', per < PER_SHOT ? 1 : lineAlpha(into, 0.1, length));
       // the film fades to black over its last second
       const fade = Math.min(1, Math.max(0, duration - t));
       if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }
@@ -263,7 +293,8 @@ export async function makeHolidayVideo(items: File[], song: File, o: HolidayOpti
   }
   vsource.close();
 
-  if (asource) {
+  if (asource && !song) asource.close();
+  else if (asource && song) {
     o.onStage?.('sound', 0);
     const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
     const track = await new Input({ source: new BlobSource(song), formats: ALL_FORMATS }).getPrimaryAudioTrack();

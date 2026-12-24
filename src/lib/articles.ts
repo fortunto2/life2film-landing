@@ -44,7 +44,7 @@ export const TOPICS: { id: Topic; name: string; note: string }[] = [
 const AGENT_TOOLS = ['video-splitter', 'scene-detector', 'bpm-detector', 'video-to-frames', 'auto-montage'];
 
 export const ARTICLES: Article[] = [
-  { key: 'blog/year-in-review-video-iphone', topic: 'life-films', tools: ['year-recap-video-maker', 'auto-montage', 'photos-to-video', 'video-collage', 'add-music-to-video', 'bpm-detector'] },
+  { key: 'blog/year-in-review-video-iphone', topic: 'life-films', tools: ['year-recap-video-maker', 'one-second-a-day-video-maker', 'auto-montage', 'photos-to-video', 'video-collage', 'add-music-to-video', 'bpm-detector'] },
   { key: 'blog/travel-recap-video-app', topic: 'life-films', tools: ['travel-video-maker', 'auto-montage', 'add-music-to-video', 'video-splitter', 'bpm-detector'] },
   { key: 'blog/baby-first-year-video-montage', topic: 'life-films', tools: ['photos-to-video', 'auto-montage', 'video-collage', 'video-to-frames', 'add-text-to-video'] },
   { key: 'blog/birthday-video-montage-from-your-phone', topic: 'life-films', tools: ['auto-montage', 'photos-to-video', 'add-music-to-video', 'bpm-detector', 'video-to-frames'] },
@@ -52,7 +52,7 @@ export const ARTICLES: Article[] = [
   { key: 'blog/video-christmas-card', topic: 'life-films', tools: ['holiday-video-maker', 'add-christmas-music-to-video', 'auto-montage', 'photos-to-video', 'add-music-to-video', 'video-compressor'] },
   { key: 'blog/christmas-slideshow-iphone', topic: 'life-films', tools: ['holiday-video-maker', 'add-christmas-music-to-video', 'photos-to-video', 'auto-montage', 'bpm-detector', 'add-music-to-video'] },
   { key: 'blog/family-christmas-video-ideas', topic: 'life-films', tools: ['holiday-video-maker', 'add-christmas-music-to-video', 'auto-montage', 'photos-to-video', 'video-collage', 'add-music-to-video'] },
-  { key: 'blog/year-in-review-video-ideas', topic: 'life-films', tools: ['year-recap-video-maker', 'auto-montage', 'photos-to-video', 'video-collage', 'bpm-detector'] },
+  { key: 'blog/year-in-review-video-ideas', topic: 'life-films', tools: ['year-recap-video-maker', 'one-second-a-day-video-maker', 'auto-montage', 'photos-to-video', 'video-collage', 'bpm-detector'] },
   { key: 'blog/make-your-own-memories-video-iphone', topic: 'life-films', tools: ['photos-to-video', 'auto-montage', 'add-music-to-video', 'bpm-detector'] },
   { key: 'blog/google-photos-highlight-video', topic: 'life-films', tools: ['auto-montage', 'photos-to-video', 'add-music-to-video', 'video-splitter'] },
   { key: 'blog/cut-video-to-the-beat', topic: 'beat', tools: ['auto-montage', 'bpm-detector', 'tap-tempo', 'scene-detector', 'video-splitter'] },

@@ -65,6 +65,66 @@ export const HOLIDAY_TOOLS: Tool[] = [
     agentJob: 'Making a holiday greeting video from photos, clips and a song, locally',
   },
   {
+    // 24 Dec 2026, the loop's site experiment: people start this habit on 1 January. Autocomplete that day: «one
+    // second a day video app free», «one second a day video», «1 second a day video app free»; pt «video 1 segundo
+    // por dia app», ru «1 секунда в день приложение». The page answers the «app» they look for: none is needed.
+    slug: 'one-second-a-day-video-maker',
+    group: 'create',
+    after: 'photos',
+    name: 'One Second a Day Video Maker',
+    appName: 'One Second a Day Video Maker',
+    blurb: 'One second from every day, in order, with the date on screen: drop the clips and save the film.',
+
+    searchPhrase: 'One Second a Day Video App Free',
+    title: 'One Second a Day Video, Free Online | no app, no upload',
+    description: 'Make a one second a day video free, without installing an app: drop your clips and photos, each day gives one second, in order, with its date on screen and its own sound. A month or a whole year. Saves an MP4 in your browser; nothing is uploaded, no watermark.',
+    heading: 'One second a day',
+    accent: 'video maker',
+    lede: 'Drop the clips. Each day gives one second, with its date. Your files stay on your device.',
+    featureList: [
+      'One shot from each day, picked by the date inside the file; untick to keep them all',
+      'The middle second of every clip, with its own sound',
+      'The date on each day, or no dates',
+      'Up to 366 days in one film',
+      'A track of ours or your own song instead of the clips’ sound',
+      '9:16 for Reels and Stories, 16:9 for a TV or YouTube, or 1:1',
+      'Nothing uploaded, no watermark, no sign-up',
+    ],
+    faq: [
+      {
+        q: 'Do I need an app to film one second a day?',
+        a: 'No. Film with your phone’s own camera, any length, and let the clips pile up in the gallery. Once a month, or on 31 December, drop them here: the page reads the date of each file and takes one second from every day.',
+      },
+      {
+        q: 'Which second does it take from a clip?',
+        a: 'The middle one, where a phone clip is usually steady. If the moment is somewhere else, trim the clip on the phone first. The first shot stays two seconds, so there is time to read the title.',
+      },
+      {
+        q: 'I have several clips from the same day. What happens?',
+        a: 'The first clip of the day goes in, or the first photo when there is no clip. Remove it with the cross and add the one you prefer, or untick «One shot from each day» and all of them go in.',
+      },
+      {
+        q: 'I missed some days. Is that a problem?',
+        a: 'No. The film goes from one day you have to the next, and the date on screen says which. A photo fills a day without a clip: it moves slowly and is silent.',
+      },
+      {
+        q: 'How long can the film be?',
+        a: 'Up to 366 shots, so a year is about six minutes. With a song the film ends with the song: our tracks hold about 45 to 65 days, the clips’ own sound has no such limit. A long film takes a while on a phone; keep the tab open.',
+      },
+      {
+        q: 'Is anything uploaded?',
+        a: 'No. Your browser reads the dates, decodes the clips and photos, draws each frame and encodes the MP4. Only our music file is downloaded, once, if you choose it.',
+      },
+    ],
+
+    summary: 'One second a day video in the browser: clips and photos sorted by capture date (EXIF, MP4/MOV header), one shot per day, about one second each, date on screen, the clips’ own sound or a song, MP4 at 1080p, 30 fps.',
+    facts: [
+      'One shot per calendar day: the first clip, else the first photo; up to 366 shots.',
+      'About 1 s per shot, the middle of the clip; the first shot 2 s, the last 2.5 s.',
+    ],
+    agentJob: 'Making a one second a day video from dated clips and photos, locally',
+  },
+  {
     // 22 Dec 2026, Rustam: the year by months, for the «2026» block on the home page. Autocomplete that day: «year
     // recap video maker», «year in review video maker», «year recap video template free»; «сделать видео итоги года».
     slug: 'year-recap-video-maker',

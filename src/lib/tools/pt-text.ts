@@ -597,6 +597,33 @@ export const ptText: ToolTranslations = {
       { q: 'Alguma coisa é enviada?', a: 'Não. Seu navegador decodifica as fotos e os clipes, desenha cada quadro e codifica o MP4. Só o nosso arquivo de música é baixado, uma vez, quando você faz o vídeo com ele.' },
     ],
   },
+  'one-second-a-day-video-maker': {
+    searchPhrase: 'Vídeo 1 segundo por dia grátis',
+    title: 'Vídeo 1 segundo por dia grátis online | sem app, sem enviar nada',
+    description:
+      'Faça o vídeo de 1 segundo por dia grátis e sem instalar app: solte seus clipes e fotos, cada dia dá um segundo, na ordem, com a data na tela e o próprio som. Um mês ou o ano inteiro. Salva um MP4 no seu navegador; nada é enviado e não há marca d’água.',
+    heading: '1 segundo por dia',
+    accent: 'em vídeo',
+    lede: 'Solte os clipes. Cada dia dá um segundo, com a data. Seus arquivos ficam no seu aparelho.',
+    blurb: 'Um segundo de cada dia, na ordem, com a data na tela: solte os clipes e salve o filme.',
+    featureList: [
+      'Uma cena de cada dia, pela data dentro do arquivo; desmarque para manter todas',
+      'O segundo do meio de cada clipe, com o próprio som',
+      'A data em cada dia, ou sem datas',
+      'Até 366 dias num só filme',
+      'Uma música nossa ou a sua no lugar do som dos clipes',
+      '9:16 para Reels e Stories, 16:9 para a TV ou o YouTube, ou 1:1',
+      'Nada enviado, sem marca d’água, sem cadastro',
+    ],
+    faq: [
+      { q: 'Preciso de um app para filmar um segundo por dia?', a: 'Não. Filme com a câmera do próprio celular, com qualquer duração, e deixe os clipes na galeria. Uma vez por mês, ou em 31 de dezembro, solte todos aqui: a página lê a data de cada arquivo e pega um segundo de cada dia.' },
+      { q: 'Qual segundo do clipe ela usa?', a: 'O do meio, onde um vídeo de celular costuma estar estável. Se o momento está em outro ponto, corte o clipe antes no celular. A primeira cena dura dois segundos, para dar tempo de ler o título.' },
+      { q: 'Tenho vários clipes do mesmo dia. O que acontece?', a: 'Entra o primeiro clipe do dia, ou a primeira foto quando não há clipe. Tire com o × e adicione o que preferir, ou desmarque «Uma cena de cada dia» e todos entram.' },
+      { q: 'Pulei alguns dias. Tem problema?', a: 'Não. O filme passa de um dia que você tem para o seguinte, e a data na tela diz qual é. Uma foto cobre um dia sem clipe: ela se move devagar e fica sem som.' },
+      { q: 'Quanto o filme pode durar?', a: 'Até 366 cenas, então um ano dá uns seis minutos. Com música, o filme acaba junto com ela: nas nossas cabem uns 45 a 65 dias, e com o som dos próprios clipes não há esse limite. Um filme longo demora no celular; deixe a aba aberta.' },
+      { q: 'Alguma coisa é enviada?', a: 'Não. Seu navegador lê as datas, decodifica os clipes e as fotos, desenha cada quadro e codifica o MP4. Só a nossa música é baixada, uma vez, se você a escolher.' },
+    ],
+  },
   'year-recap-video-maker': {
     searchPhrase: 'Fazer vídeo de retrospectiva do ano com fotos e música grátis',
     title: 'Fazer vídeo de retrospectiva do ano grátis online | mês a mês, com música',

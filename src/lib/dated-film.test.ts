@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayCaptions, exifDate, inOrder, monthCaptions, movieDate, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
+import { dateCaptions, dayCaptions, exifDate, inOrder, monthCaptions, movieDate, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
 
 const shot = (name: string, at: Date | null): Shot => ({ file: new File([], name), at });
 const june = (d: number, h = 12) => new Date(2026, 5, d, h);
@@ -89,5 +89,19 @@ describe('a year by months', () => {
     expect(recapYear([shot('old', new Date(2019, 1, 1)), ...inMonth(3, 2)], new Date(2027, 0, 5))).toBe(2026);
     expect(recapYear([], new Date(2027, 0, 5))).toBe(2026);
     expect(recapYear([], new Date(2026, 11, 22))).toBe(2026);
+  });
+});
+
+describe('one second a day', () => {
+  const clip = (n: string, d: Date | null) => shot(`${n}.mp4`, d), photo = (n: string, d: Date | null) => shot(`${n}.jpg`, d);
+  it('keeps one shot of a day, a clip before a photo, and every undated file', () => {
+    const all = [photo('a', june(3, 9)), clip('b', june(3, 12)), clip('c', june(3, 18)), photo('d', june(4)), photo('e', june(4, 20)), clip('f', null), clip('g', null)];
+    const { kept, rest } = onePerDay(all);
+    expect(names(kept)).toEqual(['b.mp4', 'd.jpg', 'f.mp4', 'g.mp4']);
+    expect(names(rest)).toEqual(['a.jpg', 'c.mp4', 'e.jpg']);
+  });
+  it('dates each day once, in the page language, even when there is only one', () => {
+    expect(dateCaptions([clip('a', june(3)), clip('b', june(3, 20)), clip('c', june(5)), clip('d', null)], 'en')).toEqual(['Jun 3', '', 'Jun 5', '']);
+    expect(dateCaptions([clip('a', june(3))], 'pt')[0]).toMatch(/^3 de jun/);
   });
 });

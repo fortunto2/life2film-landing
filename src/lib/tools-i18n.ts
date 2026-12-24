@@ -130,6 +130,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
       'remove-video-background': 'Saved. Life2Film turns your clips into a finished film cut to music, on your iPhone.',
       'add-christmas-music-to-video': 'Saved. Life2Film on iPhone cuts your clips to a track by itself, and from 1 to 24 December its Merry Christmas row turns the whole year into a greeting film.',
       'add-snow-to-video': 'Saved. Life2Film on iPhone turns a winter’s photos and clips into one film cut to music, by itself, with nothing uploaded.',
+      'one-second-a-day-video-maker': 'Saved. Life2Film on iPhone looks through the camera roll by itself, picks the moments and cuts them to music: a day, a month or the whole year. The film of your year is free.',
       'year-recap-video-maker': 'Saved. Life2Film on iPhone does this with the whole camera roll: it goes through the year, picks moments from every month and cuts them to music. The film of your year is free.',
       'travel-video-maker': 'Saved. In Life2Film on iPhone, set the dates of the trip and choose Travel: it picks the moments from your whole camera roll, keeps the days in order and cuts them to music.',
       'holiday-video-maker': 'Saved. Life2Film on iPhone cuts your whole year into a film by itself: from 1 to 24 December a Merry Christmas row sits under the year film, ready in one tap.',
@@ -214,6 +215,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Salvo. O Life2Film monta sozinho os vídeos do seu iPhone no ritmo de uma música como esta: você escolhe a música, ele escolhe os momentos.',
     appAfterPhotos: 'Salvo. O Life2Film faz isso sozinho com as fotos e os vídeos do seu iPhone juntos: você escolhe a música, ele escolhe os momentos e corta no ritmo.',
     appAfterBy: {
+      'one-second-a-day-video-maker': 'Salvo. O Life2Film no iPhone percorre a galeria sozinho, escolhe os momentos e corta no ritmo da música: um dia, um mês ou o ano inteiro. O filme do seu ano é grátis.',
       'year-recap-video-maker': 'Salvo. O Life2Film no iPhone faz isso com a galeria inteira: percorre o ano, escolhe momentos de cada mês e corta no ritmo da música. O filme do seu ano é grátis.',
       'holiday-video-maker': 'Salvo. O Life2Film no iPhone monta sozinho o seu ano inteiro num filme: de 1 a 24 de dezembro uma linha de Feliz Natal espera sob o filme do ano, pronta num toque.',
     },
@@ -340,6 +342,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
       'remove-video-background': 'Сохранено. Life2Film превращает ваши клипы в готовый фильм под музыку на iPhone.',
       'add-christmas-music-to-video': 'Сохранено. Life2Film на iPhone сам режет ролики под музыку, а в декабре под фильмом года ждёт «С Новым годом»: весь год семьи в одном ролике.',
       'add-snow-to-video': 'Сохранено. Life2Film на iPhone сам собирает из зимних фото и роликов фильм под музыку, ничего не загружая.',
+      'one-second-a-day-video-maker': 'Сохранено. Life2Film на iPhone сам просматривает галерею, выбирает моменты и монтирует их под музыку: день, месяц или весь год. Фильм года бесплатный.',
       'year-recap-video-maker': 'Сохранено. Life2Film на iPhone делает это со всей галереей: просматривает год, берёт моменты из каждого месяца и монтирует их под музыку. Фильм года бесплатный.',
       'holiday-video-maker': 'Сохранено. Life2Film на iPhone сам собирает фильм из всего года: в декабре под фильмом года стоит «С Новым годом», семейная нарезка года под музыку в одно касание.',
     },

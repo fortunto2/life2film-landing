@@ -37,6 +37,12 @@ describe('planShots', () => {
     expect(plan.map((s) => s.start)).toEqual([0, 2 * PER_SHOT, 3 * PER_SHOT]);
     expect(plan.at(-1)!.end).toBeCloseTo(4.5 * PER_SHOT, 5);
   });
+  it('a year of days at a second each, with no song to bound it', () => {
+    const plan = planShots(365, [], Infinity, 1);
+    expect(plan).toHaveLength(365);
+    expect(plan.slice(1, -1).every((s) => Math.abs(s.end - s.start - 1) < 1e-6)).toBe(true);
+    expect(plan.at(-1)!.end).toBeCloseTo(367.5, 5);
+  });
   it('one item is one shot', () => {
     expect(planShots(1, beatsAt(120, 30), 30)).toHaveLength(1);
     expect(planShots(0, [], 30)).toEqual([]);

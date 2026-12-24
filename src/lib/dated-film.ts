@@ -1,7 +1,8 @@
 /**
  * Films ordered by the date each shot was taken, read from the file itself (a photo's EXIF, a phone clip's
  * MP4/MOV header) in the browser: a trip with its days (travel-video-maker), a year with its months
- * (year-recap-video-maker). The film is cut by `makeHolidayVideo` (holiday-video-maker.ts).
+ * (year-recap-video-maker), one second of every day (one-second-a-day-video-maker). The film is cut by
+ * `makeHolidayVideo` (holiday-video-maker.ts).
  */
 import { isPhoto } from './holiday-video-maker';
 import type { Lang } from '../i18n';
@@ -87,6 +88,28 @@ export function dayCaptions(shots: Shot[], word: (n: number) => string): string[
     if (d === null || d === last) return '';
     last = d;
     return word(d - first + 1);
+  });
+}
+
+/** One shot of each day, the first clip or else the first photo, and the rest. Undated shots all stay. */
+export function onePerDay(shots: Shot[]): { kept: Shot[]; rest: Shot[] } {
+  const best = new Map<number, Shot>();
+  for (const s of shots) {
+    if (!s.at) continue;
+    const day = dayNumber(s.at), now = best.get(day);
+    if (!now || (isPhoto(now.file) && !isPhoto(s.file))) best.set(day, s);
+  }
+  const keep = (s: Shot) => !s.at || best.get(dayNumber(s.at)) === s;
+  return { kept: shots.filter(keep), rest: shots.filter((s) => !keep(s)) };
+}
+
+/** «Jan 3» on the first shot of each day, '' elsewhere and on undated ones. */
+export function dateCaptions(shots: Shot[], lang: Lang): string[] {
+  let last: number | null = null;
+  return shots.map(({ at }) => {
+    if (!at || dayNumber(at) === last) return '';
+    last = dayNumber(at);
+    return at.toLocaleDateString(lang, { day: 'numeric', month: 'short' });
   });
 }
 
