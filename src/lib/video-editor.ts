@@ -25,6 +25,43 @@ export function frameSize(shape: EditorShape, sizes: { width: number; height: nu
   return portrait ? coverFrame(720, 1280, sizes) : coverFrame(1280, 720, sizes);
 }
 
+export interface ClipIntakeOptions<C> {
+  /** Copies `files` under `pick` and spares the copies named in `keep`: the shell's `keepReadable`. */
+  copy: (files: File[], pick: string, keep: string[]) => Promise<File[]>;
+  /** A fresh name for a pick's copies: the shell's `newPick`. */
+  newPick: () => string;
+  /** How many more clips fit, asked when the pick's turn comes. */
+  room: () => number;
+  /** Rejects with the reason the file cannot be a clip. */
+  open: (file: File) => Promise<C>;
+  land: (pick: { clips: C[]; refused: { file: File; error: unknown }[]; leftOut: number }) => void;
+}
+
+/**
+ * Picked files on their way into the timeline. The shell keeps readable copies of the last pick only
+ * and deletes the earlier ones, which is right for a tool that replaces its file. The editor adds: a
+ * second pick deleted the first clips' copies and Export failed with a lost file. So the editor turns
+ * the shell's copying off and copies here, naming every pick whose clips are still in the film.
+ */
+export function clipIntake<C>(o: ClipIntakeOptions<C>): { add: (files: File[]) => Promise<void> } {
+  const inUse = new Set<string>();
+  const add = async (files: File[]) => {
+    const wanted = files.slice(0, Math.max(0, o.room()));
+    const clips: C[] = [], refused: { file: File; error: unknown }[] = [];
+    if (wanted.length) {
+      const pick = o.newPick();
+      const keep = [...inUse];
+      inUse.add(pick);
+      for (const file of await o.copy(wanted, pick, keep)) {
+        try { clips.push(await o.open(file)); } catch (error) { refused.push({ file, error }); }
+      }
+      if (!clips.length) inUse.delete(pick);
+    }
+    o.land({ clips, refused, leftOut: files.length - wanted.length });
+  };
+  return { add };
+}
+
 export interface EditorExport { blob: Blob; duration: number; shots: number; clipsUsed: number }
 
 export async function exportFilm(
