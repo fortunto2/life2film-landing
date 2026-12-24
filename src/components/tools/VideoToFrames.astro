@@ -21,6 +21,7 @@ const WORDS = {
     perSecond: '{n} per second', everyN: 'every {n} s', taking: 'Taking frame {i} of {n}…',
     summary: '<b>{n}</b> frames, one every {step} s', widened: ' — widened to stay under 600 frames',
     zipping: 'Packing the archive…', saved: 'Saved {n} frames.', shown: 'Showing the first {n}.',
+    tooLarge: 'These frames are over 4 GB, more than one ZIP can hold. Choose JPG, a smaller size or fewer frames, and run again.',
     unreadable: 'The phone did not let the browser read that video. Choose it again: this time the file list opens, look for it in Videos or Downloads. If it is only in Google Photos or Drive, download it to the phone first.',
   },
   ru: {
@@ -30,6 +31,7 @@ const WORDS = {
     perSecond: '{n} в секунду', everyN: 'каждые {n} с', taking: 'Кадр {i} из {n}…',
     summary: 'Кадров: <b>{n}</b>, по одному каждые {step} с', widened: ' — шаг увеличен, чтобы уложиться в 600 кадров',
     zipping: 'Собираю архив…', saved: 'Сохранено кадров: {n}.', shown: 'Показаны первые {n}.',
+    tooLarge: 'Кадры занимают больше 4 ГБ, в один ZIP столько не помещается. Выберите JPG, меньший размер или меньше кадров и запустите ещё раз.',
     unreadable: 'Телефон не дал браузеру прочитать это видео. Выберите его ещё раз: теперь откроется список файлов, ищите в «Видео» или «Загрузках». Если оно только в Google Фото или на Диске, сначала скачайте его на телефон.',
   },
 };
@@ -108,7 +110,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   import { openVideo, type VideoSource } from '../../lib/frames';
   import { frameTimes, frameName, baseName, extensionFor } from 'superduper-tools/video-to-frames';
   import { fileFromEvent, keepReadable, newPick } from 'superduper-tools/shell';
-  import { zipStoredBlob } from '../../lib/zip';
+  import { zipStoredBlob, ZipTooLargeError } from '../../lib/zip';
   import { filesPicker, showStatus as status, hideStatus, unreadable } from '../../lib/tool-dom';
 
   const say = toolStrings();
@@ -236,21 +238,17 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
     busy = true;
     try {
       status(w.zipping, 0.5);
-      // One at a time: reading all 600 at once held every frame twice (Blob and buffer) before the
-      // archive even started.
-      const entries: { name: string; data: Uint8Array }[] = [];
-      for (const { name, blob } of images) entries.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
-      const zip = zipStoredBlob(entries);
+      const zip = await zipStoredBlob(images);
       saveBlob(zip, `${baseName(file.name)}-frames.zip`);
-      track('result_saved', { placement: 'result', format: entries[0].name.split('.').pop() ?? 'jpg' }, {
-        frames: entries.length,
+      track('result_saved', { placement: 'result', format: images[0].name.split('.').pop() ?? 'jpg' }, {
+        frames: images.length,
         size_mb: Math.round(zip.size / 104_857.6) / 10,
       });
-      status(fill(w.saved, { n: entries.length }), 1);
+      status(fill(w.saved, { n: images.length }), 1);
       setTimeout(() => { hideStatus(); }, 4000);
     } catch (error) {
       toolFailed('save', error, file);
-      status(error instanceof Error ? error.message : 'Failed.', 1, true);
+      status(error instanceof ZipTooLargeError ? w.tooLarge : error instanceof Error ? error.message : 'Failed.', 1, true);
     } finally {
       busy = false;
     }

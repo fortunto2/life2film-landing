@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { crc32, zipStored, zipStoredBlob } from './zip';
+import { crc32, zipStored, zipStoredBlob, ZipTooLargeError } from './zip';
 
 describe('zip', () => {
   test('crc32 matches the known answer', () => {
@@ -34,7 +34,31 @@ describe('zipStoredBlob', () => {
       { name: 'frame-0001.jpg', data: new Uint8Array([1, 2, 3]) },
       { name: 'frame-0002.jpg', data: new Uint8Array([4, 5]) },
     ];
-    const blob = new Uint8Array(await zipStoredBlob(entries).arrayBuffer());
-    expect([...blob]).toEqual([...zipStored(entries)]);
+    const zip = await zipStoredBlob(entries.map(({ name, data }) => ({ name, blob: new Blob([data]) })));
+    expect(zip.type).toBe('application/zip');
+    expect([...new Uint8Array(await zip.arrayBuffer())]).toEqual([...zipStored(entries)]);
+  });
+
+  test('the files are read one at a time', async () => {
+    let reading = 0, most = 0;
+    class Watched extends Blob {
+      override async arrayBuffer() {
+        most = Math.max(most, ++reading);
+        const bytes = await super.arrayBuffer();
+        reading--;
+        return bytes;
+      }
+    }
+    const files = Array.from({ length: 5 }, (_, i) => ({ name: `frame-${i}.jpg`, blob: new Watched([new Uint8Array([i])]) }));
+    await zipStoredBlob(files);
+    expect(most).toBe(1);
+  });
+
+  test('past 4 GB, where the offsets of a plain ZIP wrap, it is refused before anything is read', async () => {
+    const huge = (size: number) => ({ size, arrayBuffer: async () => { throw new Error('read'); } }) as unknown as Blob;
+    await expect(zipStoredBlob([{ name: 'a.png', blob: huge(2 ** 32 + 1) }])).rejects.toThrow(ZipTooLargeError);
+    // The headers count too: one entry with a 5-letter name takes 108 bytes more than its file.
+    await expect(zipStoredBlob([{ name: 'a.png', blob: huge(2 ** 32 - 1 - 107) }])).rejects.toThrow(ZipTooLargeError);
+    await expect(zipStoredBlob([{ name: 'a.png', blob: huge(2 ** 32 - 1 - 108) }])).rejects.toThrow('read');
   });
 });
