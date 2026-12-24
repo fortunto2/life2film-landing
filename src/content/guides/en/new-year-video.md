@@ -17,7 +17,7 @@ It is a year recap with someone to send it to. Your family is not waiting for a 
 - **One minute, not three.** Everyone watches one minute to the end, including whoever it gets forwarded to. Keep the long cut for yourself.
 - **One song, no long intro.** The first cut lands in the first two seconds; otherwise, on a small screen, the video looks frozen.
 
-In Life2Film, from 1 December, the years-and-months list has a **Happy New Year** row right under the first one: the family cut of the whole year in shooting order, months on screen, title in place. The film of your year is free; longer versions are in Pro. The app spreads the moments across every month instead of filling the film with the summer holiday you shot most.
+In Life2Film, choose the year as the period. From 1 December to 15 January its list opens with **Your year in film**: the whole year in shooting order, months on screen, the year as the title. To send it as a greeting, change the title to «Happy New Year» in the editor. Until 24 December the row under it, **Merry Christmas**, cuts the same year with more weight on people than on scenery; its title can be changed the same way. With the year chosen as the period, the film is free at any length; a film of a month is free up to one minute, longer ones need Pro. The app spreads the moments across every month instead of filling the film with the summer holiday you shot most.
 
 ## 2. The party with music: the video after 1 January
 
@@ -25,7 +25,7 @@ The second video is made from the holiday days: 31 December, the night, the firs
 
 By hand: drop what was shot in a pocket or in the dark, keep three to five seconds of each moment, and put the showiest shot (the countdown, the fireworks, the presents) where the song lifts. Put vertical clips into a vertical video; otherwise half the screen is black.
 
-In Life2Film, from 1 to 10 January, the months-and-days list shows the holiday-days film: only what you shot over the holidays, to music, titled «Happy New Year», days on screen. It is free, like any regular montage. And all of December every day has the **New Year** preset: the same family cut for a single evening, like the office party or the school concert.
+In Life2Film, from 25 December to 10 January, the lists for a month and for a day have a **Christmas** row right under the first one. Choose January and it cuts what you have shot since the 1st, to music, days on screen; for the night of the 31st, choose that day. The title starts as «Merry Christmas»; change it to «Happy New Year» in the editor. The film is free up to one minute, longer ones need Pro. And all of December every day has the **New Year** preset: a family cut titled «New Year» for a single evening, like the office party or the school concert.
 
 ## Music for a New Year video
 

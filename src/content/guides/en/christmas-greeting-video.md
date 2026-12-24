@@ -38,9 +38,9 @@ From 1 December to Christmas Eve, open the year in the calendar. Under the year 
 - keeps the shooting order, puts the month on screen when it changes, and titles the film Merry Christmas;
 - cuts on the beat of the song, and makes the film vertical or horizontal by what you mostly shot.
 
-A film of your year is free; longer versions are in Pro. If it kept too much of one day, tell it in plain words, «more of the kids, less of the beach», and it cuts again.
+With the year chosen as the period, the film is free at any length; a film of a month is free up to one minute, longer ones need Pro. If it kept too much of one day, tell it in plain words, «more of the kids, less of the beach», and it cuts again.
 
-From Christmas Day the row changes to the holiday itself: a film of the holiday's own days, to music, free like every ordinary film. That is the second video, and our [Christmas montage post](/blog/christmas-video-montage/) is about it. For the same year sent as a card, with a QR code for the paper one, see [video Christmas card](/blog/video-christmas-card/).
+From Christmas Day the lists for a day and for a month have a **Christmas** row instead: a film of the holiday's own days, to music, free up to one minute; longer ones need Pro. That is the second video, and our [Christmas montage post](/blog/christmas-video-montage/) is about it. For the same year sent as a card, with a QR code for the paper one, see [video Christmas card](/blog/video-christmas-card/).
 
 ## When to send it
 

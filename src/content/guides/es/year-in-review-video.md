@@ -20,7 +20,7 @@ En Life2Film elige el periodo **Año** y la fila del resumen, que ya lleva el a�
 
 El video en el que nadie piensa y que luego se guarda toda la vida. Todos los clips del año en el orden en que se grabaron, cada uno recortado a sus mejores segundos, hasta diez minutos. Sin música, solo el sonido real. No es para publicar: es para la familia y para ti dentro de diez años.
 
-En Life2Film es el preset **Crónica**. Para un año aparece el primero de la lista: diez minutos de todo seguido es justo lo que vale la pena ver de un año. Mantiene el orden de grabación, no ajusta los cortes a la música y puede mostrar las fechas en pantalla para que se vea qué semana es.
+En Life2Film es el preset **Crónica**. Para un año se llama **El año en imágenes** y es el primero de la lista, salvo del 1 de diciembre al 15 de enero, cuando la abre **Tu año en una película**: los mejores momentos en orden, con los meses en pantalla. La crónica dura hasta diez minutos, mantiene el orden de grabación, no ajusta los cortes a la música y puede mostrar las fechas en pantalla para que se vea qué semana es.
 
 ## 3. Resumen del año para Instagram y TikTok: 15 segundos en vertical
 

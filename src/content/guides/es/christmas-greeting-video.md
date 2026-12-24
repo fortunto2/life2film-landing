@@ -38,9 +38,9 @@ Del 1 de diciembre a Nochebuena, abre el año en el calendario. Debajo de la pel
 - mantiene el orden de grabación, pone el mes en pantalla cuando cambia y titula la película Feliz Navidad;
 - corta al ritmo de la canción y hace la película vertical u horizontal según lo que más grabaste.
 
-Una película de tu año es gratis; las versiones más largas están en Pro. Si se quedó con demasiado de un día, díselo con palabras normales, «más de los niños, menos de la playa», y vuelve a montar.
+Con el año elegido como periodo, la película es gratis sin importar cuánto dure; la de un mes es gratis hasta un minuto y las más largas están en Pro. Si se quedó con demasiado de un día, díselo con palabras normales, «más de los niños, menos de la playa», y vuelve a montar.
 
-Desde el día de Navidad la fila pasa a la fiesta misma: una película de los propios días de fiesta, con música, gratis como cualquier película normal. Ese es el segundo video.
+Desde el día de Navidad, la lista de un día y la de un mes tienen en su lugar la fila **Navidad**: una película de los propios días de fiesta, con música, gratis hasta un minuto; las más largas están en Pro. Ese es el segundo video.
 
 ## Cuándo enviarlo
 

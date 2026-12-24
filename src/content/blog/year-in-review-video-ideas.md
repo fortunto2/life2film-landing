@@ -20,7 +20,7 @@ Three hundred and sixty-five one-second clips, in order. It needs a clip from ev
 
 ## 4. The chronicle
 
-Everything, in order, each clip trimmed to its best seconds, three to ten minutes, dates on screen if you want them. It is not for posting. It is the version you will be glad to have in ten years. In Life2Film: the **Chronicle** preset on the year.
+Everything, in order, each clip trimmed to its best seconds, three to ten minutes, dates on screen if you want them. It is not for posting. It is the version you will be glad to have in ten years. In Life2Film: choose the year, then **The year in frames**, the Chronicle preset for a year.
 
 ## 5. The 15-second reel
 

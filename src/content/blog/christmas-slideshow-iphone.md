@@ -35,7 +35,7 @@ From 1 December the year film leads the calendar, and under it sits **Merry Chri
 - stills are held for a few seconds, clips and Live Photos play as clips, and the cuts land on the beat;
 - the months appear on screen in the order you lived them, under a Merry Christmas title.
 
-The calendar has a filter for **Photos**, **Live Photos**, **Videos** or all of them: if your year is mostly stills, switch to Photos and the film becomes a slideshow. A film of your year is free; longer versions are in Pro. If it picked too much of one trip, tell it in plain words and it cuts again.
+The calendar has a filter for **Photos**, **Live Photos**, **Videos** or all of them: if your year is mostly stills, switch to Photos and the film becomes a slideshow. With the year chosen as the period, the film is free at any length; a film of a month is free up to one minute, longer ones need Pro. If it picked too much of one trip, tell it in plain words and it cuts again.
 
 ## Where the photos go
 

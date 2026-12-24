@@ -26,7 +26,7 @@ From 1 December the year film leads the calendar. Under it, until Christmas Eve,
 - titles the film Merry Christmas and cuts it on the beat of the song;
 - picks vertical or horizontal by what you mostly shot.
 
-A film of your year is free; longer versions are in Pro, for a version you keep. If the card has too much of one week, type what you want, «more of the kids, less of the beach», and it cuts again. Your names go in the message you send with it: «Merry Christmas from all four of us».
+With the year chosen as the period, the film is free at any length; a film of a month is free up to one minute, longer ones need Pro. If the card has too much of one week, type what you want, «more of the kids, less of the beach», and it cuts again. Your names go in the message you send with it: «Merry Christmas from all four of us».
 
 If you shoot more photos than video, switch the calendar to Photos or Live Photos first: a Live Photo is a real second of video with sound, and a still is held on screen for a few seconds, so a year of photos becomes a card too.
 
@@ -39,7 +39,7 @@ If you shoot more photos than video, switch the calendar to Photos or Live Photo
 
 ## Free, and where the clips go
 
-Video card sites and e-card services make you upload your photos and videos to their servers, and many put a watermark or a paywall on the export. Life2Film looks at the clips on the iPhone itself, needs no account, and the free card has no watermark.
+Video card sites and e-card services make you upload your photos and videos to their servers, and many put a watermark or a paywall on the export. Life2Film looks at the clips on the iPhone itself, needs no account, and puts no watermark over the picture: a free film ends with a two-second Life2Film card, which Pro can turn off.
 
 Want the same film without the card framing? The [Christmas greeting video guide](/guides/christmas-greeting-video/) goes deeper on choosing a minute of a year by hand, and [Christmas video montage](/blog/christmas-video-montage/) covers the film of the day itself, after the 25th.
 

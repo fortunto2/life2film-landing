@@ -20,7 +20,7 @@ date: 2026-12-17
 
 ## 4. The chronicle of the year
 
-**Three to ten minutes, for yourselves.** Everything in the order it was shot, each clip trimmed to its best seconds, dates on screen if you want them. Not for posting; for watching together on the 31st, and again in ten years. In Life2Film: the **Chronicle** preset on the year.
+**Three to ten minutes, for yourselves.** Everything in the order it was shot, each clip trimmed to its best seconds, dates on screen if you want them. Not for posting; for watching together on the 31st, and again in ten years. In Life2Film: choose the year, then **The year in frames**, the Chronicle preset for a year; free at any length.
 
 ## 5. The Christmas Eve TV film
 
@@ -32,7 +32,7 @@ date: 2026-12-17
 
 ## 7. Christmas Day itself
 
-**One to two minutes, the evening of the 25th.** The presents, the table, the walk, the video call with the grandparents. From the 25th the Christmas row in Life2Film switches to the holiday's own days, free, to music. Shooting tips are in [Christmas video montage](/blog/christmas-video-montage/).
+**One to two minutes, the evening of the 25th.** The presents, the table, the walk, the video call with the grandparents. From the 25th the lists for a day and for a month in Life2Film have a **Christmas** row that cuts the holiday's own days to music: free up to one minute, two minutes need Pro. Shooting tips are in [Christmas video montage](/blog/christmas-video-montage/).
 
 ## 8. The year in photos
 

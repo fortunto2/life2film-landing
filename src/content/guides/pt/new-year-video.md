@@ -17,7 +17,7 @@ Existem dois vídeos de Ano Novo, e quase sempre eles se misturam. O primeiro vo
 - **Um minuto, não três.** Um minuto todo mundo assiste até o fim, inclusive quem recebe encaminhado. A versão longa fica para você.
 - **Uma música, sem introdução longa.** O primeiro corte chega nos dois primeiros segundos; senão, numa tela pequena o vídeo parece travado.
 
-No Life2Film, desde 1º de dezembro, na lista de anos e meses, logo abaixo da primeira linha, aparece a linha **Feliz Ano Novo**: a montagem de família do ano inteiro em ordem de gravação, com os meses na tela e o título pronto. O filme do seu ano é grátis; as versões mais longas ficam no Pro. O app distribui os momentos entre todos os meses e não enche o vídeo com as férias de verão que você mais gravou.
+No Life2Film, escolha o ano como período. De 1º de dezembro a 15 de janeiro a lista dele começa por **Seu ano em filme**: o ano inteiro em ordem de gravação, com os meses na tela e o ano como título. Para mandar como mensagem, troque o título por «Feliz Ano Novo» no editor. Até 24 de dezembro, a linha logo abaixo, **Feliz Natal**, monta o mesmo ano dando mais peso às pessoas do que à paisagem; o título dela se troca do mesmo jeito. Com o ano escolhido como período, o filme é grátis em qualquer duração; o de um mês é grátis até um minuto, e os mais longos ficam no Pro. O app distribui os momentos entre todos os meses e não enche o vídeo com as férias de verão que você mais gravou.
 
 ## 2. O réveillon com música: o vídeo depois do dia 1º
 
@@ -25,7 +25,7 @@ O segundo vídeo é feito com os dias de festa: o 31 de dezembro, a virada, os p
 
 À mão: descarte o que foi gravado no bolso e no escuro sem luz, deixe de três a cinco segundos de cada momento e coloque a cena mais bonita (a contagem regressiva, os fogos, os pulos das sete ondas) onde a música sobe. Junte os vídeos verticais num vídeo vertical; senão, metade da tela fica preta.
 
-No Life2Film, de 1º a 10 de janeiro, na lista de meses e dias aparece o vídeo dos dias de festa: só o que foi gravado nas festas, com música, com o título «Feliz Ano Novo» e os dias na tela. É grátis, como qualquer montagem normal. E durante todo o mês de dezembro cada dia tem o preset **Ano-Novo**: a mesma montagem de família para o vídeo de uma noite só, como a festa da firma ou a apresentação da escola.
+No Life2Film, de 25 de dezembro a 10 de janeiro, a lista de um mês e a de um dia têm a linha **Natal**, logo abaixo da primeira. Escolha janeiro e ele monta com música o que você gravou desde o dia 1º, com os dias na tela; para a noite do dia 31, escolha esse dia. O título começa como «Feliz Natal»: troque por «Feliz Ano Novo» no editor. O filme é grátis até um minuto; os mais longos ficam no Pro. E durante todo o mês de dezembro cada dia tem o preset **Ano-Novo**: uma montagem de família com o título «Ano-Novo» para o vídeo de uma noite só, como a festa da firma ou a apresentação da escola.
 
 ## Música para um vídeo de Ano Novo
 

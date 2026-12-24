@@ -17,7 +17,7 @@ Bu, yılın özeti, ama bir alıcısı var. Aileniz her kesmesi vuruşta bir kli
 - **Üç dakika değil, bir dakika.** Bir dakikayı herkes sonuna kadar izler, videonun iletildiği kişiler de. Uzun sürümü kendinize saklayın.
 - **Tek şarkı, uzun giriş yok.** İlk kesme ilk iki saniyede gelsin, yoksa küçük ekranda video donmuş gibi görünür.
 
-Life2Film'de 1 Aralık'tan itibaren yıl ve ay listesinde, ilk satırın hemen altında **Mutlu yıllar** satırı durur: yılın tamamından çekim sırasıyla aile kurgusu, aylar yazılı, başlık hazır. Yılınızın filmi ücretsiz, daha uzun sürümler Pro'da. Uygulama anları bütün aylara dağıtır, en çok çektiğiniz tek bir yaz tatiliyle videoyu doldurmaz.
+Life2Film'de 1 Aralık'tan itibaren yıl ve ay listesinde, ilk satırın hemen altında **Mutlu yıllar** satırı durur: yılın tamamından çekim sırasıyla aile kurgusu, aylar yazılı, başlık hazır. Dönem olarak yıl seçiliyse film her uzunlukta ücretsizdir; bir ayın filmi bir dakikaya kadar ücretsiz, daha uzunu Pro'da. Uygulama anları bütün aylara dağıtır, en çok çektiğiniz tek bir yaz tatiliyle videoyu doldurmaz.
 
 ## 2. Müzikli kutlama: 1 Ocak'tan sonraki video
 
@@ -25,7 +25,7 @@ Life2Film'de 1 Aralık'tan itibaren yıl ve ay listesinde, ilk satırın hemen a
 
 Elle: cepte ve ışıksız karanlıkta çekilenleri ayıklayın, her an için üç beş saniye bırakın, en parlak kareyi (geri sayım, havai fişek, hediyelerin açılışı) şarkının yükseldiği yere koyun. Dikey çekilen videoları dikey bir videoda toplayın, yoksa ekranın yarısı siyah kalır.
 
-Life2Film'de 1-10 Ocak arasında ay ve gün listesinde kutlama günlerinin videosu belirir: yalnızca bayramda çekilenler, müzikle, «Mutlu yıllar» başlığı altında, gün yazılarıyla. Her sıradan kurgu gibi ücretsizdir. Aralık boyunca da her günün **Yılbaşı** hazır ayarı vardır: aynı aile kurgusu, tek bir akşamın videosu için, örneğin iş yerindeki kutlama ya da okul gösterisi.
+Life2Film'de 1-10 Ocak arasında ay ve gün listesinde kutlama günlerinin videosu belirir: yalnızca bayramda çekilenler, müzikle, «Mutlu yıllar» başlığı altında, gün yazılarıyla. Bu film bir dakikaya kadar ücretsiz, daha uzunu Pro'da. Aralık boyunca da her günün **Yılbaşı** hazır ayarı vardır: aynı aile kurgusu, tek bir akşamın videosu için, örneğin iş yerindeki kutlama ya da okul gösterisi.
 
 ## Yılbaşı videosu için müzik
 
