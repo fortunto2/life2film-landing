@@ -6,6 +6,8 @@ import * as bitrate from '../lib/bitrate';
 import * as encodeLib from '../lib/encode';
 import * as strings from '../lib/strings';
 import * as toolDom from '../lib/tool-dom';
+import { TOOLS as ENGLISH } from '../lib/tools';
+import { TRANSLATIONS } from '../lib/tools/index';
 import { STATUS } from '../lib/tools-i18n';
 
 /**
@@ -15,6 +17,7 @@ import { STATUS } from '../lib/tools-i18n';
  */
 const TOOLS = ['VideoTrimmer', 'VideoCompressor', 'VideoConverter', 'VideoToMp3'] as const;
 type Tool = (typeof TOOLS)[number];
+const LANGS = Object.keys(STATUS) as Lang[];
 const RUN: Record<Tool, string> = { VideoTrimmer: 'save', VideoCompressor: 'run', VideoConverter: 'run', VideoToMp3: 'run' };
 
 /** What the page's selects and boxes hold before anyone touches them. */
@@ -26,6 +29,13 @@ const DEFAULTS: Record<Tool, Record<string, string>> = {
 };
 
 const source = (tool: Tool) => readFileSync(`src/components/tools/${tool}.astro`, 'utf8');
+
+/** The component's WORDS table: a plain object literal in its frontmatter. */
+const wordsOf = (tool: Tool): Record<Lang, Record<string, string>> => {
+  const literal = source(tool).match(/const WORDS = (\{[\s\S]*?\n\}) satisfies/)?.[1];
+  if (!literal) throw new Error(`${tool} has no WORDS table`);
+  return new Function(`return ${literal}`)();
+};
 
 const PROBE = {
   duration: 60, width: 1920, height: 1080, size: 50 * 1024 ** 2, videoCodec: 'avc', audioCodec: 'aac',
@@ -63,6 +73,7 @@ function start(tool: Tool, { lang = 'en' as Lang, probe = async (_file: File): P
   const el = (id: string) => (nodes[id] ??= new Node());
   for (const [id, value] of Object.entries(DEFAULTS[tool])) el(id).value = value;
   el('i18n').dataset.strings = JSON.stringify(STATUS[lang]);
+  el('words').dataset.words = JSON.stringify(wordsOf(tool)[lang]);
   vi.stubGlobal('document', { getElementById: el });
 
   // OPFS as the shell uses it: a pick's copy is readable until a later pick drops its folder.
@@ -110,6 +121,8 @@ function start(tool: Tool, { lang = 'en' as Lang, probe = async (_file: File): P
   }, {});
 
   return {
+    /** Everything the script has put on the page, tags stripped. */
+    shown: () => Object.values(nodes).map((n) => `${n.textContent}\n${n.innerHTML.replace(/<[^>]+>/g, ' ')}`).join('\n'),
     el, encode, toolFailed, saveBlob, readable,
     pick: (file: File) => el('drop').fire('drop', { dataTransfer: { files: [file] } }),
     run: () => el(RUN[tool]).fire('click'),
@@ -184,4 +197,72 @@ describe('VideoConverter: what happens to the picture', () => {
     expect((await convert('avc', 'mp4', { resolution: '1280' })).before).toBe('Your browser will encode this as AVC.');
     expect((await convert('hevc', 'webm')).before).toBe('Your browser will encode this as VP9.');
   });
+});
+
+/** Latin words a translated page may show: formats, codecs, units, services. */
+const NAMES = /\b(?:MP3|MP4|MOV|WebM|WAV|OGG|QuickTime|HEVC|AVC|VP9|H\.264|ProRes|Chrome|Edge|Discord|Nitro|Basic|WhatsApp|avc|aac|hevc|KB|MB|GB|kbps|px|p)\b/g;
+const latin = (text: string) => (text.replace(NAMES, ' ').match(/[A-Za-z]{2,}/g) ?? []);
+
+describe.each(TOOLS)('%s: its words', (tool) => {
+  it('has every word in every language', () => {
+    const words = wordsOf(tool);
+    expect(Object.keys(words).sort()).toEqual([...LANGS].sort());
+    for (const lang of LANGS) {
+      expect(Object.keys(words[lang]), lang).toEqual(Object.keys(words.en));
+      for (const [key, text] of Object.entries(words[lang])) {
+        const slots = (t: string) => (t.match(/\{\w+\}/g) ?? []).sort();
+        expect(text.trim(), `${lang} ${key}`).not.toBe('');
+        expect(slots(text), `${lang} ${key}`).toEqual(slots(words.en[key]));
+      }
+    }
+  });
+  it('writes no control in English into the markup', () => {
+    const markup = source(tool).split(/^---$/m)[2].replace(/<(style|script)>[\s\S]*?<\/\1>/g, '');
+    const text = (markup.match(/>[^<>]+</g) ?? []).map((piece: string) => piece.replace(/\{[^}]*\}/g, ''));
+    const labels = markup.match(/aria-label="[^"]*"/g) ?? [];
+    expect([...text.flatMap(latin), ...labels]).toEqual([]);
+  });
+  it('shows a Russian and an Arabic visitor nothing in English, from the pick to the saved file', async () => {
+    const FILES = [
+      PROBE,
+      { ...PROBE, size: 300_000 }, // far below what its resolution needs, and below every preset
+      { ...PROBE, duration: 36_000 }, // ten hours do not fit any preset
+      { ...PROBE, width: 0, height: 0, videoCodec: null, size: 300_000 }, // sound only
+    ];
+    // What the trimmer says about copying waits for the owner (item 15): only its other modes are read here.
+    const modes = tool === 'VideoTrimmer' ? ['reencode', 'size'] : [''];
+    for (const lang of ['ru', 'ar'] as const) for (const mode of modes) for (const probed of FILES) {
+      const page = start(tool, { lang, probe: async () => probed });
+      page.el('mode').value = mode;
+      page.pick(video('a.mp4'));
+      await settle();
+      page.el('mode').fire('change');
+      expect(latin(page.shown()), lang).toEqual([]);
+      page.run();
+      await settle();
+      if (tool === 'VideoCompressor') page.el('save').fire('click');
+      expect(page.saveBlob, lang).toHaveBeenCalled();
+      expect(latin(page.shown()), lang).toEqual([]);
+    }
+  });
+});
+
+describe('the buttons a FAQ names', () => {
+  const SLUGS = { 'video-trimmer': 'VideoTrimmer', 'video-compressor': 'VideoCompressor', 'video-converter': 'VideoConverter', 'video-to-mp3': 'VideoToMp3' } as const;
+  it.each(LANGS)('exist on the %s page under that name', (lang) => {
+    const missing = Object.entries(SLUGS).flatMap(([slug, tool]) => {
+      const faq = (lang === 'en' ? ENGLISH.find((t) => t.slug === slug)?.faq : TRANSLATIONS[lang]?.[slug]?.faq) ?? [];
+      expect(faq.length).toBeGreaterThan(0);
+      // English writes the label's dash as a colon.
+      const labels = Object.values(wordsOf(tool)[lang]).map((label) => (lang === 'en' ? label.replace(' — ', ': ') : label).toLowerCase());
+      return faq.flatMap(({ a }) => [...a.matchAll(/"([^"]+)"|«([^»]+)»/g)].map((m) => m[1] ?? m[2]))
+        .filter((quote) => !labels.some((label) => label.includes(quote.toLowerCase())))
+        .map((quote) => `${slug}: ${quote}`);
+    });
+    expect(missing).toEqual([]);
+  });
+});
+
+it('the size presets still hold the two words the tools translate', () => {
+  for (const word of ['Custom…', 'email']) expect(bitrate.presetOptions().split(word)).toHaveLength(2);
 });

@@ -11,6 +11,90 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 
 /**
+ * The tool's own words. Every language has every word: cut-tools.test.ts.
+ */
+const WORDS = {
+  en: {
+    to: 'Convert to', mp4: 'plays everywhere', webm: 'smaller, for the web', wav: 'audio only',
+    resolution: 'Resolution', keep: 'Keep original', run: 'Convert',
+    planAudio: 'WAV keeps only the audio, uncompressed — expect a large file.',
+    planCopy: 'The picture is copied as it is ({codec}), without re-encoding.',
+    planKeepHevc: 'This browser cannot turn HEVC into H.264, so the picture stays HEVC and some players will not open it.',
+    planEncode: 'Your browser will encode this as {codec}.',
+    planNone: 'Your browser cannot encode {format} video. Chrome or Edge usually can.',
+    inside: 'Inside', noVideo: 'no video', length: 'Length', size: 'Size',
+    empty: 'That file is empty (0 bytes). Choose another one.', camera: 'Browsers cannot open ProRes or raw camera formats.',
+  },
+  es: {
+    to: 'Convertir a', mp4: 'se abre en todas partes', webm: 'más pequeño, para la web', wav: 'solo audio',
+    resolution: 'Resolución', keep: 'Mantener la original', run: 'Convertir',
+    planAudio: 'WAV guarda solo el audio, sin comprimir: el archivo será grande.',
+    planCopy: 'La imagen se copia tal cual ({codec}), sin recodificar.',
+    planKeepHevc: 'Este navegador no puede pasar HEVC a H.264, así que la imagen sigue en HEVC y algunos reproductores no la abrirán.',
+    planEncode: 'Tu navegador lo codificará como {codec}.',
+    planNone: 'Tu navegador no puede codificar vídeo {format}. Chrome o Edge suelen poder.',
+    inside: 'Contiene', noVideo: 'sin vídeo', length: 'Duración', size: 'Tamaño',
+    empty: 'Ese archivo está vacío (0 bytes). Elige otro.', camera: 'Los navegadores no abren ProRes ni formatos raw de cámara.',
+  },
+  pt: {
+    to: 'Converter para', mp4: 'abre em qualquer lugar', webm: 'menor, para a web', wav: 'só o áudio',
+    resolution: 'Resolução', keep: 'Manter a original', run: 'Converter',
+    planAudio: 'O WAV guarda só o áudio, sem compressão: o arquivo será grande.',
+    planCopy: 'A imagem é copiada como está ({codec}), sem recodificar.',
+    planKeepHevc: 'Este navegador não consegue passar HEVC para H.264, então a imagem continua em HEVC e alguns players não vão abri-la.',
+    planEncode: 'Seu navegador vai codificar em {codec}.',
+    planNone: 'Seu navegador não consegue codificar vídeo {format}. O Chrome ou o Edge normalmente conseguem.',
+    inside: 'Contém', noVideo: 'sem vídeo', length: 'Duração', size: 'Tamanho',
+    empty: 'Esse arquivo está vazio (0 bytes). Escolha outro.', camera: 'Navegadores não abrem ProRes nem formatos raw de câmera.',
+  },
+  id: {
+    to: 'Konversi ke', mp4: 'bisa diputar di mana saja', webm: 'lebih kecil, untuk web', wav: 'audio saja',
+    resolution: 'Resolusi', keep: 'Tetap seperti asli', run: 'Konversi',
+    planAudio: 'WAV hanya menyimpan audio tanpa kompresi: berkasnya akan besar.',
+    planCopy: 'Gambarnya disalin apa adanya ({codec}), tanpa pengodean ulang.',
+    planKeepHevc: 'Peramban ini tidak bisa mengubah HEVC menjadi H.264, jadi gambarnya tetap HEVC dan sebagian pemutar tidak akan membukanya.',
+    planEncode: 'Peramban Anda akan mengodekannya sebagai {codec}.',
+    planNone: 'Peramban Anda tidak bisa mengodekan video {format}. Chrome atau Edge biasanya bisa.',
+    inside: 'Isi', noVideo: 'tanpa video', length: 'Durasi', size: 'Ukuran',
+    empty: 'Berkas itu kosong (0 byte). Pilih yang lain.', camera: 'Peramban tidak bisa membuka ProRes atau format mentah kamera.',
+  },
+  ar: {
+    to: 'حوّل إلى', mp4: 'يعمل في كل مكان', webm: 'أصغر، للويب', wav: 'الصوت فقط',
+    resolution: 'الدقة', keep: 'أبقِ الأصلية', run: 'تحويل',
+    planAudio: 'يحفظ WAV الصوت وحده بلا ضغط: توقّع ملفًا كبيرًا.',
+    planCopy: 'تُنسخ الصورة كما هي ({codec}) بلا إعادة ترميز.',
+    planKeepHevc: 'لا يستطيع هذا المتصفح تحويل HEVC إلى H.264، لذا تبقى الصورة HEVC ولن تفتحها بعض المشغّلات.',
+    planEncode: 'سيرمّزه متصفحك بصيغة {codec}.',
+    planNone: 'لا يستطيع متصفحك ترميز فيديو {format}. كروم أو إيدج يستطيعان ذلك عادةً.',
+    inside: 'المحتوى', noVideo: 'بلا فيديو', length: 'المدة', size: 'الحجم',
+    empty: 'هذا الملف فارغ (0 بايت). اختر ملفًا آخر.', camera: 'لا تفتح المتصفحات ProRes ولا صيغ الكاميرا الخام.',
+  },
+  ru: {
+    to: 'Конвертировать в', mp4: 'открывается везде', webm: 'меньше, для веба', wav: 'только звук',
+    resolution: 'Разрешение', keep: 'Как в исходнике', run: 'Конвертировать',
+    planAudio: 'WAV хранит только звук, без сжатия: файл будет большим.',
+    planCopy: 'Картинка копируется как есть ({codec}), без перекодирования.',
+    planKeepHevc: 'Этот браузер не может перевести HEVC в H.264, поэтому картинка останется в HEVC и часть плееров её не откроет.',
+    planEncode: 'Браузер закодирует это в {codec}.',
+    planNone: 'Ваш браузер не умеет кодировать видео в {format}. Chrome или Edge обычно умеют.',
+    inside: 'Внутри', noVideo: 'нет видео', length: 'Длительность', size: 'Размер',
+    empty: 'Этот файл пустой (0 байт). Выберите другой.', camera: 'Браузеры не открывают ProRes и сырые форматы камер.',
+  },
+  tr: {
+    to: 'Şuna dönüştür', mp4: 'her yerde açılır', webm: 'daha küçük, web için', wav: 'yalnızca ses',
+    resolution: 'Çözünürlük', keep: 'Özgün hâliyle kalsın', run: 'Dönüştür',
+    planAudio: 'WAV yalnızca sesi, sıkıştırmadan saklar: dosya büyük olur.',
+    planCopy: 'Görüntü olduğu gibi kopyalanır ({codec}), yeniden kodlanmaz.',
+    planKeepHevc: 'Bu tarayıcı HEVC görüntüyü H.264 yapamıyor; görüntü HEVC kalır ve bazı oynatıcılar açamaz.',
+    planEncode: 'Tarayıcınız bunu {codec} olarak kodlayacak.',
+    planNone: 'Tarayıcınız {format} video kodlayamıyor. Chrome veya Edge genellikle yapabilir.',
+    inside: 'İçerik', noVideo: 'video yok', length: 'Süre', size: 'Boyut',
+    empty: 'Bu dosya boş (0 bayt). Başka bir dosya seçin.', camera: 'Tarayıcılar ProRes ya da ham kamera biçimlerini açamaz.',
+  },
+} satisfies Record<Lang, Record<string, string>>;
+const words = WORDS[lang];
+
+/**
  * The video-converter interface: markup and behaviour, with no page metadata.
  *
  * Separated from the page so the localised routes can render exactly the same tool. The
@@ -19,7 +103,7 @@ const { lang = 'en' } = Astro.props;
 ---
 
 <div class="tool" slot="tool" data-film="subject">
-    <ToolStrings lang={lang} />
+    <ToolStrings lang={lang} words={words} />
     <ToolDrop lang={lang} accept="video/*,audio/*" formats="MP4, MOV (H.264), WebM" />
 
     <div id="editor" hidden>
@@ -27,19 +111,19 @@ const { lang = 'en' } = Astro.props;
 
       <div class="controls">
         <label class="control">
-          <span class="muted">Convert to</span>
+          <span class="muted">{words.to}</span>
           <select id="container">
-            <option value="mp4" selected>MP4 — plays everywhere</option>
-            <option value="webm">WebM — smaller, for the web</option>
+            <option value="mp4" selected>MP4 — {words.mp4}</option>
+            <option value="webm">WebM — {words.webm}</option>
             <option value="mov">MOV — QuickTime</option>
-            <option value="wav">WAV — audio only</option>
+            <option value="wav">WAV — {words.wav}</option>
           </select>
         </label>
 
         <label class="control" id="resolutionControl">
-          <span class="muted">Resolution</span>
+          <span class="muted">{words.resolution}</span>
           <select id="resolution">
-            <option value="0" selected>Keep original</option>
+            <option value="0" selected>{words.keep}</option>
             <option value="1920">1080p</option>
             <option value="1280">720p</option>
             <option value="854">480p</option>
@@ -47,7 +131,7 @@ const { lang = 'en' } = Astro.props;
         </label>
 
         <span class="spacer"></span>
-        <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">Convert</button>
+        <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
       </div>
 
       <div id="support" class="support muted" hidden></div>
@@ -63,16 +147,16 @@ const { lang = 'en' } = Astro.props;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { toolStrings, fill, el, baseName } from '../../lib/strings';
+  import { toolStrings, toolWords, fill, el, baseName } from '../../lib/strings';
   import { keepReadable, newPick } from 'superduper-tools/shell';
-  import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onePick, onPick, readFailure } from '../../lib/tool-dom';
   import {
     probe, encode, saveBlob, encodableCodec, copyableCodecs, outputSize, loadMediabunny, formatBytes, preciseClock,
     CONTAINER_EXTENSION, type Container, type Probe,
-    cannotReadMessage,
   } from '../../lib/encode';
 
   const say = toolStrings();
+  const w = toolWords();
 
   const drop = el<HTMLLabelElement>('drop');
   const fileInput = el<HTMLInputElement>('file');
@@ -123,12 +207,10 @@ const { lang = 'en' } = Astro.props;
       note.classList.toggle('bad', bad);
       note.textContent = text;
     };
-    const codecName = (info?.videoCodec ?? '').toUpperCase();
     switch (plan(container)) {
-      case 'audio': return tell('WAV keeps only the audio, uncompressed — expect a large file.');
-      case 'copy': return tell(`The picture is copied as it is (${codecName}), without re-encoding.`);
-      case 'keep-hevc':
-        return tell('This browser cannot turn HEVC into H.264, so the picture stays HEVC and some players will not open it.', true);
+      case 'audio': return tell(w.planAudio);
+      case 'copy': return tell(fill(w.planCopy, { codec: (info?.videoCodec ?? '').toUpperCase() }));
+      case 'keep-hevc': return tell(w.planKeepHevc, true);
     }
 
     try {
@@ -137,8 +219,8 @@ const { lang = 'en' } = Astro.props;
       const codec = await encodableCodec(container);
       // Another output was chosen while the browser answered: its own call writes the note.
       if (el<HTMLSelectElement>('container').value !== container || plan(container) !== 'encode') return;
-      if (codec) tell(`Your browser will encode this as ${codec.toUpperCase()}.`);
-      else tell(`Your browser cannot encode ${container.toUpperCase()} video. Chrome or Edge usually can.`, true);
+      if (codec) tell(fill(w.planEncode, { codec: codec.toUpperCase() }));
+      else tell(fill(w.planNone, { format: container.toUpperCase() }), true);
     } catch {
       note.hidden = true;
     }
@@ -162,15 +244,15 @@ const { lang = 'en' } = Astro.props;
       el('editor').hidden = false;
       hideStatus();
       el('facts').innerHTML =
-        `<span>Inside: <b>${info.videoCodec ?? 'no video'}${info.hasAudio ? ` + ${info.audioCodec}` : ''}</b></span>` +
-        `<span>Resolution: <b>${info.width ? `${info.width}×${info.height}` : '—'}</b></span>` +
-        `<span>Length: <b>${preciseClock(info.duration)}</b></span>` +
-        `<span>Size: <b>${formatBytes(info.size)}</b></span>`;
+        `<span>${w.inside}: <b>${info.videoCodec ?? w.noVideo}${info.hasAudio ? ` + ${info.audioCodec}` : ''}</b></span>` +
+        `<span>${w.resolution}: <b>${info.width ? `${info.width}×${info.height}` : '—'}</b></span>` +
+        `<span>${w.length}: <b>${preciseClock(info.duration)}</b></span>` +
+        `<span>${w.size}: <b>${formatBytes(info.size)}</b></span>`;
 
       await showPlan();
     } catch (error) {
       toolFailed('open', error, chosen);
-      status(cannotReadMessage(chosen, error, 'Browsers cannot open ProRes or raw camera formats.'), 1, true);
+      status(readFailure(chosen, error, say.cannotRead, w.empty, w.camera), 1, true);
     }
   }
 
@@ -211,15 +293,11 @@ const { lang = 'en' } = Astro.props;
 
       saveBlob(blob, `${name}.${CONTAINER_EXTENSION[container]}`);
       track('result_saved', { placement: 'result', format: container }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
-      status(`Saved — ${formatBytes(blob.size)} ${container.toUpperCase()}.`, 1);
+      status(fill(say.saved, { size: `${formatBytes(blob.size)} ${container.toUpperCase()}` }), 1);
       setTimeout(() => { hideStatus(); }, 5000);
     } catch (error) {
       toolFailed('run', error, file);
-      status(
-        error instanceof Error ? `Conversion failed — ${error.message}` : 'Conversion failed.',
-        1,
-        true,
-      );
+      status(fill(say.failed, { reason: error instanceof Error ? error.message : '?' }), 1, true);
     } finally {
       busy = false;
       release();

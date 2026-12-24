@@ -5,6 +5,7 @@
  */
 
 import type { StatusFn } from 'superduper-tools/shell';
+import { fill } from './strings';
 
 /**
  * Show `message` in the status line; `fraction` (0..1) moves the bar; `isError` styles it as a failure.
@@ -73,6 +74,16 @@ export function onePick({ newPick, keepReadable }: Pick<typeof import('superdupe
       return () => { held = ''; };
     },
   };
+}
+
+/**
+ * The line shown when a picked file cannot be opened, in the page's language: an empty file says so
+ * (`empty`), and a reason that ends in a full stop does not get a second one.
+ */
+export function readFailure(file: File, error: unknown, cannotRead: string, empty: string, hint = ''): string {
+  if (file.size === 0) return empty;
+  const reason = error instanceof Error ? error.message.trim().replace(/[.\s]+$/, '') : '';
+  return `${fill(cannotRead, { reason: reason || '?' })}.${hint ? ` ${hint}` : ''}`;
 }
 
 /** Whether an open failed because the browser could not read the file's bytes at all (`openVideo` puts `head=unreadable:…` in the context). */
