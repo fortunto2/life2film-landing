@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { TOOLS, TOOL } from '../../lib/tools';
+import { sharedFaq } from '../../lib/tools/shared-faq';
 
 /**
  * Markdown twins of the tool pages.
@@ -44,7 +45,7 @@ ${tool.code}
 }
 ## Questions
 
-${tool.faq.map(({ q, a }) => `**${q}**\n\n${a}`).join('\n\n')}
+${[...tool.faq, ...sharedFaq(tool.slug, 'en')].map(({ q, a }) => `**${q}**\n\n${a}`).join('\n\n')}
 
 ## Related
 

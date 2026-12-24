@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { TOOLS } from '../lib/tools';
+import { sharedFaq } from '../lib/tools/shared-faq';
 import { SKILL } from '../lib/skill';
 
 /**
@@ -40,7 +41,7 @@ ${tool.code ? `\n## From code\n\n\`\`\`js\n${tool.code}\n\`\`\`\n` : ''}${
   }
 ## Questions
 
-${tool.faq.map(({ q, a }) => `**${q}**\n\n${a}`).join('\n\n')}
+${[...tool.faq, ...sharedFaq(tool.slug, 'en')].map(({ q, a }) => `**${q}**\n\n${a}`).join('\n\n')}
 `,
 ).join('\n')}
 

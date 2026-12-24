@@ -7,6 +7,7 @@ import { TRANSLATIONS, toolName, localesFor, toolPath } from '../lib/tools/index
 import { CHROME, PHONE_LINK, asTranslation } from '../lib/tools-i18n';
 import { localePath, type Lang } from '../i18n';
 import { relatedForTool } from '../lib/related';
+import { sharedFaq } from '../lib/tools/shared-faq';
 import { HOWTO } from '../lib/tool-howto';
 import { SHORT_WORDS } from '../lib/short-words';
 import { TOOL_VIDEOS, TOOL_SHORTS, videoFiles, shortFiles, isoDuration } from '../lib/tool-videos';
@@ -72,6 +73,7 @@ const waitMode = base.starts ?? 'run';
 
 // The words for this locale, or the English original when there is no translation yet.
 const tool = lang === 'en' ? asTranslation(base) : TRANSLATIONS[lang]?.[slug] ?? asTranslation(base);
+const faq = [...tool.faq, ...sharedFaq(slug, lang)];
 const chrome = CHROME[lang];
 // A song is on the table on both pages: the offer that names cutting to a track's beat fits there.
 // A line about what the app would do with THIS result where the locale wrote one; the general lines otherwise.
@@ -165,7 +167,7 @@ const jsonLd = {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: tool.faq.map(({ q, a }) => ({
+      mainEntity: faq.map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
@@ -406,6 +408,14 @@ const jsonLd = {
           if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tabs); else tabs();
         </script>
         <script>
+          import { dropOldCopies } from 'superduper-tools/shell';
+          import { dropOldResults } from '../lib/sink';
+          // A visitor's film stays on their disk one day at most (Rustam, 2026-12-25), and a browser can only
+          // delete on a visit: so on every tool page, not only when the next file is picked.
+          void dropOldCopies();
+          void dropOldResults();
+        </script>
+        <script>
           import { track } from '../lib/track';
           import { deviceOf } from '../lib/waitlist';
           import { turnstileFor } from 'superduper-site-kit/turnstile-client';
@@ -519,7 +529,7 @@ const jsonLd = {
             article and how-to above stay open; questions folded; one folded agent block; up to six
             tools of the same group as cards. Every tool is still linked from every page, by the
             header's Tools menu (Base.astro), not by a list of all of them here. */}
-        <FaqList heading={chrome.questions} items={tool.faq} class="block-gap" />
+        <FaqList heading={chrome.questions} items={faq} class="block-gap" />
 
         <AgentUse slug={slug} name={base.name} lang={lang}>
           {base.code && base.prompt && base.agentJob && (

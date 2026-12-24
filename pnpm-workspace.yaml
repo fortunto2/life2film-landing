@@ -7,7 +7,7 @@ allowBuilds:
   protobufjs: false
   # Our own shared package, a git dependency that builds itself on install. pnpm 11 matches a git
   # dependency only by its full spec with the commit, so this line changes when the package moves.
-  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#90b0e387cd11261fd04c5210bfa0a95532827bac: true
+  superduper-tools@git+file:///Users/rustam/startups/shared/superduper-tools#612641ca461a15fcee23d0f11984e95a6e7cd708: true
   superduper-site-kit@git+file:///Users/rustam/startups/shared/superduper-site-kit#1714502071bf968249168beea0596c12a0aa12fc: true
 # pnpm 11 refuses packages published less than a day ago (minimumReleaseAge, a supply-chain guard).
 # life2film-engine is our own build from the sibling repository, published minutes before it is

@@ -258,6 +258,15 @@ async function sweep(dir: FileSystemDirectoryHandle): Promise<void> {
   for (const name of names) if (!open.has(lockOf(name.split('-')[0]))) await dir.removeEntry(name).catch(() => undefined);
 }
 
+/** Deletes, when a tool page opens, the results closed tabs left: without this they waited for the next big one. */
+export async function dropOldResults(): Promise<void> {
+  try {
+    await sweep(await (await navigator.storage.getDirectory()).getDirectoryHandle(OPFS_DIR));
+  } catch {
+    // no OPFS, no Web Locks, or nothing was ever written
+  }
+}
+
 /** The lock, then one sweep, before this tab's first file. Without the lock the result stays in memory. */
 let ready: Promise<void> | undefined;
 

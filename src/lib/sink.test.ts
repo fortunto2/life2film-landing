@@ -138,6 +138,18 @@ describe('results on disk', () => {
     expect(b.files).not.toContain(first);
   });
 
+  it('opening a page clears what closed tabs left and spares an open tab', async () => {
+    const b = browser();
+    await (await b.tab()).save();
+    const [closed] = b.files;
+    b.locks.clear();
+    await (await b.tab()).save();
+    b.files.add(closed); // that save swept it too: put it back, as if nobody had saved since
+    await (await b.tab()).dropOldResults();
+    expect(b.files.size).toBe(1);
+    expect(b.files).not.toContain(closed);
+  });
+
   it('without a Web Lock the result stays in memory, where no other tab can delete it', async () => {
     const b = browser();
     vi.stubGlobal('navigator', { storage: navigator.storage, locks: { request: async () => { throw new Error('denied'); } } });
