@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { fileFacts, failureReason, noteSource, toolFailed, track } from './track';
+import { fileFacts, failureReason, noteSource, toolFailed, toolFailedProps, track } from './track';
 import { noteInput } from './source-facts';
 
 type Call = [string, Record<string, string>?, Record<string, number>?];
@@ -105,6 +105,39 @@ describe('failureReason', () => {
   test('keeps the error type when it carries meaning', () => {
     const e = new DOMException('Encoder failed', 'NotSupportedError');
     expect(failureReason(e)).toBe('NotSupportedError: Encoder failed');
+  });
+});
+
+describe('names of the visitor\'s files', () => {
+  const file = (name: string) => new File(['x'], name);
+  const sent = (error: unknown, picked?: File | File[]) => {
+    const { reason, cfg } = toolFailedProps('run', error, picked);
+    return { reason, cfg };
+  };
+
+  test('a name the error carries is removed, whatever the caller passed', () => {
+    const error = Object.assign(new Error('This browser cannot decode Anna wedding.mov (hevc).'), {
+      fileNames: ['Anna wedding.mov'],
+      context: 'track=Anna wedding.mov',
+    });
+    for (const picked of [undefined, file('first.mp4'), [file('first.mp4')]]) {
+      const { reason, cfg } = sent(error, picked);
+      expect(reason).toBe('This browser cannot decode <file> (hevc).');
+      expect(cfg).toContain('track=<file>');
+      expect(cfg).not.toContain('Anna');
+    }
+  });
+
+  test('every file of a list is removed, the longest name first', () => {
+    const error = Object.assign(new Error('b.mov, then Anna b.mov'), { context: 'Anna b.mov' });
+    expect(sent(error, [file('b.mov'), file('Anna b.mov')])).toEqual({ reason: '<file>, then <file>', cfg: 'copy=orig <file>' });
+  });
+
+  test('a name across the length limit is removed whole, not cut in half and kept', () => {
+    const long = `${'x'.repeat(150)} Anna wedding.mov`;
+    const error = Object.assign(new Error(long), { fileNames: ['Anna wedding.mov'], context: `${'x'.repeat(40)}${long}` });
+    const { reason, cfg } = sent(error);
+    expect(`${reason} ${cfg}`).not.toContain('Anna');
   });
 });
 
