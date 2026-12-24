@@ -84,7 +84,7 @@ and [how to make your own Memories video on iPhone](/blog/make-your-own-memories
 ### How do I create a highlight video from a Google Photos album?
 
 Open the album, tap **+** then **Highlight video** (on the web: Create → Highlight video), pick the
-people or things to feature and the length. If the button is missing, the album is shared from
+people or things to feature; Google sets the length. If the button is missing, the album is shared from
 someone else's account or the app needs an update.
 
 ### Can I make one without Google Photos?
