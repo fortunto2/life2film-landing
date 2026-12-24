@@ -225,10 +225,11 @@ describe('the spoken language', () => {
     expect(speechLanguage('en', [])).toBe('en');
     expect(speechLanguage('tr', ['en-US'])).toBe('tr');
   });
-  it('a language chosen before the script loaded stays', () => {
-    const page = openPage('AutoSubtitles', { browser: ['ru'], before: (el) => { el('language').value = 'fr'; } });
+  it.each(['AutoSubtitles', 'ShortCaptions'])('%s preselects the browser language, and one chosen before the script loaded stays', (component) => {
+    const modules = { '../../lib/subtitles': subtitlesLib };
+    expect(openPage(component, { browser: ['ru'], modules }).el('language').value).toBe('ru');
+    const page = openPage(component, { browser: ['ru'], modules, before: (el) => { el('language').value = 'fr'; } });
     expect(page.el('language').value).toBe('fr');
-    expect(openPage('AutoSubtitles', { browser: ['ru'] }).el('language').value).toBe('ru');
   });
   it('the feature lists state the number of languages the list has, in every language', () => {
     for (const slug of ['auto-subtitles', 'tiktok-captions']) {
@@ -284,6 +285,27 @@ describe('a file the phone withdraws after the pick', () => {
     // …and the saved file is named after the video that was burned, not after the one picked meanwhile.
     await vi.waitFor(() => expect(saveBlob).toHaveBeenCalledOnce());
     expect(saveBlob.mock.calls[0][1]).toBe('copy of a-subtitled.mp4');
+  });
+  it.each(['AutoSubtitles', 'BurnSubtitles'])('%s: a slow copy of an earlier pick does not replace the latest one', async (component) => {
+    const copied: Record<string, () => void> = {};
+    const keepReadable = vi.fn(([f]: File[]) => new Promise<File[]>((resolve) => { copied[f.name] = () => resolve([new File(['x'], `copy of ${f.name}`)]); }));
+    const work = vi.fn((_file: File) => new Promise(() => {}));
+    const page = openPage(component, { modules: {
+      'superduper-tools/shell': { keepReadable },
+      '../../lib/transcribe': { ...transcribeLib, transcribe: work },
+      '../../lib/subtitles': { ...subtitlesLib, burnSubtitles: work },
+    } });
+    if (component === 'BurnSubtitles') {
+      pick(page.el('subs'), srt());
+      await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(2)); // subtitles, their first line
+    }
+    pick(page.el('file'), clip('a.mp4'));
+    pick(page.el('file'), clip('b.mp4'));
+    copied['b.mp4']();
+    copied['a.mp4']();
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(work).toHaveBeenCalledOnce());
+    expect(work.mock.calls[0][0].name).toBe('copy of b.mp4');
   });
 });
 
