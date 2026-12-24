@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { crossfadeJoin } from './audio-join';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { crossfadeJoin, joinAudio } from './audio-join';
 
 describe('crossfadeJoin', () => {
   it('butts the two together when there is no overlap', () => {
@@ -21,5 +21,18 @@ describe('crossfadeJoin', () => {
   });
   it('never overlaps more than the shorter piece', () => {
     expect(crossfadeJoin(new Float32Array(10), new Float32Array(5), 50).length).toBe(10);
+  });
+});
+
+describe('a file that cannot be decoded', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('names itself to the person, and carries the name apart so that analytics can take it out', async () => {
+    vi.stubGlobal('AudioContext', class {
+      decodeAudioData() { return Promise.reject(new DOMException('Decoding failed', 'EncodingError')); }
+      close() {}
+    });
+    const files = ['Anna birthday.mp3', 'b.mp3'].map((name) => new File(['not a song'], name, { type: 'audio/mpeg' }));
+    const error = await joinAudio(files, { crossfade: 0, format: 'wav' }).catch((e: unknown) => e);
+    expect(error).toMatchObject({ message: expect.stringContaining('Anna birthday.mp3'), fileNames: ['Anna birthday.mp3'] });
   });
 });

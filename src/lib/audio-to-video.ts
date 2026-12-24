@@ -80,8 +80,10 @@ export async function audioToVideo(audio: File, o: AudioToVideoOptions): Promise
   bgc.fillStyle = '#111';
   bgc.fillRect(0, 0, w, h);
   if (o.image) {
+    const { name } = o.image;
     const bmp = await createImageBitmap(o.image).catch(() => {
-      throw new Error(`${o.image!.name}: this browser cannot open that image. JPG, PNG and WebP work.`);
+      // `fileNames`: what track.ts takes out of the text before the failure is counted; names are personal.
+      throw Object.assign(new Error(`${name}: this browser cannot open that image. JPG, PNG and WebP work.`), { fileNames: [name] });
     });
     const cover = Math.max(w / bmp.width, h / bmp.height);
     bgc.filter = 'blur(30px) brightness(0.5)';

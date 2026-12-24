@@ -28,7 +28,8 @@ async function decode(file: File, rate: number | null): Promise<AudioBuffer> {
     node.start();
     return await off.startRendering();
   } catch {
-    throw new Error(`${file.name}: this browser cannot decode it. Try MP3, M4A or WAV.`);
+    // `fileNames`: what track.ts takes out of the text before the failure is counted; names are personal.
+    throw Object.assign(new Error(`${file.name}: this browser cannot decode it. Try MP3, M4A or WAV.`), { fileNames: [file.name] });
   } finally {
     void ctx.close();
   }
