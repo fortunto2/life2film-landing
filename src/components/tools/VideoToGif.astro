@@ -57,13 +57,15 @@ const words = WORDS[lang] ?? WORDS.en!;
   const say = toolStrings();
   const w = toolWords();
   let source: VideoSource | null = null;
+  /** What a run is reading: the next pick leaves it open (a seek in a released video never ends), the run closes it. */
+  let reading: VideoSource | null = null;
 
   /** The latest pick: a probe that answers after the next file was chosen must not describe that file. */
   let current: File | null = null;
 
   async function open(chosen: File, status: StatusFn) {
     current = chosen;
-    source?.release();
+    if (source !== reading) source?.release();
     source = null;
     try {
       status(say.reading);
@@ -85,29 +87,33 @@ const words = WORDS[lang] ?? WORDS.en!;
     onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       if (!source) return;
-      const start = Math.max(0, Math.min(Number(el<HTMLInputElement>('start').value) || 0, source.duration - 0.1));
+      const film = (reading = source);
+      const start = Math.max(0, Math.min(Number(el<HTMLInputElement>('start').value) || 0, film.duration - 0.1));
       let len = Number(el<HTMLInputElement>('len').value) || 4;
       if (len > 15) { len = 15; el<HTMLInputElement>('len').value = '15'; }
-      len = Math.min(len, source.duration - start);
+      len = Math.min(len, film.duration - start);
       const fps = Number(el<HTMLSelectElement>('fps').value);
-      const width = Math.min(Number(el<HTMLSelectElement>('width').value), source.width);
-      // frameAt scales the LONG edge; for a portrait clip that is the height.
-      const longEdge = source.height > source.width ? Math.round((width * source.height) / source.width) : width;
+      const width = Math.min(Number(el<HTMLSelectElement>('width').value), film.width);
       const count = Math.max(1, Math.round(len * fps));
       const delay = Math.round(1000 / fps);
       const gif = GIFEncoder();
-      for (let i = 0; i < count; i++) {
-        const frame = await source.frameAt(start + i / fps, longEdge);
-        const rgba = new Uint8Array(frame.width * frame.height * 4);
-        for (let p = 0, q = 0; p < frame.rgb24.length; p += 3, q += 4) {
-          rgba[q] = frame.rgb24[p];
-          rgba[q + 1] = frame.rgb24[p + 1];
-          rgba[q + 2] = frame.rgb24[p + 2];
-          rgba[q + 3] = 255;
+      try {
+        for (let i = 0; i < count; i++) {
+          const frame = await film.frameAt(start + i / fps, width);
+          const rgba = new Uint8Array(frame.width * frame.height * 4);
+          for (let p = 0, q = 0; p < frame.rgb24.length; p += 3, q += 4) {
+            rgba[q] = frame.rgb24[p];
+            rgba[q + 1] = frame.rgb24[p + 1];
+            rgba[q + 2] = frame.rgb24[p + 2];
+            rgba[q + 3] = 255;
+          }
+          const palette = quantize(rgba, 256);
+          gif.writeFrame(applyPalette(rgba, palette), frame.width, frame.height, { palette, delay });
+          status(fill(say.working, { n: Math.round(((i + 1) / count) * 100) }), (i + 1) / count);
         }
-        const palette = quantize(rgba, 256);
-        gif.writeFrame(applyPalette(rgba, palette), frame.width, frame.height, { palette, delay });
-        status(fill(say.working, { n: Math.round(((i + 1) / count) * 100) }), (i + 1) / count);
+      } finally {
+        reading = null;
+        if (source !== film) film.release();
       }
       gif.finish();
       const blob = new Blob([gif.bytes() as BlobPart], { type: 'image/gif' });

@@ -60,6 +60,7 @@ function mount(component: string, words: Record<string, string>, modules: Record
   before(el);
   vi.stubGlobal('document', { getElementById: el, createElement: () => new FakeElement(), body: new FakeElement() });
   vi.stubGlobal('addEventListener', () => {});
+  vi.stubGlobal('URL', { createObjectURL: () => 'blob:', revokeObjectURL() {} });
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
 
   // OPFS as superduper-tools' shell uses it: a pick deletes this page's other folders, except those it is told to keep.
@@ -79,6 +80,21 @@ function mount(component: string, words: Record<string, string>, modules: Record
       });
     }),
   };
+  /** `mountTool` as far as a run goes: the latest pick is handed on, the button waits for the run. */
+  const mountTool = (o: { onFiles: Function; run: Function; onError: Function }) => {
+    let files: File[] = [];
+    let busy = false;
+    el('drop').addEventListener('drop', (e) => {
+      files = [...(e as { dataTransfer: { files: File[] } }).dataTransfer.files];
+      o.onFiles(files, 'drop', toolDom.showStatus);
+    });
+    el('run').addEventListener('click', async () => {
+      if (busy) return;
+      busy = el('run').disabled = true;
+      try { await o.run({ files, file: files[0], status: toolDom.showStatus }); } catch (error) { toolDom.showStatus(o.onError(error, files), 1, true); }
+      busy = el('run').disabled = false;
+    });
+  };
   const saved: Array<{ blob: Blob; name: string }> = [];
   const track = { track: vi.fn(), toolFailed: vi.fn(), fileChosen: vi.fn() };
   const encode = {
@@ -87,7 +103,7 @@ function mount(component: string, words: Record<string, string>, modules: Record
     formatBytes: (n: number) => `${n} B`,
   };
   const all: Record<string, object> = {
-    strings, 'tool-dom': toolDom, track, shell, 'failure-text': { explainFailure: () => null }, ...modules, encode: { ...encode, ...modules.encode },
+    strings, 'tool-dom': toolDom, track, shell: { ...shell, mountTool }, 'failure-text': { explainFailure: () => null }, ...modules, encode: { ...encode, ...modules.encode },
   };
   const script = source(component).match(/<script>([\s\S]*)<\/script>/)![1];
   const js = ts.transpileModule(script, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -200,5 +216,61 @@ describe('scene detector', () => {
     tool.drop(video('b.mp4'));
     await settle();
     expect(tool.openVideo.mock.calls.map(([f]) => f.name)).toEqual(['b.mp4']);
+  });
+});
+
+describe('video to GIF', () => {
+  /** A 1080x1920 clip whose seeks, as in a browser, never end once it is released. */
+  const portrait = () => {
+    let open = true;
+    const widths: number[] = [];
+    return {
+      widths, duration: 4, width: 1080, height: 1920, release: vi.fn(() => { open = false; }),
+      frameAt: async (_at: number, width: number) => {
+        await settle();
+        if (!open) return new Promise<never>(() => {});
+        widths.push(width);
+        return { width, height: Math.round((width * 1920) / 1080), rgb24: new Uint8Array(3) };
+      },
+    };
+  };
+  function page() {
+    const opened: Array<ReturnType<typeof portrait>> = [];
+    const written: number[][] = [];
+    const tool = mount('VideoToGif', table('VideoToGif', 'WORDS').en, {
+      gifenc: {
+        GIFEncoder: () => ({ writeFrame: (_: unknown, w: number, h: number) => { written.push([w, h]); }, finish() {}, bytes: () => new Uint8Array(1) }),
+        quantize: () => [], applyPalette: () => [],
+      },
+      frames: { openVideo: async () => { opened.push(portrait()); return opened.at(-1); } },
+    }, (el) => { el('width').value = '480'; el('fps').value = '10'; });
+    return { ...tool, opened, written };
+  }
+
+  it('the width asked for is the width of the frames, also for a portrait clip', async () => {
+    const tool = page();
+    tool.drop(video('a.mp4'));
+    await settle();
+    tool.el('len').value = '0.5';
+    tool.el('run').fire('click');
+    await vi.waitFor(() => expect(tool.saved).toHaveLength(1));
+    expect(tool.written).toEqual(Array(5).fill([480, 853]));
+  });
+
+  it('a file picked while a GIF is made does not stop it, and is open for the next run', async () => {
+    const tool = page();
+    tool.drop(video('a.mp4'));
+    await settle();
+    tool.el('len').value = '0.5';
+    tool.el('run').fire('click');
+    await settle();
+    tool.drop(video('b.mp4'));
+    await vi.waitFor(() => expect(tool.saved.map((s) => s.name)).toEqual(['a.gif']));
+    await settle();
+    expect(tool.el('run').disabled).toBe(false);
+    expect(tool.opened.map((s) => s.release.mock.calls.length)).toEqual([1, 0]);
+    tool.el('len').value = '0.1';
+    tool.el('run').fire('click');
+    await vi.waitFor(() => expect(tool.saved.map((s) => s.name)).toEqual(['a.gif', 'b.gif']));
   });
 });
