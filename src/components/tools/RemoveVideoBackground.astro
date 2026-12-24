@@ -45,6 +45,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { replaceBackground, type Backdrop } from '../../lib/video-background';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { savedLine } from '../../lib/sound/sound-end';
 
   const w = toolWords();
   const kind = el<HTMLSelectElement>('kind');
@@ -73,7 +74,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
       const base = baseName(file.name);
       saveBlob(r.blob, `${base}-background.mp4`);
       track('result_saved', { placement: 'result', backdrop: kind.value }, { seconds: Math.round(r.duration) });
-      status(w.saved.replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);
+      status(savedLine(w.saved.replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), r), 1);
     },
   });
 </script>

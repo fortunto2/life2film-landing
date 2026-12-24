@@ -41,6 +41,7 @@ const COLORS = [['#ffffff', '⬜'], ['#ff2d55', '🟥'], ['#ffcc00', '🟨'], ['
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { addProgressBar, type BarPosition } from '../../lib/progress-bar';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { savedLine } from '../../lib/sound/sound-end';
 
   const w = toolWords();
 
@@ -50,10 +51,10 @@ const COLORS = [['#ffffff', '⬜'], ['#ff2d55', '🟥'], ['#ffcc00', '🟨'], ['
     run: async ({ file, status }) => {
       const color = el<HTMLSelectElement>('color').value;
       const pos = el<HTMLSelectElement>('pos').value as BarPosition;
-      const { blob, duration } = await addProgressBar(file, color, pos, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
+      const { blob, duration, soundEndsAt } = await addProgressBar(file, color, pos, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(blob, `${baseName(file.name)}-progress.mp4`);
       track('result_saved', { placement: 'result', pos }, { seconds: Math.round(duration) });
-      status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
+      status(savedLine(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), { soundEndsAt }), 1);
     },
   });
 

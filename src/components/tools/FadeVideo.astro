@@ -41,6 +41,7 @@ const LENGTHS = [0, 0.5, 1, 2, 3];
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { fadeVideo } from '../../lib/fade';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { savedLine } from '../../lib/sound/sound-end';
 
   const w = toolWords();
 
@@ -50,10 +51,10 @@ const LENGTHS = [0, 0.5, 1, 2, 3];
     run: async ({ file, status }) => {
       const fin = Number(el<HTMLSelectElement>('fin').value);
       const fout = Number(el<HTMLSelectElement>('fout').value);
-      const { blob, duration } = await fadeVideo(file, fin, fout, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
+      const { blob, duration, soundEndsAt } = await fadeVideo(file, fin, fout, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(blob, `${baseName(file.name)}-fade.mp4`);
       track('result_saved', { placement: 'result' }, { seconds: Math.round(duration), fade_in: fin, fade_out: fout });
-      status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
+      status(savedLine(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), { soundEndsAt }), 1);
     },
   });
 

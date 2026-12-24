@@ -301,6 +301,17 @@ describe('the renderers hand sound over beside the picture', () => {
     expect(given.filter((g) => g === 'closed')).toHaveLength(1);
   });
 
+  it.each(Object.entries(renderers))('%s: says where the sound ends when the decoder gave up, and only then', async (name, render) => {
+    expect((await render()).soundEndsAt).toBeUndefined();
+    Object.assign(fake, { pieces: [[0, 1], [1, 1]], fails: true });
+    // 2 s of the source; the cut took out 1.5 to 2, so its result is silent from 1.5
+    expect((await render()).soundEndsAt).toBeCloseTo(name.startsWith('ranges') ? 1.5 : 2);
+    fake.fails = false; // the same short track, ended by itself: not a fault
+    expect((await render()).soundEndsAt).toBeUndefined();
+    Object.assign(fake, { pieces: [[0, 3]], fails: true }); // a clipped last moment
+    expect((await render()).soundEndsAt).toBeUndefined();
+  });
+
   it('a clip whose sound cannot be read gets no sound track', async () => {
     Object.assign(fake, { pieces: [], fails: true });
     await redrawVideo(film, {});

@@ -5,6 +5,7 @@
 import { soundBeside, trackStereo } from './audio-io';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { withSoftwareRetry } from './failure-text';
+import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { canvasesAt } from './decode/frames-at';
 
 export { FPS };
@@ -20,11 +21,13 @@ export type Decorate = (ctx: OffscreenCanvasRenderingContext2D, t: number, durat
 
 export interface RedrawOptions { fin?: number; fout?: number; decorate?: Decorate; inset?: number; background?: string }
 
-export function redrawVideo(file: File, o: RedrawOptions, onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
+export interface Redrawn extends SoundEnd { blob: Blob; duration: number }
+
+export function redrawVideo(file: File, o: RedrawOptions, onProgress?: (f: number) => void): Promise<Redrawn> {
   return withSoftwareRetry((acceleration) => redrawOnce(file, o, acceleration, onProgress));
 }
 
-async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-preference' | 'prefer-software', onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
+async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-preference' | 'prefer-software', onProgress?: (f: number) => void): Promise<Redrawn> {
   const fin = o.fin ?? 0, fout = o.fout ?? 0;
   const clip = await openVideo(file);
   const { audio, duration, width, height } = clip;
@@ -64,5 +67,5 @@ async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-prefer
   await sound?.(Infinity);
   const blob = await out.finish();
   onProgress?.(1);
-  return { blob, duration };
+  return { blob, duration, ...soundEnd(pcm?.stopped, duration) };
 }

@@ -4,7 +4,7 @@
  * drawn alone. Near flakes are larger, faster and brighter than far ones (parallax), each sways on
  * its own phase. A video keeps its sound and size (redraw.ts); a photo becomes a silent 8-second MP4.
  */
-import { redrawVideo } from './redraw';
+import { redrawVideo, type Redrawn } from './redraw';
 import { FPS, canvasMp4 } from './canvas-out';
 import { cover } from './blur-fill';
 import { openPhoto } from './photo';
@@ -124,7 +124,7 @@ export function photoFrame(width: number, height: number): [number, number] {
   return [even(width), even(height)];
 }
 
-export async function addSnow(file: File, o: SnowOptions, onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number; photo: boolean }> {
+export async function addSnow(file: File, o: SnowOptions, onProgress?: (f: number) => void): Promise<Redrawn & { photo: boolean }> {
   if (!isPhotoFile(file)) {
     const r = await redrawVideo(file, { decorate: (ctx, t, duration, w, h) => drawSnow(ctx, t, duration, w, h, o) }, onProgress);
     return { ...r, photo: false };

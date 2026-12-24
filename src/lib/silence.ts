@@ -7,6 +7,7 @@ import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { RATE, soundBeside, trackStereo, type Stereo } from './audio-io';
 import { noteInput } from './source-facts';
+import { UNREAD_TAIL, soundEnd, type SoundEnd } from './sound/sound-end';
 import { canvasesAt } from './decode/frames-at';
 
 export const WINDOW = 0.02;
@@ -56,9 +57,6 @@ export function keepRanges(rms: Float32Array, duration: number, threshold: numbe
 /** dBFS (e.g. -40) to linear RMS. */
 export const fromDb = (db: number) => 10 ** (db / 20);
 
-/** How much of the end may go unread before the cut is refused, in seconds: a clipped last packet is common. */
-const UNREAD_TAIL = 1;
-
 /**
  * The levels, with what the decoder never read counted as loud: its zeros are not a pause, and cutting
  * them deleted the rest of the film. More than a moment unread is refused with the decoder's own error:
@@ -88,7 +86,7 @@ export async function removeSilence(file: File, thresholdDb: number, minSilence:
   const before = L.length / RATE;
   const ranges = keepRanges(heard(windowRms(mono, RATE), before, pcm.stopped), before, fromDb(thresholdDb), minSilence);
   if (!ranges.length) throw new Error('Nothing louder than the threshold was found. Try a lower threshold.');
-  const r = await renderRanges(file, ranges, onProgress, [L, R]);
+  const r = await renderRanges(file, ranges, onProgress, pcm);
   return { blob: r.blob, before: r.before, after: r.after, cuts: Math.max(0, ranges.length - 1) };
 }
 
@@ -111,17 +109,23 @@ function joinedSound(L: Float32Array, R: Float32Array, ranges: [number, number][
   return [oL, oR];
 }
 
+/** The second of the source `at`, on the cut timeline: how much of `ranges` lies before it. */
+export function keptBefore(ranges: [number, number][], at: number): number {
+  return ranges.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, at) - a), 0);
+}
+
 /**
  * Keep only `ranges` (seconds, ascending, non-overlapping) of a video, joined in order: picture and
  * sound together, 5 ms ramps at every join. `pcm` skips decoding the sound again when the caller has it.
  */
-export async function renderRanges(file: File, ranges: [number, number][], onProgress?: (f: number) => void, pcm?: [Float32Array, Float32Array]): Promise<{ blob: Blob; before: number; after: number }> {
+export async function renderRanges(file: File, ranges: [number, number][], onProgress?: (f: number) => void, pcm?: Stereo): Promise<{ blob: Blob; before: number; after: number } & SoundEnd> {
   const clip = await openVideo(file);
   const { audio, duration: before, width, height } = clip;
   ranges = ranges.map(([a, b]) => [Math.max(0, a), Math.min(before, b)] as [number, number]).filter(([a, b]) => b - a > 1 / FPS);
   if (!ranges.length) throw new Error('Nothing would be left.');
   onProgress?.(0);
-  const [L, R] = pcm ?? (audio && (await trackStereo(audio, before))) ?? [new Float32Array(0), new Float32Array(0)];
+  pcm ??= (await trackStereo(audio, before)) ?? [new Float32Array(0), new Float32Array(0)];
+  const [L, R] = pcm;
   const after = ranges.reduce((s, [a, b]) => s + (b - a), 0);
   const out = await canvasMp4(width, height, L.length > 0);
   const { ctx, vsource, asource } = out;
@@ -148,5 +152,5 @@ export async function renderRanges(file: File, ranges: [number, number][], onPro
   await sound?.(Infinity);
   const blob = await out.finish();
   onProgress?.(1);
-  return { blob, before, after };
+  return { blob, before, after, ...soundEnd(pcm.stopped && { ...pcm.stopped, at: keptBefore(ranges, pcm.stopped.at) }, after) };
 }

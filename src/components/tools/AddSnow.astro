@@ -52,6 +52,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { savedLine } from '../../lib/sound/sound-end';
   import { showable } from '../../lib/photo';
   import { addSnow, drawSnow, isPhotoFile, PHOTO_SECONDS, type Density, type FlakeSize, type SnowOptions, type When } from '../../lib/snow';
 
@@ -104,7 +105,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       const r = await addSnow(file, o, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(r.blob, `${baseName(file.name, r.photo ? 'photo' : 'video')}-snow.mp4`);
       track('result_saved', { placement: 'result', kind: r.photo ? 'photo' : 'video', density: o.density, size: o.size, when: o.when }, { seconds: Math.round(r.duration), size_mb: Math.round(r.blob.size / 104_857.6) / 10 });
-      status((r.photo ? w.photo : w.saved).replace('{size}', formatBytes(r.blob.size)).replace('{len}', preciseClock(r.duration)), 1);
+      status(savedLine((r.photo ? w.photo : w.saved).replace('{size}', formatBytes(r.blob.size)).replace('{len}', preciseClock(r.duration)), r), 1);
     },
   });
 </script>

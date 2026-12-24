@@ -9,6 +9,7 @@ import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { soundBeside, trackStereo } from './audio-io';
 import { canvasesAt } from './decode/frames-at';
 import { cover } from './blur-fill';
+import { soundEnd, type SoundEnd } from './sound/sound-end';
 
 export type Backdrop = { kind: 'blur'; radius: number } | { kind: 'color'; color: string } | { kind: 'image'; image: ImageBitmap };
 
@@ -64,7 +65,7 @@ export function outputSize(w: number, h: number): [number, number] {
   return [even(w), even(h)];
 }
 
-export async function replaceBackground(file: File, backdrop: Backdrop, onProgress?: (stage: 'model' | 'render', f: number) => void): Promise<{ blob: Blob; duration: number }> {
+export async function replaceBackground(file: File, backdrop: Backdrop, onProgress?: (stage: 'model' | 'render', f: number) => void): Promise<{ blob: Blob; duration: number } & SoundEnd> {
   onProgress?.('model', 0);
   const seg = await loadSegmenter();
   const src = await openVideo(file);
@@ -130,5 +131,5 @@ export async function replaceBackground(file: File, backdrop: Backdrop, onProgre
   await sound?.(Infinity);
   const blob = await out.finish();
   onProgress?.('render', 1);
-  return { blob, duration: k / FPS };
+  return { blob, duration: k / FPS, ...soundEnd(pcm?.stopped, k / FPS) };
 }
