@@ -195,6 +195,22 @@ describe.each(Object.keys(TOOLS) as Array<keyof typeof TOOLS>)('%s and a file th
   });
 });
 
+describe.each(Object.keys(TOOLS) as Array<keyof typeof TOOLS>)('%s on a slow page', (name) => {
+  it('takes the files picked before its script loaded, and clears the input so they can be picked again', async () => {
+    const render = vi.fn(async (_files: File[]) => {});
+    const [main, other] = name === 'AddLogo' ? [[video('a.mp4')], [image('logo.png')]] : [[...PICKS[name].first, ...PICKS[name].second], []];
+    const tool = TOOLS[name](render, (el) => {
+      Object.assign(el('file'), { files: main, value: 'C:\\fakepath\\a.mp4' });
+      el('logo').files = other;
+    });
+    await settle();
+    tool.el('run').fire('click');
+    await settle();
+    expect(names(render.mock.calls[0][0])).toEqual(GIVEN[name]);
+    expect(tool.el('file').value).toBe('');
+  });
+});
+
 describe('a failure that names a file', () => {
   it('Photos to Video, whose slideshow names the photo or the song it could not open, hands the name on as fileNames', async () => {
     const tool = TOOLS.PhotosToVideo(async (files) => { throw new Error(`${files.at(-1)!.name}: this browser cannot decode it.`); });

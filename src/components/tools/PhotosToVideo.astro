@@ -53,7 +53,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { makeSlideshow, type Shape } from '../../lib/slideshow';
   import { namingFiles } from '../../lib/split-screen';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import { keepReadable, newPick } from 'superduper-tools/shell';
 
   const say = toolStrings();
@@ -99,7 +99,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     el('editor').hidden = photos.length === 0;
   }
 
-  function addFiles(list: FileList | null | undefined, how: 'picker' | 'drop') {
+  function addFiles(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     const all = [...(list ?? [])];
     const song = all.find((f) => f.type.startsWith('audio/') || /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name));
     if (song) { [music] = keep([song]); el('songName').textContent = w.song.replace('{name}', song.name); el('songName').hidden = false; }
@@ -139,15 +139,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   });
 
-  // The input is cleared after each pick (addFiles has copied the list by then): without it, removing a
-  // file from the list and choosing the same one again fires no `change`, and nothing is added.
-  for (const id of ['file', 'more', 'song']) {
-    el<HTMLInputElement>(id).addEventListener('change', (e) => {
-      const input = e.target as HTMLInputElement;
-      addFiles(input.files, 'picker');
-      input.value = '';
-    });
-  }
+  for (const id of ['file', 'more', 'song']) onPick(el<HTMLInputElement>(id), (fs) => addFiles(fs, 'picker'));
   dropHover(drop);
   drop.addEventListener('drop', (e) => addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
 </script>

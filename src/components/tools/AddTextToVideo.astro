@@ -48,7 +48,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { burnSubtitles } from '../../lib/subtitles';
   import { probe } from '../../lib/encode';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import { keepReadable, newPick } from 'superduper-tools/shell';
 
   const say = toolStrings();
@@ -78,7 +78,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     el('facts').replaceChildren(...parts.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
   }
 
-  async function take(list: FileList | null | undefined, how: 'picker' | 'drop') {
+  function take(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     for (const f of [...(list ?? [])]) {
       if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
         [video] = keep([f]);
@@ -118,7 +118,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   });
 
-  el<HTMLInputElement>('file').addEventListener('change', (e) => void take((e.target as HTMLInputElement).files, 'picker'));
+  onPick(el<HTMLInputElement>('file'), (fs) => take(fs, 'picker'));
   dropHover(drop);
-  drop.addEventListener('drop', (e) => void take((e as DragEvent).dataTransfer?.files, 'drop'));
+  drop.addEventListener('drop', (e) => take((e as DragEvent).dataTransfer?.files, 'drop'));
 </script>

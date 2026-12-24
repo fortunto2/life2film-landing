@@ -98,7 +98,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { el, toolStrings, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { explainFailure } from '../../lib/failure-text';
-  import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import { keepReadable, newPick } from 'superduper-tools/shell';
   import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type Shape } from '../../lib/holiday-video-maker';
   import { openPhoto, showable } from '../../lib/photo';
@@ -236,7 +236,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     words = next;
   }
 
-  function addFiles(list: FileList | null | undefined, how: 'picker' | 'drop') {
+  function addFiles(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     const all = [...(list ?? [])];
     const song = all.find(isSong);
     const chosen = all.filter((f) => isPhoto(f) || isClip(f));
@@ -257,21 +257,10 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   el<HTMLSelectElement>('track').addEventListener('change', (e) => {
     if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
   });
-  el<HTMLInputElement>('song').addEventListener('change', (e) => {
-    const input = e.target as HTMLInputElement;
-    const f = input.files?.[0];
-    if (f) { fileChosen(f, 'picker'); keep([f], ([kept]) => setOwn(kept)); }
-    input.value = '';
-  });
+  onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); keep([f], ([kept]) => setOwn(kept)); });
   el('title').addEventListener('input', drawPreview);
   el('shape').addEventListener('change', drawPreview);
-  for (const id of ['file', 'more']) {
-    el<HTMLInputElement>(id).addEventListener('change', (e) => {
-      const input = e.target as HTMLInputElement;
-      addFiles(input.files, 'picker'); // copies the list, so clearing the input is safe
-      input.value = '';
-    });
-  }
+  for (const id of ['file', 'more']) onPick(el<HTMLInputElement>(id), (fs) => addFiles(fs, 'picker'));
   dropHover(drop);
   drop.addEventListener('drop', (e) => addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
 
