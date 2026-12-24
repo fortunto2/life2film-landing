@@ -49,23 +49,39 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { burnSubtitles } from '../../lib/subtitles';
   import { probe } from '../../lib/encode';
   import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
 
   const say = toolStrings();
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
-  let video: File | null = null;
+  // Each pick is copied into OPFS: Android Chrome stops letting a page read a picked file minutes later
+  // (superduper-tools shell). `pick` is the folder the copy is in: a new pick names every folder still in
+  // use, or the shell would clear it. One pick is copied at a time, so that list is right when it starts.
+  interface Entry { file: File; pick: string }
+  let video: Entry | null = null;
+  let running: Entry[] = [];
   let busy = false;
+  let keeping: Promise<void> = Promise.resolve();
+
+  function keep(files: File[]): Entry[] {
+    const pick = newPick();
+    const entries = files.map((file) => ({ file, pick }));
+    keeping = keeping
+      .then(() => keepReadable(files, pick, [...running, video].flatMap((e) => e ?? []).map((e) => e.pick)))
+      .then((kept) => kept.forEach((file, i) => { entries[i].file = file; }));
+    return entries;
+  }
 
   function facts() {
     const parts: string[] = [];
-    if (video) parts.push(`${w.video}: ${video.name}`);
+    if (video) parts.push(`${w.video}: ${video.file.name}`);
     el('facts').replaceChildren(...parts.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
   }
 
   async function take(list: FileList | null | undefined, how: 'picker' | 'drop') {
     for (const f of [...(list ?? [])]) {
       if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
-        video = f;
+        [video] = keep([f]);
         fileChosen(f, how);
       }
     }
@@ -79,22 +95,25 @@ const words = WORDS[lang] ?? WORDS.en!;
     if (!video || !text) { status(w.need, 1, true); return; }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    const [film] = (running = [video]);
+    status(fill(say.working, { n: 0 }), 0);
+    await keeping;
     try {
-      status(fill(say.working, { n: 0 }), 0);
-      const { duration } = await probe(video);
-      const result = await burnSubtitles(video, [{ start: 0, end: duration + 1, text }], {
+      const { duration } = await probe(film.file);
+      const result = await burnSubtitles(film.file, [{ start: 0, end: duration + 1, text }], {
         size: el<HTMLSelectElement>('size').value as 's' | 'm' | 'l',
         position: el<HTMLSelectElement>('pos').value as 'bottom' | 'top',
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
       });
-      saveBlob(result.blob, `${baseName(video.name, 'video')}-text.mp4`);
+      saveBlob(result.blob, `${baseName(film.file.name, 'video')}-text.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)), 1);
     } catch (error) {
-      toolFailed('run', error, video);
+      toolFailed('run', error, film.file);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      running = [];
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

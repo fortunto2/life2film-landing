@@ -53,17 +53,33 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { makeSlideshow, type Shape } from '../../lib/slideshow';
   import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
 
   const say = toolStrings();
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
-  let files: File[] = [];
-  let music: File | null = null;
+  // Each pick is copied into OPFS: Android Chrome stops letting a page read a picked file minutes later
+  // (superduper-tools shell). `pick` is the folder the copy is in: a new pick names every folder still in
+  // use, or the shell would clear it. One pick is copied at a time, so that list is right when it starts.
+  interface Entry { file: File; pick: string }
+  let photos: Entry[] = [];
+  let music: Entry | null = null;
+  let running: Entry[] = [];
   let busy = false;
+  let keeping: Promise<void> = Promise.resolve();
+
+  function keep(files: File[]): Entry[] {
+    const pick = newPick();
+    const entries = files.map((file) => ({ file, pick }));
+    keeping = keeping
+      .then(() => keepReadable(files, pick, [...running, ...photos, ...(music ? [music] : [])].map((e) => e.pick)))
+      .then((kept) => kept.forEach((file, i) => { entries[i].file = file; }));
+    return entries;
+  }
 
   function render() {
     const list = el('clips');
-    list.replaceChildren(...files.map((f, i) => {
+    list.replaceChildren(...photos.map(({ file: f }, i) => {
       const li = document.createElement('li');
       const name = document.createElement('span');
       name.textContent = `${f.name} · ${formatBytes(f.size)}`;
@@ -74,43 +90,49 @@ const words = WORDS[lang] ?? WORDS.en!;
         return b;
       };
       li.append(name,
-        mk(w.up, '↑', () => { [files[i - 1], files[i]] = [files[i], files[i - 1]]; }, i === 0),
-        mk(w.down, '↓', () => { [files[i + 1], files[i]] = [files[i], files[i + 1]]; }, i === files.length - 1),
-        mk(w.remove, '×', () => { files.splice(i, 1); }));
+        mk(w.up, '↑', () => { [photos[i - 1], photos[i]] = [photos[i], photos[i - 1]]; }, i === 0),
+        mk(w.down, '↓', () => { [photos[i + 1], photos[i]] = [photos[i], photos[i + 1]]; }, i === photos.length - 1),
+        mk(w.remove, '×', () => { photos.splice(i, 1); }));
       return li;
     }));
-    el('editor').hidden = files.length === 0;
+    el('editor').hidden = photos.length === 0;
   }
 
   function addFiles(list: FileList | null | undefined, how: 'picker' | 'drop') {
     const all = [...(list ?? [])];
     const song = all.find((f) => f.type.startsWith('audio/') || /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name));
-    if (song) { music = song; el('songName').textContent = w.song.replace('{name}', song.name); el('songName').hidden = false; }
+    if (song) { [music] = keep([song]); el('songName').textContent = w.song.replace('{name}', song.name); el('songName').hidden = false; }
     const chosen = all.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif|heic)$/i.test(f.name));
     if (!chosen.length) { if (song) render(); return; }
     fileChosen(chosen[0], how);
-    files.push(...chosen);
+    photos.push(...keep(chosen));
     hideStatus();
     render();
   }
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (busy) return;
-    if (files.length < 1) { status(w.two, 1); return; }
+    if (photos.length < 1) { status(w.two, 1); return; }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    // The list as it was at the click: it can be reordered, cut and added to while this one is made.
+    const [shown, song] = [[...photos], music];
+    running = song ? [...shown, song] : shown;
+    status(fill(say.working, { n: 0 }), 0);
+    await keeping;
+    const files = shown.map((e) => e.file);
     try {
-      status(fill(say.working, { n: 0 }), 0);
       const shape = el<HTMLSelectElement>('shape').value as Shape;
-      const result = await makeSlideshow(files, { shape, perPhoto: Number(el<HTMLSelectElement>('per').value) || 3, music, onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p) });
+      const result = await makeSlideshow(files, { shape, perPhoto: Number(el<HTMLSelectElement>('per').value) || 3, music: song?.file, onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p) });
       saveBlob(result.blob, `photos-${files.length}.mp4`);
-      track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), music: String(!!music), clips: String(Math.min(files.length, 50)) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
+      track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), music: String(!!song), clips: String(Math.min(files.length, 50)) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
     } catch (error) {
       toolFailed('run', error, files[0]);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      running = [];
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

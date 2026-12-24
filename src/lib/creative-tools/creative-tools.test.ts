@@ -1,0 +1,195 @@
+/**
+ * The client scripts of the logo, text, split screen, collage, slideshow and holiday film tools and of the
+ * recorders, run as they are written in the `.astro` files against a small fake page and a fake OPFS.
+ */
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import * as datedFilm from '../dated-film';
+import * as holidayVideoMaker from '../holiday-video-maker';
+import * as strings from '../strings';
+import * as toolDom from '../tool-dom';
+import { STATUS } from '../tools-i18n';
+
+const source = (component: string) => readFileSync(`src/components/tools/${component}.astro`, 'utf8');
+
+/** The component's words, by language. */
+function wordsOf(component: string): Record<string, Record<string, string>> {
+  const body = source(component).match(/^const WORDS[^=]*= (\{[\s\S]*?^\})/m)![1];
+  return new Function(`return ${body}`)();
+}
+
+class FakeElement {
+  hidden = false; disabled = false; checked = false;
+  textContent = ''; className = ''; value = ''; src = ''; accept = ''; width = 0; height = 0;
+  srcObject: unknown = null;
+  files: File[] = [];
+  children: FakeElement[] = [];
+  dataset: Record<string, string> = {};
+  style: Record<string, string> = {};
+  classList = { add() {}, remove() {}, toggle() {} };
+  private handlers: Record<string, Array<(e: unknown) => unknown>> = {};
+  addEventListener(type: string, fn: (e: unknown) => unknown) { (this.handlers[type] ??= []).push(fn); }
+  setAttribute() {}
+  append(...nodes: FakeElement[]) { this.children.push(...nodes); }
+  replaceChildren(...nodes: FakeElement[]) { this.children = nodes; }
+  getContext() { return { fillRect() {}, drawImage() {} }; }
+  play() { return Promise.resolve(); }
+  fire(type: string, event: Record<string, unknown> = {}) {
+    for (const fn of this.handlers[type] ?? []) fn({ target: this, preventDefault() {}, ...event });
+  }
+}
+
+/** Compile `component`'s script and start it; `modules` stands in for its imports, by the last part of the path. */
+function mount(component: string, modules: Record<string, object>, before: (el: (id: string) => FakeElement) => void = () => {}) {
+  const nodes: Record<string, FakeElement> = {};
+  const el = (id: string) => (nodes[id] ??= new FakeElement());
+  el('i18n').dataset.strings = JSON.stringify(STATUS.en);
+  el('words').dataset.words = JSON.stringify(wordsOf(component).en);
+  before(el);
+  vi.stubGlobal('document', { getElementById: el, createElement: () => new FakeElement() });
+  vi.stubGlobal('URL', { createObjectURL: () => 'blob:', revokeObjectURL() {} });
+  vi.stubGlobal('HTMLImageElement', class {});
+
+  // OPFS as superduper-tools' shell uses it: a pick deletes this page's other folders, except those it is told to keep.
+  let picks = 0;
+  const folders = new Set<string>();
+  const folderOf = new Map<File, string>();
+  const shell = {
+    newPick: () => `page-${++picks}`,
+    keepReadable: async (files: File[], pick: string, keep: string[] = []) => {
+      for (const name of [...folders]) if (name !== pick && !keep.includes(name)) folders.delete(name);
+      folders.add(pick);
+      await new Promise((r) => setTimeout(r, 0));
+      return files.map((file) => {
+        const copy = new File([file], file.name, { type: file.type });
+        folderOf.set(copy, pick);
+        return copy;
+      });
+    },
+  };
+  const saved: string[] = [];
+  const track = { track: vi.fn(), toolFailed: vi.fn(), fileChosen: vi.fn() };
+  const encode = {
+    saveBlob: (_: Blob, name: string) => { saved.push(name); },
+    preciseClock: (s: number) => `${s}s`,
+    formatBytes: (n: number) => `${n} B`,
+  };
+  const all: Record<string, object> = {
+    strings, 'tool-dom': toolDom, track, shell, 'failure-text': { explainFailure: () => null }, ...modules, encode: { ...encode, ...modules.encode },
+  };
+  const script = source(component).match(/<script>([\s\S]*)<\/script>/)![1];
+  const js = ts.transpileModule(script, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  new Function('require', 'exports', js)((path: string) => {
+    const name = path.split('/').pop()!;
+    if (!(name in all)) throw new Error(`no fake for ${path}`);
+    return all[name];
+  }, {});
+  return {
+    el, saved, ...track,
+    status: () => (el('status').hidden ? '' : el('statusText').textContent),
+    drop: (...files: File[]) => el('drop').fire('drop', { dataTransfer: { files } }),
+    /** Whether the page can still read the file minutes later: a copy whose folder is there, never the original. */
+    readable: (file: File) => folders.has(folderOf.get(file) ?? ''),
+  };
+}
+
+const video = (name: string) => new File(['film'], name, { type: 'video/mp4' });
+const image = (name: string) => new File(['picture'], name, { type: 'image/png' });
+const sound = (name: string) => new File(['song'], name, { type: 'audio/mpeg' });
+/** A promise settled by hand. */
+function later<T>() {
+  let resolve!: (v: T) => void;
+  const promise = new Promise<T>((a) => { resolve = a; });
+  return { promise, resolve };
+}
+/** Let the script run on until it waits for the test. */
+const settle = async () => { for (let i = 0; i < 15; i++) await new Promise((r) => setTimeout(r, 0)); };
+const names = (files: File[]) => files.map((f) => f.name);
+
+afterEach(() => vi.unstubAllGlobals());
+
+const film = { blob: new Blob(['out']), duration: 1, shots: 1, used: 1, bpm: 120, cue: 0 };
+
+/** Each tool with the files its renderer is given, whatever the order of its arguments. */
+type Before = (el: (id: string) => FakeElement) => void;
+const TOOLS = {
+  AddLogo: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
+    mount('AddLogo', { watermark: { addWatermark: (v: File, l: File) => render([v, l]).then(() => film.blob) } }, before),
+  AddTextToVideo: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
+    mount('AddTextToVideo', { encode: { probe: async () => ({ duration: 1 }) }, subtitles: { burnSubtitles: (v: File) => render([v]).then(() => film) } }, (el) => { el('caption').value = 'Hello'; before?.(el); }),
+  SplitScreen: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
+    mount('SplitScreen', { 'split-screen': { splitScreen: (a: File, b: File) => render([a, b]).then(() => film) } }, before),
+  VideoCollage: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
+    mount('VideoCollage', { 'split-screen': { collage: (files: File[]) => render(files).then(() => film) } }, before),
+  PhotosToVideo: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
+    mount('PhotosToVideo', { slideshow: { makeSlideshow: (files: File[], o: { music?: File }) => render(o.music ? [...files, o.music] : files).then(() => film) } }, (el) => { el('shape').value = '9:16'; before?.(el); }),
+  HolidayVideoMaker: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
+    mount('HolidayVideoMaker', {
+      'holiday-video-maker': { ...holidayVideoMaker, drawLine() {}, makeHolidayVideo: (files: File[], song: File) => render([...files, song]).then(() => film) },
+      'dated-film': datedFilm,
+      photo: { openPhoto: async () => ({ width: 3, height: 4 }), showable: async (f: File) => f },
+      'site-tracks': { fetchTrack: async () => sound('ours.mp3') },
+    }, (el) => { el('hv').dataset.lang = 'en'; el('hv').dataset.kind = 'christmas'; el('shape').value = '9:16'; before?.(el); }),
+};
+
+/** What each tool is given, in two picks, and what is picked while it works. */
+const PICKS: Record<keyof typeof TOOLS, { first: File[]; second: File[]; during: File[] }> = {
+  AddLogo: { first: [video('a.mp4')], second: [image('logo.png')], during: [video('b.mp4'), image('other.png')] },
+  AddTextToVideo: { first: [video('wrong.mp4')], second: [video('a.mp4')], during: [video('b.mp4')] },
+  SplitScreen: { first: [video('a.mp4')], second: [video('b.mp4')], during: [video('c.mp4'), video('d.mp4')] },
+  VideoCollage: { first: [video('a.mp4'), video('b.mp4')], second: [video('c.mp4')], during: [video('d.mp4'), video('e.mp4'), video('f.mp4'), video('g.mp4')] },
+  PhotosToVideo: { first: [image('a.png')], second: [image('b.png'), image('c.png'), sound('song.mp3')], during: [sound('other.mp3')] },
+  HolidayVideoMaker: { first: [image('a.png')], second: [image('b.png'), image('c.png'), sound('song.mp3')], during: [sound('other.mp3')] },
+};
+const GIVEN: Record<keyof typeof TOOLS, string[]> = {
+  AddLogo: ['a.mp4', 'logo.png'],
+  AddTextToVideo: ['a.mp4'],
+  SplitScreen: ['a.mp4', 'b.mp4'],
+  VideoCollage: ['a.mp4', 'b.mp4', 'c.mp4'],
+  PhotosToVideo: ['a.png', 'b.png', 'c.png', 'song.mp3'],
+  HolidayVideoMaker: ['a.png', 'b.png', 'c.png', 'song.mp3'],
+};
+
+describe.each(Object.keys(TOOLS) as Array<keyof typeof TOOLS>)('%s and a file the phone withdraws after the pick', (name) => {
+  it('renders copies of the picked files, though Run was pressed before the last one was copied', async () => {
+    const render = vi.fn(async (_files: File[]) => {});
+    const tool = TOOLS[name](render);
+    tool.drop(...PICKS[name].first);
+    await settle();
+    tool.drop(...PICKS[name].second);
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.toolFailed).not.toHaveBeenCalled();
+    const [files] = render.mock.calls[0];
+    expect(names(files)).toEqual(GIVEN[name]);
+    expect(files.map(tool.readable)).toEqual(files.map(() => true));
+    expect(tool.saved).toHaveLength(1);
+  });
+
+  it('a pick made during the render takes nothing away from it, and the next render reads copies too', async () => {
+    const work = later<void>();
+    const render = vi.fn(async (_files: File[]) => {}).mockImplementationOnce(() => work.promise);
+    const tool = TOOLS[name](render);
+    tool.drop(...PICKS[name].first);
+    tool.drop(...PICKS[name].second);
+    tool.el('run').fire('click');
+    await settle();
+    const list = tool.el('clips').children.length ? tool.el('clips') : tool.el('items');
+    for (const node of list.children[0]?.children ?? []) {
+      // take the first item off the list: «×» is a child of the row, or of its row of buttons
+      [node, ...node.children].find((b) => b.textContent === '×')?.fire('click');
+    }
+    tool.drop(...PICKS[name].during);
+    await settle();
+    const [files] = render.mock.calls[0];
+    expect(files.map(tool.readable)).toEqual(files.map(() => true));
+    work.resolve();
+    await settle();
+    tool.el('run').fire('click');
+    await settle();
+    const [next] = render.mock.calls[1];
+    expect(names(next)).not.toEqual(names(files));
+    expect(next.map(tool.readable)).toEqual(next.map(() => true));
+  });
+});

@@ -95,10 +95,11 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { el, toolWords } from '../../lib/strings';
+  import { el, toolStrings, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { explainFailure } from '../../lib/failure-text';
   import { showStatus as status, dropHover, hideStatus } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
   import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type Shape } from '../../lib/holiday-video-maker';
   import { openPhoto, showable } from '../../lib/photo';
   import { fetchTrack } from '../../lib/site-tracks';
@@ -106,6 +107,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import type { Lang } from '../../i18n';
 
   const w = toolWords();
+  const say = toolStrings();
   const lang = (el('hv').dataset.lang ?? 'en') as Lang;
   const drop = el<HTMLLabelElement>('drop');
   const kind = el('hv').dataset.kind as 'christmas' | 'travel' | 'year';
@@ -127,6 +129,25 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   const dates = new Map<File, Date | null>(); // the dated pages only: when each file was shot
   const shots = (): Shot[] => items.map((file) => ({ file, at: dates.get(file) ?? null }));
   let busy = false;
+
+  // Each pick is copied into OPFS before the page uses it: Android Chrome stops letting a page read a
+  // picked file minutes later (superduper-tools shell). `folder` says where each copy is: a new pick names
+  // every folder still in use, or the shell would clear it. One pick at a time, in the order they came.
+  const folder = new Map<File, string>();
+  let running: File[] = [];
+  let lastPick = '';
+  let adding: Promise<void> = Promise.resolve();
+  function keep(files: File[], use: (kept: File[]) => void | Promise<void>) {
+    const pick = (lastPick = newPick());
+    if (!busy) status(say.reading);
+    adding = adding.then(async () => {
+      const live = [...running, ...items, ...(own ? [own] : [])];
+      const kept = await keepReadable(files, pick, live.flatMap((f) => folder.get(f) ?? []));
+      kept.forEach((f) => folder.set(f, pick));
+      await use(kept);
+      if (!busy && pick === lastPick) hideStatus();
+    });
+  }
 
   // --- the preview: the first item under the title, drawn by the same function as the render ---
   const preview = el<HTMLCanvasElement>('preview');
@@ -202,7 +223,6 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     el<HTMLSelectElement>('track').value = 'own';
     el('songName').textContent = f.name;
     el('songName').hidden = false;
-    fileChosen(f, 'picker');
   }
 
   /** Dated pages: read the new files' dates, put the whole film in order, name it unless the person already did. */
@@ -216,19 +236,22 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     words = next;
   }
 
-  async function addFiles(list: FileList | null | undefined, how: 'picker' | 'drop') {
+  function addFiles(list: FileList | null | undefined, how: 'picker' | 'drop') {
     const all = [...(list ?? [])];
     const song = all.find(isSong);
-    if (song) setOwn(song);
     const chosen = all.filter((f) => isPhoto(f) || isClip(f));
-    if (!chosen.length) return;
-    fileChosen(chosen[0], how);
-    const first = items[0];
-    items.push(...chosen);
-    if (dated) await sortByDate(chosen);
-    hideStatus();
-    render();
-    if (items[0] !== first) void loadFirst();
+    if (song) fileChosen(song, 'picker');
+    if (chosen.length) fileChosen(chosen[0], how);
+    if (!song && !chosen.length) return;
+    keep(song ? [song, ...chosen] : chosen, async (kept) => {
+      if (song) setOwn(kept.shift()!);
+      if (!kept.length) return;
+      const first = items[0];
+      items.push(...kept);
+      if (dated) await sortByDate(kept);
+      render();
+      if (items[0] !== first) void loadFirst();
+    });
   }
 
   el<HTMLSelectElement>('track').addEventListener('change', (e) => {
@@ -237,7 +260,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   el<HTMLInputElement>('song').addEventListener('change', (e) => {
     const input = e.target as HTMLInputElement;
     const f = input.files?.[0];
-    if (f) setOwn(f);
+    if (f) { fileChosen(f, 'picker'); keep([f], ([kept]) => setOwn(kept)); }
     input.value = '';
   });
   el('title').addEventListener('input', drawPreview);
@@ -245,12 +268,12 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   for (const id of ['file', 'more']) {
     el<HTMLInputElement>(id).addEventListener('change', (e) => {
       const input = e.target as HTMLInputElement;
-      void addFiles(input.files, 'picker'); // reads the list before its first await, so clearing the input is safe
+      addFiles(input.files, 'picker'); // copies the list, so clearing the input is safe
       input.value = '';
     });
   }
   dropHover(drop);
-  drop.addEventListener('drop', (e) => void addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
+  drop.addEventListener('drop', (e) => addFiles((e as DragEvent).dataTransfer?.files, 'drop'));
 
   async function songFile(): Promise<{ file: File; ours: boolean; id: string } | null> {
     const id = el<HTMLSelectElement>('track').value;
@@ -260,10 +283,12 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (busy) return;
-    if (!items.length) { status(w.none, 1, true); toolFailed('run', new Error('no items')); return; }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     try {
+      await adding;
+      if (!items.length) { status(w.none, 1, true); toolFailed('run', new Error('no items')); return; }
+      running = [...items, ...(own ? [own] : [])];
       const song = await songFile();
       if (!song) { status(w.needSong, 1, true); toolFailed('run', new Error('no song')); return; }
       const shape = el<HTMLSelectElement>('shape').value as Shape;
@@ -291,6 +316,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       status(w.failed.replace('{msg}', explainFailure(error) ?? (error instanceof Error ? error.message : String(error))), 1, true);
     } finally {
       busy = false;
+      running = [];
       el<HTMLButtonElement>('run').disabled = false;
     }
   });
