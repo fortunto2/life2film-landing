@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as subtitlesLib from './subtitles';
-import { captionPx, cueAt, parseCues, wrap } from './subtitles';
+import { captionPx, cueAt, decodeSubtitles, parseCues, wrap } from './subtitles';
 import { TOOLS } from './tools';
 import { TRANSLATIONS } from './tools/index';
 import * as encode from './encode';
@@ -274,7 +274,7 @@ describe('a file the phone withdraws after the pick', () => {
       '../../lib/encode': { saveBlob, formatBytes: String },
     } });
     pick(page.el('file'), clip('a.mp4'), srt());
-    await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(2));
+    await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(3)); // video, subtitles, their first line
     page.el('run').fire('click');
     await vi.waitFor(() => expect(burnSubtitles).toHaveBeenCalledOnce());
     expect(isCopy(burnSubtitles.mock.calls[0][0])).toBe(true);
@@ -333,5 +333,70 @@ describe('Auto Subtitles before a file and before its script', () => {
     expect(page.words.need).toBeTruthy();
     expect(page.status()).toBe(page.words.need);
     expect(page.track.toolFailed).toHaveBeenCalledOnce();
+  });
+});
+
+describe('a subtitle file that is not UTF-8', () => {
+  const RU = '1\r\n00:00:01,000 --> 00:00:02,500\r\nПривет, мир\r\n';
+  const ES = '1\n00:00:01,000 --> 00:00:02,500\n¿Qué?\n';
+  const utf8 = new TextEncoder().encode(RU);
+  const utf16 = (bigEndian: boolean, mark: boolean) => {
+    const text = (mark ? '\uFEFF' : '') + RU;
+    const view = new DataView(new ArrayBuffer(text.length * 2));
+    [...text].forEach((c, i) => view.setUint16(i * 2, c.charCodeAt(0), !bigEndian));
+    return new Uint8Array(view.buffer);
+  };
+  /** Any single-byte code page, written by reversing the decoder. */
+  const legacy = (text: string, encoding: string) => {
+    const table = new TextDecoder(encoding).decode(Uint8Array.from({ length: 256 }, (_, i) => i));
+    return Uint8Array.from(text, (c) => table.indexOf(c));
+  };
+  const cues = [{ start: 1, end: 2.5, text: 'Привет, мир' }];
+
+  it('reads the same cues from UTF-8, UTF-16 and windows-1251', () => {
+    for (const bytes of [utf8, utf16(false, true), utf16(true, true), utf16(false, false), utf16(true, false)]) {
+      const read = decodeSubtitles(bytes, ['es']);
+      expect(parseCues(read.text)).toEqual(cues);
+      expect(read.guessed).toBe(false);
+    }
+    const read = decodeSubtitles(legacy(RU, 'windows-1251'), ['ru']);
+    expect(parseCues(read.text)).toEqual(cues);
+    expect(read).toMatchObject({ encoding: 'windows-1251', guessed: true });
+  });
+  it('guesses the code page by the first language that has one, else Western', () => {
+    const guess = (...languages: string[]) => decodeSubtitles(legacy(ES, 'windows-1252'), languages).encoding;
+    expect(guess('en', 'en-US', 'ru-RU')).toBe('windows-1251');
+    expect(guess('tr')).toBe('windows-1254');
+    expect(guess('en', 'zh-Hant-TW')).toBe('big5');
+    expect(guess('en', 'zh-CN')).toBe('gb18030');
+    expect(guess('es', 'es-MX')).toBe('windows-1252');
+    expect(parseCues(decodeSubtitles(legacy(ES, 'windows-1252'), ['es']).text)[0].text).toBe('¿Qué?');
+  });
+  it('an empty file is no subtitles, not a crash', () => {
+    expect(parseCues(decodeSubtitles(new Uint8Array(), []).text)).toEqual([]);
+  });
+
+  it('Burn Subtitles shows the first line, and the choice of encoding only after a guess', async () => {
+    const burnSubtitles = vi.fn(async (_file: File, _cues: unknown) => ({ blob: new Blob(['x']), shown: 1 }));
+    const page = openPage('BurnSubtitles', { modules: { '../../lib/subtitles': { ...subtitlesLib, burnSubtitles } } });
+    const first = () => page.el('facts').children.at(-1)?.textContent;
+    page.el('encWrap').hidden = true;
+    pick(page.el('subs'), new File([utf8], 'a.srt'));
+    await vi.waitFor(() => expect(first()).toBe('“Привет, мир”'));
+    expect(page.el('encWrap').hidden).toBe(true);
+
+    // An English page and browser: the guess is Western, the first line shows it is wrong.
+    pick(page.el('subs'), new File([legacy(RU, 'windows-1251')], 'b.srt'));
+    await vi.waitFor(() => expect(first()).toBe('“Ïðèâåò, ìèð”'));
+    expect(page.el('encWrap').hidden).toBe(false);
+    expect(page.el('enc').value).toBe('windows-1252');
+    page.el('enc').value = 'windows-1251';
+    page.el('enc').fire('change');
+    expect(first()).toBe('“Привет, мир”');
+
+    pick(page.el('file'), clip());
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(burnSubtitles).toHaveBeenCalledOnce());
+    expect(burnSubtitles.mock.calls[0][1]).toEqual(cues);
   });
 });
