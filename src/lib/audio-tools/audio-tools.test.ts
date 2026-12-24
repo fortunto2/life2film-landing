@@ -79,7 +79,8 @@ function later<T>() {
   const promise = new Promise<T>((a, b) => { resolve = a; reject = b; });
   return { promise, resolve, reject };
 }
-const settle = () => new Promise((r) => setTimeout(r, 5));
+/** Let the script run on until it waits for the test: turns of the timer queue, not a time a busy machine can miss. */
+const settle = async () => { for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0)); };
 
 afterEach(() => vi.unstubAllGlobals());
 
