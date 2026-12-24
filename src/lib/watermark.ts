@@ -1,11 +1,12 @@
 /**
  * Put a logo (PNG with transparency, JPG, SVG) on every frame of a video, in a corner or the centre,
- * at a size relative to the frame and an opacity. Sound is copied. Decoded and encoded in the browser.
+ * at a size relative to the frame and an opacity. Sound: `mp4Sound`. Decoded and encoded in the browser.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
+import { mp4Sound } from './blur-fill';
 
 export type Corner = 'tl' | 'tr' | 'bl' | 'br' | 'c';
 
@@ -33,7 +34,8 @@ export function placeLogo(frameW: number, frameH: number, logoW: number, logoH: 
 export async function addWatermark(video: File, logo: File, o: WatermarkOptions): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const bitmap = await createImageBitmap(logo).catch(() => {
-    throw new Error(`${logo.name}: this browser cannot open that image. PNG, JPG, WebP and SVG work.`);
+    // `fileNames`: what track.ts takes out of the text before the failure is counted; names are personal.
+    throw Object.assign(new Error(`${logo.name}: this browser cannot open that image. PNG, JPG, WebP and SVG work.`), { fileNames: [logo.name] });
   });
   const input = new Input({ source: new BlobSource(video), formats: ALL_FORMATS });
   noteInput(input);
@@ -52,9 +54,11 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
 
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
+  const sound = await mp4Sound(input);
   const conversion = await Conversion.init({
     input,
     output,
+    ...sound.options,
     video: {
       codec,
       bitrate: QUALITY_HIGH,
@@ -70,6 +74,7 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
     },
   });
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  sound.refuseLoss(conversion);
   conversion.onProgress = (p) => o.onProgress?.(p);
   await conversion.execute();
   bitmap.close();

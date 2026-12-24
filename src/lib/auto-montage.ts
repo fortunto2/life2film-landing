@@ -14,6 +14,7 @@ import { openVideo, type OpenedVideo } from './canvas-out';
 import { frameSchedule, renderShots, type Shot } from './render-shots';
 import type { Cut } from './edit-export';
 import { decodeAnyAudio } from './audio-io';
+import { namingFiles } from './split-screen';
 
 export { frameSchedule, type Shot };
 
@@ -94,7 +95,7 @@ async function scoreClip(p: Planner, clip: OpenedVideo, onFrame: () => void): Pr
 async function songBeats(p: Planner, song: File): Promise<{ beats: number[]; bpm: number; duration: number }> {
   const ac = new AudioContext();
   let raw: AudioBuffer;
-  try { raw = await decodeAnyAudio(song, ac); } catch { throw new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`); } finally { void ac.close(); }
+  try { raw = await decodeAnyAudio(song, ac); } catch { throw Object.assign(new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`), { fileNames: [song.name] }); } finally { void ac.close(); }
   const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * 22_050)), 22_050);
   const n = off.createBufferSource();
   n.buffer = raw; n.connect(off.destination); n.start();
@@ -118,8 +119,25 @@ export function pickSong(files: File[], song: File | null): { clips: File[]; son
   return { clips, song: largest, source: 'own' };
 }
 
-export interface MontageResult { blob: Blob; duration: number; shots: number; clipsUsed: number; bpm: number; cuts: Cut[] }
+/** The clip whose sound the montage is cut to when nobody gave a song: the largest one that has a sound track. */
+export async function clipWithSound(clips: File[], opened: Pick<OpenedVideo, 'input'>[]): Promise<File | null> {
+  // The track itself, not `OpenedVideo.audio`: that is null for sound WebCodecs cannot decode, and `decodeAnyAudio` often can.
+  const tracks = await Promise.all(opened.map((o) => o.input.getPrimaryAudioTrack()));
+  return clips.reduce<File | null>((a, b, i) => (tracks[i] && (!a || b.size > a.size) ? b : a), null);
+}
 
+/** The beats a film without any sound is cut to: an even two a second. */
+const evenBeats = (seconds: number) => ({ beats: Array.from({ length: Math.floor(seconds * 2) + 1 }, (_, i) => i / 2), bpm: 120, duration: seconds });
+
+/** The planned shots as an edit: `source_id` counts the clips from 1. */
+export function cutsOf(shots: Shot[], clips: { name: string }[]): Cut[] {
+  return shots.map((s) => ({ file: clips[s.source_id - 1].name, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));
+}
+
+/** `song`: whose sound is under the film; null when there was none to take. */
+export interface MontageResult { blob: Blob; duration: number; shots: number; clipsUsed: number; bpm: number; cuts: Cut[]; song: File | null }
+
+/** `song` may be one of the clips (`pickSong` found no other): then the largest clip that has sound gives it. */
 export async function autoMontage(
   clips: File[], song: File, target: number, shape: 'auto' | '9:16' | '16:9',
   onStage: (stage: 'engine' | 'analyze' | 'music' | 'render', fraction: number) => void,
@@ -127,7 +145,7 @@ export async function autoMontage(
   if (!clips.length) throw new Error('Add at least one clip.');
   onStage('engine', 0);
   const p = await loadPlanner();
-  const opened = await Promise.all(clips.map((f) => openVideo(f, true)));
+  const opened = await Promise.all(clips.map((f) => namingFiles([f], openVideo(f, true))));
   const totalFrames = opened.reduce((s, c) => s + Math.ceil(c.duration * SAMPLE_FPS), 0);
   let done = 0;
   const segments: Segment[] = [];
@@ -136,7 +154,8 @@ export async function autoMontage(
     segments.push(...toSegments(frames, c.duration, i, segments.length));
   }
   onStage('music', 0);
-  const music = await songBeats(p, song);
+  const under = clips.includes(song) ? await clipWithSound(clips, opened) : song;
+  const music = under ? await songBeats(p, under) : evenBeats(target);
   const ask = Math.min(target, music.duration);
   type Plan = { shots?: Shot[]; total_duration?: number; error?: string };
   const planFor = (segs: Segment[]) => JSON.parse(p.beat_sync_timeline(JSON.stringify({ segments: segs, beats: music.beats, profile: 'music-video', target_duration: ask }))) as Plan;
@@ -152,9 +171,9 @@ export async function autoMontage(
   // Output shape: the majority of the clips, ties portrait (the app's rule).
   const portrait = shape === '9:16' || (shape === 'auto' && opened.filter((c) => c.height > c.width).length * 2 >= opened.length);
   const [W, H] = portrait ? coverFrame(720, 1280, opened) : coverFrame(1280, 720, opened);
-  const { blob } = await renderShots(opened, shots, { W, H, song, onProgress: (f) => onStage('render', f) });
+  const { blob } = await renderShots(opened, shots, { W, H, song: under, onProgress: (f) => onStage('render', f) });
   // the same plan as an edit an editor can open (Premiere, Resolve, Final Cut)
-  const cuts: Cut[] = shots.map((s) => ({ file: clips[s.source_id]?.name ?? `clip${s.source_id + 1}`, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));
-  return { blob, duration, shots: shots.length, clipsUsed: new Set(shots.map((s) => s.source_id)).size, bpm: music.bpm, cuts };
+  const cuts = cutsOf(shots, clips);
+  return { blob, duration, shots: shots.length, clipsUsed: new Set(shots.map((s) => s.source_id)).size, bpm: music.bpm, cuts, song: under };
 }
 

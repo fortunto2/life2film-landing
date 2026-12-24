@@ -1,11 +1,12 @@
 /**
  * Fit a video into another shape without cutting anything off: the whole frame sits in the middle and
  * the empty bands are filled with a blurred, darkened, enlarged copy of the same frame, the way phones
- * show a horizontal clip in a vertical feed. Sound is copied. In the browser.
+ * show a horizontal clip in a vertical feed. Sound: `mp4Sound`. In the browser.
  */
+import type { Conversion, Input } from 'mediabunny';
 import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
-import { loadMediabunny, encodableCodec } from './encode';
+import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { fitFactor, frameScale, scaled } from './frame-size';
 import { noteInput } from './source-facts';
 
@@ -31,6 +32,25 @@ export function shapeFor(shape: Shape, sw: number, sh: number): [number, number]
   const [w, h] = SHAPES[shape];
   if (!(sw > 0 && sh > 0)) return [w, h];
   return scaled(w, h, frameScale(w, h, fitFactor(sw, sh, w, h)));
+}
+
+/**
+ * The sound of a video whose picture is redrawn into an MP4: copied as it is, except Opus and Vorbis (a
+ * WebM's), which become AAC, because iPhone and QuickTime play an MP4 that holds them silent. Sound this
+ * browser cannot decode is still copied: asked for AAC, it would be dropped.
+ */
+export async function mp4Sound(input: Input) {
+  const sound = await input.getPrimaryAudioTrack();
+  const toAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (await sound.canDecode());
+  return {
+    options: toAac ? { audio: { codec: 'aac' as const } } : {},
+    /** Throws when the conversion would leave this sound out: a silent film must not be saved as a success. */
+    refuseLoss(conversion: Pick<Conversion, 'discardedTracks'>): void {
+      if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
+        throw new Error('This browser cannot put the sound of that file into an MP4, so the result would be silent.');
+      }
+    },
+  };
 }
 
 export async function blurFill(file: File, shape: Shape, onProgress?: (f: number) => void): Promise<Blob> {
@@ -61,9 +81,11 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
 
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
+  const sound = await mp4Sound(input);
   const conversion = await Conversion.init({
     input,
     output,
+    ...sound.options,
     video: {
       codec,
       bitrate: QUALITY_HIGH,
@@ -79,6 +101,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
     },
   });
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress?.(p);
   await conversion.execute();
   if (!sink.size) throw new Error('Nothing was written.');

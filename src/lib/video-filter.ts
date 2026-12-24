@@ -1,11 +1,12 @@
 /**
  * Brightness, contrast, saturation, warmth and black-and-white for a whole video, as one canvas
- * filter applied to every frame. Sound is copied. In the browser.
+ * filter applied to every frame. Sound: `mp4Sound`. In the browser.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
+import { mp4Sound } from './blur-fill';
 
 export interface Look {
   /** 1 = unchanged. */
@@ -55,9 +56,11 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   ctx.filter = filterOf(look);
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
+  const sound = await mp4Sound(input);
   const conversion = await Conversion.init({
     input,
     output,
+    ...sound.options,
     video: {
       codec,
       bitrate: QUALITY_HIGH,
@@ -71,6 +74,7 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
     },
   });
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress?.(p);
   await conversion.execute();
   if (!sink.size) throw new Error('Nothing was written.');

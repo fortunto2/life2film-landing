@@ -60,6 +60,7 @@ function mount(component: string, modules: Record<string, object>, before: (el: 
   vi.stubGlobal('document', { getElementById: el, createElement: () => new FakeElement() });
   vi.stubGlobal('window', { devicePixelRatio: 1, addEventListener() {} });
   vi.stubGlobal('addEventListener', () => {});
+  vi.stubGlobal('removeEventListener', () => {});
   const saved: Array<{ blob: Blob; name: string }> = [];
   const track = { track: vi.fn(), toolFailed: vi.fn(), fileChosen: vi.fn() };
   const encode = {

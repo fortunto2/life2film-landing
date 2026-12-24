@@ -45,23 +45,39 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { addWatermark, type Corner } from '../../lib/watermark';
   import { el, toolWords, baseName } from '../../lib/strings';
   import { showStatus as status, dropHover, onPick } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
 
   const w = toolWords();
   const drop = el<HTMLLabelElement>('drop');
-  let video: File | null = null;
-  let logo: File | null = null;
+  // Each pick is copied into OPFS: Android Chrome stops letting a page read a picked file minutes later
+  // (superduper-tools shell). `pick` is the folder the copy is in: a new pick names every folder still in
+  // use, or the shell would clear it. One pick is copied at a time, so that list is right when it starts.
+  interface Entry { file: File; pick: string }
+  let video: Entry | null = null;
+  let logo: Entry | null = null;
+  let running: Entry[] = [];
   let busy = false;
+  let keeping: Promise<void> = Promise.resolve();
+
+  function keep(files: File[]): Entry[] {
+    const pick = newPick();
+    const entries = files.map((file) => ({ file, pick }));
+    keeping = keeping
+      .then(() => keepReadable(files, pick, [...running, video, logo].flatMap((e) => e ?? []).map((e) => e.pick)))
+      .then((kept) => kept.forEach((file, i) => { entries[i].file = file; }));
+    return entries;
+  }
 
   function take(files: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     for (const f of Array.from(files ?? [])) {
       if (f.type.startsWith('image/')) {
-        logo = f;
+        [logo] = keep([f]);
         const t = el<HTMLImageElement>('thumb');
         t.src = URL.createObjectURL(f);
         t.hidden = false;
-      } else { video = f; fileChosen(f, how); }
+      } else { [video] = keep([f]); fileChosen(f, how); }
     }
-    status([video?.name, logo?.name].filter(Boolean).join(' + '));
+    status([video?.file.name, logo?.file.name].filter(Boolean).join(' + '));
   }
 
   el('run').addEventListener('click', async () => {
@@ -70,21 +86,25 @@ const words = WORDS[lang] ?? WORDS.en!;
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     const corner = el<HTMLSelectElement>('corner').value as Corner;
+    const [film, mark] = (running = [video, logo]);
+    status('0%', 0);
+    await keeping;
     try {
-      const blob = await addWatermark(video, logo, {
+      const blob = await addWatermark(film.file, mark.file, {
         corner,
         size: Number(el<HTMLInputElement>('size').value),
         opacity: Number(el<HTMLInputElement>('opacity').value),
         onProgress: (p) => status(`${Math.round(p * 100)}%`, p),
       });
-      saveBlob(blob, `${baseName(video.name)}-logo.mp4`);
+      saveBlob(blob, `${baseName(film.file.name)}-logo.mp4`);
       track('result_saved', { placement: 'result', corner }, { size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{size}', formatBytes(blob.size)), 1);
     } catch (error) {
-      toolFailed('run', error, video);
+      toolFailed('run', error, film.file);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
     } finally {
       busy = false;
+      running = [];
       el<HTMLButtonElement>('run').disabled = false;
     }
   });

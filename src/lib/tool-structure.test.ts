@@ -24,10 +24,7 @@ describe('tool structure', () => {
   });
   it('a tool that takes a file works on a copy of it (Android Chrome withdraws the picked file before the save)', () => {
     // A ratchet: a tool that gains `mountTool` or `keepReadable` leaves this list in the same change, none joins it.
-    const NOT_YET = [
-      'AddLogo', 'AddTextToVideo', 'AudioJoiner', 'AudioToVideo', 'AutoSubtitles', 'BpmDetector', 'BurnSubtitles', 'HolidayVideoMaker',
-      'KeyFinder', 'MergeVideos', 'PhotosToVideo', 'SceneDetector', 'SplitScreen', 'VideoCollage', 'VideoInfo',
-    ];
+    const NOT_YET = ['BpmDetector', 'KeyFinder', 'VideoInfo'];
     const original = readdirSync('src/components/tools').filter((f) => {
       const src = readFileSync(`src/components/tools/${f}`, 'utf8');
       return /<ToolDrop\b|<Dropzone\b/.test(src) && !/\bmountTool\s*\(|\bkeepReadable\b/.test(src);

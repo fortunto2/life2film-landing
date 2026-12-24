@@ -7,13 +7,13 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { on: 'Turn on the camera', start: 'Start recording', stop: 'Stop and save', mirror: 'Mirror the preview', quality: 'Quality', rec: 'Recording… {t}', saved: 'Saved {t} — {size}.', denied: 'The browser did not get the camera. Allow camera and microphone in the address bar and try again.', unsupported: 'This browser cannot record video. Chrome, Edge, Firefox and Safari can.', failed: 'Could not record — {msg}' },
-  ru: { on: 'Включить камеру', start: 'Начать запись', stop: 'Остановить и сохранить', mirror: 'Зеркалить превью', quality: 'Качество', rec: 'Идёт запись… {t}', saved: 'Сохранено {t} — {size}.', denied: 'Браузер не получил камеру. Разрешите камеру и микрофон в адресной строке и попробуйте ещё раз.', unsupported: 'Этот браузер не умеет записывать видео. Chrome, Edge, Firefox и Safari умеют.', failed: 'Не удалось записать — {msg}' },
-  es: { on: 'Encender la cámara', start: 'Empezar a grabar', stop: 'Detener y guardar', mirror: 'Vista en espejo', quality: 'Calidad', rec: 'Grabando… {t}', saved: 'Guardado {t} — {size}.', denied: 'El navegador no obtuvo la cámara. Permite cámara y micrófono en la barra de direcciones.', unsupported: 'Este navegador no puede grabar video. Chrome, Edge, Firefox y Safari sí.', failed: 'No se pudo grabar — {msg}' },
-  pt: { on: 'Ligar a câmera', start: 'Começar a gravar', stop: 'Parar e salvar', mirror: 'Espelhar a prévia', quality: 'Qualidade', rec: 'Gravando… {t}', saved: 'Salvo {t} — {size}.', denied: 'O navegador não obteve a câmera. Permita câmera e microfone na barra de endereço.', unsupported: 'Este navegador não grava vídeo. Chrome, Edge, Firefox e Safari gravam.', failed: 'Não foi possível gravar — {msg}' },
-  id: { on: 'Nyalakan kamera', start: 'Mulai merekam', stop: 'Berhenti dan simpan', mirror: 'Cerminkan pratinjau', quality: 'Kualitas', rec: 'Merekam… {t}', saved: 'Tersimpan {t} — {size}.', denied: 'Browser tidak mendapat kamera. Izinkan kamera dan mikrofon di bilah alamat.', unsupported: 'Browser ini tidak bisa merekam video. Chrome, Edge, Firefox dan Safari bisa.', failed: 'Gagal merekam — {msg}' },
-  tr: { on: 'Kamerayı aç', start: 'Kaydı başlat', stop: 'Durdur ve kaydet', mirror: 'Önizlemeyi aynala', quality: 'Kalite', rec: 'Kaydediliyor… {t}', saved: 'Kaydedildi {t} — {size}.', denied: 'Tarayıcı kameraya erişemedi. Adres çubuğundan kamera ve mikrofona izin verin.', unsupported: 'Bu tarayıcı video kaydedemiyor. Chrome, Edge, Firefox ve Safari kaydedebilir.', failed: 'Kaydedilemedi — {msg}' },
-  ar: { on: 'شغّل الكاميرا', start: 'ابدأ التسجيل', stop: 'أوقف واحفظ', mirror: 'اعكس المعاينة', quality: 'الجودة', rec: 'جارٍ التسجيل… {t}', saved: 'تم الحفظ {t} — {size}.', denied: 'لم يحصل المتصفح على الكاميرا. اسمح بالكاميرا والميكروفون من شريط العنوان.', unsupported: 'هذا المتصفح لا يسجل الفيديو. Chrome وEdge وFirefox وSafari تسجّل.', failed: 'تعذّر التسجيل — {msg}' },
+  en: { on: 'Turn on the camera', start: 'Start recording', stop: 'Stop and save', mirror: 'Mirror the preview', quality: 'Quality', rec: 'Recording… {t}', saved: 'Saved {t} — {size}.', denied: 'The browser did not get the camera. Allow camera and microphone in the address bar and try again.', unsupported: 'This browser cannot record video. Chrome, Edge, Firefox and Safari can.', failed: 'Could not record — {msg}', again: 'Save again' },
+  ru: { on: 'Включить камеру', start: 'Начать запись', stop: 'Остановить и сохранить', mirror: 'Зеркалить превью', quality: 'Качество', rec: 'Идёт запись… {t}', saved: 'Сохранено {t} — {size}.', denied: 'Браузер не получил камеру. Разрешите камеру и микрофон в адресной строке и попробуйте ещё раз.', unsupported: 'Этот браузер не умеет записывать видео. Chrome, Edge, Firefox и Safari умеют.', failed: 'Не удалось записать — {msg}', again: 'Сохранить ещё раз' },
+  es: { on: 'Encender la cámara', start: 'Empezar a grabar', stop: 'Detener y guardar', mirror: 'Vista en espejo', quality: 'Calidad', rec: 'Grabando… {t}', saved: 'Guardado {t} — {size}.', denied: 'El navegador no obtuvo la cámara. Permite cámara y micrófono en la barra de direcciones.', unsupported: 'Este navegador no puede grabar video. Chrome, Edge, Firefox y Safari sí.', failed: 'No se pudo grabar — {msg}', again: 'Guardar otra vez' },
+  pt: { on: 'Ligar a câmera', start: 'Começar a gravar', stop: 'Parar e salvar', mirror: 'Espelhar a prévia', quality: 'Qualidade', rec: 'Gravando… {t}', saved: 'Salvo {t} — {size}.', denied: 'O navegador não obteve a câmera. Permita câmera e microfone na barra de endereço.', unsupported: 'Este navegador não grava vídeo. Chrome, Edge, Firefox e Safari gravam.', failed: 'Não foi possível gravar — {msg}', again: 'Salvar de novo' },
+  id: { on: 'Nyalakan kamera', start: 'Mulai merekam', stop: 'Berhenti dan simpan', mirror: 'Cerminkan pratinjau', quality: 'Kualitas', rec: 'Merekam… {t}', saved: 'Tersimpan {t} — {size}.', denied: 'Browser tidak mendapat kamera. Izinkan kamera dan mikrofon di bilah alamat.', unsupported: 'Browser ini tidak bisa merekam video. Chrome, Edge, Firefox dan Safari bisa.', failed: 'Gagal merekam — {msg}', again: 'Simpan lagi' },
+  tr: { on: 'Kamerayı aç', start: 'Kaydı başlat', stop: 'Durdur ve kaydet', mirror: 'Önizlemeyi aynala', quality: 'Kalite', rec: 'Kaydediliyor… {t}', saved: 'Kaydedildi {t} — {size}.', denied: 'Tarayıcı kameraya erişemedi. Adres çubuğundan kamera ve mikrofona izin verin.', unsupported: 'Bu tarayıcı video kaydedemiyor. Chrome, Edge, Firefox ve Safari kaydedebilir.', failed: 'Kaydedilemedi — {msg}', again: 'Yeniden indir' },
+  ar: { on: 'شغّل الكاميرا', start: 'ابدأ التسجيل', stop: 'أوقف واحفظ', mirror: 'اعكس المعاينة', quality: 'الجودة', rec: 'جارٍ التسجيل… {t}', saved: 'تم الحفظ {t} — {size}.', denied: 'لم يحصل المتصفح على الكاميرا. اسمح بالكاميرا والميكروفون من شريط العنوان.', unsupported: 'هذا المتصفح لا يسجل الفيديو. Chrome وEdge وFirefox وSafari تسجّل.', failed: 'تعذّر التسجيل — {msg}', again: 'احفظ مرة أخرى' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -25,6 +25,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <button id="on" type="button" class="ghost primary">{words.on}</button>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls" hidden>● {words.start}</button>
     <button id="stop" type="button" class="ghost" hidden>■ {words.stop}</button>
+    <button id="again" type="button" class="ghost" hidden>{words.again}</button>
     <span class="spacer"></span>
     <label class="control"><span class="muted">{words.quality}</span>
       <select id="quality"><option value="720" selected>720p</option><option value="1080">1080p</option><option value="480">480p</option></select></label>
@@ -50,6 +51,12 @@ const words = WORDS[lang] ?? WORDS.en!;
   let recorder: MediaRecorder | null = null;
   let started = 0;
   let timer = 0;
+
+  // Closing the tab loses what is being recorded: the browser asks first, from Start until the file is saved.
+  const askFirst = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+  // The browser may refuse a download, or the person its dialog, and a recording cannot be made twice.
+  let saveLast = () => {};
+  el('again').addEventListener('click', () => saveLast());
 
   function status(message: string, isError = false) {
     statusEl.hidden = false;
@@ -99,6 +106,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     recorder.onstop = () => {
       clearInterval(timer);
+      removeEventListener('beforeunload', askFirst);
       recorder = null;
       el('run').hidden = false;
       el('stop').hidden = true;
@@ -107,12 +115,17 @@ const words = WORDS[lang] ?? WORDS.en!;
       if (!blob.size) { status(w.failed.replace('{msg}', 'nothing was recorded'), true); return; }
       const now = new Date();
       const pad = (n: number) => String(n).padStart(2, '0');
-      saveBlob(blob, `webcam-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}.${ext}`);
+      const name = `webcam-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}.${ext}`;
+      saveLast = () => saveBlob(blob, name);
+      saveLast();
+      el('again').hidden = false;
       track('result_saved', { placement: 'result', format: ext }, { seconds: Math.round(seconds), size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{t}', preciseClock(seconds)).replace('{size}', formatBytes(blob.size)));
     };
     started = Date.now();
     recorder.start(1000);
+    addEventListener('beforeunload', askFirst);
+    el('again').hidden = true;
     el('run').hidden = true;
     el('stop').hidden = false;
     timer = window.setInterval(() => status(w.rec.replace('{t}', preciseClock((Date.now() - started) / 1000))), 250);

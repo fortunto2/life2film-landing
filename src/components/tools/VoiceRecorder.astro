@@ -19,6 +19,10 @@ const WORDS: Partial<Record<Lang, Record<string, string>>> = {
 };
 const words = WORDS[lang] ?? WORDS.en!;
 const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto-subtitles/`;
+/** The button that hands the same file over once more; `again` in WORDS is about another recording. */
+const SAVE_AGAIN: Record<Lang, string> = {
+  en: 'Save again', ru: 'Сохранить ещё раз', es: 'Guardar otra vez', pt: 'Salvar de novo', id: 'Simpan lagi', tr: 'Yeniden indir', ar: 'احفظ مرة أخرى',
+};
 ---
 
 <div class="tool" slot="tool" data-film="subject">
@@ -26,6 +30,7 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
   <div class="controls">
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">● {words.start}</button>
     <button id="stop" type="button" class="ghost" hidden>■ {words.stop}</button>
+    <button id="again" type="button" class="ghost" hidden>{SAVE_AGAIN[lang]}</button>
     <span class="spacer"></span>
     <label class="control"><span class="muted">{words.format}</span>
       <select id="format"><option value="mp3" selected>MP3</option><option value="wav">WAV</option></select></label>
@@ -43,7 +48,7 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
 
 <script>
   import { toolFailed, track } from '../../lib/track';
-  import { saveBlob, preciseClock, formatBytes } from '../../lib/encode';
+  import { saveBlob as download, preciseClock, formatBytes } from '../../lib/encode';
   import { cutAudio, loadCutter } from '../../lib/audio-cut';
   import { el, toolWords } from '../../lib/strings';
 
@@ -52,6 +57,19 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
   let recorder: MediaRecorder | null = null;
   let started = 0;
   let tick = 0;
+
+  // Closing the tab loses what is being recorded: the browser asks first, from Start until the file is saved.
+  // Counted, because a new recording can start while the last one is still being converted.
+  let unsaved = 0;
+  const askFirst = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+  // The browser may refuse a download, or the person its dialog, and a recording cannot be made twice.
+  let saveLast = () => {};
+  el('again').addEventListener('click', () => saveLast());
+  function saveBlob(blob: Blob, name: string) {
+    saveLast = () => download(blob, name);
+    saveLast();
+    el('again').hidden = false;
+  }
 
   function status(message: string, isError = false) {
     statusEl.hidden = false;
@@ -102,7 +120,7 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
     const chunks: Blob[] = [];
     recorder = new MediaRecorder(stream);
     recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-    recorder.onstop = async () => {
+    const finish = async () => {
       cancelAnimationFrame(tick);
       stream.getTracks().forEach((t) => t.stop());
       recorder = null;
@@ -140,9 +158,13 @@ const nextHref = lang === 'en' ? '/tools/auto-subtitles/' : `/${lang}/tools/auto
       give(converted, format, w.saved);
     };
     started = Date.now();
+    recorder.onstop = () => void finish().finally(() => { if (--unsaved === 0) removeEventListener('beforeunload', askFirst); });
     recorder.start(1000);
     run.hidden = true;
     el('stop').hidden = false;
+    el('again').hidden = true;
+    unsaved++;
+    addEventListener('beforeunload', askFirst);
     meter(stream);
   });
   el('stop').addEventListener('click', () => recorder?.stop());
