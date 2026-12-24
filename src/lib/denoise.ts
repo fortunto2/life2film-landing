@@ -6,7 +6,8 @@
  * back under the untouched picture.
  */
 
-import { decodeAnyAudio } from './audio-io';
+import { decodeAnyAudio, isVideoFile } from './audio-io';
+import { soundDecodeError } from './failure-text';
 
 export interface FrameDenoiser {
   processFrame(frame: Float32Array): number;
@@ -86,17 +87,30 @@ export interface DenoiseOptions {
   onProgress?: (f: number) => void;
 }
 
-/** Clean a recording; returns WAV or MP3 for audio, MP4/WebM for a video. */
+/**
+ * Whether there is a picture to put the cleaned sound back under. The container does not say: a voice
+ * recorder's .mp4, .webm or .3gp holds sound only, and such a file ran to the last step and failed there
+ * with «That video file has no picture» (19 Dec 2026).
+ */
+async function hasPicture(file: File): Promise<boolean> {
+  if (!isVideoFile(file)) return false;
+  const { loadMediabunny } = await import('./encode');
+  const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
+  return !!(await new Input({ source: new BlobSource(file), formats: ALL_FORMATS }).getPrimaryVideoTrack());
+}
+
+/** Clean a recording; returns WAV or MP3 for sound alone (whatever its container), MP4/WebM for a video. */
 export async function denoise(file: File, o: DenoiseOptions): Promise<{ blob: Blob; extension: string; duration: number; voice: number }> {
   const ctx = new AudioContext();
   let raw: AudioBuffer;
   try {
     raw = await decodeAnyAudio(file, ctx);
-  } catch {
-    throw new Error('This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.');
+  } catch (error) {
+    throw soundDecodeError(error);
   } finally {
     void ctx.close();
   }
+  const isVideo = await hasPicture(file);
   const channels = Math.min(2, raw.numberOfChannels);
   const off = new OfflineAudioContext(channels, Math.max(1, Math.round(raw.duration * 48_000)), 48_000);
   const node = off.createBufferSource();
@@ -121,7 +135,6 @@ export async function denoise(file: File, o: DenoiseOptions): Promise<{ blob: Bl
   const { PieceSink } = await import('./sink');
   const { loadMediabunny } = await import('./encode');
   const { Output, StreamTarget, Mp3OutputFormat, WavOutputFormat, AudioBufferSource } = await loadMediabunny();
-  const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|m4v|webm|mkv)$/i.test(file.name);
   const format = isVideo ? 'wav' : o.format;
   if (format === 'mp3') (await import('@mediabunny/mp3-encoder')).registerMp3Encoder();
   const sink = new PieceSink();

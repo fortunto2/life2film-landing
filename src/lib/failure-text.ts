@@ -1,4 +1,5 @@
 import { FILE_LOST_MESSAGE, isFileLost, STALE_PAGE_MESSAGE } from './encode';
+import { lastSource } from './source-facts';
 import { isStaleChunkError } from './stale-chunk';
 
 /**
@@ -115,6 +116,22 @@ export async function withSoftwareRetry<T>(run: (acceleration: 'no-preference' |
     if (!isEncoderFailure(error)) throw error;
     return run('prefer-software').catch(() => { throw error; });
   }
+}
+
+export const CANNOT_DECODE_SOUND_MESSAGE =
+  'This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.';
+
+/**
+ * What an audio tool throws when the sound did not decode. A lost file, a full memory and a page from
+ * before a deploy keep their own error, because each has its own way out. Everything else reads as a file
+ * the browser cannot decode, with the raw exception in `context` for `tool_failed`. `explainFailure` is not
+ * asked: it answers any decoding EncodingError with a sentence about the video decoder.
+ */
+export function soundDecodeError(error: unknown): unknown {
+  if (isFileLost(error) || isOutOfMemory(error) || isStaleChunkError(error)) return error;
+  const raw = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  const source = lastSource();
+  return Object.assign(new Error(CANNOT_DECODE_SOUND_MESSAGE), { context: `${source ? `src=${source} | ` : ''}${raw}` });
 }
 
 export function explainFailure(error: unknown): string | null {
