@@ -4,5 +4,5 @@
     "noImplicitAny": false
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules", ".claude", "_work"]
 }

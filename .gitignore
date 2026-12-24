@@ -12,3 +12,6 @@ _work
 public/mediapipe/
 video/factory/weekly/
 .lastmod-changed.txt
+
+# Claude Code keeps its agents' worktrees here (another session may be working in one)
+.claude/worktrees/

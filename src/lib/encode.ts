@@ -261,8 +261,14 @@ export interface Attempt {
   copy?: boolean;
 }
 
-/** The browser accepted a hardware configuration and then refused to run it. */
-const HARDWARE_REFUSAL = /not supported by this browser|failed to initialize video encode accelerator/i;
+/**
+ * The browser accepted a hardware configuration and then refused to run it. mediabunny ended that
+ * sentence with "by this browser" until 1.54 and with "in this environment" since 1.66 (bumped 19 Nov
+ * 2026): a rule on the ending kept this retry dead for five weeks, and a person on /tools/video-compressor/
+ * read the raw codec string (12 Dec). So the rule is on the part that names the hardware, and
+ * `codec.test.ts` fills the sentence of the installed library and expects the retry.
+ */
+const HARDWARE_REFUSAL = /hardware acceleration: prefer-hardware\) is not supported|failed to initialize video encode accelerator/i;
 /**
  * A codec that said yes to `isConfigSupported` and failed on the first real frame. Chrome words it
  * "Unsupported configuration. Check isConfigSupported() prior to calling configure()" (an
@@ -271,8 +277,10 @@ const HARDWARE_REFUSAL = /not supported by this browser|failed to initialize vid
  * Safari words a decoder dying "EncodingError: Decoder failure" (12 people in 7 days to 6 Dec 2026, all
  * Safari, iOS 17-27 and macOS 26); until then it matched nothing here, so it got no copy retry and no
  * readable message.
+ * "This specific encoder configuration (…)" is mediabunny refusing before the first frame. After the
+ * hardware retry it means no encoder here takes that size: copy when the cut allows it, else the sentence.
  */
-const CODEC_REFUSAL = /unsupported configuration|decoding error|decoder failure/i;
+const CODEC_REFUSAL = /unsupported configuration|decoding error|decoder failure|specific encoder configuration \(/i;
 
 /**
  * The attempt to make after `error`, or null when another try would fail the same way.

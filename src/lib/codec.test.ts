@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { codecPreference, playableAudio } from './encode';
 
@@ -34,7 +35,7 @@ describe('what may be copied without re-encoding', async () => {
 });
 
 describe('what to try after an encode fails', async () => {
-  const { nextAttempt } = await import('./encode');
+  const { nextAttempt, isCodecRefusal } = await import('./encode');
   const hardware = { acceleration: 'prefer-hardware' as const, nudgeStart: false };
 
   // The exact sentence production logged 30 times in four weeks (Oct 2026).
@@ -49,6 +50,30 @@ describe('what to try after an encode fails', async () => {
 
   test('software refusing too is final, not a loop', () => {
     expect(nextAttempt(refused, { acceleration: 'no-preference', nudgeStart: false })).toBeNull();
+  });
+
+  // The sentence as the installed mediabunny writes it, so a reworded release turns this red instead of
+  // switching the retry off in silence (1.54 -> 1.66.2 did, 19 Nov to 24 Dec 2026).
+  const refusals = [...readFileSync('node_modules/mediabunny/dist/bundles/mediabunny.mjs', 'utf8')
+    .matchAll(/`(This specific encoder configuration \([^\n]*)`\n/g)].map((m) => m[1]);
+  const worded = (template: string) =>
+    new Error(template.replace(/\$\{[^}]*hardwareAcceleration[^}]*\}/, 'prefer-hardware').replace(/\$\{[^}]*\}/g, '1'));
+
+  test('the installed library still words its refusals the way the retry reads them', () => {
+    const video = refusals.filter((t) => t.includes('hardware acceleration'));
+    expect(video.length).toBeGreaterThan(0);
+    for (const t of video) {
+      expect(nextAttempt(worded(t), hardware)).toEqual({ acceleration: 'no-preference', nudgeStart: false });
+      expect(nextAttempt(worded(t), { acceleration: 'no-preference', nudgeStart: false })).toBeNull();
+    }
+    // Video or sound, whoever reads the final refusal gets a sentence, not codec strings.
+    expect(refusals.length).toBeGreaterThan(video.length);
+    for (const t of refusals) expect(isCodecRefusal(worded(t))).toBe(true);
+  });
+
+  test('no encoder at all for that size: a cut that changes no pixel is copied instead', () => {
+    const software = { acceleration: 'no-preference' as const, nudgeStart: false };
+    expect(nextAttempt(refused, software, true)).toEqual({ ...software, copy: true });
   });
 
   test('a sample rounded below zero starts the file a millisecond in, once', () => {
