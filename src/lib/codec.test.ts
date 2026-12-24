@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
+import * as mediabunny from 'mediabunny';
 import { describe, expect, test } from 'vitest';
-import { codecPreference, playableAudio } from './encode';
+import { codecPreference, copyTrimmed, playableAudio } from './encode';
 
 describe('which video codec a container should get', () => {
   // Measured on production, 16 Oct 2026: WebM in, "MP4" out, and the MP4 held VP9. Chrome can
@@ -189,4 +190,56 @@ describe('which sound an MP4 may keep as it is', () => {
     }
   });
   test('webm keeps opus', () => expect(playableAudio('webm', 'opus')).toBe(true));
+});
+
+/* The copy fallback on a real MP4, written and read back by mediabunny: it needs no WebCodecs. */
+const base64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+/** 320x240 baseline H.264, enough for a header; the pictures themselves are never decoded. */
+const SPS = base64('Z0LAHtkBQfsBEAAAAwAQAAADAyDxYuSA'), PPS = base64('aMuMsg==');
+const avcC = new Uint8Array([1, SPS[1], SPS[2], SPS[3], 0xff, 0xe1, 0, SPS.length, ...SPS, 1, 0, PPS.length, ...PPS]);
+const FPS = 30, SECONDS = 6, AUDIO_FRAME = 1024 / 48_000;
+
+/** Six seconds, a keyframe each second, AAC beside the picture. */
+async function clip(metadata: mediabunny.VideoTrackMetadata): Promise<File> {
+  const { Output, BufferTarget, Mp4OutputFormat, EncodedVideoPacketSource, EncodedAudioPacketSource, EncodedPacket } = mediabunny;
+  const target = new BufferTarget();
+  const output = new Output({ format: new Mp4OutputFormat(), target });
+  const video = new EncodedVideoPacketSource('avc'), audio = new EncodedAudioPacketSource('aac');
+  output.addVideoTrack(video, metadata);
+  output.addAudioTrack(audio);
+  await output.start();
+  for (let i = 0; i < SECONDS * FPS; i++) {
+    const key = i % FPS === 0;
+    const data = new Uint8Array(4 + 1000);
+    data.set([0, 0, 1000 >> 8, 1000 & 255, key ? 0x65 : 0x41]);
+    await video.add(new EncodedPacket(data, key ? 'key' : 'delta', i / FPS, 1 / FPS), {
+      decoderConfig: { codec: 'avc1.42c01e', codedWidth: 320, codedHeight: 240, description: avcC },
+    });
+  }
+  for (let i = 0; i * AUDIO_FRAME < SECONDS; i++) {
+    await audio.add(new EncodedPacket(new Uint8Array(200), 'key', i * AUDIO_FRAME, AUDIO_FRAME), {
+      decoderConfig: { codec: 'mp4a.40.2', numberOfChannels: 2, sampleRate: 48_000, description: new Uint8Array([0x11, 0x90]) },
+    });
+  }
+  await output.finalize();
+  return new File([target.buffer!], 'clip.mp4', { type: 'video/mp4' });
+}
+
+const open = (file: Blob) => new mediabunny.Input({ source: new mediabunny.BlobSource(file), formats: mediabunny.ALL_FORMATS });
+const copy = (file: File, onProgress?: (f: number) => void) =>
+  copyTrimmed(file, { container: 'mp4', trim: { start: 1, end: 5 }, onProgress }, () => new mediabunny.Mp4OutputFormat(), mediabunny);
+
+describe('a cut copied without decoding', () => {
+  test('keeps the turn of a portrait phone clip', async () => {
+    const source = await clip({ rotation: 90 });
+    expect(await (await open(source).getPrimaryVideoTrack())!.getRotation()).toBe(90);
+    const track = await open((await copy(source)).buffer.blob('video/mp4')).getPrimaryVideoTrack();
+    expect(await track!.getRotation()).toBe(90);
+    expect([await track!.getDisplayWidth(), await track!.getDisplayHeight()]).toEqual([240, 320]);
+  });
+
+  test('keeps a mirrored picture mirrored', async () => {
+    const track = await open((await copy(await clip({ flip: true }))).buffer.blob('video/mp4')).getPrimaryVideoTrack();
+    expect(await track!.getFlip()).toBe(true);
+  });
 });

@@ -414,7 +414,7 @@ function describeFailure(error: unknown, tried: string[]): Error {
  * moved to time zero. It runs when this browser's decoder or encoder refuses the file — a copy
  * needs neither. The clip may begin a moment early (the length of the group of pictures).
  */
-async function copyTrimmed(
+export async function copyTrimmed(
   file: File,
   options: EncodeOptions,
   format: () => InstanceType<typeof import('mediabunny').OutputFormat>,
@@ -437,7 +437,12 @@ async function copyTrimmed(
   const origin = key.timestamp;
 
   const videoSource = new EncodedVideoPacketSource(video.codec as VideoCodec);
-  output.addVideoTrack(videoSource);
+  // A phone writes a portrait clip as a lying picture plus this turn; without it the copy lies on its side.
+  output.addVideoTrack(videoSource, {
+    rotation: await video.getRotation(),
+    flip: await video.getFlip(),
+    transformationMatrix: (await video.getTransformationMatrix()) ?? undefined,
+  });
   const audioSource = audio ? new EncodedAudioPacketSource(audio.codec as never) : null;
   if (audio && audioSource) output.addAudioTrack(audioSource);
   await output.start();
