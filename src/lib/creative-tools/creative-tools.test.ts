@@ -34,7 +34,7 @@ class FakeElement {
   setAttribute() {}
   append(...nodes: FakeElement[]) { this.children.push(...nodes); }
   replaceChildren(...nodes: FakeElement[]) { this.children = nodes; }
-  getContext() { return { fillRect() {}, drawImage() {} }; }
+  getContext() { return { fillRect() {}, clearRect() {}, drawImage() {} }; }
   play() { return Promise.resolve(); }
   fire(type: string, event: Record<string, unknown> = {}) {
     for (const fn of this.handlers[type] ?? []) fn({ target: this, preventDefault() {}, ...event });
@@ -56,12 +56,14 @@ function mount(component: string, modules: Record<string, object>, before: (el: 
   let picks = 0;
   const folders = new Set<string>();
   const folderOf = new Map<File, string>();
+  let copying: Promise<void> = Promise.resolve();
   const shell = {
     newPick: () => `page-${++picks}`,
     keepReadable: async (files: File[], pick: string, keep: string[] = []) => {
       for (const name of [...folders]) if (name !== pick && !keep.includes(name)) folders.delete(name);
       folders.add(pick);
       await new Promise((r) => setTimeout(r, 0));
+      await copying;
       return files.map((file) => {
         const copy = new File([file], file.name, { type: file.type });
         folderOf.set(copy, pick);
@@ -90,6 +92,8 @@ function mount(component: string, modules: Record<string, object>, before: (el: 
     el, saved, ...track,
     status: () => (el('status').hidden ? '' : el('statusText').textContent),
     drop: (...files: File[]) => el('drop').fire('drop', { dataTransfer: { files } }),
+    /** Picks made from now on are not copied before `until`. */
+    copyAfter: (until: Promise<void>) => { copying = until; },
     /** Whether the page can still read the file minutes later: a copy whose folder is there, never the original. */
     readable: (file: File) => folders.has(folderOf.get(file) ?? ''),
   };
@@ -211,6 +215,37 @@ describe.each(Object.keys(TOOLS) as Array<keyof typeof TOOLS>)('%s on a slow pag
   });
 });
 
+describe('Holiday Video Maker and a pick whose copy outlives the render', () => {
+  it.each([
+    ['the film it saved', async () => {}, 'Saved'],
+    ['why it failed', async () => { throw new Error('no encoder'); }, 'no encoder'],
+  ])('leaves %s on the screen', async (_, outcome, message) => {
+    const [work, copy] = [later<void>(), later<void>()];
+    const tool = TOOLS.HolidayVideoMaker(() => work.promise.then(outcome));
+    tool.drop(image('a.png'), sound('song.mp3'));
+    tool.el('run').fire('click');
+    await settle();
+    tool.copyAfter(copy.promise);
+    tool.drop(image('b.png'));
+    await settle();
+    work.resolve();
+    await settle();
+    expect(tool.status()).toContain(message);
+    copy.resolve();
+    await settle();
+    expect(tool.el('items').children).toHaveLength(2);
+    expect(tool.status()).toContain(message);
+  });
+
+  it('still takes its own «reading» line away when the copy is made', async () => {
+    const tool = TOOLS.HolidayVideoMaker(async () => {});
+    tool.drop(image('a.png'));
+    expect(tool.status()).toBe(STATUS.en.reading);
+    await settle();
+    expect(tool.status()).toBe('');
+  });
+});
+
 describe('a failure that names a file', () => {
   it('Photos to Video, whose slideshow names the photo or the song it could not open, hands the name on as fileNames', async () => {
     const tool = TOOLS.PhotosToVideo(async (files) => { throw new Error(`${files.at(-1)!.name}: this browser cannot decode it.`); });
@@ -232,7 +267,7 @@ describe('the recorders', () => {
     getAudioTracks() { return this.tracks.filter((t) => t.kind === 'audio'); }
   }
   /** A recorder page in a browser that shares the screen and the camera; `microphone` answers for the microphone alone. */
-  function page(component: 'ScreenRecorder' | 'WebcamRecorder', microphone: () => Promise<FakeStream> = async () => new FakeStream([track('audio')])) {
+  function page(component: 'ScreenRecorder' | 'WebcamRecorder' | 'VoiceRecorder', microphone: () => Promise<FakeStream> = async () => new FakeStream([track('audio')]), modules: Record<string, object> = {}) {
     const screen = new FakeStream([track('video')]);
     const recorders: unknown[] = [];
     vi.stubGlobal('navigator', { mediaDevices: {
@@ -253,7 +288,7 @@ describe('the recorders', () => {
     const guards = new Set<(e: unknown) => void>();
     vi.stubGlobal('addEventListener', (type: string, fn: () => void) => { if (type === 'beforeunload') guards.add(fn); });
     vi.stubGlobal('removeEventListener', (type: string, fn: () => void) => { if (type === 'beforeunload') guards.delete(fn); });
-    const tool = mount(component, {}, (el) => { el('again').hidden = true; });
+    const tool = mount(component, modules, (el) => { el('again').hidden = true; });
     /** Whether the browser asks before it closes the tab now. */
     const asks = () => { const e = { preventDefault: vi.fn() }; guards.forEach((fn) => fn(e)); return e.preventDefault.mock.calls.length > 0; };
     return { ...tool, screen, recorders, asks };
@@ -286,6 +321,69 @@ describe('the recorders', () => {
     expect(tool.saved).toEqual([tool.saved[0], tool.saved[0]]);
     tool.el('run').fire('click');
     await settle();
+    expect(tool.el('again').hidden).toBe(true);
+  });
+
+  /** The voice recorder, whose file is made after Stop: each `convert` answers for one recording. */
+  function voice(convert: () => Promise<{ blob: Blob }>) {
+    vi.stubGlobal('AudioContext', class {
+      createAnalyser() { return { fftSize: 0, getFloatTimeDomainData() {} }; }
+      createMediaStreamSource() { return { connect() {} }; }
+    });
+    vi.stubGlobal('requestAnimationFrame', () => 1);
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+    return page('VoiceRecorder', undefined, { 'audio-cut': { cutAudio: convert } });
+  }
+  const mp3 = { blob: new Blob(['voice']) };
+
+  it('VoiceRecorder: closing the tab asks first until the file is made, and a finished recording can be saved again', async () => {
+    const work = later<typeof mp3>();
+    const tool = voice(() => work.promise);
+    expect(tool.asks()).toBe(false);
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.asks()).toBe(true);
+    tool.el('stop').fire('click');
+    await settle();
+    expect(tool.asks()).toBe(true);
+    expect(tool.el('again').hidden).toBe(true);
+    work.resolve(mp3);
+    await settle();
+    expect(tool.asks()).toBe(false);
+    expect(tool.saved).toHaveLength(1);
+    expect(tool.el('again').hidden).toBe(false);
+    tool.el('again').fire('click');
+    expect(tool.saved).toEqual([tool.saved[0], tool.saved[0]]);
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.el('again').hidden).toBe(true);
+  });
+
+  it('VoiceRecorder: still asks for the second recording when the first one, converted meanwhile, is saved', async () => {
+    const work = later<typeof mp3>();
+    const tool = voice(vi.fn(async () => mp3).mockImplementationOnce(() => work.promise));
+    tool.el('run').fire('click');
+    await settle();
+    tool.el('stop').fire('click');
+    tool.el('run').fire('click');
+    await settle();
+    work.resolve(mp3);
+    await settle();
+    expect(tool.saved).toHaveLength(1);
+    expect(tool.asks()).toBe(true);
+    tool.el('stop').fire('click');
+    await settle();
+    expect(tool.asks()).toBe(false);
+  });
+
+  it('VoiceRecorder: a recording that could not be made into a file no longer holds the tab', async () => {
+    const tool = voice(async () => { throw new Error('no encoder'); });
+    tool.el('run').fire('click');
+    await settle();
+    tool.el('stop').fire('click');
+    await settle();
+    expect(tool.status()).toContain('no encoder');
+    expect(tool.asks()).toBe(false);
     expect(tool.el('again').hidden).toBe(true);
   });
 

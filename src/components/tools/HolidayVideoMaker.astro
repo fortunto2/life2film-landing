@@ -139,13 +139,15 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   let adding: Promise<void> = Promise.resolve();
   function keep(files: File[], use: (kept: File[]) => void | Promise<void>) {
     const pick = (lastPick = newPick());
-    if (!busy) status(say.reading);
+    // Only its own «reading» line: a copy that ends after a render must not take that render's answer away.
+    const said = !busy;
+    if (said) status(say.reading);
     adding = adding.then(async () => {
       const live = [...running, ...items, ...(own ? [own] : [])];
       const kept = await keepReadable(files, pick, live.flatMap((f) => folder.get(f) ?? []));
       kept.forEach((f) => folder.set(f, pick));
       await use(kept);
-      if (!busy && pick === lastPick) hideStatus();
+      if (said && !busy && pick === lastPick) hideStatus();
     });
   }
 
