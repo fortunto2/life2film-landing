@@ -82,6 +82,7 @@ function mount(component: string, words: Record<string, string>, modules: Record
   const shell = {
     newPick: () => `page-${++picks}`,
     messageOf: (e: unknown) => String(e),
+    fileFromEvent: (e: { detail: unknown }) => e.detail,
     keepReadable: vi.fn(async (files: File[], pick: string, keep: string[] = []) => {
       for (const name of [...folders]) if (name !== pick && !keep.includes(name)) folders.delete(name);
       folders.add(pick);
@@ -301,6 +302,66 @@ describe('video to GIF', () => {
     tool.el('len').value = '0.1';
     tool.el('run').fire('click');
     await vi.waitFor(() => expect(tool.saved.map((s) => s.name)).toEqual(['a.gif', 'b.gif']));
+  });
+});
+
+describe('video to frames', () => {
+  /** a.mp4 is 3 s long, b.mp4 5 s; `held` holds back the first opening of the file it names. */
+  function page(held: Record<string, Promise<unknown>>) {
+    const openVideo = async (f: File) => {
+      const first = held[f.name];
+      delete held[f.name];
+      await first;
+      return { duration: f.name === 'a.mp4' ? 3 : 5, width: 2, height: 2, release() {}, imageAt: async () => new Blob(['frame']) };
+    };
+    const tool = mount('VideoToFrames', { unreadable: '', taking: '', summary: '{n}', widened: '', save: '', shown: '' }, {
+      frames: { openVideo }, zip: {},
+      'video-to-frames': {
+        frameTimes: (duration: number, interval: number) => ({ times: Array.from({ length: duration / interval }, (_, i) => i * interval), interval }),
+        frameName: (base: string, i: number) => `${base}-${i}.jpg`, extensionFor: () => 'jpg', baseName: (name: string) => name.slice(0, -4),
+      },
+    }, (el) => { el('interval').value = '1'; el('format').value = 'image/jpeg'; });
+    const pick = (file: File) => tool.el('drop').fire('tool:file', { detail: { file, via: 'drop' } });
+    return { ...tool, pick };
+  }
+
+  it('a first video that opens after the second one does not put its facts on the page', async () => {
+    const first = later<void>();
+    const tool = page({ 'a.mp4': first.promise });
+    tool.pick(video('a.mp4'));
+    tool.pick(video('b.mp4'));
+    await settle();
+    first.resolve();
+    await settle();
+    expect(tool.el('facts').innerHTML).toContain('5s');
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.el('summary').innerHTML).toBe('5');
+  });
+
+  it('nor its failure', async () => {
+    const first = later<void>();
+    const tool = page({ 'a.mp4': first.promise });
+    tool.pick(video('a.mp4'));
+    tool.pick(video('b.mp4'));
+    await settle();
+    first.reject(new Error('Unknown format.'));
+    await settle();
+    expect(tool.toolFailed).not.toHaveBeenCalled();
+    expect(tool.status()).toBe('');
+  });
+
+  it('Run pressed while a new video opens takes the frames of that video’s whole length', async () => {
+    const opening = later<void>();
+    const tool = page({ 'b.mp4': opening.promise });
+    tool.pick(video('a.mp4'));
+    await settle();
+    tool.pick(video('b.mp4'));
+    tool.el('run').fire('click');
+    await settle();
+    expect(tool.el('summary').innerHTML).toBe('5');
+    opening.resolve();
+    await settle();
   });
 });
 

@@ -127,7 +127,6 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   // 24 of this page's 44 unreadable-file failures came at Run, after the same file had opened.
   let keeping: Promise<void> = Promise.resolve();
   let lastPick = '';
-  let duration = 0;
   let images: { name: string; blob: Blob }[] = [];
   let busy = false;
 
@@ -156,15 +155,15 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
     try {
       status(say.reading);
       source = await openVideo(chosen);
-      duration = source.duration;
+      if (pick !== lastPick) return; // a newer pick is on the page: this one's facts are not its facts
       el('facts').innerHTML =
         `<span>${source.width}×${source.height}</span>` +
-        `<span>${preciseClock(duration)}</span>` +
+        `<span>${preciseClock(source.duration)}</span>` +
         `<span>${formatBytes(chosen.size)}</span>`;
       el('editor').hidden = false;
       hideStatus();
     } catch (error) {
-      refuse('open', error, chosen);
+      if (pick === lastPick) refuse('open', error, chosen);
     } finally {
       source?.release();
     }
@@ -183,13 +182,15 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
     const type = el<HTMLSelectElement>('format').value as 'image/jpeg' | 'image/png';
     const width = Number(el<HTMLSelectElement>('width').value) || 0;
     const asked = Number(el<HTMLSelectElement>('interval').value) || 1;
-    const { times, interval } = frameTimes(duration, asked);
     const ext = extensionFor(type);
     const base = baseName(file.name);
 
     let source: VideoSource | null = null;
     try {
       source = await openVideo(file);
+      // The length of the video being read, not the one last shown: Run may come before a new pick has opened.
+      const { duration } = source;
+      const { times, interval } = frameTimes(duration, asked);
       for (const [i, at] of times.entries()) {
         if (i % 4 === 0) status(fill(w.taking, { i: i + 1, n: times.length }), i / times.length);
         const blob = await source.imageAt(at, width, type);
