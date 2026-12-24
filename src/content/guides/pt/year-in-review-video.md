@@ -20,7 +20,7 @@ No Life2Film escolha o período **Ano** e a linha da retrospectiva, que já vem 
 
 O vídeo em que ninguém pensa e que depois se guarda a vida inteira. Todos os vídeos do ano na ordem em que foram gravados, cada um cortado nos melhores segundos, até dez minutos. Sem música, só o som real. Não é para postar: é para a família e para você daqui a dez anos.
 
-No Life2Film é o preset **Crônica**. Para um ano ele vem primeiro na lista: dez minutos de tudo em sequência é exatamente o que vale a pena ver de um ano. Ele mantém a ordem de gravação, não ajusta os cortes à música e pode mostrar as datas na tela para dar para ver que semana é.
+No Life2Film é o preset **Crônica**. Para um ano ele se chama **O ano em quadros** e vem primeiro na lista, menos de 1º de dezembro a 15 de janeiro, quando quem abre a lista é **Seu ano em filme**: os melhores momentos em ordem, com os meses na tela. A crônica dura até dez minutos, mantém a ordem de gravação, não ajusta os cortes à música e pode mostrar as datas na tela para dar para ver que semana é.
 
 ## 3. Retrospectiva para Instagram e TikTok: 15 segundos na vertical
 

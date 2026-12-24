@@ -20,7 +20,7 @@ Life2Film'de **Yıl** dönemini ve özet satırını seçin, başlığında yıl
 
 Kimsenin aklına gelmeyen ama sonra ömür boyu saklanan video. Yılın bütün videoları çekildikleri sırayla, her biri en iyi saniyelerine kırpılmış, on dakikaya kadar. Müzik yok, sadece gerçek ses. Paylaşmak için değil: aile için ve on yıl sonraki siz için.
 
-Life2Film'de bu **Kronik** hazır ayarı. Bir yıl için listede ilk sırada: her şeyin art arda geçtiği on dakika, bir yıldan izlemeye değer olanın ta kendisi. Çekim sırasını korur, kesmeleri müziğe uydurmaz ve hangi hafta olduğu görünsün diye tarihleri ekranda gösterebilir.
+Life2Film'de bu **Kronik** hazır ayarı. Bir yıl için adı **Kareler hâlinde yıl** ve listede ilk sırada; yalnızca 1 Aralık ile 15 Ocak arasında ilk sırayı **Yılının filmi** alır: en iyi anlar sırasıyla, ay yazılarıyla. Kronik on dakikaya kadar sürer. Çekim sırasını korur, kesmeleri müziğe uydurmaz ve hangi hafta olduğu görünsün diye tarihleri ekranda gösterebilir.
 
 ## 3. Instagram ve TikTok için yılın özeti: dikey 15 saniye
 
@@ -30,7 +30,7 @@ Life2Film'in **Reels** hazır ayarı, çekim nasıl olursa olsun videoyu dikey y
 
 ## Yılbaşı videosu
 
-Yılbaşı videosu da aynı yılın özeti, sadece son tarihi var. Life2Film'in **Yılbaşı** hazır ayarı on bir ay gri durur ve aralıkta açılır: aile kurgusu, «Yılbaşı» başlığı ve doğum günü filmiyle aynı uzunluklar. Yılın kroniğini bayram öncesi sakin günlerde, yılın klibini 30 Aralık'ta, Reels'i de doğrudan sofrada yapmak rahat. Üçü de aynı videolardan çıkar.
+Yılbaşı videosu da aynı yılın özeti, sadece son tarihi var. Life2Film'de aralık boyunca yıl listesinde, ilk satırın hemen altında **Mutlu yıllar** durur: çekim sırasıyla aile kurgusu, aylar yazılı, başlık hazır. Tek bir akşam için gün listesinde **Yılbaşı** hazır ayarı var, yılın kalan on bir ayında gri durur. Yılın kroniğini bayram öncesi sakin günlerde, yılın klibini 30 Aralık'ta, Reels'i de doğrudan sofrada yapmak rahat. Üçü de aynı videolardan çıkar.
 
 ## Yılın özeti için müzik
 

@@ -20,7 +20,7 @@ Di Life2Film pilih periode **Tahun** dan baris kaleidoskop, yang sudah membawa t
 
 Video yang jarang terpikir dan justru disimpan seumur hidup. Semua klip setahun dalam urutan perekamannya, masing-masing dipangkas ke detik terbaiknya, sampai sepuluh menit. Tanpa musik, hanya suara aslinya. Bukan untuk diunggah: ini untuk keluarga dan untuk dirimu sepuluh tahun lagi.
 
-Di Life2Film ini adalah preset **Kronik**. Untuk periode setahun ia muncul paling atas: sepuluh menit dari semuanya secara berurutan memang yang layak ditonton dari satu tahun. Urutan perekaman dijaga, potongan tidak disesuaikan dengan musik, dan tanggal bisa ditampilkan di layar supaya terlihat itu minggu yang mana.
+Di Life2Film ini adalah preset **Kronik**. Untuk periode setahun namanya **Setahun dalam bingkai** dan ia muncul paling atas, kecuali dari 1 Desember sampai 15 Januari, saat yang paling atas adalah **Tahunmu dalam film**: momen terbaik secara berurutan, dengan nama bulan di layar. Kronik bisa sampai sepuluh menit. Urutan perekaman dijaga, potongan tidak disesuaikan dengan musik, dan tanggal bisa ditampilkan di layar supaya terlihat itu minggu yang mana.
 
 ## 3. Kaleidoskop untuk Instagram dan TikTok: 15 detik vertikal
 

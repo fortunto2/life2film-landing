@@ -38,9 +38,9 @@ De 1 de dezembro até a véspera de Natal, abra o ano no calendário. Abaixo do 
 - mantém a ordem de gravação, mostra o mês na tela quando ele muda e dá ao filme o título Feliz Natal;
 - corta na batida da música e deixa o filme na vertical ou na horizontal conforme o que você mais gravou.
 
-Um filme do seu ano é grátis; versões mais longas estão no Pro. Se ele ficou com muito de um dia só, diga com palavras normais, «mais das crianças, menos da praia», e ele monta de novo.
+Com o ano escolhido como período, o filme é grátis em qualquer duração; o de um mês é grátis até um minuto, e os mais longos ficam no Pro. Se ele ficou com muito de um dia só, diga com palavras normais, «mais das crianças, menos da praia», e ele monta de novo.
 
-A partir do dia de Natal a linha passa à própria festa: um filme dos dias de festa, com música, grátis como qualquer filme comum. Esse é o segundo vídeo.
+A partir do dia de Natal, a lista de um dia e a de um mês têm no lugar dela a linha **Natal**: um filme dos dias de festa, com música, grátis até um minuto; os mais longos ficam no Pro. Esse é o segundo vídeo.
 
 ## Quando mandar
 
