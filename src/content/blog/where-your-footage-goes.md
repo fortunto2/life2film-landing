@@ -85,9 +85,12 @@ uploading is wrong, but because it should be a choice you made rather than a def
 
 Life2Film is built the local way: the analysis runs on the phone and the app never sends a video
 anywhere. The optional chat agent is the exception to know about. If you turn it on, with our hosted
-model or with your own key, your messages and text about your clips (counts, dates, file names) go to
-that model, and, if you ask about what was said, the transcript of the clip, and small still frames go too only if you switch on "Show frames to the model". Details
-are in the [privacy policy](/privacy/), and the airplane-mode test works on us too.
+model or with your own key, your messages and text about your clips go to that model. That text can
+include counts, dates, file names, album names, what the phone recognised in a clip ("water",
+"dog"), and the coordinates of where a clip was filmed, to about ten metres. If you ask about what
+was said, the transcript of the clip goes too. Small still frames go only if you switch on "Show
+frames to the model". On Apple's on-device model all of it stays on the phone. More is in the
+[privacy policy](/privacy/), and the airplane-mode test works on us too.
 
 The free [video tools in the browser](/tools/) follow the same rule: the file is processed on your
 device and never sent anywhere.

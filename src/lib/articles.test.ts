@@ -36,6 +36,17 @@ describe('ARTICLES', () => {
     }
   });
 
+  test('a post that lists what the chat sends to a cloud model lists every kind of data', () => {
+    // The app side: DirectorOS `PhotosService.ListedAsset`, `photos://albums`, `seen` in va-agent `file_action.rs`.
+    const lists = posts
+      .flatMap((f) => readFileSync(join(root, 'blog', f), 'utf8').split('\n\n').map((text) => ({ f, text: text.replace(/\s+/g, ' ') })))
+      .filter(({ text }) => /counts, dates/.test(text));
+    expect(lists.map(({ f }) => f)).toEqual(['life2film-presets.md', 'where-your-footage-goes.md']);
+    for (const { f, text } of lists) {
+      for (const kind of [/file (names|and album names)/, /album names/, /recognised in a clip/, /coordinates/, /transcript/, /frames/]) expect(text, f).toMatch(kind);
+    }
+  });
+
   test('articlesAbout puts the articles mostly about a tool first', () => {
     const about = articlesAbout('bpm-detector');
     expect(about.length).toBeGreaterThan(3);
