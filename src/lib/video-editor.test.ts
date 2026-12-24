@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { clipIntake, exportFilm, failedFile, frameSize, toRenderShots, type ClipIntakeOptions } from './video-editor';
+import { clipIntake, clipLength, exportFilm, failedFile, frameSize, toRenderShots, type ClipIntakeOptions } from './video-editor';
 import { toolFailedProps } from './track';
 import { frameSchedule } from './render-shots';
 import { addClips, split, totalLength, trim } from './timeline';
@@ -119,5 +119,19 @@ describe('an export that fails on one clip', () => {
   it('an error that names no clip leaves the choice to the page', () => {
     expect(failedFile(new Error('encoder'), [file('a.mp4')])).toBeUndefined();
     expect(failedFile(null, [file('a.mp4')])).toBeUndefined();
+  });
+});
+
+describe('the length of a clip', () => {
+  const never = async (): Promise<number> => { throw new Error('measured for nothing'); };
+  it('a browser recording says Infinity: the packets are measured instead', async () => {
+    expect(await clipLength(12.5, never)).toBe(12.5);
+    expect(await clipLength(Infinity, async () => 7.2)).toBe(7.2);
+    expect(EDITOR).toContain('clipLength(video.duration, async () => (await probe(file)).duration)');
+  });
+  it('no finite length, or too little of it, is refused with the reason', async () => {
+    await expect(clipLength(Infinity, async () => Infinity)).rejects.toThrow('no duration');
+    await expect(clipLength(NaN, async () => NaN)).rejects.toThrow('no duration');
+    await expect(clipLength(0.1, never)).rejects.toThrow('clip too short');
   });
 });

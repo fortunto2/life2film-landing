@@ -6,7 +6,7 @@
 import { coverFrame } from './frame-size';
 import { openVideo, type OpenedVideo } from './canvas-out';
 import { renderShots, type Shot } from './render-shots';
-import { offsets, type TimelineShot } from './timeline';
+import { MIN_SHOT, offsets, type TimelineShot } from './timeline';
 
 export type EditorShape = 'auto' | '9:16' | '16:9';
 
@@ -23,6 +23,18 @@ export function toRenderShots(shots: TimelineShot[]): Shot[] {
 export function frameSize(shape: EditorShape, sizes: { width: number; height: number }[]): [number, number] {
   const portrait = shape === '9:16' || (shape === 'auto' && sizes.filter((c) => c.height > c.width).length * 2 >= sizes.length);
   return portrait ? coverFrame(720, 1280, sizes) : coverFrame(1280, 720, sizes);
+}
+
+/**
+ * A clip's length in seconds. A video recorded in a browser carries none and its <video> says
+ * Infinity, which sent the ruler's loop round forever and killed the tab; `measure` (the packets, by
+ * `probe`) is asked then. Throws the reason when the file cannot be a clip.
+ */
+export async function clipLength(shown: number, measure: () => Promise<number>): Promise<number> {
+  const seconds = Number.isFinite(shown) ? shown : await measure();
+  if (!Number.isFinite(seconds)) throw new Error('no duration');
+  if (seconds < MIN_SHOT) throw new Error('clip too short');
+  return seconds;
 }
 
 export interface ClipIntakeOptions<C> {
@@ -85,7 +97,7 @@ export interface EditorExport { blob: Blob; duration: number; shots: number; cli
 
 /**
  * `openVideo` puts the file's name in its message, for the person. Names must not reach analytics, so
- * the error carries it apart as well (`fileNames`, removed by `toolFailedProps` in track.ts).
+ * the error carries it apart as well (`fileNames`), for the report to take out.
  */
 async function openNamed(file: File): Promise<OpenedVideo> {
   try {

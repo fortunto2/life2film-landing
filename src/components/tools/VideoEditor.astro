@@ -94,9 +94,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { keepReadable, messageOf, mountTool, newPick } from 'superduper-tools/shell';
   import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
-  import { MIN_SHOT, addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
-  import { clipIntake, exportFilm, failedFile, type EditorShape } from '../../lib/video-editor';
+  import { saveBlob, formatBytes, preciseClock, probe } from '../../lib/encode';
+  import { addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
+  import { clipIntake, clipLength, exportFilm, failedFile, type EditorShape } from '../../lib/video-editor';
   import { el, toolWords } from '../../lib/strings';
 
   const MAX_CLIPS = 10;
@@ -155,23 +155,19 @@ const words = WORDS[lang] ?? WORDS.en!;
       const url = URL.createObjectURL(file);
       const video = document.createElement('video');
       video.preload = 'auto'; video.playsInline = true; video.src = url;
-      const refuse = (why: string) => {
-        clearTimeout(limit);
-        video.onerror = video.onloadedmetadata = video.onseeked = null;
-        reject(new Error(why));
-      };
-      const limit = setTimeout(() => refuse('video element did not open the file'), OPEN_LIMIT_MS);
-      video.onerror = () => refuse('video element refused the file');
+      const settle = () => { clearTimeout(limit); video.onerror = video.onloadedmetadata = video.onseeked = null; };
+      const limit = setTimeout(() => { settle(); reject(new Error('video element did not open the file')); }, OPEN_LIMIT_MS);
+      video.onerror = () => { settle(); reject(new Error('video element refused the file')); };
       video.onloadedmetadata = () => { video.currentTime = Math.min(0.5, video.duration / 2); };
       video.onseeked = () => {
-        if (video.duration < MIN_SHOT) { refuse('clip too short'); return; }
-        clearTimeout(limit);
-        video.onseeked = null;
-        const aspect = video.videoWidth / Math.max(1, video.videoHeight) || 16 / 9;
-        stage.appendChild(video);
-        const clip: Clip = { file, url, duration: video.duration, aspect, stills: [{ t: video.currentTime, url: grab(video, aspect) }], video };
-        void fillStrip(clip);
-        resolve(clip);
+        settle();
+        clipLength(video.duration, async () => (await probe(file)).duration).then((duration) => {
+          const aspect = video.videoWidth / Math.max(1, video.videoHeight) || 16 / 9;
+          stage.appendChild(video);
+          const clip: Clip = { file, url, duration, aspect, stills: [{ t: video.currentTime, url: grab(video, aspect) }], video };
+          void fillStrip(clip);
+          resolve(clip);
+        }).catch(reject);
       };
     });
   }
