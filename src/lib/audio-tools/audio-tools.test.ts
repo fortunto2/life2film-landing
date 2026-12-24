@@ -159,3 +159,82 @@ describe('voice recorder', () => {
     for (const [lang, w] of Object.entries(table('VoiceRecorder'))) expect(w.raw, lang).toMatch(/(?=.*\{ext\})(?=.*\{t\})(?=.*\{size\})/);
   });
 });
+
+/**
+ * `keepReadable` as the shell has it: a copy per file in the pick's own folder, and every other folder
+ * the call does not name is deleted. `readable` says whether a file is a copy whose folder is still there.
+ */
+function shell() {
+  let n = 0;
+  const folders = new Map<string, Set<File>>();
+  return {
+    readable: (f: File | null) => [...folders.values()].some((copies) => copies.has(f!)),
+    modules: {
+      shell: {
+        newPick: () => `pick-${++n}`,
+        keepReadable: async (files: File[], pick: string, keep: string[] = []) => {
+          for (const name of folders.keys()) if (![pick, ...keep].includes(name)) folders.delete(name);
+          const copies = new Set<File>();
+          folders.set(pick, copies);
+          await Promise.resolve();
+          return files.map((f) => { const copy = new File([f], f.name, { type: f.type }); copies.add(copy); return copy; });
+        },
+      },
+    },
+  };
+}
+const song = (name: string) => new File([name], name, { type: 'audio/mpeg' });
+const names = (files: Array<File | null>) => files.map((f) => f?.name);
+type Page = ReturnType<typeof mount>;
+function pick(page: Page, id: string, ...files: File[]) {
+  page.el(id).files = files;
+  page.el(id).fire('change');
+}
+
+describe('tools that hold picked files until Run read copies the phone cannot withdraw', () => {
+  it('audio joiner: files from two picks', async () => {
+    const opfs = shell();
+    const joinAudio = vi.fn(async (_files: File[]) => ({ blob: new Blob(['x']), duration: 1 }));
+    const page = mount('AudioJoiner', { ...opfs.modules, 'audio-join': { joinAudio } }, (el) => { el('format').value = 'mp3'; });
+    pick(page, 'file', song('a.mp3'), song('b.mp3'));
+    pick(page, 'more', song('c.mp3'));
+    page.el('run').fire('click');
+    await settle();
+    const [joined] = joinAudio.mock.calls[0];
+    expect(names(joined)).toEqual(['a.mp3', 'b.mp3', 'c.mp3']);
+    expect(joined.map(opfs.readable)).toEqual([true, true, true]);
+  });
+
+  it('audio joiner: a file taken off the list during a run stays readable until the run ends', async () => {
+    const opfs = shell();
+    const run = later<{ blob: Blob; duration: number }>();
+    const joinAudio = vi.fn((_files: File[]) => run.promise);
+    const page = mount('AudioJoiner', { ...opfs.modules, 'audio-join': { joinAudio } }, (el) => { el('format').value = 'mp3'; });
+    pick(page, 'file', song('a.mp3'));
+    pick(page, 'more', song('b.mp3'));
+    page.el('run').fire('click');
+    await settle();
+    const [, , , remove] = page.el('clips').children[0].children;
+    remove.fire('click');
+    pick(page, 'more', song('c.mp3'));
+    await settle();
+    expect(joinAudio.mock.calls[0][0].map(opfs.readable)).toEqual([true, true]);
+    run.resolve({ blob: new Blob(['x']), duration: 1 });
+    await settle();
+    expect(page.saved.map((s) => s.name)).toEqual(['joined-2.mp3']);
+  });
+
+  it('audio to video: the sound and the picture, picked apart', async () => {
+    const opfs = shell();
+    const audioToVideo = vi.fn(async (_song: File, _o: { image: File | null }) => ({ blob: new Blob(['x']), duration: 1 }));
+    const page = mount('AudioToVideo', { ...opfs.modules, 'audio-to-video': { audioToVideo } });
+    pick(page, 'file', song('demo.mp3'));
+    pick(page, 'image', new File(['p'], 'cover.png', { type: 'image/png' }));
+    page.el('run').fire('click');
+    await settle();
+    const [sound, { image }] = audioToVideo.mock.calls[0];
+    expect(names([sound, image])).toEqual(['demo.mp3', 'cover.png']);
+    expect([sound, image].map(opfs.readable)).toEqual([true, true]);
+    expect(page.saved.map((s) => s.name)).toEqual(['demo.mp4']);
+  });
+});
