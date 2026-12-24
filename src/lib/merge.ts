@@ -3,11 +3,13 @@
  *
  * Clips from different phones rarely share a codec configuration, so packets cannot simply be
  * concatenated: every frame is decoded, fitted into the first clip's frame (letterboxed when the
- * shape differs) and encoded once. Sound is carried at the first clip's sample rate in stereo; a clip
- * without sound contributes silence of its own length, so picture and sound stay together.
+ * shape differs) and encoded once. Sound is carried at 48 kHz in stereo; where a clip has none, or its
+ * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
+import { RATE } from './audio-io';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
+import { soundBlocks } from './speed';
 
 export interface MergeResult {
   blob: Blob;
@@ -50,9 +52,8 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
   const format = new Mp4OutputFormat();
   const vcodec = await encodableCodec('mp4', { width, height });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
-  const rate = clips.find((c) => c.audio)?.audio?.sampleRate ?? 48_000;
   const acodec = clips.some((c) => c.audio)
-    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: rate, bitrate: 192_000 })
+    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
     : null;
 
   const canvas = new OffscreenCanvas(width, height);
@@ -67,18 +68,9 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
   if (asource) output.addAudioTrack(asource);
   await output.start();
 
-  /** Stereo at `rate`, whatever came in. Resampling goes through an OfflineAudioContext. */
-  async function normalise(buffer: AudioBuffer): Promise<AudioBuffer> {
-    if (buffer.sampleRate === rate && buffer.numberOfChannels === 2) return buffer;
-    const ctxA = new OfflineAudioContext(2, Math.max(1, Math.round(buffer.duration * rate)), rate);
-    const node = ctxA.createBufferSource();
-    node.buffer = buffer;
-    node.connect(ctxA.destination);
-    node.start();
-    return ctxA.startRendering();
-  }
-
   let offset = 0;
+  /** Samples of sound in the film so far. */
+  let written = 0;
   for (const clip of clips) {
     // Picture.
     const frames = new CanvasSink(clip.video, { width, height, fit: 'contain', poolSize: 2 });
@@ -92,26 +84,24 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
     }
     // Sound, or silence of the clip's length.
     if (asource) {
-      let written = 0;
+      const end = Math.round((offset + clip.duration) * RATE);
       if (clip.audio) {
-        for await (const { buffer } of new AudioBufferSink(clip.audio).buffers(0, clip.duration)) {
-          const room = clip.duration - written;
+        for await (const block of soundBlocks(new AudioBufferSink(clip.audio).buffers(0, clip.duration))) {
+          const room = end - written;
           if (room <= 0) break;
-          let b = await normalise(buffer);
-          if (b.duration > room) {
-            const keep = Math.max(1, Math.floor(room * rate));
-            const cut = new AudioBuffer({ length: keep, numberOfChannels: 2, sampleRate: rate });
-            for (let c = 0; c < 2; c++) cut.getChannelData(c).set(b.getChannelData(c).subarray(0, keep));
-            b = cut;
+          let b = block;
+          if (b.length > room) {
+            b = new AudioBuffer({ length: room, numberOfChannels: 2, sampleRate: RATE });
+            for (let c = 0; c < 2; c++) b.getChannelData(c).set(block.getChannelData(c).subarray(0, room));
           }
           await asource.add(b);
-          written += b.duration;
+          written += b.length;
         }
       }
-      while (clip.duration - written > 0.001) {
-        const len = Math.min(1, clip.duration - written);
-        await asource.add(new AudioBuffer({ length: Math.max(1, Math.round(len * rate)), numberOfChannels: 2, sampleRate: rate }));
-        written += len;
+      while (written < end) {
+        const b = new AudioBuffer({ length: Math.min(RATE, end - written), numberOfChannels: 2, sampleRate: RATE });
+        await asource.add(b);
+        written += b.length;
       }
     }
     offset += clip.duration;

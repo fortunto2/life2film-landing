@@ -5,6 +5,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mergeVideos } from '../merge';
+import { reverseVideo } from '../reverse';
+import { changeSpeed } from '../speed';
 
 const FRAME = 1024;
 
@@ -121,7 +123,71 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
+const gaveUp = () => new DOMException('Decoder failure', 'EncodingError');
+/** The sound at `second` of the result: the moment of the clip it comes from, 0 for silence. */
+const heard = (second: number) => sound.samples[Math.round(second * sound.rate)];
+
 describe('merge', () => {
+  it('a sound decoder that gives up costs the rest of that clip’s sound, not the film: the next clip keeps its place', async () => {
+    const r = await mergeVideos([
+      file('a.mp4', { duration: 3, sound: { rate: 48_000, until: 1, error: gaveUp() } }),
+      file('b.mp4', { duration: 2, sound: { rate: 48_000, until: 2 } }),
+    ]);
+    expect(r.blob.size).toBeGreaterThan(0);
+    expect(pictures).toHaveLength(50);
+    expect(sound.samples).toHaveLength(5 * 48_000);
+    expect(heard(0.5)).toBeCloseTo(0.5, 3);
+    expect(heard(2)).toBe(0);
+    expect(heard(3.5)).toBeCloseTo(0.5, 3);
+  });
+
+  it('a file the browser lost still fails: silence would hide it', async () => {
+    const lost = file('a.mp4', { duration: 3, sound: { rate: 48_000, until: 1, error: new TypeError('network error') } });
+    await expect(mergeVideos([lost, lost])).rejects.toThrow('network error');
+  });
+
+  it('sound at another rate is resampled in long blocks to 48 kHz, without drift over the film', async () => {
+    const minute = { duration: 60, sound: { rate: 44_100, until: 60, channels: 1 } };
+    await mergeVideos([file('a.mp4', { duration: 60, sound: { rate: 32_000, until: 60 } }), file('b.mp4', minute)]);
+    expect(sound.rate).toBe(48_000);
+    expect(sound.samples).toHaveLength(120 * 48_000);
+    // To the sample: the last packet of a minute is some 0.02 s from its end.
+    expect(Math.abs(heard(59.9) - 59.9)).toBeLessThan(2 / 32_000);
+    expect(Math.abs(heard(119.9) - 59.9)).toBeLessThan(2 / 44_100);
+    expect(contexts).toBeLessThanOrEqual(8);
+  });
+});
+
+describe('speed', () => {
+  it('plays the sound with the picture, in long blocks at 48 kHz', async () => {
+    const clip = file('a.mp4', { duration: 60, sound: { rate: 44_100, until: 60 } });
+    await changeSpeed(clip, 2, true);
+    expect(sound.rate).toBe(48_000);
+    expect(Math.abs(heard(29.9) - 59.8)).toBeLessThan(4 / 44_100);
+    expect(contexts).toBeLessThanOrEqual(4);
+  });
+
+  it('a decoder that gives up ends the sound, not the film', async () => {
+    const r = await changeSpeed(file('a.mp4', { duration: 4, sound: { rate: 48_000, until: 2, error: gaveUp() } }), 2, true);
+    expect(r.blob.size).toBeGreaterThan(0);
+    expect(pictures.length).toBeGreaterThan(30);
+    expect(sound.closed).toBe(true);
+    expect(sound.samples.length / sound.rate).toBeCloseTo(1, 1);
+    expect(heard(0.5)).toBeCloseTo(1, 3);
+  });
+});
+
+describe('reverse', () => {
+  it('a decoder that gives up leaves the sound that was decoded under its own pictures', async () => {
+    const r = await reverseVideo(file('a.mp4', { duration: 4, sound: { rate: 48_000, until: 1, error: gaveUp() } }), true);
+    expect(r.blob.size).toBeGreaterThan(0);
+    expect(sound.samples).toHaveLength(4 * 48_000);
+    expect(heard(1)).toBe(0); // the clip's second 3, never decoded
+    expect(heard(3.5)).toBeCloseTo(0.5, 3);
+  });
+});
+
+describe('a failed merge', () => {
   it('an error that names a file says which name, so it can be kept out of analytics', async () => {
     const good = file('a.mp4', { duration: 1 });
     await expect(mergeVideos([good, file('Anna.mov', { duration: 1, decodes: false })]))
