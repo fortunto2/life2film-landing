@@ -7,10 +7,11 @@
 import { PieceSink } from './sink';
 import { copyableCodecs, loadMediabunny } from './encode';
 import { AudioPuller, mixInto, type PcmChunk } from './audio-mix';
+import { decodedUntilFailure } from './audio-io';
 import { noteInput } from './source-facts';
 
 async function* ownBuffers(wrapped: AsyncIterable<{ buffer: AudioBuffer }>): AsyncGenerator<PcmChunk> {
-  for await (const { buffer } of wrapped) yield buffer;
+  for await (const { buffer } of decodedUntilFailure(wrapped)) yield buffer;
 }
 
 export interface AddMusicOptions {
@@ -47,7 +48,8 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   if (!vtrack) throw new Error('That video file has no picture.');
   const atrack = await min.getPrimaryAudioTrack();
   if (!atrack) throw new Error('That music file has no sound.');
-  if (!(await atrack.canDecode())) throw new Error(`This browser cannot decode ${atrack.codec ?? 'that audio'}. Try MP3 or M4A.`);
+  const cannotDecode = `This browser cannot decode ${atrack.codec ?? 'that audio'}. Try MP3 or M4A.`;
+  if (!(await atrack.canDecode())) throw new Error(cannotDecode);
 
   const duration = await vin.computeDuration();
   const vcodec = vtrack.codec;
@@ -102,7 +104,7 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   const from = Math.max(0, options.musicStart);
   const until = from + duration;
   let covered = 0;
-  for await (const { buffer, timestamp } of new AudioBufferSink(atrack).buffers(from, until)) {
+  for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(atrack).buffers(from, until))) {
     const local = timestamp - from;
     if (local + buffer.duration <= 0) continue;
     const end = Math.min(buffer.duration, duration - local);
@@ -122,6 +124,8 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
     covered = Math.max(covered, local + end);
     options.onProgress?.(0.5 + Math.min(0.5, (covered / duration) * 0.5));
   }
+  // A decoder that gives up part-way leaves the music it gave; one that gives none leaves nothing to add.
+  if (!covered && from < (await atrack.computeDuration())) throw new Error(cannotDecode);
   // The music ran out: the video's own sound goes on alone to the end.
   if (own && covered < duration - 0.01) {
     const rate = atrack.sampleRate;

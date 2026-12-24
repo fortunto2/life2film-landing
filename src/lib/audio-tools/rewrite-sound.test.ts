@@ -9,6 +9,7 @@ import {
 } from 'mediabunny';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { addMusic } from '../add-music';
+import { changeVolume, limit } from '../volume';
 
 const RATE = 48_000;
 const FRAME = 1024;
@@ -71,13 +72,13 @@ async function mp4(seconds: number, level: number, picture?: keyof typeof PICTUR
   return new File([target.buffer!], picture ? 'clip.mp4' : 'song.m4a', { type: 'video/mp4' });
 }
 
-/** What a result holds: its container, pictures, and the level of its sound at each packet. */
+/** What a result holds: its container, pictures, and the level of its sound in each packet with the second it ends at. */
 async function inside(blob: Blob) {
   const input = new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS });
   const video = await input.getPrimaryVideoTrack();
   const audio = await input.getPrimaryAudioTrack();
-  const sound: Array<{ at: number; level: number }> = [];
-  if (audio) for await (const p of new EncodedPacketSink(audio).packets()) sound.push({ at: p.timestamp, level: levelOf(p.data) });
+  const sound: Array<{ until: number; level: number }> = [];
+  if (audio) for await (const p of new EncodedPacketSink(audio).packets()) sound.push({ until: p.timestamp + p.duration, level: levelOf(p.data) });
   let pictures = 0;
   if (video) for await (const _ of new EncodedPacketSink(video).packets()) pictures++;
   return { mime: await input.getMimeType(), picture: video?.codec, pictures, sound };
@@ -114,5 +115,70 @@ describe('add music', () => {
     expect(vp9.extension).toBe('webm');
     expect(vp9.blob.type).toBe('video/webm');
     expect(await inside(vp9.blob)).toMatchObject({ mime: expect.stringContaining('video/webm'), picture: 'vp9', pictures: 20 });
+  });
+
+  it('music whose decoder gives up part-way is kept to that point, and the clip’s own sound goes on', async () => {
+    dies.set(SONG, 1);
+    const r = await addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 });
+    expect(r.covered).toBeGreaterThan(0.9);
+    expect(r.covered).toBeLessThan(1.1);
+    const { pictures, sound } = await inside(r.blob);
+    expect(pictures).toBe(20);
+    expect(sound[10].level).toBeCloseTo(SONG + CLIP, 3);
+    expect(sound.at(-1)!.level).toBeCloseTo(CLIP, 3);
+    expect(sound.at(-1)!.until).toBeGreaterThan(0.95);
+  });
+
+  it('the clip’s own sound may give up too: the music goes on over the whole clip', async () => {
+    dies.set(CLIP, 1);
+    const r = await addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 });
+    expect(r.covered).toBeCloseTo(2, 1);
+    const { sound } = await inside(r.blob);
+    expect(sound[10].level).toBeCloseTo(SONG + CLIP, 3);
+    expect(sound.at(-1)!.level).toBeCloseTo(SONG, 3);
+  });
+
+  it('music that gives no sound at all is a failure, not a clip saved without it', async () => {
+    dies.set(SONG, 0);
+    await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0 })).rejects.toThrow('cannot decode aac');
+  });
+});
+
+describe('volume', () => {
+  it('rewrites the whole sound of a healthy clip', async () => {
+    const { pictures, sound } = await inside((await changeVolume(await mp4(2, CLIP, 'avc'), 2)).blob);
+    expect(pictures).toBe(20);
+    expect(sound.at(-1)!.until).toBeGreaterThan(1.9);
+    for (const { level } of sound) expect(level).toBeCloseTo(CLIP * 2, 3);
+  });
+
+  it('a decoder that gives up part-way costs the rest of the sound, not the film', async () => {
+    dies.set(CLIP, 1);
+    for (const gain of [2, 'auto'] as const) {
+      const done: number[] = [];
+      const r = await changeVolume(await mp4(3, CLIP, 'avc'), gain, (f) => done.push(f));
+      const { pictures, sound } = await inside(r.blob);
+      expect(pictures).toBe(30);
+      expect(sound.at(-1)!.until).toBeGreaterThan(0.9);
+      expect(sound.at(-1)!.until).toBeLessThanOrEqual(1);
+      for (const { level } of sound) expect(level).toBeCloseTo(gain === 2 ? CLIP * 2 : limit(0.97), 2);
+      expect(done.at(-1)).toBe(1);
+    }
+  });
+
+  it('a song with no picture is saved up to that point too', async () => {
+    dies.set(SONG, 1);
+    const progress: number[] = [];
+    const r = await changeVolume(await mp4(3, SONG), 0.5, (f) => progress.push(f));
+    const { pictures, sound } = await inside(r.blob);
+    expect(pictures).toBe(0);
+    expect(sound.at(-1)!.until).toBeGreaterThan(0.9);
+    expect(sound[0].level).toBeCloseTo(SONG / 2, 3);
+    expect(progress.every((f) => f >= 0 && f <= 1)).toBe(true);
+  });
+
+  it('a decoder that gives nothing fails, as there is no sound to change', async () => {
+    dies.set(CLIP, 0);
+    await expect(changeVolume(await mp4(2, CLIP, 'avc'), 2)).rejects.toThrow('Decoder failure');
   });
 });
