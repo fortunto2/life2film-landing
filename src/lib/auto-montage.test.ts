@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clipOf, frameSchedule, pickSong, toSegments } from './auto-montage';
+import { clipOf, clipWithSound, cutsOf, frameSchedule, pickSong, toSegments } from './auto-montage';
 
 describe('toSegments', () => {
   it('2-second windows scored by the mean of their frames, best frame kept, dark ones marked garbage', () => {
@@ -35,6 +35,25 @@ describe('clipOf', () => {
   it('refuses a clip that was not added instead of rendering from nothing', () => {
     expect(() => clipOf({ source_id: 0 }, 2)).toThrow(/not one of the 2/);
     expect(() => clipOf({ source_id: 1, source_file: 'clip-4' }, 3)).toThrow(/clip-4/);
+  });
+});
+
+describe('cutsOf', () => {
+  it('names the clip each shot was cut from: the planner counts clips from 1', () => {
+    const shot = (source_id: number, output_start: number) => ({ trim_start: 1, trim_end: 2, output_start, speed: 1, segment_id: 0, source_id });
+    const cuts = cutsOf([shot(1, 0), shot(3, 1), shot(2, 2)], [{ name: 'a.mov' }, { name: 'b.mov' }, { name: 'c.mov' }]);
+    expect(cuts.map((c) => c.file)).toEqual(['a.mov', 'c.mov', 'b.mov']);
+    expect(cuts[1]).toEqual({ file: 'c.mov', srcIn: 1, srcOut: 2, recIn: 1, speed: 1 });
+  });
+});
+
+describe('clipWithSound', () => {
+  const clip = (name: string, size: number) => new File([new Uint8Array(size)], name);
+  const opened = (...tracks: unknown[]) => tracks.map((t) => ({ input: { getPrimaryAudioTrack: async () => t } })) as never;
+  it('takes the largest clip that has a sound track, not a larger silent one', async () => {
+    const clips = [clip('small.mp4', 1), clip('medium.mp4', 5), clip('drone.mp4', 9)];
+    expect((await clipWithSound(clips, opened({}, {}, null)))?.name).toBe('medium.mp4');
+    expect(await clipWithSound(clips, opened(null, null, null))).toBeNull();
   });
 });
 

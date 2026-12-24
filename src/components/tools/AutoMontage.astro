@@ -78,7 +78,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   });
 
   // the edit itself, for Premiere / Resolve / Final Cut: the clips stay on the user's disk
-  let last: { cuts: Cut[]; duration: number; song: string } | null = null;
+  let last: { cuts: Cut[]; duration: number; song?: string } | null = null;
   el<HTMLButtonElement>('editSave').addEventListener('click', () => {
     if (!last) return;
     const format = el<HTMLSelectElement>('editFormat').value as EditFormat;
@@ -117,7 +117,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         else status(w.render.replace('{n}', pct(f)), 0.5 + f * 0.48);
       });
       saveBlob(r.blob, 'life2film-montage.mp4');
-      last = { cuts: r.cuts, duration: r.duration, song: music.name };
+      last = { cuts: r.cuts, duration: r.duration, song: r.song?.name };
       el('edit').hidden = false;
       track('result_saved', { placement: 'result', shape, song: source }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration), bpm: Math.round(r.bpm) });
       status(w.saved.replace('{shots}', String(r.shots)).replace('{clips}', String(r.clipsUsed)).replace('{bpm}', String(Math.round(r.bpm))).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);

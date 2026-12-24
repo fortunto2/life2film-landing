@@ -3,7 +3,7 @@
  * what they say when a file does not open. mediabunny and the decoders are stand-ins (vitest has no WebCodecs).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { autoMontage } from '../auto-montage';
+import { autoMontage, pickSong } from '../auto-montage';
 import { blurFill } from '../blur-fill';
 import * as encode from '../encode';
 import { makeHolidayVideo } from '../holiday-video-maker';
@@ -12,14 +12,23 @@ import { PRESETS, filterVideo } from '../video-filter';
 import { addWatermark } from '../watermark';
 
 vi.mock('../encode', async (actual) => ({ ...(await actual<typeof encode>()), loadMediabunny: vi.fn(), encodableCodec: async () => 'avc' }));
-/** Files the stand-in decoders refuse, by name. */
+/** Files the stand-in decoders refuse, by name; silent ones are files without a sound track. */
 const broken = vi.hoisted(() => new Set<string>());
 vi.mock('../audio-io', () => ({
   decodeAnyAudio: async (file: File) => { if (broken.has(file.name)) throw new Error('decode'); return { duration: 4 }; },
 }));
 vi.mock('../photo', () => ({ openPhoto: async (file: File) => { throw new Error(`${file.name}: this photo does not open.`); } }));
 vi.mock('../engine', () => ({ loadEngine: async () => ({ detect_beats: () => '{"beats":[1,2,3],"bpm":60}' }) }));
-vi.mock('/wasm/montage/va_wasm.js', () => ({ default: async () => {}, detect_beats: () => '{"beats":[1,2,3],"bpm":60}' }));
+/** What the montage planner was asked, and what the renderer was given. */
+const montage = vi.hoisted(() => ({ asked: null as null | { beats: number[]; target_duration: number }, rendered: null as null | { song?: File | null } }));
+vi.mock('/wasm/montage/va_wasm.js', () => ({
+  default: async () => {}, detect_beats: () => '{"beats":[1,2,3],"bpm":60}',
+  beat_sync_timeline: (input: string) => {
+    montage.asked = JSON.parse(input);
+    return JSON.stringify({ shots: [{ trim_start: 0, trim_end: 1, output_start: 0, speed: 1, segment_id: 0, source_id: 2, source_file: 'clip-2' }], total_duration: 1 });
+  },
+}));
+vi.mock('../render-shots', () => ({ renderShots: async (_opened: unknown, _shots: unknown, o: { song?: File | null }) => { montage.rendered = o; return { blob: new Blob(['film']) }; } }));
 
 class FakeAudioContext { async close() {} }
 class FakeOfflineContext {
@@ -36,7 +45,7 @@ function fakeMediabunny() {
       private readonly file: File;
       constructor(o: { source: { file: File } }) { this.file = o.source.file; }
       async getPrimaryVideoTrack() { return broken.has(this.file.name) ? null : { displayWidth: 64, displayHeight: 36, canDecode: async () => true, getCodecParameterString: async () => 'avc1' }; }
-      async getPrimaryAudioTrack() { return null; }
+      async getPrimaryAudioTrack() { return /silent/.test(this.file.name) ? null : { codec: 'aac', canDecode: async () => false }; }
       async computeDuration() { return 4; }
     },
     CanvasSink: class { async *canvasesAtTimestamps() {} },
@@ -105,5 +114,27 @@ describe.each<[string, () => Promise<Blob>]>([
   it('refuses to save a silent film when the sound was discarded, not when a second track was', async () => {
     expect((await soundOf(null, { canDecode: false, discarded: [2] })).message).toMatch(/silent/);
     expect((await soundOf('aac', { discarded: [3] })).message).toBe('Nothing was written.');
+  });
+});
+
+describe('auto montage without a song', () => {
+  const clips = (...names: string[]) => names.map((name, i) => new File([new Uint8Array(i + 1)], name, { type: 'video/mp4' }));
+  /** As the page calls it: `pickSong` offers the largest clip. */
+  const make = (files: File[]) => { fakeMediabunny(); const { clips: used, song } = pickSong(files, null); return autoMontage(used, song!, 15, 'auto', () => {}); };
+
+  it('takes the sound of the largest clip that has any, and the edit names the clip the shot was cut from', async () => {
+    const files = clips('small.mp4', 'large.mp4', 'silent-drone.mp4');
+    const result = await make(files);
+    expect(result.song).toBe(files[1]);
+    expect(montage.rendered!.song).toBe(files[1]);
+    expect(result.cuts.map((c) => c.file)).toEqual(['large.mp4']);
+  });
+  it('cuts silent clips to even beats, as long as was asked', async () => {
+    const result = await make(clips('silent-a.mp4', 'silent-b.mp4'));
+    expect(result.song).toBeNull();
+    expect(montage.rendered!.song).toBeNull();
+    expect(montage.asked!.target_duration).toBe(15);
+    expect(montage.asked!.beats.slice(0, 3)).toEqual([0, 0.5, 1]);
+    expect(montage.asked!.beats.at(-1)).toBe(15);
   });
 });
