@@ -23,11 +23,13 @@ interface Piece {
 
 /**
  * A file on disk the result goes to once it is too big to hold in the tab.
- * `close` hands back the finished file as a Blob backed by the disk, not by memory.
+ * `close` hands back the finished file as a Blob backed by the disk, not by memory; `remove` deletes
+ * the file, finished or not, and never throws.
  */
 export interface DiskFile {
   write(position: number, data: Uint8Array): Promise<void>;
   close(): Promise<Blob>;
+  remove(): Promise<void>;
 }
 
 export interface SinkOptions {
@@ -36,6 +38,56 @@ export interface SinkOptions {
   /** Opens the disk file; null when this browser has none. Injected in tests. */
   openDisk?: () => Promise<DiskFile | null>;
 }
+
+/** A result this page holds on disk, the run it came from, and whether that run finished it. */
+interface DiskResult {
+  disk: DiskFile;
+  run: number;
+  claimed: boolean;
+}
+const onDisk = new Set<DiskResult>();
+/** Which file on disk a handed-out result reads from. */
+const fileOf = new WeakMap<Blob, DiskResult>();
+
+/**
+ * Runs of this page. One starts at a press of the run button (`tool:started`, sent by ToolPage) and
+ * after a save (`tool:saved`, sent by `track`): the trimmer, the splitter and the scene detector have
+ * no run button and hand each result over at once. The splitter reports one save for all the clips
+ * of a press, so those are one run.
+ */
+let runs = 0;
+globalThis.addEventListener?.('tool:started', (e) => {
+  if ((e as CustomEvent).detail === 'tool_run') runs++;
+});
+globalThis.addEventListener?.('tool:saved', () => { runs++; });
+
+/**
+ * A run that threw closes nothing: most writers drive mediabunny's Output themselves, and it keeps the
+ * half-written file open. The page reports the failure, and a page runs one such job at a time. Other
+ * stages say nothing about the job: a pick can fail to open during it, and the scene detector ('save')
+ * writes several shots at once.
+ */
+globalThis.addEventListener?.('tool:failed', (e) => {
+  if ((e as CustomEvent).detail !== 'run') return;
+  for (const h of onDisk) if (!h.claimed) void drop(h);
+});
+
+function drop(h: DiskResult): Promise<void> {
+  onDisk.delete(h);
+  return h.disk.remove();
+}
+
+/** Deletes a result nobody will save (the losing pass of a size fit). One held in memory needs nothing. */
+export function discardResult(blob: Blob): void {
+  const h = fileOf.get(blob);
+  if (h) void drop(h);
+}
+
+/**
+ * mediabunny closes the stream of a cancelled output just as it does a finished one; only the finished
+ * one is then asked for its `blob`, at once. A closed file not asked for within this long was aborted.
+ */
+const UNCLAIMED_MS = 10_000;
 
 /** 128 MB: small results stay in memory (fast, no disk), big ones go to disk. */
 export const SPILL_AT = 128 * 1024 * 1024;
@@ -51,6 +103,8 @@ export const SPILL_AT = 128 * 1024 * 1024;
 export class PieceSink {
   private pieces: Piece[] = [];
   private disk: DiskFile | null = null;
+  private kept: DiskResult | null = null;
+  private readonly run = runs;
   private diskTried = false;
   private diskEnd = 0;
   private finished: Blob | null = null;
@@ -103,15 +157,26 @@ export class PieceSink {
     this.diskTried = true;
     const disk = await this.openDisk().catch(() => null);
     if (!disk) return;
-    for (const p of this.pieces) await disk.write(p.start, p.bytes);
+    onDisk.add((this.kept = { disk, run: this.run, claimed: false }));
+    for (const p of this.pieces) await this.orDrop(disk.write(p.start, p.bytes));
     this.diskEnd = this.pieces.reduce((n, p) => Math.max(n, p.start + p.bytes.length), 0);
     this.pieces = [];
     this.disk = disk;
   }
 
+  /** A write that failed (a full disk) ends the job: the part already written goes too. */
+  private async orDrop<T>(step: Promise<T>): Promise<T> {
+    try {
+      return await step;
+    } catch (error) {
+      if (this.kept) await drop(this.kept);
+      throw error;
+    }
+  }
+
   private async writeAsync(chunk: PositionedWrite): Promise<void> {
     if (this.disk) {
-      await this.disk.write(chunk.position, chunk.data);
+      await this.orDrop(this.disk.write(chunk.position, chunk.data));
       this.diskEnd = Math.max(this.diskEnd, chunk.position + chunk.data.length);
       return;
     }
@@ -122,14 +187,25 @@ export class PieceSink {
   /** Called when the muxer is done: the disk file is closed and kept as the result. */
   private async finish(): Promise<void> {
     if (!this.disk) return;
-    this.finished = await this.disk.close();
+    this.finished = await this.orDrop(this.disk.close());
     this.disk = null;
+    setTimeout(() => { if (this.kept && !this.kept.claimed) void drop(this.kept); }, UNCLAIMED_MS);
   }
 
-  /** The file, in order; a gap (never written) is zeros, as it would be in a buffer. */
+  /**
+   * The file, in order; a gap (never written) is zeros, as it would be in a buffer. Asking for it is
+   * what tells a finished run from a failed one, so the results of earlier runs go now.
+   */
   blob(type: string): Blob {
-    if (this.finished) return this.finished.slice(0, this.diskEnd, type);
     if (this.disk) throw new Error('The result is still being written.');
+    if (this.kept) this.kept.claimed = true;
+    // Unclaimed ones may still be written: the scene detector saves shots side by side.
+    for (const h of onDisk) if (h.claimed && h.run < this.run) void drop(h);
+    if (this.finished) {
+      const out = this.finished.slice(0, this.diskEnd, type);
+      if (this.kept) fileOf.set(out, this.kept);
+      return out;
+    }
     const ordered = [...this.pieces].sort((a, b) => a.start - b.start);
     const parts: BlobPart[] = [];
     let at = 0;
@@ -159,15 +235,31 @@ function spillThreshold(): number {
 }
 
 const OPFS_DIR = 'tool-results';
-/** Files this page made: the only ones a later clean-up must not delete (a result may still be saved). */
-const ownFiles = new Set<string>();
+/** This tab: its files are named `<TAB>-<n>.bin`, and it holds the Web Lock of the same name. */
+const TAB = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const lockOf = (tab: string) => `${OPFS_DIR}/${tab}`;
+let files = 0;
 
-/** Deletes results left by earlier visits; a file in use elsewhere refuses and stays. */
+/** Takes this tab's lock and keeps it until the tab is gone; rejects where there are no Web Locks. */
+const holdTab = () =>
+  new Promise<void>((granted, refused) => {
+    navigator.locks.request(lockOf(TAB), () => { granted(); return new Promise<never>(() => {}); }).catch(refused);
+  });
+
+/**
+ * Deletes results whose tab is gone. A second tab used to delete the first one's finished, unsaved
+ * film. Names are read before locks: a file exists only under a lock already granted, so a tab that
+ * starts in between is not taken for a closed one.
+ */
 async function sweep(dir: FileSystemDirectoryHandle): Promise<void> {
   const names: string[] = [];
   for await (const name of (dir as unknown as { keys(): AsyncIterable<string> }).keys()) names.push(name);
-  for (const name of names) if (!ownFiles.has(name)) await dir.removeEntry(name).catch(() => undefined);
+  const open = new Set((await navigator.locks.query()).held?.map((l) => l.name));
+  for (const name of names) if (!open.has(lockOf(name.split('-')[0]))) await dir.removeEntry(name).catch(() => undefined);
 }
+
+/** The lock, then one sweep, before this tab's first file. Without the lock the result stays in memory. */
+let ready: Promise<void> | undefined;
 
 /** A file in the site's private folder on disk (OPFS), or null where the browser has none. */
 export async function openOpfsFile(): Promise<DiskFile | null> {
@@ -176,16 +268,19 @@ export async function openOpfsFile(): Promise<DiskFile | null> {
   if (!('createWritable' in FileSystemFileHandle.prototype)) return null;
   const root = await storage.getDirectory();
   const dir = await root.getDirectoryHandle(OPFS_DIR, { create: true });
-  if (ownFiles.size === 0) await sweep(dir).catch(() => undefined);
-  const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.bin`;
+  await (ready ??= holdTab().then(() => sweep(dir).catch(() => undefined)));
+  const name = `${TAB}-${++files}.bin`;
   const handle = await dir.getFileHandle(name, { create: true });
   const writable = await handle.createWritable();
-  ownFiles.add(name);
   return {
     write: (position, data) => writable.write({ type: 'write', position, data: data as Uint8Array<ArrayBuffer> }),
     close: async () => {
       await writable.close();
       return handle.getFile();
+    },
+    remove: async () => {
+      await writable.abort().catch(() => undefined); // already closed: nothing to abort
+      await dir.removeEntry(name).catch(() => undefined);
     },
   };
 }

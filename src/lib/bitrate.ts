@@ -7,6 +7,8 @@
  * land on a size is fixed once you know how long the video is.
  */
 
+import { discardResult } from './sink';
+
 /** Container overhead — MP4 headers, index, and per-frame packaging. Measured around 2–4%. */
 const OVERHEAD = 0.04;
 
@@ -212,11 +214,17 @@ export async function encodeToTargetSize(options: {
   onStatus?.({ pass: 'second', fraction: 0.5, kbps: Math.round(corrected / 1000), previousBytes: first.size });
   const second = await run(corrected, (p) =>
     onStatus?.({ pass: 'second', fraction: 0.5 + p * 0.5, percent: Math.round(p * 100) }),
-  );
+  ).catch((error) => {
+    discardResult(first);
+    throw error;
+  });
 
   // The largest that fits; when neither fits, the smaller. The old expression returned `first`
   // whenever the second pass also missed, which by construction is the larger of the two.
   const fits = [first, second].filter((b) => b.size <= targetBytes);
-  if (fits.length) return fits.reduce((a, b) => (b.size > a.size ? b : a));
-  return second.size < first.size ? second : first;
+  const chosen = fits.length
+    ? fits.reduce((a, b) => (b.size > a.size ? b : a))
+    : second.size < first.size ? second : first;
+  discardResult(chosen === first ? second : first);
+  return chosen;
 }

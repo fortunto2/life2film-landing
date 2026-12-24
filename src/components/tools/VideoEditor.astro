@@ -91,12 +91,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 </style>
 
 <script>
-  import { mountTool, messageOf } from 'superduper-tools/shell';
+  import { keepReadable, messageOf, mountTool, newPick } from 'superduper-tools/shell';
   import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
-  import { MIN_SHOT, addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
-  import { exportFilm, type EditorShape } from '../../lib/video-editor';
+  import { saveBlob, formatBytes, preciseClock, probe } from '../../lib/encode';
+  import { addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
+  import { clipIntake, clipLength, exportFilm, failedFile, type EditorShape } from '../../lib/video-editor';
   import { el, toolWords } from '../../lib/strings';
 
   const MAX_CLIPS = 10;
@@ -146,21 +146,28 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
+  /** A <video> that neither opens nor fails would hold every later clip, and Export, forever. */
+  const OPEN_LIMIT_MS = 30_000;
+
   /** Duration and a thumbnail from the clip's own <video>, which then serves the preview. */
-  function loadClip(file: File): Promise<Clip | null> {
-    return new Promise((resolve) => {
+  function loadClip(file: File): Promise<Clip> {
+    return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const video = document.createElement('video');
       video.preload = 'auto'; video.playsInline = true; video.src = url;
-      video.onerror = () => resolve(null);
+      const settle = () => { clearTimeout(limit); video.onerror = video.onloadedmetadata = video.onseeked = null; };
+      const limit = setTimeout(() => { settle(); reject(new Error('video element did not open the file')); }, OPEN_LIMIT_MS);
+      video.onerror = () => { settle(); reject(new Error('video element refused the file')); };
       video.onloadedmetadata = () => { video.currentTime = Math.min(0.5, video.duration / 2); };
       video.onseeked = () => {
-        video.onseeked = null;
-        const aspect = video.videoWidth / Math.max(1, video.videoHeight) || 16 / 9;
-        stage.appendChild(video);
-        const clip: Clip = { file, url, duration: video.duration, aspect, stills: [{ t: video.currentTime, url: grab(video, aspect) }], video };
-        void fillStrip(clip);
-        resolve(clip);
+        settle();
+        clipLength(video.duration, async () => (await probe(file)).duration).then((duration) => {
+          const aspect = video.videoWidth / Math.max(1, video.videoHeight) || 16 / 9;
+          stage.appendChild(video);
+          const clip: Clip = { file, url, duration, aspect, stills: [{ t: video.currentTime, url: grab(video, aspect) }], video };
+          void fillStrip(clip);
+          resolve(clip);
+        }).catch(reject);
       };
     });
   }
@@ -379,29 +386,34 @@ const words = WORDS[lang] ?? WORDS.en!;
     if (song) fileChosen(song, 'picker');
   });
 
+  const intake = clipIntake<Clip>({
+    copy: keepReadable,
+    newPick,
+    room: () => MAX_CLIPS - clips.length,
+    open: loadClip,
+    land: ({ clips: opened, refused, leftOut }) => {
+      for (const { file, error } of refused) toolFailed('open', error, file);
+      shots = addClips(shots, opened.map((c) => c.duration), clips.length);
+      clips.push(...opened);
+      draw();
+      // A file the browser cannot open used to vanish from the list without a word (tester, 7 Dec 2026).
+      const said = leftOut ? w.tooMany : clips.map((c) => c.file.name).join(', ');
+      tool.status(refused.length ? `${w.skipped.replace('{names}', refused.map((r) => r.file.name).join(', '))} ${said}` : said);
+    },
+  });
+
   const tool = mountTool({
     multiple: true,
-    onFiles: (fs, via, status) => {
+    // The intake copies the files itself: the shell would delete the earlier clips on every pick.
+    keepReadable: false,
+    onFiles: (fs, via) => {
       fs.slice(0, 1).forEach((f) => fileChosen(f, via));
-      const room = MAX_CLIPS - clips.length;
-      void (async () => {
-        const loaded: Clip[] = [];
-        const refused: string[] = [];
-        for (const f of fs.slice(0, Math.max(0, room))) {
-          const c = await loadClip(f);
-          if (c && c.duration >= MIN_SHOT) loaded.push(c);
-          else { refused.push(f.name); toolFailed('open', new Error(c ? 'clip too short' : 'video element refused the file'), f); }
-        }
-        shots = addClips(shots, loaded.map((c) => c.duration), clips.length);
-        clips.push(...loaded);
-        draw();
-        // A file the browser cannot open used to vanish from the list without a word (tester, 7 Dec 2026).
-        const said = fs.length > room ? w.tooMany : clips.map((c) => c.file.name).join(', ');
-        status(refused.length ? `${w.skipped.replace('{names}', refused.join(', '))} ${said}` : said);
-      })();
+      void intake.add(fs);
     },
-    onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
+    onError: (error, [f]) => { toolFailed('run', error, failedFile(error, clips.map((c) => c.file)) ?? clips[0]?.file ?? f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ status }) => {
+      // The shell waits for the pick, not for the clips to open. A refusal is on the status line already.
+      if (!(await intake.settled())) return;
       stop();
       const shape = el<HTMLSelectElement>('shape').value as EditorShape;
       const r = await exportFilm(clips.map((c) => c.file), shots, {
@@ -413,6 +425,5 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(w.saved.replace('{shots}', String(r.shots)).replace('{clips}', String(r.clipsUsed)).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);
     },
   });
-  void tool;
   draw();
 </script>
