@@ -51,8 +51,8 @@ export const studio: Record<string, Record<string, string>> = {
     f4d: 'YouTube, vertical, a small copy for a messenger, a master, a review copy with the clock burned in. Tick several and they are written one after another. The whole film for YouTube comes with its subtitles, chapters and a map of the film beside it.',
     f5t: 'Notes that stay put',
     f5d: 'Pin a note to a moment or paste a list of timecodes from a viewing. Each note stays on its frame through edits, or says that the frame has left the film, and the agent reads them as its brief.',
-    f6t: 'The iPhone app, soon',
-    f6d: 'A private link to Life2Film on your iPhone is next: take a day of clips straight from the phone over your own network, with the analysis the phone already made, and no cloud in between.',
+    f6t: 'Clips from your iPhone',
+    f6d: 'Take a day of clips straight from Life2Film on your iPhone over your own network, with no cloud in between. The phone shows an access token, and Studio asks for it once.',
 
     agentTitle: 'Bring your own agent',
     agentBody:
@@ -122,8 +122,8 @@ export const studio: Record<string, Record<string, string>> = {
     f4d: 'YouTube, вертикаль, лёгкая копия для мессенджера, мастер, копия для просмотра с таймкодом поверх. Отметьте несколько, и они запишутся одна за другой. Рядом с целым фильмом для YouTube лягут субтитры, главы и карта фильма.',
     f5t: 'Заметки, которые не съезжают',
     f5d: 'Приколите заметку к моменту или вставьте список таймкодов после просмотра. Каждая заметка остаётся на своём кадре при правках или говорит, что кадра в фильме больше нет, и агент читает их как задание.',
-    f6t: 'Скоро — приложение для iPhone',
-    f6d: 'Следующим будет личная связь с Life2Film на iPhone: забрать день клипов прямо с телефона по вашей же сети, вместе с анализом, который телефон уже сделал, и без облака посередине.',
+    f6t: 'Клипы с iPhone',
+    f6d: 'Заберите день клипов прямо из Life2Film на iPhone по вашей же сети, без облака посередине. Телефон показывает токен доступа, Studio спрашивает его один раз.',
 
     agentTitle: 'Свой агент',
     agentBody:
@@ -193,8 +193,8 @@ export const studio: Record<string, Record<string, string>> = {
     f4d: "YouTube, dikey, mesajlaşma için küçük bir kopya, master, saati üzerine yakılmış bir inceleme kopyası. Birkaçını işaretleyin, art arda yazılır. YouTube için filmin tamamı altyazıları, bölümleri ve haritasıyla birlikte gelir.",
     f5t: "Yerinde duran notlar",
     f5d: "Bir âna not iliştirin ya da izlemeden kalan zaman kodu listesini yapıştırın. Her not düzenlemeler boyunca kendi karesinde kalır ya da karenin filmden çıktığını söyler ve ajan onları görev olarak okur.",
-    f6t: "iPhone uygulaması, yakında",
-    f6d: "Sırada iPhone'daki Life2Film ile özel bir bağlantı var: bir günün kliplerini, telefonun zaten yaptığı analizle birlikte, kendi ağınız üzerinden doğrudan telefondan alın; arada bulut olmadan.",
+    f6t: "iPhone'unuzdan klipler",
+    f6d: "Bir günün kliplerini iPhone'daki Life2Film'den kendi ağınız üzerinden doğrudan alın; arada bulut olmadan. Telefon bir erişim anahtarı gösterir, Studio onu bir kez sorar.",
 
     agentTitle: "Kendi ajanını getir",
     agentBody:
