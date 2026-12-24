@@ -18,6 +18,9 @@ export interface MergeResult {
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
+/** An error whose text names a file: `fileNames` is what track.ts takes out before the failure is counted. */
+const about = (file: File, message: (name: string) => string) => Object.assign(new Error(message(file.name)), { fileNames: [file.name] });
+
 export async function mergeVideos(files: File[], onProgress?: (fraction: number) => void): Promise<MergeResult> {
   const mb = await loadMediabunny();
   const {
@@ -29,8 +32,8 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
   const clips = await Promise.all(
     inputs.map(async (input, i) => {
       const video = await input.getPrimaryVideoTrack();
-      if (!video) throw new Error(`${files[i].name} has no picture.`);
-      if (!(await video.canDecode())) throw new Error(`This browser cannot decode ${files[i].name} (${video.codec ?? 'unknown codec'}).`);
+      if (!video) throw about(files[i], (name) => `${name} has no picture.`);
+      if (!(await video.canDecode())) throw about(files[i], (name) => `This browser cannot decode ${name} (${video.codec ?? 'unknown codec'}).`);
       const audio = await input.getPrimaryAudioTrack();
       const audible = audio && (await audio.canDecode().catch(() => false)) ? audio : null;
       return { video, audio: audible, duration: await input.computeDuration() };
