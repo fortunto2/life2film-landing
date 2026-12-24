@@ -96,7 +96,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { MIN_SHOT, addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
-  import { clipIntake, exportFilm, type EditorShape } from '../../lib/video-editor';
+  import { clipIntake, exportFilm, failedFile, type EditorShape } from '../../lib/video-editor';
   import { el, toolWords } from '../../lib/strings';
 
   const MAX_CLIPS = 10;
@@ -414,7 +414,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       fs.slice(0, 1).forEach((f) => fileChosen(f, via));
       void intake.add(fs);
     },
-    onError: (error, [f]) => { toolFailed('run', error, clips[0]?.file ?? f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
+    onError: (error, [f]) => { toolFailed('run', error, failedFile(error, clips.map((c) => c.file)) ?? clips[0]?.file ?? f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ status }) => {
       // The shell waits for the pick, not for the clips to open. A refusal is on the status line already.
       if (!(await intake.settled())) return;

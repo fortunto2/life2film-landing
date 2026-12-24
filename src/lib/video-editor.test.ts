@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { clipIntake, frameSize, toRenderShots, type ClipIntakeOptions } from './video-editor';
+import { describe, expect, it, vi } from 'vitest';
+import { clipIntake, exportFilm, failedFile, frameSize, toRenderShots, type ClipIntakeOptions } from './video-editor';
+import { toolFailedProps } from './track';
 import { frameSchedule } from './render-shots';
 import { addClips, split, totalLength, trim } from './timeline';
 
@@ -23,6 +24,14 @@ describe('video editor export', () => {
     expect(frameSize('16:9', [p])).toEqual([1280, 720]);
   });
 });
+
+vi.mock('./canvas-out', async (original) => ({
+  ...(await original<typeof import('./canvas-out')>()),
+  openVideo: async (f: File) => {
+    if (f.name.startsWith('Private')) throw new Error(`${f.name}: this browser cannot decode it.`);
+    return { width: 1920, height: 1080 };
+  },
+}));
 
 const file = (name: string) => new File(['x'], name, { type: 'video/mp4' });
 const EDITOR = readFileSync(new URL('../components/tools/VideoEditor.astro', import.meta.url), 'utf8');
@@ -95,5 +104,20 @@ describe('clips on their way into the timeline', () => {
   it('the page turns off the shell\u2019s own copying, which deletes the earlier clips on every pick', () => {
     expect(EDITOR).toMatch(/mountTool\(\{[^}]*?keepReadable: false/);
     expect(EDITOR).toMatch(/copy: keepReadable,/);
+  });
+});
+
+describe('an export that fails on one clip', () => {
+  it('names the clip to the person and to nobody else', async () => {
+    const files = [file('holiday.mp4'), file('Private-Appointment.mov')];
+    const error = await exportFilm(files, addClips([], [2, 2], 0), { shape: 'auto', keepClipSound: true }).catch((e: unknown) => e);
+    expect(error).toMatchObject({ message: 'Private-Appointment.mov: this browser cannot decode it.', fileNames: ['Private-Appointment.mov'] });
+    expect(failedFile(error, files)).toBe(files[1]);
+    expect(JSON.stringify(toolFailedProps('run', error, failedFile(error, files)))).not.toMatch(/Private|holiday/);
+    expect(EDITOR).toContain("toolFailed('run', error, failedFile(error, clips.map((c) => c.file)) ??");
+  });
+  it('an error that names no clip leaves the choice to the page', () => {
+    expect(failedFile(new Error('encoder'), [file('a.mp4')])).toBeUndefined();
+    expect(failedFile(null, [file('a.mp4')])).toBeUndefined();
   });
 });

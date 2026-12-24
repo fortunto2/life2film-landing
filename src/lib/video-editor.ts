@@ -83,13 +83,31 @@ export function clipIntake<C>(o: ClipIntakeOptions<C>): { add: (files: File[]) =
 
 export interface EditorExport { blob: Blob; duration: number; shots: number; clipsUsed: number }
 
+/**
+ * `openVideo` puts the file's name in its message, for the person. Names must not reach analytics, so
+ * the error carries it apart as well (`fileNames`, removed by `toolFailedProps` in track.ts).
+ */
+async function openNamed(file: File): Promise<OpenedVideo> {
+  try {
+    return await openVideo(file, true);
+  } catch (error) {
+    throw error instanceof Error ? Object.assign(error, { fileNames: [file.name] }) : error;
+  }
+}
+
+/** The clip an export failed on, when the error names one: the file its report is about. */
+export function failedFile(error: unknown, files: File[]): File | undefined {
+  const names = (error as { fileNames?: string[] } | null | undefined)?.fileNames;
+  return files.find((f) => names?.includes(f.name));
+}
+
 export async function exportFilm(
   clips: File[], shots: TimelineShot[], o: { shape: EditorShape; song?: File | null; keepClipSound: boolean; onProgress?: (f: number) => void },
 ): Promise<EditorExport> {
   if (!shots.length) throw new Error('The timeline is empty.');
   const used = [...new Set(shots.map((s) => s.clip))];
   const opened: (OpenedVideo | null)[] = clips.map(() => null);
-  for (const i of used) opened[i] = await openVideo(clips[i], true);
+  for (const i of used) opened[i] = await openNamed(clips[i]);
   const [W, H] = frameSize(o.shape, used.map((i) => opened[i]!));
   const r = await renderShots(opened as OpenedVideo[], toRenderShots(shots), { W, H, song: o.song, keepClipSound: o.keepClipSound, onProgress: o.onProgress });
   return { ...r, shots: shots.length, clipsUsed: used.length };
