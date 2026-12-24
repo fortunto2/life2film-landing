@@ -5,7 +5,7 @@
  */
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
-import { RATE, pushStereo, trackStereo, type Stereo } from './audio-io';
+import { RATE, soundBeside, trackStereo, type Stereo } from './audio-io';
 import { noteInput } from './source-facts';
 import { canvasesAt } from './decode/frames-at';
 
@@ -92,20 +92,40 @@ export async function removeSilence(file: File, thresholdDb: number, minSilence:
   return { blob: r.blob, before: r.before, after: r.after, cuts: Math.max(0, ranges.length - 1) };
 }
 
+/** The sound of `ranges` in order, `seconds` long, with 5 ms ramps so the joins do not click. */
+function joinedSound(L: Float32Array, R: Float32Array, ranges: [number, number][], seconds: number): [Float32Array, Float32Array] {
+  const n = Math.round(seconds * RATE);
+  const oL = new Float32Array(n), oR = new Float32Array(n);
+  const fade = Math.round(0.005 * RATE);
+  let o = 0;
+  for (const [a, b] of ranges) {
+    const s0 = Math.round(a * RATE), s1 = Math.min(L.length, Math.round(b * RATE));
+    const len = Math.min(s1 - s0, n - o);
+    for (let i = 0; i < len; i++) {
+      const g = Math.min(1, i / fade, (len - 1 - i) / fade);
+      oL[o + i] = L[s0 + i] * g;
+      oR[o + i] = R[s0 + i] * g;
+    }
+    o += len;
+  }
+  return [oL, oR];
+}
+
 /**
  * Keep only `ranges` (seconds, ascending, non-overlapping) of a video, joined in order: picture and
  * sound together, 5 ms ramps at every join. `pcm` skips decoding the sound again when the caller has it.
  */
 export async function renderRanges(file: File, ranges: [number, number][], onProgress?: (f: number) => void, pcm?: [Float32Array, Float32Array]): Promise<{ blob: Blob; before: number; after: number }> {
-  const rate = RATE;
   const clip = await openVideo(file);
   const { audio, duration: before, width, height } = clip;
   ranges = ranges.map(([a, b]) => [Math.max(0, a), Math.min(before, b)] as [number, number]).filter(([a, b]) => b - a > 1 / FPS);
   if (!ranges.length) throw new Error('Nothing would be left.');
+  onProgress?.(0);
   const [L, R] = pcm ?? (audio && (await trackStereo(audio, before))) ?? [new Float32Array(0), new Float32Array(0)];
   const after = ranges.reduce((s, [a, b]) => s + (b - a), 0);
   const out = await canvasMp4(width, height, L.length > 0);
   const { ctx, vsource, asource } = out;
+  const sound = asource && soundBeside(asource, ...joinedSound(L, R, ranges, after));
 
   // Output frame k shows the source moment that maps to k/FPS on the cut timeline.
   const count = Math.max(1, Math.floor(after * FPS));
@@ -119,29 +139,13 @@ export async function renderRanges(file: File, ranges: [number, number][], onPro
   let k = 0;
   for await (const wrapped of canvasesAt(clip, times, { width, height })) {
     if (wrapped) ctx.drawImage(wrapped.canvas as OffscreenCanvas, 0, 0, width, height);
+    await sound?.(k / FPS);
     await vsource.add(k / FPS, 1 / FPS);
     if (k % 15 === 0) onProgress?.(Math.min(0.9, (k / count) * 0.9));
     k++;
   }
   vsource.close();
-
-  if (asource) {
-    const n = Math.round(after * rate);
-    const oL = new Float32Array(n), oR = new Float32Array(n);
-    let o = 0;
-    const fade = Math.round(0.005 * rate); // 5 ms ramps so the joins do not click
-    for (const [a, b] of ranges) {
-      const s0 = Math.round(a * rate), s1 = Math.min(L.length, Math.round(b * rate));
-      const len = Math.min(s1 - s0, n - o);
-      for (let i = 0; i < len; i++) {
-        const g = Math.min(1, i / fade, (len - 1 - i) / fade);
-        oL[o + i] = L[s0 + i] * g;
-        oR[o + i] = R[s0 + i] * g;
-      }
-      o += len;
-    }
-    await pushStereo(asource, oL, oR);
-  }
+  await sound?.(Infinity);
   const blob = await out.finish();
   onProgress?.(1);
   return { blob, before, after };

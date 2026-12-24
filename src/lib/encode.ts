@@ -1,5 +1,5 @@
 import { isStaleChunkError } from './stale-chunk';
-import type { VideoCodec } from 'mediabunny';
+import type { EncodedPacket, EncodedPacketSink, VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
@@ -409,6 +409,16 @@ function describeFailure(error: unknown, tried: string[]): Error {
   return out;
 }
 
+/** A track's packets that start in [from, to), in order. */
+async function* packetsBetween(sink: EncodedPacketSink, from: number, to: number): AsyncGenerator<EncodedPacket, void> {
+  const first = (await sink.getPacket(from)) ?? (await sink.getFirstPacket());
+  if (!first) return;
+  for await (const packet of sink.packets(first)) {
+    if (packet.timestamp >= to) return;
+    if (packet.timestamp >= from) yield packet;
+  }
+}
+
 /**
  * The cut without decoding: packets from the keyframe at or before the in-point to the out-point,
  * moved to time zero. It runs when this browser's decoder or encoder refuses the file — a copy
@@ -447,27 +457,31 @@ export async function copyTrimmed(
   if (audio && audioSource) output.addAudioTrack(audioSource);
   await output.start();
 
+  // Sound goes in beside the picture, and its track closes when it ends: the writer holds one track's
+  // packets until every open track has reached their time.
+  const audioMeta = { decoderConfig: (await audio?.getDecoderConfig()) ?? undefined };
+  const sound = audio && packetsBetween(new EncodedPacketSink(audio), origin, end);
+  let next = await sound?.next();
+  const soundUpTo = async (time: number) => {
+    while (sound && next && !next.done && next.value.timestamp <= time) {
+      await audioSource?.add(next.value.clone({ timestamp: next.value.timestamp - origin }), audioMeta);
+      next = await sound.next();
+    }
+    if (next?.done) {
+      audioSource?.close();
+      next = undefined;
+    }
+  };
+
   const videoMeta = { decoderConfig: (await video.getDecoderConfig()) ?? undefined };
   for await (const packet of videoSink.packets(key)) {
     if (packet.timestamp >= end) break;
+    await soundUpTo(packet.timestamp);
     await videoSource.add(packet.clone({ timestamp: packet.timestamp - origin }), videoMeta);
     options.onProgress?.(Math.min(0.9, (packet.timestamp - origin) / Math.max(0.001, end - origin)));
   }
   videoSource.close();
-
-  if (audio && audioSource) {
-    const audioSink = new EncodedPacketSink(audio);
-    const audioMeta = { decoderConfig: (await audio.getDecoderConfig()) ?? undefined };
-    const first = (await audioSink.getPacket(origin)) ?? (await audioSink.getFirstPacket());
-    if (first) {
-      for await (const packet of audioSink.packets(first)) {
-        if (packet.timestamp >= end) break;
-        if (packet.timestamp < origin) continue;
-        await audioSource.add(packet.clone({ timestamp: packet.timestamp - origin }), audioMeta);
-      }
-    }
-    audioSource.close();
-  }
+  await soundUpTo(Infinity);
 
   await output.finalize();
   if (!sink.size) throw new Error('The encoder produced no data.');

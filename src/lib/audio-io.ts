@@ -78,7 +78,9 @@ export async function trackStereo(
   // Joined into a few long sources: one node per AAC frame (~8,400 for 3 minutes) made startRendering
   // take 52 of the 68 s that remove-background-noise needed for a 3-min MP4 (10 Dec 2026), and people
   // left at a frozen bar.
-  for (const run of joined(decoded, from)) play(run.buffer, run.when - from, run.offset);
+  const runs = joined(decoded, from);
+  decoded.length = 0; // the runs hold the sound now: a second copy of a long film's sound is what a phone lacks
+  for (const run of runs) play(run.buffer, run.when - from, run.offset);
   return Object.assign(await finish(off), stopped && { stopped });
 }
 
@@ -140,6 +142,28 @@ export async function addStereo(source: AudioBufferSource, L: Float32Array, R: F
     b.getChannelData(1).set(R.subarray(o, o + len));
     await source.add(b);
   }
+}
+
+/**
+ * Stereo for the encoder beside its picture: call the result with the time of each picture before
+ * adding it, and with Infinity at the end. Sound goes in a second at a time, never behind, and the
+ * source closes with the last of it. The MP4 writer holds one track's packets until the other reaches
+ * their time, so a film whose sound came after its last picture sat whole in the tab's memory.
+ */
+export function soundBeside(source: AudioBufferSource, L: Float32Array, R: Float32Array): (time: number) => Promise<void> {
+  let at = 0;
+  let open = true;
+  return async (time) => {
+    while (at < L.length && at <= time * RATE) {
+      const to = Math.min(at + RATE, L.length);
+      await addStereo(source, L.subarray(at, to), R.subarray(at, to));
+      at = to;
+    }
+    if (open && at >= L.length) {
+      open = false;
+      source.close();
+    }
+  };
 }
 
 /** A video container by type or name: its sound is read through mediabunny before decodeAudioData. */

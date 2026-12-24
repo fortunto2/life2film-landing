@@ -4,7 +4,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, trackStereo } from './audio-io';
-import { WINDOW, heard, removeSilence } from './silence';
+import { redrawVideo } from './redraw';
+import { WINDOW, heard, removeSilence, renderRanges } from './silence';
+import { replaceBackground } from './video-background';
 
 describe('placeBuffer', () => {
   it('a buffer that starts before the render start is cut at its head', () => {
@@ -98,6 +100,7 @@ class FakeBuffer {
 /** Adds every started source at its time, as the real one does at one rate. */
 class FakeOffline {
   destination = {};
+  declare createGain: () => unknown;
   private readonly out: FakeBuffer;
   constructor(channels: number, length: number, sampleRate: number) {
     this.out = new FakeBuffer({ length, numberOfChannels: channels, sampleRate });
@@ -242,5 +245,66 @@ describe('sound goes at its own second of the track', () => {
   it('a render from a later second takes the sound of that second', async () => {
     const x = await left([[0.5, 1], [2, 0.5]], 1);
     expect([0.25, 0.75, 1.25, 1.75].map((s) => at(x, s))).toEqual([LEVEL, 0, LEVEL, 0]);
+  });
+});
+
+/** What the encoder was given, in order: the second a picture is for, or how much sound came. */
+const given: Array<{ picture: number } | { sound: number } | 'closed'> = [];
+const canvas = { drawImage() {}, fillRect() {}, putImageData() {}, createImageData: () => ({ data: [] }) };
+
+vi.mock('./canvas-out', async (original) => {
+  const real = await original<typeof import('./canvas-out')>();
+  return {
+    ...real,
+    openVideo: async (...args: Parameters<typeof real.openVideo>) =>
+      args[0].name === 'clip.mov' ? real.openVideo(...args) : { audio: track, duration: fake.duration, width: 64, height: 36 },
+    canvasMp4: async (_w: number, _h: number, withAudio: boolean) => ({
+      ctx: canvas,
+      vsource: { add: async (picture: number) => { given.push({ picture }); }, close() {} },
+      asource: withAudio ? { add: async (b: FakeBuffer) => { given.push({ sound: b.duration }); }, close: () => given.push('closed') } : null,
+      finish: async () => new Blob(['x']),
+    }),
+  };
+});
+vi.mock('./decode/frames-at', () => ({ canvasesAt: async function* (_clip: unknown, times: number[]) { for (const _ of times) yield null; } }));
+vi.mock('@mediapipe/tasks-vision', () => ({
+  FilesetResolver: { forVisionTasks: async () => ({}) },
+  ImageSegmenter: { createFromOptions: async () => ({}) },
+}));
+
+describe('the renderers hand sound over beside the picture', () => {
+  const film = new File(['x'], 'film.mp4');
+  const renderers = {
+    'redraw (fade, border, progress bar)': () => redrawVideo(film, {}),
+    'ranges (remove silence, cut a part)': () => renderRanges(film, [[0, 1.5], [2, 3.5]]),
+    'background': () => replaceBackground(film, { kind: 'color', color: '#fff' }),
+  };
+  beforeEach(() => {
+    given.length = 0;
+    Object.assign(fake, { duration: 3.5, pieces: [[0, 3.5]] });
+    vi.stubGlobal('OffscreenCanvas', class { getContext() { return canvas; } });
+    FakeOffline.prototype.createGain = () => ({ gain: { setValueAtTime() {}, linearRampToValueAtTime() {} }, connect() {} });
+  });
+
+  it.each(Object.entries(renderers))('%s', async (_name, render) => {
+    await render();
+    let sound = 0, last = 0;
+    for (const g of given) {
+      if (g === 'closed') continue;
+      if ('sound' in g) { sound += g.sound; continue; }
+      last = g.picture;
+      // The writer can let go of a picture only once the sound has reached it; a second ahead is enough.
+      expect(sound).toBeGreaterThan(g.picture);
+      expect(sound).toBeLessThanOrEqual(g.picture + 1.001);
+    }
+    expect(sound).toBeCloseTo(last + 1 / 30, 1);
+    expect(given.filter((g) => g === 'closed')).toHaveLength(1);
+  });
+
+  it('a clip whose sound cannot be read gets no sound track', async () => {
+    Object.assign(fake, { pieces: [], fails: true });
+    await redrawVideo(film, {});
+    expect(given.every((g) => g !== 'closed' && 'picture' in g)).toBe(true);
+    expect(given).toHaveLength(105);
   });
 });

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import * as mediabunny from 'mediabunny';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { codecPreference, copyTrimmed, playableAudio } from './encode';
+import { PieceSink } from './sink';
 
 describe('which video codec a container should get', () => {
   // Measured on production, 16 Oct 2026: WebM in, "MP4" out, and the MP4 held VP9. Chrome can
@@ -200,7 +201,7 @@ const avcC = new Uint8Array([1, SPS[1], SPS[2], SPS[3], 0xff, 0xe1, 0, SPS.lengt
 const FPS = 30, SECONDS = 6, AUDIO_FRAME = 1024 / 48_000;
 
 /** Six seconds, a keyframe each second, AAC beside the picture. */
-async function clip(metadata: mediabunny.VideoTrackMetadata): Promise<File> {
+async function clip(metadata: mediabunny.VideoTrackMetadata, pictureBytes = 1000): Promise<File> {
   const { Output, BufferTarget, Mp4OutputFormat, EncodedVideoPacketSource, EncodedAudioPacketSource, EncodedPacket } = mediabunny;
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
@@ -210,8 +211,8 @@ async function clip(metadata: mediabunny.VideoTrackMetadata): Promise<File> {
   await output.start();
   for (let i = 0; i < SECONDS * FPS; i++) {
     const key = i % FPS === 0;
-    const data = new Uint8Array(4 + 1000);
-    data.set([0, 0, 1000 >> 8, 1000 & 255, key ? 0x65 : 0x41]);
+    const data = new Uint8Array(4 + pictureBytes);
+    data.set([0, pictureBytes >> 16, (pictureBytes >> 8) & 255, pictureBytes & 255, key ? 0x65 : 0x41]);
     await video.add(new EncodedPacket(data, key ? 'key' : 'delta', i / FPS, 1 / FPS), {
       decoderConfig: { codec: 'avc1.42c01e', codedWidth: 320, codedHeight: 240, description: avcC },
     });
@@ -236,6 +237,21 @@ describe('a cut copied without decoding', () => {
     const track = await open((await copy(source)).buffer.blob('video/mp4')).getPrimaryVideoTrack();
     expect(await track!.getRotation()).toBe(90);
     expect([await track!.getDisplayWidth(), await track!.getDisplayHeight()]).toEqual([240, 320]);
+  });
+
+  test('reaches the file while it is being copied, with all its sound', async () => {
+    // 24 MB of picture: the writer hands over 16 MB at a time, once the sound has caught up.
+    const source = await clip({}, 200_000);
+    const write = vi.spyOn(PieceSink.prototype, 'write');
+    let written = 0;
+    const { buffer } = await copy(source, (f) => { if (f < 1) written = write.mock.calls.length; });
+    write.mockRestore();
+    expect(written).toBeGreaterThan(0);
+    const audio = await open(buffer.blob('video/mp4')).getPrimaryAudioTrack();
+    const packets: number[] = [];
+    for await (const p of new mediabunny.EncodedPacketSink(audio!).packets()) packets.push(p.timestamp);
+    expect(packets.length).toBeGreaterThan(4 / AUDIO_FRAME - 2);
+    expect(packets.at(-1)).toBeGreaterThan(4 - 2 * AUDIO_FRAME);
   });
 
   test('keeps a mirrored picture mirrored', async () => {
