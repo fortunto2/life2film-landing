@@ -4,7 +4,7 @@
 //
 // Sent through Mailroom (mailroom.life2film.com) with the site's sending key (secret MAILROOM_KEY,
 // kept to news.life2film.com). Kept in WAITLIST, beside the waitlist rows:
-//   link:<sha256(address)>        {email, tool, lang, since, last}: the address and when it was sent
+//   link:<sha256(address)>        {last}: when it was sent (expires in two days); no address is stored
 //   linknet:<sha256(salt|ip|day)>  sends from one network today (expires in a day); no IP is stored
 //   linkday:<YYYY-MM-DD>           sends from the whole site today (expires in two days)
 // The limits keep the form from mailing strangers: an address gets one letter a day, a network
@@ -32,7 +32,7 @@ export async function onRequestPost({ request, env }) {
     return parsed.status === 204 ? done(wantsJson, request) : new Response(parsed.error, { status: 400 });
   }
   if (!env.WAITLIST || !env.MAILROOM_KEY || !env.LINK_SALT) return new Response('not configured', { status: 503 });
-  const { email, tool, lang } = parsed.request;
+  const { email, tool } = parsed.request;
   const ip = request.headers.get('cf-connecting-ip') || '';
   const check = await verifyTurnstile({
     secret: env.TURNSTILE_SECRET, token: tokenOf(data), ip, action: 'phone-link', hosts: TURNSTILE_HOSTS,
@@ -84,7 +84,7 @@ export async function onRequestPost({ request, env }) {
     return new Response('not sent', { status: 502 });
   }
   await Promise.all([
-    env.WAITLIST.put(key, JSON.stringify({ email, tool, lang, since: prior?.since ?? now.toISOString(), last: now.toISOString() })),
+    env.WAITLIST.put(key, JSON.stringify({ last: now.toISOString() }), { expirationTtl: 172800 }),
     env.WAITLIST.put(netKey, String(Number(net) + 1), { expirationTtl: 86400 }),
     env.WAITLIST.put(siteKey, String(Number(site) + 1), { expirationTtl: 172800 }),
   ]);

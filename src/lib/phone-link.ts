@@ -2,8 +2,8 @@
  * "Send the iPhone link to my email" (functions/api/phone-link.js): someone on a computer, after a
  * tool's result, asks for one email with the App Store link, to open on the phone.
  *
- * One email per request and nothing after it: the address is kept (KV, like the waitlist) but it
- * is not a subscription. The limits stop the form from mailing strangers: one letter per address a
+ * One email per request and nothing after it: the site keeps no address, only its hash and the time
+ * of sending for two days, so the daily limit holds. The limits stop the form from mailing strangers: one letter per address a
  * day, a few per network a day, a ceiling per day for the whole site.
  */
 import { deliverable } from './waitlist';
