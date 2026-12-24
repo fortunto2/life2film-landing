@@ -183,6 +183,7 @@ const tune = TUNE[lang];
     import { detectShots, type ShotInput, type ShotMethod, type ShotOptions } from '../../lib/shots';
     import { clock, timecode, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
     import { dropHover, showStatus as status, hideStatus, onPick } from '../../lib/tool-dom';
+    import { keepReadable, newPick } from 'superduper-tools/shell';
 
 
     const drop = el<HTMLLabelElement>('drop');
@@ -481,12 +482,28 @@ const tune = TUNE[lang];
 
     // --- input ---
 
-    onPick(fileInput, ([file]) => { fileChosen(file, 'picker'); void analyse(file); });
+    // A copy in OPFS first: the shots are watched and saved long after the pick, and by then Android
+    // Chrome may no longer let the page read the picked file (superduper-tools shell). The copy the
+    // shots on screen are saved from stays until the next video is read.
+    let lastPick = '';
+    let shownPick = '';
+    async function take(file: File, via: 'picker' | 'drop') {
+      if (busy) return;
+      fileChosen(file, via);
+      const pick = (lastPick = newPick());
+      status('Opening video…', 0);
+      const [kept] = await keepReadable([file], pick, shownPick ? [shownPick] : []);
+      if (pick !== lastPick) return;
+      shownPick = pick;
+      void analyse(kept);
+    }
+
+    onPick(fileInput, ([file]) => void take(file, 'picker'));
 
     dropHover(drop);
     drop.addEventListener('drop', (e) => {
       const file = (e as DragEvent).dataTransfer?.files?.[0];
-      if (file) { fileChosen(file, 'drop'); void analyse(file); }
+      if (file) void take(file, 'drop');
     });
 
     // --- one shot: watch it (full screen too) or download it as its own MP4 ---
