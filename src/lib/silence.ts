@@ -5,7 +5,7 @@
  */
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
-import { RATE, pushStereo, trackStereo } from './audio-io';
+import { RATE, pushStereo, trackStereo, type Stereo } from './audio-io';
 import { noteInput } from './source-facts';
 import { canvasesAt } from './decode/frames-at';
 
@@ -56,8 +56,22 @@ export function keepRanges(rms: Float32Array, duration: number, threshold: numbe
 /** dBFS (e.g. -40) to linear RMS. */
 export const fromDb = (db: number) => 10 ** (db / 20);
 
+/** How much of the end may go unread before the cut is refused, in seconds: a clipped last packet is common. */
+const UNREAD_TAIL = 1;
+
+/**
+ * The levels, with what the decoder never read counted as loud: its zeros are not a pause, and cutting
+ * them deleted the rest of the film. More than a moment unread is refused with the decoder's own error:
+ * the tool cannot find pauses in sound it did not hear.
+ */
+export function heard(rms: Float32Array, duration: number, stopped: Stereo['stopped']): Float32Array {
+  if (!stopped) return rms;
+  if (duration - stopped.at > UNREAD_TAIL) throw stopped.error;
+  return rms.fill(Infinity, Math.floor(stopped.at / WINDOW));
+}
+
 /** The file's sound as 48 kHz stereo, read through mediabunny (the video itself is never loaded whole). */
-async function decodeStereo(file: File): Promise<[Float32Array, Float32Array]> {
+async function decodeStereo(file: File): Promise<Stereo> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
@@ -67,11 +81,12 @@ async function decodeStereo(file: File): Promise<[Float32Array, Float32Array]> {
 }
 
 export async function removeSilence(file: File, thresholdDb: number, minSilence: number, onProgress?: (f: number) => void): Promise<{ blob: Blob; before: number; after: number; cuts: number }> {
-  const [L, R] = await decodeStereo(file);
+  const pcm = await decodeStereo(file);
+  const [L, R] = pcm;
   const mono = new Float32Array(L.length);
   for (let i = 0; i < L.length; i++) mono[i] = (L[i] + R[i]) / 2;
   const before = L.length / RATE;
-  const ranges = keepRanges(windowRms(mono, RATE), before, fromDb(thresholdDb), minSilence);
+  const ranges = keepRanges(heard(windowRms(mono, RATE), before, pcm.stopped), before, fromDb(thresholdDb), minSilence);
   if (!ranges.length) throw new Error('Nothing louder than the threshold was found. Try a lower threshold.');
   const r = await renderRanges(file, ranges, onProgress, [L, R]);
   return { blob: r.blob, before: r.before, after: r.after, cuts: Math.max(0, ranges.length - 1) };

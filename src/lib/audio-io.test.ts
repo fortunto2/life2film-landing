@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { InputAudioTrack } from 'mediabunny';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { placeBuffer, isVideoFile, decodedUntilFailure, firstThatWorks } from './audio-io';
+import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, trackStereo } from './audio-io';
+import { WINDOW, heard, removeSilence } from './silence';
 
 describe('placeBuffer', () => {
   it('a buffer that starts before the render start is cut at its head', () => {
@@ -72,5 +74,146 @@ describe('every tool reads sound through decodeAnyAudio', () => {
       .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && f !== 'audio-io.ts' && f !== 'tools.ts')
       .filter((f) => /\.decodeAudioData\(/.test(readFileSync(join(dir, f), 'utf8')));
     expect(offenders).toEqual([]);
+  });
+});
+
+/* trackStereo and its callers on a fake decoder and a fake Web Audio: node has neither. */
+const LEVEL = 0.5;
+
+class FakeBuffer {
+  readonly data: Float32Array[];
+  readonly length: number;
+  readonly numberOfChannels: number;
+  readonly sampleRate: number;
+  constructor(o: { length: number; numberOfChannels: number; sampleRate: number }) {
+    this.length = o.length;
+    this.numberOfChannels = o.numberOfChannels;
+    this.sampleRate = o.sampleRate;
+    this.data = Array.from({ length: o.numberOfChannels }, () => new Float32Array(o.length));
+  }
+  get duration() { return this.length / this.sampleRate; }
+  getChannelData(c: number) { return this.data[c]; }
+}
+
+/** Adds every started source at its time, as the real one does at one rate. */
+class FakeOffline {
+  destination = {};
+  private readonly out: FakeBuffer;
+  constructor(channels: number, length: number, sampleRate: number) {
+    this.out = new FakeBuffer({ length, numberOfChannels: channels, sampleRate });
+  }
+  createBufferSource() {
+    const node = {
+      buffer: null as FakeBuffer | null,
+      connect() {},
+      start: (when: number, offset = 0) => {
+        const from = Math.round(offset * RATE), to = Math.round(when * RATE);
+        for (let c = 0; c < 2; c++) {
+          const src = node.buffer!.getChannelData(Math.min(c, node.buffer!.numberOfChannels - 1));
+          const dst = this.out.getChannelData(c);
+          for (let i = from; i < src.length && to + i - from < dst.length; i++) dst[to + i - from] += src[i];
+        }
+      },
+    };
+    return node;
+  }
+  async startRendering() { return this.out; }
+}
+
+/** A buffer of constant sound: [timestamp, seconds]. */
+type Piece = [number, number];
+const fake = { pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null };
+
+const pieceBuffer = (seconds: number) => {
+  const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
+  b.data.forEach((d) => d.fill(LEVEL));
+  return b;
+};
+
+const track = { canDecode: async () => true } as unknown as InputAudioTrack;
+
+vi.mock('./encode', async (original) => ({
+  ...(await original<typeof import('./encode')>()),
+  loadMediabunny: async () => ({
+    ALL_FORMATS: [],
+    BlobSource: class {},
+    Input: class {
+      getPrimaryAudioTrack = async () => track;
+      getPrimaryVideoTrack = async () => null;
+      computeDuration = async () => fake.duration;
+    },
+    Output: class {},
+    Mp4OutputFormat: class {},
+    BufferTarget: class { buffer = fake.copy; },
+    Conversion: { init: async () => ({ isValid: fake.copy !== null, execute: async () => {} }) },
+    AudioBufferSink: class {
+      async *buffers() {
+        for (const [timestamp, seconds] of fake.pieces) yield { buffer: pieceBuffer(seconds), timestamp, duration: seconds };
+        if (fake.fails) throw new DOMException('Decoder failure', 'EncodingError');
+      }
+    },
+  }),
+}));
+
+/** Sound level at a second of the result. */
+const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
+
+beforeEach(() => {
+  Object.assign(fake, { pieces: [], fails: false, duration: 10, copy: null });
+  vi.stubGlobal('AudioBuffer', FakeBuffer);
+  vi.stubGlobal('OfflineAudioContext', FakeOffline);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const halfRead = () => Object.assign(fake, { pieces: [[0, 1], [1, 1]], fails: true });
+
+describe('a decoder that stops at 2 s of 10 s', () => {
+  it('is reported with the second it stopped at and its error', async () => {
+    halfRead();
+    const pcm = await trackStereo(track, 10);
+    expect(pcm?.stopped?.at).toBeCloseTo(2);
+    expect(pcm?.stopped?.error).toMatchObject({ name: 'EncodingError' });
+    expect(pcm?.[0].length).toBe(10 * RATE);
+  });
+
+  it('a healthy track shorter than the picture is not a stop', async () => {
+    fake.pieces = [[0, 1], [1, 1]];
+    const pcm = await trackStereo(track, 10);
+    expect(pcm).not.toBeNull();
+    expect(pcm?.stopped).toBeUndefined();
+  });
+
+  const video = new File(['x'], 'clip.mov', { type: 'video/quicktime' });
+  const context = (decodeAudioData: (b: ArrayBuffer) => Promise<unknown>) => ({ decodeAudioData }) as unknown as BaseAudioContext;
+
+  it('sends the file to the next door, which reads all of it', async () => {
+    halfRead();
+    fake.copy = new ArrayBuffer(8);
+    const whole = pieceBuffer(10);
+    const seen: ArrayBuffer[] = [];
+    const got = await decodeAnyAudio(video, context(async (b) => { seen.push(b); return whole; }));
+    expect(got === (whole as unknown)).toBe(true); // toBe would print every sample when it fails
+    expect(seen).toEqual([fake.copy]);
+  });
+
+  it('keeps the part it read when no door opens', async () => {
+    halfRead();
+    const got = await decodeAnyAudio(video, context(async () => { throw new Error('Decoding failed'); }));
+    expect(got.duration).toBeCloseTo(10);
+    expect(at(got.getChannelData(0), 1.5)).toBe(LEVEL);
+    expect(at(got.getChannelData(0), 5)).toBe(0);
+  });
+
+  it('is refused by Remove Silence with the decoder error, not cut as a pause', async () => {
+    halfRead();
+    await expect(removeSilence(video, -40, 0.5)).rejects.toMatchObject({ name: 'EncodingError' });
+  });
+
+  it('a last moment left unread is kept, and a track read whole is left as measured', () => {
+    const rms = () => new Float32Array(100);
+    const kept = heard(rms(), 100 * WINDOW, { at: 1.5, error: new Error('x') });
+    expect(kept[74]).toBe(0);
+    expect(kept.slice(75).every((v) => v > 1)).toBe(true);
+    expect(heard(rms(), 100 * WINDOW, undefined).every((v) => v === 0)).toBe(true);
   });
 });
