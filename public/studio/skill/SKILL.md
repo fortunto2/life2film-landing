@@ -31,11 +31,11 @@ reads off the screen, as text (`"10:21"`, `"1:02:05"`).
 | `timeline_frame` | One frame of the film at a moment, as the window shows it, subtitles in |
 | `timeline_sheet` | A sheet of frames over a stretch; `openings` gives the first frame of every shot. With `source`, the inside of one of the film's own files |
 | `timeline_propose` | Edits checked against the film's `revision` and kept beside the file. `on_top: true` lays a second idea over a waiting one |
-| `timeline_accept` | Only after the person says yes |
+| `timeline_accept` | Only after the person says yes; refused while the film is open in a Studio window, where they accept themselves |
 | `timeline_reject` | Take a proposal back (`last` for the newest idea alone) |
 | `timeline_undo` | Put back the film as it was before the last accepted proposal |
 | `timeline_note` | Pin a note to a moment, or reply to one (`re`) |
-| `timeline_new` | Begin a film; with `folder` the film begins with that folder's video files, whole, in the order shot (then read it and propose the cut); with `of`, `from`, `to` a reel cut out of another film |
+| `timeline_new` | Begin a film; with `folder` the film begins with that folder's video files, whole, in the order shot (then read it and propose the cut); add `cut: true` and it begins as a first cut of the folder's best moments, to the track that lies beside the clips (`music` names another or `none`, `seconds` the length); with `of`, `from`, `to` a reel cut out of another film |
 | `timeline_mix` | Render the film's sound with its chains and measure it (LUFS, peak); `proposal: true` measures the film as proposed. `to_target` in the answer is the edit that brings it to -16 LUFS |
 | `mix_plugins` | The effects that exist, each one's knobs, and `chains` ready made |
 | `timeline_film` | Write the film: whole or `from`/`to`; `preset` (youtube, vertical, messenger, master, review) |
@@ -77,10 +77,22 @@ start either job with its guide attached.
 - **Sound is measured, not guessed.** Propose one mix change, measure it with `timeline_mix` and
   `proposal: true`, and take it back if the number did not move the right way. Speech sits around
   -16 LUFS with peaks under -1 dB.
+- **Music under a voice is ducked, not cut up.** `duck <music lane> <voice lane> [dB]` (15 dB if left
+  out, `duck <lane> off` takes it off) lowers the music while the voice lane has a piece and brings it back
+  between, heard live and in the export. Do not split the song into loud and quiet pieces.
 - **A short is a film of its own.** Begin a reel with `timeline_new` and `of`; never cut the long
   film down to make it.
 - **Footage outside the film is out of reach.** The door looks only into files the film already uses.
   A folder the person names becomes a film with `timeline_new` and `folder`; after that its clips are the film's.
+- **A wrong shot is swapped, not removed.** `["swap", id, source_start_s, file, name]` shows other footage in
+  the piece's place for as long as it lasts: no cut moves, so a film cut to a song stays on its beats. Find
+  the stretch with view `sources` (what of each file is unused) and `timeline_sheet` with `source`.
+- **A cut that must not move the rest has its own words.** `["slide", id, by_s]` moves a shot between its
+  neighbours, `["overwrite", at_s, length_s, source_start_s, file, name]` puts footage in the place of what
+  plays there, `["lead", id, by_s]` lets the next shot be heard before it is seen (below 0) or this one be
+  heard over the next (above 0). The film keeps its length in all three.
+- **Subtitles come in whole.** `["lines", name, text]` lays every line of an .srt or .vtt, given as text, on a
+  lane of its own, or none where one of them lies outside the film.
 - **Nothing is rendered unless asked.** `timeline_film` writes a file; call it when the person asks
   for an export or a review copy, and tell them where it went.
 

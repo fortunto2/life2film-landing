@@ -32,25 +32,25 @@ export const studio: Record<string, Record<string, string>> = {
 
     doesTitle: 'What it does',
     d1t: 'Plays the originals',
-    d1d: 'Open a folder of footage and its clips are laid on a timeline in the order they were shot. A film is a small .otio file that points at your footage. Studio plays it as it is, MKV included, so an hour-long cut opens in under a second and nothing is copied or transcoded on a full disk.',
+    d1d: 'Open a folder of footage and its clips are laid on a timeline in the order they were shot; a first cut of the best moments follows, as a film of its own. A film is a small .otio file that points at your footage. Studio plays it as it is, MKV included, and nothing is copied or transcoded on a full disk. An hour-long cut over MKV files takes a few seconds to open the first time and under a second after that.',
     d2t: 'Edits the file, not a project',
-    d2d: 'Blade, ripple, slip, speed, dissolves, B-roll, voice-over, chapters and scenes. Every edit is written to the .otio at once and can be undone. The same file opens in other editors through an interchange copy.',
+    d2d: 'Blade, ripple, slip, speed, dissolves, B-roll, voice-over, chapters and scenes. Every edit is written to the .otio at once and can be undone until you quit. The same file opens in other editors through an interchange copy.',
     d3t: 'Lets an agent in',
     d3d: 'An MCP door with twelve tools: read the film, look at frames, read loudness, propose edits. A proposal is drawn on the timeline and can be played before you accept it. The agent never writes the film itself.',
 
     featTitle: 'In the window',
     f1t: 'Sound like a DAW',
-    f1d: 'CLAP plugins run in the playback path, on a lane, on the master or on one piece of sound. What you hear is what the export renders, and one click brings the mix to -16 LUFS by measurement.',
+    f1d: 'CLAP plugins run in the playback path, on a lane, on the master or on one piece of sound. What you hear is what the export renders, and one click brings the mix to -16 LUFS by measurement, or as near as peaks under -1 dB allow.',
     pluginsNote: 'The effects are SuperDuper DSP: 36 free, open-source audio plugins in Rust (CLAP, VST3, AU) that also work in any DAW.',
     pluginsLink: 'Get the plugins',
     f2t: 'Words and subtitles',
-    f2d: 'Subtitle, caption and title lanes follow the picture through every edit. Lines are edited in place, burned into the picture or written as .srt, per lane.',
+    f2d: 'Subtitle, caption and title lanes follow the picture through cuts, moves and changes of speed. Lines are edited in place and burned into the picture; subtitles and captions are written as .srt too, per lane.',
     f3t: 'Inside a source',
     f3d: 'Open any shot to see its whole file, which stretches the film already uses and which are left, then insert a stretch or lay it over as B-roll.',
     f4t: 'Export places',
-    f4d: 'YouTube, vertical, a small copy for a messenger, a master, a review copy with the clock burned in. Tick several and they are written one after another, with subtitles, chapters and a map of the film beside them.',
+    f4d: 'YouTube, vertical, a small copy for a messenger, a master, a review copy with the clock burned in. Tick several and they are written one after another. The whole film for YouTube comes with its subtitles, chapters and a map of the film beside it.',
     f5t: 'Notes that stay put',
-    f5d: 'Pin a note to a moment or paste a list of timecodes from a viewing. Each note stays on its frame through edits, and the agent reads them as its brief.',
+    f5d: 'Pin a note to a moment or paste a list of timecodes from a viewing. Each note stays on its frame through edits, or says that the frame has left the film, and the agent reads them as its brief.',
     f6t: 'The iPhone app, soon',
     f6d: 'A private link to Life2Film on your iPhone is next: take a day of clips straight from the phone over your own network, with the analysis the phone already made, and no cloud in between.',
 
@@ -58,7 +58,7 @@ export const studio: Record<string, Record<string, string>> = {
     agentBody:
       'Studio holds no model and no key. The door is a command-line program inside the app that speaks MCP over stdio, so there is no port and nothing listening. With Studio in Applications and Claude Code installed (the agent guide has both lines), one command tells Claude Code where the door is; it downloads nothing:',
     agentAfter:
-      'Then ask it to review a cut or direct a film. It reads the timeline, looks at frames and proposes; only you accept. The Notes panel can also call the agent installed on your Mac with one click.',
+      'Then ask it to review a cut or direct a film. It reads the timeline, looks at frames and proposes; only you accept. The frames and words it reads go to the agent you connected. The Notes panel can also call the agent installed on your Mac with one click.',
     agentLink: 'The agent guide: tools, the skill, the working loop',
 
     phoneTitle: 'With the iPhone app',
@@ -68,7 +68,7 @@ export const studio: Record<string, Record<string, string>> = {
 
     betaTitle: 'Still a beta',
     betaBody:
-      'This is a new native app that replaces the earlier Studio. It edits the .otio file and never your footage: originals are only read. Expect rough edges. The earlier app, which scored frames and assembled a montage from a folder, stays in the release list as 0.3; that analysis now lives in the Life2Film iPhone app and the command line.',
+      'This is a new native app that replaces the earlier Studio. It edits the .otio file and never your footage: originals are only read. Expect rough edges. The earlier app stays in the release list as 0.3.',
     betaContact: 'Found something broken?',
     countsBody:
       'Studio counts, with no names, files or words, how many people open it and which parts they use (a film opened, an agent let in, a film written), so we know what to fix first. Life2Film Studio > Share Anonymous Usage Counts turns it off.',
@@ -103,25 +103,25 @@ export const studio: Record<string, Record<string, string>> = {
 
     doesTitle: 'Что он делает',
     d1t: 'Играет исходники',
-    d1d: 'Откройте папку с роликами, и клипы лягут на таймлайн в том порядке, в каком снимались. Фильм — это маленький файл .otio, который ссылается на ваши исходники. Studio играет их как есть, MKV тоже, поэтому часовой монтаж открывается меньше чем за секунду, и на полном диске ничего не копируется и не перекодируется.',
+    d1d: 'Откройте папку с роликами, и клипы лягут на таймлайн в том порядке, в каком снимались; следом отдельным фильмом появится первый монтаж из лучших моментов. Фильм — это маленький файл .otio, который ссылается на ваши исходники. Studio играет их как есть, MKV тоже, и на полном диске ничего не копируется и не перекодируется. Часовой монтаж из файлов MKV в первый раз открывается несколько секунд, потом меньше чем за секунду.',
     d2t: 'Правит файл, а не проект',
-    d2d: 'Разрез, сдвиг со сдвигом соседей, slip, скорость, наплывы, перебивки, закадровый голос, главы и сцены. Каждая правка сразу пишется в .otio, и её можно отменить. Тот же файл открывается в других редакторах через копию для обмена.',
+    d2d: 'Разрез, сдвиг со сдвигом соседей, slip, скорость, наплывы, перебивки, закадровый голос, главы и сцены. Каждая правка сразу пишется в .otio, и её можно отменить, пока приложение не закрыто. Тот же файл открывается в других редакторах через копию для обмена.',
     d3t: 'Пускает агента',
     d3d: 'MCP-вход с двенадцатью инструментами: прочитать фильм, посмотреть кадры, измерить громкость, предложить правки. Предложение рисуется на таймлайне, и его можно проиграть до того, как принять. Сам фильм агент не пишет никогда.',
 
     featTitle: 'В окне',
     f1t: 'Звук как в DAW',
-    f1d: 'CLAP-плагины работают прямо в тракте воспроизведения: на дорожке, на мастере или на одном куске звука. Что слышите, то и уйдёт в экспорт, а одна кнопка по замеру приводит микс к -16 LUFS.',
+    f1d: 'CLAP-плагины работают прямо в тракте воспроизведения: на дорожке, на мастере или на одном куске звука. Что слышите, то и уйдёт в экспорт, а одна кнопка по замеру приводит микс к -16 LUFS или настолько близко, насколько позволяют пики ниже -1 дБ.',
     pluginsNote: 'Эффекты — это SuperDuper DSP: 36 бесплатных плагинов с открытым кодом на Rust (CLAP, VST3, AU), они работают и в любой DAW.',
     pluginsLink: 'Скачать плагины',
     f2t: 'Слова и субтитры',
-    f2d: 'Дорожки субтитров, подписей и титров идут за картинкой через все правки. Строки правятся на месте, вжигаются в картинку или пишутся в .srt, для каждой дорожки отдельно.',
+    f2d: 'Дорожки субтитров, подписей и титров идут за картинкой, когда вы режете, переставляете и меняете скорость. Строки правятся на месте и вжигаются в картинку; субтитры и подписи пишутся ещё и в .srt, для каждой дорожки отдельно.',
     f3t: 'Внутри исходника',
     f3d: 'Откройте любой план и увидите весь его файл: какие куски фильм уже взял, какие остались. Вставьте кусок или положите его поверх перебивкой.',
     f4t: 'Куда экспортировать',
-    f4d: 'YouTube, вертикаль, лёгкая копия для мессенджера, мастер, копия для просмотра с таймкодом поверх. Отметьте несколько, и они запишутся одна за другой, с субтитрами, главами и картой фильма рядом.',
+    f4d: 'YouTube, вертикаль, лёгкая копия для мессенджера, мастер, копия для просмотра с таймкодом поверх. Отметьте несколько, и они запишутся одна за другой. Рядом с целым фильмом для YouTube лягут субтитры, главы и карта фильма.',
     f5t: 'Заметки, которые не съезжают',
-    f5d: 'Приколите заметку к моменту или вставьте список таймкодов после просмотра. Каждая заметка остаётся на своём кадре при любых правках, и агент читает их как задание.',
+    f5d: 'Приколите заметку к моменту или вставьте список таймкодов после просмотра. Каждая заметка остаётся на своём кадре при правках или говорит, что кадра в фильме больше нет, и агент читает их как задание.',
     f6t: 'Скоро — приложение для iPhone',
     f6d: 'Следующим будет личная связь с Life2Film на iPhone: забрать день клипов прямо с телефона по вашей же сети, вместе с анализом, который телефон уже сделал, и без облака посередине.',
 
@@ -129,7 +129,7 @@ export const studio: Record<string, Record<string, string>> = {
     agentBody:
       'В Studio нет ни модели, ни ключа. Вход — это консольная программа внутри приложения, она говорит по MCP через stdio, так что нет ни порта, ни чего-то слушающего. Когда Studio лежит в «Программах» и установлен Claude Code (в руководстве для агентов есть обе строки), одна команда говорит Claude Code, где вход; она ничего не скачивает:',
     agentAfter:
-      'Дальше попросите его разобрать монтаж или срежиссировать фильм. Он читает таймлайн, смотрит кадры и предлагает; принимаете только вы. Из панели заметок можно одной кнопкой позвать агента, установленного на вашем Mac.',
+      'Дальше попросите его разобрать монтаж или срежиссировать фильм. Он читает таймлайн, смотрит кадры и предлагает; принимаете только вы. Кадры и слова, которые он читает, уходят к тому агенту, которого вы подключили. Из панели заметок можно одной кнопкой позвать агента, установленного на вашем Mac.',
     agentLink: 'Руководство для агентов: инструменты, скилл, рабочий цикл',
 
     phoneTitle: 'Вместе с приложением для iPhone',
@@ -139,7 +139,7 @@ export const studio: Record<string, Record<string, string>> = {
 
     betaTitle: 'Пока бета',
     betaBody:
-      'Это новое нативное приложение на смену прежнему Studio. Оно правит файл .otio и никогда не трогает ваши ролики: исходники только читаются. Шероховатости будут. Прежнее приложение, которое оценивало кадры и собирало монтаж из папки, осталось в списке версий как 0.3; этот анализ теперь живёт в приложении Life2Film для iPhone и в командной строке.',
+      'Это новое нативное приложение на смену прежнему Studio. Оно правит файл .otio и никогда не трогает ваши ролики: исходники только читаются. Шероховатости будут. Прежнее приложение осталось в списке версий как 0.3.',
     betaContact: 'Что-то сломалось?',
     countsBody:
       'Studio считает, без имён, файлов и слов, сколько людей его открывают и какими частями пользуются (открыт фильм, пущен агент, записан фильм), чтобы мы знали, что чинить первым. Выключается в Life2Film Studio > Share Anonymous Usage Counts.',
@@ -174,25 +174,25 @@ export const studio: Record<string, Record<string, string>> = {
 
     doesTitle: "Ne yapar",
     d1t: "Orijinalleri oynatır",
-    d1d: "Bir çekim klasörü açın, klipler çekildikleri sırayla zaman çizelgesine dizilir. Film, çekimlerinize işaret eden küçük bir .otio dosyasıdır. Studio onu olduğu gibi oynatır, MKV dahil; bu yüzden bir saatlik kurgu bir saniyeden kısa sürede açılır ve dolu bir diskte hiçbir şey kopyalanmaz ya da dönüştürülmez.",
+    d1d: "Bir çekim klasörü açın, klipler çekildikleri sırayla zaman çizelgesine dizilir; ardından en iyi anlardan bir ilk kurgu, ayrı bir film olarak gelir. Film, çekimlerinize işaret eden küçük bir .otio dosyasıdır. Studio onu olduğu gibi oynatır, MKV dahil; dolu bir diskte hiçbir şey kopyalanmaz ya da dönüştürülmez. MKV dosyalarından bir saatlik kurgu ilk seferde birkaç saniyede, sonra bir saniyeden kısa sürede açılır.",
     d2t: "Projeyi değil, dosyayı düzenler",
-    d2d: "Kesme, ripple, slip, hız, geçişler, ara planlar, dış ses, bölümler ve sahneler. Her düzenleme hemen .otio dosyasına yazılır ve geri alınabilir. Aynı dosya bir aktarım kopyasıyla başka düzenleyicilerde de açılır.",
+    d2d: "Kesme, ripple, slip, hız, geçişler, ara planlar, dış ses, bölümler ve sahneler. Her düzenleme hemen .otio dosyasına yazılır ve uygulamadan çıkana kadar geri alınabilir. Aynı dosya bir aktarım kopyasıyla başka düzenleyicilerde de açılır.",
     d3t: "Ajanı içeri alır",
     d3d: "On iki araçlı bir MCP kapısı: filmi oku, karelere bak, ses yüksekliğini ölç, düzenleme öner. Öneri zaman çizelgesine çizilir ve kabul etmeden önce oynatılabilir. Ajan filmi asla kendisi yazmaz.",
 
     featTitle: "Pencerede",
     f1t: "DAW gibi ses",
-    f1d: "CLAP eklentileri oynatma yolunda çalışır: bir kanalda, ana çıkışta ya da tek bir ses parçasında. Ne duyuyorsanız dışa aktarılan odur ve tek tık, ölçerek miksi -16 LUFS'a getirir.",
+    f1d: "CLAP eklentileri oynatma yolunda çalışır: bir kanalda, ana çıkışta ya da tek bir ses parçasında. Ne duyuyorsanız dışa aktarılan odur ve tek tık, ölçerek miksi -16 LUFS'a ya da -1 dB altındaki tepelerin izin verdiği kadar yakınına getirir.",
     pluginsNote: "Efektler SuperDuper DSP: Rust ile yazılmış 36 ücretsiz, açık kaynak ses eklentisi (CLAP, VST3, AU), her DAW'da da çalışır.",
     pluginsLink: "Eklentileri al",
     f2t: "Sözler ve altyazılar",
-    f2d: "Altyazı, açıklama ve başlık kanalları her düzenlemede görüntüyü izler. Satırlar yerinde düzenlenir, görüntüye yakılır ya da kanal başına .srt olarak yazılır.",
+    f2d: "Altyazı, açıklama ve başlık kanalları kesme, taşıma ve hız değişikliklerinde görüntüyü izler. Satırlar yerinde düzenlenir ve görüntüye yakılır; altyazılar ve açıklamalar kanal başına .srt olarak da yazılır.",
     f3t: "Kaynağın içinde",
     f3d: "Herhangi bir planı açıp dosyasının tamamını görün: filmin hangi kısımları zaten kullandığını, hangilerinin kaldığını. Bir kısmı araya ekleyin ya da ara plan olarak üstüne koyun.",
     f4t: "Dışa aktarma yerleri",
-    f4d: "YouTube, dikey, mesajlaşma için küçük bir kopya, master, saati üzerine yakılmış bir inceleme kopyası. Birkaçını işaretleyin, altyazılar, bölümler ve filmin haritasıyla birlikte art arda yazılır.",
+    f4d: "YouTube, dikey, mesajlaşma için küçük bir kopya, master, saati üzerine yakılmış bir inceleme kopyası. Birkaçını işaretleyin, art arda yazılır. YouTube için filmin tamamı altyazıları, bölümleri ve haritasıyla birlikte gelir.",
     f5t: "Yerinde duran notlar",
-    f5d: "Bir âna not iliştirin ya da izlemeden kalan zaman kodu listesini yapıştırın. Her not düzenlemeler boyunca kendi karesinde kalır ve ajan onları görev olarak okur.",
+    f5d: "Bir âna not iliştirin ya da izlemeden kalan zaman kodu listesini yapıştırın. Her not düzenlemeler boyunca kendi karesinde kalır ya da karenin filmden çıktığını söyler ve ajan onları görev olarak okur.",
     f6t: "iPhone uygulaması, yakında",
     f6d: "Sırada iPhone'daki Life2Film ile özel bir bağlantı var: bir günün kliplerini, telefonun zaten yaptığı analizle birlikte, kendi ağınız üzerinden doğrudan telefondan alın; arada bulut olmadan.",
 
@@ -200,7 +200,7 @@ export const studio: Record<string, Record<string, string>> = {
     agentBody:
       "Studio'da ne model ne anahtar var. Kapı, uygulamanın içinde stdio üzerinden MCP konuşan bir komut satırı programıdır; port yok, dinleyen hiçbir şey yok. Studio Uygulamalar'da ve Claude Code kuruluyken (ajan rehberinde iki satır da var), tek bir komut Claude Code'a kapının yerini söyler; hiçbir şey indirmez:",
     agentAfter:
-      "Sonra ondan bir kurguyu incelemesini ya da bir filmi yönetmesini isteyin. Zaman çizelgesini okur, karelere bakar ve önerir; kabul eden yalnızca sizsiniz. Notlar panelinden Mac'inizde kurulu ajanı tek tıkla da çağırabilirsiniz.",
+      "Sonra ondan bir kurguyu incelemesini ya da bir filmi yönetmesini isteyin. Zaman çizelgesini okur, karelere bakar ve önerir; kabul eden yalnızca sizsiniz. Okuduğu kareler ve sözler, bağladığınız ajana gider. Notlar panelinden Mac'inizde kurulu ajanı tek tıkla da çağırabilirsiniz.",
     agentLink: "Ajan rehberi: araçlar, beceri, çalışma döngüsü",
 
     phoneTitle: "iPhone uygulamasıyla",
@@ -210,7 +210,7 @@ export const studio: Record<string, Record<string, string>> = {
 
     betaTitle: "Hâlâ beta",
     betaBody:
-      "Bu, önceki Studio'nun yerini alan yeni bir yerel uygulama. .otio dosyasını düzenler, çekimlerinize asla dokunmaz: orijinaller yalnızca okunur. Pürüzler olacaktır. Kareleri puanlayıp bir klasörden montaj kuran önceki uygulama sürüm listesinde 0.3 olarak duruyor; o analiz artık Life2Film iPhone uygulamasında ve komut satırında.",
+      "Bu, önceki Studio'nun yerini alan yeni bir yerel uygulama. .otio dosyasını düzenler, çekimlerinize asla dokunmaz: orijinaller yalnızca okunur. Pürüzler olacaktır. Önceki uygulama sürüm listesinde 0.3 olarak duruyor.",
     betaContact: "Bozuk bir şey mi buldunuz?",
     countsBody:
       "Studio, isim, dosya ya da söz olmadan, kaç kişinin onu açtığını ve hangi kısımlarını kullandığını sayar (film açıldı, ajan içeri alındı, film yazıldı); böylece önce neyi düzelteceğimizi biliriz. Life2Film Studio > Share Anonymous Usage Counts ile kapatılır.",
