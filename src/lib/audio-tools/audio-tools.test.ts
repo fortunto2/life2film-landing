@@ -265,3 +265,10 @@ describe('sound is read through decodeAnyAudio', () => {
     expect(contexts.map((c) => c.close.mock.calls.length)).toEqual([1]);
   });
 });
+
+it('audio joiner takes the files picked before its script ran', async () => {
+  const page = mount('AudioJoiner', shell().modules, (el) => { el('file').files = [song('a.mp3'), song('b.mp3')]; });
+  await settle();
+  expect(page.el('clips').children).toHaveLength(2);
+  expect(page.track.fileChosen).toHaveBeenCalledTimes(1);
+});
