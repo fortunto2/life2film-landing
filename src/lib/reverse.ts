@@ -5,6 +5,7 @@
  * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
  * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
+import { decodedUntilFailure } from './audio-io';
 import { cannotDecodeVideoMessage } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -104,15 +105,18 @@ export async function reverseVideo(
     let L = new Float32Array(cap);
     let R = new Float32Array(cap);
     let n = 0;
-    for await (const { buffer } of new AudioBufferSink(audio).buffers(0, duration)) {
+    for await (const { buffer } of decodedUntilFailure(new AudioBufferSink(audio).buffers(0, duration))) {
       const m = Math.min(buffer.length, cap - n);
       if (m <= 0) break;
       L.set(buffer.getChannelData(0).subarray(0, m), n);
       R.set(buffer.getChannelData(Math.min(1, buffer.numberOfChannels - 1)).subarray(0, m), n);
       n += m;
     }
-    L = L.subarray(0, n).reverse();
-    R = R.subarray(0, n).reverse();
+    // The whole length of the film, not what was decoded: sound that stops early in the source (or whose
+    // decoder gave up) starts late in the result, under the pictures it belongs to.
+    const whole = n && Math.round(duration * rate);
+    L = L.subarray(0, whole).reverse();
+    R = R.subarray(0, whole).reverse();
     for (let o = 0; o < L.length; o += rate) {
       const n = Math.min(rate, L.length - o);
       const b = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate: rate });
