@@ -67,8 +67,8 @@ const { lang = 'en' } = Astro.props;
   import { keepReadable, newPick } from 'superduper-tools/shell';
   import { showStatus as status, dropHover, hideStatus, onePick, onPick } from '../../lib/tool-dom';
   import {
-    probe, encode, saveBlob, encodableCodec, formatBytes, preciseClock,
-    CONTAINER_EXTENSION, type Container,
+    probe, encode, saveBlob, encodableCodec, copyableCodecs, outputSize, loadMediabunny, formatBytes, preciseClock,
+    CONTAINER_EXTENSION, type Container, type Probe,
     cannotReadMessage,
   } from '../../lib/encode';
 
@@ -78,38 +78,69 @@ const { lang = 'en' } = Astro.props;
   const fileInput = el<HTMLInputElement>('file');
 
   let file: File | null = null;
+  let info: Probe | null = null;
+  /** The open file is HEVC and this browser can turn it into H.264. */
+  let hevcToH264 = false;
   let busy = false;
   const picks = onePick({ newPick, keepReadable });
 
+  const width = () => Number(el<HTMLSelectElement>('resolution').value) || undefined;
+
+  /** Whether an HEVC file can become H.264 here: its decoder is present and H.264 is what gets written. */
+  async function canBecomeH264(source: File, probed: Probe): Promise<boolean> {
+    try {
+      const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
+      const track = await new Input({ source: new BlobSource(source), formats: ALL_FORMATS }).getPrimaryVideoTrack();
+      return Boolean(await track?.canDecode()) && (await encodableCodec('mp4', outputSize(probed, {}))) === 'avc';
+    } catch {
+      return false;
+    }
+  }
+
   /**
-   * Ask the browser whether it can encode into the chosen container before starting.
+   * What happens to the picture. MP4 promises to play everywhere, and an iPhone's HEVC does not, so it
+   * is re-encoded to H.264 there; where the browser cannot, it is copied and the note says so.
+   */
+  function plan(container: Container): 'audio' | 'encode' | 'copy' | 'keep-hevc' {
+    if (container === 'wav') return 'audio';
+    const codec = info?.videoCodec;
+    if (width() || !codec || !(copyableCodecs(container) as string[]).includes(codec)) return 'encode';
+    if (codec === 'hevc' && container === 'mp4') return hevcToH264 ? 'encode' : 'keep-hevc';
+    return 'copy';
+  }
+
+  /**
+   * Say what the browser will do with this file before starting.
    *
    * Encoding support is per-browser and per-machine, and finding out by failing at 70% of a long
    * conversion is the worst possible way to learn it.
    */
-  async function checkSupport(container: Container) {
+  async function showPlan() {
+    const container = el<HTMLSelectElement>('container').value as Container;
     const note = el('support');
-    if (container === 'wav') {
+    const tell = (text: string, bad = false) => {
       note.hidden = false;
-      note.classList.remove('bad');
-      note.textContent = 'WAV keeps only the audio, uncompressed — expect a large file.';
-      return true;
+      note.classList.toggle('bad', bad);
+      note.textContent = text;
+    };
+    const codecName = (info?.videoCodec ?? '').toUpperCase();
+    switch (plan(container)) {
+      case 'audio': return tell('WAV keeps only the audio, uncompressed — expect a large file.');
+      case 'copy': return tell(`The picture is copied as it is (${codecName}), without re-encoding.`);
+      case 'keep-hevc':
+        return tell('This browser cannot turn HEVC into H.264, so the picture stays HEVC and some players will not open it.', true);
     }
 
     try {
       // The same preference `encode` will use, so the note and the file agree: H.264 for MP4 and
       // MOV, VP9 for WebM, and only then whatever else the browser has.
       const codec = await encodableCodec(container);
-
-      note.hidden = false;
-      note.classList.toggle('bad', !codec);
-      note.textContent = codec
-        ? `Your browser will encode this as ${codec.toUpperCase()}.`
-        : `Your browser cannot encode ${container.toUpperCase()} video. Chrome or Edge usually can.`;
-      return Boolean(codec);
+      // Another output was chosen while the browser answered: its own call writes the note.
+      if (el<HTMLSelectElement>('container').value !== container || plan(container) !== 'encode') return;
+      if (codec) tell(`Your browser will encode this as ${codec.toUpperCase()}.`);
+      else tell(`Your browser cannot encode ${container.toUpperCase()} video. Chrome or Edge usually can.`, true);
     } catch {
       note.hidden = true;
-      return true;
     }
   }
 
@@ -117,13 +148,16 @@ const { lang = 'en' } = Astro.props;
     // The previous file's facts and Convert button stay out of reach until this one opens: a broken
     // pick after a good one used to leave Convert armed with the old file (tester, 7 Dec 2026).
     file = null;
+    info = null;
     el('editor').hidden = true;
     const pick = picks.begin();
     try {
       status(say.reading);
       const kept = await picks.keep(chosen, pick);
-      const info = await probe(kept);
+      const probed = await probe(kept);
+      hevcToH264 = probed.videoCodec === 'hevc' && (await canBecomeH264(kept, probed));
       file = kept;
+      info = probed;
 
       el('editor').hidden = false;
       hideStatus();
@@ -133,7 +167,7 @@ const { lang = 'en' } = Astro.props;
         `<span>Length: <b>${preciseClock(info.duration)}</b></span>` +
         `<span>Size: <b>${formatBytes(info.size)}</b></span>`;
 
-      await checkSupport(el<HTMLSelectElement>('container').value as Container);
+      await showPlan();
     } catch (error) {
       toolFailed('open', error, chosen);
       status(cannotReadMessage(chosen, error, 'Browsers cannot open ProRes or raw camera formats.'), 1, true);
@@ -144,8 +178,9 @@ const { lang = 'en' } = Astro.props;
     const container = (event.target as HTMLSelectElement).value as Container;
     // Resolution is meaningless when the picture is being thrown away.
     el('resolutionControl').hidden = container === 'wav';
-    if (file) await checkSupport(container);
+    if (file) await showPlan();
   });
+  el<HTMLSelectElement>('resolution').addEventListener('change', () => { if (file) void showPlan(); });
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (!file || busy) return;
@@ -154,15 +189,24 @@ const { lang = 'en' } = Astro.props;
     el<HTMLButtonElement>('run').disabled = true;
 
     const container = el<HTMLSelectElement>('container').value as Container;
-    const width = Number(el<HTMLSelectElement>('resolution').value) || undefined;
+    const source = file;
+    const longEdge = width();
+    const forceTranscode = container === 'mp4' && !longEdge && info?.videoCodec === 'hevc' && hevcToH264;
     const name = baseName(file.name, 'file');
 
     try {
       status(fill(say.working, { n: 0 }), 0);
-      const blob = await encode(file, {
+      const convert = (force: boolean) => encode(source, {
         container,
-        ...(width && container !== 'wav' ? { width } : {}),
+        ...(longEdge && container !== 'wav' ? { width: longEdge } : {}),
+        ...(force && { forceTranscode: true }),
         onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p),
+      });
+      const blob = await convert(forceTranscode).catch((error: unknown) => {
+        if (!forceTranscode) throw error;
+        // The HEVC decoder said yes and died on the film. The copy needs none, and the note says what it is.
+        if (file === source) { hevcToH264 = false; void showPlan(); }
+        return convert(false);
       });
 
       saveBlob(blob, `${name}.${CONTAINER_EXTENSION[container]}`);

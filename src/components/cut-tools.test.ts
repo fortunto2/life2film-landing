@@ -58,7 +58,7 @@ class Node {
 }
 
 /** Compile the component's script and start it on a fake page. */
-function start(tool: Tool, { lang = 'en' as Lang, probe = async (_file: File): Promise<object> => PROBE } = {}) {
+function start(tool: Tool, { lang = 'en' as Lang, probe = async (_file: File): Promise<object> => PROBE, decodes = true } = {}) {
   const nodes: Record<string, Node> = {};
   const el = (id: string) => (nodes[id] ??= new Node());
   for (const [id, value] of Object.entries(DEFAULTS[tool])) el(id).value = value;
@@ -96,7 +96,10 @@ function start(tool: Tool, { lang = 'en' as Lang, probe = async (_file: File): P
     '../../lib/encode': {
       ...encodeLib, probe, encode, saveBlob,
       encodeDetailed: async (file: File, options: Record<string, unknown>) => ({ blob: await encode(file, options), copiedVideo: true }),
-      encodableCodec: async () => 'avc',
+      encodableCodec: async (container: string) => (container === 'webm' ? 'vp9' : 'avc'),
+      loadMediabunny: async () => ({
+        Input: class { getPrimaryVideoTrack = async () => ({ canDecode: async () => decodes }); }, BlobSource: class {}, ALL_FORMATS: [],
+      }),
     },
   };
   const script = source(tool).match(/<script>([\s\S]*)<\/script>/)![1];
@@ -141,5 +144,44 @@ describe.each(TOOLS)('%s: the picked file', (tool) => {
     expect(page.readable(page.encode.mock.calls[0][0])).toBe(true);
     encoding.resolve(new Blob(['out']));
     await settle();
+  });
+});
+
+describe('VideoConverter: what happens to the picture', () => {
+  /** Open a file with `videoCodec`, choose the output, press Convert. */
+  async function convert(videoCodec: string, container: string, { decodes = true, resolution = '0', fail = false } = {}) {
+    const page = start('VideoConverter', { probe: async () => ({ ...PROBE, videoCodec }), decodes });
+    page.el('container').value = container;
+    page.el('resolution').value = resolution;
+    if (fail) page.encode.mockRejectedValueOnce(new Error('Decoding error.'));
+    page.pick(video('IMG_1.MOV'));
+    await settle();
+    const before = page.el('support').textContent;
+    page.run();
+    await settle();
+    expect(page.toolFailed).not.toHaveBeenCalled();
+    expect(page.saveBlob).toHaveBeenCalledTimes(1);
+    return { forced: page.encode.mock.calls.map(([, options]) => options.forceTranscode === true), before, after: page.el('support').textContent };
+  }
+  it('an iPhone HEVC film becomes H.264 in an MP4, and the note says so', async () => {
+    expect(await convert('hevc', 'mp4')).toMatchObject({ forced: [true], before: 'Your browser will encode this as AVC.' });
+  });
+  it('without an HEVC decoder it is copied, and the note says it stays HEVC', async () => {
+    const { forced, before } = await convert('hevc', 'mp4', { decodes: false });
+    expect(forced).toEqual([false]);
+    expect(before).toMatch(/stays HEVC/);
+  });
+  it('a decoder that dies on the film still leaves a copy, and the note changes', async () => {
+    const { forced, after } = await convert('hevc', 'mp4', { fail: true });
+    expect(forced).toEqual([true, false]);
+    expect(after).toMatch(/stays HEVC/);
+  });
+  it('what the container takes as it is stays a copy: HEVC in MOV, H.264 in MP4', async () => {
+    expect(await convert('hevc', 'mov')).toMatchObject({ forced: [false], before: expect.stringMatching(/copied as it is \(HEVC\)/) });
+    expect(await convert('avc', 'mp4')).toMatchObject({ forced: [false], before: expect.stringMatching(/copied as it is \(AVC\)/) });
+  });
+  it('a new size or a foreign codec is an encode', async () => {
+    expect((await convert('avc', 'mp4', { resolution: '1280' })).before).toBe('Your browser will encode this as AVC.');
+    expect((await convert('hevc', 'webm')).before).toBe('Your browser will encode this as VP9.');
   });
 });
