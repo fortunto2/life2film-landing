@@ -2,7 +2,7 @@
 //
 // Stored under `email:<sha256(address)>`, so sending twice updates one row instead of
 // adding a second; a per-reason counter is kept beside it. Besides the address the row keeps
-// only what the form said: list, platform, language, and the tool page it came from. No IP, no
+// only what the form said: every list it joined, platform, language, and the tool page. No IP, no
 // cookie, no user agent. GET answers the counts and nothing about any address.
 //
 // The `website` field is a honeypot: a bot that fills it gets a 204 and nothing stored.
@@ -11,7 +11,9 @@
 // daily hash of the IP (LINK_SALT), never the IP. A post without JavaScript has no token: it is sent
 // back to the form at #waitlist-retry, where CSS shows the "try again" line.
 // Parsing lives in src/lib/waitlist.ts; the checks are superduper-site-kit/turnstile (tested there).
-import { parseSignup, mailroomSource, mayConfirm, confirmationHourKey } from '../../src/lib/waitlist';
+import {
+  CONFIRMATION_TTL_S, confirmationHourKey, confirmedKey, listsOf, mailroomSource, mayConfirm, parseSignup,
+} from '../../src/lib/waitlist';
 import { networkHourKey, sha256, tokenOf, verifyTurnstile } from 'superduper-site-kit/turnstile';
 import { PER_NETWORK_HOUR, TURNSTILE_HOSTS } from '../../src/lib/turnstile';
 
@@ -73,14 +75,19 @@ export async function onRequestPost({ request, env, waitUntil }) {
       if (v) utm[k] = String(v).slice(0, 100);
     }
   } catch {}
-  const key = `email:${await sha256(email)}`;
+  const hash = await sha256(email);
+  const key = `email:${hash}`;
   const now = new Date().toISOString();
   const prior = await env.WAITLIST.get(key, 'json');
+  const lists = listsOf(prior);
   await env.WAITLIST.put(
     key,
-    JSON.stringify({ email, reason, platform, tool, lang, ...utm, since: prior?.since ?? now, updated: now }),
+    JSON.stringify({
+      email, reason, reasons: { ...lists, [reason]: lists[reason] ?? now }, platform, tool, lang, ...utm,
+      since: prior?.since ?? now, updated: now,
+    }),
   );
-  if (!prior || prior.reason !== reason) {
+  if (!(reason in lists)) {
     const counter = `count:${reason}`;
     const n = Number(await env.WAITLIST.get(counter)) || 0;
     await env.WAITLIST.put(counter, String(n + 1));
@@ -89,21 +96,28 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // A copy goes to Mailroom's sign-up form for that platform: it sends the double opt-in, and
   // the confirmed address lands in the "Waitlist <platform>" segment, ready for the launch email.
   // Best effort: the KV row above is the record, a Mailroom outage must not lose the sign-up.
-  // Once per address and list, and at most CONFIRMATIONS_PER_HOUR an hour: this door skips
-  // Mailroom's own captcha and IP limit, so without a cap a bot makes us mail strangers (13-14 Dec
-  // 2026). Over the cap the row above is still kept; only the email waits for a quieter hour.
+  // Once per address and list while the link in the letter lives (confirmedKey), and at most
+  // CONFIRMATIONS_PER_HOUR an hour: this door skips Mailroom's own captcha and IP limit, so without
+  // a cap a bot makes us mail strangers (13-14 Dec 2026). Over the cap, or when Mailroom refuses,
+  // the row above is still kept and nothing is recorded as sent, so the same address gets its
+  // email when it signs up again.
   const form = MAILROOM_FORMS[reason];
   const hourKey = confirmationHourKey(new Date());
-  const sentThisHour = Number(await env.WAITLIST.get(hourKey)) || 0;
-  if (form && env.MAILROOM_KEY && mayConfirm(email, reason, prior, sentThisHour)) {
+  const sentKey = confirmedKey(reason, hash);
+  const [hourCount, sent] = await Promise.all([env.WAITLIST.get(hourKey), env.WAITLIST.get(sentKey, 'json')]);
+  const sentThisHour = Number(hourCount) || 0;
+  if (form && env.MAILROOM_KEY && mayConfirm(email, reason, sent, sentThisHour)) {
     await env.WAITLIST.put(hourKey, String(sentThisHour + 1), { expirationTtl: 7200 });
     const copy = fetch(`https://mailroom.life2film.com/api/signup-forms/${form}/signups`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${env.MAILROOM_KEY}` },
       body: JSON.stringify({ email, utm_source: utm.utm_source || mailroomSource(parsed.signup) }),
     })
-      .then((r) => { if (!r.ok) console.error(`waitlist: mailroom answered ${r.status}`); })
-      .catch((e) => console.error('waitlist: mailroom unreachable', e));
+      .then((r) => {
+        if (!r.ok) return console.error(`waitlist: mailroom answered ${r.status}`);
+        return env.WAITLIST.put(sentKey, JSON.stringify({ reason }), { expirationTtl: CONFIRMATION_TTL_S });
+      })
+      .catch((e) => console.error('waitlist: no confirmation recorded', e));
     if (waitUntil) waitUntil(copy);
   }
 

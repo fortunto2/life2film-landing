@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   CONFIRMATIONS_PER_HOUR,
   confirmationHourKey,
@@ -8,6 +8,7 @@ import {
   mayConfirm,
   parseSignup,
 } from './waitlist';
+import { onRequestPost } from '../../functions/api/waitlist.js';
 
 const ok = (data: Record<string, unknown>) => {
   const r = parseSignup(data);
@@ -91,5 +92,87 @@ describe('mayConfirm', () => {
   it('counts per UTC hour', () => {
     expect(confirmationHourKey(new Date('2026-12-14T19:59:59Z'))).toBe('confirm:2026-12-14T19');
     expect(confirmationHourKey(new Date('2026-12-14T20:00:00Z'))).toBe('confirm:2026-12-14T20');
+  });
+});
+
+/** The Function with a KV in memory: who gets a confirmation email, and what the row remembers. */
+describe('a sign-up that did not get its confirmation', () => {
+  let rows: Map<string, { value: string; ttl?: number }>;
+  let mails: string[];
+  let mailroom: number;
+  beforeEach(() => {
+    rows = new Map();
+    mails = [];
+    mailroom = 200;
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T10:30:00Z') });
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: { body?: string }) => {
+      if (String(url).includes('siteverify')) return new Response(JSON.stringify({ success: true, hostname: 'life2film.com', action: 'waitlist' }));
+      mails.push(`${String(url).split('/').at(-2)} ${JSON.parse(String(init?.body)).email}`);
+      return new Response('{}', { status: mailroom });
+    }));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+  const WAITLIST = {
+    get: async (k: string, type?: string) => {
+      const row = rows.get(k);
+      return row ? (type === 'json' ? JSON.parse(row.value) : row.value) : null;
+    },
+    put: async (k: string, value: string, o?: { expirationTtl?: number }) => void rows.set(k, { value, ttl: o?.expirationTtl }),
+  };
+  const row = () => JSON.parse([...rows].find(([k]) => k.startsWith('email:'))![1].value);
+  let ip = 0;
+  const signUp = async (reason: string) => {
+    const pending: Promise<unknown>[] = [];
+    const r = await onRequestPost({
+      waitUntil: (p: Promise<unknown>) => void pending.push(p),
+      env: { WAITLIST, LINK_SALT: 'salt', TURNSTILE_SECRET: 's', MAILROOM_KEY: 'k' },
+      request: new Request('https://life2film.com/api/waitlist', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'cf-connecting-ip': `203.0.113.${++ip}` },
+        body: JSON.stringify({ email: 'ana@life2film.com', reason, turnstile: 't' }),
+      }),
+    });
+    await Promise.all(pending);
+    expect(r.status).toBe(204);
+  };
+
+  it('over the hourly cap: nothing is sent, and the same address an hour later is mailed once', async () => {
+    await WAITLIST.put(confirmationHourKey(new Date()), String(CONFIRMATIONS_PER_HOUR));
+    await signUp('android');
+    expect(mails).toEqual([]);
+    vi.setSystemTime(new Date('2026-12-24T11:30:00Z'));
+    await signUp('android');
+    await signUp('android');
+    expect(mails).toEqual(['frm_waitlistAndroid ana@life2film.com']);
+    const sent = [...rows].filter(([k]) => k.startsWith('confirmed:android:'));
+    expect(sent).toHaveLength(1);
+    expect(sent[0][1].ttl).toBe(7 * 86_400);
+  });
+
+  it('after a Mailroom error the next try is mailed', async () => {
+    mailroom = 502;
+    await signUp('android');
+    mailroom = 200;
+    await signUp('android');
+    await signUp('android');
+    expect(mails).toHaveLength(2);
+  });
+
+  it('keeps both lists in the row and counts each once, also for a row from before the lists', async () => {
+    await signUp('android');
+    const since = row().since;
+    // The older shape: one list, no `reasons`.
+    const { reasons: _, ...old } = row();
+    await WAITLIST.put([...rows.keys()].find((k) => k.startsWith('email:'))!, JSON.stringify(old));
+    vi.setSystemTime(new Date('2026-12-24T10:40:00Z'));
+    await signUp('studio');
+    await signUp('android');
+    expect(row().reasons).toEqual({ android: since, studio: '2026-12-24T10:40:00.000Z' });
+    expect(rows.get('count:android')!.value).toBe('1');
+    expect(rows.get('count:studio')!.value).toBe('1');
+    expect(mails).toEqual(['frm_waitlistAndroid ana@life2film.com', 'frm_waitlistWindows ana@life2film.com']);
   });
 });
