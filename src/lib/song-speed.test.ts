@@ -12,18 +12,23 @@ function freq(x: Float32Array): number {
 
 describe('changeSpeed', () => {
   it('turntable: 1.25x is shorter by 1/1.25 and higher by 1.25', () => {
-    const y = changeSpeed(sine(400, 2), 1.25, 'turntable');
+    const [y] = changeSpeed([sine(400, 2)], 1.25, 'turntable');
     expect(y.length).toBe(Math.round((SR * 2) / 1.25));
     expect(Math.abs(freq(y) - 500) / 500).toBeLessThan(0.01);
   });
   it('keep-pitch: 0.8x is longer by 1/0.8 at the same pitch', () => {
-    const y = changeSpeed(sine(400, 2), 0.8, 'keep-pitch');
+    const [y] = changeSpeed([sine(400, 2)], 0.8, 'keep-pitch');
     expect(y.length).toBe(Math.round((SR * 2) / 0.8));
     expect(Math.abs(freq(y) - 400) / 400).toBeLessThan(0.02);
   });
+  it('keep-pitch moves both channels together: sides that differ still take the same grains', () => {
+    const l = sine(400, 1), r = sine(610, 1);
+    const both = changeSpeed([l, r, l.map((v, i) => v + r[i])], 0.8, 'keep-pitch');
+    expect(Math.max(...both[2].map((v, i) => Math.abs(v - both[0][i] - both[1][i])))).toBeLessThan(1e-5);
+  });
   it('1x is a copy', () => {
     const x = sine(400, 0.1);
-    const y = changeSpeed(x, 1, 'turntable');
+    const [y] = changeSpeed([x], 1, 'turntable');
     expect(y).toEqual(x);
     expect(y).not.toBe(x);
   });

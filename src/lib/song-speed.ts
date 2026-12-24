@@ -10,10 +10,11 @@ import { decodeAnyAudio } from './audio-io';
 export type SpeedMode = 'turntable' | 'keep-pitch';
 
 /** The new channel data for `speed` (1.25 = 25% faster), in either mode. */
-export function changeSpeed(x: Float32Array, speed: number, mode: SpeedMode): Float32Array {
-  if (speed === 1) return x.slice();
-  const length = Math.max(1, Math.round(x.length / speed));
-  return mode === 'turntable' ? resample(x, length) : wsola(x, 1 / speed);
+export function changeSpeed(channels: Float32Array[], speed: number, mode: SpeedMode): Float32Array[] {
+  if (speed === 1) return channels.map((x) => x.slice());
+  if (mode === 'keep-pitch') return wsola(channels, 1 / speed);
+  const length = Math.max(1, Math.round(channels[0].length / speed));
+  return channels.map((x) => resample(x, length));
 }
 
 /** A stereo impulse response: exponentially decaying noise, `seconds` long. Deterministic seed. */
@@ -49,12 +50,10 @@ export async function songSpeed(file: File, o: SongSpeedOptions): Promise<{ blob
   }
   const sr = raw.sampleRate;
   const channels = Math.min(2, raw.numberOfChannels);
-  const moved: Float32Array[] = [];
-  for (let c = 0; c < channels; c++) {
-    await new Promise((r) => setTimeout(r, 0));
-    moved.push(changeSpeed(raw.getChannelData(c), o.speed, o.mode));
-    o.onProgress?.(((c + 1) / channels) * 0.6);
-  }
+  o.onProgress?.(0.1);
+  await new Promise((r) => setTimeout(r, 0)); // let the progress bar paint: the stretch holds the page
+  const moved = changeSpeed(Array.from({ length: channels }, (_, c) => raw.getChannelData(c)), o.speed, o.mode);
+  o.onProgress?.(0.6);
   const length = moved[0].length;
   let data = moved;
   if (o.reverb > 0) {
