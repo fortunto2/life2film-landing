@@ -1,10 +1,11 @@
 ---
-title: "Cómo hacer un video resumen del año en el móvil: clip con música, crónica y Reels"
-description: "Un video resumen del año con los clips que ya tienes en el iPhone: dos minutos con música, la crónica del año en orden y 15 segundos para Reels. Cómo hacer cada uno a mano y en un minuto con una app."
+title: "Video resumen del año 2026: cómo hacer tu recap gratis"
+description: "Haz el resumen de tu 2026 con las fotos y los videos del teléfono: en el navegador, sin instalar nada, o en una app de iPhone que elige los momentos. Gratis."
 date: 2026-12-11
+updated: 2026-12-25
 ---
 
-**¿Cómo se hace un video resumen del año?** Elige los mejores clips del año, ordénalos por fecha o móntalos sobre una canción y guarda un video vertical u horizontal. A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-year-review-es&mt=8) para iPhone es un minuto: la app mira todos los clips del año, elige los momentos por lo que pasa en la imagen y corta la película al ritmo de la música en el propio teléfono, sin subir nada. Una película de tu año es gratis.
+**¿Cómo se hace un video resumen del año 2026?** Elige las mejores fotos y los mejores clips del año, ordénalos por fecha o móntalos sobre una canción y guarda un video vertical u horizontal. A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-year-review-es&mt=8) para iPhone es un minuto: la app mira todos los clips del año, elige los momentos por lo que pasa en la imagen y corta la película al ritmo de la música en el propio teléfono, sin subir nada. Una película de tu año es gratis. En Android o en la computadora, el [video resumen del año](/es/tools/year-recap-video-maker/) se abre en el navegador, también gratis: eliges las fotos y los clips, los ordena por mes, escribe el nombre de cada mes y corta con la música.
 
 En diciembre el teléfono guarda un año entero: cientos de clips que casi nadie ha vuelto a ver. Casi todo el mundo quiere un resumen del año y muy pocos lo hacen, porque elegir dos minutos de seis horas es todo el trabajo. Un video así tiene tres formas, cada una con su función.
 
@@ -14,7 +15,7 @@ El clásico. De treinta a noventa momentos, una canción, cortes en los tiempos,
 
 A mano: primero toma un clip de cada mes, para que se vea el año entero, y luego añade una decena de momentos que importan por sí mismos. Ordena por fecha, no por calidad. Pon el momento más fuerte en la subida de la canción. Elige el formato por la mayoría de los clips: si grabaste en vertical, el video también va en vertical.
 
-En Life2Film elige el periodo **Año** y la fila del resumen, que ya lleva el año en el título. La duración por defecto es un minuto; hay 30, 60 y 120 segundos. La app puntúa cada clip por nitidez, caras y movimiento y reparte los momentos por todo el año, en vez de llenar la película con el único viaje que grabaste de más. Elige una canción y los cortes caerán en sus tiempos.
+En Life2Film elige el periodo **Año** y la fila del resumen, que ya lleva el año en el título. La duración por defecto es un minuto; hay 60, 120 y 180 segundos. La app puntúa cada clip por nitidez, caras y movimiento y reparte los momentos por todo el año, en vez de llenar la película con el único viaje que grabaste de más. Elige una canción y los cortes caerán en sus tiempos.
 
 ## 2. La crónica del año: todo en orden, sin música
 
@@ -34,11 +35,16 @@ El video de Año Nuevo es el mismo resumen del año, pero con fecha límite. El 
 
 ## Música para el video resumen del año
 
-Elige una canción con una subida clara hacia los dos tercios y pon ahí el mejor momento del año. Evita las introducciones largas: el primer corte tiene que llegar en los dos primeros segundos. Si montas a mano, nuestro [detector de BPM](/es/tools/bpm-detector/) gratuito muestra dónde están los tiempos de la canción. Para hacer un video con las fotos del año está [fotos a video](/es/tools/photos-to-video/), y para montar clips al ritmo en el navegador, el [automontaje](/tools/auto-montage/) (en inglés).
+Elige una canción con una subida clara hacia los dos tercios y pon ahí el mejor momento del año. Evita las introducciones largas: el primer corte tiene que llegar en los dos primeros segundos. Si montas a mano, nuestro [detector de BPM](/es/tools/bpm-detector/) gratuito muestra dónde están los tiempos de la canción. Para hacer un video con las fotos del año está [fotos a video](/es/tools/photos-to-video/), y para montar clips al ritmo en el navegador, el [automontaje](/es/tools/auto-montage/).
 
-## No hace falta una plantilla
+## App para hacer un video resumen del año: cuál elegir
 
-Las plantillas de los editores ponen el marco, pero los clips los eliges tú, y eso es casi todo el tiempo. Una plantilla de tres líneas funciona mejor: un clip por mes, diez momentos clave, una canción. Life2Film hace esa selección solo, así que no necesita plantilla.
+- **Google Fotos** monta su Recap 2026 solo, con lo que tienes guardado en tu cuenta de Google.
+- **CapCut y Canva** tienen plantillas: ponen el marco, pero las fotos y los clips los eliges tú, y eso es casi todo el tiempo.
+- **Life2Film** (iPhone) mira todos los clips del año y elige los momentos solo, en el propio teléfono. No necesita plantilla.
+- **[Video resumen en el navegador](/es/tools/year-recap-video-maker/)** se abre en el teléfono o en la computadora, sin instalar nada: hasta 30 tomas, cerca de un minuto, repartidas por igual entre los meses.
+
+Si prefieres montarlo a mano, basta una plantilla de tres líneas: un clip por mes, diez momentos clave, una canción.
 
 ## Adónde van tus clips
 

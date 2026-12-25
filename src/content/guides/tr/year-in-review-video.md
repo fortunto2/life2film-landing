@@ -2,6 +2,7 @@
 title: "Telefonda yılın özeti videosu nasıl yapılır: müzikli klip, kronik ve Reels"
 description: "iPhone'unuzdaki videolardan yılın özeti: müzikli iki dakika, sırasıyla yılın kroniği ve Reels için 15 saniye. Her birini elle ve bir uygulamada bir dakikada yapmanın yolu."
 date: 2026-12-11
+updated: 2026-12-25
 ---
 
 **Yılın özeti videosu nasıl yapılır?** Yılın en iyi videolarını seçin, tarih sırasına koyun ya da tek bir şarkıya kurgulayın ve dikey veya yatay bir video olarak kaydedin. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8) ile bir dakika: uygulama yılın bütün videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser, hiçbir şey yüklemeden. Yılınızın filmi ücretsiz.
@@ -14,7 +15,7 @@ Klasik olan. Otuz ile doksan arası an, tek şarkı, vuruşlarda kesmeler, başl
 
 Elle: önce her aydan bir video alın ki yılın tamamı görünsün, sonra kendi başına önemli olan on kadar an ekleyin. Kaliteye göre değil, tarihe göre sıralayın. En güçlü anı şarkının yükseldiği yere koyun. Biçimi videoların çoğuna göre seçin: dikey çektiyseniz film de dikey olsun.
 
-Life2Film'de **Yıl** dönemini ve özet satırını seçin, başlığında yıl zaten yazılı. Varsayılan uzunluk bir dakika; 30, 60 ve 120 saniye var. Uygulama her videoyu netlik, yüzler ve harekete göre puanlar ve anları bütün yıla dağıtır, filmi fazla çektiğiniz tek bir tatille doldurmaz. Bir şarkı seçin, kesmeler onun vuruşlarına düşsün.
+Life2Film'de **Yıl** dönemini ve özet satırını seçin, başlığında yıl zaten yazılı. Varsayılan uzunluk bir dakika; 60, 120 ve 180 saniye var. Uygulama her videoyu netlik, yüzler ve harekete göre puanlar ve anları bütün yıla dağıtır, filmi fazla çektiğiniz tek bir tatille doldurmaz. Bir şarkı seçin, kesmeler onun vuruşlarına düşsün.
 
 ## 2. Yılın kroniği: her şey sırasıyla, müziksiz
 
@@ -34,7 +35,7 @@ Yılbaşı videosu da aynı yılın özeti, sadece son tarihi var. Life2Film'de 
 
 ## Yılın özeti için müzik
 
-Üçte iki civarında belirgin bir yükselişi olan bir şarkı seçin ve yılın en iyi anını oraya koyun. Uzun girişlerden kaçının: ilk kesme ilk iki saniyede gelmeli. Elle kurguluyorsanız ücretsiz [BPM bulucumuz](/tr/tools/bpm-detector/) şarkıdaki vuruşların yerini gösterir. Yılın fotoğraflarından video için [fotoğraftan video](/tr/tools/photos-to-video/) var, videoları tarayıcıda vuruşa göre birleştirmek için de [otomatik kurgu](/tools/auto-montage/) (İngilizce).
+Üçte iki civarında belirgin bir yükselişi olan bir şarkı seçin ve yılın en iyi anını oraya koyun. Uzun girişlerden kaçının: ilk kesme ilk iki saniyede gelmeli. Elle kurguluyorsanız ücretsiz [BPM bulucumuz](/tr/tools/bpm-detector/) şarkıdaki vuruşların yerini gösterir. Yılın fotoğraflarından video için [fotoğraftan video](/tr/tools/photos-to-video/) var, videoları tarayıcıda vuruşa göre birleştirmek için de [otomatik kurgu](/tr/tools/auto-montage/).
 
 ## Şablona gerek yok
 

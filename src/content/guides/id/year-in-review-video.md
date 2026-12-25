@@ -2,6 +2,7 @@
 title: "Cara membuat video kaleidoskop akhir tahun di HP: musik, kronik, Reels"
 description: "Video kaleidoskop dari klip yang sudah ada di iPhone: dua menit dengan musik, kronik setahun secara berurutan, dan 15 detik untuk Reels. Cara membuatnya sendiri, atau satu menit dengan aplikasi."
 date: 2026-12-19
+updated: 2026-12-25
 ---
 
 **Bagaimana cara membuat video kaleidoskop akhir tahun?** Pilih klip terbaik sepanjang tahun, urutkan menurut tanggal atau susun mengikuti sebuah lagu, lalu simpan sebagai video vertikal atau horizontal. Kalau dikerjakan sendiri, itu makan satu sore. Di [Life2Film](https://apps.apple.com/id/app/id6761656888?pt=128499174&ct=guide-year-review-id&mt=8) untuk iPhone cukup satu menit: aplikasi melihat semua klip setahun, memilih momen dari apa yang terjadi di gambar, dan memotong film mengikuti ketukan musik langsung di ponsel, tanpa mengunggah apa pun. Satu film tentang tahunmu gratis.
@@ -14,7 +15,7 @@ Bentuk klasiknya. Tiga puluh sampai sembilan puluh momen, satu lagu, potongan di
 
 Kalau dikerjakan sendiri: ambil dulu satu klip dari tiap bulan supaya seluruh tahun terlihat, lalu tambahkan sekitar sepuluh momen yang penting dengan sendirinya. Urutkan menurut tanggal, bukan menurut kualitas. Taruh momen terkuat saat lagu memuncak. Pilih format dari kebanyakan klip: kalau kamu merekam vertikal, videonya juga vertikal.
 
-Di Life2Film pilih periode **Tahun** dan baris kaleidoskop, yang sudah membawa tahun di judulnya. Durasi bawaannya satu menit; tersedia 30, 60, dan 120 detik. Aplikasi menilai tiap klip dari ketajaman, wajah, dan gerakan, lalu menyebar momen ke sepanjang tahun, bukan mengisi film dengan satu liburan yang paling banyak kamu rekam. Pilih lagu, dan potongannya jatuh tepat di ketukan.
+Di Life2Film pilih periode **Tahun** dan baris kaleidoskop, yang sudah membawa tahun di judulnya. Durasi bawaannya satu menit; tersedia 60, 120, dan 180 detik. Aplikasi menilai tiap klip dari ketajaman, wajah, dan gerakan, lalu menyebar momen ke sepanjang tahun, bukan mengisi film dengan satu liburan yang paling banyak kamu rekam. Pilih lagu, dan potongannya jatuh tepat di ketukan.
 
 ## 2. Kronik setahun: semuanya berurutan, tanpa musik
 
