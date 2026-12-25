@@ -12,7 +12,7 @@ traffic journal in video-analyzer `DirectorOS/docs/plan/traffic_20261120/plan.md
 ```sh
 npx astro check && npx vitest run      # types + tests (both must be green before a commit)
 npx astro build && npx astro preview --port 4392
-npm run deploy                         # build + check-links (refuses a broken internal href) + wrangler
+npm run deploy                         # build + check-links (refuses a broken internal href) + wrangler, then sends the sitemap (seo submit)
 npm run new-tool -- <slug> <Component> <everyday|create|audio|engine>
 npm run bump-tools                     # pin superduper-tools to its HEAD (package.json, pnpm-workspace, lock)
 REGISTRY_WRITE=1 npx vitest run src/lib/registry.test.ts   # write this site's rows into the shared registry
