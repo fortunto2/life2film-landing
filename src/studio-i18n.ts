@@ -58,7 +58,7 @@ export const studio: Record<string, Record<string, string>> = {
     agentBody:
       'Studio holds no model and no key. The door is a command-line program inside the app that speaks MCP over stdio, so there is no port and nothing listening. With Studio in Applications and Claude Code installed (the agent guide has both lines), one command tells Claude Code where the door is; it downloads nothing:',
     agentAfter:
-      'Then ask it to review a cut or direct a film. It reads the timeline, looks at frames and proposes; only you accept. The frames and words it reads go to the agent you connected. The Notes panel can also call the agent installed on your Mac with one click.',
+      'Then ask it to review a cut or direct a film. It reads the timeline, looks at frames and proposes; while the film is open in Studio, only you accept. The frames and words it reads go to the agent you connected. The Notes panel can also call Claude Code on your Mac with one click.',
     agentLink: 'The agent guide: tools, the skill, the working loop',
 
     phoneTitle: 'With the iPhone app',
@@ -129,7 +129,7 @@ export const studio: Record<string, Record<string, string>> = {
     agentBody:
       'В Studio нет ни модели, ни ключа. Вход — это консольная программа внутри приложения, она говорит по MCP через stdio, так что нет ни порта, ни чего-то слушающего. Когда Studio лежит в «Программах» и установлен Claude Code (в руководстве для агентов есть обе строки), одна команда говорит Claude Code, где вход; она ничего не скачивает:',
     agentAfter:
-      'Дальше попросите его разобрать монтаж или срежиссировать фильм. Он читает таймлайн, смотрит кадры и предлагает; принимаете только вы. Кадры и слова, которые он читает, уходят к тому агенту, которого вы подключили. Из панели заметок можно одной кнопкой позвать агента, установленного на вашем Mac.',
+      'Дальше попросите его разобрать монтаж или срежиссировать фильм. Он читает таймлайн, смотрит кадры и предлагает; пока фильм открыт в Studio, принимаете только вы. Кадры и слова, которые он читает, уходят к тому агенту, которого вы подключили. Из панели заметок можно одной кнопкой позвать Claude Code на вашем Mac.',
     agentLink: 'Руководство для агентов: инструменты, скилл, рабочий цикл',
 
     phoneTitle: 'Вместе с приложением для iPhone',
@@ -200,7 +200,7 @@ export const studio: Record<string, Record<string, string>> = {
     agentBody:
       "Studio'da ne model ne anahtar var. Kapı, uygulamanın içinde stdio üzerinden MCP konuşan bir komut satırı programıdır; port yok, dinleyen hiçbir şey yok. Studio Uygulamalar'da ve Claude Code kuruluyken (ajan rehberinde iki satır da var), tek bir komut Claude Code'a kapının yerini söyler; hiçbir şey indirmez:",
     agentAfter:
-      "Sonra ondan bir kurguyu incelemesini ya da bir filmi yönetmesini isteyin. Zaman çizelgesini okur, karelere bakar ve önerir; kabul eden yalnızca sizsiniz. Okuduğu kareler ve sözler, bağladığınız ajana gider. Notlar panelinden Mac'inizde kurulu ajanı tek tıkla da çağırabilirsiniz.",
+      "Sonra ondan bir kurguyu incelemesini ya da bir filmi yönetmesini isteyin. Zaman çizelgesini okur, karelere bakar ve önerir; film Studio'da açıkken kabul eden yalnızca sizsiniz. Okuduğu kareler ve sözler, bağladığınız ajana gider. Notlar panelinden Mac'inizdeki Claude Code'u tek tıkla da çağırabilirsiniz.",
     agentLink: "Ajan rehberi: araçlar, beceri, çalışma döngüsü",
 
     phoneTitle: "iPhone uygulamasıyla",

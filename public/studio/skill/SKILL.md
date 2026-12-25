@@ -1,6 +1,6 @@
 ---
 name: life2film-studio
-description: Edit a film in Life2Film Studio through its MCP door — read an .otio timeline, look at frames, read loudness, propose cuts, B-roll, subtitles and mix changes that the person accepts in the window. Use when the user asks to review a cut, direct a film, fix a moment they name by timecode ("at 14:36 the caption is wrong"), trim or reorder chapters, add cutaways, set levels or plugin chains, make a reel or a vertical from a chapter, start a film from a folder of footage, or export a film. Do NOT use for scoring raw footage or an automatic montage (that is the Life2Film app or the video-analyzer CLI).
+description: Edit a film in Life2Film Studio through its MCP door — read an .otio timeline, look at frames, read loudness, propose cuts, B-roll, subtitles and mix changes that the person accepts in the window. Use when the user asks to review a cut, direct a film, fix a moment they name by timecode ("at 14:36 the caption is wrong"), trim or reorder chapters, add cutaways, set levels or plugin chains, make a reel or a vertical from a chapter, start a film from a folder of footage, or export a film. Also makes a first cut of a folder of clips (`timeline_new` with `cut`). Do NOT use for scoring raw footage (that is the Life2Film app or the video-analyzer CLI).
 ---
 
 # Life2Film Studio
@@ -9,7 +9,7 @@ Life2Film Studio is a Mac editor whose document is an OpenTimelineIO file (`.oti
 the original footage; nothing is imported. The app carries an MCP server, `studio-cli mcp`, with twelve
 tools. You read and propose; **only the person accepts**. You never write the film yourself.
 
-> **Needs:** Life2Film Studio 0.4 or later on macOS 15+ (Apple Silicon), and the door registered once:
+> **Needs:** Life2Film Studio 0.5 or later on macOS 15+ (Apple Silicon), and the door registered once:
 >
 > ```bash
 > claude mcp add --scope user studio -- "/Applications/Life2Film Studio.app/Contents/MacOS/studio-cli" mcp
@@ -33,7 +33,7 @@ reads off the screen, as text (`"10:21"`, `"1:02:05"`).
 | `timeline_propose` | Edits checked against the film's `revision` and kept beside the file. `on_top: true` lays a second idea over a waiting one |
 | `timeline_accept` | Only after the person says yes; refused while the film is open in a Studio window, where they accept themselves |
 | `timeline_reject` | Take a proposal back (`last` for the newest idea alone) |
-| `timeline_undo` | Put back the film as it was before the last accepted proposal |
+| `timeline_undo` | Put back the film as it was before the last accepted proposal; refused, as an import into the film is, while it is open in a Studio window |
 | `timeline_note` | Pin a note to a moment, or reply to one (`re`) |
 | `timeline_new` | Begin a film; with `folder` the film begins with that folder's video files, whole, in the order shot (then read it and propose the cut); add `cut: true` and it begins as a first cut of the folder's best moments, to the track that lies beside the clips (`music` names another or `none`, `seconds` the length); with `of`, `from`, `to` a reel cut out of another film |
 | `timeline_mix` | Render the film's sound with its chains and measure it (LUFS, peak); `proposal: true` measures the film as proposed. `to_target` in the answer is the edit that brings it to -16 LUFS |
