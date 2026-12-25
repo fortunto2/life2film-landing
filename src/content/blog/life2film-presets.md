@@ -90,8 +90,10 @@ Whatever you chose, the result is a draft. Change the length or the track and it
 and the editor lets you trim and reorder by hand. The analysis runs on the iPhone; no footage is
 uploaded and there is no account. To edit in words ("more of the kids") there is an optional chat:
 it runs on Apple's on-device model, on our model with Pro Monthly or Yearly (after a one-time free
-allowance), or with your own API key. A cloud model receives your messages and text about the clips
-(counts, dates, file names), and, if you ask about what was said, the transcript of the clip, and small frames only if you switch that on.
+allowance), or with your own API key. A cloud model receives your messages and text about the clips,
+which can include counts, dates, file and album names, what the phone recognised in a clip, and the
+coordinates of where it was filmed. If you ask about what was said it gets the transcript of the clip, and small
+frames only if you switch that on.
 [App Store](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-presets&mt=8).
 
 For the music side of a preset, [how to cut video to the beat](/blog/cut-video-to-the-beat/) explains
