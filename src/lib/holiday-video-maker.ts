@@ -8,6 +8,7 @@
  * the photos get the slideshow's slow zoom, clips are opened and the MP4 written through
  * `canvas-out`, the song resampled through `trackStereo`.
  */
+import type { AudioBufferSource } from 'mediabunny';
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
@@ -105,11 +106,11 @@ export function lineAlpha(t: number, at: number, filmEnd = Infinity): number {
   return Math.min(a, b);
 }
 
-/** Split a line into rows that fit `max` px, word by word. */
+/** Split a line into rows that fit `max` px, word by word; a no-break space holds its words together. */
 export function wrapWords(text: string, max: number, measure: (s: string) => number): string[] {
   const rows: string[] = [];
   let row = '';
-  for (const word of text.split(/\s+/).filter(Boolean)) {
+  for (const word of text.split(/[ \t\n]+/).filter(Boolean)) {
     const next = row ? `${row} ${word}` : word;
     if (row && measure(next) > max) { rows.push(row); row = word; } else row = next;
   }
@@ -230,6 +231,21 @@ async function sizeOf(f: File): Promise<{ width: number; height: number }> {
   return { width: v.width, height: v.height };
 }
 
+/** Put `song` under a film of `seconds`, from its second `cue`, faded out over the last second and a half. Closes the source. */
+export async function laySong(asource: AudioBufferSource, song: File, seconds: number, cue = 0): Promise<void> {
+  const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
+  const track = await new Input({ source: new BlobSource(song), formats: ALL_FORMATS }).getPrimaryAudioTrack();
+  const pcm = await trackStereo(track, seconds, (off) => {
+    const g = off.createGain();
+    g.gain.setValueAtTime(1, Math.max(0, seconds - 1.5));
+    g.gain.linearRampToValueAtTime(0, seconds);
+    g.connect(off.destination);
+    return g;
+  }, cue);
+  if (pcm) await pushStereo(asource, pcm[0], pcm[1]);
+  else asource.close();
+}
+
 /** `song` null: every clip keeps its own sound, and nothing but `max` bounds the length. */
 export async function makeHolidayVideo(items: File[], song: File | null, o: HolidayOptions): Promise<HolidayResult> {
   if (!items.length) throw new Error('Add at least one photo or clip.');
@@ -297,18 +313,7 @@ export async function makeHolidayVideo(items: File[], song: File | null, o: Holi
   if (asource && !song) asource.close();
   else if (asource && song) {
     o.onStage?.('sound', 0);
-    const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
-    const track = await new Input({ source: new BlobSource(song), formats: ALL_FORMATS }).getPrimaryAudioTrack();
-    const pcm = await trackStereo(track, frame / FPS, (off) => {
-      const g = off.createGain();
-      const end = frame / FPS;
-      g.gain.setValueAtTime(1, Math.max(0, end - 1.5));
-      g.gain.linearRampToValueAtTime(0, end);
-      g.connect(off.destination);
-      return g;
-    }, music.cue);
-    if (pcm) await pushStereo(asource, pcm[0], pcm[1]);
-    else asource.close();
+    await laySong(asource, song, frame / FPS, music.cue);
   }
   const blob = await out.finish();
   return { blob, duration: frame / FPS, shots: plan.length, used: plan.length, bpm: music.bpm, cue: music.cue };

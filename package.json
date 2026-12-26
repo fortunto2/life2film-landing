@@ -33,7 +33,7 @@
     "mediabunny": "^1.66.2",
     "qrcode": "1.5.4",
     "superduper-site-kit": "git+file:///Users/rustam/startups/shared/superduper-site-kit",
-    "superduper-tools": "git+file:///Users/rustam/startups/shared/superduper-tools#612641ca461a15fcee23d0f11984e95a6e7cd708"
+    "superduper-tools": "git+file:///Users/rustam/startups/shared/superduper-tools#b7df90469defb0d956b3777935ce9952d6d20764"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

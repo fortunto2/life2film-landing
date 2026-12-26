@@ -1,0 +1,285 @@
+---
+import ToolStrings from '../toolkit/ToolStrings.astro';
+import ToolDrop from '../toolkit/ToolDrop.astro';
+import ToolStatus from '../toolkit/ToolStatus.astro';
+import type { Lang } from '../../i18n';
+import { tracksOf, trackName } from '../../lib/site-tracks';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+
+// One line per language that has this tool translated (see src/lib/tools/<lang>-text.ts).
+const WORDS: Partial<Record<Lang, Record<string, string>>> = {
+  en: { place: 'Where did you go?', placeholder: 'Type a city, or paste a list: Istanbul, Rome, Lisbon', add: 'Add', drop: 'Or drop the trip’s photos', hint: 'their places and dates make the route', example: 'An example route. Your first place replaces it.', up: 'Earlier', down: 'Later', remove: 'Remove', label: 'Name on the map', title: 'Title', opening: 'My trip', look: 'Map', night: 'Night', day: 'Day', paper: 'Old paper', shape: 'Shape', by: 'Travel by', auto: 'Plane for long legs', plane: 'Plane', line: 'Road', unit: 'Distance', km: 'Kilometres', mi: 'Miles', song: 'Music', none: 'No music', run: 'Save the video', places: '{n} places', unknown: 'Not on the list: {names}. Add the nearest city and rename it.', full: 'The map holds {n} places.', reading: 'Reading where the photos were taken… {n}%', noplace: 'These files do not say where they were taken: messengers and some phones remove it. Type the cities instead.', read: 'Photos with a place: {n} of {all}.', render: 'Drawing the map… {n}%', sound: 'Adding the music…', saved: 'Saved: {len}, {size}.', failed: 'Could not make the video: {msg}', preview: 'Live preview of the map' },
+  es: { place: '¿A dónde fuiste?', placeholder: 'Escribe una ciudad o pega una lista: Madrid, Roma, Estambul', add: 'Añadir', drop: 'O suelta las fotos del viaje', hint: 'sus lugares y fechas trazan la ruta', example: 'Una ruta de ejemplo. Tu primer lugar la reemplaza.', up: 'Antes', down: 'Después', remove: 'Quitar', label: 'Nombre en el mapa', title: 'Título', opening: 'Mi viaje', look: 'Mapa', night: 'Noche', day: 'Día', paper: 'Papel antiguo', shape: 'Formato', by: 'Transporte', auto: 'Avión en tramos largos', plane: 'Avión', line: 'Carretera', unit: 'Distancia', km: 'Kilómetros', mi: 'Millas', song: 'Música', none: 'Sin música', run: 'Guardar el video', places: 'Lugares: {n}', unknown: 'No está en la lista: {names}. Añade la ciudad más cercana y cámbiale el nombre.', full: 'En el mapa caben {n} lugares.', reading: 'Leyendo dónde se tomaron las fotos… {n}%', noplace: 'Estos archivos no dicen dónde se tomaron: las apps de mensajería y algunos teléfonos lo borran. Escribe las ciudades.', read: 'Fotos con lugar: {n} de {all}.', render: 'Dibujando el mapa… {n}%', sound: 'Añadiendo la música…', saved: 'Guardado: {len}, {size}.', failed: 'No se pudo crear el video: {msg}', preview: 'Vista previa del mapa' },
+  pt: { place: 'Para onde você foi?', placeholder: 'Digite uma cidade ou cole uma lista: Lisboa, Paris, Roma', add: 'Adicionar', drop: 'Ou solte as fotos da viagem', hint: 'os lugares e as datas delas traçam a rota', example: 'Uma rota de exemplo. O seu primeiro lugar a substitui.', up: 'Antes', down: 'Depois', remove: 'Remover', label: 'Nome no mapa', title: 'Título', opening: 'Minha viagem', look: 'Mapa', night: 'Noite', day: 'Dia', paper: 'Papel antigo', shape: 'Formato', by: 'Transporte', auto: 'Avião nos trechos longos', plane: 'Avião', line: 'Estrada', unit: 'Distância', km: 'Quilômetros', mi: 'Milhas', song: 'Música', none: 'Sem música', run: 'Salvar o vídeo', places: 'Lugares: {n}', unknown: 'Não está na lista: {names}. Adicione a cidade mais próxima e troque o nome.', full: 'No mapa cabem {n} lugares.', reading: 'Lendo onde as fotos foram tiradas… {n}%', noplace: 'Estes arquivos não dizem onde foram feitos: aplicativos de mensagem e alguns celulares apagam isso. Digite as cidades.', read: 'Fotos com lugar: {n} de {all}.', render: 'Desenhando o mapa… {n}%', sound: 'Colocando a música…', saved: 'Salvo: {len}, {size}.', failed: 'Não foi possível criar o vídeo: {msg}', preview: 'Prévia do mapa' },
+  tr: { place: 'Nerelere gittin?', placeholder: 'Bir şehir yaz ya da liste yapıştır: İstanbul, Antalya, İzmir', add: 'Ekle', drop: 'Ya da gezinin fotoğraflarını bırak', hint: 'çekildikleri yer ve tarih rotayı çizer', example: 'Örnek bir rota. Ekleyeceğin ilk yer onun yerine geçer.', up: 'Önce', down: 'Sonra', remove: 'Kaldır', label: 'Haritadaki ad', title: 'Başlık', opening: 'Gezim', look: 'Harita', night: 'Gece', day: 'Gündüz', paper: 'Eski kâğıt', shape: 'Biçim', by: 'Ulaşım', auto: 'Uzun yolda uçak', plane: 'Uçak', line: 'Kara yolu', unit: 'Mesafe', km: 'Kilometre', mi: 'Mil', song: 'Müzik', none: 'Müziksiz', run: 'Videoyu kaydet', places: '{n} yer', unknown: 'Listede yok: {names}. En yakın şehri ekle ve adını değiştir.', full: 'Haritaya {n} yer sığar.', reading: 'Fotoğrafların çekildiği yerler okunuyor… %{n}', noplace: 'Bu dosyalarda çekildikleri yer yazmıyor: mesajlaşma uygulamaları ve bazı telefonlar bunu siler. Şehirleri yazarak ekle.', read: 'Yeri belli olan fotoğraf: {n}/{all}.', render: 'Harita çiziliyor… %{n}', sound: 'Müzik ekleniyor…', saved: 'Kaydedildi: {len}, {size}.', failed: 'Video yapılamadı: {msg}', preview: 'Haritanın canlı önizlemesi' },
+  id: { place: 'Ke mana saja kamu pergi?', placeholder: 'Ketik kota atau tempel daftar: Jakarta, Yogyakarta, Denpasar', add: 'Tambah', drop: 'Atau letakkan foto perjalanan', hint: 'tempat dan tanggalnya membentuk rute', example: 'Rute contoh. Tempat pertama yang kamu tambahkan akan menggantikannya.', up: 'Lebih awal', down: 'Lebih akhir', remove: 'Hapus', label: 'Nama di peta', title: 'Judul', opening: 'Perjalananku', look: 'Peta', night: 'Malam', day: 'Siang', paper: 'Kertas tua', shape: 'Bentuk', by: 'Naik', auto: 'Pesawat untuk jarak jauh', plane: 'Pesawat', line: 'Jalan darat', unit: 'Jarak', km: 'Kilometer', mi: 'Mil', song: 'Musik', none: 'Tanpa musik', run: 'Simpan video', places: '{n} tempat', unknown: 'Tidak ada di daftar: {names}. Tambahkan kota terdekat lalu ganti namanya.', full: 'Peta ini memuat {n} tempat.', reading: 'Membaca lokasi foto… {n}%', noplace: 'Berkas ini tidak menyimpan lokasi: aplikasi pesan dan sebagian ponsel menghapusnya. Ketik saja nama kotanya.', read: 'Foto dengan lokasi: {n} dari {all}.', render: 'Menggambar peta… {n}%', sound: 'Menambahkan musik…', saved: 'Tersimpan: {len}, {size}.', failed: 'Video gagal dibuat: {msg}', preview: 'Pratinjau peta' },
+  ru: { place: 'Где вы побывали?', placeholder: 'Введите город или вставьте список: Москва, Стамбул, Рим', add: 'Добавить', drop: 'Или перетащите фото из поездки', hint: 'маршрут сложится из мест и дат съёмки', example: 'Это пример. Первый ваш город его заменит.', up: 'Раньше', down: 'Позже', remove: 'Убрать', label: 'Подпись на карте', title: 'Заголовок', opening: 'Моё путешествие', look: 'Карта', night: 'Ночь', day: 'День', paper: 'Старая бумага', shape: 'Формат', by: 'Транспорт', auto: 'Дальние участки на самолёте', plane: 'Самолёт', line: 'Дорога', unit: 'Расстояние', km: 'Километры', mi: 'Мили', song: 'Музыка', none: 'Без музыки', run: 'Сохранить видео', places: 'Мест: {n}', unknown: 'Нет в списке: {names}. Добавьте ближайший город и смените подпись.', full: 'На карту помещается мест: {n}.', reading: 'Читаем, где сняты фото… {n}%', noplace: 'В этих файлах не записано место съёмки: его удаляют мессенджеры и некоторые телефоны. Введите города вручную.', read: 'Фото с местом съёмки: {n} из {all}.', render: 'Рисуем карту… {n}%', sound: 'Добавляем музыку…', saved: 'Сохранено: {len}, {size}.', failed: 'Не получилось сделать видео: {msg}', preview: 'Карта в движении, предпросмотр' },
+};
+const words = WORDS[lang] ?? WORDS.en!;
+---
+
+<div class="tool" slot="tool" data-film="subject">
+  <ToolStrings lang={lang} words={words} />
+  <div id="tm" data-lang={lang} hidden></div>
+  <div class="stage">
+    <canvas id="preview" width="540" height="960" role="img" aria-label={words.preview}></canvas>
+    <div class="side">
+      <form id="addPlace" class="add">
+        <label class="field-row"><span class="muted">{words.place}</span>
+          <input type="text" id="place" placeholder={words.placeholder} autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-controls="found" /></label>
+        <button type="submit" class="ghost primary" data-sda-event="place_added" data-sda-placement="controls">{words.add}</button>
+      </form>
+      <ul id="found" class="found" hidden></ul>
+      <p class="muted small" id="example">{words.example}</p>
+      <ol class="stops" id="stops"></ol>
+      <ToolDrop lang={lang} label={words.drop} accept="image/*,video/*" multiple formats={words.hint} />
+    </div>
+  </div>
+  <div class="controls">
+    <label class="control"><span class="muted">{words.title}</span><input type="text" id="title" maxlength="40" value={words.opening} /></label>
+    <label class="control"><span class="muted">{words.look}</span>
+      <select id="look"><option value="night" selected>{words.night}</option><option value="day">{words.day}</option><option value="paper">{words.paper}</option></select></label>
+    <label class="control"><span class="muted">{words.by}</span>
+      <select id="by"><option value="auto" selected>{words.auto}</option><option value="plane">{words.plane}</option><option value="line">{words.line}</option></select></label>
+    <label class="control"><span class="muted">{words.shape}</span>
+      <select id="shape"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></label>
+    <label class="control"><span class="muted">{words.unit}</span>
+      <select id="unit"><option value="km" selected>{words.km}</option><option value="mi">{words.mi}</option></select></label>
+    <label class="control"><span class="muted">{words.song}</span>
+      <select id="track">{tracksOf('travel').map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t, lang)}</option>)}<option value="">{words.none}</option></select></label>
+    <span class="spacer"></span>
+    <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
+  </div>
+  <ToolStatus />
+</div>
+
+<style>
+  .stage { display: flex; gap: 20px; align-items: flex-start; }
+  #preview { width: 270px; max-width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-line); background: var(--color-surface-overlay); flex: none; }
+  #preview.wide { width: 400px; }
+  .side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .add { display: flex; gap: 8px; align-items: flex-end; }
+  .field-row { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); }
+  .field-row input { width: 100%; box-sizing: border-box; }
+  .small { font-size: var(--text-xs); margin: 0; }
+  .found, .stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .found[hidden] { display: none; }
+  .found { border: 1px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-surface-raised); padding: 4px; gap: 0; }
+  .found :global(button) { width: 100%; text-align: start; background: none; border: 0; border-radius: var(--radius-md); color: var(--color-fg); padding: 8px 10px; cursor: pointer; font-size: var(--text-sm); }
+  .found :global(button:hover), .found :global(button:focus-visible) { background: var(--color-surface-overlay); }
+  .stops :global(li) { display: flex; gap: 6px; align-items: center; font-size: var(--text-sm); }
+  .stops :global(.n) { width: 1.6em; text-align: end; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .stops :global(input) { flex: 1; min-width: 0; }
+  .stops :global(button) { background: var(--color-surface-raised); border: 1px solid var(--color-line-strong); color: var(--color-fg); border-radius: var(--radius-md); min-width: 34px; min-height: 34px; padding: 0; cursor: pointer; font-size: var(--text-sm); }
+  .stops :global(button:disabled) { opacity: 0.35; cursor: default; }
+  @media (max-width: 640px) { .stage { flex-direction: column; align-items: stretch; } #preview, #preview.wide { width: 200px; align-self: center; } #preview.wide { width: 100%; } }
+</style>
+
+<script>
+  import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { el, toolWords } from '../../lib/strings';
+  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { explainFailure } from '../../lib/failure-text';
+  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { keepReadable, newPick } from 'superduper-tools/shell';
+  import { fetchTrack } from '../../lib/site-tracks';
+  import { openPhoto } from '../../lib/photo';
+  import { isPhoto } from '../../lib/holiday-video-maker';
+  import { shotDate } from '../../lib/dated-film';
+  import { EXAMPLES, MAX_STOPS, SIZES, cityName, countryName, drawFrame, findCities, loadCities, loadWorld, planRoute, readPlaces, renderMap, shotPlace, stopsFromPhotos, type City, type Look, type PlacedShot, type Scene, type Shape, type Stop, type Travel, type World } from '../../lib/travel-map';
+  import type { Lang } from '../../i18n';
+
+  const w = toolWords();
+  const lang = (el('tm').dataset.lang ?? 'en') as Lang;
+  const place = el<HTMLInputElement>('place'), found = el<HTMLUListElement>('found'), preview = el<HTMLCanvasElement>('preview');
+  const pick = (id: string) => el<HTMLSelectElement>(id).value;
+  if (/^en-(US|GB)$/.test(navigator.language)) el<HTMLSelectElement>('unit').value = 'mi';
+
+  let stops: Stop[] = [];
+  let sample = true, busy = false;
+  let cities: City[] = [], world: World | null = null;
+  const ready = Promise.all([loadCities().then((c) => { cities = c; }), loadWorld().then((m) => { world = m; }), document.fonts.ready]);
+
+  const stopOf = (c: City): Stop => ({ lat: c.lat, lon: c.lon, label: cityName(c, lang) });
+  const says = (km: number) => `${Math.round(pick('unit') === 'mi' ? km / 1.609344 : km).toLocaleString(lang)}\u00a0${pick('unit')}`;
+  const sizeOf = () => SIZES[pick('shape') as Shape];
+
+  // --- the film on screen: the same frames the MP4 gets, at half the size ---
+  let scene: Scene | null = null;
+  let since = performance.now(), visible = true;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function build(): Scene | null {
+    if (!world || !stops.length) return null;
+    const [W, H] = sizeOf();
+    const route = planRoute(stops, pick('by') as Travel, W, H);
+    const end = `${w.places.replace('{n}', String(new Set(stops.map((s) => `${s.lat},${s.lon}`)).size))} · ${says(route.km)}`;
+    return { world, route, stops: [...stops], look: pick('look') as Look, title: el<HTMLInputElement>('title').value, end: stops.length > 1 ? end : '', distance: says };
+  }
+  function refresh(from = 0) {
+    scene = build();
+    const [W, H] = sizeOf();
+    preview.width = W / 2; preview.height = H / 2;
+    preview.classList.toggle('wide', W > H);
+    since = performance.now() - from * 1000;
+    if (still.matches) paint(performance.now());
+  }
+  function paint(now: number) {
+    const ctx = preview.getContext('2d');
+    if (!ctx || !scene) return;
+    const t = still.matches ? scene.route.duration - 2.7 : ((now - since) / 1000) % (scene.route.duration + 0.6);
+    drawFrame(ctx, scene, Math.min(t, scene.route.duration - 0.001), preview.width, preview.height);
+  }
+  function tick(now: number) {
+    if (visible && !busy && !still.matches) paint(now);
+    requestAnimationFrame(tick);
+  }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(preview);
+
+  // --- the stops ---
+  function render() {
+    el('example').hidden = !sample;
+    el('stops').replaceChildren(...stops.map((s, i) => {
+      const li = document.createElement('li');
+      const n = Object.assign(document.createElement('span'), { className: 'n', textContent: String(i + 1) });
+      const name = Object.assign(document.createElement('input'), { type: 'text', value: s.label, maxLength: 30 });
+      name.setAttribute('aria-label', w.label);
+      name.addEventListener('input', () => { s.label = name.value; });
+      const button = (label: string, text: string, act: () => void, off = false) => {
+        const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text, title: label, disabled: off });
+        b.setAttribute('aria-label', label);
+        b.addEventListener('click', () => { act(); sample = false; render(); refresh(); });
+        return b;
+      };
+      li.append(n, name,
+        button(w.up, '↑', () => { [stops[i - 1], stops[i]] = [stops[i], stops[i - 1]]; }, i === 0),
+        button(w.down, '↓', () => { [stops[i + 1], stops[i]] = [stops[i], stops[i + 1]]; }, i === stops.length - 1),
+        button(w.remove, '×', () => { stops.splice(i, 1); }));
+      return li;
+    }));
+    el<HTMLButtonElement>('run').disabled = busy || !stops.length;
+  }
+
+  function add(more: Stop[]) {
+    if (!more.length) return;
+    if (sample) { stops = []; sample = false; }
+    const room = MAX_STOPS - stops.length;
+    stops.push(...more.slice(0, room));
+    if (more.length > room) status(w.full.replace('{n}', String(MAX_STOPS)), 1, true); else hideStatus();
+    render();
+    // the film runs on from the leg that was just added, not from the title again
+    refresh();
+    const leg = scene?.route.legs.at(-more.length);
+    if (leg) since = performance.now() - (leg.start - 0.6) * 1000;
+  }
+
+  // --- typing a place ---
+  function suggest() {
+    const text = place.value;
+    const list = text.includes(';') || text.split(',').length > 2 ? [] : findCities(cities, text, lang);
+    found.replaceChildren(...list.map((c) => {
+      const li = document.createElement('li');
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: [cityName(c, lang), countryName(c, lang)].filter(Boolean).join(', ') });
+      b.addEventListener('click', () => { take([c]); track('place_added', { placement: 'suggestion' }); });
+      li.append(b);
+      return li;
+    }));
+    found.hidden = !list.length;
+  }
+  function take(list: City[]) {
+    add(list.map(stopOf));
+    place.value = '';
+    found.hidden = true;
+    place.focus({ preventScroll: true });
+  }
+  place.addEventListener('input', suggest);
+  place.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') found.hidden = true;
+    if (e.key === 'ArrowDown') { e.preventDefault(); found.querySelector('button')?.focus(); }
+  });
+  found.addEventListener('keydown', (e) => {
+    const all = [...found.querySelectorAll('button')], i = all.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); all[Math.min(all.length - 1, i + 1)]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? all[i - 1] : place).focus(); }
+    if (e.key === 'Escape') { found.hidden = true; place.focus(); }
+  });
+  el<HTMLFormElement>('addPlace').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!place.value.trim()) { place.focus(); return; }
+    try { await ready; } catch (error) { fail('open', error); return; }
+    const { found: list, missing } = readPlaces(cities, place.value, lang);
+    if (list.length) take(list);
+    if (missing.length) status(w.unknown.replace('{names}', missing.join(', ')), 1, true);
+  });
+
+  // --- the trip's photos ---
+  async function addFiles(files: File[], how: 'picker' | 'drop') {
+    const all = files.filter((f) => isPhoto(f) || f.type.startsWith('video/') || /\.(mp4|mov|m4v)$/i.test(f.name));
+    if (!all.length || busy) return;
+    fileChosen(all[0], how);
+    try {
+      await ready;
+      const kept = await keepReadable(all, newPick());
+      const shots: PlacedShot[] = [];
+      for (const [i, file] of kept.entries()) {
+        status(w.reading.replace('{n}', String(Math.round((i / kept.length) * 100))), i / kept.length);
+        const [at, where] = await Promise.all([shotDate(file), shotPlace(file)]);
+        if (where) shots.push({ file, at, place: where });
+      }
+      if (!shots.length) { status(w.noplace, 1, true); toolFailed('open', new Error('no place in the files'), all[0]); return; }
+      const made = stopsFromPhotos(shots, cities, sample ? MAX_STOPS : MAX_STOPS - stops.length);
+      const more = await Promise.all(made.map(async (m): Promise<Stop> => {
+        const photos = m.shots.filter((s) => isPhoto(s.file));
+        const picture = photos.length ? await openPhoto(photos[Math.floor(photos.length / 2)].file).then(small, () => undefined) : undefined;
+        return { ...m.place, label: m.city ? cityName(m.city, lang) : '', picture };
+      }));
+      add(more);
+      track('place_added', { placement: 'photos' }, { stops: more.length, files: all.length, placed: shots.length });
+      status(w.read.replace('{n}', String(shots.length)).replace('{all}', String(all.length)), 1);
+    } catch (error) { fail('open', error, all[0]); }
+  }
+  async function small(b: ImageBitmap): Promise<ImageBitmap> {
+    const k = Math.min(1, 640 / Math.max(b.width, b.height));
+    const s = await createImageBitmap(b, { resizeWidth: Math.round(b.width * k), resizeHeight: Math.round(b.height * k), resizeQuality: 'high' });
+    b.close();
+    return s;
+  }
+  onPick(el<HTMLInputElement>('file'), (files) => void addFiles(files, 'picker'));
+  dropHover(el('drop'));
+  el('drop').addEventListener('drop', (e) => void addFiles([...((e as DragEvent).dataTransfer?.files ?? [])], 'drop'));
+
+  for (const id of ['look', 'by', 'shape', 'unit', 'title']) el(id).addEventListener(id === 'title' ? 'input' : 'change', () => refresh());
+
+  function fail(stage: 'open' | 'run', error: unknown, file?: File) {
+    toolFailed(stage, error, file);
+    status(w.failed.replace('{msg}', explainFailure(error) ?? (error instanceof Error ? error.message : String(error))), 1, true);
+  }
+
+  el<HTMLButtonElement>('run').addEventListener('click', async () => {
+    if (busy || !stops.length) return;
+    busy = true;
+    render();
+    try {
+      await ready;
+      const film = build()!, shape = pick('shape') as Shape, song = pick('track');
+      status(w.render.replace('{n}', '0'), 0.02);
+      const { blob, duration } = await renderMap(film, shape, song ? await fetchTrack(song) : null, (stage, f) =>
+        stage === 'render' ? status(w.render.replace('{n}', String(Math.round(f * 100))), 0.02 + f * 0.93) : status(w.sound, 0.96));
+      saveBlob(blob, 'life2film-travel-map.mp4');
+      track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), look: film.look, by: pick('by'), song: song || 'none', sample: String(sample) }, { stops: stops.length, photos: stops.filter((s) => s.picture).length, km: Math.round(film.route.km), seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10 });
+      status(w.saved.replace('{len}', preciseClock(duration)).replace('{size}', formatBytes(blob.size)), 1);
+    } catch (error) { fail('run', error); } finally {
+      busy = false;
+      render();
+    }
+  });
+
+  render();
+  ready.then(() => {
+    if (sample) { stops = readPlaces(cities, EXAMPLES[lang] ?? EXAMPLES.en!, lang).found.map(stopOf); render(); }
+    refresh();
+    if (place.value) suggest();
+    requestAnimationFrame(tick);
+  }, (error) => fail('open', error));
+</script>

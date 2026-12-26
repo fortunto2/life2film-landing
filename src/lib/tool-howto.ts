@@ -139,6 +139,19 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "When another tool fits better", p: "Only one trip: the <a href=\"/tools/travel-video-maker/\">travel video maker</a> captions its days. A second from every day, with its date: the <a href=\"/tools/one-second-a-day-video-maker/\">one second a day video maker</a>. A greeting with a carol for the family: the <a href=\"/tools/holiday-video-maker/\">Christmas video maker</a>." },
     ],
   },
+  'travel-map-video': {
+    heading: "How to make a travel map video",
+    steps: [
+      "Type the first city and press Enter, then the next. Or paste the whole trip at once: Istanbul, Rome, Lisbon.",
+      "Or drop the originals of the trip's photos from your computer. Their places and dates make the route, and each stop shows one picture.",
+      "Fix the order with the arrows and rename a stop if you like: «Grandma's» reads better than the name of the town.",
+      "Write the title, pick the map, the shape and the music, and press Save the video.",
+    ],
+    sections: [
+      { h: "Where the map goes in a trip video", p: "First, or between two places, for three or four seconds: it answers «where is this?» before anyone asks. The rest is people and places. The <a href=\"/tools/travel-video-maker/\">travel video maker</a> cuts your photos and clips to music with «Day 1» and «Day 2» on screen, and <a href=\"/tools/merge-videos/\">merge videos</a> puts the map in front of it." },
+      { h: "One trip, or the whole year", p: "Every city you slept in this year, January first, makes a short film of its own for New Year's Eve. For the photos behind it there is the <a href=\"/tools/year-recap-video-maker/\">year recap video maker</a>." },
+    ],
+  },
   'travel-video-maker': {
     heading: "How to make a travel video from photos and clips",
     steps: [
@@ -149,7 +162,7 @@ export const HOWTO: Record<string, HowTo> = {
     ],
     sections: [
       { h: "What to keep from a week away", p: "Arrivals, one meal, one window of a bus or a train, and the people you went with. Views are easy to find later; the faces are not. Our post on <a href=\"/blog/travel-recap-video-app/\">what a travel recap needs</a> goes through it shot by shot." },
-      { h: "When another tool fits better", p: "One long video from the trip, and you want its best moments: <a href=\"/tools/auto-montage/\">auto montage</a> finds them. Photos only, with soft crossfades and a fixed time for each: <a href=\"/tools/photos-to-video/\">photos to video</a>." },
+      { h: "When another tool fits better", p: "The route itself, drawn on a map with a plane: the <a href=\"/tools/travel-map-video/\">travel map video maker</a>. One long video from the trip, and you want its best moments: <a href=\"/tools/auto-montage/\">auto montage</a> finds them. Photos only, with soft crossfades and a fixed time for each: <a href=\"/tools/photos-to-video/\">photos to video</a>." },
     ],
   },
   'add-christmas-music-to-video': {

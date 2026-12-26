@@ -359,4 +359,47 @@ export const HOLIDAY_TOOLS: Tool[] = [
     ],
     agentJob: 'Adding a falling snow effect to a video or a photo, locally',
   },
+  {
+    // 26 Dec 2026, the loop: Autocomplete has «travel map video maker (free, online, app)», «animated travel
+    // map», «route animation video», and the same in es, pt, tr, id and ru. The map is ours (Natural Earth,
+    // public domain), so no tile server learns where a person has been.
+    slug: 'travel-map-video',
+    group: 'create',
+    after: 'photos',
+    name: 'Travel Map Video Maker',
+    appName: 'Travel Map Video Maker',
+    blurb: 'Your route drawing itself on a map, city by city, with a plane, the names and the distance. Saved as an MP4.',
+
+    searchPhrase: 'Travel Map Video Maker Online Free',
+    title: 'Travel Map Video Maker Online Free | animated route, no upload',
+    description: 'Make a travel map video online, free: type the cities or drop the trip’s photos, and the route draws itself on an animated map with a plane, names and distance. Save an MP4 for Reels or YouTube. No sign-up, nothing uploaded.',
+    heading: 'Travel map',
+    accent: 'video maker',
+    lede: 'Type the cities or drop the trip’s photos. The route draws itself, and you save the video.',
+    featureList: [
+      'Type a city or paste the whole list, up to 15 places',
+      'Or drop the trip’s photos: the route comes from their places and dates, with a photo at every stop',
+      'A plane on long legs, a line on short ones, or one of them all the way',
+      'Night, day or old paper map',
+      'Distance counted as you go, in kilometres or miles',
+      '9:16 for Reels and Shorts, 16:9 for YouTube, or 1:1',
+      'Three tracks of ours, free to post anywhere, or no music',
+      'Nothing uploaded, no watermark, no sign-up',
+    ],
+    faq: [
+      { q: 'How does it know the route from my photos?', a: 'A photo from a phone’s camera usually carries the place and time it was taken. The page reads both in your browser, puts the photos in order and makes a stop wherever the next one is more than 30 km away. One photo from each stop appears over its pin.' },
+      { q: 'It says my photos have no place. Why?', a: 'WhatsApp, Instagram and most messengers remove it, and so do Android’s photo picker and iPhone’s when Location is off under Options. Originals copied to a computer keep it. Or type the cities: it takes a few seconds.' },
+      { q: 'My town is not on the list. What do I do?', a: 'The map knows 7,342 cities and towns. Add the nearest one and change its name in the list: the pin stays there, the label says what you wrote.' },
+      { q: 'Does the line follow the real roads?', a: 'No. It draws a curve from stop to stop, and the distance is the straight one over the globe, so a drive is longer than the number says. For a road trip, add the towns you passed.' },
+      { q: 'Is there a watermark, and can I post it?', a: 'There is none, and you can post it anywhere. The map data is Natural Earth, in the public domain, and the music is ours and free to use.' },
+      { q: 'Does anyone learn where I have been?', a: 'No. The map and the list of cities are two files your browser downloads once. The photos, the cities you type and the video stay on your device.' },
+    ],
+
+    summary: 'An animated travel map video in the browser: up to 15 stops typed or read from photo GPS, plane or line between them, three map styles, distance counter, MP4 at 1080x1920, 1920x1080 or 1080x1080.',
+    facts: [
+      'Map: Natural Earth 1:10m simplified to about 1 km; 7,342 cities named in English, Spanish, Portuguese, Turkish, Indonesian and Russian.',
+      'A leg over 400 km flies by default; a stop starts where the next photo is more than 30 km away.',
+    ],
+    agentJob: 'Making an animated map video of a trip’s route from a list of cities, locally',
+  },
 ];

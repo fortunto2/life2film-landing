@@ -1,0 +1,16 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import Tool from '../../../components/tools/TravelMapVideo.astro';
+import { toolLangPaths } from '../../../lib/tools/index';
+
+// Its own file so the bundler ships only this tool's styles: see toolLangPaths.
+export function getStaticPaths() {
+  return toolLangPaths('travel-map-video');
+}
+
+const { lang } = Astro.props;
+---
+
+<ToolPage slug="travel-map-video" lang={lang}>
+  <Tool slot="tool" lang={lang} />
+</ToolPage>

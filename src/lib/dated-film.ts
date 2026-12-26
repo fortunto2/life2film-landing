@@ -33,7 +33,7 @@ export function movieDate(moov: ArrayBuffer): Date | null {
 }
 
 /** The `moov` box of an MP4/MOV, found by walking the top-level boxes: a long clip is never read whole. */
-async function moovOf(file: Blob): Promise<ArrayBuffer | null> {
+export async function moovOf(file: Blob): Promise<ArrayBuffer | null> {
   for (let at = 0; at + 8 <= file.size;) {
     const head = await file.slice(at, at + 16).arrayBuffer();
     const v = new DataView(head);

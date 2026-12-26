@@ -119,6 +119,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Saved. Life2Film cuts your iPhone videos to the beat of a track like this one by itself: pick the song, it picks the moments.',
     appAfterPhotos: 'Saved. Life2Film makes this from your iPhone\'s photos and videos together, by itself: you pick the song, it picks the moments and cuts on the beat.',
     appAfterBy: {
+      'travel-map-video': 'Saved. A map says where; the film is in your camera roll. In Life2Film on iPhone, set the dates of the trip and choose Travel: it picks the moments and cuts them to music.',
       'video-splitter': 'Saved. Now make a film of those parts: Life2Film picks the best moments from them and cuts them to music, on your iPhone.',
       'video-to-frames': 'Saved. Life2Film finds the best frames in your camera roll by itself and turns the day into a film cut to music, on iPhone.',
       'scene-detector': 'Those are the cuts in your video. Life2Film keeps only the best scenes and edits them to a song, on your iPhone.',
@@ -174,6 +175,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Guardado. Life2Film monta solo los vídeos de tu iPhone al ritmo de una canción como esta: tú eliges la canción, él elige los momentos.',
     appAfterPhotos: 'Guardado. Life2Film hace esto solo con las fotos y los vídeos de tu iPhone juntos: tú eliges la canción, él elige los momentos y corta al ritmo.',
     appAfterBy: {
+      'travel-map-video': 'Guardado. El mapa cuenta dónde; la película está en tu galería. En Life2Film para iPhone, pon las fechas del viaje: elige los momentos y los corta al ritmo de la música.',
       'year-recap-video-maker': 'Guardado. Life2Film en el iPhone hace esto con toda la galería: recorre el año, elige momentos de cada mes y los corta con la música. La película de tu año es gratis.',
       'holiday-video-maker': 'Guardado. Life2Film en el iPhone monta solo todo tu año en una película: del 1 al 24 de diciembre una fila de Feliz Navidad espera bajo la película del año, lista en un toque.',
     },
@@ -215,6 +217,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Salvo. O Life2Film monta sozinho os vídeos do seu iPhone no ritmo de uma música como esta: você escolhe a música, ele escolhe os momentos.',
     appAfterPhotos: 'Salvo. O Life2Film faz isso sozinho com as fotos e os vídeos do seu iPhone juntos: você escolhe a música, ele escolhe os momentos e corta no ritmo.',
     appAfterBy: {
+      'travel-map-video': 'Salvo. O mapa conta onde; o filme está na sua galeria. No Life2Film para iPhone, marque as datas da viagem: ele escolhe os momentos e corta no ritmo da música.',
       'one-second-a-day-video-maker': 'Salvo. O Life2Film no iPhone percorre a galeria sozinho, escolhe os momentos e corta no ritmo da música: um dia, um mês ou o ano inteiro. O filme do seu ano é grátis.',
       'year-recap-video-maker': 'Salvo. O Life2Film no iPhone faz isso com a galeria inteira: percorre o ano, escolhe momentos de cada mês e corta no ritmo da música. O filme do seu ano é grátis.',
       'holiday-video-maker': 'Salvo. O Life2Film no iPhone monta sozinho o seu ano inteiro num filme: de 1 a 24 de dezembro uma linha de Feliz Natal espera sob o filme do ano, pronta num toque.',
@@ -256,6 +259,9 @@ export const CHROME: Record<Lang, ToolChrome> = {
     emailFail: "Gagal terkirim. Coba lagi sebentar lagi.",
     appAfterBeat: 'Tersimpan. Life2Film memotong video iPhone Anda sendiri mengikuti ketukan lagu seperti ini: Anda pilih lagunya, ia pilih momennya.',
     appAfterPhotos: 'Tersimpan. Life2Film membuat ini sendiri dari foto dan video iPhone Anda sekaligus: Anda pilih lagunya, ia pilih momen dan memotong mengikuti ketukan.',
+    appAfterBy: {
+      'travel-map-video': 'Tersimpan. Peta menunjukkan tempatnya, filmnya ada di galerimu. Di Life2Film untuk iPhone, pilih tanggal perjalanan: aplikasi memilih momen dan memotongnya mengikuti musik.',
+    },
   },
   ar: {
     appTop: 'أدوات مجانية من Life2Film، تطبيق iPhone الذي يحوّل يومك إلى فيلم بنفسه.',
@@ -331,6 +337,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Сохранено. Life2Film сам режет видео с iPhone в бит такого трека: вы выбираете песню, он выбирает моменты.',
     appAfterPhotos: 'Сохранено. Life2Film делает такое сам — из фото и видео с iPhone вместе: вы выбираете песню, он выбирает моменты и режет в бит.',
     appAfterBy: {
+      'travel-map-video': 'Сохранено. Карта показывает где, а сам фильм лежит в вашей галерее. В Life2Film на iPhone выберите даты поездки: приложение само найдёт моменты и смонтирует их под музыку.',
       'video-splitter': 'Сохранено. Теперь сделайте из этих частей фильм: Life2Film выберет лучшие моменты и смонтирует их под музыку на iPhone.',
       'video-to-frames': 'Сохранено. Life2Film сам находит лучшие кадры в галерее и монтирует из дня фильм под музыку на iPhone.',
       'scene-detector': 'Это склейки вашего видео. Life2Film оставит только лучшие сцены и смонтирует их под песню на iPhone.',
@@ -385,6 +392,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     appAfterBeat: 'Kaydedildi. Life2Film iPhone videolarınızı böyle bir şarkının ritmine göre kendisi keser: şarkıyı siz seçersiniz, anları o seçer.',
     appAfterPhotos: 'Kaydedildi. Life2Film bunu iPhone’unuzdaki fotoğraf ve videolardan birlikte kendisi yapar: şarkıyı siz seçersiniz, anları o seçer ve ritme göre keser.',
     appAfterBy: {
+      'travel-map-video': 'Kaydedildi. Harita nereye gittiğini anlatır, film ise galerinde. iPhone’daki Life2Film’de gezinin tarihlerini seç: anları kendisi bulur ve müziğe göre keser.',
       'holiday-video-maker': 'Kaydedildi. iPhone’daki Life2Film bütün yılınızı kendiliğinden tek bir filme dönüştürür: aralıkta yıl filminin altında bir «Mutlu Yıllar» satırı tek dokunuşla hazır bekler.',
     },
   },
