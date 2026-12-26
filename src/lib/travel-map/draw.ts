@@ -42,6 +42,9 @@ export async function loadWorld(): Promise<World> {
   return { land: raw.land.map((l) => decode(l, true)), lakes: raw.lakes.map((l) => decode(l, true)), borders: raw.borders.map((l) => decode(l, false)) };
 }
 
+/** Where the map stops: `project` holds every latitude inside 84 degrees. */
+const FOOT = project({ lat: -90, lon: 0 })[1];
+
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
 /**
@@ -77,6 +80,9 @@ function drawWorld(ctx: Ctx, world: World, ink: Ink, v: View, W: number, H: numb
   trace(ctx, world.land, v, W, H);
   ctx.fillStyle = ink.land; ctx.fill('evenodd');
   ctx.strokeStyle = ink.coast; ctx.lineWidth = 1.6 * u; ctx.stroke();
+  // below the map's last parallel Antarctica goes on (over the coastline drawn along its cut)
+  const foot = (FOOT - v.y) * v.scale + H / 2 - 2 * u;
+  if (foot < H) ctx.fillRect(0, foot, W, H - foot);
   trace(ctx, world.lakes, v, W, H);
   ctx.fillStyle = ink.sea; ctx.fill('evenodd');
   trace(ctx, world.borders, v, W, H);
@@ -178,19 +184,17 @@ export function drawFrame(ctx: Ctx, scene: Scene, t: number, W: number, H: numbe
 
   drawPicture(ctx, scene, t, at, W, H, u);
 
-  const last = route.legs.at(-1), done = last ? last.end : 0;
-  const closing = route.duration - 2.6;
-  if (route.legs.length && t > route.legs[0].start && t < closing) {
-    const px = 50 * u;
-    ctx.font = font(px); ctx.textAlign = 'center';
+  // the distance counts up at the foot of the frame, and the whole trip's line takes its place there
+  const last = route.legs.at(-1), closing = route.duration - 2.6;
+  if (last && t > route.legs[0].start) {
+    const ends = t >= closing, text = ends ? scene.end : scene.distance(t >= last.end ? route.km : km);
+    ctx.font = font((ends ? 66 : 50) * u);
+    ctx.textAlign = 'center';
     ctx.lineJoin = 'round'; ctx.strokeStyle = ink.halo; ctx.lineWidth = 11 * u;
-    const text = scene.distance(t >= done ? route.km : km);
-    ctx.strokeText(text, W / 2, H * 0.93); ctx.fillStyle = ink.text; ctx.fillText(text, W / 2, H * 0.93);
+    ctx.strokeText(text, W / 2, H * 0.92, W * 0.92); ctx.fillStyle = ink.text; ctx.fillText(text, W / 2, H * 0.92, W * 0.92);
   }
   const opens = route.legs[0]?.start ?? route.duration;
-  drawLine(ctx, scene.title, W, H, 'title', Math.min(1, lineAlpha(t, 0.1, opens)));
-  // low in the frame: fit() keeps the route out of the bottom fifth
-  drawLine(ctx, scene.end, W, H, 'caption', lineAlpha(t, closing, route.duration));
+  drawLine(ctx, scene.title, W, H, 'title', lineAlpha(t, 0.1, opens));
   const fade = Math.min(1, Math.max(0, (route.duration - t) / 0.5));
   if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }
 }

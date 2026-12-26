@@ -128,9 +128,20 @@ describe('the route', () => {
           expect(Math.abs((x - v.x) * v.scale)).toBeLessThan(W / 2);
           expect(Math.abs((y - v.y) * v.scale)).toBeLessThan(H / 2);
         }
-        expect(H / v.scale).toBeLessThanOrEqual(WORLD + 1);
       }
     }
+  });
+  it('ends on the whole route, a trip round the world in a tall frame included', () => {
+    const world = ['Lisbon', 'Istanbul', 'Bangkok', 'Tokyo', 'Honolulu', 'New York', 'Lisbon'].map(stop);
+    for (const [W, H] of [[1080, 1920], [1920, 1080], [1080, 1080]]) for (const trip of [world, world.slice(0, 3)]) {
+      const r = planRoute(trip, 'auto', W, H), v = viewAt(r, r.duration);
+      for (const [x, y] of r.points) {
+        expect(Math.abs((x - v.x) * v.scale)).toBeLessThan(W * 0.45);
+        expect(Math.abs((y - v.y) * v.scale)).toBeLessThan(H * 0.42);
+      }
+    }
+    const near = planRoute(world.slice(0, 3), 'auto', 1080, 1920);
+    expect(1920 / viewAt(near, 0).scale).toBeLessThanOrEqual(WORLD + 1); // no bare edge of the map unless it is needed
   });
   it('one stop, or the same one twice, is still a film', () => {
     for (const trip of [[stop('Rome')], [stop('Rome'), stop('Rome')]]) {

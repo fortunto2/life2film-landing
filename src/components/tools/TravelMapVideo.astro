@@ -103,7 +103,10 @@ const words = WORDS[lang] ?? WORDS.en!;
   const ready = Promise.all([loadCities().then((c) => { cities = c; }), loadWorld().then((m) => { world = m; }), document.fonts.ready]);
 
   const stopOf = (c: City): Stop => ({ lat: c.lat, lon: c.lon, label: cityName(c, lang) });
-  const says = (km: number) => `${Math.round(pick('unit') === 'mi' ? km / 1.609344 : km).toLocaleString(lang)}\u00a0${pick('unit')}`;
+  const says = (km: number) => {
+    const mi = pick('unit') === 'mi';
+    return new Intl.NumberFormat(lang, { style: 'unit', unit: mi ? 'mile' : 'kilometer', maximumFractionDigits: 0 }).format(mi ? km / 1.609344 : km);
+  };
   const sizeOf = () => SIZES[pick('shape') as Shape];
 
   // --- the film on screen: the same frames the MP4 gets, at half the size ---

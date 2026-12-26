@@ -41,11 +41,11 @@ export function fit(points: XY[], W: number, H: number): View {
   const x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2;
   const wide = Math.max(...xs) - Math.min(...xs), high = Math.max(...ys) - Math.min(...ys);
   const closest = Math.min(W, H) / (CLOSEST_KM * unitsPerKm(y));
-  // never so far out that the map ends inside the frame
-  const farthest = H / WORLD;
+  // the map ends inside the frame only when a trip round the world would not fit across it otherwise
+  const farthest = Math.min(H / WORLD, (W * 0.84) / Math.max(wide, 1e-6));
   const scale = Math.max(farthest, Math.min(closest, (W * 0.66) / Math.max(wide, 1e-6), (H * 0.56) / Math.max(high, 1e-6)));
   const half = H / scale / 2;
-  return { x, y: Math.max(half, Math.min(WORLD - half, y)), scale };
+  return { x, y: half * 2 > WORLD ? WORLD / 2 : Math.max(half, Math.min(WORLD - half, y)), scale };
 }
 
 /** Seconds a leg takes on screen: a long flight is slower than a hop, not a hundred times slower. */
