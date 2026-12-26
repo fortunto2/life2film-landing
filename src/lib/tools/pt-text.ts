@@ -361,18 +361,22 @@ export const ptText: ToolTranslations = {
     searchPhrase: 'Mudar a resolução de um vídeo online',
     title: 'Redimensionar vídeo online grátis — 4K para 1080p, 720p, sem upload',
     description:
-      'Mude a resolução de um vídeo online e grátis: 4K para 1080p, 1080p para 720p, 480p ou 360p, vertical ou horizontal, mantendo o formato. No navegador, sem upload.',
+      'Mude a resolução de um vídeo online e grátis: 4K para 1080p, 1080p para 720p, 480p ou 360p, ou um vídeo pequeno até 720p e 1080p, mantendo o formato. No navegador, sem upload.',
     heading: 'Redimensionar',
     accent: 'vídeo',
-    lede: 'Resolução menor em um passo.',
+    lede: 'Resolução menor ou maior em um passo.',
     blurb: 'Mude a resolução: 4K para 1080p, 1080p para 720p…',
     featureList: [
       'De 2160p a 360p',
       'Vertical ou horizontal, formato mantido',
-      'Nunca amplia',
+      'Amplia vídeos pequenos até 4 vezes: mais pixels, não mais detalhe',
       'Sem upload nem marca d’água',
     ],
     faq: [
+      {
+        q: 'Posso aumentar a resolução de um vídeo pequeno?',
+        a: 'Sim: de 360p ou 480p para 720p ou 1080p, até quatro vezes o lado maior. O vídeo cabe em um quadro maior ou atinge um mínimo de envio, mas não fica mais nítido: aumentam os pixels, não o detalhe.',
+      },
       {
         q: 'O que é 720p na vertical?',
         a: '720x1280: escolhe-se o lado maior.',

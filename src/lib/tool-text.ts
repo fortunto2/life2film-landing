@@ -557,18 +557,22 @@ export const TEXT_TOOLS: Tool[] = [
 
     searchPhrase: 'Resize Video Online',
     title: 'Resize Video Online Free | change resolution (4K, 1080p, 720p)',
-    description: 'Change a video’s resolution online for free: 4K to 1080p, 1080p to 720p, 480p or 360p, vertical or horizontal, with its shape kept. Runs in your browser; nothing is uploaded, no watermark.',
+    description: 'Change a video’s resolution online for free: 4K to 1080p, 1080p to 720p, 480p or 360p, or a small clip up to 720p and 1080p, with its shape kept. Runs in your browser; nothing is uploaded, no watermark.',
     heading: 'Resize',
     accent: 'video',
-    lede: 'A smaller resolution in one step. The video stays on your device.',
+    lede: 'A smaller or larger resolution in one step. The video stays on your device.',
     featureList: [
       '2160p, 1440p, 1080p, 720p, 480p or 360p',
       'Vertical and horizontal videos, shape kept',
-      'Never scaled up past the original',
+      'Small videos can be enlarged up to 4 times; that adds pixels, not detail',
       'Sound copied as is',
       'Nothing uploaded, no watermark',
     ],
     faq: [
+      {
+        q: 'Can I increase the resolution of a small video?',
+        a: 'Yes: 360p or 480p to 720p or 1080p, up to four times the longer edge. The video then fits a bigger frame or an upload minimum, but it does not get sharper: enlarging adds pixels, not detail.',
+      },
       {
         q: 'What does 720p mean for a vertical video?',
         a: 'The same thing turned on its side: 720x1280. The longer edge is what the setting chooses.',

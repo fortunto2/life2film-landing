@@ -361,18 +361,22 @@ export const esText: ToolTranslations = {
     searchPhrase: 'Cambiar la resolución de un video online',
     title: 'Cambiar tamaño de video online gratis — 4K a 1080p, 720p, sin subir',
     description:
-      'Cambia la resolución de un video online y gratis: 4K a 1080p, 1080p a 720p, 480p o 360p, vertical u horizontal, con su forma. En tu navegador, sin subir.',
+      'Cambia la resolución de un video online y gratis: 4K a 1080p, 1080p a 720p, 480p o 360p, o un clip pequeño hasta 720p y 1080p, con su forma. En tu navegador, sin subir.',
     heading: 'Cambiar tamaño',
     accent: 'de video',
-    lede: 'Menor resolución en un paso.',
+    lede: 'Menor o mayor resolución en un paso.',
     blurb: 'Cambia la resolución: 4K a 1080p, 1080p a 720p…',
     featureList: [
       'De 2160p a 360p',
       'Vertical u horizontal, forma conservada',
-      'Nunca amplía',
+      'Amplía videos pequeños hasta 4 veces: más píxeles, no más detalle',
       'Sin subidas ni marca de agua',
     ],
     faq: [
+      {
+        q: '¿Puedo aumentar la resolución de un video pequeño?',
+        a: 'Sí: de 360p o 480p a 720p o 1080p, hasta cuatro veces el lado largo. Cabe en un cuadro mayor o cumple un mínimo de subida, pero no se ve más nítido: se añaden píxeles, no detalle.',
+      },
       {
         q: '¿Qué es 720p en vertical?',
         a: '720x1280: se elige el lado largo.',

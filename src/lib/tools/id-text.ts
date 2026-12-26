@@ -361,18 +361,22 @@ export const idText: ToolTranslations = {
     searchPhrase: 'Ubah resolusi video online',
     title: 'Ubah Ukuran Video Online Gratis — 4K ke 1080p, 720p, tanpa unggah',
     description:
-      'Ubah resolusi video secara online dan gratis: 4K ke 1080p, 1080p ke 720p, 480p atau 360p, vertikal atau horizontal, bentuk tetap. Di browser, tanpa unggah.',
+      'Ubah resolusi video secara online dan gratis: 4K ke 1080p, 1080p ke 720p, 480p atau 360p, atau video kecil hingga 720p dan 1080p, bentuk tetap. Di browser, tanpa unggah.',
     heading: 'Ubah ukuran',
     accent: 'video',
-    lede: 'Resolusi lebih kecil dalam satu langkah.',
+    lede: 'Resolusi lebih kecil atau lebih besar dalam satu langkah.',
     blurb: 'Ubah resolusi: 4K ke 1080p, 1080p ke 720p…',
     featureList: [
       'Dari 2160p sampai 360p',
       'Vertikal atau horizontal, bentuk tetap',
-      'Tidak pernah diperbesar',
+      'Video kecil bisa diperbesar hingga 4 kali: piksel bertambah, detail tidak',
       'Tanpa unggah dan watermark',
     ],
     faq: [
+      {
+        q: 'Bisakah resolusi video kecil dinaikkan?',
+        a: 'Bisa: 360p atau 480p ke 720p atau 1080p, hingga empat kali sisi panjangnya. Video jadi pas untuk bingkai lebih besar atau batas minimum unggahan, tetapi tidak lebih tajam: yang bertambah piksel, bukan detail.',
+      },
       {
         q: 'Apa arti 720p untuk video vertikal?',
         a: '720x1280: yang dipilih sisi panjangnya.',

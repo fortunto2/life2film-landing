@@ -8,13 +8,13 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { size: 'Resolution', run: 'Resize', source: 'Source: {w}x{h}', working: 'Resizing… {n}%', saved: 'Saved — {w}x{h}, {size}.', failed: 'Could not resize — {msg}', up: 'Already that size or smaller; nothing is scaled up.' },
-  ru: { size: 'Разрешение', run: 'Изменить размер', source: 'Исходник: {w}x{h}', working: 'Меняем размер… {n}%', saved: 'Сохранено — {w}x{h}, {size}.', failed: 'Не удалось — {msg}', up: 'Видео уже такого размера или меньше; увеличивать не будем.' },
-  es: { size: 'Resolución', run: 'Cambiar tamaño', source: 'Original: {w}x{h}', working: 'Redimensionando… {n}%', saved: 'Guardado — {w}x{h}, {size}.', failed: 'No se pudo — {msg}', up: 'Ya tiene ese tamaño o menos; no se amplía.' },
-  pt: { size: 'Resolução', run: 'Redimensionar', source: 'Original: {w}x{h}', working: 'Redimensionando… {n}%', saved: 'Salvo — {w}x{h}, {size}.', failed: 'Não foi possível — {msg}', up: 'Já tem esse tamanho ou menor; nada é ampliado.' },
-  id: { size: 'Resolusi', run: 'Ubah ukuran', source: 'Sumber: {w}x{h}', working: 'Mengubah ukuran… {n}%', saved: 'Tersimpan — {w}x{h}, {size}.', failed: 'Gagal — {msg}', up: 'Sudah sebesar itu atau lebih kecil; tidak diperbesar.' },
-  tr: { size: 'Çözünürlük', run: 'Boyutlandır', source: 'Kaynak: {w}x{h}', working: 'Boyutlandırılıyor… %{n}', saved: 'Kaydedildi — {w}x{h}, {size}.', failed: 'Yapılamadı — {msg}', up: 'Zaten bu boyutta veya küçük; büyütülmez.' },
-  ar: { size: 'الدقة', run: 'غيّر الحجم', source: 'الأصل: {w}x{h}', working: 'جارٍ تغيير الحجم… {n}%', saved: 'تم الحفظ — {w}x{h}، {size}.', failed: 'تعذّر — {msg}', up: 'الفيديو بهذا الحجم أو أصغر؛ لا يتم التكبير.' },
+  en: { size: 'Resolution', run: 'Resize', source: 'Source: {w}x{h}', working: 'Resizing… {n}%', saved: 'Saved — {w}x{h}, {size}.', failed: 'Could not resize — {msg}', grow: 'Larger than the source: more pixels, not more detail.' },
+  ru: { size: 'Разрешение', run: 'Изменить размер', source: 'Исходник: {w}x{h}', working: 'Меняем размер… {n}%', saved: 'Сохранено — {w}x{h}, {size}.', failed: 'Не удалось — {msg}', grow: 'Больше исходника: пикселей прибавится, деталей нет.' },
+  es: { size: 'Resolución', run: 'Cambiar tamaño', source: 'Original: {w}x{h}', working: 'Redimensionando… {n}%', saved: 'Guardado — {w}x{h}, {size}.', failed: 'No se pudo — {msg}', grow: 'Más grande que el original: más píxeles, no más detalle.' },
+  pt: { size: 'Resolução', run: 'Redimensionar', source: 'Original: {w}x{h}', working: 'Redimensionando… {n}%', saved: 'Salvo — {w}x{h}, {size}.', failed: 'Não foi possível — {msg}', grow: 'Maior que o original: mais pixels, não mais detalhe.' },
+  id: { size: 'Resolusi', run: 'Ubah ukuran', source: 'Sumber: {w}x{h}', working: 'Mengubah ukuran… {n}%', saved: 'Tersimpan — {w}x{h}, {size}.', failed: 'Gagal — {msg}', grow: 'Lebih besar dari sumber: piksel bertambah, detail tidak.' },
+  tr: { size: 'Çözünürlük', run: 'Boyutlandır', source: 'Kaynak: {w}x{h}', working: 'Boyutlandırılıyor… %{n}', saved: 'Kaydedildi — {w}x{h}, {size}.', failed: 'Yapılamadı — {msg}', grow: 'Kaynaktan büyük: piksel artar, ayrıntı artmaz.' },
+  ar: { size: 'الدقة', run: 'غيّر الحجم', source: 'الأصل: {w}x{h}', working: 'جارٍ تغيير الحجم… {n}%', saved: 'تم الحفظ — {w}x{h}، {size}.', failed: 'تعذّر — {msg}', grow: 'أكبر من الأصل: بكسلات أكثر، لا تفاصيل أكثر.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 // Label -> the longest edge it means (1080p = 1920 on the long side, either orientation).
@@ -37,10 +37,10 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
   import { mountTool, messageOf } from 'superduper-tools/shell';
   import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { saveBlob, formatBytes, probe, encode, type Probe } from '../../lib/encode';
+  import { saveBlob, formatBytes, probe, encode, outputSize, type Probe } from '../../lib/encode';
   import { el, toolWords, baseName } from '../../lib/strings';
   import { showStatus as status } from '../../lib/tool-dom';
-  import { pickSize, smallerSizes } from '../../lib/resize-pick';
+  import { offeredSizes, pickSize } from '../../lib/resize-pick';
 
   const w = toolWords();
   let info: Probe | null = null;
@@ -55,41 +55,42 @@ const SIZES: [string, number][] = [['2160p (4K)', 3840], ['1440p', 2560], ['1080
     const found = await probe(f).catch(() => null);
     if (current !== f) return;
     info = found;
-    // Offer only sizes that shrink this file, and start on the largest of them.
     const select = el<HTMLSelectElement>('size');
     const sizes = [...select.options].map((o) => Number(o.value));
-    const edge = Math.max(info?.width ?? 0, info?.height ?? 0);
-    const ok = smallerSizes(sizes, edge);
-    for (const o of select.options) o.disabled = !ok.includes(Number(o.value));
-    const size = pickSize(sizes, edge, Number(select.value));
-    if (size) select.value = String(size);
-    el<HTMLButtonElement>('run').disabled = !size;
-    if (!size) {
-      toolFailed('open', new Error(`not_smaller: ${info?.width}x${info?.height} is below every size`), f);
-      status(w.up, 1, true);
-      return;
-    }
-    status(info?.width ? w.source.replace('{w}', String(info.width)).replace('{h}', String(info.height)) : f.name);
+    const edge = longEdge();
+    const offered = offeredSizes(sizes, edge);
+    for (const o of select.options) o.disabled = !offered.includes(Number(o.value));
+    select.value = String(pickSize(sizes, edge, Number(select.value)));
+    describe(f);
   }
 
+  const longEdge = () => Math.max(info?.width ?? 0, info?.height ?? 0);
+
+  /** The line under the button: what the source is, and what a size above it does and does not give. */
+  function describe(f: File) {
+    if (!info?.width) { status(f.name); return; }
+    const source = w.source.replace('{w}', String(info.width)).replace('{h}', String(info.height));
+    status(Number(el<HTMLSelectElement>('size').value) > longEdge() ? `${source}. ${w.grow}` : source);
+  }
+
+  el('size').addEventListener('change', () => {
+    if (current && !el<HTMLButtonElement>('run').disabled) describe(current);
+  });
+
   mountTool({
-    onFiles: ([f], via) => { void take(f, via); },
+    // Returned, so a press right after the pick waits for the measurement.
+    onFiles: ([f], via) => take(f, via),
     onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const edge = Number(el<HTMLSelectElement>('size').value);
-      const W = info?.width ?? 0, H = info?.height ?? 0;
-      if (W && H && Math.max(W, H) <= edge) {
-        // A refusal is an event too: silence here read as «people pressed the button and left».
-        toolFailed('run', new Error(`not_smaller: ${W}x${H} to ${edge}`), file);
-        status(w.up, 1, true);
-        return;
-      }
-      // encode()'s `width` is the longest edge for either orientation; `height` alone is ignored.
-      const blob = await encode(file, { container: 'mp4', width: edge, quality: 'high', onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
+      const from = longEdge();
+      // encode()'s `width` is the longest edge and never grows a video; a larger frame is asked for exactly.
+      const larger = info && from && edge > from ? outputSize(info, info.height > info.width ? { height: edge } : { width: edge }) : undefined;
+      const blob = await encode(file, { container: 'mp4', ...(larger ? { ...larger, fit: 'fill' } : { width: edge }), quality: 'high', onProgress: (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f) });
       // Report what the file actually is, not what was asked for.
       const out = await probe(new File([blob], 'out.mp4', { type: 'video/mp4' })).catch(() => ({ width: 0, height: 0 }));
       saveBlob(blob, `${baseName(file.name)}-${edge}.mp4`);
-      track('result_saved', { placement: 'result' }, { edge, size_mb: Math.round(blob.size / 104_857.6) / 10 });
+      track('result_saved', { placement: 'result' }, { edge, from, size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{w}', String(out.width)).replace('{h}', String(out.height)).replace('{size}', formatBytes(blob.size)), 1);
     },
   });

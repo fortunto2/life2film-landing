@@ -361,18 +361,22 @@ export const trText: ToolTranslations = {
     searchPhrase: 'Video çözünürlüğünü online değiştir',
     title: 'Video Boyutlandırma Online Ücretsiz — 4K’dan 1080p, 720p, yükleme yok',
     description:
-      'Bir videonun çözünürlüğünü online ve ücretsiz değiştirin: 4K’dan 1080p’ye, 1080p’den 720p, 480p veya 360p’ye, dikey ya da yatay, oranı korunarak. Tarayıcıda, yükleme yok.',
+      'Bir videonun çözünürlüğünü online ve ücretsiz değiştirin: 4K’dan 1080p’ye, 1080p’den 720p, 480p veya 360p’ye, küçük bir videoyu 720p ya da 1080p’ye, oranı korunarak. Tarayıcıda, yükleme yok.',
     heading: 'Video',
     accent: 'boyutlandır',
-    lede: 'Tek adımda daha düşük çözünürlük.',
+    lede: 'Tek adımda daha düşük ya da daha yüksek çözünürlük.',
     blurb: 'Çözünürlüğü değiştirin: 4K’dan 1080p’ye, 1080p’den 720p’ye…',
     featureList: [
       '2160p’den 360p’ye',
       'Dikey veya yatay, oran korunur',
-      'Asla büyütmez',
+      'Küçük videoları 4 kata kadar büyütür: piksel artar, ayrıntı artmaz',
       'Yükleme ve filigran yok',
     ],
     faq: [
+      {
+        q: 'Küçük bir videonun çözünürlüğü artırılabilir mi?',
+        a: 'Evet: 360p veya 480p’den 720p veya 1080p’ye, uzun kenarın dört katına kadar. Video daha büyük bir kareye ya da yükleme alt sınırına uyar ama daha net olmaz: piksel artar, ayrıntı artmaz.',
+      },
       {
         q: 'Dikey videoda 720p ne demek?',
         a: '720x1280: uzun kenar seçilir.',
