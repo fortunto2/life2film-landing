@@ -20,6 +20,12 @@ from shapely.ops import linemerge
 
 SRC, OUT = Path(sys.argv[1]), Path(__file__).parent.parent / "public" / "maps"
 LANGS = ["EN", "ES", "PT", "TR", "ID", "RU"]
+# Natural Earth's Portuguese is Portugal's; the page is read in Brazil. The Brazilian name is the one shown,
+# the other stays at the end of the row, where the search still finds it.
+BRAZIL = {"Nova Iorque": "Nova York", "Banguecoque": "Bangkok", "Moscovo": "Moscou", "Amesterdão": "Amsterdã", "Teerão": "Teerã",
+          "Singapura": "Cingapura", "Nova Deli": "Nova Délhi", "Madrid": "Madri", "Bagdade": "Bagdá", "Helsínquia": "Helsinque",
+          "Copenhaga": "Copenhague", "Riade": "Riad", "Estugarda": "Stuttgart", "Quieve": "Kiev", "Bordéus": "Bordeaux", "Colónia": "Colônia",
+          "Mónaco": "Mônaco", "Antália": "Antalya"}
 TOL = 0.01
 
 
@@ -78,6 +84,10 @@ def cities() -> list[list]:
         names = [re.sub(r"\s*\(.*\)", "", n) for n in (en, *((p[f"NAME_{lang}"] or en) for lang in LANGS[1:]))]
         if p["ISO_A2"] == "ID":  # Indonesian formal names: «Kota Yogyakarta» is the city of Yogyakarta
             names[LANGS.index("ID")] = names[LANGS.index("ID")].removeprefix("Kota ")
+        pt = names[LANGS.index("PT")]
+        if pt in BRAZIL:
+            names[LANGS.index("PT")] = BRAZIL[pt]
+            names.append(pt)
         while len(names) > 1 and names[-1] == names[0]:
             names.pop()
         rows.append([round(p["LATITUDE"], 2), round(p["LONGITUDE"], 2), "" if disputed(p) else p["ISO_A2"], *names])

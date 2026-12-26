@@ -41,6 +41,14 @@ describe('places', () => {
       expect(found.map((c) => cityName(c, lang as 'en'))).toEqual(line.split(', '));
     }
   });
+  it('knows a city by its Brazilian name and by the European one', () => {
+    for (const pair of ['Nova York,Nova Iorque', 'Moscou,Moscovo', 'Amsterdã,Amesterdão', 'Madri,Madrid', 'Cingapura,Singapura', 'Bangkok,Banguecoque']) {
+      const [brazil, portugal] = pair.split(',');
+      expect(cityName(findCities(cities, brazil, 'pt')[0], 'pt'), brazil).toBe(brazil);
+      expect(cityName(findCities(cities, portugal, 'pt')[0], 'pt'), portugal).toBe(brazil);
+    }
+  });
+
   it('names no country on disputed ground', () => {
     expect(countryName(first('Simferopol'), 'en')).toBe('');
   });
