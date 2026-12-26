@@ -1,6 +1,6 @@
 ---
 title: "Video de Año Nuevo con los clips del móvil: el año para la familia y la fiesta con música"
-description: "Un video de Año Nuevo con los clips que ya tienes en el iPhone: un minuto del año para mandar a la familia y el clip de la fiesta con música después del 1 de enero. Cómo hacerlo a mano y en unos minutos con una app."
+description: "Un video de Año Nuevo con los clips que ya tienes en el iPhone: un minuto del año para mandar a la familia y el clip de la fiesta con música después del 1 de enero. Cómo hacerlo a mano y en un minuto con una app."
 date: 2026-12-20
 updated: 2026-12-26
 appLead:

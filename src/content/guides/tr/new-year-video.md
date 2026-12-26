@@ -1,6 +1,6 @@
 ---
 title: "Telefondaki videolardan yılbaşı videosu: aileye yılın tebriği ve müzikli kutlama klibi"
-description: "iPhone'unuzda zaten duran videolardan yılbaşı videosu: aileye gönderilecek, yılın en iyi anlarından bir dakikalık tebrik ve 1 Ocak'tan sonra kutlama günlerinin müzikli klibi. Elle ve bir uygulamada birkaç dakikada."
+description: "iPhone'unuzda zaten duran videolardan yılbaşı videosu: aileye gönderilecek, yılın en iyi anlarından bir dakikalık tebrik ve 1 Ocak'tan sonra kutlama günlerinin müzikli klibi. Elle ve bir uygulamada bir dakikada."
 date: 2026-12-12
 updated: 2026-12-26
 appLead:

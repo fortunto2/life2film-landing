@@ -1,6 +1,6 @@
 ---
 title: "New Year video from your phone clips: the year for the family, and the party cut to music"
-description: "A New Year video from the clips already on your iPhone: one minute of the year to send the family, and the party clip with music after 1 January. How to make both by hand, and in a few minutes with an app."
+description: "A New Year video from the clips already on your iPhone: one minute of the year to send the family, and the party clip with music after 1 January. How to make both by hand, and in a minute with an app."
 date: 2026-12-21
 updated: 2026-12-26
 appLead:

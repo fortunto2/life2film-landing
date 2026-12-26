@@ -1,6 +1,6 @@
 ---
 title: "Vídeo de Ano Novo com os vídeos do celular: o ano para a família e o réveillon com música"
-description: "Um vídeo de Ano Novo com os vídeos que já estão no seu iPhone: um minuto do ano para mandar para a família e o clipe do réveillon com música depois do dia 1º. Como fazer à mão e em poucos minutos com um app."
+description: "Um vídeo de Ano Novo com os vídeos que já estão no seu iPhone: um minuto do ano para mandar para a família e o clipe do réveillon com música depois do dia 1º. Como fazer à mão e em um minuto com um app."
 date: 2026-12-20
 updated: 2026-12-26
 appLead:
