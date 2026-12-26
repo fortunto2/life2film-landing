@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TOOL_SHORTS, TOOL_VIDEOS, isoDuration, shortFiles, videoFiles } from './tool-videos';
 import { TOOL } from './tools';
@@ -22,10 +22,18 @@ describe('tool videos', () => {
   it('every vertical film names a real tool, has its mp4 and poster, under 4 MB and 45 s', () => {
     for (const [slug, v] of Object.entries(TOOL_SHORTS)) {
       expect(TOOL[slug], slug).toBeTruthy();
-      for (const f of Object.values(shortFiles(slug))) expect(statSync(`public${f}`).size, f).toBeGreaterThan(5_000);
+      for (const f of ['en', ...(TOOL_SHORTS[slug].langs ?? [])].flatMap((l) => Object.values(shortFiles(slug, l)))) expect(statSync(`public${f}`).size, f).toBeGreaterThan(5_000);
+      // under 15 KB a poster is a heading on an empty screen: the frame fell between two slides (27 of them until 26 Dec 2026)
+      for (const l of ['en', ...(TOOL_SHORTS[slug].langs ?? [])]) expect(statSync(`public${shortFiles(slug, l).poster}`).size, `${slug} ${l}`).toBeGreaterThan(15_000);
       expect(statSync(`public${shortFiles(slug).mp4}`).size, slug).toBeLessThan(4_000_000);
       expect(v.seconds, slug).toBeLessThanOrEqual(45);
     }
+  });
+  // Rustam, 2026-12-26: every tool has a demo film. A new tool ships with one: docs/tool-films-factory.md, "A new tool's film".
+  it('every tool page has a demo film', () => {
+    const pages = readdirSync('src/pages/tools').filter((f) => f.endsWith('.astro') && f !== 'index.astro').map((f) => f.replace('.astro', ''));
+    expect(pages.length).toBeGreaterThan(50);
+    expect(pages.filter((slug) => !TOOL_SHORTS[slug])).toEqual([]);
   });
   it('writes schema.org durations in whole seconds, rounded up', () => {
     expect(isoDuration(22.3)).toBe('PT23S');

@@ -27,6 +27,20 @@
    "tr": 20.4
   }
  },
+ "add-christmas-music-to-video": {
+  "seconds": 22.7,
+  "uploaded": "2026-12-26",
+  "folder": true,
+  "langs": [
+   "ru"
+  ],
+  "lang_at": {
+   "ru": "2026-12-26"
+  },
+  "lang_seconds": {
+   "ru": 23.5
+  }
+ },
  "add-logo-to-video": {
   "seconds": 17.6,
   "uploaded": "2026-12-06",
@@ -84,9 +98,18 @@
   }
  },
  "add-snow-to-video": {
-  "seconds": 18.1,
+  "seconds": 19.8,
   "uploaded": "2026-12-26",
-  "folder": true
+  "folder": true,
+  "langs": [
+   "ru"
+  ],
+  "lang_at": {
+   "ru": "2026-12-26"
+  },
+  "lang_seconds": {
+   "ru": 20.7
+  }
  },
  "add-text-to-video": {
   "seconds": 17.9,
@@ -588,7 +611,19 @@
  "one-second-a-day-video-maker": {
   "seconds": 24.4,
   "uploaded": "2026-12-26",
-  "folder": true
+  "folder": true,
+  "langs": [
+   "pt",
+   "ru"
+  ],
+  "lang_at": {
+   "ru": "2026-12-26",
+   "pt": "2026-12-26"
+  },
+  "lang_seconds": {
+   "ru": 24.6,
+   "pt": 24.7
+  }
  },
  "photos-to-video": {
   "seconds": 18.5,
@@ -898,7 +933,28 @@
  "travel-map-video": {
   "seconds": 24.8,
   "uploaded": "2026-12-26",
-  "folder": true
+  "folder": true,
+  "langs": [
+   "es",
+   "id",
+   "pt",
+   "ru",
+   "tr"
+  ],
+  "lang_at": {
+   "ru": "2026-12-26",
+   "es": "2026-12-26",
+   "pt": "2026-12-26",
+   "id": "2026-12-26",
+   "tr": "2026-12-26"
+  },
+  "lang_seconds": {
+   "ru": 26.4,
+   "es": 24.8,
+   "pt": 25.2,
+   "id": 25.8,
+   "tr": 25.3
+  }
  },
  "travel-video-maker": {
   "seconds": 26.4,
@@ -1274,5 +1330,25 @@
  "webcam-recorder": {
   "seconds": 20.5,
   "uploaded": "2026-12-16"
+ },
+ "year-recap-video-maker": {
+  "seconds": 26.5,
+  "uploaded": "2026-12-26",
+  "folder": true,
+  "langs": [
+   "es",
+   "pt",
+   "ru"
+  ],
+  "lang_at": {
+   "ru": "2026-12-26",
+   "es": "2026-12-26",
+   "pt": "2026-12-26"
+  },
+  "lang_seconds": {
+   "ru": 27.4,
+   "es": 26.6,
+   "pt": 26.7
+  }
  }
 }
