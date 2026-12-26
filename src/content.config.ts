@@ -25,6 +25,8 @@ const guides = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
+    /** The app offer right under the headline; only a guide that sets it shows one. */
+    appLead: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.url() }).optional(),
   }),
 });
 

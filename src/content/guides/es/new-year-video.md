@@ -1,10 +1,16 @@
 ---
 title: "Video de Año Nuevo con los clips del móvil: el año para la familia y la fiesta con música"
-description: "Un video de Año Nuevo con los clips que ya tienes en el iPhone: un minuto del año para mandar a la familia y el clip de la fiesta con música después del 1 de enero. Cómo hacerlo a mano y en un minuto con una app."
+description: "Un video de Año Nuevo con los clips que ya tienes en el iPhone: un minuto del año para mandar a la familia y el clip de la fiesta con música después del 1 de enero. Cómo hacerlo a mano y en unos minutos con una app."
 date: 2026-12-20
+updated: 2026-12-26
+appLead:
+  title: "Tu año en una película"
+  text: "Elige 2026 en tu iPhone. Life2Film encuentra momentos en tus clips y los monta mes a mes, en el orden en que los grabaste. Si quieres música, elige una canción."
+  button: "Descarga Life2Film para iPhone"
+  href: "https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es-top&mt=8"
 ---
 
-**¿Cómo se hace un video de Año Nuevo?** Toma uno o dos buenos clips de cada mes del año, déjalos en el orden en que se grabaron, móntalos sobre una sola canción y escribe «Feliz Año Nuevo». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8) para iPhone es un minuto: la app mira los clips del año, elige los momentos por lo que pasa en la imagen y corta la película al ritmo de la música en el propio teléfono, sin subir nada. Una película de tu año es gratis.
+**¿Cómo se hace un video de Año Nuevo?** Toma uno o dos buenos clips de cada mes del año, déjalos en el orden en que se grabaron, móntalos sobre una sola canción y escribe «Feliz Año Nuevo». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8) para iPhone son unos minutos: la app analiza a fondo hasta 100 clips repartidos por el año, encuentra los momentos y monta la película en el propio teléfono, al ritmo de una canción si eliges una. Tus videos no se suben a ningún sitio. Una película de tu año es gratis.
 
 Hay dos videos de Año Nuevo y casi siempre se mezclan. El primero se manda antes de la fiesta: el año de la familia en un minuto, el que la abuela reenvía por WhatsApp y se ve en la tele de la cena. El segundo se hace después: la fiesta misma, las uvas, los fuegos, los invitados. El material es otro, y las reglas también.
 
@@ -45,4 +51,6 @@ Todo sale de la misma galería; no hay que copiar ni subir nada.
 
 Los videos automáticos de Año Nuevo de los servicios en la nube se montan en el servidor de otro, con la galería que subiste allí. Life2Film analiza los videos en el propio iPhone: los clips del año se quedan en el teléfono y no hace falta cuenta.
 
-<p><a href="https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-es"><strong>Haz tu video de Año Nuevo en Life2Film</strong></a> · iPhone, la película de tu año es gratis</p>
+Para la película del año, elige un año en el que hayas grabado. En el iPhone tarda unos minutos. Para la fiesta, elige el día o marca tú los clips. Puedes cambiar planos antes de guardar.
+
+<p><a href="https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-es"><strong>Haz mi película en el iPhone</strong></a> · la película de tu año es gratis</p>

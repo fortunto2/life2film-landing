@@ -13,6 +13,7 @@ const { guide, lang, slug } = Astro.props;
 const body = md.render(guide.body ?? '');
 const ui = GUIDES_UI[lang];
 const locales = await localesOf(slug);
+const lead = guide.data.appLead;
 const listed = articleOf(`guides/${slug}`);
 if (!listed) throw new Error(`guides/${slug} is not in ARTICLES (lib/articles.ts)`);
 
@@ -61,6 +62,13 @@ const schema = [
       <header class="article-head">
         <a class="back" href={localePath(lang, '/blog/')}>← {hubName}</a>
         <h1>{guide.data.title}</h1>
+        {lead && (
+          <div class="app-lead">
+            <p><strong>{lead.title}.</strong> {lead.text}</p>
+            <a class="btn" href={lead.href} target="_blank" rel="noopener"
+               data-sda-event="app_store_opened" data-sda-placement={new URL(lead.href).searchParams.get('ct')}>{lead.button}</a>
+          </div>
+        )}
         <p class="muted meta">
           <time datetime={guide.data.date.toISOString()}>{fmt(guide.data.date)}</time>
           {guide.data.updated && <> · {fmt(guide.data.updated)}</>}
@@ -83,6 +91,9 @@ const schema = [
   h1 { font-size: clamp(var(--text-3xl), 4.5vw, var(--text-4xl)); margin-bottom: 10px; }
   .meta { font-size: var(--text-sm); margin-bottom: 34px; }
   .meta a { color: var(--color-fg-muted); }
+  .app-lead { margin: 16px 0 24px; }
+  .app-lead p { color: var(--color-fg-soft); margin-bottom: 16px; }
+  .app-lead strong { color: var(--color-fg); }
 
   article :global(h2) { margin: 40px 0 14px; font-size: var(--text-2xl); }
   article :global(h3) { margin: 28px 0 8px; font-size: var(--text-lg); }
