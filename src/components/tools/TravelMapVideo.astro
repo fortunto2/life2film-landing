@@ -67,12 +67,12 @@ const words = WORDS[lang] ?? WORDS.en!;
   .found, .stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .found[hidden] { display: none; }
   .found { border: 1px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-surface-raised); padding: 4px; gap: 0; }
-  .found :global(button) { width: 100%; text-align: start; background: none; border: 0; border-radius: var(--radius-md); color: var(--color-fg); padding: 8px 10px; cursor: pointer; font-size: var(--text-sm); }
+  .found :global(button) { font-family: inherit; width: 100%; text-align: start; background: none; border: 0; border-radius: var(--radius-md); color: var(--color-fg); padding: 8px 10px; cursor: pointer; font-size: var(--text-sm); }
   .found :global(button:hover), .found :global(button:focus-visible) { background: var(--color-surface-overlay); }
   .stops :global(li) { display: flex; gap: 6px; align-items: center; font-size: var(--text-sm); }
   .stops :global(.n) { width: 1.6em; text-align: end; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
   .stops :global(input) { flex: 1; min-width: 0; }
-  .stops :global(button) { background: var(--color-surface-raised); border: 1px solid var(--color-line-strong); color: var(--color-fg); border-radius: var(--radius-md); min-width: 34px; min-height: 34px; padding: 0; cursor: pointer; font-size: var(--text-sm); }
+  .stops :global(button) { font-family: inherit; background: var(--color-surface-raised); border: 1px solid var(--color-line-strong); color: var(--color-fg); border-radius: var(--radius-md); min-width: 34px; min-height: 34px; padding: 0; cursor: pointer; font-size: var(--text-sm); }
   .stops :global(button:disabled) { opacity: 0.35; cursor: default; }
   @media (max-width: 640px) { .stage { flex-direction: column; align-items: stretch; } #preview, #preview.wide { width: 200px; align-self: center; } #preview.wide { width: 100%; } }
 </style>
