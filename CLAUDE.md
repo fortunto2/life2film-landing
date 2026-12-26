@@ -66,9 +66,9 @@ rules in `docs/tool-films-factory.md`.
   `src/lib/tool-dom.ts`: `showStatus`, `hideStatus`, `dropHover` for the tools not on `mountTool` (24 of 51; three cannot move, see Pitfalls).
 - `toolLangPaths(slug)` is the whole `getStaticPaths` of a locale page; `Tool.starts` / `Tool.after`
   in the registry tell `ToolPage` when the wait offer starts and which app line fits.
-- A YouTube film on a page is `src/components/YouTubeFilm.astro` (our poster, the iframe only on press).
-  A style for a node a script creates needs `:global(...)`: Astro's scoped rule never reaches it
-  (the iframe on /about played at 300x150 until 12 Dec 2026).
+- A film on a page is our own file, never a YouTube embed (Rustam, 2026-12-27; YouTube is for promotion):
+  `src/components/SiteFilm.astro`, files in `public/video/film/`, under 25 MB each (the Pages limit).
+  `src/lib/tool-videos.test.ts` refuses an embed in `src`.
 - `toolName(slug, lang, fallback)` for a tool's name in a language; never rebuild heading+accent.
 - vitest cannot load the package's code (pnpm keeps it in a directory with `#`): tests import its
   types and read its JSON only.

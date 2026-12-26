@@ -1,0 +1,32 @@
+---
+/* A film on a page is our own file, never a YouTube embed (Rustam, 2026-12-27: YouTube is for
+   promotion). Nothing is loaded until the person presses play. Files: public/video/film/<name>.mp4. */
+interface Props {
+  name: string;
+  poster: string;
+  label: string;
+  width?: number;
+  height?: number;
+  /* language of public/video/film/<name>.vtt, when the film has captions */
+  captions?: 'en' | 'ru';
+}
+const { name, poster, label, width = 1280, height = 720, captions } = Astro.props;
+---
+
+<video class="film" controls playsinline preload="none" poster={poster} width={width} height={height} aria-label={label}>
+  <source src={`/video/film/${name}.mp4`} type="video/mp4" />
+  {captions && <track kind="captions" srclang={captions} label={captions === 'ru' ? 'Русский' : 'English'} src={`/video/film/${name}.vtt`} />}
+</video>
+
+<style>
+  .film {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 8px 0 10px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-2xl);
+    background: #000;
+  }
+</style>

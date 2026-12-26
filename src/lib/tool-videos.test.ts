@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TOOL_SHORTS, TOOL_VIDEOS, isoDuration, shortFiles, videoFiles } from './tool-videos';
 import { TOOL } from './tools';
@@ -34,6 +34,16 @@ describe('tool videos', () => {
     const pages = readdirSync('src/pages/tools').filter((f) => f.endsWith('.astro') && f !== 'index.astro').map((f) => f.replace('.astro', ''));
     expect(pages.length).toBeGreaterThan(50);
     expect(pages.filter((slug) => !TOOL_SHORTS[slug])).toEqual([]);
+  });
+  // Rustam, 2026-12-27: a film on the site is our own file; YouTube is for promotion only.
+  it('no page embeds YouTube, and every site film is there and fits Pages', () => {
+    const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(astro|tsx?|mdx?)$/.test(f) && !f.endsWith('.test.ts'));
+    expect(sources.length).toBeGreaterThan(200);
+    expect(sources.filter((f) => /youtube(-nocookie)?\.com\/embed/.test(readFileSync(`src/${f}`, 'utf8')))).toEqual([]);
+    for (const f of ['studio-en.mp4', 'studio-ru.mp4', 'life2film-2014.mp4']) {
+      expect(statSync(`public/video/film/${f}`).size, f).toBeGreaterThan(1_000_000);
+      expect(statSync(`public/video/film/${f}`).size, f).toBeLessThan(25 * 1024 * 1024);
+    }
   });
   it('writes schema.org durations in whole seconds, rounded up', () => {
     expect(isoDuration(22.3)).toBe('PT23S');
