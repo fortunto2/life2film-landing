@@ -163,7 +163,7 @@ def cmd_site(lang: str, slugs: list[str]) -> None:
     todo = slugs or [s for s in shorts if (F.VIDEO / "out" / f"{s}-{lang}-916.mp4").exists()]
     for slug in todo:
         name = f"{slug}-{lang}-916"
-        r = subprocess.run([str(F.STUDIO), "web", "video", name, "--poster-at", "4.0"], cwd=F.REPO, capture_output=True, text=True, check=False)
+        r = subprocess.run([str(F.STUDIO), "web", "video", name, "--poster-at", "5.8"], cwd=F.REPO, capture_output=True, text=True, check=False)
         if r.returncode != 0 or slug not in shorts:
             print(f"{slug}-{lang}: not placed: {(r.stderr or r.stdout).strip()[:200]}", flush=True)
             continue

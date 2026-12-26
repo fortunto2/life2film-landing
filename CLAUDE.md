@@ -29,7 +29,9 @@ pnpm install needs `CI=true … --config.confirmModulesPurge=false` from a scrip
   languages with a translation in `src/lib/tools/<lang>*.ts`, so no English duplicate under /ru/);
 - `src/components/tools/<Component>.astro`, client half on `mountTool` from `superduper-tools/shell`;
 - the text in `TOOLS` (`src/lib/tools.ts`, `tool-edits.ts`, `tool-text.ts`), no TODO left;
-- the core in `src/lib/<slug>.ts` with a test that a mutation turns red.
+- the core in `src/lib/<slug>.ts` with a test that a mutation turns red;
+- a demo film (`src/lib/tool-videos.test.ts` fails without one): `video/factory/demo_films.py`, steps in
+  `docs/tool-films-factory.md`, "A new tool's film".
 
 After adding or renaming a tool: registry write → commit + push superduper-tools → `npm run
 bump-tools` here → deploy → `pnpm update superduper-tools`, build, deploy on superduperai-site.

@@ -186,3 +186,20 @@ The local WAV cache is keyed by tool and line number. Remove the changed take be
 Each short's player, og:video and VideoObject must resolve to the same file. Use the actual spoken language, duration and first publication date in tool-shorts.json, including lang_seconds and lang_at for dubbed files. Preserve those fields when replacing the English cut. Keep the JPEG poster at a stable crawlable URL and use it as thumbnailUrl. The OG integration generates a separate landscape share image.
 
 The tool is the main content of these pages. Google requires a dedicated viewing experience for video search features. See [video best practices](https://developers.google.com/search/docs/appearance/video) and [VideoObject properties](https://developers.google.com/search/docs/appearance/structured-data/video). A rebuild must preserve the original publication date.
+
+## A new tool's film (26 Dec 2026)
+
+Every tool page has a demo film (Rustam). `src/lib/tool-videos.test.ts` fails while a page has none, so the
+film ships with the tool. The recording needs a page to open: a local preview of the build
+(`localhost` is allowed) or the live site.
+
+The voice of new films is Rustam's own, `lib:voices/rustam-ads` (ElevenLabs through Studio). His standing
+permission covers projects inside the studio space, so `video/factory/demo_films.py` builds in
+`studio-space/projects/life2film-tool-demos` and keeps the words, the scenario and the languages here:
+
+    uv run --with pillow python video/factory/scenery_fixtures.py    # inputs: our scenery, no people
+    python3 video/factory/demo_films.py build <slug> <slug>-ru …      # record, voice, render
+    python3 video/factory/demo_films.py site  <slug> <slug>-ru …      # public/video/tools + tool-shorts.json
+
+Captions listen with Parakeet: `hf download istupakov/parakeet-tdt-0.6b-v3-onnx`, or `PARAKEET_MODEL_DIR`
+at a folder with the int8 files under the plain names. Look at the frames before `site`.

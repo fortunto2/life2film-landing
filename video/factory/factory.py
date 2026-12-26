@@ -608,7 +608,7 @@ def cmd_site(slugs: list[str]) -> None:
         mp4, poster = pub / f"{slug}-916.mp4", pub / f"{slug}-916-poster.jpg"
         # the engine's web preset (studio web: 960 long side, crf 31, AAC 64k, faststart, refuses > 25 MiB);
         # the poster at 4 s is the example (before/after), not the problem: it is what the film promises
-        r = subprocess.run([str(STUDIO), "web", "video", f"{slug}-916", "--poster-at", "4.0"], cwd=REPO, capture_output=True, text=True, check=False)
+        r = subprocess.run([str(STUDIO), "web", "video", f"{slug}-916", "--poster-at", "5.8"], cwd=REPO, capture_output=True, text=True, check=False)
         if r.returncode != 0:
             print(f"{slug}: studio web refused: {(r.stderr or r.stdout).strip()[:200]}", flush=True)
             continue

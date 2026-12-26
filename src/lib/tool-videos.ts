@@ -41,6 +41,7 @@ export const TOOL_VIDEOS: Record<string, ToolVideo> = {
  * The vertical how-to films (9:16, English voice), shown in the right column beside the tool.
  * Written by `video/factory/factory.py site` from the drafts that passed `studio proof` and a look
  * at their frames: `public/video/tools/<slug>-916.mp4` and `<slug>-916-poster.jpg` (540x960).
+ * `video/factory/demo_films.py site` writes the newer ones, a folder per tool.
  */
 export interface ToolShort {
   lang_at?: Record<string, string>;
@@ -51,12 +52,19 @@ export interface ToolShort {
   uploaded: string;
   /** Languages with their own voiced film (`<slug>-916-<lang>.mp4`); every other language plays English. */
   langs?: string[];
+  /** The film's files sit in the tool's own folder (`<slug>/<lang>.mp4`, `.jpg`): every film since 26 Dec 2026. The older ones keep the flat address Google knows. */
+  folder?: boolean;
 }
 
 export const TOOL_SHORTS: Record<string, ToolShort> = shorts;
 
 export const shortFiles = (slug: string, lang = 'en') => {
-  const own = lang !== 'en' && TOOL_SHORTS[slug]?.langs?.includes(lang) ? `-${lang}` : '';
+  const voiced = lang !== 'en' && TOOL_SHORTS[slug]?.langs?.includes(lang);
+  if (TOOL_SHORTS[slug]?.folder) {
+    const base = `/video/tools/${slug}/${voiced ? lang : 'en'}`;
+    return { mp4: `${base}.mp4`, poster: `${base}.jpg` };
+  }
+  const own = voiced ? `-${lang}` : '';
   return { mp4: `/video/tools/${slug}-916${own}.mp4`, poster: `/video/tools/${slug}-916${own}-poster.jpg` };
 };
 

@@ -20,6 +20,7 @@ place = [
   { glob = "src/*.*", who = "Astro: content config, i18n", whose = "engine" },
   { glob = "src/*/*", who = "the pages: data, integrations (og cards), layouts, styles, types", whose = "engine" },
   { glob = "public/video/tools/*", who = "src/lib/tool-videos.ts: a tool's film and poster per format and language", whose = "content", reader = "src/lib/tool-videos.ts", named_as = "video/tools/", ext = [".mp4", ".jpg", ".webm"] },
+  { glob = "public/video/tools/*/*", who = "video/factory/demo_films.py site: a tool's own folder, <lang>.mp4 and its poster <lang>.jpg", whose = "content", ext = [".mp4", ".jpg"] },
   { glob = "public/**", who = "served as is by Cloudflare Pages: images, pwa icons, wasm, models, rive, headers, redirects", whose = "content" },
   { glob = "rive/**", who = "rive/build.sh: the sting and wheel animations (docs/site-marketing-and-rive.md)", whose = "engine" },
   { glob = "video/factory/**", who = "promo films of the tools (docs/tool-films-factory.md)", whose = "content" },

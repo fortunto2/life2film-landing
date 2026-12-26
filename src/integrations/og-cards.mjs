@@ -74,7 +74,8 @@ function pictureOf(path) {
     return { film: join(FILMS, poster), label: 'Life2Film' };
   }
   const tool = p.match(/^\/tools\/([a-z0-9-]+)\/$/);
-  if (tool && existsSync(join(FILMS, `${tool[1]}-916-poster.jpg`))) return { film: join(FILMS, `${tool[1]}-916-poster.jpg`), label: 'Life2Film tools' };
+  const film = tool && [`${tool[1]}-916-poster.jpg`, `${tool[1]}/en.jpg`].map((f) => join(FILMS, f)).find((f) => existsSync(f));
+  if (film) return { film, label: 'Life2Film tools' };
   for (const [re, pick] of PICTURES) {
     const m = p.match(re);
     if (!m) continue;
