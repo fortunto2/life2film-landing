@@ -65,16 +65,21 @@ function bare(path) {
  *  the card is what a feed shows before the video plays, so it should promise what the film shows. */
 const FILMS = join(ROOT, 'public/video/tools');
 
+/** The film's poster, in the tool's own folder or at the older flat name (shortFiles in src/lib/tool-videos.ts). */
+const posterOf = (slug, lang) =>
+  [`${slug}/${lang}.jpg`, `${slug}-916${lang === 'en' ? '' : `-${lang}`}-poster.jpg`].map((f) => join(FILMS, f)).find((f) => existsSync(f));
+
 function pictureOf(path) {
   const p = bare(path);
   const watch = p.match(/^\/watch\/([a-z0-9-]+)\/$/);
   if (watch) {
-    const lang = path.slice(0, -p.length).replaceAll('/', '');
-    const poster = watch[1] + '-916' + (lang ? '-' + lang : '') + '-poster.jpg';
-    return { film: join(FILMS, poster), label: 'Life2Film' };
+    const lang = path.slice(0, -p.length).replaceAll('/', '') || 'en';
+    const film = posterOf(watch[1], lang);
+    if (!film) throw new Error(`og-cards: ${path} has no poster`);
+    return { film, label: 'Life2Film' };
   }
   const tool = p.match(/^\/tools\/([a-z0-9-]+)\/$/);
-  const film = tool && [`${tool[1]}-916-poster.jpg`, `${tool[1]}/en.jpg`].map((f) => join(FILMS, f)).find((f) => existsSync(f));
+  const film = tool && posterOf(tool[1], 'en');
   if (film) return { film, label: 'Life2Film tools' };
   for (const [re, pick] of PICTURES) {
     const m = p.match(re);
