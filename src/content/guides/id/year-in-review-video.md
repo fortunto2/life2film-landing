@@ -5,7 +5,7 @@ date: 2026-12-19
 updated: 2026-12-25
 ---
 
-**Bagaimana cara membuat video kaleidoskop akhir tahun?** Pilih klip terbaik sepanjang tahun, urutkan menurut tanggal atau susun mengikuti sebuah lagu, lalu simpan sebagai video vertikal atau horizontal. Kalau dikerjakan sendiri, itu makan satu sore. Di [Life2Film](https://apps.apple.com/id/app/id6761656888?pt=128499174&ct=guide-year-review-id&mt=8) untuk iPhone cukup satu menit: aplikasi melihat semua klip setahun, memilih momen dari apa yang terjadi di gambar, dan memotong film mengikuti ketukan musik langsung di ponsel, tanpa mengunggah apa pun. Satu film tentang tahunmu gratis.
+**Bagaimana cara membuat video kaleidoskop akhir tahun?** Pilih klip terbaik sepanjang tahun, urutkan menurut tanggal atau susun mengikuti sebuah lagu, lalu simpan sebagai video vertikal atau horizontal. Kalau dikerjakan sendiri, itu makan satu sore. Di [Life2Film](https://apps.apple.com/id/app/id6761656888?pt=128499174&ct=guide-year-review-id&mt=8) untuk iPhone cukup satu menit: aplikasi melihat semua klip setahun, memilih momen dari apa yang terjadi di gambar, dan memotong film mengikuti ketukan musik langsung di ponsel. Rekamanmu tetap di ponsel. Satu film tentang tahunmu gratis.
 
 Di bulan Desember ponselmu menyimpan satu tahun penuh: ratusan klip yang hampir tidak pernah ditonton lagi. Hampir semua orang ingin punya kaleidoskop akhir tahun dan sedikit sekali yang benar-benar membuatnya, karena memilih dua menit dari enam jam rekaman adalah seluruh pekerjaannya. Video seperti ini punya tiga bentuk, masing-masing dengan gunanya sendiri.
 

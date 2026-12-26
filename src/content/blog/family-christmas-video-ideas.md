@@ -4,7 +4,7 @@ description: "Eight family Christmas video ideas that need no new filming: the y
 date: 2026-12-17
 ---
 
-**What family Christmas video can you make without filming anything new?** Almost all of them. By December your phone already holds a year of your family: the best family Christmas videos are made from that, not shot on the 24th. Below are eight, each with its length, who it is for and how to make it. Most are one tap in [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-family-christmas-ideas&mt=8) for iPhone, which cuts films from your library on the phone, to music, without uploading anything.
+**What family Christmas video can you make without filming anything new?** Almost all of them. By December your phone already holds a year of your family: the best family Christmas videos are made from that, not shot on the 24th. Below are eight, each with its length, who it is for and how to make it. Most are one tap in [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-family-christmas-ideas&mt=8) for iPhone, which cuts films from your library on the phone, to music. Your footage stays there.
 
 ## 1. The year, for the grandparents
 
@@ -44,6 +44,6 @@ If you make only one, make the first: the year for the grandparents, a minute lo
 
 ## Where the clips go
 
-Every film here is made on the iPhone: Life2Film reads your library on the phone, needs no account and uploads nothing. A year of your family stays in your pocket.
+Every film here is made on the iPhone: Life2Film reads your library on the phone and needs no account. Your footage stays there. If you use the optional chat, it sends text about your clips to a cloud model by default, and small still frames only if you turn that on.
 
 <p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-family-christmas-ideas&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-family-christmas-ideas"><strong>Make your family's Christmas film in Life2Film</strong></a> · iPhone, a film of your year free</p>

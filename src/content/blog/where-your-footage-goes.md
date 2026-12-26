@@ -30,8 +30,8 @@ a decision you are making whether or not you noticed it.
 upload happened when you enabled backup.
 
 A handful of iOS apps do the whole job locally. [Bitcut](https://bitcut.app/) is the most developed
-of them and states it directly: on-device processing, no upload, works offline. Life2Film works the
-same way. So does the small crop of privacy-first editors that appeared in the last year. The
+of them and states it directly: on-device processing, no upload, works offline. Life2Film edits
+on the phone and keeps your footage there (about its optional chat, see the end of this page). So does the small crop of privacy-first editors that appeared in the last year. The
 positioning exists because enough people started asking.
 
 ## Why "we delete it after processing" is a weaker promise than it sounds

@@ -4,7 +4,7 @@ description: "Mande o ano para a família antes do Natal: um filme de um minuto 
 date: 2026-12-17
 ---
 
-**Como fazer um vídeo de Feliz Natal?** Escolha um ou dois bons vídeos de cada mês do ano, deixe-os na ordem em que foram gravados, coloque uma música por baixo e dê o título «Feliz Natal». À mão é uma noite de trabalho. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-pt&mt=8) para iPhone é um toque: de 1 a 24 de dezembro aparece a linha **Feliz Natal** logo abaixo do filme do ano, e ela monta o ano com as pessoas que aparecem nele, com música, no próprio celular, sem enviar nada. Um filme do seu ano é grátis.
+**Como fazer um vídeo de Feliz Natal?** Escolha um ou dois bons vídeos de cada mês do ano, deixe-os na ordem em que foram gravados, coloque uma música por baixo e dê o título «Feliz Natal». À mão é uma noite de trabalho. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-pt&mt=8) para iPhone é um toque: de 1 a 24 de dezembro aparece a linha **Feliz Natal** logo abaixo do filme do ano, e ela monta o ano com as pessoas que aparecem nele, com música, no próprio celular. Os seus vídeos ficam no celular. Um filme do seu ano é grátis.
 
 Um cartão de Natal diz que a família está bem. Um minuto do ano mostra: as crianças um número maior, a viagem, o apartamento novo, o cachorro. É o filme que os avós assistem três vezes e encaminham para a tia. E é um filme diferente do que se faz no próprio dia de Natal; misturar os dois é o que transforma tantas mensagens de Natal numa apresentação de fotos de dezembro.
 

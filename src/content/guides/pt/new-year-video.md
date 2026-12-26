@@ -10,7 +10,7 @@ appLead:
   href: "https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-new-year-pt-top&mt=8"
 ---
 
-**Como fazer um vídeo de Ano Novo?** Pegue um ou dois bons vídeos de cada mês do ano, deixe-os na ordem em que foram gravados, use uma só música de fundo e coloque o título «Feliz Ano Novo». Editar tudo por conta própria leva uma noite. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-new-year-pt&mt=8) para iPhone são poucos minutos: o app analisa a fundo até 100 vídeos espalhados pelo ano, encontra os momentos e monta o filme no próprio celular, no ritmo de uma música se você escolher uma. Os seus vídeos não são enviados para lugar nenhum. Um filme do seu ano é grátis.
+**Como fazer um vídeo de Ano Novo?** Pegue um ou dois bons vídeos de cada mês do ano, deixe-os na ordem em que foram gravados, use uma só música de fundo e coloque o título «Feliz Ano Novo». Editar tudo por conta própria leva uma noite. No [Life2Film](https://apps.apple.com/br/app/id6761656888?pt=128499174&ct=guide-new-year-pt&mt=8) para iPhone são poucos minutos: o app analisa a fundo até 100 vídeos espalhados pelo ano, encontra os momentos e monta o filme no próprio celular, no ritmo de uma música se você escolher uma. Os seus vídeos ficam no celular. Um filme do seu ano é grátis.
 
 Existem dois vídeos de Ano Novo, e quase sempre eles se misturam. O primeiro você manda antes da festa: o ano da família em um minuto, o que a avó encaminha no WhatsApp e passa na TV da ceia. O segundo vem depois: o réveillon em si, a contagem, os fogos, a praia, os convidados. O material é outro, e as regras também.
 

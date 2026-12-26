@@ -10,7 +10,7 @@ appLead:
   href: "https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en-top&mt=8"
 ---
 
-**How do you make a New Year video?** Take one or two good clips from every month, keep them in the order you shot them, lay one song under them and title it «Happy New Year». Editing it yourself takes an evening. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en&mt=8) for iPhone it takes a few minutes. The app reviews up to 100 clips from across the year, picks moments from them and edits the film right on your iPhone. If you choose a track, the cuts follow the music. Your footage is not uploaded. A film of your year is free.
+**How do you make a New Year video?** Take one or two good clips from every month, keep them in the order you shot them, lay one song under them and title it «Happy New Year». Editing it yourself takes an evening. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en&mt=8) for iPhone it takes a few minutes. The app reviews up to 100 clips from across the year, picks moments from them and edits the film right on your iPhone. If you choose a track, the cuts follow the music. Your footage stays on the phone. A film of your year is free.
 
 There are two New Year videos, and they usually get mixed up. The first goes out before the party: the family's year in one minute, the one grandma forwards and everyone watches on the TV at dinner. The second comes after: the party itself, the countdown, the fireworks, the guests. The footage is different, and so are the rules.
 

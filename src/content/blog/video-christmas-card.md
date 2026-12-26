@@ -4,7 +4,7 @@ description: "A free video Christmas card made from the clips already on your iP
 date: 2026-12-17
 ---
 
-**How do you make a video Christmas card?** Pick a minute of your year from the clips on your phone, keep it in the order it happened, title it «Merry Christmas», sign it with your names, and send the file instead of (or inside) a paper card. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-video-christmas-card&mt=8) for iPhone that is one tap from 1 to 24 December: a **Merry Christmas** row under the year film cuts the year with your people in it, to music, on the phone. A film of your year is free, and nothing is uploaded.
+**How do you make a video Christmas card?** Pick a minute of your year from the clips on your phone, keep it in the order it happened, title it «Merry Christmas», sign it with your names, and send the file instead of (or inside) a paper card. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-video-christmas-card&mt=8) for iPhone that is one tap from 1 to 24 December: a **Merry Christmas** row under the year film cuts the year with your people in it, to music, on the phone. A film of your year is free, and your footage stays on the phone.
 
 A photo card is one frame of a year. A video card is the year: the first steps, the move, the trip, the dog's first snow. It costs nothing to send, nobody has to find a stamp, and it is the card that gets watched again on the 26th.
 

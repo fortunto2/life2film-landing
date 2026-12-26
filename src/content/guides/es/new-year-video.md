@@ -10,7 +10,7 @@ appLead:
   href: "https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es-top&mt=8"
 ---
 
-**¿Cómo se hace un video de Año Nuevo?** Toma uno o dos buenos clips de cada mes del año, déjalos en el orden en que se grabaron, móntalos sobre una sola canción y escribe «Feliz Año Nuevo». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8) para iPhone son unos minutos: la app analiza a fondo hasta 100 clips grabados a lo largo del año, encuentra los momentos y monta la película en el propio teléfono, al ritmo de una canción si eliges una. Tus videos no se suben a ningún sitio. Una película de tu año es gratis.
+**¿Cómo se hace un video de Año Nuevo?** Toma uno o dos buenos clips de cada mes del año, déjalos en el orden en que se grabaron, móntalos sobre una sola canción y escribe «Feliz Año Nuevo». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8) para iPhone son unos minutos: la app analiza a fondo hasta 100 clips grabados a lo largo del año, encuentra los momentos y monta la película en el propio teléfono, al ritmo de una canción si eliges una. Tus videos se quedan en el teléfono. Una película de tu año es gratis.
 
 Hay dos videos de Año Nuevo y casi siempre se mezclan. El primero se manda antes de la fiesta: el año de la familia en un minuto, el que la abuela reenvía por WhatsApp y se ve en la tele de la cena. El segundo se hace después: la fiesta misma, las uvas, los fuegos, los invitados. El material es otro, y las reglas también.
 

@@ -5,7 +5,7 @@ date: 2026-12-11
 updated: 2026-12-25
 ---
 
-**Yılın özeti videosu nasıl yapılır?** Yılın en iyi videolarını seçin, tarih sırasına koyun ya da tek bir şarkıya kurgulayın ve dikey veya yatay bir video olarak kaydedin. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8) ile bir dakika: uygulama yılın bütün videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser, hiçbir şey yüklemeden. Yılınızın filmi ücretsiz.
+**Yılın özeti videosu nasıl yapılır?** Yılın en iyi videolarını seçin, tarih sırasına koyun ya da tek bir şarkıya kurgulayın ve dikey veya yatay bir video olarak kaydedin. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-year-review-tr&mt=8) ile bir dakika: uygulama yılın bütün videolarına bakar, anları karede olana göre seçer ve filmi müziğin vuruşlarına göre telefonun kendisinde keser. Çekimleriniz telefonda kalır. Yılınızın filmi ücretsiz.
 
 Aralık geldiğinde telefonda koca bir yıl durur: neredeyse kimsenin tekrar izlemediği yüzlerce video. Yılın özetini hemen herkes ister, yapan azdır, çünkü altı saatten iki dakika seçmek işin ta kendisidir. Böyle bir videonun üç biçimi var ve her birinin kendi işi var.
 

@@ -10,7 +10,7 @@ appLead:
   href: "https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr-top&mt=8"
 ---
 
-**Yılbaşı videosu nasıl yapılır?** Her ay için bir iki güzel video seçin. Videoları çekim sırasına göre dizin, arka plana tek bir şarkı ekleyin ve başlığa «Mutlu yıllar» yazın. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr&mt=8) ile birkaç dakika: uygulama yıla yayılmış en fazla 100 videoyu ayrıntılı inceler, anları bulur ve filmi telefonun kendisinde kurgular; bir parça seçerseniz kesmeler ona göre yapılır. Çekimleriniz hiçbir yere yüklenmez. Yılınızın filmi ücretsiz.
+**Yılbaşı videosu nasıl yapılır?** Her ay için bir iki güzel video seçin. Videoları çekim sırasına göre dizin, arka plana tek bir şarkı ekleyin ve başlığa «Mutlu yıllar» yazın. Elle bir akşamlık iş. iPhone için [Life2Film](https://apps.apple.com/tr/app/id6761656888?pt=128499174&ct=guide-new-year-tr&mt=8) ile birkaç dakika: uygulama yıla yayılmış en fazla 100 videoyu ayrıntılı inceler, anları bulur ve filmi telefonun kendisinde kurgular; bir parça seçerseniz kesmeler ona göre yapılır. Çekimleriniz telefonda kalır. Yılınızın filmi ücretsiz.
 
 Yılbaşı videosu iki türlüdür ve çoğu zaman karıştırılır. Birincisini bayramdan önce gönderirsiniz: ailenin yılı bir dakikada, WhatsApp'ta anneanneye iletilen, sofrada televizyonda izlenen video. İkincisi sonra yapılır: kutlamanın kendisi, ağaç, havai fişek, misafirler. Malzeme farklı, kurallar da.
 

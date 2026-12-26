@@ -4,7 +4,7 @@ description: "Ten year in review video ideas for families, couples, travellers a
 date: 2026-12-17
 ---
 
-**What makes a good year in review video?** An idea that gives the year a shape: one clip per month, one second a day, the people of the year, the trips. A template only adds fonts; the shape is what people remember. Below are ten shapes that work, each made from clips already on your phone. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8) for iPhone, the year film leads the calendar from 1 December to 15 January and cuts any of them on the phone, to music, without uploading. A film of your year is free.
+**What makes a good year in review video?** An idea that gives the year a shape: one clip per month, one second a day, the people of the year, the trips. A template only adds fonts; the shape is what people remember. Below are ten shapes that work, each made from clips already on your phone. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8) for iPhone, the year film leads the calendar from 1 December to 15 January and cuts any of them on the phone, to music. Your footage stays there. A film of your year is free.
 
 ## 1. Month by month
 

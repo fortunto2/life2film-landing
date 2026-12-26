@@ -4,7 +4,7 @@ description: "Envía el año a tu familia antes de Navidad: una película de un 
 date: 2026-12-17
 ---
 
-**¿Cómo se hace un video de felicitación de Navidad?** Elige uno o dos buenos clips de cada mes del año, déjalos en el orden en que los grabaste, pon una canción debajo y titúlalo «Feliz Navidad». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-es&mt=8) para iPhone es un toque: del 1 al 24 de diciembre aparece la fila **Feliz Navidad** debajo de la película del año, y monta el año con las personas que salen en él, con música, en el propio teléfono, sin subir nada. Una película de tu año es gratis.
+**¿Cómo se hace un video de felicitación de Navidad?** Elige uno o dos buenos clips de cada mes del año, déjalos en el orden en que los grabaste, pon una canción debajo y titúlalo «Feliz Navidad». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-christmas-greeting-es&mt=8) para iPhone es un toque: del 1 al 24 de diciembre aparece la fila **Feliz Navidad** debajo de la película del año, y monta el año con las personas que salen en él, con música, en el propio teléfono. Tus videos se quedan allí. Una película de tu año es gratis.
 
 Una tarjeta de Navidad dice que la familia está bien. Un minuto del año lo enseña: los niños una talla más grandes, el viaje, el piso nuevo, el perro. Es la película que los abuelos ven tres veces y reenvían a la tía. Y es una película distinta de la que se hace el mismo día de Navidad; mezclar las dos es lo que convierte tantas felicitaciones en un pase de fotos de diciembre.
 
