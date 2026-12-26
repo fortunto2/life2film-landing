@@ -189,7 +189,8 @@ export function drawFrame(ctx: Ctx, scene: Scene, t: number, W: number, H: numbe
   }
   const opens = route.legs[0]?.start ?? route.duration;
   drawLine(ctx, scene.title, W, H, 'title', Math.min(1, lineAlpha(t, 0.1, opens)));
-  drawLine(ctx, scene.end, W, H, 'title', lineAlpha(t, closing, route.duration));
+  // low in the frame: fit() keeps the route out of the bottom fifth
+  drawLine(ctx, scene.end, W, H, 'caption', lineAlpha(t, closing, route.duration));
   const fade = Math.min(1, Math.max(0, (route.duration - t) / 0.5));
   if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }
 }
