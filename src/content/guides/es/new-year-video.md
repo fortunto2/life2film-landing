@@ -10,7 +10,7 @@ appLead:
   href: "https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es-top&mt=8"
 ---
 
-**¿Cómo se hace un video de Año Nuevo?** Toma uno o dos buenos clips de cada mes del año, déjalos en el orden en que se grabaron, móntalos sobre una sola canción y escribe «Feliz Año Nuevo». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8) para iPhone son unos minutos: la app analiza a fondo hasta 100 clips repartidos por el año, encuentra los momentos y monta la película en el propio teléfono, al ritmo de una canción si eliges una. Tus videos no se suben a ningún sitio. Una película de tu año es gratis.
+**¿Cómo se hace un video de Año Nuevo?** Toma uno o dos buenos clips de cada mes del año, déjalos en el orden en que se grabaron, móntalos sobre una sola canción y escribe «Feliz Año Nuevo». A mano es una tarde de trabajo. En [Life2Film](https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8) para iPhone son unos minutos: la app analiza a fondo hasta 100 clips grabados a lo largo del año, encuentra los momentos y monta la película en el propio teléfono, al ritmo de una canción si eliges una. Tus videos no se suben a ningún sitio. Una película de tu año es gratis.
 
 Hay dos videos de Año Nuevo y casi siempre se mezclan. El primero se manda antes de la fiesta: el año de la familia en un minuto, el que la abuela reenvía por WhatsApp y se ve en la tele de la cena. El segundo se hace después: la fiesta misma, las uvas, los fuegos, los invitados. El material es otro, y las reglas también.
 
@@ -51,6 +51,6 @@ Todo sale de la misma galería; no hay que copiar ni subir nada.
 
 Los videos automáticos de Año Nuevo de los servicios en la nube se montan en el servidor de otro, con la galería que subiste allí. Life2Film analiza los videos en el propio iPhone: los clips del año se quedan en el teléfono y no hace falta cuenta.
 
-Para la película del año, elige un año en el que hayas grabado. En el iPhone tarda unos minutos. Para la fiesta, elige el día o marca tú los clips. Puedes cambiar planos antes de guardar.
+Elige el año que quieres resumir con tus videos. Life2Film tarda unos minutos en montar la película en tu iPhone. Para la fiesta, elige el día o marca tú los clips. Puedes cambiar planos antes de guardar.
 
-<p><a href="https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-es"><strong>Haz mi película en el iPhone</strong></a> · la película de tu año es gratis</p>
+<p><a href="https://apps.apple.com/es/app/id6761656888?pt=128499174&ct=guide-new-year-es&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-es"><strong>Crear mi película en el iPhone</strong></a> · la película de tu año es gratis</p>

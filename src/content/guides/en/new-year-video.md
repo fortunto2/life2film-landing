@@ -10,7 +10,7 @@ appLead:
   href: "https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en-top&mt=8"
 ---
 
-**How do you make a New Year video?** Take one or two good clips from every month, keep them in the order you shot them, lay one song under them and title it «Happy New Year». By hand that is an evening. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en&mt=8) for iPhone it takes a few minutes: the app takes a close look at up to 100 clips from across the year, finds the moments and cuts the film on the phone itself, to a track if you pick one. Your footage is not uploaded. A film of your year is free.
+**How do you make a New Year video?** Take one or two good clips from every month, keep them in the order you shot them, lay one song under them and title it «Happy New Year». Editing it yourself takes an evening. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en&mt=8) for iPhone it takes a few minutes. The app reviews up to 100 clips from across the year, picks moments from them and edits the film right on your iPhone. If you choose a track, the cuts follow the music. Your footage is not uploaded. A film of your year is free.
 
 There are two New Year videos, and they usually get mixed up. The first goes out before the party: the family's year in one minute, the one grandma forwards and everyone watches on the TV at dinner. The second comes after: the party itself, the countdown, the fireworks, the guests. The footage is different, and so are the rules.
 
@@ -51,6 +51,6 @@ It all comes from the same library; nothing needs copying or uploading.
 
 Automatic New Year videos from cloud services are cut on someone else's server, from the library you uploaded there. Life2Film analyses the clips on the iPhone itself: the year's clips stay on the phone, and there is no account.
 
-For a year film, choose a year you filmed. It takes a few minutes on your iPhone. For the party, pick the day or select the clips yourself. You can change shots before saving.
+For the year, choose one when you shot videos. It takes a few minutes on your iPhone. For the party, pick the day or select the clips yourself. You can change shots before saving.
 
 <p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=guide-new-year-en&mt=8" data-sda-event="app_store_opened" data-sda-placement="guide-new-year-en"><strong>Make my film on iPhone</strong></a> · a film of your year is free</p>
