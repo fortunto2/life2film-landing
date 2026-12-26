@@ -640,6 +640,11 @@ const jsonLd = {
     }
     .drop:hover, .drop.over { border-color: var(--color-accent); background: rgba(0, 242, 224, .04); }
     .drop strong { font-size: var(--text-base); }
+    /* The zone holds a file (`showPick`): it names it, and the run button becomes the page's one filled action. */
+    .drop.picked { border-style: solid; border-color: var(--color-accent); }
+    .drop.picked strong { color: var(--color-accent); overflow-wrap: anywhere; }
+    .drop.picked .muted { display: none; }
+    .tool:has(.drop.picked) #run:not(:disabled) { border-color: transparent; background: var(--grad-action, var(--color-accent)) border-box; color: var(--color-accent-fg); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
     .control { display: flex; gap: 8px; align-items: center; font-size: var(--text-sm); }

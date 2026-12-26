@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dropHover, filesPicker, hideStatus, readFailure, showStatus, unreadable } from './tool-dom';
+import { dropHover, filesPicker, hideStatus, readFailure, showPick, showStatus, unreadable } from './tool-dom';
 
 /** The elements ToolStatus.astro renders, as plain objects: vitest runs without a DOM. */
 function fakePage({ bar = true }: { bar?: boolean } = {}) {
@@ -24,6 +24,32 @@ function fakePage({ bar = true }: { bar?: boolean } = {}) {
 }
 
 afterEach(() => vi.unstubAllGlobals());
+
+describe('showPick', () => {
+  const zone = (multiple: boolean) => {
+    const label = { textContent: 'Choose a file' };
+    const add = vi.fn();
+    const drop = { classList: { add }, querySelector: (q: string) => (q === 'strong' ? label : { multiple }) };
+    vi.stubGlobal('document', { getElementById: (id: string) => (id === 'drop' ? drop : null) });
+    return { label, add };
+  };
+  it('names the file in the zone and marks it picked', () => {
+    const { label, add } = zone(false);
+    showPick('clip.mp4');
+    expect(label.textContent).toBe('clip.mp4');
+    expect(add).toHaveBeenCalledWith('picked');
+  });
+  it('leaves a zone that takes several files asking for more', () => {
+    const { label, add } = zone(true);
+    showPick('clip.mp4');
+    expect(label.textContent).toBe('Choose a file');
+    expect(add).not.toHaveBeenCalled();
+  });
+  it('does nothing on a page without a zone', () => {
+    vi.stubGlobal('document', { getElementById: () => null });
+    expect(() => showPick('clip.mp4')).not.toThrow();
+  });
+});
 
 describe('showStatus', () => {
   it('reveals the line, writes the message and moves the bar', () => {

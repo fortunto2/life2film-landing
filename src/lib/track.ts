@@ -22,6 +22,7 @@
 
 import { explainFailure } from './failure-text';
 import { lastSource } from './source-facts';
+import { showPick } from './tool-dom';
 
 export { noteSource } from './source-facts';
 
@@ -104,7 +105,9 @@ export function failureReason(error: unknown, ...fileNames: string[]): string {
   return withoutNames(text, error, fileNames).trim().slice(0, MAX_REASON) || 'unknown';
 }
 
+/** Every tool calls this when it takes a file: the page says so, then the counter does. */
 export function fileChosen(file: File, via: 'picker' | 'drop'): void {
+  if (typeof document !== 'undefined') showPick(file.name);
   const { props, metrics } = fileFacts(file, via);
   track('file_chosen', props, metrics);
 }
