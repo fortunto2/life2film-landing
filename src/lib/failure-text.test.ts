@@ -72,9 +72,15 @@ describe('decodeElsewhereHint', () => {
     expect(decodeElsewhereHint(chrome)).not.toMatch(/Chrome or Edge/);
     expect(decodeElsewhereHint(chrome)).toMatch(/hardware acceleration/);
   });
-  test('Safari, Firefox and Chrome on iOS (Safari inside) are pointed to Chrome or Edge', () => {
+  test('on an iPhone no browser sends to another one: all of them are Safari inside', () => {
+    const inApp = 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
+    for (const ua of [chromeIos, inApp]) {
+      expect(decodeElsewhereHint(ua)).not.toMatch(/Chrome or Edge/);
+      expect(decodeElsewhereHint(ua)).toMatch(/Update iOS/);
+    }
+  });
+  test('Safari and Firefox on a computer are pointed to Chrome or Edge', () => {
     expect(decodeElsewhereHint(safari)).toBe('Chrome or Edge usually can.');
-    expect(decodeElsewhereHint(chromeIos)).toBe('Chrome or Edge usually can.');
     expect(decodeElsewhereHint('')).toBe('Chrome or Edge usually can.');
   });
 });

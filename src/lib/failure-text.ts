@@ -51,10 +51,15 @@ export function explainQuota(error: unknown): string | null {
  * What to try when this browser cannot decode a video. «Chrome or Edge usually can» was told to people
  * already in Chrome: fade-video, Chrome 158/159 on Windows, H.264 files of 4 minutes, 5 events in the
  * 5 days to 17 Dec 2026, and boomerang on Chrome 142 / Linux. A Chromium browser (Chrome, Edge, Opera,
- * Yandex: «Chrome/» in the user agent; Chrome on iOS says «CriOS» and is Safari inside) gets what it
- * can still change: the browser version, its hardware acceleration, the file's codec.
+ * Yandex: «Chrome/» in the user agent) gets what it can still change: the browser version, its hardware
+ * acceleration, the file's codec. On an iPhone or iPad another browser changes nothing, all of them are
+ * Safari inside, and WebCodecs came with iOS 16.4: two people in the 28 days to 26 Dec 2026 (Safari 15,
+ * and an in-app browser that ran a 480x360 H.264 clip four times) were still sent to Chrome.
  */
 export function decodeElsewhereHint(userAgent: string): string {
+  if (/iPhone|iPad|iPod/.test(userAgent)) {
+    return 'Every browser on an iPhone or iPad is Safari inside, so another one will not help. Update iOS (16.4 or newer), or convert the file to MP4 (H.264) and choose it again.';
+  }
   return /Chrome\//.test(userAgent)
     ? 'Update the browser and check that hardware acceleration is on in its settings, or convert the file to MP4 (H.264) and choose it again.'
     : 'Chrome or Edge usually can.';
