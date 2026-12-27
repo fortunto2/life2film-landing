@@ -76,8 +76,10 @@ describe('decodeElsewhereHint', () => {
     const inApp = 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
     for (const ua of [chromeIos, inApp]) {
       expect(decodeElsewhereHint(ua)).not.toMatch(/Chrome or Edge/);
-      expect(decodeElsewhereHint(ua)).toMatch(/Update iOS/);
+      expect(decodeElsewhereHint(ua)).toMatch(/update iOS/i);
     }
+    expect(decodeElsewhereHint(inApp)).toMatch(/in Safari itself/);
+    expect(decodeElsewhereHint(chromeIos)).not.toMatch(/in Safari itself/);
   });
   test('Safari and Firefox on a computer are pointed to Chrome or Edge', () => {
     expect(decodeElsewhereHint(safari)).toBe('Chrome or Edge usually can.');

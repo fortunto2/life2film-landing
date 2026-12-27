@@ -58,6 +58,11 @@ export function explainQuota(error: unknown): string | null {
  */
 export function decodeElsewhereHint(userAgent: string): string {
   if (/iPhone|iPad|iPod/.test(userAgent)) {
+    const standalone = typeof navigator !== 'undefined' && 'standalone' in navigator && navigator.standalone;
+    const embedded = !/Safari\//.test(userAgent) || /GSA\/|Instagram|FBAN\/|FBAV\/|FBIOS|Facebook/i.test(userAgent);
+    if (!standalone && embedded) {
+      return 'This page is open inside another app. Open life2film.com in Safari itself and try again; if it still fails, update iOS (16.4 or newer).';
+    }
     return 'Every browser on an iPhone or iPad is Safari inside, so another one will not help. Update iOS (16.4 or newer), or convert the file to MP4 (H.264) and choose it again.';
   }
   return /Chrome\//.test(userAgent)
@@ -119,8 +124,10 @@ export function isEncoderFailure(error: unknown): boolean {
   return /^encoding error\.?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
 }
 
+export type Acceleration = 'no-preference' | 'prefer-software';
+
 /** Run a canvas render; when the encoder fails, once more with the software one. The first error is the one kept. */
-export async function withSoftwareRetry<T>(run: (acceleration: 'no-preference' | 'prefer-software') => Promise<T>): Promise<T> {
+export async function withSoftwareRetry<T>(run: (acceleration: Acceleration) => Promise<T>): Promise<T> {
   try {
     return await run('no-preference');
   } catch (error) {

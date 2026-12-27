@@ -6,6 +6,7 @@
 import { loadMediabunny } from './encode';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { FPS, canvasMp4, type OpenedVideo } from './canvas-out';
+import { withSoftwareRetry, type Acceleration } from './failure-text';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
 
@@ -36,17 +37,28 @@ export interface RenderOptions {
   onProgress?: (fraction: number) => void;
 }
 
-export async function renderShots(opened: OpenedVideo[], shots: Shot[], o: RenderOptions): Promise<{ blob: Blob; duration: number }> {
+/** When the encoder gives up on the frames, once more in software: auto-montage on Windows, 4 in the week to 27 Dec 2026. */
+export function renderShots(opened: OpenedVideo[], shots: Shot[], o: RenderOptions): Promise<{ blob: Blob; duration: number }> {
+  let high = -1;
+  const onProgress = (f: number) => {
+    if (f > high) { high = f; o.onProgress?.(f); }
+  };
+  return withSoftwareRetry((acceleration) => renderOnce(opened, shots, { ...o, onProgress }, acceleration));
+}
+
+async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions, acceleration: Acceleration): Promise<{ blob: Blob; duration: number }> {
   const { W, H } = o;
   const clipSound = !!o.keepClipSound && shots.some((s) => opened[s.source_id - 1]?.audio);
-  const out = await canvasMp4(W, H, !!o.song || clipSound);
+  const out = await canvasMp4(W, H, !!o.song || clipSound, acceleration);
   const { ctx, vsource, asource } = out;
+  try {
   const schedule = frameSchedule(shots);
   // One decoder per clip, fed only that clip's times, in output order.
   const iters = opened.map((c, i) => {
     const ts = schedule.filter((f) => f.source === i).map((f) => Math.min(c.duration - 1e-3, f.t));
     return ts.length ? canvasesAt(c, ts) : null;
   });
+  try {
   for (const [k, f] of schedule.entries()) {
     const next = await iters[f.source]!.next();
     ctx.fillStyle = '#000';
@@ -55,6 +67,9 @@ export async function renderShots(opened: OpenedVideo[], shots: Shot[], o: Rende
     if (c) { const r = cover(c.width, c.height, W, H); ctx.drawImage(c, r.x, r.y, r.w, r.h); }
     await vsource.add(k / FPS, 1 / FPS);
     if (k % 15 === 0) o.onProgress?.(k / schedule.length);
+  }
+  } finally {
+    for (const it of iters) try { await it?.return(); } catch { /* continue closing */ }
   }
   vsource.close();
   const duration = schedule.length / FPS;
@@ -92,6 +107,10 @@ export async function renderShots(opened: OpenedVideo[], shots: Shot[], o: Rende
     else asource.close();
   }
   return { blob: await out.finish(), duration };
+  } catch (error) {
+    try { await out.cancel(); } catch { /* keep the render error */ }
+    throw error;
+  }
 }
 
 /** Add `src` into `dst` from sample `at`, clipped to dst's length. */

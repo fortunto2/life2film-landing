@@ -11,6 +11,7 @@
 import type { AudioBufferSource } from 'mediabunny';
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
+import { withSoftwareRetry, type Acceleration } from './failure-text';
 import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
@@ -247,7 +248,16 @@ export async function laySong(asource: AudioBufferSource, song: File, seconds: n
 }
 
 /** `song` null: every clip keeps its own sound, and nothing but `max` bounds the length. */
-export async function makeHolidayVideo(items: File[], song: File | null, o: HolidayOptions): Promise<HolidayResult> {
+export function makeHolidayVideo(items: File[], song: File | null, o: HolidayOptions): Promise<HolidayResult> {
+  let high = -Infinity;
+  const onStage: HolidayOptions['onStage'] = (stage, f) => {
+    const position = stage === 'music' ? -1 : stage === 'sound' ? 2 : f;
+    if (position > high) { high = position; o.onStage?.(stage, f); }
+  };
+  return withSoftwareRetry((acceleration) => makeOnce(items, song, { ...o, onStage }, acceleration));
+}
+
+async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acceleration: Acceleration): Promise<HolidayResult> {
   if (!items.length) throw new Error('Add at least one photo or clip.');
   const { per = PER_SHOT, max = MAX_SHOTS } = o;
   const used = items.slice(0, max);
@@ -259,9 +269,10 @@ export async function makeHolidayVideo(items: File[], song: File | null, o: Holi
   const step = Math.ceil(used.length / MAX_SHOTS);
   const [W, H] = frameFor(o.shape, await Promise.all(used.filter((_, i) => i % step === 0).map(sizeOf)));
 
-  const out = await canvasMp4(W, H, true);
+  const out = await canvasMp4(W, H, true, acceleration);
   const { ctx, vsource, asource } = out;
   const frames = Math.max(1, Math.round(duration * FPS));
+  try {
   let frame = 0;
   for (const shot of plan) {
     const f = used[shot.item];
@@ -269,6 +280,8 @@ export async function makeHolidayVideo(items: File[], song: File | null, o: Holi
     const length = n / FPS;
     let draw: (k: number) => Promise<void>;
     let sound: [OpenedVideo, number] | null = null;
+    let framesAt: ReturnType<typeof canvasesAt> | undefined;
+    try {
     if (isPhoto(f)) {
       const img = await photoCanvas(f, W, H);
       draw = async (k) => {
@@ -283,6 +296,7 @@ export async function makeHolidayVideo(items: File[], song: File | null, o: Holi
       sound = [clip, from];
       const times = Array.from({ length: n }, (_, k) => Math.min(clip.duration - 1e-3, from + ((k / FPS) % Math.max(0.1, clip.duration))));
       const it = canvasesAt(clip, times);
+      framesAt = it;
       draw = async () => {
         const next = await it.next();
         const c = next.value?.canvas as OffscreenCanvas | undefined;
@@ -307,6 +321,9 @@ export async function makeHolidayVideo(items: File[], song: File | null, o: Holi
       if (frame % 15 === 0) o.onStage?.('render', frame / frames);
       frame++;
     }
+    } finally {
+      try { await framesAt?.return(); } catch { /* keep the render error */ }
+    }
   }
   vsource.close();
 
@@ -317,4 +334,8 @@ export async function makeHolidayVideo(items: File[], song: File | null, o: Holi
   }
   const blob = await out.finish();
   return { blob, duration: frame / FPS, shots: plan.length, used: plan.length, bpm: music.bpm, cue: music.cue };
+  } catch (error) {
+    try { await out.cancel(); } catch { /* keep the render error */ }
+    throw error;
+  }
 }
