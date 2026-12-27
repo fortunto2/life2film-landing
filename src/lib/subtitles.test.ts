@@ -309,6 +309,49 @@ describe('a file the phone withdraws after the pick', () => {
   });
 });
 
+describe('Burn Subtitles without a usable subtitle file', () => {
+  // 21 days to 27 Dec 2026: 10 phones pressed «Burn in», 1 saved; the refusal sent no event.
+  const open = (lang = 'en') => {
+    const burnSubtitles = vi.fn(async () => ({ blob: new Blob(['x']), shown: 1 }));
+    return { burnSubtitles, ...openPage('BurnSubtitles', { lang, modules: { '../../lib/subtitles': { ...subtitlesLib, burnSubtitles } } }) };
+  };
+  it.each(PAGE_LANGS)('a %s page asks for the file, offers to make one, and counts the refused press', async (lang) => {
+    const page = open(lang);
+    pick(page.el('file'), clip());
+    await vi.waitFor(() => expect(page.status()).toBe(page.words.needSubs));
+    expect(page.el('makeSubs').hidden).toBe(false);
+    page.el('run').fire('click');
+    expect(page.track.toolFailed).toHaveBeenCalledWith('run', new Error('no subtitle file chosen'));
+    expect(page.burnSubtitles).not.toHaveBeenCalled();
+    pick(page.el('subs'), new File([SRT], 'a.srt'));
+    await vi.waitFor(() => expect(page.el('makeSubs').hidden).toBe(true));
+    expect(page.el('status').hidden).toBe(true);
+  });
+  it('takes subtitles under any name, as phones hand them over', async () => {
+    for (const name of ['a.txt', 'document', 'a.srt.bin']) {
+      const page = open();
+      pick(page.el('file'), clip());
+      pick(page.el('subs'), new File([SRT], name));
+      await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(3));
+      page.el('run').fire('click');
+      await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledOnce());
+    }
+  });
+  it('names a file with no subtitles in it, and keeps the good one picked before', async () => {
+    const page = open();
+    pick(page.el('file'), clip(), new File([SRT], 'a.srt'));
+    await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(3));
+    pick(page.el('subs'), new File(['[Events]'], 'b.ass'));
+    await vi.waitFor(() => expect(page.status()).toContain('b.ass'));
+    expect(page.track.toolFailed.mock.calls[0][1].message).toMatch(/\(\.ass\)/);
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledOnce());
+  });
+  it('has no accept list on the subtitle input', () => {
+    expect(readFileSync('src/components/tools/BurnSubtitles.astro', 'utf8')).toMatch(/<input type="file" id="subs" hidden \/>/);
+  });
+});
+
 describe('the sound of a burned video', () => {
   // A WebM kept its Opus inside the MP4: silent on iPhone and in QuickTime.
   const burnWith = async (codec: string | null, { canDecode = true, discarded = [] as number[] } = {}) => {

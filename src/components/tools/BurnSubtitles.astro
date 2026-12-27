@@ -4,18 +4,19 @@ import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
 import { SUBTITLE_ENCODINGS } from '../../lib/subtitles';
+import { toolPath } from '../../lib/tools/index';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { enc: 'Encoding', video: 'Video', subs: 'Subtitles (.srt or .vtt)', pickSubs: 'Choose subtitles', size: 'Text size', s: 'small', m: 'medium', l: 'large', pos: 'Position', bottom: 'bottom', top: 'top', run: 'Burn in', found: '{n} subtitles read.', saved: 'Saved — {size}, {n} subtitles on screen.', failed: 'Could not burn the subtitles — {msg}', need: 'Choose a video and a subtitle file.' },
-  ru: { enc: 'Кодировка', video: 'Видео', subs: 'Субтитры (.srt или .vtt)', pickSubs: 'Выбрать субтитры', size: 'Размер текста', s: 'мелкий', m: 'средний', l: 'крупный', pos: 'Где', bottom: 'внизу', top: 'вверху', run: 'Вшить', found: 'Прочитано субтитров: {n}.', saved: 'Сохранено — {size}, субтитров на экране: {n}.', failed: 'Не удалось вшить субтитры — {msg}', need: 'Выберите видео и файл субтитров.' },
-  es: { enc: 'Codificación', video: 'Video', subs: 'Subtítulos (.srt o .vtt)', pickSubs: 'Elegir subtítulos', size: 'Tamaño', s: 'pequeño', m: 'mediano', l: 'grande', pos: 'Posición', bottom: 'abajo', top: 'arriba', run: 'Incrustar', found: '{n} subtítulos leídos.', saved: 'Guardado — {size}, {n} subtítulos en pantalla.', failed: 'No se pudieron incrustar — {msg}', need: 'Elige un video y un archivo de subtítulos.' },
-  pt: { enc: 'Codificação', video: 'Vídeo', subs: 'Legendas (.srt ou .vtt)', pickSubs: 'Escolher legendas', size: 'Tamanho', s: 'pequeno', m: 'médio', l: 'grande', pos: 'Posição', bottom: 'embaixo', top: 'em cima', run: 'Embutir', found: '{n} legendas lidas.', saved: 'Salvo — {size}, {n} legendas na tela.', failed: 'Não foi possível embutir — {msg}', need: 'Escolha um vídeo e um arquivo de legendas.' },
-  id: { enc: 'Pengodean', video: 'Video', subs: 'Subtitle (.srt atau .vtt)', pickSubs: 'Pilih subtitle', size: 'Ukuran teks', s: 'kecil', m: 'sedang', l: 'besar', pos: 'Posisi', bottom: 'bawah', top: 'atas', run: 'Tanamkan', found: '{n} subtitle terbaca.', saved: 'Tersimpan — {size}, {n} subtitle di layar.', failed: 'Gagal menanamkan subtitle — {msg}', need: 'Pilih video dan file subtitle.' },
-  tr: { enc: 'Kodlama', video: 'Video', subs: 'Altyazı (.srt veya .vtt)', pickSubs: 'Altyazı seç', size: 'Yazı boyutu', s: 'küçük', m: 'orta', l: 'büyük', pos: 'Konum', bottom: 'alt', top: 'üst', run: 'Göm', found: '{n} altyazı okundu.', saved: 'Kaydedildi — {size}, ekranda {n} altyazı.', failed: 'Altyazı gömülemedi — {msg}', need: 'Bir video ve bir altyazı dosyası seçin.' },
-  ar: { enc: 'الترميز', video: 'الفيديو', subs: 'الترجمة (.srt أو .vtt)', pickSubs: 'اختر ملف الترجمة', size: 'حجم النص', s: 'صغير', m: 'متوسط', l: 'كبير', pos: 'الموضع', bottom: 'أسفل', top: 'أعلى', run: 'دمج الترجمة', found: 'تمت قراءة {n} ترجمة.', saved: 'تم الحفظ — {size}، {n} ترجمة على الشاشة.', failed: 'تعذّر دمج الترجمة — {msg}', need: 'اختر فيديو وملف ترجمة.' },
+  en: { enc: 'Encoding', video: 'Video', subs: 'Subtitles (.srt or .vtt)', pickSubs: 'Choose subtitles', size: 'Text size', s: 'small', m: 'medium', l: 'large', pos: 'Position', bottom: 'bottom', top: 'top', run: 'Burn in', found: '{n} subtitles read.', saved: 'Saved — {size}, {n} subtitles on screen.', failed: 'Could not burn the subtitles — {msg}', need: 'Choose a video.', needSubs: 'Now choose the subtitle file (.srt or .vtt).', noCues: 'No subtitles found in {name}. Choose an .srt or .vtt file.', make: 'No subtitle file? Make one from the speech →' },
+  ru: { enc: 'Кодировка', video: 'Видео', subs: 'Субтитры (.srt или .vtt)', pickSubs: 'Выбрать субтитры', size: 'Размер текста', s: 'мелкий', m: 'средний', l: 'крупный', pos: 'Где', bottom: 'внизу', top: 'вверху', run: 'Вшить', found: 'Прочитано субтитров: {n}.', saved: 'Сохранено — {size}, субтитров на экране: {n}.', failed: 'Не удалось вшить субтитры — {msg}', need: 'Выберите видео.', needSubs: 'Теперь выберите файл субтитров (.srt или .vtt).', noCues: 'В файле {name} субтитров не нашлось. Выберите .srt или .vtt.', make: 'Нет файла субтитров? Сделайте его из речи →' },
+  es: { enc: 'Codificación', video: 'Video', subs: 'Subtítulos (.srt o .vtt)', pickSubs: 'Elegir subtítulos', size: 'Tamaño', s: 'pequeño', m: 'mediano', l: 'grande', pos: 'Posición', bottom: 'abajo', top: 'arriba', run: 'Incrustar', found: '{n} subtítulos leídos.', saved: 'Guardado — {size}, {n} subtítulos en pantalla.', failed: 'No se pudieron incrustar — {msg}', need: 'Elige un video.', needSubs: 'Ahora elige el archivo de subtítulos (.srt o .vtt).', noCues: 'No hay subtítulos en {name}. Elige un archivo .srt o .vtt.', make: '¿No tienes subtítulos? Créalos a partir de la voz →' },
+  pt: { enc: 'Codificação', video: 'Vídeo', subs: 'Legendas (.srt ou .vtt)', pickSubs: 'Escolher legendas', size: 'Tamanho', s: 'pequeno', m: 'médio', l: 'grande', pos: 'Posição', bottom: 'embaixo', top: 'em cima', run: 'Embutir', found: '{n} legendas lidas.', saved: 'Salvo — {size}, {n} legendas na tela.', failed: 'Não foi possível embutir — {msg}', need: 'Escolha um vídeo.', needSubs: 'Agora escolha o arquivo de legendas (.srt ou .vtt).', noCues: 'Nenhuma legenda encontrada em {name}. Escolha um arquivo .srt ou .vtt.', make: 'Não tem o arquivo de legendas? Crie a partir da fala →' },
+  id: { enc: 'Pengodean', video: 'Video', subs: 'Subtitle (.srt atau .vtt)', pickSubs: 'Pilih subtitle', size: 'Ukuran teks', s: 'kecil', m: 'sedang', l: 'besar', pos: 'Posisi', bottom: 'bawah', top: 'atas', run: 'Tanamkan', found: '{n} subtitle terbaca.', saved: 'Tersimpan — {size}, {n} subtitle di layar.', failed: 'Gagal menanamkan subtitle — {msg}', need: 'Pilih video.', needSubs: 'Sekarang pilih file subtitle (.srt atau .vtt).', noCues: 'Tidak ada subtitle di {name}. Pilih file .srt atau .vtt.', make: 'Belum punya file subtitle? Buat dari suara di video →' },
+  tr: { enc: 'Kodlama', video: 'Video', subs: 'Altyazı (.srt veya .vtt)', pickSubs: 'Altyazı seç', size: 'Yazı boyutu', s: 'küçük', m: 'orta', l: 'büyük', pos: 'Konum', bottom: 'alt', top: 'üst', run: 'Göm', found: '{n} altyazı okundu.', saved: 'Kaydedildi — {size}, ekranda {n} altyazı.', failed: 'Altyazı gömülemedi — {msg}', need: 'Bir video seçin.', needSubs: 'Şimdi altyazı dosyasını seçin (.srt veya .vtt).', noCues: '{name} dosyasında altyazı bulunamadı. .srt veya .vtt dosyası seçin.', make: 'Altyazı dosyanız yok mu? Konuşmadan oluşturun →' },
+  ar: { enc: 'الترميز', video: 'الفيديو', subs: 'الترجمة (.srt أو .vtt)', pickSubs: 'اختر ملف الترجمة', size: 'حجم النص', s: 'صغير', m: 'متوسط', l: 'كبير', pos: 'الموضع', bottom: 'أسفل', top: 'أعلى', run: 'دمج الترجمة', found: 'تمت قراءة {n} ترجمة.', saved: 'تم الحفظ — {size}، {n} ترجمة على الشاشة.', failed: 'تعذّر دمج الترجمة — {msg}', need: 'اختر فيديو.', needSubs: 'اختر الآن ملف الترجمة (‎.srt أو ‎.vtt).', noCues: 'لا توجد ترجمة في {name}. اختر ملف ‎.srt أو ‎.vtt.', make: 'ليس لديك ملف ترجمة؟ أنشئه من الكلام ←' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -25,7 +26,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <ToolDrop lang={lang} accept="video/*,.srt,.vtt" multiple formats={`${words.video} + .srt / .vtt`} />
   <div class="facts" id="facts"></div>
   <div class="controls">
-    <label class="ghost" for="subs">{words.pickSubs}<input type="file" id="subs" accept=".srt,.vtt,text/vtt,application/x-subrip" hidden /></label>
+    <label class="ghost" for="subs">{words.pickSubs}{/* No `accept`: phones grey out an .srt whose type they do not know. */}<input type="file" id="subs" hidden /></label>
     <label class="control" id="encWrap" hidden><span class="muted">{words.enc}</span>
       <select id="enc">{SUBTITLE_ENCODINGS.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
     <label class="control"><span class="muted">{words.size}</span>
@@ -36,6 +37,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
   <ToolStatus />
+  <p id="makeSubs" class="muted" hidden><a class="link" href={toolPath(lang, 'auto-subtitles')}>{words.make}</a></p>
 </div>
 
 <style>
@@ -49,6 +51,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
   import { saveBlob, formatBytes } from '../../lib/encode';
   import { burnSubtitles, decodeSubtitles, parseCues, type Cue } from '../../lib/subtitles';
+  import { explainFailure } from '../../lib/failure-text';
   import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
 
   const say = toolStrings();
@@ -60,6 +63,8 @@ const words = WORDS[lang] ?? WORDS.en!;
   /** The subtitle file as picked, to read it again in another encoding. */
   let subsBytes = new Uint8Array();
   let busy = false;
+  /** Two hours of subtitles are about 0.2 MB; a bigger file is something else and is not read. */
+  const MAX_SUBS = 10_000_000;
   // Android Chrome stops letting the page read the picked file minutes later, so the run reads a copy
   // in OPFS. A pick made during a run must not delete the copy that run reads.
   let lastPick = '';
@@ -75,29 +80,51 @@ const words = WORDS[lang] ?? WORDS.en!;
     el('facts').replaceChildren(...parts.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
   }
 
+  /** A subtitle file is told by its lines, not its name: phones hand over .txt, or no extension at all. */
+  async function takeSubs(f: File): Promise<string> {
+    try {
+      const bytes = f.size <= MAX_SUBS ? new Uint8Array(await f.arrayBuffer()) : new Uint8Array();
+      const read = decodeSubtitles(bytes, [document.documentElement.lang, ...navigator.languages]);
+      const found = parseCues(read.text);
+      if (!found.length) {
+        toolFailed('open', new Error(`no subtitles in the picked file (${/\.\w{1,5}$/.exec(f.name)?.[0].toLowerCase() ?? 'no extension'})`), f);
+        return fill(w.noCues, { name: f.name });
+      }
+      [subsBytes, cues, subsName] = [bytes, found, f.name];
+      el('encWrap').hidden = !read.guessed;
+      if (read.guessed) el<HTMLSelectElement>('enc').value = read.encoding;
+      return '';
+    } catch (error) {
+      toolFailed('open', error, f);
+      return fill(w.failed, { msg: explainFailure(error) ?? (error instanceof Error ? error.message : String(error)) });
+    }
+  }
+
   async function take(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
+    let refused = '';
     for (const f of [...(list ?? [])]) {
-      if (/\.(srt|vtt)$/i.test(f.name)) {
-        subsBytes = new Uint8Array(await f.arrayBuffer());
-        const read = decodeSubtitles(subsBytes, [document.documentElement.lang, ...navigator.languages]);
-        cues = parseCues(read.text);
-        el('encWrap').hidden = !read.guessed;
-        if (read.guessed) el<HTMLSelectElement>('enc').value = read.encoding;
-        subsName = f.name;
-      } else if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
+      if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
         video = f;
         fileChosen(f, how);
         const pick = (lastPick = newPick());
         ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) video = kept; });
-      }
+      } else refused = await takeSubs(f);
     }
-    hideStatus();
     facts();
+    el('makeSubs').hidden = !video || cues.length > 0;
+    if (busy) return; // the line shows the run's progress
+    if (refused) status(refused, 0, true);
+    else if (video && !cues.length) status(w.needSubs, 0);
+    else hideStatus();
   }
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (busy) return;
-    if (!video || !cues.length) { status(w.need, 1, true); return; }
+    if (!video || !cues.length) {
+      toolFailed('run', new Error(video ? 'no subtitle file chosen' : 'no video chosen'));
+      status(video ? w.needSubs : w.need, 0, true);
+      return;
+    }
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     status(fill(say.working, { n: 0 }), 0);
