@@ -4,6 +4,7 @@
  * is encoded once. Sound every player takes in an MP4 is copied as it is; Opus and Vorbis become AAC.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
+import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { noteInput } from './source-facts';
@@ -159,7 +160,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
 
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const conversion = await Conversion.init({
+  const options = {
     input,
     output,
     video: {
@@ -167,7 +168,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
       bitrate: QUALITY_HIGH,
       processedWidth: width,
       processedHeight: height,
-      process: (sample) => {
+      process: (sample: Frame) => {
         sample.drawWithFit(ctx, { fit: 'fill' });
         const cue = cueAt(cues, sample.timestamp);
         if (cue) {
@@ -189,13 +190,13 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
       },
     },
     ...(soundToAac && { audio: { codec: 'aac' as const } }),
-  });
+  };
+  const conversion = await Conversion.init(options);
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
     throw new Error('This browser cannot put the sound of that file into an MP4, so the result would be silent.');
   }
   conversion.onProgress = (p) => o.onProgress?.(p);
-  await conversion.execute();
-  if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob('video/mp4'), shown: shownCues.size };
+  const blob = await executeCanvas(conversion, sink, video, canvas, options, () => shownCues.clear());
+  return { blob, shown: shownCues.size };
 }

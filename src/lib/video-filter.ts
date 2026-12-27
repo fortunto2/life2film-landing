@@ -3,6 +3,7 @@
  * filter applied to every frame. Sound: `mp4Sound`. In the browser.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
+import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -57,7 +58,7 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
   const sound = await mp4Sound(input);
-  const conversion = await Conversion.init({
+  const options = {
     input,
     output,
     ...sound.options,
@@ -66,17 +67,16 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
       bitrate: QUALITY_HIGH,
       processedWidth: w,
       processedHeight: h,
-      process: (sample) => {
+      process: (sample: Frame) => {
         sample.drawWithFit(rctx, { fit: 'fill' });
         ctx.drawImage(raw, 0, 0);
         return out;
       },
     },
-  });
+  };
+  const conversion = await Conversion.init(options);
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress?.(p);
-  await conversion.execute();
-  if (!sink.size) throw new Error('Nothing was written.');
-  return sink.blob('video/mp4');
+  return executeCanvas(conversion, sink, track, out, options);
 }

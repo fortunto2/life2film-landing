@@ -5,6 +5,7 @@
  */
 import type { Conversion, Input } from 'mediabunny';
 import { cannotDecodeVideoMessage } from './failure-text';
+import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { fitFactor, frameScale, scaled } from './frame-size';
@@ -82,7 +83,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
   const sound = await mp4Sound(input);
-  const conversion = await Conversion.init({
+  const options = {
     input,
     output,
     ...sound.options,
@@ -91,7 +92,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
       bitrate: QUALITY_HIGH,
       processedWidth: w,
       processedHeight: h,
-      process: (sample) => {
+      process: (sample: Frame) => {
         sample.drawWithFit(sctx, { fit: 'fill' });
         bctx.drawImage(src, bg.x, bg.y, bg.w, bg.h);
         ctx.drawImage(small, -w * 0.05, -h * 0.05, w * 1.1, h * 1.1);
@@ -99,11 +100,10 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
         return out;
       },
     },
-  });
+  };
+  const conversion = await Conversion.init(options);
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress?.(p);
-  await conversion.execute();
-  if (!sink.size) throw new Error('Nothing was written.');
-  return sink.blob('video/mp4');
+  return executeCanvas(conversion, sink, track, out, options);
 }

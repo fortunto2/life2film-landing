@@ -26,7 +26,7 @@ export const FRESH_DECODERS = 2;
 export type Rescue = 'fresh' | 'player';
 
 /**
- * `count` pictures in order: from `decode(i)`, again from the picture it stopped at, then from
+ * `count` pictures in order: from `decode(i)`, again from the picture it stopped at, then optionally from
  * `player(i)`. Only a decoder that stopped is survived; any other error passes through, and when the
  * player fails too the person reads the decoder's own error. `onRescue` hears of each way out once, at
  * its first picture: a renderer that counts its own frames never asks for the end of the list.
@@ -34,7 +34,7 @@ export type Rescue = 'fresh' | 'player';
 export async function* survivingPictures<T>(
   count: number,
   decode: (from: number) => AsyncIterable<T>,
-  player: (from: number) => AsyncIterable<T>,
+  player?: (from: number) => AsyncIterable<T>,
   onRescue?: (how: Rescue, at: number) => void,
 ): AsyncGenerator<T, void, unknown> {
   let i = 0;
@@ -57,6 +57,7 @@ export async function* survivingPictures<T>(
       if (fresh && i === from) break;
     }
   }
+  if (!player) throw stopped;
   try {
     for await (const picture of player(i)) {
       rescued('player');
