@@ -22,7 +22,7 @@ export const studio: Record<string, Record<string, string>> = {
     filmPlay: 'Watch the 1.5-minute film',
     filmCaption: 'Recorded as it ran: two agents cut a 52-minute travel film, trim, dissolve and lay the music, and the music ducks under the voice.',
     shotSound: 'The Sound workspace: a strip per lane and one for the selected piece, each with its own chain of plugins, and the master.',
-    shotAgent: 'A proposal from Claude on the timeline: what goes is hatched, the note says why, and Play shows the film as proposed before you accept.',
+    shotAgent: 'A proposal from Claude on the timeline: what goes is hatched, the note says why, and Preview shows the film as proposed before you accept.',
     shotWords: 'Every subtitle line in film order. Edit a line where it stands, or click it to go to its moment.',
 
     installTitle: 'Install',
@@ -34,7 +34,7 @@ export const studio: Record<string, Record<string, string>> = {
     d1t: 'Plays the originals',
     d1d: 'Open a folder of footage and its clips are laid on a timeline in the order they were shot; a first cut of the best moments follows, as a film of its own. A film is a small .otio file that points at your footage. Studio plays it as it is, MKV included, and nothing is copied or transcoded on a full disk. An hour-long cut over MKV files takes a few seconds to open the first time and under a second after that.',
     d2t: 'Edits the file, not a project',
-    d2d: 'Blade, ripple, slip, speed, dissolves, B-roll, voice-over, chapters and scenes. Every edit is written to the .otio at once and can be undone until you quit. The same file opens in other editors through an interchange copy.',
+    d2d: 'Blade, ripple, slip, speed, dissolves, B-roll, voice-over, chapters and scenes. Every edit is written to the .otio at once and can be undone until you quit. The same file opens in other editors through an interchange copy. An upright film stands beside the timeline at the full height of the window; one button turns the window either way.',
     d3t: 'Lets an agent in',
     d3d: 'An MCP door with twelve tools: read the film, look at frames, read loudness, propose edits. A proposal is drawn on the timeline and can be played before you accept it. The agent never writes the film itself.',
 
@@ -93,7 +93,7 @@ export const studio: Record<string, Record<string, string>> = {
     filmPlay: 'Смотреть ролик, 1,5 минуты',
     filmCaption: 'Записано вживую: два агента монтируют 52-минутный фильм о поездке, подрезают, ставят переход и музыку, а музыка уходит под голос.',
     shotSound: 'Раздел «Звук»: полоса на каждую дорожку и на выбранный кусок, у каждой своя цепочка плагинов, и мастер.',
-    shotAgent: 'Предложение Claude на таймлайне: что уходит, заштриховано, в заметке сказано почему, а Play показывает фильм таким, как предложено, до того как вы примете.',
+    shotAgent: 'Предложение Claude на таймлайне: что уходит, заштриховано, в заметке сказано почему, а Preview показывает фильм таким, как предложено, до того как вы примете.',
     shotWords: 'Все строки субтитров в порядке фильма. Правьте строку на месте или нажмите на неё, чтобы перейти к её моменту.',
 
     installTitle: 'Установка',
@@ -105,7 +105,7 @@ export const studio: Record<string, Record<string, string>> = {
     d1t: 'Играет исходники',
     d1d: 'Откройте папку с роликами, и клипы лягут на таймлайн в том порядке, в каком снимались; следом отдельным фильмом появится первый монтаж из лучших моментов. Фильм — это маленький файл .otio, который ссылается на ваши исходники. Studio играет их как есть, MKV тоже, и на полном диске ничего не копируется и не перекодируется. Часовой монтаж из файлов MKV в первый раз открывается несколько секунд, потом меньше чем за секунду.',
     d2t: 'Правит файл, а не проект',
-    d2d: 'Разрез, сдвиг со сдвигом соседей, slip, скорость, наплывы, перебивки, закадровый голос, главы и сцены. Каждая правка сразу пишется в .otio, и её можно отменить, пока приложение не закрыто. Тот же файл открывается в других редакторах через копию для обмена.',
+    d2d: 'Разрез, сдвиг со сдвигом соседей, slip, скорость, наплывы, перебивки, закадровый голос, главы и сцены. Каждая правка сразу пишется в .otio, и её можно отменить, пока приложение не закрыто. Тот же файл открывается в других редакторах через копию для обмена. Вертикальный фильм стоит рядом с таймлайном во всю высоту окна; раскладку меняет одна кнопка.',
     d3t: 'Пускает агента',
     d3d: 'MCP-вход с двенадцатью инструментами: прочитать фильм, посмотреть кадры, измерить громкость, предложить правки. Предложение рисуется на таймлайне, и его можно проиграть до того, как принять. Сам фильм агент не пишет никогда.',
 
@@ -164,7 +164,7 @@ export const studio: Record<string, Record<string, string>> = {
     filmPlay: "1,5 dakikalık filmi izle",
     filmCaption: "Çalışırken kaydedildi: iki ajan 52 dakikalık bir seyahat filmini kurguluyor, kırpıyor, geçiş ve müzik ekliyor; müzik sesin altına iniyor.",
     shotSound: "Ses çalışma alanı: her kanal ve seçili parça için bir şerit, her birinin kendi eklenti zinciri ve ana çıkış.",
-    shotAgent: "Zaman çizelgesinde Claude'un bir önerisi: çıkacak kısım taranmış, not nedenini söylüyor ve Oynat, kabul etmeden önce filmi önerildiği hâliyle gösteriyor.",
+    shotAgent: "Zaman çizelgesinde Claude'un bir önerisi: çıkacak kısım taranmış, not nedenini söylüyor ve Preview, kabul etmeden önce filmi önerildiği hâliyle gösteriyor.",
     shotWords: "Film sırasıyla tüm altyazı satırları. Bir satırı yerinde düzenleyin ya da o âna gitmek için tıklayın.",
 
     installTitle: "Kurulum",
@@ -176,7 +176,7 @@ export const studio: Record<string, Record<string, string>> = {
     d1t: "Orijinalleri oynatır",
     d1d: "Bir çekim klasörü açın, klipler çekildikleri sırayla zaman çizelgesine dizilir; ardından en iyi anlardan bir ilk kurgu, ayrı bir film olarak gelir. Film, çekimlerinize işaret eden küçük bir .otio dosyasıdır. Studio onu olduğu gibi oynatır, MKV dahil; dolu bir diskte hiçbir şey kopyalanmaz ya da dönüştürülmez. MKV dosyalarından bir saatlik kurgu ilk seferde birkaç saniyede, sonra bir saniyeden kısa sürede açılır.",
     d2t: "Projeyi değil, dosyayı düzenler",
-    d2d: "Kesme, ripple, slip, hız, geçişler, ara planlar, dış ses, bölümler ve sahneler. Her düzenleme hemen .otio dosyasına yazılır ve uygulamadan çıkana kadar geri alınabilir. Aynı dosya bir aktarım kopyasıyla başka düzenleyicilerde de açılır.",
+    d2d: "Kesme, ripple, slip, hız, geçişler, ara planlar, dış ses, bölümler ve sahneler. Her düzenleme hemen .otio dosyasına yazılır ve uygulamadan çıkana kadar geri alınabilir. Aynı dosya bir aktarım kopyasıyla başka düzenleyicilerde de açılır. Dikey bir film, zaman çizelgesinin yanında pencere boyunca durur; tek bir düğme yerleşimi değiştirir.",
     d3t: "Ajanı içeri alır",
     d3d: "On iki araçlı bir MCP kapısı: filmi oku, karelere bak, ses yüksekliğini ölç, düzenleme öner. Öneri zaman çizelgesine çizilir ve kabul etmeden önce oynatılabilir. Ajan filmi asla kendisi yazmaz.",
 
