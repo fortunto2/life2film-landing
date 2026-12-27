@@ -128,7 +128,9 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   let keeping: Promise<void> = Promise.resolve();
   let lastPick = '';
   let images: { name: string; blob: Blob }[] = [];
-  let busy = false;
+  /** The run on the page. A new file or another setting takes the next number, and the older run stops at its next frame. */
+  let job = 0;
+  let zipping = false;
 
   /** Preview URLs pin their blobs until revoked; a new run must let the old frames go. */
   function clearPreviews() {
@@ -144,7 +146,9 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
   }
 
   async function open(chosen: File) {
-    if (busy) return;
+    if (zipping) return;
+    job += 1;
+    el<HTMLButtonElement>('run').disabled = false;
     file = chosen;
     const pick = (lastPick = newPick());
     keeping = keepReadable([chosen], pick).then(([kept]) => { if (pick === lastPick) file = kept; });
@@ -162,6 +166,9 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
         `<span>${formatBytes(chosen.size)}</span>`;
       el('editor').hidden = false;
       hideStatus();
+      // Without a press on Run: 30 of the 260 people who chose a video here in 14 d to 27 Dec 2026 saw
+      // their file open and left with nothing, the settings at one frame a second untouched.
+      void run('auto');
     } catch (error) {
       if (pick === lastPick) refuse('open', error, chosen);
     } finally {
@@ -169,15 +176,20 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
     }
   }
 
-  el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (!file || busy) return;
-    busy = true;
+  /** `by` is what started it; the button's own click is counted by its markup. */
+  async function run(by: 'controls' | 'auto' | 'setting') {
+    if (!file || zipping) return;
+    const mine = ++job;
+    if (by !== 'controls') track('tool_run', { placement: by });
     el<HTMLButtonElement>('run').disabled = true;
+    el<HTMLButtonElement>('saveAll').disabled = true;
+    el('summary').textContent = '';
     el('result').hidden = true;
     clearPreviews();
     images = [];
     status(say.reading);
     await keeping;
+    if (mine !== job) return;
 
     const type = el<HTMLSelectElement>('format').value as 'image/jpeg' | 'image/png';
     const width = Number(el<HTMLSelectElement>('width').value) || 0;
@@ -192,8 +204,10 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
       const { duration } = source;
       const { times, interval } = frameTimes(duration, asked);
       for (const [i, at] of times.entries()) {
+        if (mine !== job) return;
         if (i % 4 === 0) status(fill(w.taking, { i: i + 1, n: times.length }), i / times.length);
         const blob = await source.imageAt(at, width, type);
+        if (mine !== job) return;
         const name = frameName(base, i, times.length, at, ext);
         images.push({ name, blob });
 
@@ -211,6 +225,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
           });
           figure.append(img, caption);
           grid.append(figure);
+          el('result').hidden = false; // the first frame is on the page at once, not after the last one
         }
       }
 
@@ -219,24 +234,26 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
         fill(w.summary, { n: images.length, step }) +
         (interval > asked + 1e-9 ? w.widened : '') +
         (images.length > PREVIEW ? `. ${fill(w.shown, { n: PREVIEW })}` : '');
-      el('result').hidden = false;
+      el<HTMLButtonElement>('saveAll').disabled = false;
       hideStatus();
       track('result_shown', { placement: 'result', format: ext }, {
         frames: images.length,
         duration_s: Math.round(duration),
       });
     } catch (error) {
-      refuse('run', error, file);
+      if (mine === job) refuse('run', error, file);
     } finally {
       source?.release();
-      busy = false;
-      el<HTMLButtonElement>('run').disabled = false;
+      if (mine === job) el<HTMLButtonElement>('run').disabled = false;
     }
-  });
+  }
+
+  el<HTMLButtonElement>('run').addEventListener('click', () => void run('controls'));
+  for (const id of ['interval', 'format', 'width']) el(id).addEventListener('change', () => void run('setting'));
 
   el<HTMLButtonElement>('saveAll').addEventListener('click', async () => {
-    if (!images.length || !file || busy) return;
-    busy = true;
+    if (!images.length || !file || zipping) return;
+    zipping = true;
     try {
       status(w.zipping, 0.5);
       const zip = await zipStoredBlob(images);
@@ -251,7 +268,7 @@ const fill = (t: string, n: number | string) => t.replace('{n}', String(n));
       toolFailed('save', error, file);
       status(error instanceof ZipTooLargeError ? w.tooLarge : error instanceof Error ? error.message : 'Failed.', 1, true);
     } finally {
-      busy = false;
+      zipping = false;
     }
   });
 

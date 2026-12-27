@@ -20,7 +20,7 @@ export const HOWTO: Record<string, HowTo> = {
       "Drop the video on the box above, or click it and choose the file. MP4, MOV and WebM open in any recent browser, and the file is read by your browser, not uploaded.",
       "Choose how often to take a frame: 10, 5 or 2 per second for movement, one a second for an overview, or one every 2, 5, 10 or 30 seconds for a long recording.",
       "Pick JPG or PNG and a size: the original resolution, or 1920, 1280 or 640 px wide when the frames are going on a web page or a slide.",
-      "Press Extract frames, then download every frame in one ZIP, or save single frames from the grid.",
+      "The frames start to appear as soon as the video opens, one a second. Change a setting and they are taken again. Then download every frame in one ZIP, or save single frames from the grid.",
     ],
     sections: [
       { h: "Which interval to pick", p: "A phone records 30 frames a second, so neighbouring frames are nearly identical. For a cover or a thumbnail, take one a second and choose the best. To study a movement (a golf swing, a jump, a dance step), take 10 per second from a short clip. For a lecture or a screen recording, one every 10 or 30 seconds gives a contact sheet that fits in the 600-frame limit." },
