@@ -1,8 +1,8 @@
 ---
-title: "Which tools cut video to the beat automatically? 8 tools, with links"
+title: Which tools cut video to the beat automatically? 8 tools, with links
 description: "Tools that cut video clips to the beat of music automatically: CapCut Auto Cut, Filmora Auto Beat Sync, GoPro Quik, Life2Film, a free browser auto montage, and the editors that only mark beats (Final Cut Pro, Premiere with BeatEdit). What each does, where it runs, reference links."
 date: 2026-10-17
-updated: 2026-12-24
+updated: 2026-12-26
 tool:
   href: /tools/auto-montage/
   label: Cut my clips to the beat
@@ -114,7 +114,6 @@ why an edit that ignores the downbeat reads as amateur.
 If you would rather describe the cut in words and let an assistant do the timeline work, the
 [step-by-step guide to editing video with an AI agent](/guides/edit-video-with-ai-agents/) shows
 how to get a beat-matched cut from a folder of clips.
-
 
 ## Reference links
 

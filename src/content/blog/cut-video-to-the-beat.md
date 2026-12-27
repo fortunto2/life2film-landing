@@ -2,7 +2,7 @@
 title: "Beat cut: cut your video to the beat, free in the browser"
 description: "Beat cut online: drop up to 10 clips and a song, get a montage cut on the beat, nothing uploaded. Plus CapCut, Filmora, GoPro Quik compared, and how to cut to the beat by hand."
 date: 2026-07-31
-updated: 2026-12-24
+updated: 2026-12-26
 source: wiki/cut-video-to-the-beat.md
 ---
 

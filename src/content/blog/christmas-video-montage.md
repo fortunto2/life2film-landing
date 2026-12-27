@@ -2,7 +2,7 @@
 title: "Christmas video montage from your phone: three ways, from one tap to a full edit"
 description: "Christmas Day fills a phone with clips in a few hours. How to turn them into a short film the same evening: what to shoot, what to keep, and the one-tap version that keeps the footage on the phone."
 date: 2026-10-17
-updated: 2026-12-24
+updated: 2026-12-26
 source: wiki/christmas-video-montage.md
 ---
 
