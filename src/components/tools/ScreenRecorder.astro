@@ -47,6 +47,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   const w = toolWords();
   const statusEl = el<HTMLDivElement>('status');
   let recorder: MediaRecorder | null = null;
+  let mixer: AudioContext | null = null;
   let streams: MediaStream[] = [];
   let started = 0;
   let timer = 0;
@@ -74,6 +75,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   function cleanup() {
     for (const s of streams) for (const t of s.getTracks()) t.stop();
     streams = [];
+    recorder = null;
+    void mixer?.close();
+    mixer = null;
     clearInterval(timer);
     removeEventListener('beforeunload', askFirst);
     el<HTMLVideoElement>('live').srcObject = null;
@@ -109,9 +113,10 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
     // MediaRecorder takes one audio track: mix screen sound and microphone when there are both.
     if (sounds.length > 1) {
-      const ctx = new AudioContext();
-      const dest = ctx.createMediaStreamDestination();
-      for (const s of sounds) ctx.createMediaStreamSource(new MediaStream([s])).connect(dest);
+      mixer = new AudioContext();
+      const dest = mixer.createMediaStreamDestination();
+      streams.push(dest.stream);
+      for (const s of sounds) mixer.createMediaStreamSource(new MediaStream([s])).connect(dest);
       tracks.push(...dest.stream.getAudioTracks());
     } else tracks.push(...sounds);
 
@@ -119,6 +124,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     const chunks: Blob[] = [];
     try {
       recorder = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000 } : undefined);
+      recorder.start(1000);
     } catch (error) {
       cleanup();
       toolFailed('run', error);
@@ -148,7 +154,6 @@ const words = WORDS[lang] ?? WORDS.en!;
     live.srcObject = screen;
     live.hidden = false;
     void live.play().catch(() => {});
-    recorder.start(1000);
     started = Date.now();
     addEventListener('beforeunload', askFirst);
     el('again').hidden = true;

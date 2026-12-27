@@ -98,7 +98,15 @@ const words = WORDS[lang] ?? WORDS.en!;
     const chunks: Blob[] = [];
     try {
       recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5_000_000 } : undefined);
+      recorder.start(1000);
     } catch (error) {
+      recorder = null;
+      stream.getTracks().forEach((t) => t.stop());
+      stream = null;
+      live.srcObject = null;
+      live.hidden = true;
+      el('run').hidden = true;
+      el('on').hidden = false;
       toolFailed('run', error);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), true);
       return;
@@ -123,7 +131,6 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(w.saved.replace('{t}', preciseClock(seconds)).replace('{size}', formatBytes(blob.size)));
     };
     started = Date.now();
-    recorder.start(1000);
     addEventListener('beforeunload', askFirst);
     el('again').hidden = true;
     el('run').hidden = true;

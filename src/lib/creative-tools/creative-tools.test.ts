@@ -271,7 +271,7 @@ describe('the recorders', () => {
     const screen = new FakeStream([track('video')]);
     const recorders: unknown[] = [];
     vi.stubGlobal('navigator', { mediaDevices: {
-      getDisplayMedia: async () => screen,
+      getDisplayMedia: async () => screen.tracks[0].stopped ? new FakeStream([track('video')]) : screen,
       getUserMedia: (o: { video?: object }) => (o.video ? Promise.resolve(new FakeStream([track('video'), track('audio')])) : microphone()),
     } });
     vi.stubGlobal('MediaStream', FakeStream);
@@ -335,6 +335,39 @@ describe('the recorders', () => {
     return page('VoiceRecorder', undefined, { 'audio-cut': { cutAudio: convert, loadCutter: async () => {} } });
   }
   const mp3 = { blob: new Blob(['voice']) };
+
+  for (const failure of ['constructor', 'start']) {
+    it.each(['ScreenRecorder', 'WebcamRecorder', 'VoiceRecorder'] as const)(`%s releases capture and retries after ${failure} fails`, async (component) => {
+      const tool = component === 'VoiceRecorder' ? voice(async () => mp3) : page(component);
+      tool.el('mic').checked = true;
+      const original = MediaRecorder;
+      const error = new Error('encoder refused');
+      let captured: FakeStream;
+      vi.stubGlobal('MediaRecorder', class extends original {
+        constructor(stream: MediaStream) {
+          super(stream);
+          captured = stream as unknown as FakeStream;
+          if (failure === 'constructor') throw error;
+        }
+        start() { throw error; }
+      });
+      const attempt = async () => {
+        if (component === 'WebcamRecorder') { tool.el('on').fire('click'); await settle(); }
+        tool.el('run').fire('click');
+        await settle();
+      };
+      await attempt();
+      expect(captured!.tracks.every((t) => t.stopped)).toBe(true);
+      expect(tool.toolFailed).toHaveBeenCalledWith('run', error);
+      expect(tool.status()).toContain(error.message);
+      expect(tool.asks()).toBe(false);
+      const retry = tool.el(component === 'WebcamRecorder' ? 'on' : 'run');
+      expect(retry.hidden || retry.disabled).toBe(false);
+      vi.stubGlobal('MediaRecorder', original);
+      await attempt();
+      expect(tool.asks()).toBe(true);
+    });
+  }
 
   it('VoiceRecorder: closing the tab asks first until the file is made, and a finished recording can be saved again', async () => {
     const work = later<typeof mp3>();

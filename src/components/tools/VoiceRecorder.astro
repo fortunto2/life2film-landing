@@ -118,7 +118,16 @@ const SAVE_AGAIN: Record<Lang, string> = {
     const notLoaded = await loading;
     run.disabled = false; // hidden from here until Stop
     const chunks: Blob[] = [];
-    recorder = new MediaRecorder(stream);
+    try {
+      recorder = new MediaRecorder(stream);
+      recorder.start(1000);
+    } catch (error) {
+      recorder = null;
+      stream.getTracks().forEach((t) => t.stop());
+      toolFailed('run', error);
+      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), true);
+      return;
+    }
     recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     const finish = async () => {
       cancelAnimationFrame(tick);
@@ -159,7 +168,6 @@ const SAVE_AGAIN: Record<Lang, string> = {
     };
     started = Date.now();
     recorder.onstop = () => void finish().finally(() => { if (--unsaved === 0) removeEventListener('beforeunload', askFirst); });
-    recorder.start(1000);
     run.hidden = true;
     el('stop').hidden = false;
     el('again').hidden = true;
