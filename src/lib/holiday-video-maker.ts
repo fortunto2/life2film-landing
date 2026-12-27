@@ -70,6 +70,9 @@ const END_SHOT = 2.5;
 /** No shot shorter than this: a flash of a photo reads as a glitch. */
 export const MIN_SHOT = 1;
 
+/** Most shots a song has room for, at a second each or more (the title shot counts twice). */
+export const shotsThatFit = (songSeconds: number): number => Math.max(1, Math.floor(songSeconds / (MIN_SHOT * 1.25)) - 2);
+
 /**
  * Cut points for `count` items over a song with these beats. Each boundary is the beat nearest its
  * ideal place (never the same beat twice), so every cut lands on the music. Without beats (a song the
@@ -77,8 +80,7 @@ export const MIN_SHOT = 1;
  * does, never past the song.
  */
 export function planShots(items: number, beats: number[], songSeconds: number, per = PER_SHOT): PlannedShot[] {
-  // a song too short for every item keeps the first ones at a second each or more (the title shot counts twice)
-  const count = Math.min(items, Math.max(1, Math.floor(songSeconds / (MIN_SHOT * 1.25)) - 2));
+  const count = Math.min(items, shotsThatFit(songSeconds));
   if (count < 1) return [];
   const weights = Array.from({ length: count }, (_, i) => (i === 0 ? 2 : i === count - 1 && count > 1 ? Math.max(1.5, END_SHOT / per) : 1));
   const want = weights.reduce((a, b) => a + b, 0) * per;
@@ -156,8 +158,11 @@ export interface HolidayOptions {
   max?: number;
   title: string;
   end: string;
-  /** A short line low on shot i («Day 2» on the travel page); none on the holiday one. */
-  captions?: string[];
+  /**
+   * The files the film takes when it has room for `most` (a short song spreads over the whole year too), and a short
+   * line low on each («Day 2» on the travel page). Without it, the first ones and no lines.
+   */
+  pick?: (most: number) => { files: File[]; captions?: string[] };
   shape: Shape;
   /** Our own track (starts at 0) or the person's song (starts at its first drop). */
   songIsOurs: boolean;
@@ -260,9 +265,10 @@ export function makeHolidayVideo(items: File[], song: File | null, o: HolidayOpt
 async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acceleration: Acceleration): Promise<HolidayResult> {
   if (!items.length) throw new Error('Add at least one photo or clip.');
   const { per = PER_SHOT, max = MAX_SHOTS } = o;
-  const used = items.slice(0, max);
   if (song) o.onStage?.('music', 0);
   const music: Beats = song ? await songBeats(song, o.songIsOurs) : { beats: [], bpm: 0, cue: 0, seconds: Infinity };
+  const { files, captions }: ReturnType<NonNullable<HolidayOptions['pick']>> = o.pick?.(Math.min(max, shotsThatFit(music.seconds))) ?? { files: items };
+  const used = files.slice(0, max);
   const plan = planShots(used.length, music.beats, music.seconds, per);
   const duration = plan[plan.length - 1].end;
   // the majority of up to MAX_SHOTS files spread over the film: a year of days is not opened twice
@@ -312,7 +318,7 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
       if (shot.item === plan.length - 1 && plan.length > 1) drawLine(ctx, o.end, W, H, 'end', lineAlpha(t, shot.start + 0.3, duration));
       const into = t - shot.start;
       // a one-second shot has no time to fade a date in and out
-      drawLine(ctx, o.captions?.[shot.item] ?? '', W, H, 'caption', per < PER_SHOT ? 1 : lineAlpha(into, 0.05, length, 0.3, 0.3));
+      drawLine(ctx, captions?.[shot.item] ?? '', W, H, 'caption', per < PER_SHOT ? 1 : lineAlpha(into, 0.05, length, 0.3, 0.3));
       // the film fades to black over its last second
       const fade = Math.min(1, Math.max(0, duration - t));
       if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }

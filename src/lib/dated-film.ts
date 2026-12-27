@@ -69,20 +69,20 @@ export function inOrder(shots: Shot[]): Shot[] {
 /** At most `max` shots, evenly across the trip with its first and last kept: a hundred photos are not cut to day one. */
 export function spread<T>(shots: T[], max: number): T[] {
   if (shots.length <= max) return shots;
-  return Array.from({ length: max }, (_, i) => shots[Math.round((i * (shots.length - 1)) / (max - 1))]);
+  return Array.from({ length: max }, (_, i) => shots[Math.round((i * (shots.length - 1)) / Math.max(1, max - 1))]);
 }
 
 const dayNumber = (d: Date) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
 
 /**
  * The caption of each shot: «Day 3» where the day changes, '' elsewhere. Days count from the first
- * one shot, so a day without a photo leaves its number out. One day in all: no captions.
+ * one of the `whole` trip, so a day the film skips leaves its number out. One day in the film: no captions.
  */
-export function dayCaptions(shots: Shot[], word: (n: number) => string): string[] {
+export function dayCaptions(shots: Shot[], word: (n: number) => string, whole = shots): string[] {
   const days = shots.map((s) => (s.at ? dayNumber(s.at) : null));
   const known = days.filter((d) => d !== null);
   if (new Set(known).size < 2) return shots.map(() => '');
-  const first = Math.min(...known);
+  const first = Math.min(...whole.flatMap((s) => (s.at ? [dayNumber(s.at)] : [])));
   let last: number | null = null;
   return days.map((d) => {
     if (d === null || d === last) return '';

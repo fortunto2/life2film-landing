@@ -325,12 +325,18 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       if (!song) { status(w.needSong, 1, true); toolFailed('run', new Error('no song')); return; }
       const shape = el<HTMLSelectElement>('shape').value as Shape;
       const pct = (f: number) => String(Math.round(f * 100));
-      const film = kind === 'travel' ? spread(shots(), pace.max) : kind === 'year' ? spreadMonths(shots(), short() ? SHORT_SHOTS : pace.max) : shots();
-      const r = await makeHolidayVideo(film.map((s) => s.file), song.file, {
+      const whole = shots(), named = dated && el<HTMLInputElement>('captions').checked;
+      const longest = short() ? SHORT_SHOTS : pace.max;
+      let film = whole;
+      const r = await makeHolidayVideo(whole.map((s) => s.file), song.file, {
         ...pace,
         title: el<HTMLInputElement>('title').value,
         end: el<HTMLInputElement>('endLine').value,
-        captions: !dated || !el<HTMLInputElement>('captions').checked ? undefined : kind === 'daily' ? dateCaptions(film, lang) : kind === 'year' ? monthCaptions(film, lang) : dayCaptions(film, (n) => w.day.replace('{n}', String(n))),
+        pick: (most) => {
+          film = kind === 'travel' ? spread(whole, Math.min(most, longest)) : kind === 'year' ? spreadMonths(whole, Math.min(most, longest)) : whole;
+          const captions = !named ? undefined : kind === 'daily' ? dateCaptions(film, lang) : kind === 'year' ? monthCaptions(film, lang) : dayCaptions(film, (n) => w.day.replace('{n}', String(n)), whole);
+          return { files: film.map((s) => s.file), captions };
+        },
         shape,
         songIsOurs: song.ours,
         onStage: (stage, f) => {

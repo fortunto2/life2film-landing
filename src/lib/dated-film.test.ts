@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dateCaptions, dayCaptions, exifDate, inOrder, monthCaptions, movieDate, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
+import { shotsThatFit } from './holiday-video-maker';
 
 const shot = (name: string, at: Date | null): Shot => ({ file: new File([], name), at });
 const june = (d: number, h = 12) => new Date(2026, 5, d, h);
@@ -101,6 +102,17 @@ describe('a year by months', () => {
     // four months of one shot, then a December of eight: neither year may be left out
     expect(recapYear([...[8, 9, 10, 11].map((m) => at(2025, m)), ...Array(8).fill(at(2026, 11))], new Date(2026, 11, 27))).toEqual({ label: '2025–2026', last: 2026 });
     expect(recapYear([at(2025, 11), ...split.slice(6)], new Date(2026, 11, 27)).label).toBe('2026');
+  });
+  it('days count from the start of the trip, also when the film skips the first one', () => {
+    const trip = [2, 1, 3, 4].map((d) => shot(`j${d}`, june(d)));
+    expect(dayCaptions(spread(trip, 3), (n) => `Day ${n}`, trip)).toEqual(['Day 2', 'Day 3', 'Day 4']);
+  });
+  it('a song with room for one shot or ten: a real shot, and the last month is there', () => {
+    const year = Array.from({ length: 13 }, (_, m) => shot(`m${m}`, new Date(2025, 11 + m, 5)));
+    expect(names(spreadMonths(year, 1))).toEqual(['m0']);
+    expect(names(spread(year, 1))).toEqual(['m0']);
+    const ten = names(spreadMonths(year, shotsThatFit(15)));
+    expect([ten.length, ten[0], ten[9]]).toEqual([10, 'm0', 'm12']);
   });
   it('opens on the very first shot, whatever the length', () => {
     const all = [shot('first', new Date(2026, 0, 1)), ...inMonth(0, 4), ...inMonth(1, 5)];
