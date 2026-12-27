@@ -535,14 +535,14 @@ export const idText: ToolTranslations = {
     searchPhrase: 'Bingkai video online',
     title: 'Tambah Bingkai ke Video Online Gratis — putih atau berwarna',
     description:
-      'Tambahkan bingkai ke video secara online dan gratis: putih, hitam atau berwarna, tipis, sedang atau tebal, gambar utuh di dalamnya. Di browser, tanpa unggah.',
+      'Tambahkan bingkai ke video secara online dan gratis: putih, hitam atau berwarna, tipis, sedang atau tebal, sama lebar di keempat sisi, gambar tidak gepeng. Di browser, tanpa unggah.',
     heading: 'Tambah bingkai',
     accent: 'ke video',
     lede: 'Bingkai rapi di sekeliling gambar.',
-    blurb: 'Bingkai berwarna di sekeliling video, gambar utuh di dalam.',
+    blurb: 'Bingkai berwarna yang rata di sekeliling video, gambar tidak gepeng.',
     featureList: [
       'Enam warna, tiga ketebalan',
-      'Tidak ada yang terpotong',
+      'Bingkai rata, gambar tidak gepeng',
       'Ukuran dan suara sama',
       'Tanpa unggah dan watermark',
     ],

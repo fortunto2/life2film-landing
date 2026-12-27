@@ -535,14 +535,14 @@ export const ptText: ToolTranslations = {
     searchPhrase: 'Borda para vídeo online',
     title: 'Adicionar borda ao vídeo online grátis — moldura branca ou colorida',
     description:
-      'Adicione uma borda a um vídeo online e grátis: branca, preta ou colorida, fina, média ou grossa, com a imagem inteira dentro. No navegador, sem upload.',
+      'Adicione uma borda a um vídeo online e grátis: branca, preta ou colorida, fina, média ou grossa, igual nos quatro lados e sem deformar a imagem. No navegador, sem upload.',
     heading: 'Adicionar borda',
     accent: 'ao vídeo',
     lede: 'Uma moldura limpa ao redor da imagem.',
-    blurb: 'Uma borda colorida ao redor do vídeo, a imagem inteira dentro.',
+    blurb: 'Uma borda colorida uniforme ao redor do vídeo, sem deformar a imagem.',
     featureList: [
       'Seis cores, três espessuras',
-      'Nada é cortado',
+      'Moldura uniforme, sem deformar a imagem',
       'Mesmo tamanho e som',
       'Sem upload nem marca d’água',
     ],

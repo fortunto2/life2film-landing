@@ -535,14 +535,14 @@ export const esText: ToolTranslations = {
     searchPhrase: 'Borde para video online',
     title: 'Añadir borde a un video online gratis — marco blanco o de color',
     description:
-      'Añade un borde a un video online y gratis: blanco, negro o de color, fino, medio o grueso, con toda la imagen dentro. En tu navegador, sin subir.',
+      'Añade un borde a un video online y gratis: blanco, negro o de color, fino, medio o grueso, igual por los cuatro lados y sin deformar la imagen. En tu navegador, sin subir.',
     heading: 'Añadir borde',
     accent: 'al video',
     lede: 'Un marco limpio alrededor de la imagen.',
-    blurb: 'Un borde de color alrededor del video, la imagen entera dentro.',
+    blurb: 'Un borde de color uniforme alrededor del video, sin deformar la imagen.',
     featureList: [
       'Seis colores, tres grosores',
-      'No se recorta nada',
+      'Marco uniforme, sin deformar la imagen',
       'Mismo tamaño y sonido',
       'Sin subidas ni marca de agua',
     ],

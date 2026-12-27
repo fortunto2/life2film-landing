@@ -5,9 +5,23 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, streamStereo, trackStereo } from './audio-io';
 import { splitScreen } from './split-screen';
-import { redrawVideo } from './redraw';
+import { insideBorder, redrawVideo } from './redraw';
 import { WINDOW, heard, removeSilence, renderRanges } from './silence';
 import { replaceBackground } from './video-background';
+
+describe('insideBorder', () => {
+  it('keeps the proportions, an even border and the middle of the picture', () => {
+    for (const [w, h] of [[1080, 1920], [1920, 1080], [1080, 1080], [720, 960]]) for (const share of [0.02, 0.05, 0.09]) {
+      const m = Math.round(Math.min(w, h) * share);
+      const [x, y, sw, sh, dx, dy, dw, dh] = insideBorder(w, h, m);
+      expect([dx, dy, dw, dh]).toEqual([m, m, w - 2 * m, h - 2 * m]);
+      expect(sw / dw).toBeCloseTo(sh / dh, 9);
+      expect([x * 2 + sw, y * 2 + sh].map((v) => Math.round(v * 1e6) / 1e6)).toEqual([w, h]);
+      expect(Math.min(x, y)).toBeCloseTo(0, 9);
+      expect(Math.max(x / w, y / h)).toBeLessThan(0.045);
+    }
+  });
+});
 
 describe('placeBuffer', () => {
   it('a buffer that starts before the render start is cut at its head', () => {

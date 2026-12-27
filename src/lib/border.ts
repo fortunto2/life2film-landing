@@ -1,4 +1,4 @@
-/** A plain coloured border around a video, the picture scaled inside it. */
+/** A plain coloured border around a video, the picture scaled inside it without being squeezed. */
 import { redrawVideo } from './redraw';
 
 /** Border thickness as a share of the short edge, from the size names on the page. */

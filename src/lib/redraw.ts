@@ -21,6 +21,17 @@ export type Decorate = (ctx: OffscreenCanvasRenderingContext2D, t: number, durat
 
 export interface RedrawOptions { fin?: number; fout?: number; decorate?: Decorate; inset?: number; background?: string }
 
+/**
+ * Where a picture of `width` by `height` goes inside an even border of `m` pixels: the source box, then the target box.
+ * An even border leaves a hole of another shape, so two opposite edges lose a sliver (2.3% each at the medium border
+ * of a 9:16 video). Filling the hole with the whole picture squeezed faces by up to 9% (27 Dec 2026).
+ */
+export function insideBorder(width: number, height: number, m: number): [number, number, number, number, number, number, number, number] {
+  const w = width - 2 * m, h = height - 2 * m;
+  const shown = Math.min(width / w, height / h);
+  return [(width - w * shown) / 2, (height - h * shown) / 2, w * shown, h * shown, m, m, w, h];
+}
+
 export interface Redrawn extends SoundEnd { blob: Blob; duration: number }
 
 export function redrawVideo(file: File, o: RedrawOptions, onProgress?: (f: number) => void): Promise<Redrawn> {
@@ -47,7 +58,7 @@ async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-prefer
     if (wrapped) {
       ctx.globalAlpha = fadeGain(t, duration, fin, fout);
       const m = Math.round(Math.min(width, height) * (o.inset ?? 0));
-      ctx.drawImage(wrapped.canvas as OffscreenCanvas, m, m, width - 2 * m, height - 2 * m);
+      ctx.drawImage(wrapped.canvas as OffscreenCanvas, ...insideBorder(width, height, m));
       ctx.globalAlpha = 1;
     }
     o.decorate?.(ctx, t, duration, width, height);
