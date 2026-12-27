@@ -129,7 +129,9 @@ export const SOUND_ENCODER_FAILED_MESSAGE =
 const isRenderFailure = (error: unknown): boolean =>
   isEncoderFailure(error) || (error instanceof Error && /^encoding error\. \(failed to initialize video encode accelerator/i.test(error.message));
 
-const isSoundFailure = (error: unknown): boolean => error instanceof Error && !!(error as Error & { sound?: boolean }).sound;
+const soundFailures = new WeakSet<object>();
+export const markSoundFailure = (error: unknown): void => { if (error instanceof Error) soundFailures.add(error); };
+const isSoundFailure = (error: unknown): boolean => error instanceof Error && soundFailures.has(error);
 
 export function isEncoderFailure(error: unknown): boolean {
   if (!(error instanceof Error)) return false;

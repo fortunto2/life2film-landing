@@ -66,10 +66,9 @@ export async function canvasMp4(width: number, height: number, withAudio: boolea
   output.addVideoTrack(vsource, { frameRate: FPS });
   const asource = acodec ? new AudioBufferSource({ codec: acodec, bitrate: 192_000 }) : null;
   if (asource) output.addAudioTrack(asource);
-  const cancel = async () => { try { await output.cancel(); } catch { /* keep the render error */ } };
-  try { await output.start(); } catch (error) { await cancel(); throw error; }
+  await output.start();
   return {
-    ctx, vsource, asource, cancel,
+    ctx, vsource, asource, cancel: () => output.cancel(),
     finish: async () => {
       await output.finalize();
       if (!sink.size) throw new Error('Nothing was written.');

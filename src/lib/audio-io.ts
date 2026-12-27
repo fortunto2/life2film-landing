@@ -4,6 +4,7 @@
  */
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from './encode';
+import { markSoundFailure } from './failure-text';
 import { lastSource, noteInput } from './source-facts';
 import { track as report } from './track';
 
@@ -217,7 +218,7 @@ export async function addStereo(source: AudioBufferSource, L: Float32Array, R: F
     b.getChannelData(0).set(L.subarray(o, o + len));
     b.getChannelData(1).set(R.subarray(o, o + len));
     // Marked: a video encoder in software would not help a sound encoder that failed (`withSoftwareRetry`).
-    try { await source.add(b); } catch (error) { throw error instanceof Error ? Object.assign(error, { sound: true }) : error; }
+    try { await source.add(b); } catch (error) { markSoundFailure(error); throw error; }
   }
 }
 

@@ -84,6 +84,18 @@ test.each([true, false])('iPhone app hints with standalone=%s', standalone => {
   } finally { vi.unstubAllGlobals(); }
 });
 
+test('cleanup that never answers does not hold the error', async () => {
+  vi.useFakeTimers();
+  try {
+    const { dropRender } = await import('./drop-render');
+    const never = () => new Promise<never>(() => {});
+    let done = false;
+    void dropRender({ cancel: never }, [{ return: never }, null]).then(() => { done = true; });
+    await vi.advanceTimersByTimeAsync(2100);
+    expect(done).toBe(true);
+  } finally { vi.useRealTimers(); }
+});
+
 test('the second run fills the rest of the bar and never stands still', async () => {
   const { progressOverRuns } = await import('../failure-text');
   for (const reached of [0.1, 0.5, 0.95, 1]) {

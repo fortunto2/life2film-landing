@@ -11,6 +11,7 @@
 import type { AudioBufferSource } from 'mediabunny';
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
+import { dropRender } from './decode/drop-render';
 import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
 import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
@@ -275,6 +276,7 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
   const out = await canvasMp4(W, H, true, acceleration);
   const { ctx, vsource, asource } = out;
   const frames = Math.max(1, Math.round(duration * FPS));
+  let framesAt: ReturnType<typeof canvasesAt> | undefined;
   try {
   let frame = 0;
   for (const shot of plan) {
@@ -283,8 +285,6 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
     const length = n / FPS;
     let draw: (k: number) => Promise<void>;
     let sound: [OpenedVideo, number] | null = null;
-    let framesAt: ReturnType<typeof canvasesAt> | undefined;
-    try {
     if (isPhoto(f)) {
       const img = await photoCanvas(f, W, H);
       draw = async (k) => {
@@ -324,9 +324,6 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
       if (frame % 15 === 0) o.onStage?.('render', frame / frames);
       frame++;
     }
-    } finally {
-      try { await framesAt?.return(); } catch { /* keep the render error */ }
-    }
   }
   vsource.close();
 
@@ -338,7 +335,7 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
   const blob = await out.finish();
   return { blob, duration: frame / FPS, shots: plan.length, used: plan.length, bpm: music.bpm, cue: music.cue };
   } catch (error) {
-    try { await out.cancel(); } catch { /* keep the render error */ }
+    await dropRender(out, [framesAt]);
     throw error;
   }
 }

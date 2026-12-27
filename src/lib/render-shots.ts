@@ -6,6 +6,7 @@
 import { loadMediabunny } from './encode';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { FPS, canvasMp4, type OpenedVideo } from './canvas-out';
+import { dropRender } from './decode/drop-render';
 import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
@@ -48,14 +49,14 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
   const clipSound = !!o.keepClipSound && shots.some((s) => opened[s.source_id - 1]?.audio);
   const out = await canvasMp4(W, H, !!o.song || clipSound, acceleration);
   const { ctx, vsource, asource } = out;
+  let iters: (ReturnType<typeof canvasesAt> | null)[] = [];
   try {
   const schedule = frameSchedule(shots);
   // One decoder per clip, fed only that clip's times, in output order.
-  const iters = opened.map((c, i) => {
+  iters = opened.map((c, i) => {
     const ts = schedule.filter((f) => f.source === i).map((f) => Math.min(c.duration - 1e-3, f.t));
     return ts.length ? canvasesAt(c, ts) : null;
   });
-  try {
   for (const [k, f] of schedule.entries()) {
     const next = await iters[f.source]!.next();
     ctx.fillStyle = '#000';
@@ -64,9 +65,6 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
     if (c) { const r = cover(c.width, c.height, W, H); ctx.drawImage(c, r.x, r.y, r.w, r.h); }
     await vsource.add(k / FPS, 1 / FPS);
     if (k % 15 === 0) o.onProgress?.(k / schedule.length);
-  }
-  } finally {
-    for (const it of iters) try { await it?.return(); } catch { /* continue closing */ }
   }
   vsource.close();
   const duration = schedule.length / FPS;
@@ -105,7 +103,7 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
   }
   return { blob: await out.finish(), duration };
   } catch (error) {
-    try { await out.cancel(); } catch { /* keep the render error */ }
+    await dropRender(out, iters);
     throw error;
   }
 }
