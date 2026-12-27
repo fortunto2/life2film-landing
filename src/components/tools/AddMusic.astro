@@ -135,10 +135,23 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
   picker?.addEventListener('change', showPicked);
   showPicked();
 
-  el<HTMLInputElement>('music').addEventListener('change', (e) => {
-    const music = (e.target as HTMLInputElement).files?.[0];
-    if (music) void cue(music);
+  // «Add music» pressed with no song yet: it opens the song picker, and the film is made once a song is there.
+  // 7 of 13 visitors pressed it up to six times and left without a word but «Choose the music first» (27 Dec 2026).
+  // Another video or one of our tracks picked meanwhile is a new choice: that film waits for its own press.
+  let asked = false;
+  const song = el<HTMLInputElement>('music');
+  song.addEventListener('change', async () => {
+    const music = song.files?.[0];
+    if (!music) return;
+    await cue(music);
+    if (asked && song.files?.[0] === music && !ourTrack()) el('run').click();
   });
+  const forget = () => { asked = false; };
+  song.addEventListener('cancel', forget);
+  picker?.addEventListener('change', forget);
+  // at the pick itself: a large video is still being copied when `onFiles` hears of it
+  el('file').addEventListener('change', forget);
+  el('drop').addEventListener('drop', forget);
 
   async function open(chosen: File, status: StatusFn) {
     try {
@@ -160,8 +173,15 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
     onError: (error, [f]) => { toolFailed('run', error, f); return w.failed.replace('{msg}', (explainFailure(error) ?? messageOf(error))); },
     run: async ({ file, status }) => {
       const picked = ourTrack();
-      const music = picked ? await fetchTrack(picked) : el<HTMLInputElement>('music').files?.[0];
-      if (!music) { status(w.needMusic, 1); return; }
+      const music = picked ? await fetchTrack(picked) : song.files?.[0];
+      if (!music) {
+        asked = true;
+        track('music_asked', { placement: 'add-music' });
+        status(w.needMusic, 0);
+        song.click();
+        return;
+      }
+      asked = false;
       status(fill(say.working, { n: 0 }), 0);
       const result = await addMusic(file, music, {
         musicStart: Number(el<HTMLInputElement>('mstart').value) || 0,
