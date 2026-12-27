@@ -125,12 +125,16 @@ export const ENCODER_FAILED_MESSAGE =
 export const SOUND_ENCODER_FAILED_MESSAGE =
   "This device's sound encoder stopped while writing the result. Close other video tabs and apps and try again; if it stops again, use a shorter video.";
 
+/** The same, or the accelerator refused to start: what a canvas render meets, where `nextAttempt` is not asked. */
+const isRenderFailure = (error: unknown): boolean =>
+  isEncoderFailure(error) || (error instanceof Error && /^encoding error\. \(failed to initialize video encode accelerator/i.test(error.message));
+
 const isSoundFailure = (error: unknown): boolean => error instanceof Error && !!(error as Error & { sound?: boolean }).sound;
 
 export function isEncoderFailure(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
-  // The accelerator's sentence after «prefer-hardware» has its own first step in `nextAttempt`.
-  return /^encoding error\.?( \(failed to initialize video encode accelerator\.?\))?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
+  // «Encoding error. (Failed to initialize video encode accelerator.)» has its own retry in `nextAttempt`.
+  return /^encoding error\.?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
 }
 
 export type Acceleration = 'no-preference' | 'prefer-software';
@@ -153,8 +157,8 @@ export async function withSoftwareRetry<T>(run: (acceleration: Acceleration) => 
   try {
     return await run('no-preference');
   } catch (error) {
-    if (!isEncoderFailure(error) || isSoundFailure(error)) throw error;
-    return run('prefer-software').catch(() => { throw error; });
+    if (!isRenderFailure(error) || isSoundFailure(error)) throw error;
+    return run('prefer-software').catch((second) => { throw isSoundFailure(second) ? second : error; });
   }
 }
 
@@ -179,7 +183,7 @@ export function explainFailure(error: unknown): string | null {
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
   if (isDecoderStop(error)) return DECODER_STOPPED_MESSAGE;
-  if (isEncoderFailure(error)) return isSoundFailure(error) ? SOUND_ENCODER_FAILED_MESSAGE : ENCODER_FAILED_MESSAGE;
+  if (isRenderFailure(error)) return isSoundFailure(error) ? SOUND_ENCODER_FAILED_MESSAGE : ENCODER_FAILED_MESSAGE;
   const quota = explainQuota(error);
   if (quota) return quota;
   if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;

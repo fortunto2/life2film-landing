@@ -107,6 +107,11 @@ test('a sound encoder that failed is not answered with a second render', async (
     let runs = 0;
     const error = await withSoftwareRetry(() => { runs++; return addStereo(source, new Float32Array(9), new Float32Array(9)); }).catch((e: unknown) => e);
     expect(explainFailure(error)).toMatch(/sound encoder/);
+    // the picture failed first, the sound in the second run: the person hears about the sound
+    const second = await withSoftwareRetry((a) => a === 'no-preference'
+      ? Promise.reject(new Error('Encoding error. (Failed to initialize video encode accelerator.)'))
+      : addStereo(source, new Float32Array(9), new Float32Array(9))).catch((e: unknown) => e);
+    expect(explainFailure(second)).toMatch(/sound encoder/);
     expect(runs).toBe(1);
   } finally { vi.unstubAllGlobals(); }
 });
