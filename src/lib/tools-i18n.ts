@@ -32,6 +32,8 @@ export interface ToolChrome {
   allTools: string;
   chooseFile: string;
   chooseVideo: string;
+  /** Shown in a tool whose scripts reached the browser from neither host (page/asset-rescue.js). */
+  assetsDead: string;
   dragHint: string;
   download: string;
   otherTools: string;
@@ -87,6 +89,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← All tools',
     chooseFile: 'Choose a file',
     chooseVideo: 'Choose a video file',
+    assetsDead: 'This tool could not load: your network or a blocker stopped its files. Try another network, or turn the VPN or blocker off for life2film.com, and reload the page.',
     dragHint: 'or drag it here',
     download: 'Download',
     otherTools: 'The other tools',
@@ -143,6 +146,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← Todas las herramientas',
     chooseFile: 'Elige un archivo',
     chooseVideo: 'Elige un vídeo',
+    assetsDead: 'Esta herramienta no se pudo cargar: tu red o un bloqueador ha detenido sus archivos. Prueba con otra red, o desactiva la VPN o el bloqueador para life2film.com, y recarga la página.',
     dragHint: 'o arrástralo aquí',
     download: 'Descargar',
     otherTools: 'Las demás herramientas',
@@ -185,6 +189,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← Todas as ferramentas',
     chooseFile: 'Escolha um ficheiro',
     chooseVideo: 'Escolha um vídeo',
+    assetsDead: 'Não foi possível carregar esta ferramenta: a sua rede ou um bloqueador impediu os ficheiros. Tente outra rede, ou desative a VPN ou o bloqueador para life2film.com, e recarregue a página.',
     dragHint: 'ou arraste-o para aqui',
     download: 'Descarregar',
     otherTools: 'As outras ferramentas',
@@ -228,6 +233,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← Semua alat',
     chooseFile: 'Pilih berkas',
     chooseVideo: 'Pilih berkas video',
+    assetsDead: 'Alat ini tidak bisa dimuat: jaringan Anda atau pemblokir menghentikan berkasnya. Coba jaringan lain, atau matikan VPN atau pemblokir untuk life2film.com, lalu muat ulang halaman.',
     dragHint: 'atau seret ke sini',
     download: 'Unduh',
     otherTools: 'Alat lainnya',
@@ -268,6 +274,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← كل الأدوات',
     chooseFile: 'اختر ملفًا',
     chooseVideo: 'اختر ملف فيديو',
+    assetsDead: 'تعذّر تحميل هذه الأداة: شبكتك أو أداة حظر أوقفت ملفاتها. جرّب شبكة أخرى، أو أوقف VPN أو أداة الحظر لموقع life2film.com، ثم أعد تحميل الصفحة.',
     dragHint: 'أو اسحبه إلى هنا',
     download: 'تنزيل',
     otherTools: 'الأدوات الأخرى',
@@ -305,6 +312,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← Все инструменты',
     chooseFile: 'Выберите файл',
     chooseVideo: 'Выберите видеофайл',
+    assetsDead: 'Инструмент не загрузился: сеть или блокировщик не пропустили его файлы. Попробуйте другую сеть или отключите VPN или блокировщик для life2film.com и обновите страницу.',
     dragHint: 'или перетащите сюда',
     download: 'Скачать',
     otherTools: 'Другие инструменты',
@@ -360,6 +368,7 @@ export const CHROME: Record<Lang, ToolChrome> = {
     allTools: '← Tüm araçlar',
     chooseFile: 'Bir dosya seçin',
     chooseVideo: 'Bir video dosyası seçin',
+    assetsDead: "Bu araç yüklenemedi: ağınız veya bir engelleyici dosyalarını durdurdu. Başka bir ağ deneyin ya da life2film.com için VPN'i veya engelleyiciyi kapatıp sayfayı yenileyin.",
     dragHint: 'ya da buraya sürükleyin',
     download: 'İndir',
     otherTools: 'Diğer araçlar',
