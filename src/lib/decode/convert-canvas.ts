@@ -53,7 +53,7 @@ export async function executeCanvas(
           if (cancelled || !picture) throw first;
           const { at, t, duration } = frames[i++];
           // A decoder that drops the damaged end without a word gets its last good picture repeated for the rest.
-          if (Math.abs(picture.timestamp - at) > 0.001) throw first;
+          if (Math.abs(picture.timestamp - at) > 0.00001) throw first;
           const timestamp = t - start;
           options.video.process({
             timestamp,

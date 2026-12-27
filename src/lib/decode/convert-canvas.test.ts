@@ -11,7 +11,7 @@ let longClip = false;
 let stall = false;
 let attempts = 0;
 let missing = false;
-let frozen = false;
+let frozen = 0;
 const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
 const audio = { id: 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
@@ -87,7 +87,7 @@ const library = {
       if (!longClip && !stall) assert.deepEqual(times, [2.25, 2.75]);
       for (const t of times) {
         if (stall && t === 2.75) throw new DOMException('Decoder failure', 'EncodingError');
-        yield missing ? null : { canvas: new Canvas(1080, 2160), timestamp: frozen ? times[0] : t };
+        yield missing ? null : { canvas: new Canvas(1080, 2160), timestamp: frozen ? t - frozen : t };
       }
     }
   },
@@ -175,10 +175,10 @@ test('retry uses the remaining 20% through the last frame', async () => {
 
 test('a decoder that repeats its last good picture to the end is not a saved film', async () => {
   vi.stubGlobal('OffscreenCanvas', Canvas);
-  frozen = true;
   try {
-    await assert.rejects(filters(), e => e === stop);
-  } finally { frozen = false; vi.unstubAllGlobals(); }
+    // A screen recording may hold two pictures a millisecond apart.
+    for (frozen of [0.5, 0.001]) await assert.rejects(filters(), e => e === stop);
+  } finally { frozen = 0; vi.unstubAllGlobals(); }
 });
 
 test('blur starts its second run on clean canvases, and a clean run clears nothing', async () => {
