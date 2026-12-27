@@ -420,6 +420,24 @@ const jsonLd = {
           import { deviceOf } from '../lib/waitlist';
           import { turnstileFor } from 'superduper-site-kit/turnstile-client';
 
+          if (typeof IntersectionObserver !== 'undefined') {
+            const seen = new Set<string>();
+            const observer = new IntersectionObserver((entries) => {
+              for (const { target, isIntersecting, intersectionRatio } of entries) {
+                if (!isIntersecting || intersectionRatio < 0.5) continue;
+                const placement = target.querySelector<HTMLElement>('[data-sda-placement]')?.dataset.sdaPlacement;
+                if (!placement || seen.has(placement)) continue;
+                seen.add(placement);
+                track('offer_seen', { placement });
+              }
+            }, { threshold: 0.5 });
+            const watch = (offer: Element) => { observer.unobserve(offer); observer.observe(offer); };
+            const offers = document.querySelectorAll('#appAfter, [data-apps]');
+            offers.forEach(watch);
+            // A card seen while a job runs (`-wait`) becomes the result's card in place: look again.
+            for (const phase of ['tool:shown', 'tool:saved']) addEventListener(phase, () => offers.forEach(watch));
+          }
+
           // The card after a result, one offer per device: the App Store on an iPhone or iPad, the QR on a
           // computer with «email me the link» under it (and a Studio link on a Mac), and the
           // waitlist on Android. 85% of the people saving a result were on Android, Windows or Linux (CF, 7 days
