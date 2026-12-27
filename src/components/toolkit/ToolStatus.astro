@@ -2,8 +2,17 @@
 /**
  * The status line with its progress bar: ids `status`, `statusText`, `fill` (what `mountTool`
  * writes to). Hidden until the tool says something. `bar={false}` for tools that only report text.
+ * `again` adds the button that `saveResult` (lib/tool-dom.ts) shows once a file was made.
  */
-interface Props { bar?: boolean }
-const { bar = true } = Astro.props;
+import type { Lang } from '../../i18n';
+import { SAVE_AGAIN } from '../../lib/tool-dom';
+
+interface Props { bar?: boolean; again?: boolean; lang?: Lang }
+const { bar = true, again = false, lang = 'en' } = Astro.props;
 ---
 <div id="status" class="status" hidden>{bar && <div class="bar"><span id="fill"></span></div>}<div class="statustext" id="statusText"></div></div>
+{again && <button id="again" type="button" class="ghost" hidden>{SAVE_AGAIN[lang]}</button>}
+
+<style>
+  #again { margin-top: 10px; }
+</style>

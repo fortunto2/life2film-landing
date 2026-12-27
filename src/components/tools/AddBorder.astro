@@ -31,14 +31,15 @@ const COLORS = [['#ffffff', '⬜'], ['#000000', '⬛'], ['#ff2d55', '🟥'], ['#
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <ToolStatus />
+  <ToolStatus again lang={lang} />
 </div>
 
 <script>
   import { mountTool, messageOf } from 'superduper-tools/shell';
   import { explainFailure } from '../../lib/failure-text';
   import { fileChosen, toolFailed, track } from '../../lib/track';
-  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { formatBytes, preciseClock } from '../../lib/encode';
+  import { saveResult } from '../../lib/tool-dom';
   import { addBorder, BORDER } from '../../lib/border';
   import { el, toolWords, baseName } from '../../lib/strings';
   import { savedLine } from '../../lib/sound/sound-end';
@@ -52,7 +53,7 @@ const COLORS = [['#ffffff', '⬜'], ['#000000', '⬛'], ['#ff2d55', '🟥'], ['#
       const color = el<HTMLSelectElement>('color').value;
       const pos = el<HTMLSelectElement>('pos').value as keyof typeof BORDER;
       const { blob, duration, soundEndsAt } = await addBorder(file, pos, color, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
-      saveBlob(blob, `${baseName(file.name)}-border.mp4`);
+      saveResult(blob, `${baseName(file.name)}-border.mp4`);
       track('result_saved', { placement: 'result', pos }, { seconds: Math.round(duration) });
       status(savedLine(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), { soundEndsAt }), 1);
     },
