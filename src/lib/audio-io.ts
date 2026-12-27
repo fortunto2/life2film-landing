@@ -216,7 +216,8 @@ export async function addStereo(source: AudioBufferSource, L: Float32Array, R: F
     const b = new AudioBuffer({ length: len, numberOfChannels: 2, sampleRate: RATE });
     b.getChannelData(0).set(L.subarray(o, o + len));
     b.getChannelData(1).set(R.subarray(o, o + len));
-    await source.add(b);
+    // Marked: a video encoder in software would not help a sound encoder that failed (`withSoftwareRetry`).
+    try { await source.add(b); } catch (error) { throw error instanceof Error ? Object.assign(error, { sound: true }) : error; }
   }
 }
 

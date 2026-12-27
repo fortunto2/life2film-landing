@@ -131,7 +131,7 @@ export async function withSoftwareRetry<T>(run: (acceleration: Acceleration) => 
   try {
     return await run('no-preference');
   } catch (error) {
-    if (!isEncoderFailure(error)) throw error;
+    if (!isEncoderFailure(error) || (error as Error & { sound?: boolean }).sound) throw error;
     return run('prefer-software').catch(() => { throw error; });
   }
 }

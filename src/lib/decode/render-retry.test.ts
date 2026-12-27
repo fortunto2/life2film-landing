@@ -83,3 +83,15 @@ test.each([true, false])('iPhone app hints with standalone=%s', standalone => {
     }
   } finally { vi.unstubAllGlobals(); }
 });
+
+test('a sound encoder that failed is not answered with a second render', async () => {
+  const { addStereo } = await import('../audio-io');
+  const { withSoftwareRetry } = await import('../failure-text');
+  vi.stubGlobal('AudioBuffer', class { getChannelData() { return new Float32Array(48_000); } });
+  try {
+    const source = { add: async () => { throw new Error('Encoding error.'); } } as never;
+    let runs = 0;
+    await expect(withSoftwareRetry(() => { runs++; return addStereo(source, new Float32Array(9), new Float32Array(9)); })).rejects.toThrow('Encoding error.');
+    expect(runs).toBe(1);
+  } finally { vi.unstubAllGlobals(); }
+});

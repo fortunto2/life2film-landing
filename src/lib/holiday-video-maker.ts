@@ -254,7 +254,11 @@ export function makeHolidayVideo(items: File[], song: File | null, o: HolidayOpt
     const position = stage === 'music' ? -1 : stage === 'sound' ? 2 : f;
     if (position > high) { high = position; o.onStage?.(stage, f); }
   };
-  return withSoftwareRetry((acceleration) => makeOnce(items, song, { ...o, onStage }, acceleration));
+  return withSoftwareRetry((acceleration) => {
+    // The first run ended at its sound: the second one counts its frames afresh, or the page would stand still.
+    if (high === 2) high = -1;
+    return makeOnce(items, song, { ...o, onStage }, acceleration);
+  });
 }
 
 async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acceleration: Acceleration): Promise<HolidayResult> {
