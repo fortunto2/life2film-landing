@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { decode } from './draw';
+import { decode, drawFrame } from './draw';
 import { cityName, countryName, distance, exifPlace, findCities, fold, moviePlace, nearestCity, parseCities, readPlaces } from './places';
 import { MAX_STOPS, WORLD, along, fit, planRoute, project, progress, viewAt, type Stop } from './route';
 import { EXAMPLES, stopsFromPhotos, type PlacedShot } from './index';
@@ -188,4 +188,22 @@ describe('the map file', () => {
     for (const [lat, lon] of [[48.85, 2.35], [39.93, 32.86], [55.75, 37.62], [-15.8, -47.9], [-7.8, 110.4]]) expect(inside(lat, lon)).toBe(true);
     for (const [lat, lon] of [[35, 18], [0, -30], [30, -150]]) expect(inside(lat, lon)).toBe(false);
   });
+});
+
+it('draws land at the last Los Angeles pin after three Pacific crossings', () => {
+  const stops = ['Tokyo', 'Los Angeles', 'London', 'Tokyo', 'Los Angeles', 'London', 'Tokyo', 'Los Angeles'].map(stop);
+  const route = planRoute(stops, 'plane', 1920, 1080);
+  const view = viewAt(route, route.duration);
+  const pin = (route.points.at(-1)![0] - view.x) * view.scale + 960;
+  const coast = decode([-11800, 3400, 300, 0, 0, 300], true);
+  const starts: number[] = [];
+  const done = new Error('land filled');
+  const ctx = {
+    fillRect() {}, beginPath() {}, moveTo(x: number) { starts.push(x); },
+    lineTo() {}, closePath() {}, fill() { throw done; },
+  } as unknown as CanvasRenderingContext2D;
+  expect(() => drawFrame(ctx, {
+    world: { land: [coast], lakes: [], borders: [] }, stops, route, look: 'day', title: '', end: '', distance: String,
+  }, route.duration, 1920, 1080)).toThrow(done);
+  expect(starts.at(-1)).toBeCloseTo(pin, 0);
 });

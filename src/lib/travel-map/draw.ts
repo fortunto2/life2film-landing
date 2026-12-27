@@ -54,7 +54,7 @@ type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 function trace(ctx: Ctx, shapes: Shape[], v: View, W: number, H: number): void {
   const left = v.x - W / 2 / v.scale, top = v.y - H / 2 / v.scale, right = left + W / v.scale, bottom = top + H / v.scale;
   ctx.beginPath();
-  for (const shift of [-WORLD, 0, WORLD]) {
+  for (let shift = Math.floor(left / WORLD) * WORLD; shift < right; shift += WORLD) {
     for (const { points, box, closed } of shapes) {
       if (box[2] + shift < left || box[0] + shift > right || box[3] < top || box[1] > bottom) continue;
       if (Math.max(box[2] - box[0], box[3] - box[1]) * v.scale < 1.2) continue;
