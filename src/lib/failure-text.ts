@@ -129,8 +129,8 @@ const isSoundFailure = (error: unknown): boolean => error instanceof Error && !!
 
 export function isEncoderFailure(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
-  // «Encoding error. (Failed to initialize video encode accelerator.)» has its own retry in `nextAttempt`.
-  return /^encoding error\.?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
+  // The accelerator's sentence after «prefer-hardware» has its own first step in `nextAttempt`.
+  return /^encoding error\.?( \(failed to initialize video encode accelerator\.?\))?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
 }
 
 export type Acceleration = 'no-preference' | 'prefer-software';

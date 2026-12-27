@@ -44,7 +44,7 @@ describe('explainFailure', () => {
 describe('an encoder that stopped mid-file', () => {
   const dead = err('OperationError', 'Encoding error.');
   test('its exceptions get a sentence', () => {
-    for (const message of ['Encoding error.', 'Encoder initialization error.', 'Encoder creation failed']) {
+    for (const message of ['Encoding error.', 'Encoding error. (Failed to initialize video encode accelerator.)', 'Encoder initialization error.', 'Encoder creation failed']) {
       expect(explainFailure(err('OperationError', message))).toBe(ENCODER_FAILED_MESSAGE);
     }
   });
