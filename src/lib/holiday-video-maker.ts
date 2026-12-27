@@ -101,10 +101,10 @@ export function planShots(items: number, beats: number[], songSeconds: number, p
   return cuts.map((start, i) => ({ item: i, start, end: i + 1 < cuts.length ? cuts[i + 1] : Math.min(songSeconds, Math.max(start + MIN_SHOT, end)) }));
 }
 
-/** Opacity of a line that fades in from `at` over 0.6 s (and out over the film's last second, for the end line). */
-export function lineAlpha(t: number, at: number, filmEnd = Infinity): number {
-  const a = Math.min(1, Math.max(0, (t - at) / 0.6));
-  const b = Math.min(1, Math.max(0, filmEnd - t));
+/** Opacity of a line that fades in from `at` over `rise` seconds (and out over the last `fall` before `end`). */
+export function lineAlpha(t: number, at: number, end = Infinity, rise = 0.6, fall = 1): number {
+  const a = Math.min(1, Math.max(0, (t - at) / rise));
+  const b = Math.min(1, Math.max(0, (end - t) / fall));
   return Math.min(a, b);
 }
 
@@ -127,7 +127,7 @@ export function wrapWords(text: string, max: number, measure: (s: string) => num
 export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, text: string, W: number, H: number, kind: 'title' | 'end' | 'caption', alpha: number): void {
   if (!text.trim() || alpha <= 0) return;
   const short = Math.min(W, H);
-  const px = Math.round(short * (kind === 'title' ? 0.11 : kind === 'end' ? 0.07 : 0.06));
+  const px = Math.round(short * (kind === 'title' ? 0.11 : kind === 'end' ? 0.07 : 0.08));
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.font = `700 ${px}px "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
@@ -137,17 +137,13 @@ export function drawLine(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderin
   const lh = px * 1.15;
   const middle = H * (kind === 'title' ? 0.62 : kind === 'end' ? 0.5 : 0.8);
   const top = middle - (lh * rows.length) / 2;
-  // a dark wash behind the words so they read on snow and on a bright window alike
-  const g = ctx.createLinearGradient(0, top - lh, 0, top + lh * (rows.length + 1));
-  g.addColorStop(0, 'rgba(0,0,0,0)');
-  g.addColorStop(0.5, 'rgba(0,0,0,0.35)');
-  g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, top - lh, W, lh * (rows.length + 2));
-  ctx.shadowColor = 'rgba(0,0,0,0.6)';
-  ctx.shadowBlur = px * 0.25;
+  // The dark that lets white words read on snow hugs the letters: a wash across the frame is a grey stripe there.
   ctx.fillStyle = '#fff';
-  rows.forEach((r, i) => ctx.fillText(r, W / 2, top + lh * (i + 0.5)));
+  for (const [blur, dark] of [[0.6, 0.6], [0.16, 0.7]]) {
+    ctx.shadowColor = `rgba(0,0,0,${dark})`;
+    ctx.shadowBlur = px * blur;
+    rows.forEach((r, i) => ctx.fillText(r, W / 2, top + lh * (i + 0.5)));
+  }
   ctx.restore();
 }
 
@@ -316,7 +312,7 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
       if (shot.item === plan.length - 1 && plan.length > 1) drawLine(ctx, o.end, W, H, 'end', lineAlpha(t, shot.start + 0.3, duration));
       const into = t - shot.start;
       // a one-second shot has no time to fade a date in and out
-      drawLine(ctx, o.captions?.[shot.item] ?? '', W, H, 'caption', per < PER_SHOT ? 1 : lineAlpha(into, 0.1, length));
+      drawLine(ctx, o.captions?.[shot.item] ?? '', W, H, 'caption', per < PER_SHOT ? 1 : lineAlpha(into, 0.05, length, 0.3, 0.3));
       // the film fades to black over its last second
       const fade = Math.min(1, Math.max(0, duration - t));
       if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }

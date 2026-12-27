@@ -121,17 +121,21 @@ const monthKey = (s: Shot) => (s.at ? s.at.getFullYear() * 12 + s.at.getMonth() 
  */
 export function spreadMonths(shots: Shot[], max: number): Shot[] {
   if (shots.length <= max) return shots;
-  const months = new Map<number | null, Shot[]>();
+  let months = new Map<number | null, Shot[]>();
   for (const s of shots) months.set(monthKey(s), [...(months.get(monthKey(s)) ?? []), s]);
+  // more months than places: an even walk that keeps the first and the last one, never the film's end cut off;
+  // files without a date go first, unless the person put one of them at the front
+  if (months.size > max) { if (monthKey(shots[0]) !== null) months.delete(null); months = new Map(spread([...months], max)); }
   const quota = new Map([...months.keys()].map((m) => [m, 0]));
   for (let left = max; left > 0;) {
     for (const [m, all] of months) {
       if (left > 0 && quota.get(m)! < all.length) { quota.set(m, quota.get(m)! + 1); left--; }
     }
   }
-  return [...months].flatMap(([m, all]) => {
+  return [...months].flatMap(([m, all], i) => {
     const n = quota.get(m)!;
-    return n === 1 ? [all[Math.floor(all.length / 2)]] : n === 0 ? [] : spread(all, n);
+    // the film opens on the shot the page shows under its title
+    return n === 1 ? [all[i === 0 ? 0 : Math.floor(all.length / 2)]] : n === 0 ? [] : spread(all, n);
   });
 }
 
@@ -146,12 +150,31 @@ export function monthCaptions(shots: Shot[], lang: Lang): string[] {
   });
 }
 
-/** The year the film is about: the one most shots come from; undated ones say the year that is ending. */
-export function recapYear(shots: Shot[], now: Date): number {
-  const count = new Map<number, number>();
-  for (const s of shots) if (s.at) count.set(s.at.getFullYear(), (count.get(s.at.getFullYear()) ?? 0) + 1);
-  const top = [...count].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
-  return top ? top[0] : now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear();
+/**
+ * The year the film is about: the one most shots come from; undated ones say the year that is ending.
+ * «2025–2026» when the year next to it has at least a third as many shots, or two months and a third as many
+ * (the film shares itself between the months): July to June is nobody's one year, a stray photo is not a second one.
+ */
+export function recapYear(shots: Shot[], now: Date): { label: string; last: number } {
+  const years = new Map<number, { shots: number; months: Set<number> }>();
+  for (const { at } of shots) {
+    if (!at) continue;
+    const y = years.get(at.getFullYear()) ?? { shots: 0, months: new Set<number>() };
+    y.shots++;
+    y.months.add(at.getMonth());
+    years.set(at.getFullYear(), y);
+  }
+  const top = [...years].sort((a, b) => b[1].shots - a[1].shots || b[0] - a[0])[0];
+  if (!top) { const y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(); return { label: String(y), last: y }; }
+  const [y, most] = top;
+  const beside = [y + 1, y - 1].filter((k) => {
+    const next = years.get(k);
+    return next && (next.shots * 3 >= most.shots || (next.months.size > 1 && next.months.size * 3 >= most.months.size));
+  });
+  // three years or more are no range of two: the busiest one names them, as it always did
+  if (beside.length !== 1) return { label: String(y), last: y };
+  const last = Math.max(y, beside[0]);
+  return { label: `${last - 1}–${last}`, last };
 }
 
 /** «Our trip, June 2026» from the shots' dates; without dates, the words alone. */

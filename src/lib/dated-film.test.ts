@@ -73,8 +73,8 @@ describe('a year by months', () => {
     expect(new Set(picked).size).toBe(30);
     expect(inOrder(picked)).toEqual(picked);
   });
-  it('more months than shots: one from each until the film is full; few files: all of them', () => {
-    expect(perMonth(spreadMonths([...inMonth(0, 5), ...inMonth(1, 5), ...inMonth(2, 5)], 2))).toEqual({ 0: 1, 1: 1 });
+  it('more months than shots: one from each, the first and the last kept; few files: all of them', () => {
+    expect(perMonth(spreadMonths([...inMonth(0, 5), ...inMonth(1, 5), ...inMonth(2, 5)], 2))).toEqual({ 0: 1, 2: 1 });
     expect(spreadMonths(inMonth(0, 3), 30)).toHaveLength(3);
   });
   it('a month is named on its first shot, in the page language, capitalised', () => {
@@ -86,9 +86,33 @@ describe('a year by months', () => {
     expect(monthCaptions([shot('a', new Date(2025, 0, 3)), shot('b', new Date(2026, 0, 3))], 'en')).toEqual(['January', 'January']);
   });
   it('the year is the one most shots come from; without dates, the one that is ending', () => {
-    expect(recapYear([shot('old', new Date(2019, 1, 1)), ...inMonth(3, 2)], new Date(2027, 0, 5))).toBe(2026);
-    expect(recapYear([], new Date(2027, 0, 5))).toBe(2026);
-    expect(recapYear([], new Date(2026, 11, 22))).toBe(2026);
+    expect(recapYear([shot('old', new Date(2019, 1, 1)), ...inMonth(3, 2)], new Date(2027, 0, 5))).toEqual({ label: '2026', last: 2026 });
+    expect(recapYear([], new Date(2027, 0, 5)).label).toBe('2026');
+    expect(recapYear([], new Date(2026, 11, 22)).label).toBe('2026');
+  });
+  it('names both years of a film from July to June, one stray December keeps the one year', () => {
+    const at = (y: number, m: number) => shot(`${y}-${m}`, new Date(y, m, 5));
+    const split = [6, 7, 8, 9, 10, 11].map((m) => at(2025, m)).concat([0, 1, 2, 3, 4, 5].map((m) => at(2026, m)));
+    expect(recapYear(split, new Date(2026, 11, 27))).toEqual({ label: '2025–2026', last: 2026 });
+    expect(recapYear([...split.slice(0, 6).flatMap((x) => [x, x, x, x]), ...split.slice(6)], new Date(2026, 11, 27)).label).toBe('2025–2026');
+    expect(recapYear([at(2025, 0), ...Array(120).fill(at(2026, 0))], new Date(2026, 11, 27)).label).toBe('2026');
+    const three = [2024, 2025].flatMap((y) => [0, 1, 2, 3, 4, 5].map((m) => at(y, m)));
+    expect(recapYear([...three, at(2025, 5), at(2026, 0), at(2026, 1)], new Date(2026, 11, 27)).label).toBe('2025');
+    // four months of one shot, then a December of eight: neither year may be left out
+    expect(recapYear([...[8, 9, 10, 11].map((m) => at(2025, m)), ...Array(8).fill(at(2026, 11))], new Date(2026, 11, 27))).toEqual({ label: '2025–2026', last: 2026 });
+    expect(recapYear([at(2025, 11), ...split.slice(6)], new Date(2026, 11, 27)).label).toBe('2026');
+  });
+  it('opens on the very first shot, whatever the length', () => {
+    const all = [shot('first', new Date(2026, 0, 1)), ...inMonth(0, 4), ...inMonth(1, 5)];
+    expect(names(spreadMonths(all, 2))[0]).toBe('first');
+  });
+  it('keeps the first and the last month when there are more months than places', () => {
+    const at = (y: number, m: number) => shot(`${y}-${m}`, new Date(y, m, 5));
+    const long = Array.from({ length: 14 }, (_, i) => at(2025 + Math.floor((i + 5) / 12), (i + 5) % 12));
+    const kept = names(spreadMonths([...long, shot('undated', null)], 12));
+    expect(kept).toHaveLength(12);
+    expect([kept[0], kept[11]]).toEqual(['2025-5', '2026-6']);
+    expect(names(spreadMonths([shot('cover', null), ...long], 12))[0]).toBe('cover');
   });
 });
 
