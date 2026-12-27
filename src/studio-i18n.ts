@@ -71,7 +71,7 @@ export const studio: Record<string, Record<string, string>> = {
       'This is a new native app that replaces the earlier Studio. It edits the .otio file and never your footage: originals are only read. Expect rough edges. The earlier app stays in the release list as 0.3.',
     betaContact: 'Found something broken?',
     countsBody:
-      'Studio counts, with no names, files or words, how many people open it and which parts they use (a film opened, an agent let in, a film written), so we know what to fix first. Life2Film Studio > Share Anonymous Usage Counts turns it off.',
+      'Studio counts, with no names, files or words, how many people open it and which parts they use (a film opened, an agent let in, a film written), so we know what to fix first. Life2Film Studio > Share Anonymous Usage Counts turns it off. Once a day it also reads the public list of releases on GitHub, to tell you of a new version; that request says nothing about you, and Tell Me About New Versions turns it off.',
   },
   ru: {
     metaTitle: 'Life2Film Studio — видеоредактор для Mac, где монтирует агент (бета)',
@@ -142,7 +142,7 @@ export const studio: Record<string, Record<string, string>> = {
       'Это новое нативное приложение на смену прежнему Studio. Оно правит файл .otio и никогда не трогает ваши ролики: исходники только читаются. Шероховатости будут. Прежнее приложение осталось в списке версий как 0.3.',
     betaContact: 'Что-то сломалось?',
     countsBody:
-      'Studio считает, без имён, файлов и слов, сколько людей его открывают и какими частями пользуются (открыт фильм, пущен агент, записан фильм), чтобы мы знали, что чинить первым. Выключается в Life2Film Studio > Share Anonymous Usage Counts.',
+      'Studio считает, без имён, файлов и слов, сколько людей его открывают и какими частями пользуются (открыт фильм, пущен агент, записан фильм), чтобы мы знали, что чинить первым. Выключается в Life2Film Studio > Share Anonymous Usage Counts. Раз в день приложение также читает открытый список версий на GitHub, чтобы сказать о новой; о вас в этом запросе ничего нет, выключается в Tell Me About New Versions.',
   },
   tr: {
     metaTitle: "Life2Film Studio — Mac için ajan öncelikli video düzenleyici (beta)",
@@ -213,7 +213,7 @@ export const studio: Record<string, Record<string, string>> = {
       "Bu, önceki Studio'nun yerini alan yeni bir yerel uygulama. .otio dosyasını düzenler, çekimlerinize asla dokunmaz: orijinaller yalnızca okunur. Pürüzler olacaktır. Önceki uygulama sürüm listesinde 0.3 olarak duruyor.",
     betaContact: "Bozuk bir şey mi buldunuz?",
     countsBody:
-      "Studio, isim, dosya ya da söz olmadan, kaç kişinin onu açtığını ve hangi kısımlarını kullandığını sayar (film açıldı, ajan içeri alındı, film yazıldı); böylece önce neyi düzelteceğimizi biliriz. Life2Film Studio > Share Anonymous Usage Counts ile kapatılır.",
+      "Studio, isim, dosya ya da söz olmadan, kaç kişinin onu açtığını ve hangi kısımlarını kullandığını sayar (film açıldı, ajan içeri alındı, film yazıldı); böylece önce neyi düzelteceğimizi biliriz. Life2Film Studio > Share Anonymous Usage Counts ile kapatılır. Günde bir kez de yeni bir sürümü haber vermek için GitHub'daki herkese açık sürüm listesini okur; bu istekte sizinle ilgili hiçbir şey yoktur, Tell Me About New Versions ile kapatılır.",
   },
 };
 
