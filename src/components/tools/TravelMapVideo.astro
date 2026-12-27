@@ -52,7 +52,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <ToolStatus />
+  <ToolStatus again lang={lang} />
 </div>
 
 <style>
@@ -80,9 +80,9 @@ const words = WORDS[lang] ?? WORDS.en!;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { el, toolWords } from '../../lib/strings';
-  import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { formatBytes, preciseClock } from '../../lib/encode';
   import { explainFailure } from '../../lib/failure-text';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick, saveResult } from '../../lib/tool-dom';
   import { keepReadable, newPick } from 'superduper-tools/shell';
   import { fetchTrack } from '../../lib/site-tracks';
   import { openPhoto } from '../../lib/photo';
@@ -277,7 +277,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(w.render.replace('{n}', '0'), 0.02);
       const { blob, duration } = await renderMap(film, shape, song ? await fetchTrack(song) : null, (stage, f) =>
         stage === 'render' ? status(w.render.replace('{n}', String(Math.round(f * 100))), 0.02 + f * 0.93) : status(w.sound, 0.96));
-      saveBlob(blob, 'life2film-travel-map.mp4');
+      saveResult(blob, 'life2film-travel-map.mp4');
       track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), look: film.look, by: pick('by'), song: song || 'none', sample: String(sample) }, { stops: stops.length, photos: stops.filter((s) => s.picture).length, km: Math.round(film.route.km), seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10 });
       status(w.saved.replace('{len}', preciseClock(duration)).replace('{size}', formatBytes(blob.size)), 1);
     } catch (error) { fail('run', error); } finally {

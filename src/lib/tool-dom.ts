@@ -5,7 +5,10 @@
  */
 
 import type { StatusFn } from 'superduper-tools/shell';
+import type { Lang } from '../i18n';
+import { saveBlob } from './encode';
 import { fill } from './strings';
+import { track } from './track';
 
 /**
  * Show `message` in the status line; `fraction` (0..1) moves the bar; `isError` styles it as a failure.
@@ -98,4 +101,22 @@ export const unreadable = (error: unknown): boolean =>
  */
 export function filesPicker(input: { accept: string }): void {
   if (!/audio\//.test(input.accept)) input.accept += ',audio/*';
+}
+
+/**
+ * «Save again» under a finished result. A phone asks before it downloads, and one tap on Cancel lost a film
+ * that took minutes to make. The button (`<ToolStatus again lang={lang} />`) hands over the same file, with no
+ * second render; the file is kept until the next run starts.
+ */
+export const SAVE_AGAIN: Record<Lang, string> = {
+  en: 'Save again', ru: 'Сохранить ещё раз', es: 'Guardar otra vez', pt: 'Salvar de novo', id: 'Simpan lagi', tr: 'Yeniden indir', ar: 'احفظ مرة أخرى',
+};
+
+export function saveResult(blob: Blob, name: string): void {
+  saveBlob(blob, name);
+  const button = document.getElementById('again');
+  if (!button) return;
+  button.onclick = () => { saveBlob(blob, name); track('save_again', { placement: 'result' }); };
+  button.hidden = false;
+  document.getElementById('run')?.addEventListener('click', () => { button.hidden = true; button.onclick = null; }, { once: true });
 }

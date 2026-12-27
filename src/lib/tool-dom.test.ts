@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dropHover, filesPicker, hideStatus, readFailure, showStatus, unreadable } from './tool-dom';
+
+const saved = vi.hoisted(() => [] as [Blob, string][]);
+vi.mock('./encode', () => ({ saveBlob: (b: Blob, n: string) => saved.push([b, n]) }));
+import { dropHover, filesPicker, hideStatus, readFailure, saveResult, showStatus, unreadable } from './tool-dom';
 
 /** The elements ToolStatus.astro renders, as plain objects: vitest runs without a DOM. */
 function fakePage({ bar = true }: { bar?: boolean } = {}) {
@@ -126,4 +129,19 @@ describe('readFailure', () => {
   it('says an empty file is empty, whatever the error', () => {
     expect(readFailure(new File([], 'a.mov'), new Error('boom'), 'No — {reason}', 'Empty.', 'Hint.')).toBe('Empty.');
   });
+});
+
+it('hands over the same file again without a second render, until the next run starts', () => {
+  const again = { hidden: true, onclick: null as null | (() => void) };
+  let run = () => {};
+  vi.stubGlobal('document', { getElementById: (id: string) => (id === 'again' ? again : { addEventListener: (_: string, f: () => void) => { run = f; } }) });
+  const film = new Blob(['film']);
+  saveResult(film, 'a.mp4');
+  expect(again.hidden).toBe(false);
+  again.onclick!();
+  expect(saved).toEqual([[film, 'a.mp4'], [film, 'a.mp4']]);
+  expect(saved[1][0]).toBe(film);
+  run();
+  expect(again.hidden).toBe(true);
+  expect(again.onclick).toBeNull();
 });
