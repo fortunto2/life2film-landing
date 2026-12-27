@@ -10,6 +10,7 @@ import * as strings from '../strings';
 import * as toolDom from '../tool-dom';
 import * as clips from '../clips';
 import * as modeSwitch from '../mode-switch';
+import { isFileLost } from '../encode';
 import { SPLITTER } from '../splitter-i18n';
 import * as timeline from '../timeline-export';
 import { STATUS } from '../tools-i18n';
@@ -384,7 +385,7 @@ describe('video splitter', () => {
     });
     const said: string[] = [];
     const tool = mount('VideoSplitter', WORDS[lang], {
-      clips, 'mode-switch': modeSwitch, 'timeline-export': timeline, encode: { encode },
+      clips, 'mode-switch': modeSwitch, 'timeline-export': timeline, encode: { encode, isFileLost },
       'tool-dom': { ...toolDom, showStatus: (...args: Parameters<typeof toolDom.showStatus>) => { said.push(args[0]); toolDom.showStatus(...args); } },
       frames: { openVideo, samplePlan: () => [0, duration / 2], centerPixel: () => ({ r: 0, g: 0, b: 0 }), refineBoundary: async (_: unknown, at: number) => at },
       engine: { loadEngine: async () => ({ score_frame: () => '{"score":1,"vector":[1]}' }) },
@@ -406,6 +407,28 @@ describe('video splitter', () => {
       expect(Object.keys(words), lang).toEqual(Object.keys(WORDS.en));
       for (const [key, text] of Object.entries(words)) expect(key === 'oneShot' ? [] : slots(text), `${lang} ${key}`).toEqual(slots(WORDS.en[key]));
     }
+  });
+
+  it('cuts from the picked file when the browser has deleted our copy of it, and only then', async () => {
+    const lost = () => new DOMException('gone', 'NotFoundError');
+    const tool = page({ settings: { mode: 'parts' } });
+    const picked = video('a.mp4'), copy = video('a.mp4');
+    tool.shell.keepReadable.mockResolvedValueOnce([copy]);
+    tool.drop(picked);
+    await settle();
+    tool.encode.mockRejectedValueOnce(lost());
+    tool.el('downloadAll').fire('click');
+    await settle();
+    expect(tool.encode.mock.calls.map(([file]) => file === picked)).toEqual([false, true, true]);
+    expect(tool.saved).toHaveLength(2);
+    expect(tool.toolFailed).not.toHaveBeenCalled();
+    // The picked file is lost as well: one honest failure, no second round.
+    tool.encode.mockClear();
+    tool.encode.mockRejectedValueOnce(lost());
+    tool.el('downloadAll').fire('click');
+    await settle();
+    expect(tool.encode).toHaveBeenCalledTimes(1);
+    expect(tool.toolFailed).toHaveBeenCalledTimes(1);
   });
 
   it('shows a Russian and an Arabic visitor nothing in English, from the pick to the saved clips', async () => {

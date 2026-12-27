@@ -164,7 +164,7 @@ const words = WORDS[lang];
     import { fileChosen, toolFailed, track } from '../../lib/track';
     import { keepReadable, newPick } from 'superduper-tools/shell';
     import { toolStrings, toolWords, fill, el, baseName } from '../../lib/strings';
-    import { encode, saveBlob } from '../../lib/encode';
+    import { encode, isFileLost, saveBlob } from '../../lib/encode';
     import { loadEngine } from '../../lib/engine';
     import { openVideo, samplePlan, centerPixel, refineBoundary, type VideoSource } from '../../lib/frames';
     import { detectShots } from '../../lib/shots';
@@ -190,6 +190,7 @@ const words = WORDS[lang];
     let shots: Shot[] = [];
     let clips: Clip[] = [];
     let sourceFile: File | null = null;
+    let original: File | null = null; // as picked; `sourceFile` is our copy of it, which a phone short of space deletes
     let videoDuration = 0;
     let fileName = 'video';
     let busy = false;
@@ -461,7 +462,7 @@ const words = WORDS[lang];
 
       // Pinned for the whole export: `start()` is guarded by `busy`, but reading module state per
       // iteration is still one dropped file away from cutting the wrong video.
-      const file = sourceFile;
+      let file = sourceFile;
       const name = fileName;
       const kind = mode() === 'scenes' ? 'clip' : 'part';
       const vertical = wantsVertical();
@@ -475,11 +476,18 @@ const words = WORDS[lang];
 
           // Through `encode`, not mediabunny by hand: the H.264-first codec choice, the hardware
           // hint and the readable "cannot encode" reasons all live there.
-          const blob = await encode(file, {
+          const cut = (from: File) => encode(from, {
             container: 'mp4',
             trim: { start: clip.start, end: clip.end },
             ...(vertical ? { width: 1080, height: 1920, fit: 'cover' as const } : {}),
             onProgress: encoding,
+          });
+          const blob = await cut(file).catch((error) => {
+            if (!original || file === original || !isFileLost(error)) throw error;
+            // Our copy is gone: the picked file may still be readable, and the later clips go on with it.
+            file = sourceFile = original;
+            track('copy_lost', { placement: 'save' });
+            return cut(file);
           });
 
           saveBlob(blob, `${name}-${kind}-${index + 1}${vertical ? '-9x16' : ''}.mp4`);
@@ -539,7 +547,9 @@ const words = WORDS[lang];
       const pick = (lastPick = newPick());
       status(say.reading, 0.05);
       const [kept] = await keepReadable([file], pick);
-      if (pick === lastPick) start(kept);
+      if (pick !== lastPick) return;
+      if (!busy) original = file;
+      start(kept);
     }
 
     onPick(fileInput, ([file]) => void take(file, 'picker'));
