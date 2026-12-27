@@ -84,6 +84,20 @@ test.each([true, false])('iPhone app hints with standalone=%s', standalone => {
   } finally { vi.unstubAllGlobals(); }
 });
 
+test('the second run fills the rest of the bar and never stands still', async () => {
+  const { progressOverRuns } = await import('../failure-text');
+  for (const reached of [0.1, 0.5, 0.95, 1]) {
+    const seen: number[] = [];
+    const progress = progressOverRuns((f) => seen.push(f));
+    progress('no-preference', reached);
+    for (let k = 0; k <= 20; k++) progress('prefer-software', k / 20);
+    const second = seen.slice(1);
+    expect(second[0]).toBeCloseTo(Math.min(reached, 0.9));
+    expect(second.at(-1)).toBeCloseTo(1);
+    expect(second.every((f, i) => i === 0 || f > second[i - 1])).toBe(true);
+  }
+});
+
 test('a sound encoder that failed is not answered with a second render', async () => {
   const { addStereo } = await import('../audio-io');
   const { withSoftwareRetry } = await import('../failure-text');

@@ -6,7 +6,7 @@
 import { loadMediabunny } from './encode';
 import { RATE, pushStereo, trackStereo } from './audio-io';
 import { FPS, canvasMp4, type OpenedVideo } from './canvas-out';
-import { withSoftwareRetry, type Acceleration } from './failure-text';
+import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
 
@@ -39,11 +39,8 @@ export interface RenderOptions {
 
 /** When the encoder gives up on the frames, once more in software: auto-montage on Windows, 4 in the week to 27 Dec 2026. */
 export function renderShots(opened: OpenedVideo[], shots: Shot[], o: RenderOptions): Promise<{ blob: Blob; duration: number }> {
-  let high = -1;
-  const onProgress = (f: number) => {
-    if (f > high) { high = f; o.onProgress?.(f); }
-  };
-  return withSoftwareRetry((acceleration) => renderOnce(opened, shots, { ...o, onProgress }, acceleration));
+  const progress = progressOverRuns((f) => o.onProgress?.(f));
+  return withSoftwareRetry((acceleration) => renderOnce(opened, shots, { ...o, onProgress: (f) => progress(acceleration, f) }, acceleration));
 }
 
 async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions, acceleration: Acceleration): Promise<{ blob: Blob; duration: number }> {

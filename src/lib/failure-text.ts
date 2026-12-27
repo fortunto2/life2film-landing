@@ -126,6 +126,19 @@ export function isEncoderFailure(error: unknown): boolean {
 
 export type Acceleration = 'no-preference' | 'prefer-software';
 
+/**
+ * Progress of a render that may run twice: the software run fills what the first one left of the bar,
+ * at least its last tenth, so the number keeps moving through the whole second run.
+ */
+export function progressOverRuns(show: (f: number) => void): (acceleration: Acceleration, f: number) => void {
+  let reached = 0;
+  return (acceleration, f) => {
+    if (acceleration === 'no-preference') { reached = f; show(f); return; }
+    const from = Math.min(reached, 0.9);
+    show(from + (1 - from) * f);
+  };
+}
+
 /** Run a canvas render; when the encoder fails, once more with the software one. The first error is the one kept. */
 export async function withSoftwareRetry<T>(run: (acceleration: Acceleration) => Promise<T>): Promise<T> {
   try {

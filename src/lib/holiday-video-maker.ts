@@ -11,7 +11,7 @@
 import type { AudioBufferSource } from 'mediabunny';
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
-import { withSoftwareRetry, type Acceleration } from './failure-text';
+import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
 import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
@@ -249,16 +249,15 @@ export async function laySong(asource: AudioBufferSource, song: File, seconds: n
 
 /** `song` null: every clip keeps its own sound, and nothing but `max` bounds the length. */
 export function makeHolidayVideo(items: File[], song: File | null, o: HolidayOptions): Promise<HolidayResult> {
-  let high = -Infinity;
-  const onStage: HolidayOptions['onStage'] = (stage, f) => {
-    const position = stage === 'music' ? -1 : stage === 'sound' ? 2 : f;
-    if (position > high) { high = position; o.onStage?.(stage, f); }
-  };
-  return withSoftwareRetry((acceleration) => {
-    // The first run ended at its sound: the second one counts its frames afresh, or the page would stand still.
-    if (high === 2) high = -1;
-    return makeOnce(items, song, { ...o, onStage }, acceleration);
-  });
+  const progress = progressOverRuns((f) => o.onStage?.('render', f));
+  return withSoftwareRetry((acceleration) => makeOnce(items, song, {
+    ...o,
+    onStage: (stage, f) => {
+      if (stage === 'render') progress(acceleration, f);
+      // The second run analyses the same song again: the page keeps what it showed.
+      else if (stage === 'sound' || acceleration === 'no-preference') o.onStage?.(stage, f);
+    },
+  }, acceleration));
 }
 
 async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acceleration: Acceleration): Promise<HolidayResult> {

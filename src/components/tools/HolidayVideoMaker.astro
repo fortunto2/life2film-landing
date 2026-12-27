@@ -311,7 +311,6 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const shape = el<HTMLSelectElement>('shape').value as Shape;
       const pct = (f: number) => String(Math.round(f * 100));
       const film = kind === 'travel' ? spread(shots(), pace.max) : kind === 'year' ? spreadMonths(shots(), pace.max) : shots();
-      let bar = 0; // a second run in software counts its frames again, the bar never goes back
       const r = await makeHolidayVideo(film.map((s) => s.file), song.file, {
         ...pace,
         title: el<HTMLInputElement>('title').value,
@@ -321,8 +320,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
         songIsOurs: song.ours,
         onStage: (stage, f) => {
           if (stage === 'music') status(w.music, 0.02);
-          else if (stage === 'render') status(w.render.replace('{n}', pct(f)), (bar = Math.max(bar, 0.05 + f * 0.85)));
-          else status(w.sound, (bar = 0.93));
+          else if (stage === 'render') status(w.render.replace('{n}', pct(f)), 0.05 + f * 0.85);
+          else status(w.sound, 0.93);
         },
       });
       saveBlob(r.blob, `life2film-${kind === 'christmas' ? 'holiday' : kind}.mp4`);
