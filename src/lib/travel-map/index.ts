@@ -31,8 +31,10 @@ export interface PlacedShot { file: File; at: Date | null; place: Point }
 /**
  * The stops a pile of photos makes: in the order they were taken, a new stop where one is more than
  * `apart` km from the stop before. Too many for one film, and the same walk is done with longer steps.
+ * With no room (`max` under 1) there are none: any photo makes at least one stop, however long the steps.
  */
 export function stopsFromPhotos(shots: PlacedShot[], cities: City[], max: number): { place: Point; city: City | null; shots: PlacedShot[] }[] {
+  if (max < 1) return [];
   const order = [...shots].sort((a, b) => (a.at ? +a.at : Infinity) - (b.at ? +b.at : Infinity) || 0);
   for (let apart = 30; ; apart *= 1.6) {
     const stops: { place: Point; city: City | null; shots: PlacedShot[] }[] = [];

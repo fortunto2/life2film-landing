@@ -40,7 +40,10 @@ function toSrgb(d: Uint8ClampedArray) {
 
 scope.onmessage = async (e: MessageEvent<{ file: Blob; js: string; wasm: string }>) => {
   try {
-    const lib = await (heif ??= load(e.data.js, e.data.wasm));
+    const lib = await (heif ??= load(e.data.js, e.data.wasm).catch((error) => {
+      heif = null; // the worker outlives a failed download, and the next photo may get through
+      throw error;
+    }));
     const bytes = await e.data.file.arrayBuffer();
     const images = new lib.HeifDecoder().decode(bytes);
     const image = images.find((i) => i.is_primary()) ?? images[0];

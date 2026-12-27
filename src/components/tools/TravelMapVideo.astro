@@ -217,10 +217,16 @@ const words = WORDS[lang] ?? WORDS.en!;
   });
 
   // --- the trip's photos ---
+  const room = () => (sample ? MAX_STOPS : MAX_STOPS - stops.length);
+  function full(file: File) {
+    status(w.full.replace('{n}', String(MAX_STOPS)), 1, true);
+    toolFailed('open', new Error('the route is full'), file);
+  }
   async function addFiles(files: File[], how: 'picker' | 'drop') {
     const all = files.filter((f) => isPhoto(f) || f.type.startsWith('video/') || /\.(mp4|mov|m4v)$/i.test(f.name));
     if (!all.length || busy) return;
     fileChosen(all[0], how);
+    if (room() < 1) { full(all[0]); return; }
     try {
       await ready;
       const kept = await keepReadable(all, newPick());
@@ -231,12 +237,14 @@ const words = WORDS[lang] ?? WORDS.en!;
         if (where) shots.push({ file, at, place: where });
       }
       if (!shots.length) { status(w.noplace, 1, true); toolFailed('open', new Error('no place in the files'), all[0]); return; }
-      const made = stopsFromPhotos(shots, cities, sample ? MAX_STOPS : MAX_STOPS - stops.length);
-      const more = await Promise.all(made.map(async (m): Promise<Stop> => {
+      if (room() < 1) { full(all[0]); return; } // places were typed while the photos were read
+      const more: Stop[] = [];
+      // One at a time: a 48 MP photo is about 190 MB open, and fifteen at once can cost a phone its tab.
+      for (const m of stopsFromPhotos(shots, cities, room())) {
         const photos = m.shots.filter((s) => isPhoto(s.file));
-        const picture = photos.length ? await openPhoto(photos[Math.floor(photos.length / 2)].file).then(small, () => undefined) : undefined;
-        return { ...m.place, label: m.city ? cityName(m.city, lang) : '', picture };
-      }));
+        const picture = photos.length ? await openPhoto(photos[Math.floor(photos.length / 2)].file).then(small).catch(() => undefined) : undefined;
+        more.push({ ...m.place, label: m.city ? cityName(m.city, lang) : '', picture });
+      }
       add(more);
       track('place_added', { placement: 'photos' }, { stops: more.length, files: all.length, placed: shots.length });
       status(w.read.replace('{n}', String(shots.length)).replace('{all}', String(all.length)), 1);

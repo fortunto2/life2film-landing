@@ -107,6 +107,13 @@ describe('where a file was shot', () => {
     expect(stopsFromPhotos(long, cities, MAX_STOPS).length).toBeLessThanOrEqual(MAX_STOPS);
     expect(stopsFromPhotos(long, cities, MAX_STOPS).length).toBeGreaterThan(4);
   });
+  it('with no room left on the route makes no stops, and ends (one GPS photo on a full route hung the tab)', () => {
+    // A guard inside the loop: the old code never came back, and a test cannot time out a busy loop.
+    let reads = 0;
+    const one: PlacedShot = { file: new File([], 'a.jpg'), at: null, get place() { if (++reads > 1000) throw new Error('it loops for ever'); return { lat: 41, lon: 29 }; } };
+    expect(stopsFromPhotos([one], cities, 0)).toEqual([]);
+    expect(stopsFromPhotos([one], cities, 1)).toHaveLength(1);
+  });
 });
 
 describe('the route', () => {
