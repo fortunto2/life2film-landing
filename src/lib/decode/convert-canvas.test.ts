@@ -12,6 +12,7 @@ let stall = false;
 let attempts = 0;
 let missing = false;
 let frozen = false;
+const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
 const audio = { id: 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
 const frames: number[][] = [];
@@ -24,6 +25,7 @@ class Canvas {
     return {
       canvas: this, filter: '',
       drawImage() { if (this.filter) filter = this.filter; },
+      clearRect: (_x: number, _y: number, w: number, h: number) => { cleared.push([w, h]); },
       measureText: () => ({ width: 1 }), strokeText() {},
       fillText(text: string) { captions.push(text); },
     };
@@ -177,4 +179,17 @@ test('a decoder that repeats its last good picture to the end is not a saved fil
   try {
     await assert.rejects(filters(), e => e === stop);
   } finally { frozen = false; vi.unstubAllGlobals(); }
+});
+
+test('blur starts its second run on clean canvases, and a clean run clears nothing', async () => {
+  vi.stubGlobal('OffscreenCanvas', Canvas);
+  try {
+    cleared.length = 0;
+    failure = null;
+    await blurFill(file, '1:1');
+    assert.deepEqual(cleared, []);
+    failure = stop;
+    await blurFill(file, '1:1');
+    assert.deepEqual(cleared, [[135, 135], [1080, 1080]]);
+  } finally { failure = stop; vi.unstubAllGlobals(); }
 });

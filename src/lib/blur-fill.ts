@@ -105,5 +105,9 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress?.(p);
-  return executeCanvas(conversion, sink, track, out, options);
+  // The blurred edges let the picture before them through: a second run starts on clean canvases.
+  return executeCanvas(conversion, sink, track, out, options, () => {
+    bctx.clearRect(0, 0, small.width, small.height);
+    ctx.clearRect(0, 0, w, h);
+  });
 }
