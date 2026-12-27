@@ -79,5 +79,5 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress?.(p);
-  return executeCanvas(conversion, sink, track, out, options);
+  return executeCanvas(conversion, sink, track, [out, raw], options);
 }

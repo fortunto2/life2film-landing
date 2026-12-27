@@ -12,7 +12,7 @@ let stall = false;
 let attempts = 0;
 let missing = false;
 let frozen = 0;
-let lost = false;
+let lost = (_: Canvas) => false;
 const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
 const audio = { id: 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
@@ -26,7 +26,7 @@ class Canvas {
     return {
       canvas: this, filter: '',
       drawImage() { if (this.filter) filter = this.filter; },
-      isContextLost: () => lost,
+      isContextLost: () => lost(this),
       clearRect: (_x: number, _y: number, w: number, h: number) => { cleared.push([w, h]); },
       measureText: () => ({ width: 1 }), strokeText() {},
       fillText(text: string) { captions.push(text); },
@@ -196,10 +196,17 @@ test('blur starts its second run on clean canvases, and a clean run clears nothi
   } finally { failure = stop; vi.unstubAllGlobals(); }
 });
 
-test('a canvas lost with the graphics card is not a saved film', async () => {
+test('any canvas lost with the graphics card is not a saved film', async () => {
   vi.stubGlobal('OffscreenCanvas', Canvas);
-  lost = true;
+  const refused = async (run: () => Promise<unknown>, is: (c: Canvas) => boolean) => {
+    lost = is;
+    await assert.rejects(run(), e => e === stop);
+  };
   try {
-    for (const run of [filters, text, () => blurFill(file, '1:1')]) await assert.rejects(run(), e => e === stop);
-  } finally { lost = false; vi.unstubAllGlobals(); }
+    // Text has one canvas; Filters two of one size; Blur the result, the source's own size and the small background.
+    await refused(text, c => c.width === 960);
+    await refused(filters, c => c.width === 960);
+    for (const w of [135, 1080]) await refused(() => blurFill(file, '1:1'), c => c.width === w);
+    await refused(() => blurFill(file, '1:1'), c => c.height === 2160);
+  } finally { lost = () => false; vi.unstubAllGlobals(); }
 });

@@ -198,6 +198,6 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
     throw new Error('This browser cannot put the sound of that file into an MP4, so the result would be silent.');
   }
   conversion.onProgress = (p) => o.onProgress?.(p);
-  const blob = await executeCanvas(conversion, sink, video, canvas, options, () => shownCues.clear());
+  const blob = await executeCanvas(conversion, sink, video, [canvas], options, () => shownCues.clear());
   return { blob, shown: shownCues.size };
 }
