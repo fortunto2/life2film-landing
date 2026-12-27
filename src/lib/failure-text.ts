@@ -59,7 +59,7 @@ export function explainQuota(error: unknown): string | null {
 export function decodeElsewhereHint(userAgent: string): string {
   if (/iPhone|iPad|iPod/.test(userAgent)) {
     const standalone = typeof navigator !== 'undefined' && 'standalone' in navigator && navigator.standalone;
-    const embedded = !/Safari\//.test(userAgent) || /GSA\/|Instagram|FBAN\/|FBAV\/|FBIOS|Facebook/i.test(userAgent);
+    const embedded = !/Safari\//.test(userAgent) || /GSA\/|LinkedInApp|Instagram|FBAN\/|FBAV\/|FBIOS|Facebook/i.test(userAgent);
     if (!standalone && embedded) {
       return 'This page is open inside another app. Open life2film.com in Safari itself and try again; if it still fails, update iOS (16.4 or newer).';
     }
@@ -118,6 +118,12 @@ export const SEEK_FAILED_MESSAGE =
 export const ENCODER_FAILED_MESSAGE =
   "This device's video encoder stopped while writing the result. Close other video tabs and apps and try again; if it stops again, use a smaller or shorter video.";
 
+/** The same for the sound encoder: `addStereo` marks its error. */
+export const SOUND_ENCODER_FAILED_MESSAGE =
+  "This device's sound encoder stopped while writing the result. Close other video tabs and apps and try again; if it stops again, use a shorter video.";
+
+const isSoundFailure = (error: unknown): boolean => error instanceof Error && !!(error as Error & { sound?: boolean }).sound;
+
 export function isEncoderFailure(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
   // «Encoding error. (Failed to initialize video encode accelerator.)» has its own retry in `nextAttempt`.
@@ -144,7 +150,7 @@ export async function withSoftwareRetry<T>(run: (acceleration: Acceleration) => 
   try {
     return await run('no-preference');
   } catch (error) {
-    if (!isEncoderFailure(error) || (error as Error & { sound?: boolean }).sound) throw error;
+    if (!isEncoderFailure(error) || isSoundFailure(error)) throw error;
     return run('prefer-software').catch(() => { throw error; });
   }
 }
@@ -170,7 +176,7 @@ export function explainFailure(error: unknown): string | null {
   if (isFileLost(error)) return FILE_LOST_MESSAGE;
   if (isStaleChunkError(error)) return STALE_PAGE_MESSAGE;
   if (isDecoderStop(error)) return DECODER_STOPPED_MESSAGE;
-  if (isEncoderFailure(error)) return ENCODER_FAILED_MESSAGE;
+  if (isEncoderFailure(error)) return isSoundFailure(error) ? SOUND_ENCODER_FAILED_MESSAGE : ENCODER_FAILED_MESSAGE;
   const quota = explainQuota(error);
   if (quota) return quota;
   if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;

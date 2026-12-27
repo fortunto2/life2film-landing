@@ -78,7 +78,7 @@ for (const [name, render] of Object.entries(renderers)) {
 test.each([true, false])('iPhone app hints with standalone=%s', standalone => {
   vi.stubGlobal('navigator', { standalone });
   try {
-    for (const suffix of ['', 'GSA/1 Safari/605', 'Instagram 1 Safari/605', 'Safari/605 [FBAN/FBIOS;FBAV/1]']) {
+    for (const suffix of ['', 'GSA/1 Safari/605', 'Instagram 1 Safari/605', 'Safari/604.1 [LinkedInApp]/9', 'Safari/605 [FBAN/FBIOS;FBAV/1]']) {
       expect(decodeElsewhereHint('iPhone ' + suffix).includes('in Safari itself')).toBe(!standalone);
     }
   } finally { vi.unstubAllGlobals(); }
@@ -100,12 +100,13 @@ test('the second run fills the rest of the bar and never stands still', async ()
 
 test('a sound encoder that failed is not answered with a second render', async () => {
   const { addStereo } = await import('../audio-io');
-  const { withSoftwareRetry } = await import('../failure-text');
+  const { withSoftwareRetry, explainFailure } = await import('../failure-text');
   vi.stubGlobal('AudioBuffer', class { getChannelData() { return new Float32Array(48_000); } });
   try {
     const source = { add: async () => { throw new Error('Encoding error.'); } } as never;
     let runs = 0;
-    await expect(withSoftwareRetry(() => { runs++; return addStereo(source, new Float32Array(9), new Float32Array(9)); })).rejects.toThrow('Encoding error.');
+    const error = await withSoftwareRetry(() => { runs++; return addStereo(source, new Float32Array(9), new Float32Array(9)); }).catch((e: unknown) => e);
+    expect(explainFailure(error)).toMatch(/sound encoder/);
     expect(runs).toBe(1);
   } finally { vi.unstubAllGlobals(); }
 });
