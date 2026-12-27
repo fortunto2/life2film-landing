@@ -127,6 +127,81 @@ async function finish(off: OfflineAudioContext): Promise<[Float32Array, Float32A
   return [r.getChannelData(0), r.getChannelData(1)];
 }
 
+/** Prime once before choosing the output tracks. The owner returns the iterator even on a failed picture. */
+export async function streamStereo(track: InputAudioTrack | null, duration: number, gain?: (t: number) => number) {
+  if (!track || !(await track.canDecode().catch(() => false))) return null;
+  const { AudioBufferSink } = await loadMediabunny();
+  let end = 0, at = 0, base = 0;
+  let stopped: Stereo['stopped'];
+  const input = decodedUntilFailure(new AudioBufferSink(track).buffers(0, duration), error => {
+    stopped = { at: Math.max(0, end), error };
+    report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
+  });
+  let next = await input.next();
+  if (next.done) return null;
+  let runs: {
+    start: number; frames: number; sampleRate: number; numberOfChannels: number;
+    parts: { first: number; buffer: AudioBuffer }[];
+  }[] = [];
+  const total = Math.max(1, Math.round(duration * RATE));
+  async function read() {
+    const length = Math.min(RATE, total - at), now = at / RATE, until = (at + length) / RATE;
+    while (!next.done && (at + length === total || next.value.timestamp < until + 2 * JITTER)) {
+      const { timestamp, buffer } = next.value;
+      const { sampleRate, numberOfChannels } = buffer;
+      let run = runs.at(-1);
+      // Match joined() on the original clock, even when every part so far was covered.
+      if (!run || run.sampleRate !== sampleRate || run.numberOfChannels !== numberOfChannels ||
+          Math.abs(timestamp - (run.start + run.frames / sampleRate)) > JITTER) {
+        runs.push(run = { start: timestamp, frames: 0, sampleRate, numberOfChannels, parts: [] });
+      }
+      run.parts.push({ first: run.frames, buffer });
+      run.frames += buffer.length;
+      end = timestamp + buffer.duration;
+      next = await input.next();
+    }
+    const lead = Math.min(now, 2), off = new OfflineAudioContext(2, lead * RATE + length, RATE);
+    let cursor = base;
+    runs = runs.filter((run, index) => {
+      const { start, frames, sampleRate, numberOfChannels } = run;
+      const { when, offset } = placeBuffer(start, cursor);
+      const time = cursor + when, heard = frames / sampleRate - offset;
+      if (heard > 0) cursor += when + heard;
+      const open = !next.done && index === runs.length - 1;
+      if (!open && cursor <= now - JITTER) { base = cursor; return false; }
+      // Cut on whole seconds to keep both sample grids aligned and leave interpolation room.
+      const skip = Math.max(0, Math.floor(now - time - JITTER)), first = (skip + Math.floor(offset)) * sampleRate;
+      const last = Math.min(frames, Math.ceil((until - start + JITTER) * sampleRate));
+      run.parts = run.parts.filter(p => p.first + p.buffer.length > first);
+      if (heard <= 0 || time >= until || last <= first) return open || heard > 0;
+      const node = off.createBufferSource();
+      node.buffer = new AudioBuffer({ length: last - first, sampleRate, numberOfChannels });
+      for (const p of run.parts) if (p.first < last) for (let c = 0; c < numberOfChannels; c++) {
+        const data = p.buffer.getChannelData(c).subarray(Math.max(0, first - p.first), last - p.first);
+        node.buffer.getChannelData(c).set(data, Math.max(0, p.first - first));
+      }
+      node.connect(off.destination);
+      node.start(time - (now - lead - skip), offset - Math.floor(offset));
+      return true;
+    });
+    const pcm = (await finish(off)).map(ch => ch.subarray(lead * RATE)) as [Float32Array, Float32Array];
+    if (gain) for (let i = 0; i < length; i++) {
+      const g = gain((at + i) / RATE);
+      for (const channel of pcm) channel[i] *= g;
+    }
+    at += length;
+    return pcm;
+  }
+  return {
+    get stopped() { return stopped; }, read, close: () => input.return(undefined),
+    async send(source: AudioBufferSource | null, time: number) {
+      if (!source) return;
+      while (at < total && at <= time * RATE) await addStereo(source, ...await read());
+      if (time === Infinity) source.close();
+    },
+  };
+}
+
 /** Give stereo samples to the encoder in one-second AudioBuffers, then close it. */
 export async function pushStereo(source: AudioBufferSource, L: Float32Array, R: Float32Array): Promise<void> {
   await addStereo(source, L, R);

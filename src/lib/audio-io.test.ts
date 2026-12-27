@@ -3,7 +3,8 @@ import type { InputAudioTrack } from 'mediabunny';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, trackStereo } from './audio-io';
+import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, streamStereo, trackStereo } from './audio-io';
+import { splitScreen } from './split-screen';
 import { redrawVideo } from './redraw';
 import { WINDOW, heard, removeSilence, renderRanges } from './silence';
 import { replaceBackground } from './video-background';
@@ -97,7 +98,7 @@ class FakeBuffer {
   getChannelData(c: number) { return this.data[c]; }
 }
 
-/** Adds every started source at its time, as the real one does at one rate. */
+/** Adds every started source at its time, with linear interpolation for the rate conversion. */
 class FakeOffline {
   destination = {};
   declare createGain: () => unknown;
@@ -110,11 +111,16 @@ class FakeOffline {
       buffer: null as FakeBuffer | null,
       connect() {},
       start: (when: number, offset = 0) => {
-        const from = Math.round(offset * RATE), to = Math.round(when * RATE);
+        const from = Math.round(offset * node.buffer!.sampleRate), to = Math.round(when * RATE);
         for (let c = 0; c < 2; c++) {
           const src = node.buffer!.getChannelData(Math.min(c, node.buffer!.numberOfChannels - 1));
           const dst = this.out.getChannelData(c);
-          for (let i = from; i < src.length && to + i - from < dst.length; i++) dst[to + i - from] += src[i];
+          for (let i = to; i < dst.length; i++) {
+            const pos = from + (i - to) * node.buffer!.sampleRate / RATE;
+            if (pos >= src.length) break;
+            const k = Math.floor(pos);
+            dst[i] += src[k] + ((src[k + 1] ?? src[k]) - src[k]) * (pos - k);
+          }
         }
       },
     };
@@ -125,7 +131,7 @@ class FakeOffline {
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -151,7 +157,13 @@ vi.mock('./encode', async (original) => ({
     Conversion: { init: async () => ({ isValid: fake.copy !== null, execute: async () => {} }) },
     AudioBufferSink: class {
       async *buffers() {
-        for (const [timestamp, seconds] of fake.pieces) yield { buffer: pieceBuffer(seconds), timestamp, duration: seconds };
+        fake.opens++;
+        try {
+          for (const [timestamp, seconds] of fake.pieces) {
+            fake.reads++;
+            yield { buffer: fake.signal?.(fake.reads - 1) ?? pieceBuffer(seconds), timestamp, duration: seconds };
+          }
+        } finally { fake.closed++; }
         if (fake.fails) throw new DOMException('Decoder failure', 'EncodingError');
       }
     },
@@ -162,11 +174,67 @@ vi.mock('./encode', async (original) => ({
 const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
 
 beforeEach(() => {
-  Object.assign(fake, { pieces: [], fails: false, duration: 10, copy: null });
+  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null });
   vi.stubGlobal('AudioBuffer', FakeBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOffline);
 });
 afterEach(() => vi.unstubAllGlobals());
+
+describe('streamStereo matches joined runs', () => {
+  async function compare(buffers: [number, FakeBuffer][], duration: number, fails = false) {
+    fake.pieces = buffers.map(([t, b]) => [t, b.duration]);
+    fake.signal = i => buffers[i][1];
+    fake.fails = fails;
+    fake.reads = 0;
+    const reference = (await trackStereo(track, duration))!;
+    fake.reads = 0;
+    const stream = (await streamStereo(track, duration))!;
+    let peak = 0;
+    for (let n = 0; n < reference[0].length;) {
+      const chunk = await stream.read();
+      for (let c = 0; c < 2; c++) for (let i = 0; i < chunk[c].length; i++)
+        peak = Math.max(peak, Math.abs(chunk[c][i] - reference[c][n + i]));
+      n += chunk[0].length;
+    }
+    expect(stream.stopped?.at).toBe(reference.stopped?.at);
+    await stream.close();
+    expect(peak).toBeLessThanOrEqual(1e-6);
+  }
+
+  function mono(ms: number, length: number, level = LEVEL): [number, FakeBuffer] {
+    const b = new FakeBuffer({ length: length * 48, numberOfChannels: 1, sampleRate: RATE });
+    b.data[0].fill(level);
+    return [ms / 1000, b];
+  }
+
+  it('extends a fully covered open run across 15 ms of jitter', async () => {
+    await compare([mono(970, 60), mono(995, 30), ...Array.from({ length: 10 }, (_, i) => mono(1040 + i * 10, 10))], 1.2);
+  });
+
+  it('keeps the original rounding at the 20 ms boundary after trimming', async () => {
+    await compare([...Array.from({ length: 206 }, (_, i) => mono(2 + i * 10, 10, 0)), mono(2082, 10)], 2.1);
+  });
+
+  it('matches 50 seeded tracks including partial decodes', async () => {
+    let seed = 2727;
+    const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;
+    for (let k = 0; k < 50; k++) {
+      const sampleRate = [22050, 44100, 48000, 96000][k % 4], numberOfChannels = 1 + ((k >> 2) & 1);
+      const buffers: [number, FakeBuffer][] = [];
+      let t = random() * 0.1;
+      for (let j = 0; j < 60; j++) {
+        const seconds = j === 8 ? 0 : j === 12 && k % 11 === 0 ? 12 : 0.03 + random() * 0.06;
+        const b = new FakeBuffer({ length: Math.round(seconds * sampleRate), sampleRate, numberOfChannels });
+        for (const channel of b.data) for (let i = 0; i < b.length; i++) channel[i] = random() * 2 - 1;
+        buffers.push([t, b]);
+        const shift = j % 13 === 3 ? 0.15 : j % 13 === 7 ? -0.06 : random() * 0.05 - 0.025;
+        t += Math.max(0, b.duration + shift);
+      }
+      const fails = k % 5 === 0;
+      await compare(fails ? buffers.slice(0, 30) : buffers, t + 0.1, fails);
+    }
+  });
+});
 
 const halfRead = () => Object.assign(fake, { pieces: [[0, 1], [1, 1]], fails: true });
 
@@ -249,6 +317,7 @@ describe('sound goes at its own second of the track', () => {
 });
 
 /** What the encoder was given, in order: the second a picture is for, or how much sound came. */
+const levels: number[] = [];
 const given: Array<{ picture: number } | { sound: number } | 'closed'> = [];
 const canvas = { drawImage() {}, fillRect() {}, putImageData() {}, createImageData: () => ({ data: [] }) };
 
@@ -261,7 +330,7 @@ vi.mock('./canvas-out', async (original) => {
     canvasMp4: async (_w: number, _h: number, withAudio: boolean) => ({
       ctx: canvas,
       vsource: { add: async (picture: number) => { given.push({ picture }); }, close() {} },
-      asource: withAudio ? { add: async (b: FakeBuffer) => { given.push({ sound: b.duration }); }, close: () => given.push('closed') } : null,
+      asource: withAudio ? { add: async (b: FakeBuffer) => { fake.collect?.(b); levels.push(b.getChannelData(0)[0]); given.push({ sound: b.duration }); }, close: () => given.push('closed') } : null,
       finish: async () => new Blob(['x']),
     }),
   };
@@ -280,7 +349,7 @@ describe('the renderers hand sound over beside the picture', () => {
     'background': () => replaceBackground(film, { kind: 'color', color: '#fff' }),
   };
   beforeEach(() => {
-    given.length = 0;
+    levels.length = given.length = 0;
     Object.assign(fake, { duration: 3.5, pieces: [[0, 3.5]] });
     vi.stubGlobal('OffscreenCanvas', class { getContext() { return canvas; } });
     FakeOffline.prototype.createGain = () => ({ gain: { setValueAtTime() {}, linearRampToValueAtTime() {} }, connect() {} });
@@ -310,6 +379,71 @@ describe('the renderers hand sound over beside the picture', () => {
     expect((await render()).soundEndsAt).toBeUndefined();
     Object.assign(fake, { pieces: [[0, 3]], fails: true }); // a clipped last moment
     expect((await render()).soundEndsAt).toBeUndefined();
+  });
+
+  it('reads only a bounded prefix of 45 minutes and returns the decoder on cancellation', async () => {
+    fake.duration = 2700;
+    fake.pieces = Array.from({ length: 2700 }, (_, i) => [i, 1] as Piece);
+    vi.stubGlobal('OfflineAudioContext', class extends FakeOffline {
+      constructor(channels: number, length: number, rate: number) {
+        expect(length).toBeLessThanOrEqual(30 * RATE);
+        super(channels, length, rate);
+      }
+    });
+    await expect(redrawVideo(film, { decorate(_, t) { if (t >= 3) throw new Error('cancel'); } })).rejects.toThrow('cancel');
+    expect(fake.reads).toBeGreaterThan(0);
+    expect(fake.reads).toBeLessThan(30);
+    expect(fake.closed).toBe(1);
+  });
+
+  it('keeps the run clock over jittered joins, then leaves a real gap', async () => {
+    fake.duration = 9.125;
+    fake.pieces = Array.from({ length: 7 }, (_, i) => [i ? i + 0.001 : 0, 1] as Piece);
+    fake.pieces.push([8, 1]);
+    await redrawVideo(film, {});
+    expect(fake.opens).toBe(1);
+    expect(levels).toEqual([...Array(7).fill(LEVEL), 0, LEVEL, 0]);
+    expect(given).toContainEqual({ sound: 0.125 });
+  });
+
+  it.each([44100, RATE])('matches a continuous %i Hz mono render with fades across joins', async rate => {
+    fake.duration = 8.37;
+    fake.pieces = Array.from({ length: 340 }, (_, i) =>
+      [0.073 + i * 1024 / rate + (i > 150 ? 0.18 : 0) + (i % 2) * 0.001, 1024 / rate] as Piece);
+    fake.signal = index => {
+      const b = new FakeBuffer({ length: 1024, numberOfChannels: 1, sampleRate: rate });
+      for (let i = 0; i < b.length; i++) b.data[0][i] = 0.7 * Math.sin((index * 1024 + i) * 2 * Math.PI * 997 / rate);
+      return b;
+    };
+    const reference = (await trackStereo(track, fake.duration))![0];
+    fake.reads = 0;
+    let n = 0, error = 0, power = 0, peak = 0;
+    fake.collect = b => {
+      for (let i = 0; i < b.length; i++, n++) {
+        const t = n / RATE;
+        const want = reference[n] * Math.min(1, t / 2.4, (fake.duration - t) / 3.1);
+        for (const ch of b.data) {
+          const diff = ch[i] - want;
+          peak = Math.max(peak, Math.abs(diff));
+          error += diff * diff;
+          power += want * want;
+        }
+      }
+    };
+    await redrawVideo(film, { fin: 2.4, fout: 3.1 });
+    expect(n).toBe(reference.length);
+    expect(peak).toBeLessThan(1e-6);
+    expect(error / power).toBeLessThan(1e-12);
+  });
+
+  it('mixes both split-screen tracks beside their pictures at the original levels', async () => {
+    await splitScreen(film, film, 'side', 'both');
+    expect(fake.opens).toBe(2);
+    expect(given[0]).toEqual({ sound: 1 });
+    expect(levels).toHaveLength(4);
+    for (const level of levels) expect(level).toBeCloseTo(LEVEL * 1.4);
+    expect(given).toContainEqual({ sound: 0.5 });
+    expect(fake.closed).toBe(2);
   });
 
   it('a clip whose sound cannot be read gets no sound track', async () => {

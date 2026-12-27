@@ -5,7 +5,7 @@
  */
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { canvasesAt } from './decode/frames-at';
-import { RATE, pushStereo, trackStereo } from './audio-io';
+import { RATE, addStereo, streamStereo } from './audio-io';
 import { cover, type Rect } from './blur-fill';
 import { coverFactor, frameScale, scaled } from './frame-size';
 
@@ -116,20 +116,26 @@ async function compose(files: File[], frame: { width: number; height: number; ce
     ctx.restore();
   };
   ctx.fillStyle = '#000';
+  const streams: Awaited<ReturnType<typeof streamStereo>>[] = [];
+  try {
+  if (asource) for (const index of soundFrom) streams.push(await streamStereo(clips[index].audio, duration));
+  const total = Math.round(duration * RATE);
+  let at = 0;
   for (let i = 0; i < count; i++) {
     const got = await Promise.all(iters.map((it) => it.next()));
     ctx.fillRect(0, 0, width, height);
     got.forEach((g, k) => { if (!g.done && g.value) draw(g.value.canvas as OffscreenCanvas, frame.cells[k]); });
+    while (asource && at < total && (at <= i / FPS * RATE || i === count - 1)) {
+      const [a, b] = streams;
+      await addStereo(asource, ...mixStereo(await a?.read() ?? null, await b?.read() ?? null, Math.min(RATE, total - at)));
+      at += RATE;
+    }
     await vsource.add(i / FPS, 1 / FPS);
     if (i % 15 === 0) onProgress?.(Math.min(0.9, (i / count) * 0.9));
   }
   vsource.close();
-
-  if (asource) {
-    const [sa, sb] = await Promise.all(soundFrom.slice(0, 2).map((i) => trackStereo(clips[i].audio, duration)));
-    const [L, R] = mixStereo(sa ?? null, sb ?? null, Math.round(duration * RATE));
-    await pushStereo(asource, L, R);
-  }
+  asource?.close();
+  } finally { await Promise.all(streams.map(s => s?.close())); }
   const blob = await out.finish();
   onProgress?.(1);
   return { blob, duration };

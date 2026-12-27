@@ -2,7 +2,7 @@
  * Redraw every frame of a video on a canvas and keep its sound, optionally faded with the picture.
  * Fade, progress bar and border are each a few options on this one loop. In the browser.
  */
-import { soundBeside, trackStereo } from './audio-io';
+import { streamStereo } from './audio-io';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { withSoftwareRetry } from './failure-text';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
@@ -32,17 +32,10 @@ async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-prefer
   const clip = await openVideo(file);
   const { audio, duration, width, height } = clip;
   onProgress?.(0);
-  const pcm = await trackStereo(audio, duration, (off) => {
-    const gain = off.createGain();
-    gain.gain.setValueAtTime(fin > 0 ? 0 : 1, 0);
-    if (fin > 0) gain.gain.linearRampToValueAtTime(1, fin);
-    if (fout > 0) { gain.gain.setValueAtTime(1, Math.max(fin, duration - fout)); gain.gain.linearRampToValueAtTime(0, duration); }
-    gain.connect(off.destination);
-    return gain;
-  });
+  const pcm = await streamStereo(audio, duration, fin || fout ? t => fadeGain(t, duration, fin, fout) : undefined);
+  try {
   const out = await canvasMp4(width, height, !!pcm, acceleration);
   const { ctx, vsource, asource } = out;
-  const sound = asource && pcm && soundBeside(asource, pcm[0], pcm[1]);
 
   const count = Math.max(1, Math.floor(duration * FPS));
   const times = Array.from({ length: count }, (_, i) => i / FPS);
@@ -58,14 +51,15 @@ async function redrawOnce(file: File, o: RedrawOptions, acceleration: 'no-prefer
       ctx.globalAlpha = 1;
     }
     o.decorate?.(ctx, t, duration, width, height);
-    await sound?.(t);
+    await pcm?.send(asource, t);
     await vsource.add(t, 1 / FPS);
     if (i % 15 === 0) onProgress?.(Math.min(0.9, (i / count) * 0.9));
     i++;
   }
   vsource.close();
-  await sound?.(Infinity);
+  await pcm?.send(asource, Infinity);
   const blob = await out.finish();
   onProgress?.(1);
   return { blob, duration, ...soundEnd(pcm?.stopped, duration) };
+  } finally { await pcm?.close(); }
 }

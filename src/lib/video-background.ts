@@ -6,7 +6,7 @@
  */
 import type { ImageSegmenter } from '@mediapipe/tasks-vision';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
-import { soundBeside, trackStereo } from './audio-io';
+import { streamStereo } from './audio-io';
 import { canvasesAt } from './decode/frames-at';
 import { cover } from './blur-fill';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
@@ -75,10 +75,10 @@ export async function replaceBackground(file: File, backdrop: Backdrop, onProgre
   const times: number[] = [];
   for (let t = 0; t < duration - 1e-6; t += 1 / FPS) times.push(t);
   onProgress?.('render', 0);
-  const pcm = await trackStereo(src.audio, times.length / FPS);
+  const pcm = await streamStereo(src.audio, times.length / FPS);
+  try {
   const out = await canvasMp4(W, H, !!pcm);
   const { ctx, vsource, asource } = out;
-  const sound = asource && pcm && soundBeside(asource, pcm[0], pcm[1]);
 
   const small = new OffscreenCanvas(MASK, mh);
   const sctx = small.getContext('2d', { willReadFrequently: true })!;
@@ -122,14 +122,15 @@ export async function replaceBackground(file: File, backdrop: Backdrop, onProgre
       pctx.drawImage(mask, 0, 0, W, H);
       ctx.drawImage(person, 0, 0);
     }
-    await sound?.(k / FPS);
+    await pcm?.send(asource, k / FPS);
     await vsource.add(k / FPS, 1 / FPS);
     if (k % 10 === 0) onProgress?.('render', k / times.length);
     k++;
   }
   vsource.close();
-  await sound?.(Infinity);
+  await pcm?.send(asource, Infinity);
   const blob = await out.finish();
   onProgress?.('render', 1);
   return { blob, duration: k / FPS, ...soundEnd(pcm?.stopped, k / FPS) };
+  } finally { await pcm?.close(); }
 }
