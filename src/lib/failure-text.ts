@@ -59,7 +59,7 @@ export function explainQuota(error: unknown): string | null {
 export function decodeElsewhereHint(userAgent: string): string {
   if (/iPhone|iPad|iPod/.test(userAgent)) {
     const standalone = typeof navigator !== 'undefined' && 'standalone' in navigator && navigator.standalone;
-    const embedded = !/Safari\//.test(userAgent) || /GSA\/|LinkedInApp|Instagram|FBAN\/|FBAV\/|FBIOS|Facebook/i.test(userAgent);
+    const embedded = !/Safari\//.test(userAgent) || /GSA\/|\bLine\/|LinkedInApp|Instagram|FBAN\/|FBAV\/|FBIOS|Facebook/i.test(userAgent);
     if (!standalone && embedded) {
       return 'This page is open inside another app. Open life2film.com in Safari itself and try again; if it still fails, update iOS (16.4 or newer).';
     }
@@ -118,7 +118,10 @@ export const SEEK_FAILED_MESSAGE =
 export const ENCODER_FAILED_MESSAGE =
   "This device's video encoder stopped while writing the result. Close other video tabs and apps and try again; if it stops again, use a smaller or shorter video.";
 
-/** The same for the sound encoder: `addStereo` marks its error. */
+/**
+ * The same for the sound encoder: `addStereo` marks its error. One that fails only in the last flush cannot
+ * be told from the picture encoder: that render runs twice and then ends as it does today.
+ */
 export const SOUND_ENCODER_FAILED_MESSAGE =
   "This device's sound encoder stopped while writing the result. Close other video tabs and apps and try again; if it stops again, use a shorter video.";
 

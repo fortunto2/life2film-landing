@@ -78,7 +78,7 @@ for (const [name, render] of Object.entries(renderers)) {
 test.each([true, false])('iPhone app hints with standalone=%s', standalone => {
   vi.stubGlobal('navigator', { standalone });
   try {
-    for (const suffix of ['', 'GSA/1 Safari/605', 'Instagram 1 Safari/605', 'Safari/604.1 [LinkedInApp]/9', 'Safari/605 [FBAN/FBIOS;FBAV/1]']) {
+    for (const suffix of ['', 'GSA/1 Safari/605', 'Instagram 1 Safari/605', 'Safari/604.1 [LinkedInApp]/9', 'Safari/604.1 Line/14.0.0', 'Safari/605 [FBAN/FBIOS;FBAV/1]']) {
       expect(decodeElsewhereHint('iPhone ' + suffix).includes('in Safari itself')).toBe(!standalone);
     }
   } finally { vi.unstubAllGlobals(); }
