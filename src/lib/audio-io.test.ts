@@ -446,6 +446,14 @@ describe('the renderers hand sound over beside the picture', () => {
     expect(fake.closed).toBe(2);
   });
 
+  it('split screen says which film lost its sound, and where, also when it never began', async () => {
+    expect((await splitScreen(film, film, 'side', 'both')).soundEnds).toEqual([]);
+    Object.assign(fake, { pieces: [[0, 1]], fails: true });
+    expect((await splitScreen(film, film, 'side', 'both')).soundEnds).toEqual([{ film: 0, soundEndsAt: 1 }, { film: 1, soundEndsAt: 1 }]);
+    fake.pieces = [];
+    expect((await splitScreen(film, film, 'side', 'b')).soundEnds).toEqual([{ film: 1, soundEndsAt: 0 }]);
+  });
+
   it('a clip whose sound cannot be read gets no sound track', async () => {
     Object.assign(fake, { pieces: [], fails: true });
     await redrawVideo(film, {});

@@ -36,6 +36,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { savedLine } from '../../lib/sound/sound-end';
   import { splitScreen, type Layout, type SoundFrom } from '../../lib/split-screen';
   import { el, toolWords } from '../../lib/strings';
   import { showStatus as status, dropHover, onPick } from '../../lib/tool-dom';
@@ -80,10 +81,12 @@ const words = WORDS[lang] ?? WORDS.en!;
     await keeping;
     const files = running.map((e) => e.file);
     try {
-      const { blob, duration } = await splitScreen(files[0], files[1], layout, sound, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
+      const { blob, duration, soundEnds } = await splitScreen(files[0], files[1], layout, sound, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(blob, `split-screen-${layout}.mp4`);
       track('result_saved', { placement: 'result', layout, sound }, { seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10 });
-      status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
+      let line = w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration));
+      for (const end of soundEnds) line = `${savedLine(line, end)} (${end.film === 0 ? w.a : w.b})`;
+      status(line, 1);
     } catch (error) {
       toolFailed('run', error, files[0]);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);

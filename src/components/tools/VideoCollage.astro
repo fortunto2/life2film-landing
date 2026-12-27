@@ -32,6 +32,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
+  import { savedLine } from '../../lib/sound/sound-end';
   import { collage } from '../../lib/split-screen';
   import { el, toolWords } from '../../lib/strings';
   import { showStatus as status, dropHover, onPick } from '../../lib/tool-dom';
@@ -74,10 +75,10 @@ const words = WORDS[lang] ?? WORDS.en!;
     await keeping;
     const files = running.map((e) => e.file);
     try {
-      const { blob, duration } = await collage(files, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
+      const { blob, duration, soundEnds } = await collage(files, (f) => status(w.working.replace('{n}', String(Math.round(f * 100))), f));
       saveBlob(blob, 'video-collage.mp4');
       track('result_saved', { placement: 'result' }, { seconds: Math.round(duration), size_mb: Math.round(blob.size / 104_857.6) / 10, clips: files.length });
-      status(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), 1);
+      status(savedLine(w.saved.replace('{size}', formatBytes(blob.size)).replace('{len}', preciseClock(duration)), soundEnds[0] ?? {}), 1);
     } catch (error) {
       toolFailed('run', error, files[0]);
       status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);

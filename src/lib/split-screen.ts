@@ -3,9 +3,10 @@
  * (cropped to cover, never stretched), playing together for as long as the shorter one lasts. Sound
  * from the first, the second, or both mixed. In the browser.
  */
+import { soundEnd } from './sound/sound-end';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { canvasesAt } from './decode/frames-at';
-import { RATE, addStereo, streamStereo } from './audio-io';
+import { RATE, addStereo, streamStereo, type Stereo } from './audio-io';
 import { cover, type Rect } from './blur-fill';
 import { coverFactor, frameScale, scaled } from './frame-size';
 
@@ -95,7 +96,7 @@ export async function namingFiles<T>(files: File[], work: Promise<T>): Promise<T
 }
 
 /** Draw each clip into its cell (cropped to cover) for as long as the shortest; mix the chosen sounds. */
-async function compose(files: File[], frame: { width: number; height: number; cells: Rect[] }, soundFrom: number[], onProgress?: (f: number) => void): Promise<{ blob: Blob; duration: number }> {
+async function compose(files: File[], frame: { width: number; height: number; cells: Rect[] }, soundFrom: number[], onProgress?: (f: number) => void) {
   const clips = await Promise.all(files.map((f) => namingFiles([f], openVideo(f, true))));
   const duration = Math.min(...clips.map((c) => c.duration));
   frame = shrinkToSources(frame, clips);
@@ -116,9 +117,10 @@ async function compose(files: File[], frame: { width: number; height: number; ce
     ctx.restore();
   };
   ctx.fillStyle = '#000';
+  const stops: { film: number; stopped: Stereo['stopped'] }[] = [];
   const streams: Awaited<ReturnType<typeof streamStereo>>[] = [];
   try {
-  if (asource) for (const index of soundFrom) streams.push(await streamStereo(clips[index].audio, duration));
+  if (asource) for (const index of soundFrom) streams.push(await streamStereo(clips[index].audio, duration, undefined, (stopped) => stops.push({ film: index, stopped })));
   const total = Math.round(duration * RATE);
   let at = 0;
   for (let i = 0; i < count; i++) {
@@ -138,5 +140,9 @@ async function compose(files: File[], frame: { width: number; height: number; ce
   } finally { await Promise.all(streams.map(s => s?.close())); }
   const blob = await out.finish();
   onProgress?.(1);
-  return { blob, duration };
+  const soundEnds = stops.flatMap(({ film, stopped }) => {
+    const { soundEndsAt } = soundEnd(stopped, duration);
+    return soundEndsAt === undefined ? [] : [{ film, soundEndsAt }];
+  }).sort((a, b) => a.film - b.film);
+  return { blob, duration, soundEnds };
 }

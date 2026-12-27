@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as datedFilm from '../dated-film';
 import * as holidayVideoMaker from '../holiday-video-maker';
 import * as splitScreen from '../split-screen';
+import * as soundEnd from '../sound/sound-end';
 import * as strings from '../strings';
 import * as toolDom from '../tool-dom';
 import { STATUS } from '../tools-i18n';
@@ -124,9 +125,9 @@ const TOOLS = {
   AddTextToVideo: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
     mount('AddTextToVideo', { encode: { probe: async () => ({ duration: 1 }) }, subtitles: { burnSubtitles: (v: File) => render([v]).then(() => film) } }, (el) => { el('caption').value = 'Hello'; before?.(el); }),
   SplitScreen: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
-    mount('SplitScreen', { 'split-screen': { splitScreen: (a: File, b: File) => render([a, b]).then(() => film) } }, before),
+    mount('SplitScreen', { 'split-screen': { splitScreen: (a: File, b: File) => render([a, b]).then(() => ({ ...film, soundEnds: [] })) }, 'sound-end': soundEnd }, before),
   VideoCollage: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
-    mount('VideoCollage', { 'split-screen': { collage: (files: File[]) => render(files).then(() => film) } }, before),
+    mount('VideoCollage', { 'split-screen': { collage: (files: File[]) => render(files).then(() => ({ ...film, soundEnds: [] })) }, 'sound-end': soundEnd }, before),
   PhotosToVideo: (render: (files: File[]) => Promise<unknown>, before?: Before) =>
     mount('PhotosToVideo', { 'split-screen': splitScreen, slideshow: { makeSlideshow: (files: File[], o: { music?: File }) => render(o.music ? [...files, o.music] : files).then(() => film) } }, (el) => { el('shape').value = '9:16'; before?.(el); }),
   HolidayVideoMaker: (render: (files: File[]) => Promise<unknown>, before?: Before) =>

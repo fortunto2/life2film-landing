@@ -128,13 +128,14 @@ async function finish(off: OfflineAudioContext): Promise<[Float32Array, Float32A
 }
 
 /** Prime once before choosing the output tracks. The owner returns the iterator even on a failed picture. */
-export async function streamStereo(track: InputAudioTrack | null, duration: number, gain?: (t: number) => number) {
+export async function streamStereo(track: InputAudioTrack | null, duration: number, gain?: (t: number) => number, onStop?: (stopped: Stereo['stopped']) => void) {
   if (!track || !(await track.canDecode().catch(() => false))) return null;
   const { AudioBufferSink } = await loadMediabunny();
   let end = 0, at = 0, base = 0;
   let stopped: Stereo['stopped'];
   const input = decodedUntilFailure(new AudioBufferSink(track).buffers(0, duration), error => {
     stopped = { at: Math.max(0, end), error };
+    onStop?.(stopped);
     report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
   });
   let next = await input.next();
