@@ -314,7 +314,8 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, W, H);
       await draw(k);
-      if (shot.item === 0) drawLine(ctx, o.title, W, H, 'title', lineAlpha(t, 0.3, plan.length > 1 ? shot.end + 0.3 : duration - 1.2));
+      // gone by the cut, together with the first shot's date
+      if (shot.item === 0) drawLine(ctx, o.title, W, H, 'title', plan.length > 1 ? lineAlpha(t, 0.3, shot.end, 0.6, 0.3) : lineAlpha(t, 0.3, duration - 1.2));
       if (shot.item === plan.length - 1 && plan.length > 1) drawLine(ctx, o.end, W, H, 'end', lineAlpha(t, shot.start + 0.3, duration));
       const into = t - shot.start;
       // a one-second shot has no time to fade a date in and out
