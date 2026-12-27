@@ -77,8 +77,6 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
   if (!sctx || !bctx || !ctx) throw new Error('Canvas is unavailable in this browser.');
   const bg = cover(sw, sh, small.width, small.height);
   const fg = fitInside(sw, sh, w, h);
-  bctx.filter = 'blur(4px) brightness(0.6)';
-  ctx.imageSmoothingQuality = 'high';
 
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
@@ -94,6 +92,9 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
       processedHeight: h,
       process: (sample: Frame) => {
         sample.drawWithFit(sctx, { fit: 'fill' });
+        // Set for every picture: a graphics card that restarts gives the canvas back with none of it.
+        bctx.filter = 'blur(4px) brightness(0.6)';
+        ctx.imageSmoothingQuality = 'high';
         bctx.drawImage(src, bg.x, bg.y, bg.w, bg.h);
         ctx.drawImage(small, -w * 0.05, -h * 0.05, w * 1.1, h * 1.1);
         ctx.drawImage(src, fg.x, fg.y, fg.w, fg.h);

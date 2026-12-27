@@ -54,7 +54,6 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   const out = new OffscreenCanvas(w, h);
   const ctx = out.getContext('2d');
   if (!rctx || !ctx) throw new Error('Canvas is unavailable in this browser.');
-  ctx.filter = filterOf(look);
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
   const sound = await mp4Sound(input);
@@ -69,6 +68,8 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
       processedHeight: h,
       process: (sample: Frame) => {
         sample.drawWithFit(rctx, { fit: 'fill' });
+        // Set for every picture: a graphics card that restarts gives the canvas back with none of it.
+        ctx.filter = filterOf(look);
         ctx.drawImage(raw, 0, 0);
         return out;
       },

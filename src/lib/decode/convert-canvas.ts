@@ -60,6 +60,8 @@ export async function executeCanvas(
             // CanvasSink has already applied the display rotation.
             drawWithFit: ctx => ctx.drawImage(picture.canvas, 0, 0, ctx.canvas.width, ctx.canvas.height),
           });
+          // A lost canvas draws nothing and says nothing.
+          if (canvas.getContext('2d')?.isContextLost?.()) throw first;
           await source.add(timestamp, duration);
           if (i % 15 === 0) show?.(reached + (1 - reached) * 0.95 * i / frames.length, timestamp);
         }

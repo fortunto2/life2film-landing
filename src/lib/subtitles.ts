@@ -152,10 +152,6 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
   const px = captionPx(width, height, o.size);
-  ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.lineJoin = 'round';
   const shownCues = new Set<Cue>();
 
   const sink = new PieceSink();
@@ -173,6 +169,11 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
         const cue = cueAt(cues, sample.timestamp);
         if (cue) {
           shownCues.add(cue);
+          // Set for every caption: a graphics card that restarts gives the canvas back with none of it.
+          ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
           const lines = wrap(cue.text, width * 0.9, (s) => ctx.measureText(s).width);
           const lh = px * 1.25;
           const block = lh * lines.length;

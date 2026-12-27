@@ -12,6 +12,7 @@ let stall = false;
 let attempts = 0;
 let missing = false;
 let frozen = 0;
+let lost = false;
 const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
 const audio = { id: 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
@@ -25,6 +26,7 @@ class Canvas {
     return {
       canvas: this, filter: '',
       drawImage() { if (this.filter) filter = this.filter; },
+      isContextLost: () => lost,
       clearRect: (_x: number, _y: number, w: number, h: number) => { cleared.push([w, h]); },
       measureText: () => ({ width: 1 }), strokeText() {},
       fillText(text: string) { captions.push(text); },
@@ -192,4 +194,12 @@ test('blur starts its second run on clean canvases, and a clean run clears nothi
     await blurFill(file, '1:1');
     assert.deepEqual(cleared, [[135, 135], [1080, 1080]]);
   } finally { failure = stop; vi.unstubAllGlobals(); }
+});
+
+test('a canvas lost with the graphics card is not a saved film', async () => {
+  vi.stubGlobal('OffscreenCanvas', Canvas);
+  lost = true;
+  try {
+    for (const run of [filters, text, () => blurFill(file, '1:1')]) await assert.rejects(run(), e => e === stop);
+  } finally { lost = false; vi.unstubAllGlobals(); }
 });
