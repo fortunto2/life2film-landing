@@ -47,6 +47,7 @@ const words = WORDS[lang] ?? WORDS.en!;
 
 <script>
   import { fileChosen, toolFailed, track } from '../../lib/track';
+  import { explainFailure } from '../../lib/failure-text';
   import { toolStrings, fill, el, toolWords } from '../../lib/strings';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { joinAudio } from '../../lib/audio-join';
@@ -116,7 +117,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{len}', preciseClock(result.duration)), 1);
     } catch (error) {
       toolFailed('run', error, files[0]);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
+      status(w.failed.replace('{msg}', explainFailure(error) ?? (error instanceof Error ? error.message : String(error))), 1, true);
     } finally {
       busy = false;
       running = [];

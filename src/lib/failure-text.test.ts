@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODER_FAILED_MESSAGE, ENCODERS_BUSY_MESSAGE, explainFailure, withSoftwareRetry, SEEK_FAILED_MESSAGE, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, STORAGE_FULL_MESSAGE } from './failure-text';
+import { DECODER_STOPPED_MESSAGE, decodeElsewhereHint, ENCODER_FAILED_MESSAGE, ENCODERS_BUSY_MESSAGE, explainFailure, withSoftwareRetry, SEEK_FAILED_MESSAGE, FORMAT_REFUSED_MESSAGE, OUT_OF_MEMORY_MESSAGE, OUT_OF_MEMORY_JOINER_MESSAGE, OUT_OF_MEMORY_SOUND_MESSAGE, OUT_OF_MEMORY_SPLITTER_MESSAGE, outOfMemoryMessage, STORAGE_FULL_MESSAGE } from './failure-text';
 import { FILE_LOST_MESSAGE, STALE_PAGE_MESSAGE } from './encode';
 import { failureReason, toolFailedProps } from './track';
 
@@ -15,6 +15,15 @@ describe('explainFailure', () => {
     expect(explainFailure(err('NotSupportedError', "Failed to construct 'AudioBuffer': createBuffer(2, 44441600, 48000) failed."))).toBe(OUT_OF_MEMORY_MESSAGE);
     expect(explainFailure(err('RangeError', 'Array buffer allocation failed'))).toBe(OUT_OF_MEMORY_MESSAGE);
     expect(explainFailure(err('RangeError', 'Invalid array length'))).toBeNull();
+  });
+  test('the memory sentence never sends a page to itself, and sound goes to a sound tool', () => {
+    expect(outOfMemoryMessage('/tools/video-splitter/')).toBe(OUT_OF_MEMORY_SPLITTER_MESSAGE);
+    expect(outOfMemoryMessage('/ru/tools/audio-joiner/')).toBe(OUT_OF_MEMORY_JOINER_MESSAGE);
+    expect(outOfMemoryMessage('/tr/tools/normalize-audio/')).toBe(OUT_OF_MEMORY_SOUND_MESSAGE);
+    expect(outOfMemoryMessage('/tools/audio-cutter/')).toBe(OUT_OF_MEMORY_SOUND_MESSAGE);
+    expect(outOfMemoryMessage('/pt/tools/fade-video/')).toBe(OUT_OF_MEMORY_MESSAGE);
+    for (const path of ['/tools/video-splitter/', '/es/tools/video-splitter/']) expect(outOfMemoryMessage(path)).not.toContain('video-splitter');
+    for (const path of ['/tools/audio-cutter/', '/ru/tools/audio-joiner/']) expect(outOfMemoryMessage(path)).not.toContain('Video Splitter');
   });
   test('a full disk and a busy hardware encoder are told apart', () => {
     expect(explainFailure(err('QuotaExceededError', 'The operation failed because it would cause the application to exceed its storage quota.'))).toBe(STORAGE_FULL_MESSAGE);

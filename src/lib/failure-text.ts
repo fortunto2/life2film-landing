@@ -23,6 +23,27 @@ export const FORMAT_REFUSED_MESSAGE =
 export const OUT_OF_MEMORY_MESSAGE =
   'This file is too long for the memory this browser gives one tab. Close other tabs and try again, or cut it into shorter parts first with the Video Splitter (life2film.com/tools/video-splitter/).';
 
+/**
+ * The way out of a memory wall depends on the page. The sentence above sent people on the Video Splitter
+ * to the Video Splitter (one person, 1920x1080 on Safari / macOS, 7 times in the 14 days to 28 Dec 2026)
+ * and people joining songs to a video tool (audio-joiner, 5 people in 30 days). The joiner holds every
+ * song and the result at once, so two rounds need half the memory; other sound tools cut first.
+ */
+export const OUT_OF_MEMORY_SPLITTER_MESSAGE =
+  'This video is too long for the memory this browser gives one tab. Close other tabs and try again, or cut fewer parts at a time.';
+export const OUT_OF_MEMORY_JOINER_MESSAGE =
+  'These songs together are too long for the memory this browser gives one tab. Close other tabs, or join them in two rounds: half the files first, then that result with the rest.';
+export const OUT_OF_MEMORY_SOUND_MESSAGE =
+  'This file is too long for the memory this browser gives one tab. Close other tabs and try again, or cut it into shorter parts first with the Audio Cutter (life2film.com/tools/audio-cutter/).';
+
+/** The memory sentence for the page at `path` (any locale prefix). */
+export function outOfMemoryMessage(path: string): string {
+  if (/\/tools\/video-splitter\//.test(path)) return OUT_OF_MEMORY_SPLITTER_MESSAGE;
+  if (/\/tools\/audio-joiner\//.test(path)) return OUT_OF_MEMORY_JOINER_MESSAGE;
+  if (/\/tools\/(audio-|normalize-audio|remove-background-noise|bpm-detector)/.test(path)) return OUT_OF_MEMORY_SOUND_MESSAGE;
+  return OUT_OF_MEMORY_MESSAGE;
+}
+
 export function isOutOfMemory(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
   return (
@@ -189,6 +210,6 @@ export function explainFailure(error: unknown): string | null {
   const quota = explainQuota(error);
   if (quota) return quota;
   if (error instanceof Error && error.name === 'UnsupportedInputFormatError') return FORMAT_REFUSED_MESSAGE;
-  if (isOutOfMemory(error)) return OUT_OF_MEMORY_MESSAGE;
+  if (isOutOfMemory(error)) return outOfMemoryMessage(typeof location === 'undefined' ? '' : location.pathname);
   return null;
 }
