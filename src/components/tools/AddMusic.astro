@@ -3,28 +3,26 @@ import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
 import type { Lang } from '../../i18n';
-import { tracksOf, trackName } from '../../lib/site-tracks';
+import { tracksOf, trackName, type TrackSet } from '../../lib/site-tracks';
 
-// `tracks`: the Christmas page (add-christmas-music-to-video) puts our own recordings in front of the
-// file picker. Without it this renders exactly the add-music page (its layout is under an A/B, read 28 Dec).
-interface Props { lang?: Lang; tracks?: boolean }
-const { lang = 'en', tracks = false } = Astro.props;
+// `tracks`: which of our recordings stand beside the person's own song. The Christmas page
+// (add-christmas-music-to-video) starts on one of them, the add-music page on the person's own song.
+interface Props { lang?: Lang; tracks?: TrackSet }
+const { lang = 'en', tracks = 'travel' } = Astro.props;
+const christmas = tracks === 'christmas';
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { video: 'The video', music: 'The music (MP3, M4A, WAV…)', pickMusic: 'Choose music', start: 'Music starts at, s', fade: 'Fade out at the end', run: 'Add music', saved: 'Saved — {size}. The picture is copied untouched.', short: 'Saved — {size}. The music ran out at {at}; the rest is silent.', failed: 'Could not add the music — {msg}', needMusic: 'Choose the music first.', cueing: 'Finding where the song kicks in…', cued: 'Starts at the drop, {at}, on a bar line. Set 0 to play it from the top.', noDrop: 'This song has no clear drop, so it plays from the top.', own: "Video's own sound", shortOwn: "Saved — {size}. The music ran out at {at}; after that, the video's own sound.", noOwn: "The video has no sound of its own, so only the music is there." },
-  ru: { video: 'Видео', music: 'Музыка (MP3, M4A, WAV…)', pickMusic: 'Выбрать музыку', start: 'Музыка с секунды', fade: 'Затухание в конце', run: 'Добавить музыку', saved: 'Сохранено — {size}. Картинка скопирована без изменений.', short: 'Сохранено — {size}. Музыка закончилась на {at}, дальше тишина.', failed: 'Не удалось добавить музыку — {msg}', needMusic: 'Сначала выберите музыку.', cueing: 'Ищу, где песня раскачивается…', cued: 'Старт с дропа, {at}, ровно на такт. Поставьте 0, чтобы играла с начала.', noDrop: 'Явного дропа у песни нет, играет с начала.', own: "Свой звук видео", shortOwn: "Сохранено — {size}. Музыка закончилась на {at}, дальше звук самого видео.", noOwn: "У видео нет своего звука, поэтому в нём только музыка." },
-  es: { video: 'El video', music: 'La música (MP3, M4A, WAV…)', pickMusic: 'Elegir música', start: 'La música empieza en, s', fade: 'Fundido al final', run: 'Añadir música', saved: 'Guardado — {size}. La imagen se copió intacta.', short: 'Guardado — {size}. La música se acabó en {at}; el resto queda en silencio.', failed: 'No se pudo añadir la música — {msg}', needMusic: 'Elige primero la música.', cueing: 'Buscando dónde arranca la canción…', cued: 'Empieza en el drop, {at}, sobre el compás. Pon 0 para que suene desde el principio.', noDrop: 'Esta canción no tiene un drop claro, suena desde el principio.', own: "Sonido propio del video", shortOwn: "Guardado — {size}. La música se acabó en {at}; después suena el video.", noOwn: "El video no tiene sonido propio; solo queda la música." },
-  pt: { video: 'O vídeo', music: 'A música (MP3, M4A, WAV…)', pickMusic: 'Escolher música', start: 'A música começa em, s', fade: 'Fade no final', run: 'Adicionar música', saved: 'Salvo — {size}. A imagem foi copiada intacta.', short: 'Salvo — {size}. A música acabou em {at}; o resto fica em silêncio.', failed: 'Não foi possível adicionar a música — {msg}', needMusic: 'Escolha a música primeiro.', cueing: 'Procurando onde a música explode…', cued: 'Começa no drop, {at}, no tempo do compasso. Ponha 0 para tocar do início.', noDrop: 'Esta música não tem um drop claro, toca do início.', own: "Som original do vídeo", shortOwn: "Salvo — {size}. A música acabou em {at}; depois fica o som do vídeo.", noOwn: "O vídeo não tem som próprio; fica só a música." },
-  id: { video: 'Video', music: 'Musik (MP3, M4A, WAV…)', pickMusic: 'Pilih musik', start: 'Musik mulai dari, dtk', fade: 'Fade-out di akhir', run: 'Tambah musik', saved: 'Tersimpan — {size}. Gambar disalin utuh.', short: 'Tersimpan — {size}. Musik habis di {at}; sisanya hening.', failed: 'Gagal menambah musik — {msg}', needMusic: 'Pilih musik dulu.', cueing: 'Mencari bagian lagu yang mulai naik…', cued: 'Mulai dari drop, {at}, tepat di birama. Isi 0 agar diputar dari awal.', noDrop: 'Lagu ini tidak punya drop yang jelas, diputar dari awal.', own: "Suara asli video", shortOwn: "Tersimpan — {size}. Musik habis di {at}; setelahnya suara asli video.", noOwn: "Video tidak punya suara sendiri, jadi hanya ada musik." },
-  tr: { video: 'Video', music: 'Müzik (MP3, M4A, WAV…)', pickMusic: 'Müzik seç', start: 'Müzik başlangıcı, sn', fade: 'Sonda kısılma', run: 'Müzik ekle', saved: 'Kaydedildi — {size}. Görüntü olduğu gibi kopyalandı.', short: 'Kaydedildi — {size}. Müzik {at} noktasında bitti; kalanı sessiz.', failed: 'Müzik eklenemedi — {msg}', needMusic: 'Önce müziği seçin.', cueing: 'Şarkının açıldığı yer aranıyor…', cued: 'Drop noktasından başlıyor, {at}, ölçü başında. Baştan çalması için 0 yazın.', noDrop: 'Bu şarkıda belirgin bir drop yok, baştan çalıyor.', own: "Videonun kendi sesi", shortOwn: "Kaydedildi — {size}. Müzik {at} noktasında bitti; sonrası videonun kendi sesi.", noOwn: "Videonun kendi sesi yok; yalnızca müzik var." },
-  ar: { video: 'الفيديو', music: 'الموسيقى (MP3، M4A، WAV…)', pickMusic: 'اختر الموسيقى', start: 'تبدأ الموسيقى من الثانية', fade: 'تلاشٍ في النهاية', run: 'أضف الموسيقى', saved: 'تم الحفظ — {size}. نُسخت الصورة كما هي.', short: 'تم الحفظ — {size}. انتهت الموسيقى عند {at}، والباقي صامت.', failed: 'تعذّرت إضافة الموسيقى — {msg}', needMusic: 'اختر الموسيقى أولًا.', cueing: 'جارٍ البحث عن لحظة انطلاق الأغنية…', cued: 'تبدأ من الذروة، {at}، على بداية المازورة. اكتب 0 لتبدأ من أولها.', noDrop: 'لا ذروة واضحة في هذه الأغنية، فتبدأ من أولها.', own: "صوت الفيديو الأصلي", shortOwn: "تم الحفظ — {size}. انتهت الموسيقى عند {at}، وبعدها صوت الفيديو نفسه.", noOwn: "لا صوت للفيديو نفسه، لذلك فيه الموسيقى فقط." },
+  en: { video: 'The video', music: 'The music (MP3, M4A, WAV…)', pickMusic: 'Choose music', start: 'Music starts at, s', fade: 'Fade out at the end', run: 'Add music', saved: 'Saved — {size}. The picture is copied untouched.', short: 'Saved — {size}. The music ran out at {at}; the rest is silent.', failed: 'Could not add the music — {msg}', needMusic: 'Choose the music first.', cueing: 'Finding where the song kicks in…', cued: 'Starts at the drop, {at}, on a bar line. Set 0 to play it from the top.', noDrop: 'This song has no clear drop, so it plays from the top.', own: "Video's own sound", shortOwn: "Saved — {size}. The music ran out at {at}; after that, the video's own sound.", noOwn: "The video has no sound of its own, so only the music is there.", track: 'Music', ownSong: 'My own song…', ours: 'Our recording, free to post anywhere (CC0). It starts on its first bar.' },
+  ru: { video: 'Видео', music: 'Музыка (MP3, M4A, WAV…)', pickMusic: 'Выбрать музыку', start: 'Музыка с секунды', fade: 'Затухание в конце', run: 'Добавить музыку', saved: 'Сохранено — {size}. Картинка скопирована без изменений.', short: 'Сохранено — {size}. Музыка закончилась на {at}, дальше тишина.', failed: 'Не удалось добавить музыку — {msg}', needMusic: 'Сначала выберите музыку.', cueing: 'Ищу, где песня раскачивается…', cued: 'Старт с дропа, {at}, ровно на такт. Поставьте 0, чтобы играла с начала.', noDrop: 'Явного дропа у песни нет, играет с начала.', own: "Свой звук видео", shortOwn: "Сохранено — {size}. Музыка закончилась на {at}, дальше звук самого видео.", noOwn: "У видео нет своего звука, поэтому в нём только музыка.", track: 'Музыка', ownSong: 'Своя песня…', ours: 'Наша запись, можно выкладывать куда угодно (CC0). Играет с первого такта.' },
+  es: { video: 'El video', music: 'La música (MP3, M4A, WAV…)', pickMusic: 'Elegir música', start: 'La música empieza en, s', fade: 'Fundido al final', run: 'Añadir música', saved: 'Guardado — {size}. La imagen se copió intacta.', short: 'Guardado — {size}. La música se acabó en {at}; el resto queda en silencio.', failed: 'No se pudo añadir la música — {msg}', needMusic: 'Elige primero la música.', cueing: 'Buscando dónde arranca la canción…', cued: 'Empieza en el drop, {at}, sobre el compás. Pon 0 para que suene desde el principio.', noDrop: 'Esta canción no tiene un drop claro, suena desde el principio.', own: "Sonido propio del video", shortOwn: "Guardado — {size}. La música se acabó en {at}; después suena el video.", noOwn: "El video no tiene sonido propio; solo queda la música.", track: 'Música', ownSong: 'Mi propia canción…', ours: 'Grabación nuestra, libre para publicar donde quieras (CC0). Empieza en el primer compás.' },
+  pt: { video: 'O vídeo', music: 'A música (MP3, M4A, WAV…)', pickMusic: 'Escolher música', start: 'A música começa em, s', fade: 'Fade no final', run: 'Adicionar música', saved: 'Salvo — {size}. A imagem foi copiada intacta.', short: 'Salvo — {size}. A música acabou em {at}; o resto fica em silêncio.', failed: 'Não foi possível adicionar a música — {msg}', needMusic: 'Escolha a música primeiro.', cueing: 'Procurando onde a música explode…', cued: 'Começa no drop, {at}, no tempo do compasso. Ponha 0 para tocar do início.', noDrop: 'Esta música não tem um drop claro, toca do início.', own: "Som original do vídeo", shortOwn: "Salvo — {size}. A música acabou em {at}; depois fica o som do vídeo.", noOwn: "O vídeo não tem som próprio; fica só a música.", track: 'Música', ownSong: 'Minha própria música…', ours: 'Gravação nossa, livre para postar onde quiser (CC0). Começa no primeiro compasso.' },
+  id: { video: 'Video', music: 'Musik (MP3, M4A, WAV…)', pickMusic: 'Pilih musik', start: 'Musik mulai dari, dtk', fade: 'Fade-out di akhir', run: 'Tambah musik', saved: 'Tersimpan — {size}. Gambar disalin utuh.', short: 'Tersimpan — {size}. Musik habis di {at}; sisanya hening.', failed: 'Gagal menambah musik — {msg}', needMusic: 'Pilih musik dulu.', cueing: 'Mencari bagian lagu yang mulai naik…', cued: 'Mulai dari drop, {at}, tepat di birama. Isi 0 agar diputar dari awal.', noDrop: 'Lagu ini tidak punya drop yang jelas, diputar dari awal.', own: "Suara asli video", shortOwn: "Tersimpan — {size}. Musik habis di {at}; setelahnya suara asli video.", noOwn: "Video tidak punya suara sendiri, jadi hanya ada musik.", track: 'Musik', ownSong: 'Lagu saya sendiri…', ours: 'Rekaman kami, bebas diunggah di mana saja (CC0). Mulai dari birama pertama.' },
+  tr: { video: 'Video', music: 'Müzik (MP3, M4A, WAV…)', pickMusic: 'Müzik seç', start: 'Müzik başlangıcı, sn', fade: 'Sonda kısılma', run: 'Müzik ekle', saved: 'Kaydedildi — {size}. Görüntü olduğu gibi kopyalandı.', short: 'Kaydedildi — {size}. Müzik {at} noktasında bitti; kalanı sessiz.', failed: 'Müzik eklenemedi — {msg}', needMusic: 'Önce müziği seçin.', cueing: 'Şarkının açıldığı yer aranıyor…', cued: 'Drop noktasından başlıyor, {at}, ölçü başında. Baştan çalması için 0 yazın.', noDrop: 'Bu şarkıda belirgin bir drop yok, baştan çalıyor.', own: "Videonun kendi sesi", shortOwn: "Kaydedildi — {size}. Müzik {at} noktasında bitti; sonrası videonun kendi sesi.", noOwn: "Videonun kendi sesi yok; yalnızca müzik var.", track: 'Müzik', ownSong: 'Kendi şarkım…', ours: 'Kendi kaydımız, her yerde paylaşılabilir (CC0). İlk ölçüden başlar.' },
+  ar: { video: 'الفيديو', music: 'الموسيقى (MP3، M4A، WAV…)', pickMusic: 'اختر الموسيقى', start: 'تبدأ الموسيقى من الثانية', fade: 'تلاشٍ في النهاية', run: 'أضف الموسيقى', saved: 'تم الحفظ — {size}. نُسخت الصورة كما هي.', short: 'تم الحفظ — {size}. انتهت الموسيقى عند {at}، والباقي صامت.', failed: 'تعذّرت إضافة الموسيقى — {msg}', needMusic: 'اختر الموسيقى أولًا.', cueing: 'جارٍ البحث عن لحظة انطلاق الأغنية…', cued: 'تبدأ من الذروة، {at}، على بداية المازورة. اكتب 0 لتبدأ من أولها.', noDrop: 'لا ذروة واضحة في هذه الأغنية، فتبدأ من أولها.', own: "صوت الفيديو الأصلي", shortOwn: "تم الحفظ — {size}. انتهت الموسيقى عند {at}، وبعدها صوت الفيديو نفسه.", noOwn: "لا صوت للفيديو نفسه، لذلك فيه الموسيقى فقط.", track: 'الموسيقى', ownSong: 'أغنيتي الخاصة…', ours: 'تسجيل من إنتاجنا، يمكنك نشره في أي مكان (CC0). يبدأ من أول مازورة.' },
 };
-// The picker's words, merged only on the Christmas page so the add-music page's markup stays as it was.
-const XMAS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { track: 'Christmas music', ownSong: 'My own song…', ours: 'Our recording, free to post anywhere (CC0). It starts on its first bar.' },
-  ru: { track: 'Новогодняя музыка', ownSong: 'Своя песня…', ours: 'Наша запись, можно выкладывать куда угодно (CC0). Играет с первого такта.' },
-};
-const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.en!) } : (WORDS[lang] ?? WORDS.en!);
+const XMAS: Partial<Record<Lang, string>> = { en: 'Christmas music', ru: 'Новогодняя музыка' };
+const own = WORDS[lang] ?? WORDS.en!;
+const words = christmas ? { ...own, track: XMAS[lang] ?? XMAS.en! } : own;
 ---
 
 <div class="tool" slot="tool" data-film="subject">
@@ -33,11 +31,13 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
   <div id="editor" hidden>
     <div class="facts" id="facts"></div>
     <div class="controls">
-      {tracks && (
-        <label class="control"><span class="muted">{words.track}</span>
-          <select id="track">{tracksOf('christmas').map((t, i) => <option value={t.id} selected={i === 0}>{trackName(t, lang)}</option>)}<option value="own">{words.ownSong}</option></select></label>
-      )}
-      <label class="control" hidden={tracks || undefined}>
+      <label class="control"><span class="muted">{words.track}</span>
+        <select id="track">
+          {!christmas && <option value="own" selected>{words.ownSong}</option>}
+          {tracksOf(tracks).map((t, i) => <option value={t.id} selected={christmas && i === 0}>{trackName(t, lang)}</option>)}
+          {christmas && <option value="own">{words.ownSong}</option>}
+        </select></label>
+      <label class="control" hidden={christmas || undefined}>
         <span class="muted">{words.music}</span>
         <input type="file" id="music" accept="audio/*,video/*" />
       </label>
@@ -118,11 +118,10 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
     }
   }
 
-  // The Christmas page: one of our tracks, or the person's own song through the file picker.
-  const picker = document.getElementById('track') as HTMLSelectElement | null;
-  const ourTrack = () => (picker && picker.value !== 'own' ? picker.value : null);
+  // One of our tracks, or the person's own song through the file picker.
+  const picker = el<HTMLSelectElement>('track');
+  const ourTrack = () => (picker.value !== 'own' ? picker.value : null);
   function showPicked() {
-    if (!picker) return;
     const own = !ourTrack();
     (el('music').closest('label') as HTMLElement).hidden = !own;
     const note = el('cue');
@@ -132,7 +131,7 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
     note.hidden = false;
     note.textContent = w.ours;
   }
-  picker?.addEventListener('change', showPicked);
+  picker.addEventListener('change', showPicked);
   showPicked();
 
   // «Add music» pressed with no song yet: it opens the song picker, and the film is made once a song is there.
@@ -148,7 +147,7 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
   });
   const forget = () => { asked = false; };
   song.addEventListener('cancel', forget);
-  picker?.addEventListener('change', forget);
+  picker.addEventListener('change', forget);
   // at the pick itself: a large video is still being copied when `onFiles` hears of it
   el('file').addEventListener('change', forget);
   el('drop').addEventListener('drop', forget);
@@ -191,7 +190,7 @@ const words = tracks ? { ...(WORDS[lang] ?? WORDS.en!), ...(XMAS[lang] ?? XMAS.e
       });
       saveBlob(result.blob, `${baseName(file.name, 'video')}-music.${result.extension}`);
       const keepOwn = Number(el<HTMLSelectElement>('own').value) || 0;
-      track('result_saved', { placement: 'result', format: result.extension, own: result.keptOwn ? String(keepOwn) : '0', ...(picker ? { track: picked ?? 'own' } : {}) }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
+      track('result_saved', { placement: 'result', format: result.extension, own: result.keptOwn ? String(keepOwn) : '0', track: picked ?? 'own' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       const size = formatBytes(result.blob.size);
       const short = result.covered < result.duration - 0.5;
       const text = short

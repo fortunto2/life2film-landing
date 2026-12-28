@@ -219,11 +219,10 @@ const jsonLd = {
           <p class="app-top"><a href={storeHref(`tool-${slug}-top`)} target="_blank" rel="noopener"
              data-sda-event="app_store_opened" data-sda-placement={`tool-${slug}-top`}><img src="/img/app-icon.png" alt="" width="20" height="20" /><span>{chrome.appTop}</span></a></p>
         )}
-        {/* Layout A/B, 14 Dec 2026 (feedback loop): the same door as a card with the App Store badge (b) against
-            the thin line above (a). The counter is cookieless with no client id, so the split is per page view
-            (Math.random), decided before paint; `layout_shown` with placement a|b is the denominator, and the
-            card's clicks count as tool-<slug>-top-b. No JavaScript: the line, as before. Read 28 Dec; only a
-            2x gap in store opens per view is a finding (~45 opens from tool pages in 14 d). */}
+        {/* The same door as a card with the App Store badge, for iPhone and iPad only; everyone else keeps the line above.
+            From the A/B of 14-28 Dec 2026 (random per page view): over all visitors 24 of 957 opened the store from the
+            card and 12 of 908 from the line, no clear gap; on iOS 14 of 141 against 1 of 146. That cut was made after the
+            fact, so it is read again: `layout_shown` b with os=ios is the denominator, tool-<slug>-top-b the opens (11 Jan). */}
         {chrome.appTop && (
           <div class="app-top-card" hidden>
             <div class="apps-head">
@@ -242,7 +241,9 @@ const jsonLd = {
               const card = document.querySelector('.app-top-card');
               const line = document.querySelector('.tool-head .app-top');
               if (!card || !line) return;
-              const v = Math.random() < 0.5 ? 'a' : 'b';
+              // an iPad calls itself a Mac, but a Mac has no touch screen
+              const ios = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+              const v = ios ? 'b' : 'a';
               if (v === 'b') { card.hidden = false; line.hidden = true; }
               try { if (window.sda) window.sda('layout_shown', { placement: v }); } catch { /* analytics never breaks a page */ }
             })();

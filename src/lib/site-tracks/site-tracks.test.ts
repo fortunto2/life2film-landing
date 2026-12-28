@@ -19,12 +19,15 @@ describe('our tracks', () => {
     expect(trackName(silent, 'ru')).toBe('Тихая ночь (Silent Night)');
     expect(trackName(silent, 'es')).toBe('Silent Night');
   });
-  it('the picker is on the Christmas page only: add-music renders as before (its layout A/B is read 28 Dec)', () => {
+  it('the Christmas pages start on the carols; add-music offers the travel set and starts on the own song', () => {
     for (const p of ['src/pages/tools/add-music-to-video.astro', 'src/pages/[lang]/tools/add-music-to-video.astro']) {
       expect(readFileSync(p, 'utf8')).not.toMatch(/\btracks\b/);
     }
     for (const p of ['src/pages/tools/add-christmas-music-to-video.astro', 'src/pages/[lang]/tools/add-christmas-music-to-video.astro']) {
-      expect(existsSync(p) && readFileSync(p, 'utf8')).toMatch(/<Tool slot="tool"[^>]* tracks \/>/);
+      expect(existsSync(p) && readFileSync(p, 'utf8')).toMatch(/<Tool slot="tool"[^>]* tracks="christmas" \/>/);
     }
+    const tool = readFileSync('src/components/tools/AddMusic.astro', 'utf8');
+    expect(tool).toContain("tracks = 'travel'");
+    expect(tool).toContain('{!christmas && <option value="own" selected>');
   });
 });
