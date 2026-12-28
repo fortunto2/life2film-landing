@@ -159,6 +159,8 @@ def recording(slug: str, lang: str) -> list:
                   {"focus": ["#items"]}, {"wait": 1800}, {"focus": [".stage"], "mark": "edit"}, {"type": "#title", "text": typed[0]}, {"wait": 900}]
         if slug == "one-second-a-day-video-maker":
             middle += [{"select": "#track", "value": "coastline"}, {"wait": 500}]
+            # clips show an empty square until their first picture is decoded: let all ten fill before the grid is named
+            middle.insert(3, {"wait": 5000})
         middle += [{"focus": ["#items", "#run"]}]
     elif slug == "add-snow-to-video":
         middle = [{**pick, "set": [f"{SC}/palm.jpg"]}, {"wait": 500}, {"focus": ["#stage", "#density", "#run"]}, {"wait": 1000, "mark": "edit"}, {"select": "#density", "value": "light"}, {"wait": 900},
@@ -203,11 +205,14 @@ def write(slug: str, lang: str) -> None:
 
 
 def show(slug: str, lang: str) -> None:
-    """The run's real output becomes the example after the problem: fast enough to be seen whole in the hook."""
+    """The run's real output becomes the example after the problem: fast enough to be seen whole in the hook.
+
+    One Second a Day keeps its own speed and shows its first days: sped up 2.3 times it promised a second and gave half."""
     k = key(slug, lang)
     raw, out = SPACE / f"assets/fixtures/out/{k}.bin", SPACE / f"assets/fixtures/out/{k}.mp4"
-    speed = max(1.0, F.media_secs(raw) / 5.5)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-an", "-vf", f"setpts=PTS/{speed:.3f},scale=720:-2", "-r", "30", "-c:v", "libx264",
+    whole = slug != "one-second-a-day-video-maker"
+    speed = max(1.0, F.media_secs(raw) / 5.5) if whole else 1.0
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), *([] if whole else ["-t", "6.5"]), "-an", "-vf", f"setpts=PTS/{speed:.3f},scale=720:-2", "-r", "30", "-c:v", "libx264",
                     "-crf", "19", "-pix_fmt", "yuv420p", str(out)], check=True)
     path = SPACE / "briefs" / f"{k}.json"
     b = json.loads(path.read_text())
