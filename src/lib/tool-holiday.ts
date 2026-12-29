@@ -143,7 +143,7 @@ export const HOLIDAY_TOOLS: Tool[] = [
     accent: 'video maker',
     lede: 'Pick a look, drop the year in, get a film cut to the music. Your files stay on your device.',
     featureList: [
-      'Two looks: a random day from each month in about 15 seconds, or the year month by month',
+      'Four looks, each playing on your own pictures before you save: a random day, a wall of the year, a flight from 2026 to 2027, or month by month',
       'Photos and clips sorted by the date they were taken',
       'The name of each month on its first shot, or no captions',
       'Every month gets an equal share, so one holiday does not take over',
@@ -163,7 +163,7 @@ export const HOLIDAY_TOOLS: Tool[] = [
       },
       {
         q: 'I have a thousand photos. Which ones get in?',
-        a: 'In A random day, one from each month, twelve in all, from the middle of the month. In Month by month, up to 30 shots, about a minute, shared equally between the months: a month with few photos gives its share to the others. The page does not judge which photo is better, so bring your favourites of each month, not everything.',
+        a: 'In A random day, one from each month, twelve in all, from the middle of the month. In Month by month, up to 30 shots, about a minute, shared equally between the months: a month with few photos gives its share to the others. The page does not judge which photo is better, so bring your favourites of each month, not everything. Wall of the year hangs up to 36 pictures; 2026 → 2027 flies through up to 30, and the last one in the list is its background.',
       },
       {
         q: 'Can I make a recap of one month, or of last year?',
@@ -182,6 +182,7 @@ export const HOLIDAY_TOOLS: Tool[] = [
     summary: 'Year recap video in the browser: photos and clips sorted by capture date (EXIF, MP4/MOV header), each month named and given an equal share of up to 30 shots, cut on the beats of a song (3 original CC0 tracks or your own), MP4 at 1080p, 30 fps.',
     facts: [
       'A random day look: an editable opening line, then one shot from each month, 1-1.5 s each, cut on whole beats, about 15 s in all.',
+      'Wall of the year look: up to 36 prints on the beat, ending on one sheet; 2026 → 2027 look: up to 30 prints in depth, a day counter from the dates of the files, the year digit rolling over at the end; both about 16 s, clips shown as their middle frame.',
       'Month by month look: up to 30 shots shared equally between the months present; a month with fewer files passes its share on.',
       'About 2.2 s per shot, the title shot 4.4 s; every cut snapped to the nearest detected beat.',
     ],

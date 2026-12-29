@@ -118,7 +118,7 @@ afterEach(() => vi.unstubAllGlobals());
 const film = { blob: new Blob(['out']), duration: 1, shots: 1, used: 1, bpm: 120, cue: 0 };
 
 /** What the year page's looks bring into the script; the other pages never call them. */
-const recapLooks = { 'recap-looks': {}, words: {}, day: {}, plan: {} };
+const recapLooks = { 'recap-looks': {}, words: {}, live: {} };
 
 /** Each tool with the files its renderer is given, whatever the order of its arguments. */
 type Before = (el: (id: string) => FakeElement) => void;

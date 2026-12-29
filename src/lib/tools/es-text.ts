@@ -611,7 +611,7 @@ export const esText: ToolTranslations = {
     lede: 'Elige un estilo, suelta el año y sale un video cortado con la música. Tus archivos no salen de tu dispositivo.',
     blurb: 'Un año de fotos y clips, mes a mes, con el nombre de cada mes en pantalla y cortado con la música.',
     featureList: [
-      'Dos estilos: un día cualquiera de cada mes en unos 15 segundos, o el año mes a mes',
+      'Cuatro estilos que se mueven con tus fotos antes de guardar: un día cualquiera, el muro del año, un vuelo de 2026 a 2027 o mes a mes',
       'Fotos y clips ordenados por la fecha en que se tomaron',
       'El nombre de cada mes en su primera toma, o sin rótulos',
       'La misma parte para cada mes: unas vacaciones no se quedan con todo el video',
@@ -623,7 +623,7 @@ export const esText: ToolTranslations = {
     faq: [
       { q: '¿Cómo sabe de qué mes es una foto?', a: 'Por la fecha que hay dentro del archivo. El teléfono la escribe en cada foto (EXIF) y en la cabecera de cada video, y la página la lee en tu navegador. Las capturas de pantalla y las imágenes guardadas de un chat no suelen tenerla: van al final y las flechas las mueven.' },
       { q: '¿Funcionan las fotos HEIC del iPhone?', a: 'Sí, en cualquier navegador. Safari abre HEIC por sí mismo; en Chrome, Edge y Firefox la página convierte antes cada foto en JPG en tu dispositivo, uno o dos segundos por foto. El decodificador es libheif, software libre bajo LGPL, y solo se descarga si añades un HEIC.' },
-      { q: 'Tengo mil fotos. ¿Cuáles entran?', a: 'En «Un día cualquiera», una de cada mes, doce en total, de la mitad del mes. En «Mes a mes», hasta 30 tomas, cerca de un minuto, repartidas por igual; un mes con pocas fotos cede su parte a los demás. La página no juzga qué foto es mejor: trae tus favoritas, no todas.' },
+      { q: 'Tengo mil fotos. ¿Cuáles entran?', a: 'En «Un día cualquiera», una de cada mes, doce en total, de la mitad del mes. En «Mes a mes», hasta 30 tomas, cerca de un minuto, repartidas por igual; un mes con pocas fotos cede su parte a los demás. La página no juzga qué foto es mejor: trae tus favoritas, no todas. «El muro del año» cuelga hasta 36 fotos; «2026 → 2027» vuela entre 30 como máximo, y la última de la lista es el fondo.' },
       { q: '¿Puedo hacer el resumen de un solo mes o del año pasado?', a: 'Sí. El título lleva el año del que vienen la mayoría de tus archivos, y puedes cambiarlo. Si todos son del mismo mes, «Un día cualquiera» escribe la fecha en cada toma y «Mes a mes» muestra solo tu título y la línea final.' },
       { q: '¿Puedo publicar el video en Instagram, TikTok o YouTube?', a: 'Sí. Open Road, Coastline y Last Train Home las compusimos y grabamos nosotros con nuestros propios sintetizadores y las publicamos bajo CC0: no hace falta citar a nadie. Una canción de tu biblioteca es otra cosa: una red social puede silenciarla.' },
       { q: '¿Se sube algo?', a: 'No. Tu navegador lee las fechas, decodifica las fotos y los clips, dibuja cada fotograma y codifica el MP4. Solo se descarga nuestro archivo de música, una vez, cuando haces el video con él.' },

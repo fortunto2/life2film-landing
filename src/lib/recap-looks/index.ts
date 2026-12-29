@@ -9,7 +9,12 @@ import {
   type HolidayOptions, type HolidayResult, type Shape,
 } from '../holiday-video-maker';
 import { namingFiles } from '../split-screen';
-import { day } from './day';
+import { day, type Context } from './day';
+import { wall } from './wall';
+import { turn } from './turn';
+import { prints } from './stills';
+
+export const looks = { day, wall, turn };
 
 export type Look = 'day' | 'wall' | 'turn';
 export interface LookOptions {
@@ -28,9 +33,9 @@ export interface LookOptions {
 export interface LookResult extends HolidayResult { film: Shot[] }
 
 export interface Scene {
-  shot: Shot;
+  shots: Shot[];
   end: number;
-  draw: (ctx: OffscreenCanvasRenderingContext2D, t: number, pictures: Picture[]) => void;
+  draw: (ctx: Context, t: number, pictures: ({ source: CanvasImageSource | null; width: number; height: number } | null)[]) => void;
 }
 
 async function* pictures(file: File, frames: number, w: number, h: number): AsyncGenerator<Picture, void> {
@@ -55,15 +60,23 @@ async function* pictures(file: File, frames: number, w: number, h: number): Asyn
 }
 
 export async function makeRecapLook(shots: Shot[], song: File, o: LookOptions): Promise<LookResult> {
-  if (o.look !== 'day') throw new Error('not made yet');
   if (!shots.length) throw new Error('Add at least one photo or clip.');
   o.onStage?.('music', 0);
   const music = await songBeats(song, o.songIsOurs, o.bpm);
-  const scenes = day(shots, music, o);
-  const film = scenes.map(s => s.shot);
+  const scenes = looks[o.look](shots, music, o);
+  const film = scenes.flatMap(s => s.shots);
+  const cache = o.look === 'day' ? undefined : await prints(film, o.look);
+  try {
+    return await render(scenes, film, cache, song, music, o);
+  } finally { cache?.release(); }
+}
+
+async function render(scenes: Scene[], film: Shot[], cache: Awaited<ReturnType<typeof prints>> | undefined,
+  song: File, music: Awaited<ReturnType<typeof songBeats>>, o: LookOptions): Promise<LookResult> {
   const sizes: { width: number; height: number }[] = [];
   // Probing photos in parallel would open the entire film at full resolution.
-  if (o.shape === 'auto') for (const { file } of film) sizes.push(await sizeOf(file));
+  if (cache) sizes.push(...cache.pictures.map(p => p.original));
+  else if (o.shape === 'auto') for (const { file } of film) sizes.push(await sizeOf(file));
   const [w, h] = frameFor(o.shape, sizes);
   const frames = Math.min(Math.round(scenes[scenes.length - 1].end * FPS), Math.floor(music.seconds * FPS));
   if (!frames) throw new Error('The song is too short.');
@@ -73,23 +86,28 @@ export async function makeRecapLook(shots: Shot[], song: File, o: LookOptions): 
   return withSoftwareRetry(async acceleration => {
     const out = await canvasMp4(w, h, true, acceleration);
     const { ctx, vsource, asource } = out;
-    let stream: ReturnType<typeof pictures> | undefined;
+    let streams: ReturnType<typeof pictures>[] = [];
     try {
       let frame = 0;
       for (const scene of scenes) {
         const end = Math.min(frames, Math.round(scene.end * FPS));
-        const file = scene.shot.file;
-        stream = pictures(file, end - frame, w, h);
+        if (frame >= end) continue;
+        streams = cache ? [] : scene.shots.map(({ file }) => pictures(file, end - frame, w, h));
         for (; frame < end; frame++) {
-          const next = await namingFiles([file], stream.next());
+          const sources = cache?.pictures ?? await Promise.all(streams.map(async (stream, i) => {
+            const { value } = await namingFiles([scene.shots[i].file], stream.next());
+            if (!value) return null;
+            const source = value.canvas;
+            return { source, width: source.width, height: source.height };
+          }));
           const t = frame / FPS;
           ctx.fillStyle = '#000';
           ctx.fillRect(0, 0, w, h);
-          scene.draw(ctx, t, [next.value || null]);
+          scene.draw(ctx, t, sources);
           await vsource.add(t, 1 / FPS);
           if (frame % 15 === 0) progress(acceleration, frame / frames);
         }
-        await stream.return();
+        await Promise.all(streams.map(stream => stream.return()));
       }
       vsource.close();
       if (asource) {
@@ -99,7 +117,7 @@ export async function makeRecapLook(shots: Shot[], song: File, o: LookOptions): 
       const blob = await out.finish();
       return { blob, duration, shots: film.length, used: film.length, bpm: music.bpm, cue: music.cue, film };
     } catch (error) {
-      await dropRender(out, [stream]);
+      await dropRender(out, streams);
       throw error;
     }
   });

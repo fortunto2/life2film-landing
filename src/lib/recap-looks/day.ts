@@ -4,10 +4,10 @@ import { isPhoto } from '../holiday-video-maker';
 import type { LookOptions, Scene } from './index';
 import { balanced, planDay } from './plan';
 
-type Context = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
+export type Context = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
-/** Draws a line where the film draws it; the page's preview calls it too, so what you see is what is saved. */
-export function lettering(ctx: Context, text: string, small: boolean) {
+/** Draws a line where the film draws it, for one size of frame. */
+export function lettering(ctx: Context, text: string, small: boolean, center?: number) {
   const { width: w, height: h } = ctx.canvas;
   const width = w * 0.76;
   let px = Math.min(w, h) * (small ? (w > h ? 0.07 : 0.052) : 0.08);
@@ -31,7 +31,7 @@ export function lettering(ctx: Context, text: string, small: boolean) {
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const y = h * (small ? 0.68 : 0.435);
+    const y = h * (center ?? (small ? 0.68 : 0.435));
     for (const [blur, dark] of [[0.35, 0.65], [0.1, 0.8]]) {
       ctx.shadowColor = `rgba(0,0,0,${dark})`;
       ctx.shadowBlur = px * blur;
@@ -42,28 +42,33 @@ export function lettering(ctx: Context, text: string, small: boolean) {
 }
 
 export function day(shots: Shot[], music: { beats: number[]; seconds: number }, o: LookOptions): Scene[] {
-  return planDay(shots, music, o).map(({ shot, start, end, label, introEnd, outroStart }, i) => {
-    const photo = isPhoto(shot.file);
-    let intro: ((ctx: Context) => void) | undefined, outro: ((ctx: Context) => void) | undefined, caption: ((ctx: Context) => void) | undefined;
-    return {
-      shot, end,
-      draw(ctx, t, [picture]) {
-        const { width: w, height: h } = ctx.canvas;
-        if (picture) {
-          const c = picture.canvas;
-          const u = Math.max(0, (t - start) / (end - start));
-          const eased = u * (1.5 - 0.5 * u);
-          const zoom = photo ? 1 + 0.05 * (i % 2 ? 1 - eased : eased) : 1;
-          const r = cover(c.width, c.height, w, h);
-          const dw = r.w * zoom, dh = r.h * zoom;
-          ctx.drawImage(c, (w - dw) / 2, (h - dh) / 2, dw, dh);
-        }
-        if (t < introEnd) (intro ??= lettering(ctx, o.line, false))(ctx);
-        else {
-          if (label) (caption ??= lettering(ctx, label, true))(ctx);
-          if (t >= outroStart) (outro ??= lettering(ctx, o.end, false))(ctx);
-        }
-      },
-    };
-  });
+  return planDay(shots, music, o).map((part, i) => shotScene(part, i, o));
+}
+
+export function shotScene(
+  { shot, start, end, label, introEnd, outroStart }: ReturnType<typeof planDay>[number],
+  i: number, o: LookOptions,
+): Scene {
+  const photo = isPhoto(shot.file);
+  let intro: ((ctx: Context) => void) | undefined, outro: ((ctx: Context) => void) | undefined, caption: ((ctx: Context) => void) | undefined;
+  return {
+    shots: [shot], end,
+    draw(ctx, t, [picture]) {
+      const { width: w, height: h } = ctx.canvas;
+      if (picture?.source) {
+        const c = picture.source;
+        const u = Math.max(0, (t - start) / (end - start));
+        const eased = u * (1.5 - 0.5 * u);
+        const zoom = photo ? 1 + 0.05 * (i % 2 ? 1 - eased : eased) : 1;
+        const r = cover(picture.width, picture.height, w, h);
+        const dw = r.w * zoom, dh = r.h * zoom;
+        ctx.drawImage(c, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+      if (t < introEnd) (intro ??= lettering(ctx, o.line, false))(ctx);
+      else {
+        if (label) (caption ??= lettering(ctx, label, true))(ctx);
+        if (t >= outroStart) (outro ??= lettering(ctx, o.end, false))(ctx);
+      }
+    },
+  };
 }

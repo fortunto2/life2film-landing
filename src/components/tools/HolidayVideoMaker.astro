@@ -116,8 +116,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { openPhoto, showable } from '../../lib/photo';
   import { TRACKS, fetchTrack } from '../../lib/site-tracks';
   import { makeRecapLook } from '../../lib/recap-looks';
-  import { lettering } from '../../lib/recap-looks/day';
-  import { pickDay } from '../../lib/recap-looks/plan';
+  import { liveLooks } from '../../lib/recap-looks/live';
   import { yearly, type LookId, type LookWords } from '../../lib/recap-looks/words';
   import { dateCaptions, dayCaptions, inOrder, monthCaptions, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
   import type { Lang } from '../../i18n';
@@ -185,6 +184,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   let firstPicture: CanvasImageSource | null = null;
   let firstSize = { width: 9, height: 16 };
   function drawPreview() {
+    if (looks) return playLooks();
     const shape = el<HTMLSelectElement>('shape').value as Shape;
     const [rw, rh] = shape === '16:9' ? [16, 9] : shape === '1:1' ? [1, 1] : shape === '9:16' ? [9, 16] : firstSize.height >= firstSize.width ? [9, 16] : [16, 9];
     const W = 540, H = Math.round((540 * rh) / rw);
@@ -196,24 +196,21 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const s = Math.max(W / firstSize.width, H / firstSize.height);
       ctx.drawImage(firstPicture, (W - firstSize.width * s) / 2, (H - firstSize.height * s) / 2, firstSize.width * s, firstSize.height * s);
     }
-    const line = el<HTMLInputElement>('title').value;
-    if (look() === 'months') drawLine(ctx, line, W, H, 'title', 1);
-    else if (line.trim()) lettering(ctx, line, false)(ctx);
+    drawLine(ctx, el<HTMLInputElement>('title').value, W, H, 'title', 1);
   }
-  /** The picture the film opens on: a random day takes the middle of the first month, not its first photo. */
-  const opening = (): File | undefined => (look() === 'day' ? pickDay(shots())[0]?.file : items[0]);
   async function loadFirst() {
-    const f = opening();
+    if (looks) return;
+    const f = items[0];
     firstPicture = null;
     if (!f) return;
     if (isPhoto(f)) {
       const b = await openPhoto(f).catch(() => null);
-      if (b && opening() === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
+      if (b && items[0] === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
     } else {
       const v = document.createElement('video'), url = URL.createObjectURL(f);
       v.muted = true; v.playsInline = true; v.src = `${url}#t=1`;
       await new Promise((r) => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); });
-      if (v.videoWidth && opening() === f) { firstPicture = v; firstSize = { width: v.videoWidth, height: v.videoHeight }; }
+      if (v.videoWidth && items[0] === f) { firstPicture = v; firstSize = { width: v.videoWidth, height: v.videoHeight }; }
       else URL.revokeObjectURL(url);
     }
     drawPreview();
@@ -232,14 +229,27 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     showLength();
     nameFilm();
   }
+  /** The looks at play: on their cards, and the chosen one large, over the person's own pictures once there are some. */
+  const live = looks && liveLooks(new Map([...document.querySelectorAll<HTMLCanvasElement>('canvas[data-look]')].map((c) => [c.dataset.look as LookId, c])),
+    preview, lang, el('looks').dataset.sheet!);
+  function playLooks(at?: 'line' | 'end') {
+    const whole = shots(), year = recapYear(whole, new Date());
+    const text = (id: string, its: string) => (typed.has(id) ? el<HTMLInputElement>(id).value : yearly(its, year));
+    live?.set({
+      shots: whole, shape: el<HTMLSelectElement>('shape').value as Shape, chosen: look(), names: el<HTMLInputElement>('captions').checked, year,
+      most: items.length > SHORT_SHOTS && el<HTMLSelectElement>('length').value === 'short' ? SHORT_SHOTS : MAX_SHOTS,
+      lines: (id) => ({ line: text('title', looks![id].line), end: looks![id].end && text('endLine', looks![id].end) }),
+    }, at);
+  }
   if (looks) {
     showLook(); // a browser that restores the page may restore another choice
-    el('looks').addEventListener('change', () => { track('tool_tuned', { placement: 'look', look: look() }); showLook(); void loadFirst(); });
+    el('looks').addEventListener('change', () => { track('tool_tuned', { placement: 'look', look: look() }); showLook(); playLooks('line'); });
   }
 
   // --- the list: thumbnails in film order, each movable and removable ---
   function render() {
     showLength();
+    if (looks) playLooks();
     const list = el('items');
     urls.forEach((u) => URL.revokeObjectURL(u));
     urls = items.map((f) => URL.createObjectURL(f));
@@ -257,7 +267,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const mk = (label: string, text: string, act: () => void, off = false) => {
         const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text, title: label, disabled: off });
         b.setAttribute('aria-label', label);
-        b.addEventListener('click', () => { act(); render(); void loadFirst(); });
+        b.addEventListener('click', () => { act(); render(); if (i <= 1) void loadFirst(); });
         return b;
       };
       acts.append(
@@ -318,11 +328,11 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     keep(song ? [song, ...chosen] : chosen, async (kept) => {
       if (song) setOwn(kept.shift()!);
       if (!kept.length) return;
-      const first = opening();
+      const first = items[0];
       items.push(...kept);
       if (dated) await sortByDate(kept);
       render();
-      if (opening() !== first) void loadFirst();
+      if (items[0] !== first) void loadFirst();
     });
   }
 
@@ -331,7 +341,11 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   });
   onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); keep([f], ([kept]) => setOwn(kept)); });
   if (kind === 'daily') el('daily').addEventListener('change', () => { oneShotADay(); render(); void loadFirst(); });
-  el('title').addEventListener('input', drawPreview);
+  el('title').addEventListener('input', () => (looks ? playLooks('line') : drawPreview()));
+  if (looks) {
+    el('endLine').addEventListener('input', () => playLooks('end'));
+    for (const id of ['captions', 'length']) el(id).addEventListener('change', () => playLooks());
+  }
   el('shape').addEventListener('change', drawPreview);
   for (const id of ['file', 'more']) onPick(el<HTMLInputElement>(id), (fs) => addFiles(fs, 'picker'));
   dropHover(drop);
@@ -350,6 +364,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     el<HTMLButtonElement>('run').disabled = true;
     // the button makes the look that was chosen when it was pressed
     if (looks) el<HTMLFieldSetElement>('looks').disabled = true;
+    live?.hold(true);
     try {
       await adding;
       if (!items.length) { status(w.none, 1, true); toolFailed('run', new Error('no items')); return; }
@@ -405,6 +420,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       running = [];
       el<HTMLButtonElement>('run').disabled = false;
       if (looks) el<HTMLFieldSetElement>('looks').disabled = false;
+      live?.hold(false);
     }
   });
 </script>
