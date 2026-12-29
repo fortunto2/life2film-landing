@@ -2,6 +2,8 @@
 import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import type { Lang } from '../../i18n';
+import { localesFor, toolPath } from '../../lib/tools/index';
+import { SONG_HASH } from '../../lib/page/song-handoff';
 
 interface Props {
   lang?: Lang;
@@ -34,6 +36,17 @@ const RESULT: Record<Lang, Record<string, string>> = {
   tr: { beats: 'vuruş', long: 'süre', alt: '{half} ya da {double} BPM olarak da geçerli', drag: 'parçada gezinmek için dalgayı sürükleyin', of: '{from}–{to} / {all}', play: '▶ Tıklarla dinle', stop: '■ Durdur', download: 'İndir', finding: 'Ritim aranıyor…', noPulse: 'Düzenli bir ritim bulunamadı. Konuşma, ambient ve serbest tempolu kayıtlarda çoğu zaman yoktur.', cannot: 'Dosya okunamadı — {reason}. Tarayıcı yalnızca yerleşik biçimleri açar.' },
 };
 const res = RESULT[lang];
+
+// The song is in hand and its beats are found: the montage that cuts to them is one press away, with the
+// song already in it. Only where Auto Montage speaks the page's language.
+const MONTAGE: Partial<Record<Lang, { cta: string; hint: string }>> = {
+  en: { cta: 'Cut your clips to this song', hint: 'Pick up to 10 clips: the cuts land on these beats.' },
+  ru: { cta: 'Смонтировать клипы под эту песню', hint: 'Выберите до 10 клипов: склейки встанут на эти доли.' },
+  es: { cta: 'Monta tus clips con esta canción', hint: 'Elige hasta 10 clips: los cortes caen en estos beats.' },
+  pt: { cta: 'Monte seus clipes com esta música', hint: 'Escolha até 10 clipes: os cortes caem nestas batidas.' },
+  tr: { cta: 'Kliplerinizi bu şarkıya göre kesin', hint: 'En fazla 10 klip seçin: kesmeler bu vuruşlara düşer.' },
+};
+const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : undefined;
 
 /**
  * The bpm-detector interface: markup and behaviour, with no page metadata.
@@ -77,6 +90,13 @@ const res = RESULT[lang];
               <span class="muted hint">{res.drag}</span>
             </div>
 
+            {montage && (
+              <div class="montage">
+                <span>{montage.hint}</span>
+                <a id="toMontage" class="ghost primary" href={toolPath(lang, 'auto-montage') + SONG_HASH} data-sda-event="cta_click" data-sda-placement="tool-bpm-detector-montage">{montage.cta}</a>
+              </div>
+            )}
+
             <div class="actions">
               <button id="play" type="button" class="ghost">{res.play}</button>
 
@@ -89,7 +109,7 @@ const res = RESULT[lang];
                   <option value="csv">CSV — spreadsheets</option>
                   <option value="json">JSON — scripts</option>
                 </select>
-                <button id="save" type="button" class="ghost primary">{res.download}</button>
+                <button id="save" type="button" class:list={['ghost', !montage && 'primary']}>{res.download}</button>
               </div>
 
               <label class="fps">
@@ -126,6 +146,13 @@ const res = RESULT[lang];
     #song { overflow-wrap: anywhere; }
 
     canvas { width: 100%; height: 120px; display: block; border-radius: var(--radius-xl); background: var(--color-surface-overlay); }
+
+    .montage {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-top: 16px; padding: 14px; font-size: var(--text-sm); color: var(--color-fg-soft);
+      border: 1px solid var(--color-line); border-radius: var(--radius-xl); background: var(--color-surface-overlay);
+    }
+    .montage a { text-decoration: none; }
 
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
 
@@ -186,6 +213,7 @@ const res = RESULT[lang];
     import { decodeAnyAudio } from '../../lib/audio-io';
     import { clock, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
     import { dropHover, onPick } from '../../lib/tool-dom';
+    import { leaveSong } from '../../lib/page/song-handoff';
 
     const say = toolStrings();
 
@@ -444,6 +472,16 @@ const res = RESULT[lang];
         dragFrom = null;
       });
     }
+
+    document.getElementById('toMontage')?.addEventListener('click', async (e) => {
+      if (!latest) return;
+      const kept = leaveSong(latest).catch(() => undefined); // the page there asks for the song as usual
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const to = (e.currentTarget as HTMLAnchorElement).href;
+      await Promise.race([kept, new Promise((r) => setTimeout(r, 3000))]);
+      location.assign(to);
+    });
 
     // --- playback with a click on every beat, which is how you actually verify a grid ---
 

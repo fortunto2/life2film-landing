@@ -411,15 +411,27 @@ const jsonLd = {
         <script>
           import { dropOldCopies } from 'superduper-tools/shell';
           import { dropOldResults } from '../lib/sink';
+          import { dropOldSong } from '../lib/page/song-handoff';
+          import { keepRuns } from '../lib/page/run-keeper';
           // A visitor's film stays on their disk one day at most (Rustam, 2026-12-25), and a browser can only
           // delete on a visit: so on every tool page, not only when the next file is picked.
           void dropOldCopies();
           void dropOldResults();
+          void dropOldSong();
+          const run = document.querySelector<HTMLButtonElement>('button[data-sda-event="tool_run"]');
+          if (run) keepRuns(run);
         </script>
         <script>
           import { track } from '../lib/track';
           import { deviceOf } from '../lib/waitlist';
           import { turnstileFor } from 'superduper-site-kit/turnstile-client';
+          import { trackVideo } from 'superduper-site-kit/video-track';
+
+          // The film's script sits here and not beside the film: AI-NOTE: a script tag inside `{film && (…)}` shifts
+          // Astro's script numbers and another script of this file goes missing (check-links.mjs refuses it).
+          const film = document.getElementById('toolFilm') as HTMLVideoElement | null;
+          // native controls, no autoplay: every start is a press (how=tap); also completed and paused, once each
+          if (film) trackVideo(film, { placement: `tool-${film.dataset.slug}-video`, auto: false });
 
           if (typeof IntersectionObserver !== 'undefined') {
             const seen = new Set<string>();
@@ -503,12 +515,6 @@ const jsonLd = {
             <source src={filmFiles.mp4} type="video/mp4" />
           </video>
         </div>
-        <script>
-          import { trackVideo } from 'superduper-site-kit/video-track';
-          const v = document.getElementById('toolFilm') as HTMLVideoElement | null;
-          // native controls, no autoplay: every start is a press (how=tap); also completed and paused, once each
-          if (v) trackVideo(v, { placement: `tool-${v.dataset.slug}-video`, auto: false });
-        </script>
       </section>
     )}
 

@@ -28,6 +28,11 @@ if (missing.size) {
 // orders stylesheets by import positions, and renders `multiple={false}` as multiple="false".
 const wrong = [];
 let toolPages = 0;
+// Every script of ToolPage is on every tool page. A `<script>` inside `{film && (…)}` shifts Astro's
+// numbering: from 25 to 29 Dec 2026 the page got the film's script in place of the one that deletes
+// visitors' old file copies, on all but the 3 pages with a film, with types and tests green.
+const pageScripts = [...built].filter((p) => /\/ToolPage\.astro_astro_type_script[^/]*\.js$/.test(p));
+if (!pageScripts.length) wrong.push('no ToolPage script was built: the rule that every tool page loads them checked nothing');
 for (const f of files) {
   if (!/[\\/]tools[\\/][^\\/]+[\\/]index\.html$/.test(f)) continue;
   const html = readFileSync(f, 'utf8');
@@ -35,6 +40,7 @@ for (const f of files) {
   const sheets = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).filter((t) => /\brel="stylesheet"/.test(t)).map((t) => t.match(/\bhref="([^"]+)"/)?.[1] ?? '');
   if (sheets.some((h) => /\/ToolPage\./.test(h))) {
     toolPages++;
+    for (const s of pageScripts) if (!html.includes(`"${s}"`)) wrong.push(`script ${s} is not on the page: ${f}`);
     // A kit component shared with another page (ToolShort: the hub's trailer) gets its own chunk after
     // ToolPage.css; its rules are scoped to its own markup, so it cannot win a tie against a tool's rules.
     // CodeRow (2026-12-11): shared with the hub and Studio since code blocks moved to the kit; .code-row only.
