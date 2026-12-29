@@ -24,13 +24,16 @@ describe.each([84, 104, 118, 127])('%i BPM', bpm => {
     expect(wall.landings).toHaveLength(wall.film.length);
     expect(wall.landings[0]).toBe(0);
     expect(wall.landings.at(-1)).toBeLessThan(wall.title);
-    expect(wall.title / wall.end).toBeCloseTo(0.65, 1);
+    expect(wall.title / wall.end).toBeCloseTo(0.74, 1);
+    // the finished sheet is never still for more than a beat or two
+    expect(wall.lifts.length).toBeGreaterThanOrEqual(3);
+    for (const t of wall.lifts) expect(song.beats).toContain(t);
     expect(wall.end - wall.title).toBeGreaterThanOrEqual(3);
     if (n >= 36) {
       const counts = song.beats.map(t => wall.landings.filter(x => x === t).length);
       expect(counts.slice(0, 6)).toEqual([1, 1, 1, 1, 1, 1]);
       expect(counts).toContain(2);
-      expect(counts).toContain(4);
+      if (bpm < 120) expect(counts).toContain(4); // a fast track has beats enough for pairs
     }
     for (const t of [...wall.landings, wall.title, wall.end, turn.introEnd, turn.roll, turn.greeting]) {
       expect(song.beats).toContain(t);
@@ -161,7 +164,7 @@ describe.each([84, 104, 118, 127])('flight at %i BPM', bpm => {
             const dy = Math.abs(box.y - h / 2) - (box.height + a * box.width) / 2;
             // far prints pass behind the digits, near ones never cover them
             if (box.scale > 0.6 && dx < 0.25 * 1080 && dy < 0.1 * 1080) throw Error('centre at ' + t);
-            if (box.width > w * 0.75 || dx >= w / 2 || dy >= h / 2) throw Error('bounds at ' + t);
+            if (box.width > 1.1 * Math.min(w, h) || dx >= w / 2 || dy >= h / 2) throw Error('bounds at ' + t);
           }
           if (t >= plan.last && visible.size) throw Error('late print at ' + t);
           if (n >= 36 && t >= 4 && t <= 10 && (visible.size < 8 || visible.size > 18)) {

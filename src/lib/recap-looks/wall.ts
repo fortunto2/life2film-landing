@@ -8,7 +8,7 @@ export function planWall(shots: Shot[], music: Music) {
   const film = select(shots, 36);
   const { at, nearest } = grid(music);
   const end = Math.min(music.seconds, at(nearest(16)));
-  const beats = Math.max(1, nearest(end * 0.65));
+  const beats = Math.max(1, nearest(end * 0.74));
   const groups = Math.min(beats, film.length);
   // Replacing a single with a quartet takes three extra pictures, a double takes one.
   const extra = film.length - groups;
@@ -23,7 +23,9 @@ export function planWall(shots: Shot[], music: Music) {
     for (let j = 0; j < count; j++) landings.push(at(i));
   }
   while (landings.length < film.length) landings.push(at(groups - 1));
-  return { film, landings, title: at(beats), end };
+  const lifts: number[] = [];
+  for (let i = beats + 1; at(i) < end - 0.4; i++) lifts.push(at(i));
+  return { film, landings, title: at(beats), lifts, end };
 }
 
 /** Coordinates in print widths, with room for tilt and the final push. */
@@ -60,7 +62,7 @@ function backdrop(ctx: Context, w: number, h: number) {
 }
 
 export function wall(shots: Shot[], music: Music, o: LookOptions): Scene[] {
-  const { film, landings, title, end } = planWall(shots, music);
+  const { film, landings, title, lifts, end } = planWall(shots, music);
   const seen = new Set<number>();
   const names = film.map(({ at }) => {
     if (!o.names || !at) return '';
@@ -93,16 +95,24 @@ export function wall(shots: Shot[], music: Music, o: LookOptions): Scene[] {
       const push = clamp((t - title) / (end - title));
       const zoom = Math.max(width, Math.min(w, h / aspect) * 0.81);
       const steps = Math.min(10, Math.max(0, first - 1 + move));
-      const scale = width * (1 + 0.018 * push) + (zoom - width) * (1 - ease(u)) / (1 + steps * 0.13);
+      // The whole sheet comes to rest a little far and keeps coming closer until the end.
+      const scale = width * (1 - 0.1 * release + 0.118 * push) + (zoom - width) * (1 - ease(u)) / (1 + steps * 0.13);
       const pan = (a: number, b: number) => (a + (b - a) * move) * scale * (1 - release);
       const cx = w / 2 - pan(prev.x, current.x);
       const cy = h * (0.47 + 0.135 * release) - pan(prev.y, current.y);
+      // Once the sheet hangs, a print lifts on every beat, here and there across the year.
+      let k = lifts.length - 1;
+      while (k >= 0 && lifts[k] > t) k--;
+      const lifted = k < 0 || film.length < 2 ? -1 : (k * (film.length % 5 ? 5 : 3) + 1) % film.length;
+      const lift = lifted < 0 ? 0 : Math.sin(Math.PI * clamp((t - lifts[k]) / 0.45));
       ctx.fillStyle = surface;
       ctx.fillRect(0, 0, w, h);
-      for (let j = 0; j <= i; j++) {
+      // The lifted one is drawn last, over its neighbours.
+      for (let n = 0; n <= i; n++) {
+        const j = lifted < 0 ? n : n === i ? lifted : n < lifted ? n : n + 1;
         const cell = cells[j];
         const x = cx + cell.x * scale, y = cy + cell.y * scale;
-        const a = scale * (1 + (j ? 0.12 : 0) * (1 - clamp((t - landings[j]) / 0.23)) ** 2);
+        const a = scale * (1 + (j ? 0.12 : 0) * (1 - clamp((t - landings[j]) / 0.23)) ** 2) * (j === lifted ? 1 + 0.12 * lift : 1);
         const b = a * aspect;
         if (x < -a || x > w + a || y < -b || y > h + b) continue;
         ctx.save();
@@ -138,8 +148,9 @@ export function wall(shots: Shot[], music: Music, o: LookOptions): Scene[] {
         ctx.restore();
       }
       if (t >= title && o.line.trim()) {
+        const land = 1 + 0.25 * (1 - clamp((t - title) / 0.25)) ** 3;
         ctx.save();
-        ctx.font = '700 ' + Math.min(short * 0.12, h * 0.094) + 'px "Space Grotesk Variable", system-ui, sans-serif';
+        ctx.font = '700 ' + Math.min(short * 0.12, h * 0.094) * land + 'px "Space Grotesk Variable", system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#f6f1e6';

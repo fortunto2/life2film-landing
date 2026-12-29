@@ -83,7 +83,9 @@ export function project(out: ReturnType<typeof projection>, p: Plan['passes'][nu
   const aspect = printAspect(pw, ph);
   const vertical = p.side >= 2;
   const sign = p.side % 2 ? -1 : 1;
-  const width = short * (count <= 3 ? 0.73 : count < 18 ? 0.63 : 0.54) / Math.max(1, aspect * 0.9);
+  // Every third one is large, for depth and for a phone's screen.
+  const size = count <= 3 ? 0.95 : (count < 18 ? 0.78 : 0.62) * (p.index % 3 === 1 ? 1.4 : 1);
+  const width = short * size / Math.max(1, aspect * 0.9);
   const height = width * aspect;
   const sway = 0.035 * short * Math.sin(t * 1.3);
   const exitSway = 0.035 * short * Math.sin(p.pass * 1.3);
