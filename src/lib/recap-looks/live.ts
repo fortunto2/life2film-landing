@@ -6,14 +6,17 @@
 import { frameFor, isPhoto, type Shape } from '../holiday-video-maker';
 import type { Shot } from '../dated-film';
 import { openPhoto } from '../photo';
+import { clipStill } from '../decode/clip-still';
 import { makePreview, type Preview, type PreviewOptions, type PreviewPicture } from './preview';
 import type { LookId } from './words';
 
-/** Wide enough for the canvases, small enough that sixty of them stay under 25 MB on a phone. */
+/** Wide enough for the canvases, small enough that sixty of them take about 30 MB on a phone. */
 const SMALL = 270;
 
+const smallScale = (width: number, height: number) => Math.min(1, SMALL / Math.min(width, height), Math.sqrt((SMALL * SMALL * 16) / 9 / (width * height)));
+
 function small(source: CanvasImageSource, width: number, height: number): PreviewPicture {
-  const c = document.createElement('canvas'), s = Math.min(1, SMALL / Math.min(width, height), Math.sqrt((SMALL * SMALL * 16) / 9 / (width * height)));
+  const c = document.createElement('canvas'), s = smallScale(width, height);
   c.width = Math.round(width * s); c.height = Math.round(height * s);
   c.getContext('2d')!.drawImage(source, 0, 0, c.width, c.height);
   return { source: c, width: c.width, height: c.height };
@@ -21,25 +24,8 @@ function small(source: CanvasImageSource, width: number, height: number): Previe
 
 /** The middle frame of a clip, through a <video>: the page has not loaded a decoder yet. */
 async function clipFrame(file: File): Promise<PreviewPicture | null> {
-  const v = document.createElement('video'), url = URL.createObjectURL(file);
-  const event = (name: string) => new Promise<boolean>((done) => {
-    v.addEventListener(name, () => done(true), { once: true });
-    v.addEventListener('error', () => done(false), { once: true });
-    setTimeout(() => done(false), 4000);
-  });
-  try {
-    v.muted = true; v.playsInline = true; v.preload = 'auto';
-    const loaded = event('loadeddata');
-    v.src = `${url}#t=0.1`; // iPhone loads a frame only when a time is asked for
-    if (!(await loaded) || !v.videoWidth) return null;
-    const sought = event('seeked');
-    v.currentTime = Number.isFinite(v.duration) ? v.duration / 2 : 0;
-    await sought;
-    return small(v, v.videoWidth, v.videoHeight);
-  } finally {
-    v.removeAttribute('src'); v.load();
-    URL.revokeObjectURL(url);
-  }
+  const { canvas } = await clipStill(file, 'preview', (seconds) => seconds / 2, smallScale);
+  return canvas && { source: canvas, width: canvas.width, height: canvas.height };
 }
 
 async function photoSmall(file: File): Promise<PreviewPicture> {

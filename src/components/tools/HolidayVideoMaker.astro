@@ -94,7 +94,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   .small { font-size: var(--text-xs); }
   .items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
   .items :global(li) { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface-overlay); aspect-ratio: 3 / 4; }
-  .items :global(li img), .items :global(li video) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .items :global(li img), .items :global(.clip-tile) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .items :global(.clip-tile) { display: grid; place-items: center; font-size: var(--text-sm); color: var(--color-fg-muted); }
   .items :global(.acts) { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; padding: 4px; background: linear-gradient(transparent, var(--color-surface)); }
   .items :global(.acts button) { background: var(--color-surface-raised); border: 1px solid var(--color-line-strong); color: var(--color-fg); border-radius: var(--radius-md); padding: 0 8px; cursor: pointer; font-size: var(--text-sm); line-height: 1.6; }
   .items :global(.acts button:disabled) { opacity: 0.35; cursor: default; }
@@ -114,6 +115,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { keepReadable, newPick } from 'superduper-tools/shell';
   import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type HolidayOptions, type Shape } from '../../lib/holiday-video-maker';
   import { openPhoto, showable } from '../../lib/photo';
+  import { clipStill, clipTile, holdStills } from '../../lib/decode/clip-still';
   import { TRACKS, fetchTrack } from '../../lib/site-tracks';
   import { makeRecapLook } from '../../lib/recap-looks';
   import { liveLooks } from '../../lib/recap-looks/live';
@@ -207,11 +209,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const b = await openPhoto(f).catch(() => null);
       if (b && items[0] === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
     } else {
-      const v = document.createElement('video'), url = URL.createObjectURL(f);
-      v.muted = true; v.playsInline = true; v.src = `${url}#t=1`;
-      await new Promise((r) => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); });
-      if (v.videoWidth && items[0] === f) { firstPicture = v; firstSize = { width: v.videoWidth, height: v.videoHeight }; }
-      else URL.revokeObjectURL(url);
+      const { canvas } = await clipStill(f, 'first', (s) => Math.min(1, s / 2), (w, h) => 540 / Math.min(w, h), () => items[0] === f);
+      if (canvas && items[0] === f) { firstPicture = canvas; firstSize = { width: canvas.width, height: canvas.height }; }
     }
     drawPreview();
   }
@@ -252,15 +251,15 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     if (looks) playLooks();
     const list = el('items');
     urls.forEach((u) => URL.revokeObjectURL(u));
-    urls = items.map((f) => URL.createObjectURL(f));
+    urls = [];
+    const address = (b: Blob) => urls[urls.push(URL.createObjectURL(b)) - 1];
     list.replaceChildren(...items.map((f, i) => {
       const li = document.createElement('li');
-      const pic = isPhoto(f) ? Object.assign(document.createElement('img'), { src: urls[i], alt: '' }) : Object.assign(document.createElement('video'), { src: `${urls[i]}#t=1`, muted: true, playsInline: true, preload: 'metadata' });
+      const pic = isPhoto(f) ? Object.assign(document.createElement('img'), { src: address(f), alt: '' }) : clipTile(f);
       // a HEIC the browser cannot show gets its picture when the JPEG is ready
       if (pic instanceof HTMLImageElement) void showable(f).then((b) => {
         if (b === f || !li.isConnected) return;
-        urls.push(URL.createObjectURL(b));
-        pic.src = urls[urls.length - 1];
+        pic.src = address(b);
       }, () => {});
       const n = Object.assign(document.createElement('span'), { className: 'n', textContent: (kind === 'daily' && dateCaptions([{ file: f, at: dates.get(f) ?? null }], lang)[0]) || String(i + 1) });
       const acts = Object.assign(document.createElement('div'), { className: 'acts' });
@@ -365,6 +364,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     // the button makes the look that was chosen when it was pressed
     if (looks) el<HTMLFieldSetElement>('looks').disabled = true;
     live?.hold(true);
+    holdStills(true);
     try {
       await adding;
       if (!items.length) { status(w.none, 1, true); toolFailed('run', new Error('no items')); return; }
@@ -420,6 +420,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       running = [];
       el<HTMLButtonElement>('run').disabled = false;
       if (looks) el<HTMLFieldSetElement>('looks').disabled = false;
+      holdStills(false);
       live?.hold(false);
     }
   });

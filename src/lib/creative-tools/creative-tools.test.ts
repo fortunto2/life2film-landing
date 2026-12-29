@@ -119,6 +119,8 @@ const film = { blob: new Blob(['out']), duration: 1, shots: 1, used: 1, bpm: 120
 
 /** What the year page's looks bring into the script; the other pages never call them. */
 const recapLooks = { 'recap-looks': {}, words: {}, live: {} };
+/** The player refuses every clip: the film is made all the same. */
+const noStills = { 'clip-still': { clipStill: async () => ({ canvas: null, seconds: 7 }), clipTile: () => new FakeElement(), holdStills() {} } };
 
 /** Each tool with the files its renderer is given, whatever the order of its arguments. */
 type Before = (el: (id: string) => FakeElement) => void;
@@ -138,7 +140,7 @@ const TOOLS = {
       'holiday-video-maker': { ...holidayVideoMaker, drawLine() {}, makeHolidayVideo: (files: File[], song: File) => render([...files, song]).then(() => film) },
       'dated-film': datedFilm,
       photo: { openPhoto: async () => ({ width: 3, height: 4 }), showable: async (f: File) => f },
-      ...recapLooks,
+      ...recapLooks, ...noStills,
       'site-tracks': { TRACKS: [], fetchTrack: async () => sound('ours.mp3') },
     }, (el) => { el('hv').dataset.lang = 'en'; el('hv').dataset.kind = 'christmas'; el('shape').value = '9:16'; before?.(el); }),
 };
@@ -440,7 +442,7 @@ describe('One second a day: the other files of a day', () => {
       'holiday-video-maker': { ...holidayVideoMaker, drawLine() {}, makeHolidayVideo: async (files: File[]) => { drawn = files; return film; } },
       'dated-film': { ...datedFilm, shotDate: async (f: File) => new Date(2026, 0, f.name === 'c.png' ? 2 : 1, 9) },
       photo: { openPhoto: async () => ({ width: 3, height: 4 }), showable: async (f: File) => f },
-      ...recapLooks,
+      ...recapLooks, ...noStills,
       'site-tracks': { TRACKS: [], fetchTrack: async () => sound('ours.mp3') },
     }, (el) => {
       const words = JSON.parse(el('words').dataset.words);

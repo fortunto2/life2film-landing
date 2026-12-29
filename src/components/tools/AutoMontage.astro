@@ -52,7 +52,8 @@ const words = WORDS[lang] ?? WORDS.en!;
 <style>
   .song { margin-top: 10px; padding: 14px; }
   .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
-  .strip :global(video) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); background: #000; border: 1px solid var(--color-line); display: block; }
+  .strip :global(.clip-tile) { aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-surface-overlay); border: 1px solid var(--color-line); font-size: var(--text-sm); color: var(--color-fg-muted); }
+  .strip :global(.clip-tile img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .small { font-size: var(--text-xs); }
   .edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
   .edit span { font-weight: 600; margin-right: auto; }
@@ -66,6 +67,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { saveBlob, formatBytes, preciseClock } from '../../lib/encode';
   import { autoMontage, pickSong } from '../../lib/auto-montage';
+  import { clipTile, holdStills } from '../../lib/decode/clip-still';
   import { el, toolWords } from '../../lib/strings';
   import { SONG_HASH, takeSong } from '../../lib/page/song-handoff';
   import { renderEdit, EDIT_EXTENSION, type Cut, type EditFormat } from '../../lib/edit-export';
@@ -96,16 +98,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   });
 
   // the picked clips as stills, so you see what goes in (a list of file names said nothing)
-  let urls: string[] = [];
   function showClips(fs: File[]) {
     const strip = el('strip');
-    urls.forEach((u) => URL.revokeObjectURL(u));
-    urls = fs.map((f) => URL.createObjectURL(f));
-    strip.replaceChildren(...urls.map((u) => {
-      const v = document.createElement('video');
-      v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = `${u}#t=1`;
-      return v;
-    }));
+    strip.replaceChildren(...fs.map(clipTile));
     strip.hidden = fs.length === 0;
   }
 
@@ -119,12 +114,13 @@ const words = WORDS[lang] ?? WORDS.en!;
       const target = Number(el<HTMLSelectElement>('target').value);
       const shape = el<HTMLSelectElement>('shape').value as 'auto' | '9:16' | '16:9';
       const pct = (f: number) => String(Math.round(f * 100));
+      holdStills(true);
       const r = await autoMontage(clips, music, target, shape, (stage, f) => {
         if (stage === 'engine') status(w.engine, 0.02);
         else if (stage === 'analyze') status(w.analyze.replace('{n}', pct(f)), 0.05 + f * 0.4);
         else if (stage === 'music') status(w.music, 0.47);
         else status(w.render.replace('{n}', pct(f)), 0.5 + f * 0.48);
-      });
+      }).finally(() => holdStills(false));
       saveBlob(r.blob, 'life2film-montage.mp4');
       last = { cuts: r.cuts, duration: r.duration, song: r.song?.name };
       el('edit').hidden = false;

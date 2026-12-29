@@ -27,12 +27,14 @@ export { noteSource } from './source-facts';
 
 type Props = Record<string, string>;
 type Metrics = Record<string, number>;
-type Sda = ((name: string, props?: Props, metrics?: Metrics) => void) & { q?: unknown[] };
+/** What an error event is grouped by on the errors page; without it a `js_error` is not shown there. */
+type ErrorNote = { kind: 'resource'; message: string };
+type Sda = ((name: string, props?: Props, metrics?: Metrics, error?: ErrorNote) => void) & { q?: unknown[] };
 
 /** The ingest caps a prop value at 200 characters. */
 const MAX_REASON = 160;
 
-export function track(name: string, props?: Props, metrics?: Metrics): void {
+export function track(name: string, props?: Props, metrics?: Metrics, error?: ErrorNote): void {
   if (typeof window === 'undefined') return;
   // The page reacts to a finished result (ToolPage shows the app offer then). Dispatched BEFORE the
   // analytics call and outside its try: a throwing counter must not hide the offer.
@@ -56,7 +58,7 @@ export function track(name: string, props?: Props, metrics?: Metrics): void {
       const stub = function (...args: unknown[]) { (stub.q ??= []).push(args); } as Sda;
       w.sda = stub;
     }
-    w.sda(name, props, metrics);
+    if (error) w.sda(name, props, metrics, error); else w.sda(name, props, metrics);
   } catch {
     // Analytics never breaks a tool.
   }
