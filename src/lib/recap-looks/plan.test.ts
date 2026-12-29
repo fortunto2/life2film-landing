@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { inOrder, type Shot } from '../dated-film';
-import { balanced, labels, pickDay, planDay } from './plan';
+import { balanced, labels, pickDay, planDay, quickStart } from './plan';
 
 const shot = (m: number, d: number, ext = 'jpg'): Shot => ({
   file: new File([], `${m}-${d}.${ext}`), at: m ? new Date(2026, m - 1, d) : null,
@@ -105,6 +105,35 @@ describe('day cuts', () => {
     expect(single[0].end).toBeLessThanOrEqual(1.8);
     expect(single[0].introEnd).toBe(single[0].outroStart);
     expect(single[0].outroStart).toBeLessThan(single[0].end);
+  });
+});
+
+describe('the first second', () => {
+  it.each([[84, 2], [104, 3], [118, 3], [127, 3]])('at %i BPM %i shots flash by on the beat under the line, then the first month', (bpm, n) => {
+    const { beats, seconds } = music(bpm), plan = planDay(year, { beats, seconds }, words), film = quickStart(plan, beats);
+    const flashes = film.slice(0, n);
+    expect(film.slice(n + 1)).toEqual(plan.slice(1));
+    expect(film[n]).toEqual({ ...plan[0], start: flashes[n - 1].end });
+    expect(new Set(flashes.map(f => f.shot)).size).toBe(n);
+    expect(flashes.map(f => f.shot)).not.toContain(year[0]);
+    flashes.forEach((f, i) => {
+      expect(beats).toContain(f.end);
+      expect(f.end - f.start).toBeGreaterThanOrEqual(0.45);
+      expect(f.start).toBe(i ? flashes[i - 1].end : 0);
+      expect(f.label).toBe('');
+    });
+    expect(plan[0].introEnd - film[n].start).toBeGreaterThanOrEqual(0.4);
+  });
+  it('never flashes one shot twice, however few there are', () => {
+    for (let n = 4; n <= 12; n++) {
+      const film = quickStart(planDay(year.slice(0, n), music(118), words), music(118).beats);
+      expect(new Set(film.slice(0, 3).map(f => f.shot)).size).toBe(3);
+    }
+  });
+  it('leaves a film without a line, or of three shots, as it was', () => {
+    const quiet = planDay(year, music(118), { ...words, line: '' }), few = planDay(year.slice(0, 3), music(118), words);
+    expect(quickStart(quiet, music(118).beats)).toBe(quiet);
+    expect(quickStart(few, music(118).beats)).toBe(few);
   });
 });
 

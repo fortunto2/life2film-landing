@@ -64,7 +64,7 @@ export async function makeRecapLook(shots: Shot[], song: File, o: LookOptions): 
   o.onStage?.('music', 0);
   const music = await songBeats(song, o.songIsOurs, o.bpm);
   const scenes = looks[o.look](shots, music, o);
-  const film = scenes.flatMap(s => s.shots);
+  const film = [...new Set(scenes.flatMap(s => s.shots))];
   const cache = o.look === 'day' ? undefined : await prints(film, o.look);
   try {
     return await render(scenes, film, cache, song, music, o);

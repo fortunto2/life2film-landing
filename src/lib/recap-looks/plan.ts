@@ -132,3 +132,19 @@ export function planDay(shots: Shot[], music: Music, o: Words) {
   }
   throw new Error('Add at least one photo or clip.');
 }
+
+/**
+ * The first second has to move, or a feed scrolls past: under the opening line the film's own later shots flash by,
+ * one a beat, and the first month comes in before the line goes. Up to three; a film of fewer than four shots has none.
+ */
+export function quickStart(plan: ReturnType<typeof planDay>, beats: number[]): ReturnType<typeof planDay> {
+  const [first, ...rest] = plan, { introEnd } = first;
+  if (!introEnd || plan.length < 4) return plan;
+  const cuts: number[] = [];
+  const on = beats.length ? beats : [0.55, 1.1, 1.65];
+  for (const t of on) if (cuts.length < 3 && t - (cuts.at(-1) ?? 0) >= 0.45 && introEnd - t >= 0.4) cuts.push(t);
+  const flashes = cuts.map((end, i) => ({
+    ...rest[Math.round(((i + 0.5) * rest.length) / cuts.length - 0.5)], start: cuts[i - 1] ?? 0, end, label: '', introEnd, outroStart: Infinity,
+  }));
+  return [...flashes, { ...first, start: cuts.at(-1) ?? 0 }, ...rest];
+}

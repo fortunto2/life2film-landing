@@ -2,7 +2,7 @@ import { cover } from '../blur-fill';
 import type { Shot } from '../dated-film';
 import { isPhoto } from '../holiday-video-maker';
 import type { LookOptions, Scene } from './index';
-import { balanced, planDay } from './plan';
+import { balanced, planDay, quickStart } from './plan';
 
 export type Context = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
@@ -10,7 +10,7 @@ export type Context = OffscreenCanvasRenderingContext2D | CanvasRenderingContext
 export function lettering(ctx: Context, text: string, small: boolean, center?: number) {
   const { width: w, height: h } = ctx.canvas;
   const width = w * 0.76;
-  let px = Math.min(w, h) * (small ? (w > h ? 0.07 : 0.052) : 0.08);
+  let px = Math.min(w, h) * (small ? (w > h ? 0.08 : 0.07) : 0.08);
   const font = () => `${small ? 600 : 700} ${px}px "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
   let rows = [text];
   if (!small) {
@@ -42,7 +42,7 @@ export function lettering(ctx: Context, text: string, small: boolean, center?: n
 }
 
 export function day(shots: Shot[], music: { beats: number[]; seconds: number }, o: LookOptions): Scene[] {
-  return planDay(shots, music, o).map((part, i) => shotScene(part, i, o));
+  return quickStart(planDay(shots, music, o), music.beats).map((part, i) => shotScene(part, i, o));
 }
 
 export function shotScene(
