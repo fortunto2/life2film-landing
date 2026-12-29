@@ -77,6 +77,9 @@ describe('a year by months', () => {
   it('more months than shots: one from each, the first and the last kept; few files: all of them', () => {
     expect(perMonth(spreadMonths([...inMonth(0, 5), ...inMonth(1, 5), ...inMonth(2, 5)], 2))).toEqual({ 0: 1, 2: 1 });
     expect(spreadMonths(inMonth(0, 3), 30)).toHaveLength(3);
+    // a shot moved into another month with the arrows stays where it was put
+    const [a, b, ...later] = inMonth(1, 6);
+    expect(names(spreadMonths([a, ...inMonth(0, 1), b, ...later], 3))[1]).toBe(names(inMonth(0, 1))[0]);
   });
   it('a month is named on its first shot, in the page language, capitalised', () => {
     const s = [...inMonth(0, 2), ...inMonth(4, 2), shot('u', null)];

@@ -2,6 +2,7 @@
 import ToolStrings from '../toolkit/ToolStrings.astro';
 import ToolDrop from '../toolkit/ToolDrop.astro';
 import ToolStatus from '../toolkit/ToolStatus.astro';
+import RecapLooks from '../toolkit/RecapLooks.astro';
 import type { Lang } from '../../i18n';
 import { localePath } from '../../i18n';
 import { tracksOf, trackName } from '../../lib/site-tracks';
@@ -24,10 +25,10 @@ const TRAVEL: Record<string, string> = {
   undated: '{n} without a date went to the end: move them with the arrows.', guide: 'What a travel recap needs, shot by shot', some: '{n} shots fit, picked evenly across the trip.',
 };
 const YEAR: Partial<Record<Lang, Record<string, string>>> = {
-  en: { opening: 'Our {y}', closing: 'See you in {next}', length: 'Length', full: 'Full', short: '30 seconds', captions: 'Write the month where it changes', count: '{n} photos and clips, in the order they were taken', undated: '{n} without a date went to the end: move them with the arrows.', guide: 'The New Year video: which one, and when', some: '{n} shots fit, shared equally between the months.' },
-  ru: { opening: 'Наш {y}-й', closing: 'До встречи в {next}-м', length: 'Длина', full: 'Полный', short: '30 секунд', captions: 'Подписывать месяцы', count: 'Фото и видео: {n}, в порядке съёмки', undated: 'Без даты съёмки: {n}, они в конце, их можно передвинуть стрелками.', guide: 'Новогодний ролик: какой и когда', some: 'В фильм вошло {n}, поровну из каждого месяца.' },
-  es: { opening: 'Nuestro {y}', closing: 'Nos vemos en {next}', length: 'Duración', full: 'Completo', short: '30 segundos', captions: 'Escribir el mes donde cambia', count: '{n} fotos y clips, en el orden en que se tomaron', undated: '{n} sin fecha quedaron al final: muévelos con las flechas.', guide: 'El video de Año Nuevo: cuál y cuándo', some: 'Entraron {n} tomas, repartidas por igual entre los meses.' },
-  pt: { opening: 'O nosso {y}', closing: 'Nos vemos em {next}', length: 'Duração', full: 'Completo', short: '30 segundos', captions: 'Escrever o mês onde ele muda', count: '{n} fotos e clipes, na ordem em que foram feitos', undated: '{n} sem data foram para o fim: mova com as setas.', guide: 'O vídeo de Ano Novo: qual e quando', some: 'Entraram {n} cenas, divididas por igual entre os meses.' },
+  en: { length: 'Length', full: 'Full', short: '30 seconds', captions: 'Write the month where it changes', count: '{n} photos and clips, in the order they were taken', undated: '{n} without a date went to the end: move them with the arrows.', guide: 'The New Year video: which one, and when', some: '{n} shots fit, shared equally between the months.' },
+  ru: { length: 'Длина', full: 'Полный', short: '30 секунд', captions: 'Подписывать месяцы', count: 'Фото и видео: {n}, в порядке съёмки', undated: 'Без даты съёмки: {n}, они в конце, их можно передвинуть стрелками.', guide: 'Новогодний ролик: какой и когда', some: 'В фильм вошло {n}, поровну из каждого месяца.' },
+  es: { length: 'Duración', full: 'Completo', short: '30 segundos', captions: 'Escribir el mes donde cambia', count: '{n} fotos y clips, en el orden en que se tomaron', undated: '{n} sin fecha quedaron al final: muévelos con las flechas.', guide: 'El video de Año Nuevo: cuál y cuándo', some: 'Entraron {n} tomas, repartidas por igual entre los meses.' },
+  pt: { length: 'Duração', full: 'Completo', short: '30 segundos', captions: 'Escrever o mês onde ele muda', count: '{n} fotos e clipes, na ordem em que foram feitos', undated: '{n} sem data foram para o fim: mova com as setas.', guide: 'O vídeo de Ano Novo: qual e quando', some: 'Entraram {n} cenas, divididas por igual entre os meses.' },
 };
 const DAILY: Partial<Record<Lang, Record<string, string>>> = {
   en: { opening: 'One second a day', closing: 'To be continued', captions: 'Write the date on every day', daily: 'One shot from each day', song: 'Sound', clips: 'The clips’ own sound', count: '{n} shots, in the order they were taken', more: 'Left out, from the same days: {n}', undated: '{n} without a date went to the end: move them with the arrows.', render: 'Joining the days… {n}%', saved: 'Saved: {shots} shots, {len}, {size}.', some: 'This song is long enough for the first {n}. The clips’ own sound fits them all.' },
@@ -45,13 +46,14 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
 <div class="tool" slot="tool" data-film="subject">
   <ToolStrings lang={lang} words={words} />
   <div id="hv" data-lang={lang} data-kind={kind} hidden></div>
+  {kind === 'year' && <RecapLooks lang={lang} />}
   <ToolDrop lang={lang} accept="image/*,video/*,audio/*" multiple formats={words.hint} />
   <div id="editor" hidden>
     <div class="stage">
       <canvas id="preview" width="540" height="960" aria-label={words.preview}></canvas>
       <div class="side">
-        <label class="field-row"><span class="muted">{words.title}</span><input type="text" id="title" maxlength="60" /></label>
-        <label class="field-row"><span class="muted">{words.end}</span><input type="text" id="endLine" maxlength="60" /></label>
+        <label class="field-row"><span class="muted" id="titleLabel">{words.title}</span><input type="text" id="title" maxlength="60" /></label>
+        <label class="field-row" id="endRow"><span class="muted">{words.end}</span><input type="text" id="endLine" maxlength="60" /></label>
         <div class="controls">
           <label class="control"><span class="muted">{words.song}</span>
             <select id="track">
@@ -110,9 +112,13 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { explainFailure } from '../../lib/failure-text';
   import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
   import { keepReadable, newPick } from 'superduper-tools/shell';
-  import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type Shape } from '../../lib/holiday-video-maker';
+  import { MAX_SHOTS, drawLine, greeting, isClip, isPhoto, isSong, makeHolidayVideo, type HolidayOptions, type Shape } from '../../lib/holiday-video-maker';
   import { openPhoto, showable } from '../../lib/photo';
-  import { fetchTrack } from '../../lib/site-tracks';
+  import { TRACKS, fetchTrack } from '../../lib/site-tracks';
+  import { makeRecapLook } from '../../lib/recap-looks';
+  import { lettering } from '../../lib/recap-looks/day';
+  import { pickDay } from '../../lib/recap-looks/plan';
+  import { yearly, type LookId, type LookWords } from '../../lib/recap-looks/words';
   import { dateCaptions, dayCaptions, inOrder, monthCaptions, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
   import type { Lang } from '../../i18n';
 
@@ -124,17 +130,19 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   const dated = kind !== 'christmas';
   /** Seconds a shot aims for and the most shots: a year of days at one second each, or the maker's own. */
   const pace = kind === 'daily' ? { per: 1, max: 366 } : { max: MAX_SHOTS };
-  /** The year page's short film: a shot of each month, half a minute. Offered once there is more to choose from. */
+  /** The year page's looks; every other page makes the one film it always made. */
+  const looks = kind === 'year' ? (JSON.parse(el('looks').dataset.words!) as Record<LookId, LookWords>) : null;
+  const look = (): LookId => (looks && (document.querySelector<HTMLInputElement>('input[name="look"]:checked')?.value as LookId | undefined)) || 'months';
+  /** The month by month film's short length: a shot of each month, half a minute. Offered once there is more to choose from. */
   const SHORT_SHOTS = 12;
-  const short = () => kind === 'year' && items.length > SHORT_SHOTS && el<HTMLSelectElement>('length').value === 'short';
+  const short = () => kind === 'year' && look() === 'months' && items.length > SHORT_SHOTS && el<HTMLSelectElement>('length').value === 'short';
   /** What the page writes until the person does. */
   const lines = (s: Shot[]): { title: string; end: string } => {
     if (kind === 'christmas') return greeting(lang, new Date());
     if (kind === 'travel') return { title: tripTitle(s, lang, w.opening), end: w.closing };
     if (kind === 'daily') return { title: w.opening, end: w.closing };
-    const y = recapYear(s, new Date());
-    // Russian says «2026-й» of one year, «2025–2026» of two
-    return { title: w.opening.replace(y.label.includes('–') ? /\{y\}(-й)?/ : '{y}', y.label), end: w.closing.replace('{next}', String(y.last + 1)) };
+    const y = recapYear(s, new Date()), its = looks![look()];
+    return { title: yearly(its.line, y), end: yearly(its.end, y) };
   };
   let words = lines([]);
   el<HTMLInputElement>('title').value = words.title;
@@ -188,27 +196,50 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const s = Math.max(W / firstSize.width, H / firstSize.height);
       ctx.drawImage(firstPicture, (W - firstSize.width * s) / 2, (H - firstSize.height * s) / 2, firstSize.width * s, firstSize.height * s);
     }
-    drawLine(ctx, el<HTMLInputElement>('title').value, W, H, 'title', 1);
+    const line = el<HTMLInputElement>('title').value;
+    if (look() === 'months') drawLine(ctx, line, W, H, 'title', 1);
+    else if (line.trim()) lettering(ctx, line, false)(ctx);
   }
+  /** The picture the film opens on: a random day takes the middle of the first month, not its first photo. */
+  const opening = (): File | undefined => (look() === 'day' ? pickDay(shots())[0]?.file : items[0]);
   async function loadFirst() {
-    const f = items[0];
+    const f = opening();
     firstPicture = null;
     if (!f) return;
     if (isPhoto(f)) {
       const b = await openPhoto(f).catch(() => null);
-      if (b && items[0] === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
+      if (b && opening() === f) { firstPicture = b; firstSize = { width: b.width, height: b.height }; }
     } else {
-      const v = document.createElement('video');
-      v.muted = true; v.playsInline = true; v.src = `${URL.createObjectURL(f)}#t=1`;
+      const v = document.createElement('video'), url = URL.createObjectURL(f);
+      v.muted = true; v.playsInline = true; v.src = `${url}#t=1`;
       await new Promise((r) => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); });
-      if (v.videoWidth && items[0] === f) { firstPicture = v; firstSize = { width: v.videoWidth, height: v.videoHeight }; }
+      if (v.videoWidth && opening() === f) { firstPicture = v; firstSize = { width: v.videoWidth, height: v.videoHeight }; }
+      else URL.revokeObjectURL(url);
     }
     drawPreview();
   }
 
+  // --- the looks of the year: a tap changes the lines, the fields that apply and the film the button makes ---
+  function showLength() {
+    if (kind === 'year') el('lengthRow').hidden = look() !== 'months' || items.length <= SHORT_SHOTS;
+  }
+  function showLook() {
+    const its = looks![look()];
+    el('lookAbout').textContent = its.about;
+    el('titleLabel').textContent = its.label;
+    el('endRow').hidden = !its.end;
+    el('run').dataset.sdaPlacement = `look-${look()}`;
+    showLength();
+    nameFilm();
+  }
+  if (looks) {
+    showLook(); // a browser that restores the page may restore another choice
+    el('looks').addEventListener('change', () => { track('tool_tuned', { placement: 'look', look: look() }); showLook(); void loadFirst(); });
+  }
+
   // --- the list: thumbnails in film order, each movable and removable ---
   function render() {
-    if (kind === 'year') el('lengthRow').hidden = items.length <= SHORT_SHOTS;
+    showLength();
     const list = el('items');
     urls.forEach((u) => URL.revokeObjectURL(u));
     urls = items.map((f) => URL.createObjectURL(f));
@@ -226,7 +257,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const mk = (label: string, text: string, act: () => void, off = false) => {
         const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text, title: label, disabled: off });
         b.setAttribute('aria-label', label);
-        b.addEventListener('click', () => { act(); render(); if (i <= 1) void loadFirst(); });
+        b.addEventListener('click', () => { act(); render(); void loadFirst(); });
         return b;
       };
       acts.append(
@@ -287,11 +318,11 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     keep(song ? [song, ...chosen] : chosen, async (kept) => {
       if (song) setOwn(kept.shift()!);
       if (!kept.length) return;
-      const first = items[0];
+      const first = opening();
       items.push(...kept);
       if (dated) await sortByDate(kept);
       render();
-      if (items[0] !== first) void loadFirst();
+      if (opening() !== first) void loadFirst();
     });
   }
 
@@ -317,6 +348,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     if (busy) return;
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
+    // the button makes the look that was chosen when it was pressed
+    if (looks) el<HTMLFieldSetElement>('looks').disabled = true;
     try {
       await adding;
       if (!items.length) { status(w.none, 1, true); toolFailed('run', new Error('no items')); return; }
@@ -328,7 +361,24 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       const whole = shots(), named = dated && el<HTMLInputElement>('captions').checked;
       const longest = short() ? SHORT_SHOTS : pace.max;
       let film = whole;
-      const r = await makeHolidayVideo(whole.map((s) => s.file), song.file, {
+      const onStage: HolidayOptions['onStage'] = (stage, f) => {
+        if (stage === 'music') status(w.music, 0.02);
+        else if (stage === 'render') status(w.render.replace('{n}', pct(f)), 0.05 + f * 0.85);
+        else status(w.sound, 0.93);
+      };
+      const chosen = look(), bpm = TRACKS.find((t) => t.id === song.id)?.bpm;
+      const r = chosen !== 'months' ? await makeRecapLook(whole, song.file!, {
+        look: chosen,
+        line: el<HTMLInputElement>('title').value,
+        end: el('endRow').hidden ? '' : el<HTMLInputElement>('endLine').value,
+        names: named,
+        lang,
+        year: recapYear(whole, new Date()),
+        shape,
+        songIsOurs: song.ours,
+        bpm,
+        onStage,
+      }).then((made) => { film = made.film; return made; }) : await makeHolidayVideo(whole.map((s) => s.file), song.file, {
         ...pace,
         title: el<HTMLInputElement>('title').value,
         end: el<HTMLInputElement>('endLine').value,
@@ -339,15 +389,12 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
         },
         shape,
         songIsOurs: song.ours,
-        onStage: (stage, f) => {
-          if (stage === 'music') status(w.music, 0.02);
-          else if (stage === 'render') status(w.render.replace('{n}', pct(f)), 0.05 + f * 0.85);
-          else status(w.sound, 0.93);
-        },
+        bpm,
+        onStage,
       });
       saveBlob(r.blob, `life2film-${kind === 'christmas' ? 'holiday' : kind}.mp4`);
       const photos = film.slice(0, r.used).filter((s) => isPhoto(s.file)).length;
-      track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), song: song.id, title: String(el<HTMLInputElement>('title').value !== words.title), ...(kind === 'year' && { length: short() ? 'short' : 'full' }) }, { shots: r.shots, photos, clips: r.used - photos, seconds: Math.round(r.duration), size_mb: Math.round(r.blob.size / 104_857.6) / 10 });
+      track('result_saved', { placement: 'result', format: 'mp4', shape: shape.replace(':', 'x'), song: song.id, title: String(el<HTMLInputElement>('title').value !== words.title), ...(kind === 'year' && { look: chosen, length: short() ? 'short' : 'full' }) }, { shots: r.shots, photos, clips: r.used - photos, seconds: Math.round(r.duration), size_mb: Math.round(r.blob.size / 104_857.6) / 10 });
       const left = items.length > r.used;
       status(w.saved.replace('{shots}', String(r.shots)).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)) + (left ? ` ${w.some.replace('{n}', String(r.used))}` : ''), 1);
     } catch (error) {
@@ -357,6 +404,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
       busy = false;
       running = [];
       el<HTMLButtonElement>('run').disabled = false;
+      if (looks) el<HTMLFieldSetElement>('looks').disabled = false;
     }
   });
 </script>

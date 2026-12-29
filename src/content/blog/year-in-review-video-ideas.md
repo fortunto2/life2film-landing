@@ -2,6 +2,8 @@
 title: "Year in review video ideas: 10 ways to show a year, no template needed"
 description: "Ten year in review video ideas for families, couples, travellers and anyone with a full camera roll: month by month, one second a day, the people of the year, the chronicle, the reel. What makes each work, and how to make it on iPhone from the clips you already have."
 date: 2026-12-17
+updated: 2026-12-29
+app: "goes through your whole photo library by itself, picks the best shots of every month and cuts them to music. On iPhone and iPad; the film of your year is free."
 ---
 
 **What makes a good year in review video?** An idea that gives the year a shape: one clip per month, one second a day, the people of the year, the trips. A template only adds fonts; the shape is what people remember. Below are ten shapes that work, each made from clips already on your phone. In [Life2Film](https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8) for iPhone, the year film leads the calendar from 1 December to 15 January and cuts any of them on the phone, to music. Your footage stays there. A film of your year is free.
@@ -26,6 +28,8 @@ Everything, in order, each clip trimmed to its best seconds, three to ten minute
 
 One moment a second, vertical, hard on the beat. For Instagram, TikTok and Shorts. The **Reels** preset makes it vertical whatever you shot. Add the music from the platform's library when you post.
 
+The version going round this December is **a random day in**: one honest line ("I thought I did nothing this year"), then one ordinary shot from each month. Our free [year recap video maker](/tools/year-recap-video-maker/) makes it in the browser from the photos you pick, with your own line on the first shot.
+
 ## 6. Then and now
 
 Pair a clip from January with one from December: the same kitchen, the same child, the same dog, eleven months apart. Four or five pairs make a minute that says more than a montage.
@@ -49,5 +53,3 @@ A minute of the year with your names at the end, sent to everyone who gets your 
 ## Making any of them
 
 The by-hand method for the three classic shapes (the recap, the chronicle, the reel) is in [how to make a year in review video on iPhone](/blog/year-in-review-video-iphone/). The slow part is always the same: choosing two minutes out of a year. Life2Film does that part on the phone, by what is in each clip (faces, motion, sharpness), and lets you correct it in plain words.
-
-<p><a href="https://apps.apple.com/app/id6761656888?pt=128499174&ct=blog-year-review-ideas&mt=8" data-sda-event="app_store_opened" data-sda-placement="blog-year-review-ideas"><strong>Make your year film in Life2Film</strong></a> · iPhone, a film of your year free</p>

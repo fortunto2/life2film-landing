@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { frameFor, greeting, isClip, isPhoto, isSong, lineAlpha, planShots, PER_SHOT, wrapWords } from './holiday-video-maker';
+import { frameFor, greeting, isClip, isPhoto, isSong, lineAlpha, planShots, PER_SHOT, steadyBeats, wrapWords } from './holiday-video-maker';
 
 const beatsAt = (bpm: number, seconds: number) => Array.from({ length: Math.floor((seconds * bpm) / 60) }, (_, i) => (i * 60) / bpm);
 
@@ -13,6 +13,16 @@ describe('greeting', () => {
   it('Russian says the New Year all season', () => {
     expect(greeting('ru', new Date(2026, 11, 17))).toEqual({ title: 'С Новым 2027 годом!', end: 'С любовью' });
     expect(greeting('ru', new Date(2027, 0, 5)).title).toBe('С Новым 2027 годом!');
+  });
+});
+
+describe('steadyBeats', () => {
+  it('is the exact grid of a track we rendered, from its first note to its end', () => {
+    const beats = steadyBeats(118, 75.2);
+    expect(beats[0]).toBe(0);
+    expect(beats[10]).toBeCloseTo((10 * 60) / 118, 9);
+    expect(beats.at(-1)!).toBeLessThan(75.2);
+    expect(75.2 - beats.at(-1)!).toBeLessThanOrEqual(60 / 118);
   });
 });
 

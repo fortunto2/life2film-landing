@@ -166,6 +166,8 @@ export interface HolidayOptions {
   shape: Shape;
   /** Our own track (starts at 0) or the person's song (starts at its first drop). */
   songIsOurs: boolean;
+  /** The tempo of a track of ours, exact because we rendered it; without it the beats are detected. */
+  bpm?: number;
   onStage?: (stage: 'music' | 'render' | 'sound', fraction: number) => void;
 }
 
@@ -173,10 +175,17 @@ export interface HolidayResult { blob: Blob; duration: number; shots: number; us
 
 interface Beats { beats: number[]; bpm: number; cue: number; seconds: number }
 
-async function songBeats(song: File, ours: boolean): Promise<Beats> {
+/**
+ * Beats of a song played from 0 at a steady `bpm`, as our own tracks are rendered (scripts/site-music). The
+ * detector put 2 of 11 cuts a third of a beat off on Open Road (29 Dec 2026), so a tempo we know is not guessed.
+ */
+export const steadyBeats = (bpm: number, seconds: number): number[] => Array.from({ length: Math.ceil((seconds * bpm) / 60) }, (_, i) => (i * 60) / bpm);
+
+export async function songBeats(song: File, ours: boolean, bpm?: number): Promise<Beats> {
   const ac = new AudioContext();
   let raw: AudioBuffer;
   try { raw = await decodeAnyAudio(song, ac); } catch { throw Object.assign(new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`), { fileNames: [song.name] }); } finally { void ac.close(); }
+  if (ours && bpm) return { beats: steadyBeats(bpm, raw.duration), bpm, cue: 0, seconds: raw.duration };
   const rate = 22_050;
   const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * rate)), rate);
   const n = off.createBufferSource();
@@ -190,7 +199,7 @@ async function songBeats(song: File, ours: boolean): Promise<Beats> {
   return { beats: beats.filter((b) => b >= cue).map((b) => b - cue), bpm: r.bpm ?? 0, cue, seconds: raw.duration - cue };
 }
 
-async function photoCanvas(file: File, W: number, H: number): Promise<OffscreenCanvas> {
+export async function photoCanvas(file: File, W: number, H: number): Promise<OffscreenCanvas> {
   const bitmap = await namingFiles([file], openPhoto(file));
   // cover the frame at full zoom, then forget the full-size bitmap (as the slideshow does)
   const s = Math.max((W * zoomAt(1)) / bitmap.width, (H * zoomAt(1)) / bitmap.height);
@@ -223,7 +232,7 @@ export function frameFor(shape: Shape, sizes: { width: number; height: number }[
   return portrait ? FRAME['9:16'] : FRAME['16:9'];
 }
 
-async function sizeOf(f: File): Promise<{ width: number; height: number }> {
+export async function sizeOf(f: File): Promise<{ width: number; height: number }> {
   if (isPhoto(f)) {
     const b = await namingFiles([f], openPhoto(f));
     const s = { width: b.width, height: b.height };
@@ -266,7 +275,7 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
   if (!items.length) throw new Error('Add at least one photo or clip.');
   const { per = PER_SHOT, max = MAX_SHOTS } = o;
   if (song) o.onStage?.('music', 0);
-  const music: Beats = song ? await songBeats(song, o.songIsOurs) : { beats: [], bpm: 0, cue: 0, seconds: Infinity };
+  const music: Beats = song ? await songBeats(song, o.songIsOurs, o.bpm) : { beats: [], bpm: 0, cue: 0, seconds: Infinity };
   const { files, captions }: ReturnType<NonNullable<HolidayOptions['pick']>> = o.pick?.(Math.min(max, shotsThatFit(music.seconds))) ?? { files: items };
   const used = files.slice(0, max);
   const plan = planShots(used.length, music.beats, music.seconds, per);

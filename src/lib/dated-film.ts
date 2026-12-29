@@ -132,11 +132,13 @@ export function spreadMonths(shots: Shot[], max: number): Shot[] {
       if (left > 0 && quota.get(m)! < all.length) { quota.set(m, quota.get(m)! + 1); left--; }
     }
   }
-  return [...months].flatMap(([m, all], i) => {
+  const film = new Set([...months].flatMap(([m, all], i) => {
     const n = quota.get(m)!;
     // the film opens on the shot the page shows under its title
     return n === 1 ? [all[i === 0 ? 0 : Math.floor(all.length / 2)]] : n === 0 ? [] : spread(all, n);
-  });
+  }));
+  // in the page's order: a shot moved into another month with the arrows stays there
+  return shots.filter((s) => film.has(s));
 }
 
 /** The month's name on its first shot, '' elsewhere; one month in all: no captions. */

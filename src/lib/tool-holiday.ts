@@ -130,6 +130,8 @@ export const HOLIDAY_TOOLS: Tool[] = [
     slug: 'year-recap-video-maker',
     group: 'create',
     after: 'photos',
+    // the app is offered once the film is saved, not while it is being made (Rustam, 2026-12-29)
+    starts: 'none',
     name: 'Year Recap Video Maker',
     appName: 'Year Recap Video Maker',
     blurb: 'A year of photos and clips, month by month, with each month named on screen, cut to music.',
@@ -139,8 +141,9 @@ export const HOLIDAY_TOOLS: Tool[] = [
     description: 'Year recap video maker, free and online: drop a year of photos and clips, they line up by month, every month gets its name and an equal share of the film, and each cut lands on the music. Saves an MP4 in your browser; nothing is uploaded, no watermark.',
     heading: 'Year recap',
     accent: 'video maker',
-    lede: 'Drop the year in. It comes out month by month, cut to the music. Your files stay on your device.',
+    lede: 'Pick a look, drop the year in, get a film cut to the music. Your files stay on your device.',
     featureList: [
+      'Two looks: a random day from each month in about 15 seconds, or the year month by month',
       'Photos and clips sorted by the date they were taken',
       'The name of each month on its first shot, or no captions',
       'Every month gets an equal share, so one holiday does not take over',
@@ -160,11 +163,11 @@ export const HOLIDAY_TOOLS: Tool[] = [
       },
       {
         q: 'I have a thousand photos. Which ones get in?',
-        a: 'Up to 30 shots, about a minute, shared equally between the months. A month with few photos gives its share to the others. The page does not judge which photo is better, so pick ten or so favourites a month first, and it keeps two or three of them.',
+        a: 'In A random day, one from each month, twelve in all, from the middle of the month. In Month by month, up to 30 shots, about a minute, shared equally between the months: a month with few photos gives its share to the others. The page does not judge which photo is better, so bring your favourites of each month, not everything.',
       },
       {
         q: 'Can I make a recap of one month, or of last year?',
-        a: 'Yes. The title takes the year most of your files come from, and you can rewrite it. With files from a single month there are no month names on screen, only your title and the last line.',
+        a: 'Yes. The title takes the year most of your files come from, and you can rewrite it. With files from a single month A random day writes the date on each shot, and Month by month shows only your title and the last line.',
       },
       {
         q: 'Can I post the video on Instagram, TikTok or YouTube?',
@@ -178,7 +181,8 @@ export const HOLIDAY_TOOLS: Tool[] = [
 
     summary: 'Year recap video in the browser: photos and clips sorted by capture date (EXIF, MP4/MOV header), each month named and given an equal share of up to 30 shots, cut on the beats of a song (3 original CC0 tracks or your own), MP4 at 1080p, 30 fps.',
     facts: [
-      'Up to 30 shots shared equally between the months present; a month with fewer files passes its share on.',
+      'A random day look: an editable opening line, then one shot from each month, 1-1.5 s each, cut on whole beats, about 15 s in all.',
+      'Month by month look: up to 30 shots shared equally between the months present; a month with fewer files passes its share on.',
       'About 2.2 s per shot, the title shot 4.4 s; every cut snapped to the nearest detected beat.',
     ],
     agentJob: 'Making a year in review video from photos, clips and a song, month by month, locally',

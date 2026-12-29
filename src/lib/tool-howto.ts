@@ -129,9 +129,10 @@ export const HOWTO: Record<string, HowTo> = {
   'year-recap-video-maker': {
     heading: "How to make a year recap video",
     steps: [
-      "Pick five to ten photos and clips you like from each month, and drop them all on the box together. The page reads the date of each file and puts the year in order.",
+      "Tap a look: A random day is about 15 seconds with one shot from each month, Month by month is the longer film.",
+      "Pick a few photos and clips you like from each month, and drop them all on the box together. The page reads the date of each file and puts the year in order.",
       "Look down the strip: remove the doubles, and use the arrows to place the files that had no date.",
-      "Check the title and the last line. The year comes from your files; write the family name or the city if you like. Keep the month names on or switch them off.",
+      "Write your own first line: it is what people read before they decide to keep watching. The year comes from your files. Keep the month names on or switch them off.",
       "Pick a track or My own song, press Make the video and save the MP4.",
     ],
     sections: [

@@ -10,6 +10,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
+    /** What the app does for this article's reader: the card at the end says «Life2Film for iPhone <app>». */
+    app: z.string().optional(),
   }),
 });
 
