@@ -14,7 +14,7 @@ export const endedEarly = async (track: InputAudioTrack, heard: number, start: n
 /**
  * The same asked of the finished file, for a conversion that may have copied the sound. `used`: the source's tracks that
  * went into it. When some of them are missing the file does not say which, and it counts as short: the caller writes it
- * again with the main sound alone or by hand. A film found short is deleted: a big one lies on the disk, where the next
+ * again with the main sound counted or by hand. A film found short is deleted: a big one lies on the disk, where the next
  * attempt needs the room.
  */
 export async function soundCutShort(result: Blob, source: InputAudioTrack, used: readonly InputTrack[], start: number, end = Infinity): Promise<boolean> {
