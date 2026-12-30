@@ -41,6 +41,10 @@ export function toEditEDL(cuts: Cut[], { title, rate, duration, song }: EditOpti
   return lines.join('\n');
 }
 
+/** `Cut.source` of the clip the song is, 0 for a song of its own. The song may be a copy: the BPM finder hands it over through the browser's storage. */
+export const clipNumber = (clips: File[], song: File | null | undefined): number => !song ? 0 : 1 + (clips.includes(song) ? clips.indexOf(song)
+  : clips.findIndex((c) => c.name === song.name && c.size === song.size && c.lastModified === song.lastModified));
+
 const clipOf = (c: Cut) => c.source ?? c.file;
 
 /** Each clip of the cuts once, with its path beside the edit file. A second clip of the same name gets a folder of its own. */

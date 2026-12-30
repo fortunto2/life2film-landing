@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { recLength, toEditEDL, toEditFCPXML, toEditOTIO, type Cut } from './edit-export';
+import { clipNumber, recLength, toEditEDL, toEditFCPXML, toEditOTIO, type Cut } from './edit-export';
 
 const cuts: Cut[] = [
   { file: 'clip1.mp4', srcIn: 2, srcOut: 3.4, recIn: 0 },
@@ -51,6 +51,16 @@ describe('edit export', () => {
     expect(x.match(/<asset id="s1"[\s\S]*?src="([^"]+)"/)![1]).toBe('./clip-2/IMG_1.MOV');
     expect(x.match(/<asset id="a/g)).toHaveLength(1);
     expect(JSON.parse(toEditOTIO(one, o)).tracks.children[1].children[0].media_references.DEFAULT_MEDIA.target_url).toBe('clip-2/IMG_1.MOV');
+  });
+
+  it('a clip carried over from the BPM finder and picked again is one source; another of its name is not', () => {
+    const file = (body: string, lastModified: number) => new File([body], 'concert.mp4', { type: 'video/mp4', lastModified });
+    const picked = [file('other', 5), file('music', 7)];
+    expect(clipNumber(picked, picked[1])).toBe(2);
+    expect(clipNumber(picked, file('music', 7))).toBe(2); // the browser's storage hands back a copy
+    expect(clipNumber(picked, file('music', 8))).toBe(0);
+    expect(clipNumber(picked, file('longer', 7))).toBe(0);
+    expect(clipNumber(picked, null)).toBe(0);
   });
 
   it('a song that shares its name with a clip is not that clip', () => {

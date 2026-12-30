@@ -71,7 +71,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { el, toolWords } from '../../lib/strings';
   import { onPick } from '../../lib/tool-dom';
   import { SONG_HASH, takeSong } from '../../lib/page/song-handoff';
-  import { renderEdit, EDIT_EXTENSION, type Cut, type EditFormat } from '../../lib/edit-export';
+  import { clipNumber, renderEdit, EDIT_EXTENSION, type Cut, type EditFormat } from '../../lib/edit-export';
   import { download } from '../../lib/timeline-export';
 
   const w = toolWords();
@@ -124,7 +124,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         else status(w.render.replace('{n}', pct(f)), 0.5 + f * 0.48);
       }).finally(() => holdStills(false));
       saveBlob(r.blob, 'life2film-montage.mp4');
-      last = { cuts: r.cuts, duration: r.duration, song: r.song?.name, songSource: r.song ? clips.indexOf(r.song) + 1 : 0 };
+      last = { cuts: r.cuts, duration: r.duration, song: r.song?.name, songSource: clipNumber(clips, r.song) };
       el('edit').hidden = false;
       track('result_saved', { placement: 'result', shape, song: source }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration) });
       status(w.saved.replace('{shots}', String(r.shots)).replace('{clips}', String(r.clipsUsed)).replace('{bpm}', String(Math.round(r.bpm))).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);
