@@ -16,8 +16,8 @@ export interface SoundEnd {
 
 /** How much of the end may go unread without a word, in seconds: a clipped last packet is common. */
 export const UNREAD_TAIL = 1;
-/** The same for a sound `seconds` long: a good part of a short one is not its end. The millisecond is for seconds that do not subtract exactly. */
-export const unreadTail = (seconds: number, forgiven = UNREAD_TAIL): number => Math.min(forgiven, seconds / 4) + 1e-3;
+/** The same for a sound `seconds` long: a good part of a short one is not its end. The microsecond is for seconds that do not subtract exactly. */
+export const unreadTail = (seconds: number, forgiven = UNREAD_TAIL): number => Math.min(forgiven, seconds / 4) + 1e-6;
 
 /** `soundEndsAt` for a result `duration` long; empty for sound read whole, or a clipped last moment. */
 export function soundEnd(stopped: Stereo['stopped'], duration: number): SoundEnd {

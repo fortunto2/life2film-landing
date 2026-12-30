@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { shotStereo } from './sound/shot';
-import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, streamStereo, trackStereo, type Sound } from './audio-io';
+import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, hasPackets, streamStereo, trackStereo, type Sound } from './audio-io';
 import { splitScreen } from './split-screen';
 import { laySong } from './holiday-video-maker';
 import { insideBorder, redrawVideo } from './redraw';
@@ -148,7 +148,7 @@ class FakeOffline {
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0, tracks: 1, film: 0 };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0, tracks: 1, film: 0, list: null as null | { timestamp: number; duration: number }[] };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -179,9 +179,9 @@ vi.mock('./encode', async (original) => ({
     /** One packet a second over the first `packets` seconds. */
     EncodedPacketSink: class {
       private at = (t: number) => (t >= 0 && t < fake.packets ? { timestamp: t, duration: 1 } : null);
-      getPacket = async (t: number) => this.at(Math.min(Math.floor(t), fake.packets - 1));
+      getPacket = async (t: number) => fake.list ? fake.list.findLast((p) => p.timestamp <= t + 1e-9) ?? null : this.at(Math.min(Math.floor(t), fake.packets - 1));
       getFirstPacket = async () => this.at(0);
-      getNextPacket = async (p: { timestamp: number }) => this.at(p.timestamp + 1);
+      getNextPacket = async (p: { timestamp: number }) => fake.list ? fake.list.find((q) => q.timestamp > p.timestamp) ?? null : this.at(p.timestamp + 1);
     },
     AudioBufferSink: class {
       async *buffers() {
@@ -202,7 +202,7 @@ vi.mock('./encode', async (original) => ({
 const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
 
 beforeEach(() => {
-  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0, tracks: 1, film: 0 });
+  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0, tracks: 1, film: 0, list: null });
   vi.stubGlobal('AudioBuffer', FakeBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOffline);
 });
@@ -597,6 +597,12 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     expect((await trackStereo(sound(), 3))!.stopped?.clipped).toBe(true);
     fake.pieces = [[2.2, 0.55]];
     expect((await trackStereo(sound(), 3))!.stopped?.clipped).toBe(false);
+  });
+  it('a last packet and a part of the next one are counted together', async () => {
+    const packets = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ timestamp: i / 50, duration: 1 / 50 }));
+    fake.list = packets;
+    expect(await hasPackets(track, 0.11, 0.135)).toBe(true);
+    expect(await hasPackets(track, 0.11, 0.125)).toBe(false);
   });
   it('a song under a second that came out as a moment of itself is refused too', async () => {
     Object.assign(fake, { decodes: false, first: 0, duration: 0.8 });

@@ -89,12 +89,14 @@ export async function requireSound(sound: Sound | null): Promise<void> {
   if (sound?.file && !(await decodes(sound.track))) await wholeSound(sound.track, sound.file);
 }
 
-/** Whether the track has sound between two seconds, decoded or not. */
+/** Whether the track has sound between two seconds, decoded or not: more than JITTER of it, over the two packets there. */
 export async function hasPackets(track: InputAudioTrack, from: number, to: number): Promise<boolean> {
   const { EncodedPacketSink } = await loadMediabunny();
   const sink = new EncodedPacketSink(track);
   const before = await sink.getPacket(from), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
-  return (!!before && before.timestamp + before.duration > from + JITTER) || (!!next && next.timestamp < to - JITTER);
+  if (next && next.timestamp < to - JITTER) return true;
+  const inside = (p: typeof next) => (p ? Math.max(0, Math.min(to, p.timestamp + p.duration) - Math.max(from, p.timestamp)) : 0);
+  return inside(before) + inside(next) > JITTER;
 }
 
 /** Where the reading of a sound ended before the sound did, in its own seconds. `lost`: how much of it was not read. `clipped`: only a last moment, which is no loss. */
