@@ -193,6 +193,21 @@ describe('results on disk', () => {
     expect(slow.s.blob('video/mp4').size).toBe(2);
   });
 
+  it('a result still being checked is not deleted: not by another shot saved meanwhile, not after ten seconds', async () => {
+    const b = browser(), t = await b.tab();
+    vi.useFakeTimers();
+    const big = await t.write();
+    const [file] = b.files;
+    await big.w.close();
+    expect(big.s.peek('video/mp4').size).toBe(2);
+    track('result_saved');
+    await t.save();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(b.files).toContain(file);
+    await t.discardResult(big.s.peek('video/mp4')); // found bad
+    expect(b.files).not.toContain(file);
+  });
+
   it('a run that throws and closes nothing leaves no half-written file; the finished result stays', async () => {
     const b = browser(), t = await b.tab();
     await t.save();

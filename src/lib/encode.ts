@@ -703,7 +703,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       const { endedEarly, soundCutShort } = await import('./sound/cut-short'); // it reads through this file
       const start = trim?.start ?? Math.max(0, await (dropVideo ? sourceAudio : input).getFirstTimestamp());
       if (countSound ? await endedEarly(sourceAudio, heard, start, trim?.end)
-        : await soundCutShort(sink.blob(CONTAINER_MIME[options.container]), sourceAudio, conversion.utilizedTracks, start, trim?.end)) {
+        : await soundCutShort(sink.peek(CONTAINER_MIME[options.container]), sourceAudio, conversion.utilizedTracks, start, trim?.end)) {
         if (dropVideo) return (await import('./audio-tools/extract-sound')).extractSound(file, options);
         if (options.container === 'mp4' || options.container === 'mov') soundByHand = true;
         // The one missing may be another soundtrack, which gave nothing: once more, with the main one counted on its way.

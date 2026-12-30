@@ -18,6 +18,15 @@ export const endedEarly = async (track: InputAudioTrack, heard: number, start: n
  * attempt needs the room.
  */
 export async function soundCutShort(result: Blob, source: InputAudioTrack, used: readonly InputTrack[], start: number, end = Infinity): Promise<boolean> {
+  let short = true; // nor is one kept that cannot be checked
+  try {
+    return (short = await isShort(result, source, used, start, end));
+  } finally {
+    if (short) await discardResult(result);
+  }
+}
+
+async function isShort(result: Blob, source: InputAudioTrack, used: readonly InputTrack[], start: number, end: number): Promise<boolean> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const written = await new Input({ source: new BlobSource(result), formats: ALL_FORMATS }).getAudioTracks();
   let due = used.filter((track) => track.isAudioTrack());
@@ -27,7 +36,5 @@ export async function soundCutShort(result: Blob, source: InputAudioTrack, used:
   }
   const place = due.findIndex((track) => track.id === source.id);
   const got = written.length === due.length && place >= 0 ? await written[place].computeDuration() : 0;
-  const short = await endedEarly(source, got, start, end);
-  if (short) await discardResult(result);
-  return short;
+  return endedEarly(source, got, start, end);
 }

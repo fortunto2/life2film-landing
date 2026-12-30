@@ -44,6 +44,8 @@ interface DiskResult {
   disk: DiskFile;
   run: number;
   claimed: boolean;
+  /** Being checked (`peek`): neither taken nor abandoned yet. */
+  checked?: boolean;
 }
 const onDisk = new Set<DiskResult>();
 /** Which file on disk a handed-out result reads from. */
@@ -189,7 +191,7 @@ export class PieceSink {
     if (!this.disk) return;
     this.finished = await this.orDrop(this.disk.close());
     this.disk = null;
-    setTimeout(() => { if (this.kept && !this.kept.claimed) void drop(this.kept); }, UNCLAIMED_MS);
+    setTimeout(() => { if (this.kept && !this.kept.claimed && !this.kept.checked) void drop(this.kept); }, UNCLAIMED_MS);
   }
 
   /**
@@ -197,10 +199,17 @@ export class PieceSink {
    * what tells a finished run from a failed one, so the results of earlier runs go now.
    */
   blob(type: string): Blob {
-    if (this.disk) throw new Error('The result is still being written.');
+    const out = this.peek(type);
     if (this.kept) this.kept.claimed = true;
     // Unclaimed ones may still be written: the scene detector saves shots side by side.
     for (const h of onDisk) if (h.claimed && h.run < this.run) void drop(h);
+    return out;
+  }
+
+  /** The same file to look at before it is handed out: a later run must not take it for one already saved. */
+  peek(type: string): Blob {
+    if (this.disk) throw new Error('The result is still being written.');
+    if (this.kept) this.kept.checked = true;
     if (this.finished) {
       const out = this.finished.slice(0, this.diskEnd, type);
       if (this.kept) fileOf.set(out, this.kept);
