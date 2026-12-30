@@ -57,7 +57,10 @@ export async function changeVolume(
   let stopped: Stereo['stopped'];
   /** The second of the film its sound was read to; before that, nothing was. */
   let heard = -1;
+  /** Whether any soundtrack gave anything: then a film can be saved without the decoder that died. */
+  let any = false;
   const louder = (sample: AudioSample) => {
+    any = true;
     const n = sample.numberOfFrames;
     const ch = sample.numberOfChannels;
     const data = new Float32Array(n * ch);
@@ -124,7 +127,7 @@ export async function changeVolume(
     await conversion.execute();
     if ((heard < 0 || length - heard > await forgivenTail(audio, first, Infinity)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
   } catch (error) {
-    if ((heard < 0 && error !== quiet) || isFileLost(error)) throw error;
+    if ((!any && error !== quiet) || isFileLost(error)) throw error;
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
     // the sound fed by hand, the rest of it read another way; the picture is copied again, whole.
     const type = webm ? 'video/webm' : 'video/mp4';

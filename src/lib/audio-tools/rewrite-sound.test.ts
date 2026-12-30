@@ -330,8 +330,9 @@ describe('volume of a film with two soundtracks', () => {
     expect(await tracks[1].computeDuration()).toBeGreaterThan(2.9);
   });
 
-  it('a commentary whose decoder dies does not cost the film its main sound', async () => {
+  it.each([false, true])('a commentary whose decoder dies does not cost the film its main sound (nothing of it read by then: %s)', async (early) => {
     dies.set(0.4, 1);
+    if (early) { fallsSilent = 0; silentDecoders = 1; }
     const { blob } = await changeVolume(await mp4(3, CLIP, 'avc', undefined, { level: 0.4 }), 0.5);
     const { sound } = await inside(blob);
     expect(sound[0].level).toBeCloseTo(CLIP / 2, 2);
