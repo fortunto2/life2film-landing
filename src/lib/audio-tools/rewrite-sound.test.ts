@@ -21,7 +21,9 @@ const levelOf = (data: Uint8Array) => new Float32Array(data.slice(0, 4).buffer)[
 const dies = new Map<number, number>();
 /** The second after which the decoder of the clip's own sound gives nothing more, and no error. */
 let fallsSilent = Infinity;
-beforeEach(() => { dies.clear(); fallsSilent = Infinity; });
+/** The level of another track it is true of. */
+let silentIs: number | null = null;
+beforeEach(() => { dies.clear(); fallsSilent = Infinity; silentIs = null; });
 
 registerDecoder(class extends CustomAudioDecoder {
   static override supports() { return true; }
@@ -29,7 +31,7 @@ registerDecoder(class extends CustomAudioDecoder {
   decode(packet: EncodedPacket) {
     const level = levelOf(packet.data);
     for (const [of, at] of dies) if (Math.abs(level - of) < 1e-3 && packet.timestamp >= at) throw new DOMException('Decoder failure', 'EncodingError');
-    if (packet.timestamp >= fallsSilent && Math.abs(level - CLIP) < 1e-3) return;
+    if (packet.timestamp >= fallsSilent && Math.abs(level - (silentIs ?? CLIP)) < 1e-3) return;
     this.onSample(new AudioSample({
       data: new Float32Array(FRAME * 2).fill(level), format: 'f32-planar', numberOfChannels: 2, sampleRate: RATE, timestamp: packet.timestamp,
     }));
@@ -193,6 +195,11 @@ describe('add music', () => {
   ] as const)('says that the music ends early or keeps quiet: %s', async (_case, film, song, dead, short) => {
     dies.set(SONG, dead);
     expect((await addMusic(await mp4(film, CLIP, 'avc'), await mp4(song, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 0 })).short).toBe(short);
+  });
+
+  it('keeps quiet too when the decoder clips the last moment and says nothing', async () => {
+    fallsSilent = 9.2; silentIs = SONG;
+    expect((await addMusic(await mp4(10, CLIP, 'avc'), await mp4(10, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 0 })).short).toBe(false);
   });
 
   it('sound that comes late is measured by its own length, not by the silence before it', async () => {

@@ -8,7 +8,7 @@ import { soundCodec } from './sound/sound-codec';
 import { PieceSink } from './sink';
 import { copyableCodecs, loadMediabunny } from './encode';
 import { mixInto } from './audio-mix';
-import { RATE, streamStereo } from './audio-io';
+import { forgivenTail, RATE, streamStereo } from './audio-io';
 import { cannotDecodeVideoError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
 import { soundAhead } from './sound/timed';
 import { noteInput } from './source-facts';
@@ -127,8 +127,10 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
 
   if (!sink.size) throw new Error('Nothing was written.');
   const lost = !!song.stopped && !song.stopped.clipped;
-  // A song that is itself shorter than the film; one with a clipped last moment is as long as its track.
-  const reach = song.stopped?.clipped ? (await atrack.computeDuration()) - from : song.end;
+  // As long as its track says when only a clipped last moment is missing; else as long as what was heard: the header
+  // of an MP3 cut from a longer one still has the old length.
+  const track = Math.min(duration, (await atrack.computeDuration()) - from);
+  const reach = track - song.end <= await forgivenTail(atrack, from, from + duration) ? track : song.end;
   return {
     blob: sink.blob(webm ? 'video/webm' : 'video/mp4'),
     extension: webm ? 'webm' : 'mp4',
