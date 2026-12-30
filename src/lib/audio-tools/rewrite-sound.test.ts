@@ -316,6 +316,29 @@ describe('volume', () => {
   });
 });
 
+describe('volume of a film with two soundtracks', () => {
+  const tracksOf = (blob: Blob) => new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS }).getAudioTracks();
+
+  it.each([false, true])('a main sound read the second way stays the main one, and the commentary stays (commentary first: %s)', async (first) => {
+    fallsSilent = 1; otherDoor = { level: CLIP, seconds: 3 };
+    const { blob } = await changeVolume(await mp4(3, CLIP, 'avc', undefined, { level: 0.4, first }), 0.5);
+    const { sound } = await inside(blob);
+    expect(sound[0].level).toBeCloseTo(CLIP / 2, 2);
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    const tracks = await tracksOf(blob);
+    expect(tracks).toHaveLength(2);
+    expect(await tracks[1].computeDuration()).toBeGreaterThan(2.9);
+  });
+
+  it('a commentary whose decoder dies does not cost the film its main sound', async () => {
+    dies.set(0.4, 1);
+    const { blob } = await changeVolume(await mp4(3, CLIP, 'avc', undefined, { level: 0.4 }), 0.5);
+    const { sound } = await inside(blob);
+    expect(sound[0].level).toBeCloseTo(CLIP / 2, 2);
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+  });
+});
+
 describe('compress and convert', () => {
   it.each(['mp4', 'wav'] as const)('a decoder that ends early and says nothing: %s is read another way, or refused', async (container) => {
     fallsSilent = 1;

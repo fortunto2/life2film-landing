@@ -3,8 +3,8 @@
  * sound is decoded, multiplied, and re-encoded. Above full scale a soft limiter bends the peaks
  * instead of clipping them, so "4x" on a quiet phone clip does not crackle.
  */
-import type { AudioSample } from 'mediabunny';
-import { PieceSink } from './sink';
+import type { AudioSample, InputTrack } from 'mediabunny';
+import { discardResult, PieceSink } from './sink';
 import { forgivenTail, hasPackets, soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
@@ -52,7 +52,7 @@ export async function changeVolume(
   const fresh = () => {
     const sink = new PieceSink();
     const format = webm ? new WebMOutputFormat() : new Mp4OutputFormat();
-    return { sink, format, output: new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) }) };
+    return { sink, output: new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) }) };
   };
   let stopped: Stereo['stopped'];
   /** The second of the film its sound was read to; before that, nothing was. */
@@ -71,15 +71,16 @@ export async function changeVolume(
   const base = gain === 'auto' ? 0.3 : 0;
   const progress = (p: number) => onProgress?.(base + p * (1 - base));
 
-  let { sink, format, output } = fresh();
+  let { sink, output } = fresh();
   const codec = await soundCodec(webm ? 'webm' : 'mp4');
-  const conversion = await Conversion.init({ input, output, audio: (track) => ({
+  const loud = (track: InputTrack) => ({
     codec,
     process: (sample: AudioSample) => {
       if (track.id === audio.id) heard = Math.max(heard, sample.timestamp + sample.duration);
       return louder(sample);
     },
-  }) });
+  });
+  const conversion = await Conversion.init({ input, output, audio: loud });
   if (!conversion.isValid && !conversion.discardedTracks.length) throw new Error('This file cannot be rewritten in this browser.');
   // Valid with the sound alone: MPEG-4 Part 2 and Motion JPEG have no codec here, and the film came out without its picture.
   const picture = await input.getPrimaryVideoTrack();
@@ -89,24 +90,21 @@ export async function changeVolume(
   if (dropped(audio.id)) throw noSoundEncoderError();
   conversion.onProgress = progress;
   const first = Math.max(0, await input.getFirstTimestamp()), length = (await audio.computeDuration()) - first;
-  // A decoder may end early and say nothing.
-  const quiet = new Error('the decoder ended before the sound did');
-  try {
-    await conversion.execute();
-    if ((heard < 0 || length - heard > await forgivenTail(audio, first, Infinity)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
-  } catch (error) {
-    if ((heard < 0 && error !== quiet) || isFileLost(error)) throw error;
-    // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
-    // the sound fed by hand, the rest of it read another way; the picture is copied again, whole.
-    ({ sink, format, output } = fresh());
-    const start = first;
-    const again = await Conversion.init({ input, output, composable: true, trim: { start }, audio: { discard: true } });
-    again.onProgress = progress;
+  /** The film again, its main sound fed by hand, the other soundtracks through the conversion or left out. */
+  const byHand = async (others: boolean) => {
+    ({ sink, output } = fresh());
+    stopped = undefined;
     const source = new AudioSampleSource({ codec, bitrate: 192_000, transform: { numberOfChannels: 2, sampleRate: 48_000, process: louder } });
-    output.addAudioTrack(source);
+    // Before the conversion adds its own: the main sound stays ahead of a commentary.
+    output.addAudioTrack(source, { languageCode: await audio.getLanguageCode(), disposition: await audio.getDisposition() });
+    const again = await Conversion.init({
+      input, output, composable: true, trim: { start: first },
+      audio: (track) => (others && track.id !== audio.id ? loud(track) : { discard: true }),
+    });
+    again.onProgress = progress;
     await output.start();
     try {
-      for await (const { buffer, timestamp } of gaplessFrom(soundPieces({ track: audio, file }, start, Infinity, (stop) => { stopped = { ...stop, at: stop.at - start }; }), start)) {
+      for await (const { buffer, timestamp } of gaplessFrom(soundPieces({ track: audio, file }, first, Infinity, (stop) => { stopped = { ...stop, at: stop.at - first }; }), first)) {
         // In step with the picture, so neither waits whole in memory for the other.
         await again.execute({ until: timestamp });
         for (const sample of AudioSample.fromAudioBuffer(buffer, timestamp)) { try { await source.add(sample); } finally { sample.close(); } }
@@ -118,6 +116,25 @@ export async function changeVolume(
       await again.cancel().catch(() => {});
       await output.cancel().catch(() => {});
       throw failed;
+    }
+  };
+  // A decoder may end early and say nothing.
+  const quiet = new Error('the decoder ended before the sound did');
+  try {
+    await conversion.execute();
+    if ((heard < 0 || length - heard > await forgivenTail(audio, first, Infinity)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
+  } catch (error) {
+    if ((heard < 0 && error !== quiet) || isFileLost(error)) throw error;
+    // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
+    // the sound fed by hand, the rest of it read another way; the picture is copied again, whole.
+    const type = webm ? 'video/webm' : 'video/mp4';
+    if (error === quiet) await discardResult(sink.blob(type)); // a big one lies on the disk, where the next needs the room
+    try {
+      await byHand(true);
+    } catch (failed) {
+      // The decoder that died may be the commentary's: the film keeps its main sound.
+      if (isFileLost(failed) || (await input.getAudioTracks()).length < 2) throw failed;
+      await byHand(false);
     }
   }
   if (!sink.size) throw new Error('Nothing was written.');
