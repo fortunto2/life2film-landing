@@ -1,5 +1,5 @@
 import { isStaleChunkError } from './stale-chunk';
-import type { EncodedPacket, EncodedPacketSink, VideoCodec } from 'mediabunny';
+import type { EncodedPacket, EncodedPacketSink, InputTrack, VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
@@ -632,7 +632,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   // failing that, drop it. Left alone it is copied; where a copy would not play, `soundByHand` reads it.
   const undecodable = Boolean(sourceAudio && !dropVideo && !(await sourceAudio.canDecode().catch(() => false)));
   let soundByHand = undecodable && audioToAac;
-  const soundOptions = () => options.discardAudio || soundByHand
+  const soundOptions = () => options.discardAudio
     ? { discard: true as const }
     : {
         // Named whenever the sound is encoded: left to choose, mediabunny takes Opus where AAC is missing (sound-codec.ts).
@@ -647,11 +647,13 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     noteInput(input);
     const sink = new PieceSink();
     const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
-    const video = videoFor(attempt), audio = soundOptions();
+    const video = videoFor(attempt), sound = soundOptions();
+    // Read by hand, the main sound is left out of the conversion; the film's other soundtracks go through it as before.
+    const audio = soundByHand ? (track: InputTrack) => (track.id === sourceAudio?.id ? { discard: true as const } : sound) : sound;
     const trim = attempt.nudgeStart
       ? { start: (options.trim?.start ?? 0) + 0.001, ...(options.trim && { end: options.trim.end }) }
       : options.trim;
-    const feed = soundByHand ? await (await import('./sound/add-sound')).addSound(input, file, trim, audioBitrate) : null;
+    const feed = soundByHand ? await (await import('./sound/add-sound')).addSound(input, output, file, trim, audioBitrate) : null;
 
     const conversion = await Conversion.init({
       input,
@@ -662,7 +664,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       // An empty options object would still force a transcode; omitting it lets mediabunny copy
       // the track through untouched when nothing about it needs to change.
       ...(Object.keys(video).length ? { video } : {}),
-      ...(Object.keys(audio).length ? { audio } : {}),
+      ...(soundByHand || Object.keys(sound).length ? { audio } : {}),
     });
 
     // Still «valid» when the sound can be copied, and the film would come out with no picture.
@@ -690,7 +692,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     }
 
     if (options.onProgress) conversion.onProgress = options.onProgress;
-    if (feed) await feed.write(output, conversion);
+    if (feed) await feed.write(conversion);
     else await conversion.execute();
     if (!sink.size) return null;
     if (sourceAudio && !feed) {

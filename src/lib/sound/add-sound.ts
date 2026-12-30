@@ -13,18 +13,19 @@ import { soundCodec } from './sound-codec';
 const STEP = 1;
 
 /** `trim` is what the picture's conversion must be given, so both start at the same second of the film. */
-export async function addSound(input: Input, file: File, cut: { start?: number; end?: number } | undefined, bitrate = 192_000) {
+export async function addSound(input: Input, output: Output, file: File, cut: { start?: number; end?: number } | undefined, bitrate = 192_000) {
   const { AudioBufferSource } = await loadMediabunny();
   const track = await input.getPrimaryAudioTrack();
   const start = cut?.start ?? Math.max(0, await input.getFirstTimestamp());
   const end = Math.min(cut?.end ?? Infinity, await input.computeDuration());
   const codec = await soundCodec('mp4');
+  // Before the conversion adds its own: the main sound stays ahead of a commentary that goes through it.
+  const source = new AudioBufferSource({ codec, bitrate });
+  output.addAudioTrack(source, track ? { languageCode: await track.getLanguageCode(), disposition: await track.getDisposition() } : {});
   return {
     trim: { start, end },
-    /** Runs `picture` (made with `composable`) into `output` with the sound in step, and finishes the file. */
-    async write(output: Output, picture: Conversion): Promise<void> {
-      const source = new AudioBufferSource({ codec, bitrate });
-      output.addAudioTrack(source);
+    /** Runs `picture` (made with `composable`) into the output with the sound in step, and finishes the file. */
+    async write(picture: Conversion): Promise<void> {
       let pcm: Awaited<ReturnType<typeof streamStereo>> = null;
       try {
         pcm = await streamStereo(track && { track, file }, end - start, undefined, ({ clipped, error }) => {

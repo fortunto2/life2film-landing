@@ -343,6 +343,17 @@ describe('compress and convert', () => {
     expect(sound[0].level).toBeCloseTo(CLIP, 2);
   });
 
+  it.each([false, true])('a main sound read the second way stays the main one, and the commentary stays (commentary first: %s)', async (first) => {
+    fallsSilent = 1; otherDoor = { level: CLIP, seconds: 3 };
+    const blob = await encode(await mp4(3, CLIP, 'avc', undefined, { level: 0.4, first }), { container: 'mp4', audioBitrate: 96_000 });
+    const { sound } = await inside(blob);
+    expect(sound[0].level).toBeCloseTo(CLIP, 2);
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    const tracks = await new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS }).getAudioTracks();
+    expect(tracks).toHaveLength(2);
+    expect(await tracks[1].computeDuration()).toBeGreaterThan(2.9);
+  });
+
   it.each([0.4, 0])('a healthy film keeps both its soundtracks, the second at level %s', async (level) => {
     const blob = await encode(await mp4(3, CLIP, 'avc', undefined, { level }), { container: 'mp4', audioBitrate: 96_000 });
     const input = new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS });
