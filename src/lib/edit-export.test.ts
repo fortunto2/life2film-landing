@@ -47,6 +47,8 @@ describe('edit export', () => {
     const x = toEditFCPXML([{ ...cuts[0], file: 'IMG_1.MOV', source: 1 }, { ...cuts[1], file: 'IMG_1.MOV', source: 2 }], opts);
     expect(x.match(/<asset id="a\d"/g)).toHaveLength(2);
     expect(x).toContain('<asset-clip ref="a2"');
+    expect(x).toContain('src="./IMG_1.MOV"');
+    expect(x).toContain('src="./clip-2/IMG_1.MOV"');
   });
 
   it('FCPXML: one asset per file, shots at their offsets, the song connected below', () => {

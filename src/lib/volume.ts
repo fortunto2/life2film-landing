@@ -7,7 +7,7 @@ import type { AudioSample } from 'mediabunny';
 import { PieceSink } from './sink';
 import { decodedUntilFailure } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
-import { cannotDecodeVideoMessage } from './failure-text';
+import { cannotDecodeVideoError } from './failure-text';
 import { noteInput } from './source-facts';
 
 /** `auto` raises the loudest peak to just under full scale (at most 8x). */
@@ -72,7 +72,7 @@ export async function changeVolume(
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   // Valid with the sound alone: MPEG-4 Part 2 and Motion JPEG have no codec here, and the film came out without its picture.
   const picture = await input.getPrimaryVideoTrack();
-  if (picture && conversion.discardedTracks.some(({ track }) => track.id === picture.id)) throw new Error(cannotDecodeVideoMessage());
+  if (picture && conversion.discardedTracks.some(({ track }) => track.id === picture.id)) throw cannotDecodeVideoError();
   conversion.onProgress = progress;
   try {
     await conversion.execute();

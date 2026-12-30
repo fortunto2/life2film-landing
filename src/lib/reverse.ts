@@ -5,8 +5,9 @@
  * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
  * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
-import { RATE, soundBeside, streamStereo, type Sound } from './audio-io';
-import { cannotDecodeVideoMessage, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { RATE, soundBeside, streamStereo, type Sound, type Stereo } from './audio-io';
+import { cannotDecodeVideoError, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -32,23 +33,23 @@ export function reversePieces(duration: number, fps: number, perPiece = PIECE_FR
 }
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
-/** The film's sound backwards at 48 kHz, each moment under its own picture. Null when there is nothing to hear. */
-async function reversedSound(audio: Sound, duration: number): Promise<[Float32Array, Float32Array] | null> {
+/** The film's sound backwards at 48 kHz, each moment under its own picture; `stopped` in the film's own seconds. Null when there is nothing to hear. */
+async function reversedSound(audio: Sound, duration: number): Promise<Stereo | null> {
   const stream = await streamStereo(audio, duration);
   if (!stream) return null;
   const length = Math.max(1, Math.round(duration * RATE));
-  const both: [Float32Array, Float32Array] = [new Float32Array(length), new Float32Array(length)];
+  const both: Stereo = [new Float32Array(length), new Float32Array(length)];
   try {
     for (let at = 0; at < length; at += RATE) (await stream.read()).forEach((channel, c) => both[c].set(channel, at));
   } finally { await stream.close(); }
   for (const channel of both) channel.reverse();
-  return both;
+  return Object.assign(both, stream.stopped && { stopped: stream.stopped });
 }
 
-export const reverseVideo = (file: File, keepSound: boolean, onProgress?: (fraction: number) => void): Promise<{ blob: Blob; duration: number }> =>
+export const reverseVideo = (file: File, keepSound: boolean, onProgress?: (fraction: number) => void): Promise<{ blob: Blob; duration: number } & SoundEnd> =>
   renderTwice(onProgress, (acceleration, show) => reverseOnce(file, keepSound, acceleration, show));
 
-async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<{ blob: Blob; duration: number }> {
+async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<{ blob: Blob; duration: number } & SoundEnd> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
     AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
@@ -58,7 +59,7 @@ async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceler
   noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
-  if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
+  if (!(await video.canDecode())) throw cannotDecodeVideoError();
   const duration = await input.computeDuration();
   if (duration > REVERSE_LIMIT + 0.5) throw new Error(`Reversing works on clips up to ${REVERSE_LIMIT / 60} minutes; trim this one first.`);
 
@@ -94,30 +95,35 @@ async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceler
 
   const pieces = reversePieces(duration, fps);
   const count = pieces.reduce((n, p) => n + p.length, 0);
-  const held = Array.from({ length: PIECE_FRAMES }, () => new OffscreenCanvas(width, height));
-  const reader = new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 });
-  let i = 0;
-  for (const piece of pieces) {
-    // `piece` ascends; frame k of it lands at position piece.length - 1 - k of the output.
-    let k = 0;
-    for await (const wrapped of reader.canvasesAtTimestamps(piece)) {
-      const hold = held[k]!.getContext('2d');
-      if (wrapped && hold) hold.drawImage(wrapped.canvas as CanvasImageSource, 0, 0);
-      k++;
+  try {
+    const held = Array.from({ length: PIECE_FRAMES }, () => new OffscreenCanvas(width, height));
+    const reader = new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 });
+    let i = 0;
+    for (const piece of pieces) {
+      // `piece` ascends; frame k of it lands at position piece.length - 1 - k of the output.
+      let k = 0;
+      for await (const wrapped of reader.canvasesAtTimestamps(piece)) {
+        const hold = held[k]!.getContext('2d');
+        if (wrapped && hold) hold.drawImage(wrapped.canvas as CanvasImageSource, 0, 0);
+        k++;
+      }
+      for (let j = piece.length - 1; j >= 0; j--) {
+        ctx.drawImage(held[j]!, 0, 0);
+        await sound?.(i / fps);
+        await vsource.add(i / fps, 1 / fps);
+        i++;
+      }
+      onProgress(Math.min(0.95, i / count));
     }
-    for (let j = piece.length - 1; j >= 0; j--) {
-      ctx.drawImage(held[j]!, 0, 0);
-      await sound?.(i / fps);
-      await vsource.add(i / fps, 1 / fps);
-      i++;
-    }
-    onProgress(Math.min(0.95, i / count));
-  }
-  vsource.close();
+    vsource.close();
 
-  await sound?.(Infinity);
-  await output.finalize();
+    await sound?.(Infinity);
+    await output.finalize();
+  } catch (error) {
+    await output.cancel().catch(() => {});
+    throw error;
+  }
   onProgress(1);
   if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob('video/mp4'), duration: count / fps };
+  return { blob: sink.blob('video/mp4'), duration: count / fps, ...soundEnd(pcm?.stopped, duration) };
 }

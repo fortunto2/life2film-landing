@@ -78,24 +78,73 @@ export function explainQuota(error: unknown): string | null {
  * Safari inside, and WebCodecs came with iOS 16.4: two people in the 28 days to 26 Dec 2026 (Safari 15,
  * and an in-app browser that ran a 480x360 H.264 clip four times) were still sent to Chrome.
  */
-export function decodeElsewhereHint(userAgent: string): string {
+export const decodeElsewhereHint = (userAgent: string): string => DECODE_HINTS[hintFor(userAgent)].en;
+
+function hintFor(userAgent: string): keyof typeof DECODE_HINTS {
   if (/iPhone|iPad|iPod/.test(userAgent)) {
     const standalone = typeof navigator !== 'undefined' && 'standalone' in navigator && navigator.standalone;
     const embedded = !/Safari\//.test(userAgent) || /GSA\/|\bLine\/|LinkedInApp|Instagram|FBAN\/|FBAV\/|FBIOS|Facebook/i.test(userAgent);
     if (!standalone && embedded) {
-      return 'This page is open inside another app. Open life2film.com in Safari itself and try again; if it still fails, update iOS (16.4 or newer).';
+      return 'embedded';
     }
-    return 'Every browser on an iPhone or iPad is Safari inside, so another one will not help. Update iOS (16.4 or newer), or convert the file to MP4 (H.264) and choose it again.';
+    return 'ios';
   }
-  return /Chrome\//.test(userAgent)
-    ? 'Update the browser and check that hardware acceleration is on in its settings, or convert the file to MP4 (H.264) and choose it again.'
-    : 'Chrome or Edge usually can.';
+  return /Chrome\//.test(userAgent) ? 'chromium' : 'other';
 }
 
 /** The sentence for a video this browser has no decoder for, with what the person can still change. */
-export function cannotDecodeVideoMessage(): string {
-  return `This browser cannot decode that video. ${decodeElsewhereHint(typeof navigator === 'undefined' ? '' : navigator.userAgent)}`;
+export function cannotDecodeVideoError(): Error {
+  const hint = DECODE_HINTS[hintFor(typeof navigator === 'undefined' ? '' : navigator.userAgent)];
+  return inPageLanguage(Object.fromEntries(Object.entries(CANNOT_DECODE_VIDEO).map(([lang, text]) => [lang, `${text} ${hint[lang as Lang]}`])) as Record<Lang, string>);
 }
+
+export const CANNOT_DECODE_VIDEO: Record<Lang, string> = {
+  en: 'This browser cannot decode that video.',
+  ru: 'Этот браузер не может прочитать это видео.',
+  es: 'Este navegador no puede decodificar ese vídeo.',
+  pt: 'Este navegador não consegue decodificar esse vídeo.',
+  id: 'Peramban ini tidak bisa membaca video itu.',
+  tr: 'Bu tarayıcı bu videoyu çözemiyor.',
+  ar: 'لا يستطيع هذا المتصفح فك ترميز هذا الفيديو.',
+};
+export const DECODE_HINTS: Record<'embedded' | 'ios' | 'chromium' | 'other', Record<Lang, string>> = {
+  embedded: {
+    en: 'This page is open inside another app. Open life2film.com in Safari itself and try again; if it still fails, update iOS (16.4 or newer).',
+    ru: 'Страница открыта внутри другого приложения. Откройте life2film.com в самом Safari и попробуйте снова; если не поможет, обновите iOS (16.4 или новее).',
+    es: 'Esta página está abierta dentro de otra app. Abre life2film.com en Safari e inténtalo de nuevo; si sigue fallando, actualiza iOS (16.4 o posterior).',
+    pt: 'Esta página está aberta dentro de outro app. Abra life2film.com no próprio Safari e tente de novo; se ainda falhar, atualize o iOS (16.4 ou mais recente).',
+    id: 'Halaman ini terbuka di dalam aplikasi lain. Buka life2film.com langsung di Safari dan coba lagi; jika masih gagal, perbarui iOS (16.4 atau lebih baru).',
+    tr: 'Bu sayfa başka bir uygulamanın içinde açık. life2film.com adresini doğrudan Safari’de açıp yeniden deneyin; yine olmazsa iOS’u güncelleyin (16.4 veya üstü).',
+    ar: 'هذه الصفحة مفتوحة داخل تطبيق آخر. افتح life2film.com في Safari نفسه وحاول مجددًا؛ وإن استمر الفشل فحدّث iOS (الإصدار 16.4 أو أحدث).',
+  },
+  ios: {
+    en: 'Every browser on an iPhone or iPad is Safari inside, so another one will not help. Update iOS (16.4 or newer), or convert the file to MP4 (H.264) and choose it again.',
+    ru: 'На iPhone и iPad любой браузер внутри — Safari, поэтому другой не поможет. Обновите iOS (16.4 или новее) или переведите файл в MP4 (H.264) и выберите его снова.',
+    es: 'En un iPhone o iPad todos los navegadores son Safari por dentro, así que otro no servirá. Actualiza iOS (16.4 o posterior) o convierte el archivo a MP4 (H.264) y vuelve a elegirlo.',
+    pt: 'No iPhone ou iPad todo navegador é o Safari por dentro, então outro não vai ajudar. Atualize o iOS (16.4 ou mais recente) ou converta o arquivo para MP4 (H.264) e escolha-o de novo.',
+    id: 'Semua peramban di iPhone atau iPad pada dasarnya Safari, jadi peramban lain tidak membantu. Perbarui iOS (16.4 atau lebih baru), atau ubah berkas ke MP4 (H.264) lalu pilih lagi.',
+    tr: 'iPhone ve iPad’deki her tarayıcı aslında Safari’dir, başka biri işe yaramaz. iOS’u güncelleyin (16.4 veya üstü) ya da dosyayı MP4’e (H.264) dönüştürüp yeniden seçin.',
+    ar: 'كل متصفح على iPhone أو iPad هو Safari من الداخل، فلن يفيد متصفح آخر. حدّث iOS (الإصدار 16.4 أو أحدث)، أو حوّل الملف إلى MP4 ‏(H.264) واختره من جديد.',
+  },
+  chromium: {
+    en: 'Update the browser and check that hardware acceleration is on in its settings, or convert the file to MP4 (H.264) and choose it again.',
+    ru: 'Обновите браузер и проверьте, что в настройках включено аппаратное ускорение, или переведите файл в MP4 (H.264) и выберите его снова.',
+    es: 'Actualiza el navegador y comprueba que la aceleración por hardware esté activada en los ajustes, o convierte el archivo a MP4 (H.264) y vuelve a elegirlo.',
+    pt: 'Atualize o navegador e veja se a aceleração de hardware está ativada nas configurações, ou converta o arquivo para MP4 (H.264) e escolha-o de novo.',
+    id: 'Perbarui peramban dan pastikan akselerasi perangkat keras aktif di setelannya, atau ubah berkas ke MP4 (H.264) lalu pilih lagi.',
+    tr: 'Tarayıcıyı güncelleyin ve ayarlarda donanım hızlandırmanın açık olduğunu kontrol edin ya da dosyayı MP4’e (H.264) dönüştürüp yeniden seçin.',
+    ar: 'حدّث المتصفح وتأكد من تفعيل تسريع الأجهزة في إعداداته، أو حوّل الملف إلى MP4 ‏(H.264) واختره من جديد.',
+  },
+  other: {
+    en: 'Chrome or Edge usually can.',
+    ru: 'Chrome или Edge обычно могут.',
+    es: 'Chrome o Edge suelen poder.',
+    pt: 'O Chrome ou o Edge geralmente conseguem.',
+    id: 'Chrome atau Edge biasanya bisa.',
+    tr: 'Chrome veya Edge genellikle çözebilir.',
+    ar: 'عادةً يستطيع Chrome أو Edge ذلك.',
+  },
+};
 
 /**
  * The decoder accepted the file and then stopped on a frame. Reached people raw as «EncodingError:
@@ -244,10 +293,14 @@ export const NO_SOUND_ENCODER: Record<Lang, string> = {
   ar: 'لم يُحمَّل مُرمِّز الصوت، فكان الفيديو سيخرج صامتًا. لم يُحفظ أي شيء. تحقق من الاتصال وأعد تحميل الصفحة ثم شغّل الأداة من جديد.',
 };
 
-const inPageLanguage = (texts: Record<Lang, string>): string =>
-  texts[(typeof document === 'undefined' ? 'en' : document.documentElement.lang) as Lang] ?? texts.en;
+/** An error in the language of the page. `english` is what is counted: one failure must not be seven. */
+function inPageLanguage(texts: Record<Lang, string>, name = ''): Error & { english: string } {
+  const lang = (typeof document === 'undefined' ? 'en' : document.documentElement.lang) as Lang;
+  const say = (text: string) => text.replace('{name}', () => name);
+  return Object.assign(new Error(say(texts[lang] ?? texts.en)), { english: say(texts.en) });
+}
 
-export const noSoundEncoderError = (): Error => new Error(inPageLanguage(NO_SOUND_ENCODER));
+export const noSoundEncoderError = (): Error => inPageLanguage(NO_SOUND_ENCODER);
 
 /**
  * The refusal for `file`, in the page's language. A lost file, a full memory and a page from before a
@@ -257,7 +310,7 @@ export function soundLostError(file: { name: string }, cause?: unknown, texts = 
   if (isFileLost(cause) || isOutOfMemory(cause) || isStaleChunkError(cause)) return cause;
   const raw = cause instanceof Error ? `${cause.name}: ${cause.message}` : 'no sound';
   const source = lastSource();
-  return Object.assign(new Error(inPageLanguage(texts).replace('{name}', () => file.name)), { fileNames: [file.name], context: `${source ? `src=${source} | ` : ''}${raw}` });
+  return Object.assign(inPageLanguage(texts, file.name), { fileNames: [file.name], context: `${source ? `src=${source} | ` : ''}${raw}` });
 }
 
 export function explainFailure(error: unknown): string | null {

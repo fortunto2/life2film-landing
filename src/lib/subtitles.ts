@@ -4,7 +4,7 @@
  * is encoded once. Sound every player takes in an MP4 is copied as it is; Opus and Vorbis become AAC.
  */
 import { mp4Sound } from './blur-fill';
-import { cannotDecodeVideoMessage, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -182,7 +182,7 @@ async function burnOnce(file: File, cues: Cue[], o: BurnOptions, acceleration: A
   noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
-  if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
+  if (!(await video.canDecode())) throw cannotDecodeVideoError();
 
   const scale = Math.min(1, (o.maxSide ?? 1920) / Math.max(video.displayWidth, video.displayHeight));
   const width = even(video.displayWidth * scale);

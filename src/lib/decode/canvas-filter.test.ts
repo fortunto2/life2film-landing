@@ -69,7 +69,7 @@ describe('drawFiltered', () => {
       constructor(public width: number, public height: number) {}
       getContext() {
         return {
-          canvas: this, ...(hasFilter && { filter: 'none' }), fillRect() {},
+          canvas: this, ...(hasFilter && { filter: 'none' }), fillRect() {}, clearRect() {},
           drawImage() { filters.push((this as { filter?: string }).filter ?? '-'); },
           getImageData: (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4).map((_, i) => (w === 1 ? (i === 3 ? 255 : 0) : [200, 40, 90, 255][i % 4])) }),
           putImageData: (p: { data: Uint8ClampedArray }) => put.push([...p.data.subarray(0, 4)]),

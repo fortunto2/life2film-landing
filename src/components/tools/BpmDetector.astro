@@ -68,7 +68,8 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
             <button id="tapReset" type="button" class="ghost">{tap.reset}</button>
           </div>
 
-          <div id="status" class="status" hidden></div>
+          <div id="status" class="status" hidden><div id="statusText"></div></div>
+          <div id="statusLive" class="sr-only" role="status"></div>
 
           <div id="result" class="result" hidden>
             <div class="readout">
@@ -213,6 +214,7 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
     import { decodeAnyAudio } from '../../lib/audio-io';
     import { clock, render, download, EXTENSION, type Format, type Mark } from '../../lib/timeline-export';
     import { dropHover, onPick } from '../../lib/tool-dom';
+    import { announceStatus } from '../../lib/page/announce';
     import { leaveSong } from '../../lib/page/song-handoff';
 
     const say = toolStrings();
@@ -220,6 +222,7 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
     const drop = el<HTMLLabelElement>('drop');
     const fileInput = el<HTMLInputElement>('file');
     const statusEl = el<HTMLDivElement>('status');
+    announceStatus();
     const resultEl = el<HTMLDivElement>('result');
     const canvas = el<HTMLCanvasElement>('wave');
 
@@ -231,7 +234,7 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
 
     function status(message: string, isError = false) {
       statusEl.hidden = false;
-      statusEl.textContent = message;
+      el('statusText').textContent = message;
       statusEl.classList.toggle('err', isError);
     }
 

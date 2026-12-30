@@ -5,7 +5,7 @@
 const KEY = 'subtitles';
 
 export function handOver(name: string, srt: string): void {
-  try { sessionStorage.setItem(KEY, JSON.stringify({ name, srt })); } catch { /* no storage: the next page asks for the file, as before */ }
+  try { sessionStorage.removeItem(KEY); sessionStorage.setItem(KEY, JSON.stringify({ name, srt })); } catch { /* no storage: the next page asks for the file, as before */ }
 }
 
 export function takeOver(): File | null {

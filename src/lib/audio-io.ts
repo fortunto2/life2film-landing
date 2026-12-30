@@ -77,6 +77,12 @@ function wholeSound(track: InputAudioTrack, file: File): Promise<Piece> {
   return found;
 }
 
+/**
+ * Let go of a sound `wholeSound` read: 10 minutes of stereo are 230 MB. For a render that reads each film once;
+ * a montage, which asks once per shot, keeps it.
+ */
+export const releaseSound = (sound: Sound | null): void => { if (sound) whole.delete(sound.track); };
+
 /** Refuse a film whose sound cannot be read before its picture is rendered, not after. */
 export async function requireSound(sound: Sound | null): Promise<void> {
   if (sound?.file && !(await decodes(sound.track))) await wholeSound(sound.track, sound.file);
@@ -84,20 +90,20 @@ export async function requireSound(sound: Sound | null): Promise<void> {
 
 /**
  * Decoded pieces of the sound from second `from` to `to`, each with its timestamp. What the decoder read
- * before it gave up is kept, and `onStop` hears why it stopped; a sound it could not read at all comes
+ * before it gave up is kept, and `onStop` hears why it stopped and at which second; a sound it could not read at all comes
  * from `wholeSound`.
  */
-export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown) => void): AsyncGenerator<Piece> {
+export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void): AsyncGenerator<Piece> {
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
-    let heard = false, stop: { error: unknown } | undefined;
+    let heard = false, end = from, stop: { error: unknown } | undefined;
     for await (const piece of decodedUntilFailure(new AudioBufferSink(track).buffers(from, to), (error) => { stop = { error }; })) {
       heard = true;
+      end = piece.timestamp + piece.buffer.duration;
       yield piece;
     }
     if (!stop) return;
-    // Nothing at a later second is a damaged spot in a track that reads; nothing from the start is a lost track.
-    if (heard || from > 0 || !file) { onStop?.(stop.error); return; }
+    if (heard || !file) { onStop?.(stop.error, end); return; }
   }
   if (!file) return;
   const { buffer, timestamp } = await wholeSound(track, file);

@@ -101,7 +101,7 @@ async function compose(files: File[], frame: { width: number; height: number; ce
   const duration = Math.min(...clips.map((c) => c.duration));
   frame = shrinkToSources(frame, clips);
   const { width, height } = frame;
-  const out = await canvasMp4(width, height, true);
+  const out = await canvasMp4(width, height, soundFrom.some((i) => clips[i].audio));
   const { ctx, vsource, asource } = out;
 
   const count = Math.max(1, Math.floor(duration * FPS));

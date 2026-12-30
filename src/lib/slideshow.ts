@@ -7,6 +7,7 @@
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { decodeAnyAudio } from './audio-io';
+import { noSoundEncoderError } from './failure-text';
 import { openPhoto } from './photo';
 
 export type Shape = '9:16' | '16:9' | '1:1';
@@ -91,6 +92,7 @@ export async function makeSlideshow(photos: File[], o: SlideshowOptions): Promis
     }
   }
   const acodec = song ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: 48_000, bitrate: 192_000 }) : null;
+  if (song && !acodec) throw noSoundEncoderError();
 
   const canvas = new OffscreenCanvas(w, h);
   const ctx = canvas.getContext('2d');

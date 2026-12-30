@@ -275,7 +275,7 @@ async function makeOnce(items: File[], song: File | null, o: HolidayOptions, acc
   const step = Math.ceil(used.length / MAX_SHOTS);
   const [W, H] = frameFor(o.shape, await Promise.all(used.filter((_, i) => i % step === 0).map(sizeOf)));
 
-  const out = await canvasMp4(W, H, true, acceleration);
+  const out = await canvasMp4(W, H, !!song || used.some((f) => !isPhoto(f)), acceleration);
   const { ctx, vsource, asource } = out;
   const frames = Math.max(1, Math.round(duration * FPS));
   let framesAt: ReturnType<typeof canvasesAt> | undefined;

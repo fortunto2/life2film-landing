@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as strings from '../strings';
+import * as soundEndLib from '../sound/sound-end';
 import * as toolDom from '../tool-dom';
 import * as clips from '../clips';
 import * as modeSwitch from '../mode-switch';
@@ -117,7 +118,7 @@ function mount(component: string, words: Record<string, string>, modules: Record
     formatBytes: (n: number) => `${n} B`,
   };
   const all: Record<string, object> = {
-    strings, 'tool-dom': toolDom, track, shell: { ...shell, mountTool }, 'failure-text': { explainFailure: () => null }, ...modules, encode: { ...encode, ...modules.encode },
+    strings, 'tool-dom': toolDom, 'sound-end': soundEndLib, track, shell: { ...shell, mountTool }, 'failure-text': { explainFailure: () => null }, ...modules, encode: { ...encode, ...modules.encode },
   };
   const script = source(component).match(/<script>([\s\S]*)<\/script>/)![1];
   const js = ts.transpileModule(script, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -189,7 +190,7 @@ describe('merge videos', () => {
 
 describe('merge videos: the picker', () => {
   it('takes the files picked before its script loaded, and clears the input for the next pick', async () => {
-    const mergeVideos = vi.fn(async (_files: File[]) => ({ blob: new Blob(['out']), width: 2, height: 2, duration: 1 }));
+    const mergeVideos = vi.fn(async (_files: File[]) => ({ blob: new Blob(['out']), width: 2, height: 2, duration: 1, soundEnds: [] }));
     const tool = mount('MergeVideos', table('MergeVideos', 'WORDS').en, { merge: { mergeVideos } }, (el) => {
       el('file').files = [video('a.mp4'), video('b.mp4')];
       el('file').value = 'C:\\fakepath\\a.mp4';

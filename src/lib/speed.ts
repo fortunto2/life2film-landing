@@ -3,14 +3,15 @@
  * nothing is invented or blended; slow motion shows each frame longer. Sound is either dropped or
  * resampled with the picture (pitch moves with speed, like a tape), through OfflineAudioContext.
  */
-import { RATE, requireSound, soundPieces } from './audio-io';
-import { cannotDecodeVideoMessage, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { RATE, requireSound, soundPieces, type Stereo } from './audio-io';
+import { cannotDecodeVideoError, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { gapless, soundAhead, type Piece } from './sound/timed';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
 
-export interface SpeedResult {
+export interface SpeedResult extends SoundEnd {
   blob: Blob;
   duration: number;
 }
@@ -72,7 +73,7 @@ async function speedOnce(file: File, speed: number, keepSound: boolean, accelera
   noteInput(input);
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
-  if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
+  if (!(await video.canDecode())) throw cannotDecodeVideoError();
   const track = keepSound ? await input.getPrimaryAudioTrack() : null;
   const audio = track && { track, file };
   await requireSound(audio);
@@ -103,7 +104,8 @@ async function speedOnce(file: File, speed: number, keepSound: boolean, accelera
   if (asource) output.addAudioTrack(asource);
   await output.start();
 
-  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio), speed), asource);
+  let stopped: Stereo['stopped'];
+  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio, 0, Infinity, (error, at) => { stopped = { error, at: at / speed }; }), speed), asource);
   try {
     // At high speed most frames would land on top of each other: keep at most 60 per output second.
     let lastOut = -Infinity;
@@ -118,10 +120,13 @@ async function speedOnce(file: File, speed: number, keepSound: boolean, accelera
     }
     vsource.close();
     await sound?.until(Infinity);
+    await output.finalize();
+  } catch (error) {
+    await output.cancel().catch(() => {});
+    throw error;
   } finally { await sound?.stop(); }
-  await output.finalize();
   onProgress(1);
 
   if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob('video/mp4'), duration: out };
+  return { blob: sink.blob('video/mp4'), duration: out, ...soundEnd(stopped, out) };
 }

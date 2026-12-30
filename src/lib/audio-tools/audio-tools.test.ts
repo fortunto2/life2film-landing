@@ -68,7 +68,7 @@ function mount(component: string, modules: Record<string, object>, before: (el: 
     preciseClock: (s: number) => `${Math.round(s)}s`,
     formatBytes: (n: number) => `${n} B`,
   };
-  const all: Record<string, object> = { strings, 'tool-dom': toolDom, track, encode, ...modules };
+  const all: Record<string, object> = { strings, 'tool-dom': toolDom, track, encode, announce: { announceStatus() {} }, ...modules };
   const script = source(component).match(/<script>([\s\S]*)<\/script>/)![1];
   new Function('require', 'exports', js(script))((path: string) => all[path.split('/').pop()!] ?? {}, {});
   return { el, saved, track, status: () => el('statusText').textContent || el('status').textContent };

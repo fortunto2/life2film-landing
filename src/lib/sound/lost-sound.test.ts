@@ -5,7 +5,8 @@ import * as encodeLib from '../encode';
 import { encode } from '../encode';
 import * as extractLib from '../audio-tools/extract-sound';
 import type { PieceSink } from '../sink';
-import { NO_SOUND_ENCODER, SONG_LOST, SOUND_LOST, soundLostError } from '../failure-text';
+import { addMusic } from '../add-music';
+import { CANNOT_DECODE_VIDEO, cannotDecodeVideoError, DECODE_HINTS, NO_SOUND_ENCODER, SONG_LOST, SOUND_LOST, soundLostError } from '../failure-text';
 import { toolFailedProps } from '../track';
 import { changeVolume } from '../volume';
 import { languages } from '../../i18n';
@@ -111,14 +112,33 @@ describe('MP3 out of a file whose sound decoder stops midway (canDecode said yes
   });
 });
 
+describe('Add Music', () => {
+  it('refuses to drop the film\u2019s own sound the person asked to keep', async () => {
+    vi.stubGlobal('AudioDecoder', class { static isConfigSupported = async ({ codec }: { codec: string }) => ({ supported: codec !== 'opus' }); });
+    const music = new File([await film('aac')], 'song.mp4', { type: 'video/mp4' });
+    await expect(addMusic(await film('opus'), music, { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^Anna\.mp4.*silent/);
+  });
+});
+
 describe('the refusals', () => {
+  it('are counted in English, whatever the page speaks', () => {
+    vi.stubGlobal('document', { documentElement: { lang: 'ar' } });
+    const video = cannotDecodeVideoError(), sound = soundLostError({ name: 'Anna.mp4' }) as Error;
+    expect(video.message).toContain(CANNOT_DECODE_VIDEO.ar);
+    expect(toolFailedProps('run', video).reason).toContain(CANNOT_DECODE_VIDEO.en);
+    expect(toolFailedProps('run', sound).reason).toMatch(/this browser cannot read the sound/);
+    expect(JSON.stringify(toolFailedProps('run', sound))).not.toContain('Anna');
+  });
   it('exist in every language, name the file once, and say that nothing was saved', () => {
     const langs = Object.keys(languages).sort();
     for (const texts of [SOUND_LOST, SONG_LOST]) {
       expect(Object.keys(texts).sort()).toEqual(langs);
       for (const text of Object.values(texts)) expect(text.split('{name}')).toHaveLength(2);
     }
-    expect(Object.keys(NO_SOUND_ENCODER).sort()).toEqual(langs);
+    for (const table of [NO_SOUND_ENCODER, CANNOT_DECODE_VIDEO, ...Object.values(DECODE_HINTS)]) {
+      expect(Object.keys(table).sort()).toEqual(langs);
+      expect(new Set(Object.values(table)).size).toBe(langs.length);
+    }
     expect(new Set(Object.values(SOUND_LOST)).size).toBe(langs.length);
   });
   it('are in the language of the page', () => {

@@ -147,7 +147,7 @@ class FakeOffline {
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -344,7 +344,7 @@ vi.mock('./canvas-out', async (original) => {
   return {
     ...real,
     openVideo: async (...args: Parameters<typeof real.openVideo>) =>
-      args[0].name === 'clip.mov' ? real.openVideo(...args) : { audio: sound(), duration: fake.duration, width: 64, height: 36 },
+      args[0].name === 'clip.mov' ? real.openVideo(...args) : { audio: fake.silent ? null : sound(), duration: fake.duration, width: 64, height: 36 },
     canvasMp4: async (_w: number, _h: number, withAudio: boolean) => ({
       ctx: canvas,
       vsource: { add: async (picture: number) => { given.push({ picture }); }, close() {} },
@@ -481,6 +481,14 @@ describe('the renderers hand sound over beside the picture', () => {
   });
 });
 
+it('split screen of two silent films asks for no sound encoder', async () => {
+  fake.silent = true;
+  given.length = 0;
+  await splitScreen(new File(['x'], 'a.mp4'), new File(['x'], 'b.mp4'), 'side', 'both');
+  expect(given.some((g) => g === 'closed')).toBe(false);
+  fake.silent = false;
+});
+
 describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', () => {
   beforeEach(() => { Object.assign(fake, { decodes: false, first: 0.5, whole: pieceBuffer(1.25), copy: new ArrayBuffer(8) }); });
 
@@ -491,6 +499,13 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
   it('a shot from the middle gets the sound of its own second', async () => {
     const x = (await trackStereo(sound(), 1, undefined, 1.5))![0];
     expect([0.1, 0.2, 0.3].map((s) => at(x, s))).toEqual([LEVEL, LEVEL, 0]);
+  });
+  it('a shot whose first packet fails gets its sound the other way too, or is refused', async () => {
+    Object.assign(fake, { decodes: true, pieces: [], fails: true });
+    const x = (await trackStereo(sound(), 1, undefined, 1.5))![0];
+    expect(at(x, 0.1)).toBe(LEVEL);
+    fake.whole = null;
+    await expect(trackStereo(sound(), 1, undefined, 1.5)).rejects.toThrow(/clip\.mov.*silent/);
   });
   it('is the same through the streaming reader', async () => {
     const stream = (await streamStereo(sound(), 2))!;

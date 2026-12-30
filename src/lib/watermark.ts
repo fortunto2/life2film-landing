@@ -2,7 +2,7 @@
  * Put a logo (PNG with transparency, JPG, SVG) on every frame of a video, in a corner or the centre,
  * at a size relative to the frame and an opacity. Sound: `mp4Sound`. Decoded and encoded in the browser.
  */
-import { cannotDecodeVideoMessage, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -31,20 +31,23 @@ export function placeLogo(frameW: number, frameH: number, logoW: number, logoH: 
   return { x, y, w, h };
 }
 
-export const addWatermark = (video: File, logo: File, o: WatermarkOptions): Promise<Blob> =>
-  renderTwice(o.onProgress, (acceleration, onProgress) => addOnce(video, logo, { ...o, onProgress }, acceleration));
-
-async function addOnce(video: File, logo: File, o: WatermarkOptions, acceleration: Acceleration): Promise<Blob> {
-  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
+export async function addWatermark(video: File, logo: File, o: WatermarkOptions): Promise<Blob> {
   const bitmap = await createImageBitmap(logo).catch(() => {
     // `fileNames`: what track.ts takes out of the text before the failure is counted; names are personal.
     throw Object.assign(new Error(`${logo.name}: this browser cannot open that image. PNG, JPG, WebP and SVG work.`), { fileNames: [logo.name] });
   });
+  try {
+    return await renderTwice(o.onProgress, (acceleration, onProgress) => addOnce(video, bitmap, { ...o, onProgress }, acceleration));
+  } finally { bitmap.close(); }
+}
+
+async function addOnce(video: File, bitmap: ImageBitmap, o: WatermarkOptions, acceleration: Acceleration): Promise<Blob> {
+  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(video), formats: ALL_FORMATS });
   noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
-  if (!(await track.canDecode())) throw new Error(cannotDecodeVideoMessage());
+  if (!(await track.canDecode())) throw cannotDecodeVideoError();
   const scale = Math.min(1, 1920 / Math.max(track.displayWidth, track.displayHeight));
   const width = even(track.displayWidth * scale);
   const height = even(track.displayHeight * scale);
@@ -80,7 +83,7 @@ async function addOnce(video: File, logo: File, o: WatermarkOptions, acceleratio
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => o.onProgress?.(p);
-  await conversion.execute().finally(() => bitmap.close());
+  await conversion.execute();
   if (!sink.size) throw new Error('Nothing was written.');
   return sink.blob('video/mp4');
 }

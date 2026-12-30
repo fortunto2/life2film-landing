@@ -82,11 +82,12 @@ export function toEditFCPXML(cuts: Cut[], { title, rate, duration, song }: EditO
   const files = [...new Map(cuts.map((c) => [clipOf(c), c.file]))];
   const longest = (id: string | number) => Math.max(...cuts.filter((c) => clipOf(c) === id).map((c) => c.srcOut)) + 1;
   // Not encodeURI: it leaves `&`, `#` and `?` alone, which break the XML and the path.
-  const src = (name: string) => `./${encodeURIComponent(name)}`;
+  // A second clip of the same name gets a folder of its own: one path would show the first clip for both.
+  const src = (name: string, folder = '') => `./${folder}${encodeURIComponent(name)}`;
   // AI-NOTE: a sped-up shot is written at its slot length from its in point (Final Cut plays it at
   // 1x); EDL and OTIO carry the speed. The planner rarely changes speed.
   const assets = files.map(([id, f], k) =>
-    `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f)}"/>\n    </asset>`);
+    `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f, files.findIndex(([, name]) => name === f) < k ? `clip-${k + 1}/` : '')}"/>\n    </asset>`);
   if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song)}"/>\n    </asset>`);
   const spine = [...cuts].sort((a, b) => a.recIn - b.recIn).map((c, i) => {
     const ref = `a${files.findIndex(([id]) => id === clipOf(c)) + 1}`;

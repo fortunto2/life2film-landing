@@ -16,7 +16,7 @@ interface Clip {
   picture?: boolean;
   decodes?: boolean;
   /** Seconds of sound decoded before the track ends or, with `error`, before the decoder throws it. */
-  sound?: { rate: number; until: number; channels?: number; error?: Error; hole?: [number, number] };
+  sound?: { rate: number; until: number; channels?: number; error?: Error; hole?: [number, number]; decodes?: boolean };
 }
 
 /** What the film written last holds: the start of every picture, and its sound sample by sample. */
@@ -24,6 +24,9 @@ let pictures: number[];
 /** The most seconds by which the picture ran ahead of the sound handed over with it. */
 let ahead: number;
 let refuseHardware: boolean;
+let cancelled: number;
+/** Whole soundtracks being decoded at once, now and at most. */
+let decoding: number, most: number;
 let sound: { rate: number; samples: number[]; closed: boolean };
 /** Audio contexts opened for resampling. */
 let contexts: number;
@@ -48,6 +51,15 @@ class FakeOfflineContext {
     const source = { buffer: null as never, playbackRate: { value: 1 }, when: 0, offset: 0, connect() {}, start(when = 0, offset = 0) { Object.assign(source, { when, offset }); } };
     this.sources.push(source);
     return source;
+  }
+  /** The whole sound by the browser's own decoder: its sample at second t has the value t. */
+  async decodeAudioData() {
+    most = Math.max(most, ++decoding);
+    await new Promise((r) => setTimeout(r, 2));
+    decoding--;
+    const b = new FakeAudioBuffer({ length: 2 * 48_000, numberOfChannels: 2, sampleRate: 48_000 });
+    for (let c = 0; c < 2; c++) b.getChannelData(c).forEach((_, i, d) => { d[i] = i / 48_000; });
+    return b;
   }
   async startRendering() {
     const out = new FakeAudioBuffer({ length: this.length, numberOfChannels: this.channels, sampleRate: this.sampleRate });
@@ -80,7 +92,7 @@ const mediabunny = {
     }
     async getPrimaryAudioTrack() {
       const { sound } = this.clip;
-      return sound ? { clip: this.clip, sampleRate: sound.rate, canDecode: async () => true } : null;
+      return sound ? { clip: this.clip, sampleRate: sound.rate, getFirstTimestamp: async () => 0, canDecode: async () => sound.decodes ?? true } : null;
     }
     async computeDuration() { return this.clip.duration; }
   },
@@ -121,6 +133,7 @@ const mediabunny = {
     addVideoTrack() {}
     addAudioTrack() {}
     async start() {}
+    async cancel() { cancelled++; }
     async finalize() {
       const w = this.o.target.stream.getWriter();
       await w.write({ type: 'write', data: new Uint8Array([1]), position: 0 });
@@ -131,7 +144,7 @@ const mediabunny = {
 vi.mock('../encode', async (original) => ({ ...(await original<object>()), loadMediabunny: async () => mediabunny, encodableCodec: async () => 'avc' }));
 
 beforeEach(() => {
-  pictures = []; ahead = 0; refuseHardware = false; sound = { rate: 0, samples: [], closed: false }; contexts = 0;
+  pictures = []; ahead = 0; refuseHardware = false; cancelled = decoding = most = 0; sound = { rate: 0, samples: [], closed: false }; contexts = 0;
   vi.stubGlobal('AudioBuffer', FakeAudioBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOfflineContext);
   vi.stubGlobal('OffscreenCanvas', class { getContext() { return { drawImage() {}, fillRect() {} }; } });
@@ -234,6 +247,22 @@ describe('Speed, Merge and Reverse', () => {
     expect(pictures.length).toBeGreaterThan(50);
     expect(seen.every((f, i) => !i || f >= seen[i - 1])).toBe(true);
     expect(seen.at(-1)).toBe(1);
+    expect(cancelled).toBe(1); // the first attempt's file is let go
+  });
+  it('say where the sound ends when the decoder gave up', async () => {
+    const broken = (name: string) => file(name, { duration: 6, sound: { rate: 48_000, until: 2, error: gaveUp() } });
+    expect((await changeSpeed(broken('a.mp4'), 2, true)).soundEndsAt).toBeCloseTo(1, 1);
+    expect((await reverseVideo(broken('a.mp4'), true)).soundEndsAt).toBeCloseTo(2, 1);
+    const { soundEnds } = await mergeVideos([holed(), broken('b.mp4')]);
+    expect(soundEnds).toEqual([{ film: 1, soundEndsAt: expect.closeTo(2, 1) }]);
+    expect((await changeSpeed(holed(), 2, true)).soundEndsAt).toBeUndefined();
+  });
+  it('merge without WebCodecs sound decodes one film at a time, and each is heard in its place', async () => {
+    const old = (name: string) => file(name, { duration: 2, sound: { rate: 48_000, until: 2, decodes: false } });
+    await mergeVideos([old('a.mp4'), old('b.mp4'), old('c.mp4')]);
+    expect(most).toBe(1);
+    expect(heard(1)).toBeCloseTo(1, 1);
+    expect(heard(5.5)).toBeCloseTo(1.5, 1);
   });
 });
 

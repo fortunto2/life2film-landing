@@ -223,7 +223,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     toolFailed('open', new Error('the route is full'), file);
   }
   // One pick at a time: the next one's copies clear the earlier pick's, which may still be read.
-  let reading: Promise<void> = Promise.resolve();
+  let reading: Promise<void> = Promise.resolve(), waiting = false;
   const addFiles = (files: File[], how: 'picker' | 'drop') => (reading = reading.then(() => readFiles(files, how)));
   async function readFiles(files: File[], how: 'picker' | 'drop') {
     const all = files.filter((f) => isPhoto(f) || f.type.startsWith('video/') || /\.(mp4|mov|m4v)$/i.test(f.name));
@@ -271,7 +271,11 @@ const words = WORDS[lang] ?? WORDS.en!;
   }
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (busy || !stops.length) return;
+    if (busy || waiting || !stops.length) return;
+    waiting = true;
+    // Photos picked before the press belong to the film.
+    for (let seen; seen !== reading;) { seen = reading; await seen; }
+    waiting = false;
     busy = true;
     render();
     try {

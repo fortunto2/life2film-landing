@@ -114,6 +114,7 @@ export function drawFiltered(ctx: Ctx, image: CanvasImageSource, x: number, y: n
   if (scratch.width !== sw || scratch.height !== sh) { scratch.width = sw; scratch.height = sh; }
   const small = scratch.getContext('2d', { willReadFrequently: true });
   if (!small) throw new Error('Canvas is unavailable in this browser.');
+  small.clearRect(0, 0, sw, sh);
   small.imageSmoothingQuality = 'high';
   small.drawImage(image, (x * sw) / width, (y * sh) / height, (w * sw) / width, (h * sh) / height);
   const pixels = small.getImageData(0, 0, sw, sh);

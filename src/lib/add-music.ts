@@ -6,13 +6,10 @@
  */
 import { PieceSink } from './sink';
 import { copyableCodecs, loadMediabunny } from './encode';
-import { AudioPuller, mixInto, type PcmChunk } from './audio-mix';
-import { decodedUntilFailure } from './audio-io';
+import { AudioPuller, mixInto } from './audio-mix';
+import { decodedUntilFailure, requireSound, soundPieces } from './audio-io';
+import { gapless } from './sound/timed';
 import { noteInput } from './source-facts';
-
-async function* ownBuffers(wrapped: AsyncIterable<{ buffer: AudioBuffer }>): AsyncGenerator<PcmChunk> {
-  for await (const { buffer } of decodedUntilFailure(wrapped)) yield buffer;
-}
 
 export interface AddMusicOptions {
   /** Seconds into the music where the film's sound begins. */
@@ -29,7 +26,7 @@ export interface AddMusicResult {
   extension: 'mp4' | 'webm';
   /** Seconds of the video with music under it (shorter than the video when the music runs out). */
   covered: number;
-  /** The video's own sound was mixed in (false when asked but the video has none or it cannot be decoded). */
+  /** The video's own sound was mixed in (false when asked but the video has none; one that cannot be read is refused). */
   keptOwn: boolean;
   duration: number;
 }
@@ -50,6 +47,12 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   if (!atrack) throw new Error('That music file has no sound.');
   const cannotDecode = `This browser cannot decode ${atrack.codec ?? 'that audio'}. Try MP3 or M4A.`;
   if (!(await atrack.canDecode())) throw new Error(cannotDecode);
+
+  // The video's own sound, read alongside the music at the music's rate. Checked before anything is written.
+  const keep = Math.max(0, Math.min(1, options.keepOwn ?? 0));
+  const vaudio = keep > 0 ? await vin.getPrimaryAudioTrack() : null;
+  const ownSound = vaudio && { track: vaudio, file: video };
+  await requireSound(ownSound);
 
   const duration = await vin.computeDuration();
   const vcodec = vtrack.codec;
@@ -84,13 +87,9 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   }
   vsource.close();
 
-  // The video's own sound, read alongside the music at the music's rate.
-  const keep = Math.max(0, Math.min(1, options.keepOwn ?? 0));
-  const vaudio = keep > 0 ? await vin.getPrimaryAudioTrack() : null;
-  const keptOwn = !!vaudio && (await vaudio.canDecode());
   const outChannels = Math.min(2, atrack.numberOfChannels);
-  const own = keptOwn && vaudio
-    ? new AudioPuller(ownBuffers(new AudioBufferSink(vaudio).buffers(0, duration)), atrack.sampleRate, outChannels)
+  const own = ownSound
+    ? new AudioPuller(gapless(soundPieces(ownSound, 0, duration)), atrack.sampleRate, outChannels)
     : null;
   const fade = (dst: Float32Array, startAt: number, rate: number) => {
     if (options.fadeOut <= 0) return;
@@ -153,6 +152,6 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
     extension: webm ? 'webm' : 'mp4',
     covered,
     duration,
-    keptOwn,
+    keptOwn: !!own,
   };
 }

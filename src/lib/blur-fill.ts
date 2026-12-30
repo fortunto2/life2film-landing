@@ -4,7 +4,7 @@
  * show a horizontal clip in a vertical feed. Sound: `mp4Sound`. In the browser.
  */
 import type { Conversion, Input } from 'mediabunny';
-import { cannotDecodeVideoMessage, renderTwice, soundLostError, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, soundLostError, type Acceleration } from './failure-text';
 import { drawFiltered } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
@@ -64,7 +64,7 @@ async function blurOnce(file: File, shape: Shape, acceleration: Acceleration, on
   noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
-  if (!(await track.canDecode())) throw new Error(cannotDecodeVideoMessage());
+  if (!(await track.canDecode())) throw cannotDecodeVideoError();
   const sw = track.displayWidth;
   const sh = track.displayHeight;
   const [w, h] = shapeFor(shape, sw, sh);

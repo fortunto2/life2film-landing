@@ -97,7 +97,9 @@ export function failureReason(error: unknown, ...fileNames: string[]): string {
   if (error instanceof Error || (typeof DOMException !== 'undefined' && error instanceof DOMException)) {
     const e = error as Error;
     const generic = !e.name || e.name === 'Error';
-    text = generic ? e.message : `${e.name}: ${e.message}`;
+    // A refusal said in the page's language is counted in English (`inPageLanguage` in failure-text.ts).
+    const { english } = e as Error & { english?: unknown };
+    text = typeof english === 'string' ? english : generic ? e.message : `${e.name}: ${e.message}`;
   } else if (typeof error === 'string') {
     text = error;
   } else {

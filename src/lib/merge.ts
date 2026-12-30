@@ -6,8 +6,9 @@
  * shape differs) and encoded once. Sound is carried at 48 kHz in stereo; where a clip has none, or its
  * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
-import { RATE, requireSound, soundPieces, type Sound } from './audio-io';
+import { RATE, releaseSound, requireSound, soundPieces, type Sound } from './audio-io';
 import { noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { soundEnd } from './sound/sound-end';
 import { slice, soundAhead } from './sound/timed';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -18,6 +19,8 @@ export interface MergeResult {
   width: number;
   height: number;
   duration: number;
+  /** The films whose decoder gave up on the sound, and at which of their own seconds; silent from there to their end. */
+  soundEnds: { film: number; soundEndsAt: number }[];
 }
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
@@ -26,15 +29,19 @@ const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 const about = (file: File, message: (name: string) => string) => Object.assign(new Error(message(file.name)), { fileNames: [file.name] });
 
 /** The sound of the whole film: each clip's own, cut or filled with silence to the clip's length. */
-async function* filmSound(clips: { audio: Sound | null; duration: number }[]): AsyncGenerator<AudioBuffer> {
+async function* filmSound(clips: { audio: Sound | null; duration: number }[], ends: MergeResult['soundEnds']): AsyncGenerator<AudioBuffer> {
   let offset = 0;
   /** Samples of sound in the film so far. */
   let written = 0;
-  for (const { audio, duration } of clips) {
+  for (const [film, { audio, duration }] of clips.entries()) {
     offset += duration;
     const end = Math.round(offset * RATE);
+    const onStop = (error: unknown, at: number) => {
+      const { soundEndsAt } = soundEnd({ error, at }, duration);
+      if (soundEndsAt !== undefined) ends.push({ film, soundEndsAt });
+    };
     if (audio) {
-      for await (const block of soundBlocks(soundPieces(audio, 0, duration))) {
+      for await (const block of soundBlocks(soundPieces(audio, 0, duration, onStop))) {
         const room = end - written;
         if (room <= 0) break;
         const b = block.length > room ? slice(block, 0, room) : block;
@@ -42,6 +49,7 @@ async function* filmSound(clips: { audio: Sound | null; duration: number }[]): A
         yield b;
       }
     }
+    releaseSound(audio);
     while (written < end) {
       const b = new AudioBuffer({ length: Math.min(RATE, end - written), numberOfChannels: 2, sampleRate: RATE });
       written += b.length;
@@ -68,10 +76,11 @@ async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: 
       if (!(await video.canDecode())) throw about(files[i], (name) => `This browser cannot decode ${name} (${video.codec ?? 'unknown codec'}).`);
       const track = await input.getPrimaryAudioTrack();
       const audio = track && { track, file: files[i] };
-      await requireSound(audio);
       return { video, audio, duration: await input.computeDuration() };
     }),
   );
+  // One film at a time, none kept: where the whole sound has to be decoded to know, ten films would fill the memory.
+  for (const { audio } of clips) { await requireSound(audio); releaseSound(audio); }
   const total = clips.reduce((s, c) => s + c.duration, 0);
 
   // The first clip decides the frame, its long edge capped at 1920.
@@ -100,7 +109,8 @@ async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: 
   if (asource) output.addAudioTrack(asource);
   await output.start();
 
-  const sound = asource && soundAhead(filmSound(clips), asource);
+  const soundEnds: MergeResult['soundEnds'] = [];
+  const sound = asource && soundAhead(filmSound(clips, soundEnds), asource);
   try {
     let offset = 0;
     for (const clip of clips) {
@@ -118,10 +128,13 @@ async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: 
     }
     vsource.close();
     await sound?.until(Infinity);
+    await output.finalize();
+  } catch (error) {
+    await output.cancel().catch(() => {});
+    throw error;
   } finally { await sound?.stop(); }
-  await output.finalize();
   onProgress(1);
 
   if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob('video/mp4'), width, height, duration: total };
+  return { blob: sink.blob('video/mp4'), width, height, duration: total, soundEnds };
 }

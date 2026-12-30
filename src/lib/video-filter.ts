@@ -2,7 +2,7 @@
  * Brightness, contrast, saturation, warmth and black-and-white for a whole video, as one canvas
  * filter applied to every frame. Sound: `mp4Sound`. In the browser.
  */
-import { cannotDecodeVideoMessage, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { cssFilter, drawFiltered, type Step } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
@@ -49,7 +49,7 @@ async function filterOnce(file: File, look: Look, acceleration: Acceleration, on
   noteInput(input);
   const track = await input.getPrimaryVideoTrack();
   if (!track) throw new Error('That file has no picture.');
-  if (!(await track.canDecode())) throw new Error(cannotDecodeVideoMessage());
+  if (!(await track.canDecode())) throw cannotDecodeVideoError();
   const scale = Math.min(1, 1920 / Math.max(track.displayWidth, track.displayHeight));
   const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
   const w = even(track.displayWidth * scale);
