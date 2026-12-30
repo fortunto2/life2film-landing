@@ -89,7 +89,8 @@ const bpmHref = lang === 'en' ? '/tools/bpm-detector/' : `/${lang}/tools/bpm-det
       el('kNote').textContent = result.margin < 0.05 ? w.unsure : w.sure;
       el('result').hidden = false;
       hideStatus();
-      track('result_shown', { placement: 'result', key: camelot(result.best), sure: String(result.margin >= 0.05) }, { seconds: Math.round(seconds) });
+      // Not the key, nor how sure: the privacy page promises the file's type and size, nothing heard in it.
+      track('result_shown', { placement: 'result' });
     } catch (error) {
       if (file !== latest) return;
       toolFailed('run', error, file);

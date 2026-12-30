@@ -131,7 +131,7 @@ const evenBeats = (seconds: number) => ({ beats: Array.from({ length: Math.floor
 
 /** The planned shots as an edit: `source_id` counts the clips from 1. */
 export function cutsOf(shots: Shot[], clips: { name: string }[]): Cut[] {
-  return shots.map((s) => ({ file: clips[s.source_id - 1].name, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));
+  return shots.map((s) => ({ file: clips[s.source_id - 1].name, source: s.source_id, srcIn: s.trim_start, srcOut: s.trim_end, recIn: s.output_start, speed: s.speed }));
 }
 
 /** `song`: whose sound is under the film; null when there was none to take. */

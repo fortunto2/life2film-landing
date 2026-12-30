@@ -11,7 +11,13 @@ interface Props { bar?: boolean; again?: boolean; lang?: Lang }
 const { bar = true, again = false, lang = 'en' } = Astro.props;
 ---
 <div id="status" class="status" hidden>{bar && <div class="bar"><span id="fill"></span></div>}<div class="statustext" id="statusText"></div></div>
+<div id="statusLive" class="sr-only" role="status"></div>
 {again && <button id="again" type="button" class="ghost" hidden>{SAVE_AGAIN[lang]}</button>}
+
+<script>
+  import { announceStatus } from '../../lib/page/announce';
+  announceStatus();
+</script>
 
 <style>
   #again { margin-top: 10px; }

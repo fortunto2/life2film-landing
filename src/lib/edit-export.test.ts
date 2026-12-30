@@ -36,6 +36,19 @@ describe('edit export', () => {
     expect(audio.children[0].name).toBe('song.m4a');
   });
 
+  it('FCPXML: a name with & # ? is still XML and one path', () => {
+    const x = toEditFCPXML([{ ...cuts[0], file: 'Tom & Ann #1?.mp4' }], { ...opts, song: 'R&B.m4a' });
+    expect(x).toContain('src="./Tom%20%26%20Ann%20%231%3F.mp4"');
+    expect(x).toContain('src="./R%26B.m4a"');
+    expect(x.replace(/&(amp|lt|gt|quot);/g, '')).not.toContain('&');
+  });
+
+  it('FCPXML: two clips of one name are two assets', () => {
+    const x = toEditFCPXML([{ ...cuts[0], file: 'IMG_1.MOV', source: 1 }, { ...cuts[1], file: 'IMG_1.MOV', source: 2 }], opts);
+    expect(x.match(/<asset id="a\d"/g)).toHaveLength(2);
+    expect(x).toContain('<asset-clip ref="a2"');
+  });
+
   it('FCPXML: one asset per file, shots at their offsets, the song connected below', () => {
     const x = toEditFCPXML(cuts, opts);
     expect(x.match(/<asset id="a\d"/g)).toHaveLength(2);

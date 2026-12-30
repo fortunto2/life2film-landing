@@ -222,7 +222,10 @@ const words = WORDS[lang] ?? WORDS.en!;
     status(w.full.replace('{n}', String(MAX_STOPS)), 1, true);
     toolFailed('open', new Error('the route is full'), file);
   }
-  async function addFiles(files: File[], how: 'picker' | 'drop') {
+  // One pick at a time: the next one's copies clear the earlier pick's, which may still be read.
+  let reading: Promise<void> = Promise.resolve();
+  const addFiles = (files: File[], how: 'picker' | 'drop') => (reading = reading.then(() => readFiles(files, how)));
+  async function readFiles(files: File[], how: 'picker' | 'drop') {
     const all = files.filter((f) => isPhoto(f) || f.type.startsWith('video/') || /\.(mp4|mov|m4v)$/i.test(f.name));
     if (!all.length || busy) return;
     fileChosen(all[0], how);

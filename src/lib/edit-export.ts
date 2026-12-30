@@ -7,7 +7,12 @@
 import { frames, timecode } from './timeline-export';
 
 /** One shot of the edit: `file` from `srcIn` to `srcOut` (seconds of the clip), placed at `recIn`. */
-export interface Cut { file: string; srcIn: number; srcOut: number; recIn: number; speed?: number }
+export interface Cut {
+  file: string;
+  /** Which clip it is: two phones may both call theirs IMG_0001.MOV. */
+  source?: number;
+  srcIn: number; srcOut: number; recIn: number; speed?: number;
+}
 
 export interface EditOptions { title: string; rate: number; duration: number; song?: string }
 
@@ -73,15 +78,18 @@ export function toEditFCPXML(cuts: Cut[], { title, rate, duration, song }: EditO
   const tick = fractional ? 1001 : 1;
   const t = (s: number) => `${frames(s, rate) * tick}/${timebase}s`;
   const esc = (s: string) => s.replace(/[<>&"]/g, (c) => `&${{ '<': 'lt', '>': 'gt', '&': 'amp', '"': 'quot' }[c]};`);
-  const files = [...new Set(cuts.map((c) => c.file))];
-  const longest = (f: string) => Math.max(...cuts.filter((c) => c.file === f).map((c) => c.srcOut)) + 1;
+  const clipOf = (c: Cut) => c.source ?? c.file;
+  const files = [...new Map(cuts.map((c) => [clipOf(c), c.file]))];
+  const longest = (id: string | number) => Math.max(...cuts.filter((c) => clipOf(c) === id).map((c) => c.srcOut)) + 1;
+  // Not encodeURI: it leaves `&`, `#` and `?` alone, which break the XML and the path.
+  const src = (name: string) => `./${encodeURIComponent(name)}`;
   // AI-NOTE: a sped-up shot is written at its slot length from its in point (Final Cut plays it at
   // 1x); EDL and OTIO carry the speed. The planner rarely changes speed.
-  const assets = files.map((f, k) =>
-    `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(f))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="./${encodeURI(f)}"/>\n    </asset>`);
-  if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="./${encodeURI(song)}"/>\n    </asset>`);
+  const assets = files.map(([id, f], k) =>
+    `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f)}"/>\n    </asset>`);
+  if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song)}"/>\n    </asset>`);
   const spine = [...cuts].sort((a, b) => a.recIn - b.recIn).map((c, i) => {
-    const ref = `a${files.indexOf(c.file) + 1}`;
+    const ref = `a${files.findIndex(([id]) => id === clipOf(c)) + 1}`;
     const under = i === 0 && song ? `\n              <asset-clip ref="s1" lane="-1" offset="${t(c.srcIn)}" start="0s" duration="${t(duration)}" name="${esc(song)}"/>\n            ` : '';
     return `            <asset-clip ref="${ref}" offset="${t(c.recIn)}" start="${t(c.srcIn)}" duration="${t(recLength(c))}" name="${esc(c.file)}">${under}</asset-clip>`;
   });

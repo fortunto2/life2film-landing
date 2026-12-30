@@ -66,6 +66,20 @@ export function inOrder(shots: Shot[]): Shot[] {
   return [...shots.filter((s) => s.at).sort((a, b) => +a.at! - +b.at!), ...shots.filter((s) => !s.at)];
 }
 
+/**
+ * `sorted` in the order the person left `now` in: what is on screen keeps its place, a new item goes after the
+ * one it follows in `sorted`. When `now` is untouched that is `sorted` itself.
+ */
+export function keepOrder<T>(now: readonly T[], sorted: readonly T[]): T[] {
+  const wanted = new Set(sorted), out = now.filter((x) => wanted.has(x)), there = new Set(out);
+  sorted.forEach((x, i) => {
+    if (there.has(x)) return;
+    out.splice(i ? out.indexOf(sorted[i - 1]) + 1 : 0, 0, x);
+    there.add(x);
+  });
+  return out;
+}
+
 /** At most `max` shots, evenly across the trip with its first and last kept: a hundred photos are not cut to day one. */
 export function spread<T>(shots: T[], max: number): T[] {
   if (shots.length <= max) return shots;

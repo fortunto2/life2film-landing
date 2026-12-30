@@ -43,7 +43,7 @@ describe('cutsOf', () => {
     const shot = (source_id: number, output_start: number) => ({ trim_start: 1, trim_end: 2, output_start, speed: 1, segment_id: 0, source_id });
     const cuts = cutsOf([shot(1, 0), shot(3, 1), shot(2, 2)], [{ name: 'a.mov' }, { name: 'b.mov' }, { name: 'c.mov' }]);
     expect(cuts.map((c) => c.file)).toEqual(['a.mov', 'c.mov', 'b.mov']);
-    expect(cuts[1]).toEqual({ file: 'c.mov', srcIn: 1, srcOut: 2, recIn: 1, speed: 1 });
+    expect(cuts[1]).toEqual({ file: 'c.mov', source: 3, srcIn: 1, srcOut: 2, recIn: 1, speed: 1 });
   });
 });
 

@@ -145,9 +145,10 @@ export function liveLooks(cards: Map<LookId, HTMLCanvasElement>, stage: HTMLCanv
     loading = true;
     try {
       for (let file; !held && (file = draw().find((f) => !ready.has(f) && !ours?.has(f)));) {
+        // The month film draws one shot at a time: this file may not have been asked for yet.
+        const place = picture(file);
         const got = await (isPhoto(file) ? photoSmall(file) : clipFrame(file)).catch(() => null);
-        const place = pictures.get(file);
-        if (!place) continue; // taken out of the list meanwhile
+        if (pictures.get(file) !== place) continue; // taken out of the list meanwhile
         ready.add(file);
         if (got) Object.assign(place, got);
         films.refresh();

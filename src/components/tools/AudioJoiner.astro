@@ -106,9 +106,11 @@ const words = WORDS[lang] ?? WORDS.en!;
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     status(fill(say.working, { n: 0 }), 0);
+    // The result is the list as it was at the press: it can be edited while the copies are made.
+    const picked = [...clips];
+    running = picked.map((c) => c.pick);
     await keeping;
-    const files = clips.map((c) => c.file);
-    running = clips.map((c) => c.pick);
+    const files = picked.map((c) => c.file);
     try {
       const format = el<HTMLSelectElement>('format').value as 'mp3' | 'wav';
       const result = await joinAudio(files, { crossfade: Number(el<HTMLSelectElement>('fade').value) || 0, format, onProgress: (p) => status(fill(say.working, { n: Math.round(p * 100) }), p) });

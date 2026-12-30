@@ -10,8 +10,8 @@ const { lang = 'en' } = Astro.props;
 
 // One line per language that has this tool translated (see src/lib/tools/<lang>-text.ts).
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
-  en: { clips: 'Add clips (up to 10)', song: 'Music (optional)', songHint: 'MP3, M4A or WAV, laid under the whole film', play: 'Play', pause: 'Pause', split: 'Split at playhead', del: 'Delete shot', keep: 'Keep the clips’ sound', shape: 'Shape', auto: 'Like the clips', run: 'Export MP4', empty: 'Add clips: each becomes a block. Drag to reorder, drag an edge to trim.', hint: 'Drag a block to move it, its edges to trim. Click the ruler to move the playhead.', render: 'Rendering… {n}%', saved: 'Saved — {shots} shots from {clips} clips, {len}, {size}.', tooMany: 'Up to 10 clips; the rest were left out.', failed: 'Could not export — {msg}', auto2: 'Rather not cut by hand? Let it cut automatically to the beat', none: 'No sound', skipped: 'Could not open: {names}. Try MP4 or MOV.' },
-  ru: { clips: 'Добавьте клипы (до 10)', song: 'Музыка (необязательно)', songHint: 'MP3, M4A или WAV — ляжет под весь фильм', play: 'Играть', pause: 'Пауза', split: 'Разрезать по курсору', del: 'Удалить кусок', keep: 'Оставить звук клипов', shape: 'Формат', auto: 'Как у клипов', run: 'Сохранить MP4', empty: 'Добавьте клипы — каждый станет блоком. Тяните блок, чтобы переставить, край — чтобы обрезать.', hint: 'Тяните блок, чтобы переставить, края — чтобы обрезать. Клик по линейке двигает курсор.', render: 'Собираем… {n}%', saved: 'Сохранено — {shots} кусков из {clips} клипов, {len}, {size}.', tooMany: 'Не больше 10 клипов, остальные не добавлены.', failed: 'Не получилось — {msg}', auto2: 'Не хочется резать руками? Пусть смонтирует само под бит', none: 'Без звука', skipped: 'Не удалось открыть: {names}. Попробуйте MP4 или MOV.' },
+  en: { clips: 'Add clips (up to 10)', song: 'Music (optional)', songHint: 'MP3, M4A or WAV, laid under the whole film', play: 'Play', pause: 'Pause', split: 'Split at playhead', del: 'Delete shot', keep: 'Keep the clips’ sound', shape: 'Shape', auto: 'Like the clips', run: 'Export MP4', empty: 'Add clips: each becomes a block. Drag to reorder, drag an edge to trim.', hint: 'Drag a block to move it, its edges to trim. Click the ruler to move the playhead. On the keyboard: Tab to a block, ← → move the playhead, Alt + ← → move the block, [ and ] trim it to the playhead, Delete removes it.', block: 'Shot {n} of {all}, {s} s', render: 'Rendering… {n}%', saved: 'Saved — {shots} shots from {clips} clips, {len}, {size}.', tooMany: 'Up to 10 clips; the rest were left out.', failed: 'Could not export — {msg}', auto2: 'Rather not cut by hand? Let it cut automatically to the beat', none: 'No sound', skipped: 'Could not open: {names}. Try MP4 or MOV.' },
+  ru: { clips: 'Добавьте клипы (до 10)', song: 'Музыка (необязательно)', songHint: 'MP3, M4A или WAV — ляжет под весь фильм', play: 'Играть', pause: 'Пауза', split: 'Разрезать по курсору', del: 'Удалить кусок', keep: 'Оставить звук клипов', shape: 'Формат', auto: 'Как у клипов', run: 'Сохранить MP4', empty: 'Добавьте клипы — каждый станет блоком. Тяните блок, чтобы переставить, край — чтобы обрезать.', hint: 'Тяните блок, чтобы переставить, края — чтобы обрезать. Клик по линейке двигает курсор. С клавиатуры: Tab до блока, ← → двигают курсор, Alt + ← → переставляют блок, [ и ] обрезают его по курсору, Delete удаляет.', block: 'Кусок {n} из {all}, {s} с', render: 'Собираем… {n}%', saved: 'Сохранено — {shots} кусков из {clips} клипов, {len}, {size}.', tooMany: 'Не больше 10 клипов, остальные не добавлены.', failed: 'Не получилось — {msg}', auto2: 'Не хочется резать руками? Пусть смонтирует само под бит', none: 'Без звука', skipped: 'Не удалось открыть: {names}. Попробуйте MP4 или MOV.' },
 };
 const words = WORDS[lang] ?? WORDS.en!;
 ---
@@ -180,11 +180,16 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   function draw() {
     if (!dragging) layout();
+    const focused = trackEl.contains(document.activeElement);
     trackEl.replaceChildren(...shots.map((s, i) => {
       const b = document.createElement('div');
       b.className = 'blk' + (i === selected ? ' sel' : '');
       b.style.width = `${(s.end - s.start) * pps}px`;
       b.dataset.i = String(i);
+      b.tabIndex = 0;
+      b.setAttribute('role', 'button');
+      b.setAttribute('aria-pressed', String(i === selected));
+      b.setAttribute('aria-label', w.block.replace('{n}', String(i + 1)).replace('{all}', String(shots.length)).replace('{s}', (s.end - s.start).toFixed(1)));
       const c = clips[s.clip], bw = (s.end - s.start) * pps, tw = LANE * c.aspect;
       const strip = document.createElement('div');
       strip.className = 'strip';
@@ -208,6 +213,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     delBtn.disabled = !shots.length;
     splitBtn.disabled = !shots.length;
     seek(Math.min(now, total));
+    // The blocks were made anew: the keyboard stays on the one it was on.
+    if (focused) (trackEl.children[Math.min(Math.max(0, selected), shots.length - 1)] as HTMLElement | undefined)?.focus({ preventScroll: true });
   }
 
   /** Show the frame at film time `t` in the preview (not frame-exact; the export is). */
@@ -360,6 +367,42 @@ const words = WORDS[lang] ?? WORDS.en!;
     trackEl.addEventListener('pointermove', onMove);
     trackEl.addEventListener('pointerup', onUp);
     window.addEventListener('keydown', onKey);
+  });
+
+  // The same from the keyboard. Focus selects a block and brings the playhead to it.
+  trackEl.addEventListener('focusin', (e) => {
+    const i = Number((e.target as HTMLElement).closest<HTMLElement>('.blk')?.dataset.i ?? -1);
+    if (i < 0 || dragging) return;
+    selected = i;
+    [...trackEl.children].forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', String(k === i)); });
+    if (!playing && locate(shots, now)?.index !== i) seek(offsets(shots)[i]);
+  });
+  trackEl.addEventListener('keydown', (e) => {
+    const i = Number((e.target as HTMLElement).closest<HTMLElement>('.blk')?.dataset.i ?? -1);
+    if (i < 0 || dragging || e.metaKey || e.ctrlKey) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key], edge = ({ BracketLeft: 'start', BracketRight: 'end' } as const)[e.code as 'BracketLeft'];
+    if (!step && !edge && e.key !== 'Delete' && e.key !== 'Backspace') return;
+    e.preventDefault();
+    stop();
+    if (step && e.altKey) {
+      const to = i + step;
+      if (to < 0 || to >= shots.length) return;
+      shots = move(shots, i, to);
+      selected = to;
+      now = offsets(shots)[to];
+    } else if (step) {
+      seek(Math.min(totalLength(shots), now + step * (e.shiftKey ? 1 : 0.1)));
+      return;
+    } else if (edge) {
+      const hit = locate(shots, now);
+      if (hit?.index !== i) return;
+      shots = trim(shots, i, edge, hit.clipTime, clips[shots[i].clip].duration);
+      if (edge === 'start') now = offsets(shots)[i];
+    } else {
+      shots = remove(shots, i);
+      selected = Math.min(i, shots.length - 1);
+    }
+    draw();
   });
 
   splitBtn.addEventListener('click', () => {

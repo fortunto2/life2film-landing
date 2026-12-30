@@ -109,7 +109,7 @@ const words = christmas ? { ...own, track: XMAS[lang] ?? XMAS.en! } : own;
       if (run !== cueRun) return;
       el<HTMLInputElement>('mstart').value = at === null ? '0' : String(Math.round(at * 100) / 100);
       note.textContent = at === null ? w.noDrop : w.cued.replace('{at}', preciseClock(at));
-      track('music_cued', { placement: 'add-music', found: at === null ? 'none' : 'drop' }, { at_s: Math.round(at ?? 0), bpm: Math.round(parsed.bpm ?? 0) });
+      track('music_cued', { placement: 'add-music', found: at === null ? 'none' : 'drop' }, { at_s: Math.round(at ?? 0) });
     } catch {
       // The cue is a convenience: a song this browser cannot decode here may still go through the muxer.
       if (run === cueRun) note.hidden = true;

@@ -1,0 +1,29 @@
+/**
+ * The status line read aloud. The line itself is hidden until a tool speaks, and a screen reader does not watch
+ * a region that was not there, so its text is copied into one that always is (`#statusLive` in ToolStatus.astro).
+ */
+
+/** Seconds between two readings of the same line with other numbers in it: progress changes many times a second. */
+export const PROGRESS_GAP_S = 10;
+
+/** What to read when the line says `text` at second `now`: null for progress that was read a moment ago. */
+export function announcer(): (text: string, now: number) => string | null {
+  let last = '', at = 0;
+  return (text, now) => {
+    const words = text.replace(/[\d\s.,:%]+/g, ' ').trim();
+    if (words && words === last && now - at < PROGRESS_GAP_S) return null;
+    [last, at] = [words, now];
+    return text;
+  };
+}
+
+export function announceStatus(): void {
+  const box = document.getElementById('status'), text = document.getElementById('statusText'), live = document.getElementById('statusLive');
+  if (!box || !text || !live) return;
+  const next = announcer();
+  const read = () => {
+    const said = next(box.hidden ? '' : text.textContent ?? '', performance.now() / 1000);
+    if (said !== null && said !== live.textContent) live.textContent = said;
+  };
+  new MutationObserver(read).observe(box, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });
+}

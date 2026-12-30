@@ -207,6 +207,26 @@ describe('tools that hold picked files until Run read copies the phone cannot wi
     expect(joined.map(opfs.readable)).toEqual([true, true, true]);
   });
 
+  it('audio joiner: joins the list as it was when Run was pressed, not as it was edited while copying', async () => {
+    const opfs = shell();
+    const joinAudio = vi.fn(async (_files: File[]) => ({ blob: new Blob(['x']), duration: 1 }));
+    const page = mount('AudioJoiner', { ...opfs.modules, 'audio-join': { joinAudio } }, (el) => { el('format').value = 'mp3'; });
+    pick(page, 'file', song('a.mp3'), song('b.mp3'), song('c.mp3'));
+    page.el('run').fire('click');
+    const [, , , remove] = page.el('clips').children[0].children;
+    remove.fire('click'); // before the copies are ready
+    await settle();
+    expect(names(joinAudio.mock.calls[0][0])).toEqual(['a.mp3', 'b.mp3', 'c.mp3']);
+    expect(joinAudio.mock.calls[0][0].map(opfs.readable)).toEqual([true, true, true]);
+  });
+
+  it('BPM and key pages count that a result was shown, not what was heard in the file', () => {
+    for (const f of readdirSync('src/components/tools').filter((n) => n !== 'TapTempo.astro')) {
+      const calls = readFileSync(`src/components/tools/${f}`, 'utf8').match(/track\('[\s\S]*?\);/g) ?? [];
+      expect(calls.filter((c) => /\b(bpm|beats|key|sure):/.test(c)), f).toEqual([]);
+    }
+  });
+
   it('audio joiner: a file taken off the list during a run stays readable until the run ends', async () => {
     const opfs = shell();
     const run = later<{ blob: Blob; duration: number }>();

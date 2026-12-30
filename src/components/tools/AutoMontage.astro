@@ -124,7 +124,7 @@ const words = WORDS[lang] ?? WORDS.en!;
       saveBlob(r.blob, 'life2film-montage.mp4');
       last = { cuts: r.cuts, duration: r.duration, song: r.song?.name };
       el('edit').hidden = false;
-      track('result_saved', { placement: 'result', shape, song: source }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration), bpm: Math.round(r.bpm) });
+      track('result_saved', { placement: 'result', shape, song: source }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration) });
       status(w.saved.replace('{shots}', String(r.shots)).replace('{clips}', String(r.clipsUsed)).replace('{bpm}', String(Math.round(r.bpm))).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);
     },
   });

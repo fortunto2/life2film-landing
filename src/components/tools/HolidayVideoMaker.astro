@@ -122,7 +122,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { makeRecapLook } from '../../lib/recap-looks';
   import { liveLooks } from '../../lib/recap-looks/live';
   import { yearly, type LookId, type LookWords } from '../../lib/recap-looks/words';
-  import { dateCaptions, dayCaptions, inOrder, monthCaptions, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
+  import { dateCaptions, dayCaptions, inOrder, keepOrder, monthCaptions, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
   import type { Lang } from '../../i18n';
 
   const w = toolWords();
@@ -294,8 +294,9 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   /** Dated pages: read the new files' dates, put the whole film in order, name it unless the person already did. */
   async function sortByDate(chosen: File[]) {
     await Promise.all(chosen.map(async (f) => dates.set(f, await shotDate(f))));
-    items = inOrder(shots()).map((s) => s.file);
-    oneShotADay();
+    const before = items.filter((f) => !chosen.includes(f));
+    items = keepOrder(before, inOrder(shots()).map((s) => s.file));
+    oneShotADay(before);
     nameFilm();
   }
 
@@ -309,14 +310,16 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   }
 
   /** The second-a-day page keeps one shot of each day while its box is ticked; the others wait in `rest`. */
-  function oneShotADay() {
+  function oneShotADay(before = items) {
     if (kind !== 'daily') return;
+    const film = () => { items = keepOrder(before, items); };
     items = inOrder([...items, ...rest].map((file) => ({ file, at: dates.get(file) ?? null }))).map((s) => s.file);
     rest = [];
-    if (!el<HTMLInputElement>('daily').checked) return;
+    if (!el<HTMLInputElement>('daily').checked) return film();
     const days = onePerDay(shots());
     items = days.kept.map((s) => s.file);
     rest = days.rest.map((s) => s.file);
+    film();
   }
 
   function addFiles(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {

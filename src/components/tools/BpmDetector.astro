@@ -417,11 +417,8 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
         viewStart = 0;
         refreshPeaks();
         draw();
-        track('result_shown', { placement: 'result' }, {
-          bpm: Math.round(bpm * 10) / 10,
-          beats: beats.length,
-          duration_s: Math.round(audioBuffer.duration),
-        });
+        // No tempo, beats or length: the privacy page promises the file's type and size, nothing heard in it.
+        track('result_shown', { placement: 'result' });
       } catch (error) {
         if (file !== latest) return;
         toolFailed('open', error, file);
@@ -545,7 +542,7 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
         }),
         `${fileName}-beats.${EXTENSION[format]}`,
       );
-      track('result_saved', { placement: 'result', format }, { beats: beats.length });
+      track('result_saved', { placement: 'result', format });
     });
 
 </script>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateCaptions, dayCaptions, exifDate, inOrder, monthCaptions, movieDate, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
+import { dateCaptions, dayCaptions, exifDate, inOrder, keepOrder, monthCaptions, movieDate, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
 import { shotsThatFit } from './holiday-video-maker';
 
 const shot = (name: string, at: Date | null): Shot => ({ file: new File([], name), at });
@@ -142,5 +142,19 @@ describe('one second a day', () => {
   it('dates each day once, in the page language, even when there is only one', () => {
     expect(dateCaptions([clip('a', june(3)), clip('b', june(3, 20)), clip('c', june(5)), clip('d', null)], 'en')).toEqual(['Jun 3', '', 'Jun 5', '']);
     expect(dateCaptions([clip('a', june(3))], 'pt')[0]).toMatch(/^3 de jun/);
+  });
+});
+
+describe('keepOrder', () => {
+  it('an untouched list becomes the sorted one', () => {
+    expect(keepOrder(['b', 'd'], ['a', 'b', 'c', 'd', 'e'])).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(keepOrder([], ['a', 'b'])).toEqual(['a', 'b']);
+  });
+  it('a list ordered by hand keeps that order, and a new shot goes after the one it follows in time', () => {
+    expect(keepOrder(['d', 'a', 'b'], ['a', 'b', 'c', 'd'])).toEqual(['d', 'a', 'b', 'c']);
+    expect(keepOrder(['d', 'b'], ['a', 'b', 'd'])).toEqual(['a', 'd', 'b']);
+  });
+  it('drops what is no longer wanted', () => {
+    expect(keepOrder(['c', 'x', 'a'], ['a', 'c'])).toEqual(['c', 'a']);
   });
 });
