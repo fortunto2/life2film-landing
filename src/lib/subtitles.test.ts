@@ -394,6 +394,14 @@ describe('Burn Subtitles without a usable subtitle file', () => {
     pick(page.el('file'), clip());
     await vi.waitFor(() => expect(page.status()).toContain('b.srt'));
   });
+  it('a stray file dropped beside the subtitles does not take them away, and is named', async () => {
+    const page = open();
+    page.el('drop').fire('drop', { dataTransfer: { files: [clip(), new File([SRT], 'captions.srt'), new File(['nothing here'], 'notes.txt')] } });
+    await vi.waitFor(() => expect(page.status()).toContain('notes.txt'));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
+    expect((page.burnSubtitles.mock.calls as unknown as [File, { text: string }[]][])[0][1].length).toBeGreaterThan(0);
+  });
   it('a drop of two subtitle files does not come back over a later pick', async () => {
     const page = open();
     const cue = (text: string) => `1\n00:00:00,000 --> 00:00:01,000\n${text}\n`;

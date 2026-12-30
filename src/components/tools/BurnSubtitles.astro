@@ -149,27 +149,37 @@ const words = WORDS[lang] ?? WORDS.en!;
     }
   }
 
+  /** Files dropped together, in order: the last one with subtitles in it counts, the answer is about the last one read. */
+  async function takeAll(files: File[]): Promise<string> {
+    let refused = '';
+    for (const f of files) {
+      const read = takeSubs(f), mine = subsPick;
+      refused = await read;
+      if (mine !== subsPick) return ''; // a later pick is read now
+    }
+    return refused;
+  }
+
   async function take(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     let refused = '', stale = false;
     const files = [...(list ?? [])], isVideo = (f: File) => f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name);
     // Videos first, before anything is waited for: a pick made while the subtitles are read comes after this one.
-    // Of several subtitle files the last one counts.
-    for (const f of [...files.filter(isVideo), ...files.filter((f) => !isVideo(f)).slice(-1)]) {
-      if (isVideo(f)) {
-        video = f;
-        fileChosen(f, how);
-        const pick = (lastPick = newPick());
-        [still, stillOf] = [null, ''];
-        el('qualityWrap').hidden = true;
-        el<HTMLSelectElement>('quality').value = 'full';
-        ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) video = kept; });
-      } else {
-        const read = takeSubs(f);
-        reading = read;
-        refused = await read;
-        if (reading === read) refusal = refused;
-        stale = reading !== read; // a later pick has its own answer on the line
-      }
+    for (const f of files.filter(isVideo)) {
+      video = f;
+      fileChosen(f, how);
+      const pick = (lastPick = newPick());
+      [still, stillOf] = [null, ''];
+      el('qualityWrap').hidden = true;
+      el<HTMLSelectElement>('quality').value = 'full';
+      ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) video = kept; });
+    }
+    const others = files.filter((f) => !isVideo(f));
+    if (others.length) {
+      const read = takeAll(others);
+      reading = read;
+      refused = await read;
+      if (reading === read) refusal = refused;
+      stale = reading !== read; // a later pick has its own answer on the line
     }
     facts();
     drawPreview();
