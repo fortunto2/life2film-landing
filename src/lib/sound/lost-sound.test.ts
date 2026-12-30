@@ -11,10 +11,10 @@ import { toolFailedProps } from '../track';
 import { changeVolume } from '../volume';
 import { languages } from '../../i18n';
 
-async function film(sound: 'aac' | 'opus', seconds = 1, lateCommentary = false): Promise<File> {
+async function film(sound: 'aac' | 'opus', seconds = 1, lateCommentary = false, picture: 'avc' | 'vp9' = 'avc'): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
-  const video = new EncodedVideoPacketSource('avc');
+  const video = new EncodedVideoPacketSource(picture);
   const audio = new EncodedAudioPacketSource(sound);
   output.addVideoTrack(video);
   output.addAudioTrack(audio);
@@ -23,7 +23,7 @@ async function film(sound: 'aac' | 'opus', seconds = 1, lateCommentary = false):
   await output.start();
   const avcC = new Uint8Array([1, 0x42, 0, 0x1e, 0xff, 0xe1, 0, 4, 0x67, 0x42, 0, 0x1e, 1, 0, 2, 0x68, 0xce]);
   const idr = new Uint8Array([0, 0, 0, 2, 0x65, 0x88]);
-  await video.add(new EncodedPacket(idr, 'key', 0, 1), { decoderConfig: { codec: 'avc1.42001e', codedWidth: 64, codedHeight: 64, description: avcC } });
+  await video.add(new EncodedPacket(idr, 'key', 0, 1), { decoderConfig: { codedWidth: 64, codedHeight: 64, ...(picture === 'avc' ? { codec: 'avc1.42001e', description: avcC } : { codec: 'vp09.00.10.08' }) } });
   const config = sound === 'aac'
     ? { codec: 'mp4a.40.2', description: new Uint8Array([0x11, 0x90]) }
     : { codec: 'opus', description: new Uint8Array([...new TextEncoder().encode('OpusHead'), 1, 2, 0x38, 1, 0x80, 0xbb, 0, 0, 0, 0, 0]) };
@@ -66,6 +66,13 @@ describe('a film whose sound cannot be decoded here', () => {
     const file = await film('opus', 4);
     vi.stubGlobal('VideoEncoder', undefined);
     const cut = (start: number) => encode(file, { container: 'mp4', trim: { start, end: start + 1 } });
+    await expect(cut(0)).rejects.toThrow(/silent/);
+    expect(await soundOf(await cut(2))).toBeNull();
+  });
+
+  it('is saved so also when the converter leaves the sound out by itself (WebM)', async () => {
+    const file = await film('aac', 4, false, 'vp9');
+    const cut = (start: number) => encode(file, { container: 'webm', trim: { start, end: start + 1 } });
     await expect(cut(0)).rejects.toThrow(/silent/);
     expect(await soundOf(await cut(2))).toBeNull();
   });

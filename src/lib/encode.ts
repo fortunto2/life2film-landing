@@ -677,7 +677,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     // Valid too with the picture alone: a film that lost its sound must not be saved as a success. A second
     // sound track (an iPhone's spatial one) may go.
     const noSound = !options.discardAudio && !dropVideo && !feed && conversion.discardedTracks.find(({ track }) => track.id === sourceAudio?.id)?.reason;
-    if (noSound) throw noSound === 'no_encodable_target_codec' ? noSoundEncoderError() : soundLostError(file);
+    // A cut with no sound in it loses none.
+    if (noSound && sourceAudio && await (await import('./audio-io')).hasPackets(sourceAudio, trim?.start ?? 0, trim?.end ?? Infinity)) throw noSound === 'no_encodable_target_codec' ? noSoundEncoderError() : soundLostError(file);
     if (!conversion.isValid) {
       const reasons = conversion.discardedTracks
         .map((track: { reason?: string }) => track.reason)
