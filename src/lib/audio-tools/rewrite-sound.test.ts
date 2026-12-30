@@ -62,7 +62,7 @@ const PICTURE = {
 };
 
 /** An MP4 of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
-async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number] /* its sound left out between two seconds */, commentary?: number, commentaryFirst = false): Promise<File> {
+async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number] /* its sound left out between two seconds */, commentary?: number, commentaryFirst = false, commentaryEnds = seconds): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = picture && new EncodedVideoPacketSource(picture);
@@ -80,7 +80,7 @@ async function mp4(seconds: number, level: number, picture?: keyof typeof PICTUR
   for (let t = 0; t < seconds; t += FRAME / RATE) if (!hole || t < hole[0] || t >= hole[1]) await audio.add(new EncodedPacket(packetOf(level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
   audio.close();
   if (second) {
-    for (let t = 0; t < seconds; t += FRAME / RATE) await second.add(new EncodedPacket(packetOf(commentary!), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
+    for (let t = 0; t < commentaryEnds; t += FRAME / RATE) await second.add(new EncodedPacket(packetOf(commentary!), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
     second.close();
   }
   await output.finalize();
@@ -333,6 +333,13 @@ describe('compress and convert', () => {
     const blob = await encode(await mp4(3, CLIP, 'avc', undefined, level), { container: 'mp4', audioBitrate: 96_000 });
     const input = new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS });
     expect(await input.getAudioTracks()).toHaveLength(2);
+  });
+
+  it('a second soundtrack of a moment is no loss of the first, and stays', async () => {
+    const film = await mp4(3, CLIP, 'avc', undefined, 0.4, true, 0.01);
+    // its one packet is 21 ms: 16 of it are left after the cut
+    const blob = await encode(film, { container: 'mp4', audioBitrate: 96_000, trim: { start: 0.005, end: 3 } });
+    expect(await new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS }).getAudioTracks()).toHaveLength(2);
   });
 
   it('a short clip that lost most of its sound is refused by the second way too', async () => {
