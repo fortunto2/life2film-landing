@@ -15,7 +15,7 @@ let frozen = 0;
 let lost = (_: Canvas) => false;
 const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
-/** The second the sound of the film just written ends at; the source's ends at 3 and starts at 2. */
+/** The seconds of sound the last conversion gives; the source's ends at 3 and starts at 2. */
 let writtenEnds = 1;
 const audio = { id: 2, computeDuration: async () => 3, getFirstTimestamp: async () => 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
 const frames: number[][] = [];
@@ -47,11 +47,9 @@ class Output {
 }
 const library = {
   Input: class {
-    constructor(private o: { source: { blob: Blob } }) {}
     getVideoTracks() { return [video]; }
     getPrimaryVideoTrack() { return video; }
-    getPrimaryAudioTrack() { return this.o.source.blob === file ? audio : { ...audio, computeDuration: async () => writtenEnds }; }
-    getAudioTracks() { return [this.getPrimaryAudioTrack()]; }
+    getPrimaryAudioTrack() { return audio; }
     getFirstTimestamp() { return 2; }
   },
   BlobSource: class { constructor(public blob: Blob) {} }, Output, Mp4OutputFormat: class {},
@@ -59,7 +57,8 @@ const library = {
   Conversion: {
     init({ composable, output, audio: sound, video: picture, trim }: any) {
       passes++;
-      assert.equal(sound.codec, 'aac');
+      const main = sound(audio);
+      assert.equal(main.codec, 'aac');
       if (composable) {
         assert.equal(trim.start, 2);
         assert.equal(picture.discard, true);
@@ -68,6 +67,7 @@ const library = {
         isValid: true, utilizedTracks: [audio], discardedTracks: composable && loseAudio ? [{ track: audio }] : [],
         onProgress: undefined as undefined | ((p: number) => void),
         async execute() {
+          main.process({ timestamp: 0, duration: composable ? writtenEnds : 1 });
           if (composable) return;
           this.onProgress?.(0.8);
           picture.process({ timestamp: 0, drawWithFit() {} });

@@ -3,12 +3,12 @@
  * the empty bands are filled with a blurred, darkened, enlarged copy of the same frame, the way phones
  * show a horizontal clip in a vertical feed. Sound: `mp4Sound`. In the browser.
  */
-import type { Conversion, Input } from 'mediabunny';
+import type { AudioSample, Conversion, Input, InputTrack } from 'mediabunny';
 import { cannotDecodeVideoError, renderTwice, soundLostError, type Acceleration } from './failure-text';
 import { drawFiltered } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
-import { PieceSink } from './sink';
-import { soundCutShort } from './sound/cut-short';
+import { discardResult, PieceSink } from './sink';
+import { endedEarly } from './sound/cut-short';
 import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { fitFactor, frameScale, scaled } from './frame-size';
 import { noteInput } from './source-facts';
@@ -45,8 +45,15 @@ export function shapeFor(shape: Shape, sw: number, sh: number): [number, number]
 export async function mp4Sound(input: Input, file: File) {
   const sound = await input.getPrimaryAudioTrack();
   const toAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (sound.codec === 'opus' || sound.codec === 'vorbis' || (await sound.canDecode()));
+  /** Seconds of the sound that went through the encoder. */
+  let heard = 0;
+  const audio = (track: InputTrack) => {
+    if (track.id !== sound?.id) return { codec: 'aac' as const };
+    heard = 0; // asked once per conversion, and a render may take two
+    return { codec: 'aac' as const, process: (sample: AudioSample) => { heard = Math.max(heard, sample.timestamp + sample.duration); return sample; } };
+  };
   return {
-    options: toAac ? { audio: { codec: 'aac' as const } } : {},
+    options: toAac ? { audio } : {},
     /** Throws when the conversion would leave this sound out: a silent film must not be saved as a success. */
     refuseLoss(conversion: Pick<Conversion, 'discardedTracks'>): void {
       if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
@@ -54,9 +61,10 @@ export async function mp4Sound(input: Input, file: File) {
       }
     },
     /** The finished film, unless its sound came out shorter than the source's. */
-    async whole(film: Blob, { utilizedTracks }: Pick<Conversion, 'utilizedTracks'>): Promise<Blob> {
-      if (toAac && sound && await soundCutShort(film, sound, utilizedTracks, Math.max(0, await input.getFirstTimestamp()))) throw soundLostError(file);
-      return film;
+    async whole(film: Blob): Promise<Blob> {
+      if (!toAac || !sound || !(await endedEarly(sound, heard, Math.max(0, await input.getFirstTimestamp())))) return film;
+      await discardResult(film);
+      throw soundLostError(file);
     },
   };
 }
@@ -119,5 +127,5 @@ async function blurOnce(file: File, shape: Shape, acceleration: Acceleration, on
   return sound.whole(await executeCanvas(conversion, sink, track, [out, src, small], options, () => {
     bctx.clearRect(0, 0, small.width, small.height);
     ctx.clearRect(0, 0, w, h);
-  }), conversion);
+  }));
 }

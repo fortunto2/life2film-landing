@@ -5,9 +5,10 @@
  */
 import type { AudioSample, InputTrack } from 'mediabunny';
 import { discardResult, PieceSink } from './sink';
-import { forgivenTail, hasPackets, soundPieces, type Stereo } from './audio-io';
+import { soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
+import { endedEarly } from './sound/cut-short';
 import { soundCodec } from './sound/sound-codec';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { gaplessFrom } from './sound/timed';
@@ -55,8 +56,8 @@ export async function changeVolume(
     return { sink, output: new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) }) };
   };
   let stopped: Stereo['stopped'];
-  /** The second of the film its sound was read to; before that, nothing was. */
-  let heard = -1;
+  /** Seconds of the main sound that went through. */
+  let heard = 0;
   /** Whether any soundtrack gave anything: then a film can be saved without the decoder that died. */
   let any = false;
   const louder = (sample: AudioSample) => {
@@ -125,7 +126,7 @@ export async function changeVolume(
   const quiet = new Error('the decoder ended before the sound did');
   try {
     await conversion.execute();
-    if ((heard < 0 || length - heard > await forgivenTail(audio, first, Infinity)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
+    if (await endedEarly(audio, heard, first)) throw quiet;
   } catch (error) {
     if ((!any && error !== quiet) || isFileLost(error)) throw error;
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with

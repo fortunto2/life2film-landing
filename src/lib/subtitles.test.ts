@@ -586,7 +586,7 @@ describe('Burn Subtitles before and during a long run', () => {
 describe('the sound of a burned video', () => {
   // A WebM kept its Opus inside the MP4: silent on iPhone and in QuickTime.
   const burnWith = async (codec: string | null, { canDecode = true, discarded = [] as number[] } = {}) => {
-    const init = vi.fn(async (_options: { audio?: object }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
+    const init = vi.fn(async (_options: { audio?: any }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
     vi.mocked(encode.encodableCodec).mockResolvedValue('avc');
     vi.mocked(encode.loadMediabunny).mockResolvedValue({
       Input: class {
@@ -601,8 +601,8 @@ describe('the sound of a burned video', () => {
     return { audio: init.mock.calls[0][0].audio, failure };
   };
   it('turns Opus and Vorbis into AAC and copies what every player takes', async () => {
-    expect((await burnWith('opus')).audio).toEqual({ codec: 'aac' });
-    expect((await burnWith('vorbis')).audio).toEqual({ codec: 'aac' });
+    for (const id of [2, 3]) expect((await burnWith('opus')).audio({ id })).toMatchObject({ codec: 'aac' });
+    for (const id of [2, 3]) expect((await burnWith('vorbis')).audio({ id })).toMatchObject({ codec: 'aac' });
     expect((await burnWith('aac')).audio).toBeUndefined();
     expect((await burnWith('mp3')).audio).toBeUndefined();
   });

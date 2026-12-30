@@ -87,7 +87,7 @@ describe.each<[string, () => Promise<Blob>]>([
 ])('the sound of a video redrawn into an MP4: %s', (_, render) => {
   /** What the conversion is asked to do with a track in `codec`, and how the render ends when it discards the tracks `discarded`. */
   const soundOf = async (codec: string | null, { canDecode = true, discarded = [] as number[] } = {}) => {
-    const init = vi.fn(async (_options: { audio?: object }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
+    const init = vi.fn(async (_options: { audio?: any }) => ({ isValid: true, discardedTracks: discarded.map((id) => ({ track: { id } })), execute: async () => {} }));
     vi.mocked(encode.loadMediabunny).mockResolvedValue({
       Input: class {
         async getPrimaryVideoTrack() { return { id: 1, displayWidth: 640, displayHeight: 360, canDecode: async () => true }; }
@@ -103,8 +103,8 @@ describe.each<[string, () => Promise<Blob>]>([
   };
 
   it('turns Opus and Vorbis, which iPhone and QuickTime leave silent, into AAC and copies the rest', async () => {
-    expect((await soundOf('opus')).audio).toEqual({ codec: 'aac' });
-    expect((await soundOf('vorbis')).audio).toEqual({ codec: 'aac' });
+    for (const id of [2, 3]) expect((await soundOf('opus')).audio({ id })).toMatchObject({ codec: 'aac' });
+    for (const id of [2, 3]) expect((await soundOf('vorbis')).audio({ id })).toMatchObject({ codec: 'aac' });
     expect((await soundOf('aac')).audio).toBeUndefined();
     expect((await soundOf('mp3')).audio).toBeUndefined();
   });

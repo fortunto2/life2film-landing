@@ -414,6 +414,13 @@ describe('compress and convert', () => {
     expect(sound[0].level).toBeCloseTo(CLIP, 2);
   });
 
+  it.each([[true, 'webm'], [false, 'webm'], [true, 'mp4']] as const)('a commentary whose decoder says nothing once does not cost the film its main sound (commentary first: %s, %s)', async (first, container) => {
+    fallsSilent = 0; silentIs = 0.4; silentDecoders = 1;
+    const { sound } = await inside(await encode(await mp4(3, CLIP, 'vp9', undefined, { level: 0.4, first }), { container, audioBitrate: 96_000 }));
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    expect(sound[0].level).toBeCloseTo(CLIP, 2);
+  });
+
   it('a commentary that is quiet inside the cut is not a lost one', async () => {
     const film = await mp4(8, CLIP, 'vp9', undefined, { level: 0.4, at: (t) => t < 2 || t > 6 });
     const { sound } = await inside(await encode(film, { container: 'webm', audioBitrate: 96_000, trim: { start: 3, end: 5 } }));

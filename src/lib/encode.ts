@@ -631,7 +631,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   // A film whose sound has no decoder here (Safari before 26): a bitrate would make mediabunny decode it and,
   // failing that, drop it. Left alone it is copied; where a copy would not play, `soundByHand` reads it.
   const undecodable = Boolean(sourceAudio && !dropVideo && !(await sourceAudio.canDecode().catch(() => false)));
-  let soundByHand = undecodable && audioToAac;
+  let soundByHand = undecodable && audioToAac, mainSoundAlone = false;
   const soundOptions = () => options.discardAudio
     ? { discard: true as const }
     : {
@@ -649,7 +649,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
     const video = videoFor(attempt), sound = soundOptions();
     // Read by hand, the main sound is left out of the conversion; the film's other soundtracks go through it as before.
-    const audio = soundByHand ? (track: InputTrack) => (track.id === sourceAudio?.id ? { discard: true as const } : sound) : sound;
+    const audio = soundByHand || mainSoundAlone ? (track: InputTrack) => ((track.id === sourceAudio?.id) === mainSoundAlone ? sound : { discard: true as const }) : sound;
     const trim = attempt.nudgeStart
       ? { start: (options.trim?.start ?? 0) + 0.001, ...(options.trim && { end: options.trim.end }) }
       : options.trim;
@@ -664,7 +664,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       // An empty options object would still force a transcode; omitting it lets mediabunny copy
       // the track through untouched when nothing about it needs to change.
       ...(Object.keys(video).length ? { video } : {}),
-      ...(soundByHand || Object.keys(sound).length ? { audio } : {}),
+      ...(soundByHand || mainSoundAlone || Object.keys(sound).length ? { audio } : {}),
     });
 
     // Still «valid» when the sound can be copied, and the film would come out with no picture.
@@ -700,8 +700,10 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       const start = trim?.start ?? Math.max(0, await (dropVideo ? sourceAudio : input).getFirstTimestamp());
       if (await soundCutShort(sink.blob(CONTAINER_MIME[options.container]), sourceAudio, conversion.utilizedTracks, start, trim?.end)) {
         if (dropVideo) return (await import('./audio-tools/extract-sound')).extractSound(file, options);
-        if (options.container !== 'mp4' && options.container !== 'mov') throw soundLostError(file);
-        soundByHand = true;
+        if (options.container === 'mp4' || options.container === 'mov') soundByHand = true;
+        // The one missing may be another soundtrack, which gave nothing: without it the film tells.
+        else if (!mainSoundAlone && conversion.utilizedTracks.filter((track) => track.isAudioTrack()).length > 1) mainSoundAlone = true;
+        else throw soundLostError(file);
         return run(attempt);
       }
     }
