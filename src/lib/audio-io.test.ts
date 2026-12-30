@@ -606,6 +606,9 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     fake.list = Array.from({ length: 300 }, (_, i) => ({ timestamp: i / 200, duration: 1 / 200 })); // 5 ms Opus
     expect(await hasPackets(track, 1, 1.024)).toBe(true);
     expect(await hasPackets(track, 1, 1.015)).toBe(false);
+    fake.list = [0.1, 0.14, 0.18].map((timestamp) => ({ timestamp, duration: 0 })); // a WebM that leaves the lengths out
+    expect(await hasPackets(track, 0.1, 0.135)).toBe(true);
+    expect(await hasPackets(track, 0.1, 0.115)).toBe(false);
   });
   it('a song under a second that came out as a moment of itself is refused too', async () => {
     Object.assign(fake, { decodes: false, first: 0, duration: 0.8 });
