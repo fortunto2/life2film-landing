@@ -477,15 +477,28 @@ describe('from Auto Subtitles to Burn Subtitles', () => {
     auto.el('run').fire('click');
     await vi.waitFor(() => expect(auto.el('text').value).toBe('hi'));
     auto.el('burn').fire('click');
+    vi.stubGlobal('location', { hash: (auto.el('burn') as unknown as { hash: string }).hash });
     const burn = openPage('BurnSubtitles', { modules: { '../../lib/subtitles': subtitlesLib } });
     await vi.waitFor(() => expect(JSON.stringify(burn.el('facts').children.map((c) => c.textContent))).toContain('talk.srt'));
     const again = openPage('BurnSubtitles', { modules: { '../../lib/subtitles': subtitlesLib } });
     await new Promise((r) => setTimeout(r, 5));
     expect(again.el('facts').children).toHaveLength(0);
   });
+  it('the page opened any other way, for another film, does not get them, then or later', async () => {
+    const kept = new Map<string, string>();
+    vi.stubGlobal('sessionStorage', { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => kept.set(k, v), removeItem: (k: string) => kept.delete(k) });
+    const link = { hash: '' };
+    handoff.handOver(link, 'a.srt', SRT);
+    vi.stubGlobal('location', { hash: '' });
+    expect(handoff.takeOver()).toBeNull();
+    vi.stubGlobal('location', link);
+    expect(handoff.takeOver()).toBeNull();
+    handoff.handOver(link, 'a.srt', SRT);
+    expect(handoff.takeOver()?.name).toBe('a.srt');
+  });
   it('a browser without storage opens the page as before', () => {
     vi.stubGlobal('sessionStorage', { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } });
-    expect(() => handoff.handOver('a.srt', SRT)).not.toThrow();
+    expect(() => handoff.handOver({ hash: '' }, 'a.srt', SRT)).not.toThrow();
     expect(handoff.takeOver()).toBeNull();
   });
 });
