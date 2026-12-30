@@ -322,6 +322,19 @@ describe('compress and convert', () => {
     await expect(encode(await mp4(3, CLIP, 'avc', [0, 2.2]), { container: 'mp4', audioBitrate: 96_000 })).rejects.toThrow(/sound/);
   });
 
+  it.each([[0, false], [1, false], [0, true], [1, true]])('a second soundtrack does not cover for the first, silent from second %s (commentary first: %s)', async (second, before) => {
+    fallsSilent = second;
+    const film = await mp4(3, CLIP, 'avc', undefined, 0.4, before);
+    const run = () => encode(film, { container: 'mp4', audioBitrate: 96_000 });
+    await expect(run()).rejects.toThrow(/sound/);
+  });
+
+  it.each([0.4, 0])('a healthy film keeps both its soundtracks, the second at level %s', async (level) => {
+    const blob = await encode(await mp4(3, CLIP, 'avc', undefined, level), { container: 'mp4', audioBitrate: 96_000 });
+    const input = new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS });
+    expect(await input.getAudioTracks()).toHaveLength(2);
+  });
+
   it('a short clip that lost most of its sound is refused by the second way too', async () => {
     fallsSilent = 0.1;
     await expect(encode(await mp4(3, CLIP, 'avc'), { container: 'mp4', trim: { start: 0, end: 0.8 }, audioBitrate: 96_000 })).rejects.toThrow(/sound/);

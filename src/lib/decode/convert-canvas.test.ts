@@ -51,6 +51,7 @@ const library = {
     getVideoTracks() { return [video]; }
     getPrimaryVideoTrack() { return video; }
     getPrimaryAudioTrack() { return this.o.source.blob === file ? audio : { ...audio, computeDuration: async () => writtenEnds }; }
+    getAudioTracks() { return [this.getPrimaryAudioTrack()]; }
     getFirstTimestamp() { return 2; }
   },
   BlobSource: class { constructor(public blob: Blob) {} }, Output, Mp4OutputFormat: class {},
@@ -64,7 +65,7 @@ const library = {
         assert.equal(picture.discard, true);
       }
       return {
-        isValid: true, discardedTracks: composable && loseAudio ? [{ track: audio }] : [],
+        isValid: true, utilizedTracks: [audio], discardedTracks: composable && loseAudio ? [{ track: audio }] : [],
         onProgress: undefined as undefined | ((p: number) => void),
         async execute() {
           if (composable) return;

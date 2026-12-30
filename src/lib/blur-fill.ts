@@ -54,8 +54,8 @@ export async function mp4Sound(input: Input, file: File) {
       }
     },
     /** The finished film, unless its sound came out shorter than the source's. */
-    async whole(film: Blob): Promise<Blob> {
-      if (toAac && sound && await soundCutShort(film, sound, Math.max(0, await input.getFirstTimestamp()))) throw soundLostError(file);
+    async whole(film: Blob, { utilizedTracks }: Pick<Conversion, 'utilizedTracks'>): Promise<Blob> {
+      if (toAac && sound && await soundCutShort(film, sound, utilizedTracks, Math.max(0, await input.getFirstTimestamp()))) throw soundLostError(file);
       return film;
     },
   };
@@ -119,5 +119,5 @@ async function blurOnce(file: File, shape: Shape, acceleration: Acceleration, on
   return sound.whole(await executeCanvas(conversion, sink, track, [out, src, small], options, () => {
     bctx.clearRect(0, 0, small.width, small.height);
     ctx.clearRect(0, 0, w, h);
-  }));
+  }), conversion);
 }

@@ -224,6 +224,6 @@ async function burnOnce(file: File, cues: Cue[], o: BurnOptions, acceleration: A
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => o.onProgress?.(p);
-  const blob = await sound.whole(await executeCanvas(conversion, sink, video, [canvas], options, () => shownCues.clear()));
+  const blob = await sound.whole(await executeCanvas(conversion, sink, video, [canvas], options, () => shownCues.clear()), conversion);
   return { blob, shown: shownCues.size };
 }

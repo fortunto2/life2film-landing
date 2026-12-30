@@ -1,16 +1,21 @@
 /**
- * Whether a written film has less sound than its source. A decoder may end early and say nothing, and the
- * conversion around it then succeeds; the finished file tells, whoever wrote it. `start` and `end` are the
- * seconds of the source the film was made of.
+ * Whether a written film has less of its soundtrack than its source. A decoder may end early and say nothing, and
+ * the conversion around it then succeeds; the finished file tells, whoever wrote it. `start` and `end` are the
+ * seconds of the source the film was made of, `used` the source's tracks that went into it: a commentary read
+ * whole must not cover for a main sound that was not.
  */
-import type { InputAudioTrack } from 'mediabunny';
+import type { InputAudioTrack, InputTrack } from 'mediabunny';
 import { forgivenTail, hasPackets } from '../audio-io';
 import { loadMediabunny } from '../encode';
 
-export async function soundCutShort(result: Blob, source: InputAudioTrack, start: number, end = Infinity): Promise<boolean> {
+export async function soundCutShort(result: Blob, source: InputAudioTrack, used: readonly InputTrack[], start: number, end = Infinity): Promise<boolean> {
+  if (!(await hasPackets(source, start, end))) return false;
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
-  const written = await new Input({ source: new BlobSource(result), formats: ALL_FORMATS }).getPrimaryAudioTrack();
-  const got = written ? await written.computeDuration() : 0;
-  const due = Math.min(end, await source.computeDuration()) - start;
-  return due - got > await forgivenTail(source, start, end) && hasPackets(source, start + got, end);
+  // Tracks keep their order, and one that gave nothing is not in the file.
+  const written = await new Input({ source: new BlobSource(result), formats: ALL_FORMATS }).getAudioTracks();
+  const due: number[] = [];
+  for (const track of used) if (track.isAudioTrack() && (track.id === source.id || await hasPackets(track, start, end))) due.push(track.id);
+  if (written.length !== due.length) return true;
+  const got = await written[due.indexOf(source.id)].computeDuration();
+  return Math.min(end, await source.computeDuration()) - start - got > await forgivenTail(source, start, end) && hasPackets(source, start + got, end);
 }

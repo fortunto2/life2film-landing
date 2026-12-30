@@ -85,5 +85,5 @@ async function addOnce(video: File, bitmap: ImageBitmap, o: WatermarkOptions, ac
   conversion.onProgress = (p) => o.onProgress?.(p);
   await conversion.execute();
   if (!sink.size) throw new Error('Nothing was written.');
-  return sound.whole(sink.blob('video/mp4'));
+  return sound.whole(sink.blob('video/mp4'), conversion);
 }

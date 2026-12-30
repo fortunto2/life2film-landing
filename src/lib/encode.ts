@@ -694,7 +694,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     if (sourceAudio && !feed) {
       const { soundCutShort } = await import('./sound/cut-short'); // it reads through this file
       const start = trim?.start ?? Math.max(0, await (dropVideo ? sourceAudio : input).getFirstTimestamp());
-      if (await soundCutShort(sink.blob(CONTAINER_MIME[options.container]), sourceAudio, start, trim?.end)) {
+      if (await soundCutShort(sink.blob(CONTAINER_MIME[options.container]), sourceAudio, conversion.utilizedTracks, start, trim?.end)) {
         if (dropVideo) return (await import('./audio-tools/extract-sound')).extractSound(file, options);
         if (options.container !== 'mp4' && options.container !== 'mov') throw soundLostError(file);
         soundByHand = true;
