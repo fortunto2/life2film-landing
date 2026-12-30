@@ -23,15 +23,18 @@ const dies = new Map<number, number>();
 let fallsSilent = Infinity;
 /** The level of another track it is true of. */
 let silentIs: number | null = null;
-beforeEach(() => { dies.clear(); fallsSilent = Infinity; silentIs = null; });
+/** How many decoders it happens to; the ones after them read everything. */
+let silentDecoders = Infinity;
+beforeEach(() => { dies.clear(); fallsSilent = Infinity; silentIs = null; silentDecoders = Infinity; });
 
 registerDecoder(class extends CustomAudioDecoder {
   static override supports() { return true; }
+  private fails?: boolean;
   init() {}
   decode(packet: EncodedPacket) {
     const level = levelOf(packet.data);
     for (const [of, at] of dies) if (Math.abs(level - of) < 1e-3 && packet.timestamp >= at) throw new DOMException('Decoder failure', 'EncodingError');
-    if (packet.timestamp >= fallsSilent && Math.abs(level - (silentIs ?? CLIP)) < 1e-3) return;
+    if (packet.timestamp >= fallsSilent && Math.abs(level - (silentIs ?? CLIP)) < 1e-3 && (this.fails ??= silentDecoders-- > 0)) return;
     this.onSample(new AudioSample({
       data: new Float32Array(FRAME * 2).fill(level), format: 'f32-planar', numberOfChannels: 2, sampleRate: RATE, timestamp: packet.timestamp,
     }));
@@ -331,6 +334,13 @@ describe('compress and convert', () => {
     const film = await mp4(3, CLIP, 'avc', undefined, { level: 0.4, first: before });
     const run = () => encode(film, { container: 'mp4', audioBitrate: 96_000 });
     await expect(run()).rejects.toThrow(/sound/);
+  });
+
+  it.each([undefined, { level: 0.4 }, { level: 0.4, first: true }])('a decoder that says nothing once, and reads the file the next time, leaves no silent film (commentary: %o)', async (commentary) => {
+    fallsSilent = 0; silentDecoders = 1;
+    const { sound } = await inside(await encode(await mp4(3, CLIP, 'avc', undefined, commentary), { container: 'mp4', audioBitrate: 96_000 }));
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    expect(sound[0].level).toBeCloseTo(CLIP, 2);
   });
 
   it.each([0.4, 0])('a healthy film keeps both its soundtracks, the second at level %s', async (level) => {
