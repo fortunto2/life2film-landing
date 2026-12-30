@@ -9,7 +9,7 @@ export type Frame = Pick<VideoSample, 'timestamp' | 'drawWithFit'>;
 /** `canvases`: the one that is encoded, then those drawn on the way to it. */
 export async function executeCanvas(
   conversion: Conversion, sink: PieceSink, video: InputVideoTrack, canvases: [OffscreenCanvas, ...OffscreenCanvas[]],
-  options: ConversionOptions & { video: { codec: VideoCodec; process: (frame: Frame) => OffscreenCanvas } },
+  options: ConversionOptions & { video: { codec: VideoCodec; hardwareAcceleration?: HardwareAcceleration; process: (frame: Frame) => OffscreenCanvas } },
   reset?: () => void,
 ): Promise<Blob> {
   const result = (s: PieceSink) => {
@@ -40,7 +40,7 @@ export async function executeCanvas(
 
       const fresh = new PieceSink();
       const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(fresh.stream(), { chunked: true }) });
-      const source = new CanvasSource(canvases[0], { codec: options.video.codec, bitrate: QUALITY_HIGH });
+      const source = new CanvasSource(canvases[0], { codec: options.video.codec, bitrate: QUALITY_HIGH, hardwareAcceleration: options.video.hardwareAcceleration });
       output.addVideoTrack(source);
       // Let Conversion handle packet copy and AAC exactly as before, including audio leading the picture.
       const sound = await Conversion.init({ input, output, composable: true, video: { discard: true }, audio, trim: { start } });

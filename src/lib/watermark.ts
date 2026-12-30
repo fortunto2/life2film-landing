@@ -2,7 +2,7 @@
  * Put a logo (PNG with transparency, JPG, SVG) on every frame of a video, in a corner or the centre,
  * at a size relative to the frame and an opacity. Sound: `mp4Sound`. Decoded and encoded in the browser.
  */
-import { cannotDecodeVideoMessage } from './failure-text';
+import { cannotDecodeVideoMessage, renderTwice, type Acceleration } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -31,7 +31,10 @@ export function placeLogo(frameW: number, frameH: number, logoW: number, logoH: 
   return { x, y, w, h };
 }
 
-export async function addWatermark(video: File, logo: File, o: WatermarkOptions): Promise<Blob> {
+export const addWatermark = (video: File, logo: File, o: WatermarkOptions): Promise<Blob> =>
+  renderTwice(o.onProgress, (acceleration, onProgress) => addOnce(video, logo, { ...o, onProgress }, acceleration));
+
+async function addOnce(video: File, logo: File, o: WatermarkOptions, acceleration: Acceleration): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const bitmap = await createImageBitmap(logo).catch(() => {
     // `fileNames`: what track.ts takes out of the text before the failure is counted; names are personal.
@@ -62,6 +65,7 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
     video: {
       codec,
       bitrate: QUALITY_HIGH,
+      hardwareAcceleration: acceleration,
       processedWidth: width,
       processedHeight: height,
       process: (sample) => {
@@ -76,8 +80,7 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => o.onProgress?.(p);
-  await conversion.execute();
-  bitmap.close();
+  await conversion.execute().finally(() => bitmap.close());
   if (!sink.size) throw new Error('Nothing was written.');
   return sink.blob('video/mp4');
 }

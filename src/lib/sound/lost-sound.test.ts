@@ -3,6 +3,8 @@ import { BufferSource, BufferTarget, EncodedAudioPacketSource, EncodedPacket, En
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as encodeLib from '../encode';
 import { encode } from '../encode';
+import * as extractLib from '../audio-tools/extract-sound';
+import type { PieceSink } from '../sink';
 import { NO_SOUND_ENCODER, SONG_LOST, SOUND_LOST, soundLostError } from '../failure-text';
 import { toolFailedProps } from '../track';
 import { changeVolume } from '../volume';
@@ -56,6 +58,7 @@ describe('a film whose sound cannot be decoded here', () => {
 });
 
 vi.mock('../encode', { spy: true });
+vi.mock('../audio-tools/extract-sound', { spy: true });
 
 describe('a film whose picture has no codec here (MPEG-4 Part 2, Motion JPEG)', () => {
   const strange = async () => {
@@ -69,7 +72,7 @@ describe('a film whose picture has no codec here (MPEG-4 Part 2, Motion JPEG)', 
   });
   it('is refused by the volume booster too', async () => {
     const conversion = { isValid: true, discardedTracks: [{ track: { id: 1 }, reason: 'unknown_source_codec' }], execute: async () => {} };
-    vi.spyOn(encodeLib, 'loadMediabunny').mockResolvedValue({
+    vi.spyOn(encodeLib, 'loadMediabunny').mockResolvedValueOnce({
       ALL_FORMATS: [], BlobSource: class {}, Output: class {}, StreamTarget: class {}, Mp4OutputFormat: class {},
       Input: class {
         getPrimaryVideoTrack = async () => ({ id: 1 });
@@ -79,6 +82,32 @@ describe('a film whose picture has no codec here (MPEG-4 Part 2, Motion JPEG)', 
       Conversion: { init: async () => conversion },
     } as never);
     await expect(changeVolume(new File(['x'], 'old.mp4'), 2)).rejects.toThrow(/cannot decode that video/);
+  });
+});
+
+describe('MP3 out of a file whose sound decoder stops midway (canDecode said yes)', () => {
+  const stopping = () => {
+    vi.stubGlobal('EncodedAudioChunk', class {});
+    vi.stubGlobal('AudioDecoder', class {
+      static isConfigSupported = async () => ({ supported: true });
+      state = 'unconfigured'; decodeQueueSize = 0;
+      constructor(private o: { error: (e: unknown) => void }) {}
+      configure() { this.state = 'configured'; }
+      decode() { queueMicrotask(() => { this.state = 'closed'; this.o.error(new DOMException('Decoding error.', 'EncodingError')); }); }
+      async flush() { throw new DOMException('Decoding error.', 'EncodingError'); }
+      close() { this.state = 'closed'; }
+      reset() {}
+    });
+  };
+  it('is read whole through the browser\u2019s other decoder', async () => {
+    stopping();
+    const extract = vi.spyOn(extractLib, 'extractSound').mockResolvedValueOnce({ size: 3, blob: () => new Blob(['mp3']) } as unknown as PieceSink);
+    expect((await encode(await film('aac'), { container: 'wav' })).size).toBe(3);
+    expect(extract.mock.calls[0][2]).toBe(false); // a part of the sound is not an answer
+  });
+  it('is refused when no decoder reads all of it', async () => {
+    stopping();
+    await expect(encode(await film('aac'), { container: 'wav' })).rejects.toThrow(/decoder stopped|Decoding error/i);
   });
 });
 

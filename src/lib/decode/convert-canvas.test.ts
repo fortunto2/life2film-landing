@@ -138,15 +138,15 @@ test('only decoder stops retry and a discarded soundtrack preserves the original
     await filters();
     failure = new DOMException('Encoding error', 'EncodingError');
     await assert.rejects(filters(), e => e === failure);
-    assert.equal(passes, 2);
+    assert.equal(passes, 3); // the video encoder failed: the whole render once more, in software
     failure = stop;
     loseAudio = true;
     await assert.rejects(filters(), e => e === stop);
-    assert.equal(passes, 4);
+    assert.equal(passes, 5);
     loseAudio = false;
     missing = true;
     await assert.rejects(filters(), e => e === stop);
-    assert.equal(passes, 6);
+    assert.equal(passes, 7);
   } finally { missing = false; failure = stop; loseAudio = false; vi.unstubAllGlobals(); }
 });
 

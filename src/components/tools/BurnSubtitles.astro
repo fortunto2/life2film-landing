@@ -39,7 +39,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>
-  <ToolStatus />
+  <ToolStatus again lang={lang} />
   <p id="makeSubs" class="muted" hidden><a class="link" href={toolPath(lang, 'auto-subtitles')}>{words.make}</a></p>
 </div>
 
@@ -54,12 +54,13 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { fileChosen, toolFailed, track } from '../../lib/track';
   import { keepReadable, newPick } from 'superduper-tools/shell';
   import { toolStrings, fill, el, toolWords, baseName } from '../../lib/strings';
-  import { saveBlob, formatBytes } from '../../lib/encode';
+  import { formatBytes } from '../../lib/encode';
   import { burnSubtitles, decodeSubtitles, drawCue, parseCues, FAST_SIDE, type Cue } from '../../lib/subtitles';
   import { clipStill, type Still } from '../../lib/decode/clip-still';
   import { minutesLeft } from '../../lib/page/time-left';
   import { explainFailure } from '../../lib/failure-text';
-  import { showStatus as status, dropHover, hideStatus, onPick } from '../../lib/tool-dom';
+  import { showStatus as status, dropHover, hideStatus, onPick, saveResult } from '../../lib/tool-dom';
+  import { takeOver } from '../../lib/page/handoff';
 
   const say = toolStrings();
   const w = toolWords();
@@ -190,12 +191,12 @@ const words = WORDS[lang] ?? WORDS.en!;
         ...(fast && { maxSide: FAST_SIDE }),
         onProgress: progress,
       });
-      saveBlob(result.blob, `${baseName(source.name, 'video')}-subtitled.mp4`);
+      saveResult(result.blob, `${baseName(source.name, 'video')}-subtitled.mp4`);
       track('result_saved', { placement: 'result', format: 'mp4', quality: fast ? 'fast' : 'full' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10, cues: cues.length });
       status(w.saved.replace('{size}', formatBytes(result.blob.size)).replace('{n}', String(result.shown)), 1);
     } catch (error) {
       toolFailed('run', error, source);
-      status(w.failed.replace('{msg}', error instanceof Error ? error.message : String(error)), 1, true);
+      status(w.failed.replace('{msg}', explainFailure(error) ?? (error instanceof Error ? error.message : String(error))), 1, true);
     } finally {
       busy = false;
       runningPick = '';
@@ -214,4 +215,6 @@ const words = WORDS[lang] ?? WORDS.en!;
   onPick(el<HTMLInputElement>('subs'), (fs) => void take(fs, 'picker'));
   dropHover(drop);
   drop.addEventListener('drop', (e) => void take((e as DragEvent).dataTransfer?.files, 'drop'));
+  const written = takeOver(); // from Auto Subtitles
+  if (written) void take([written], 'picker');
 </script>

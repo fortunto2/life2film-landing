@@ -3,7 +3,7 @@ import type { EncodedPacket, EncodedPacketSink, VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
-import { cannotDecodeVideoMessage, explainFailure, isEncoderFailure, soundLostError } from './failure-text';
+import { cannotDecodeVideoMessage, explainFailure, isDecoderStop, isEncoderFailure, soundLostError } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -729,6 +729,12 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       break;
     } catch (error) {
       if (isEncoderFailure(error)) encoderFailure ??= error;
+      // canDecode() said yes and the sound decoder stopped partway: the browser's other decoder may read all of it.
+      if (dropVideo && !options.trim && isDecoderStop(error) && (options.container === 'mp3' || options.container === 'wav')) {
+        const { extractSound } = await import('./audio-tools/extract-sound');
+        buffer = await extractSound(file, options, false).catch(() => { throw describeFailure(error, tried); });
+        break;
+      }
       const next = nextAttempt(error, attempt, canCopy);
       if (next) {
         attempt = next;

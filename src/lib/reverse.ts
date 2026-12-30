@@ -5,8 +5,8 @@
  * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
  * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
-import { requireSound, soundPieces } from './audio-io';
-import { cannotDecodeVideoMessage, noSoundEncoderError } from './failure-text';
+import { RATE, soundBeside, streamStereo, type Sound } from './audio-io';
+import { cannotDecodeVideoMessage, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -32,11 +32,23 @@ export function reversePieces(duration: number, fps: number, perPiece = PIECE_FR
 }
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
-export async function reverseVideo(
-  file: File,
-  keepSound: boolean,
-  onProgress?: (fraction: number) => void,
-): Promise<{ blob: Blob; duration: number }> {
+/** The film's sound backwards at 48 kHz, each moment under its own picture. Null when there is nothing to hear. */
+async function reversedSound(audio: Sound, duration: number): Promise<[Float32Array, Float32Array] | null> {
+  const stream = await streamStereo(audio, duration);
+  if (!stream) return null;
+  const length = Math.max(1, Math.round(duration * RATE));
+  const both: [Float32Array, Float32Array] = [new Float32Array(length), new Float32Array(length)];
+  try {
+    for (let at = 0; at < length; at += RATE) (await stream.read()).forEach((channel, c) => both[c].set(channel, at));
+  } finally { await stream.close(); }
+  for (const channel of both) channel.reverse();
+  return both;
+}
+
+export const reverseVideo = (file: File, keepSound: boolean, onProgress?: (fraction: number) => void): Promise<{ blob: Blob; duration: number }> =>
+  renderTwice(onProgress, (acceleration, show) => reverseOnce(file, keepSound, acceleration, show));
+
+async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<{ blob: Blob; duration: number }> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
     AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
@@ -61,24 +73,24 @@ export async function reverseVideo(
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
 
   const track = keepSound ? await input.getPrimaryAudioTrack() : null;
-  const audio = track && { track, file };
-  await requireSound(audio);
-  const rate = track?.sampleRate ?? 48_000;
-  const acodec = audio
-    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: rate, bitrate: 192_000 })
+  const pcm = track && (await reversedSound({ track, file }, duration));
+  const acodec = pcm
+    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
     : null;
-  if (audio && !acodec) throw noSoundEncoderError();
+  if (pcm && !acodec) throw noSoundEncoderError();
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
   const sink = new PieceSink();
   const output = new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2 });
+  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2, hardwareAcceleration: acceleration });
   output.addVideoTrack(vsource);
   const asource = acodec ? new AudioBufferSource({ codec: acodec, bitrate: 192_000 }) : null;
   if (asource) output.addAudioTrack(asource);
   await output.start();
+
+  const sound = asource && pcm && soundBeside(asource, pcm[0], pcm[1]);
 
   const pieces = reversePieces(duration, fps);
   const count = pieces.reduce((n, p) => n + p.length, 0);
@@ -95,42 +107,17 @@ export async function reverseVideo(
     }
     for (let j = piece.length - 1; j >= 0; j--) {
       ctx.drawImage(held[j]!, 0, 0);
+      await sound?.(i / fps);
       await vsource.add(i / fps, 1 / fps);
       i++;
     }
-    onProgress?.(Math.min(0.95, (i / count) * (asource ? 0.8 : 0.95)));
+    onProgress(Math.min(0.95, i / count));
   }
   vsource.close();
 
-  if (asource && audio) {
-    // Gather the whole sound as stereo at `rate` into one buffer per channel, then reverse in place.
-    const cap = Math.ceil((duration + 1) * rate);
-    let L = new Float32Array(cap);
-    let R = new Float32Array(cap);
-    let n = 0;
-    for await (const { buffer } of soundPieces(audio, 0, duration)) {
-      const m = Math.min(buffer.length, cap - n);
-      if (m <= 0) break;
-      L.set(buffer.getChannelData(0).subarray(0, m), n);
-      R.set(buffer.getChannelData(Math.min(1, buffer.numberOfChannels - 1)).subarray(0, m), n);
-      n += m;
-    }
-    // The whole length of the film, not what was decoded: sound that stops early in the source (or whose
-    // decoder gave up) starts late in the result, under the pictures it belongs to.
-    const whole = n && Math.round(duration * rate);
-    L = L.subarray(0, whole).reverse();
-    R = R.subarray(0, whole).reverse();
-    for (let o = 0; o < L.length; o += rate) {
-      const n = Math.min(rate, L.length - o);
-      const b = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate: rate });
-      b.getChannelData(0).set(L.subarray(o, o + n));
-      b.getChannelData(1).set(R.subarray(o, o + n));
-      await asource.add(b);
-    }
-    asource.close();
-  }
+  await sound?.(Infinity);
   await output.finalize();
-  onProgress?.(1);
+  onProgress(1);
   if (!sink.size) throw new Error('Nothing was written.');
   return { blob: sink.blob('video/mp4'), duration: count / fps };
 }

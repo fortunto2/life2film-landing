@@ -2,7 +2,7 @@
  * Brightness, contrast, saturation, warmth and black-and-white for a whole video, as one canvas
  * filter applied to every frame. Sound: `mp4Sound`. In the browser.
  */
-import { cannotDecodeVideoMessage } from './failure-text';
+import { cannotDecodeVideoMessage, renderTwice, type Acceleration } from './failure-text';
 import { cssFilter, drawFiltered, type Step } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
@@ -40,7 +40,10 @@ export function stepsOf(l: Look): Step[] {
 /** The same as CSS, for the preview. */
 export const filterOf = (l: Look): string => cssFilter(stepsOf(l));
 
-export async function filterVideo(file: File, look: Look, onProgress?: (f: number) => void): Promise<Blob> {
+export const filterVideo = (file: File, look: Look, onProgress?: (f: number) => void): Promise<Blob> =>
+  renderTwice(onProgress, (acceleration, show) => filterOnce(file, look, acceleration, show));
+
+async function filterOnce(file: File, look: Look, acceleration: Acceleration, onProgress: (f: number) => void): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
@@ -69,6 +72,7 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
     video: {
       codec,
       bitrate: QUALITY_HIGH,
+      hardwareAcceleration: acceleration,
       processedWidth: w,
       processedHeight: h,
       process: (sample: Frame) => {
@@ -81,6 +85,6 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   const conversion = await Conversion.init(options);
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
-  conversion.onProgress = (p) => onProgress?.(p);
+  conversion.onProgress = (p) => onProgress(p);
   return executeCanvas(conversion, sink, track, [out, raw], options);
 }

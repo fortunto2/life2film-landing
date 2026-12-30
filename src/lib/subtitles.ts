@@ -4,7 +4,7 @@
  * is encoded once. Sound every player takes in an MP4 is copied as it is; Opus and Vorbis become AAC.
  */
 import { mp4Sound } from './blur-fill';
-import { cannotDecodeVideoMessage } from './failure-text';
+import { cannotDecodeVideoMessage, renderTwice, type Acceleration } from './failure-text';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -100,19 +100,34 @@ export function cueAt(cues: Cue[], t: number): Cue | null {
   return null;
 }
 
-/** Break a cue into lines no wider than `max`, keeping the cue's own line breaks. */
 /** Text height in pixels for a frame: a share of its short side. */
 export function captionPx(width: number, height: number, size: BurnOptions['size']): number {
   return Math.round(Math.min(width, height) * { s: 0.045, m: 0.06, l: 0.08, xl: 0.11 }[size]);
 }
 
+/**
+ * The pieces a word too wide for a line may be cut into: Chinese, Japanese and Thai write a sentence without
+ * spaces, and it ran off both sides of the picture. Words by the browser's dictionary, then letters.
+ */
+function cuts(word: string, max: number, measure: (s: string) => number): string[] {
+  const by = (granularity: 'word' | 'grapheme', s: string) =>
+    typeof Intl.Segmenter === 'function' ? Array.from(new Intl.Segmenter(undefined, { granularity }).segment(s), (x) => x.segment) : [...s];
+  return by('word', word).flatMap((part) => (measure(part) > max ? by('grapheme', part) : [part]));
+}
+
+/** Break a cue into lines no wider than `max`, keeping the cue's own line breaks. */
 export function wrap(text: string, max: number, measure: (s: string) => number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
     let line = '';
     for (const word of para.split(/\s+/)) {
       const next = line ? `${line} ${word}` : word;
-      if (line && measure(next) > max) { out.push(line); line = word; } else line = next;
+      if (measure(next) <= max) { line = next; continue; }
+      if (line) out.push(line);
+      line = '';
+      for (const part of measure(word) > max ? cuts(word, max, measure) : [word]) {
+        if (line && measure(line + part) > max) { out.push(line); line = part; } else line += part;
+      }
     }
     if (line) out.push(line);
   }
@@ -157,7 +172,10 @@ export function drawCue(ctx: CanvasRenderingContext2D | OffscreenCanvasRendering
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
-export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Promise<{ blob: Blob; shown: number }> {
+export const burnSubtitles = (file: File, cues: Cue[], o: BurnOptions): Promise<{ blob: Blob; shown: number }> =>
+  renderTwice(o.onProgress, (acceleration, onProgress) => burnOnce(file, cues, { ...o, onProgress }, acceleration));
+
+async function burnOnce(file: File, cues: Cue[], o: BurnOptions, acceleration: Acceleration): Promise<{ blob: Blob; shown: number }> {
   if (!cues.length) throw new Error('No subtitles found in that file. SRT and VTT are supported.');
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -187,6 +205,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
     video: {
       codec,
       bitrate: QUALITY_HIGH,
+      hardwareAcceleration: acceleration,
       processedWidth: width,
       processedHeight: height,
       process: (sample: Frame) => {

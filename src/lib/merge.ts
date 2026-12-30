@@ -6,8 +6,9 @@
  * shape differs) and encoded once. Sound is carried at 48 kHz in stereo; where a clip has none, or its
  * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
-import { RATE, requireSound, soundPieces } from './audio-io';
-import { noSoundEncoderError } from './failure-text';
+import { RATE, requireSound, soundPieces, type Sound } from './audio-io';
+import { noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { slice, soundAhead } from './sound/timed';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { soundBlocks } from './speed';
@@ -24,7 +25,35 @@ const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 /** An error whose text names a file: `fileNames` is what track.ts takes out before the failure is counted. */
 const about = (file: File, message: (name: string) => string) => Object.assign(new Error(message(file.name)), { fileNames: [file.name] });
 
-export async function mergeVideos(files: File[], onProgress?: (fraction: number) => void): Promise<MergeResult> {
+/** The sound of the whole film: each clip's own, cut or filled with silence to the clip's length. */
+async function* filmSound(clips: { audio: Sound | null; duration: number }[]): AsyncGenerator<AudioBuffer> {
+  let offset = 0;
+  /** Samples of sound in the film so far. */
+  let written = 0;
+  for (const { audio, duration } of clips) {
+    offset += duration;
+    const end = Math.round(offset * RATE);
+    if (audio) {
+      for await (const block of soundBlocks(soundPieces(audio, 0, duration))) {
+        const room = end - written;
+        if (room <= 0) break;
+        const b = block.length > room ? slice(block, 0, room) : block;
+        written += b.length;
+        yield b;
+      }
+    }
+    while (written < end) {
+      const b = new AudioBuffer({ length: Math.min(RATE, end - written), numberOfChannels: 2, sampleRate: RATE });
+      written += b.length;
+      yield b;
+    }
+  }
+}
+
+export const mergeVideos = (files: File[], onProgress?: (fraction: number) => void): Promise<MergeResult> =>
+  renderTwice(onProgress, (acceleration, show) => mergeOnce(files, acceleration, show));
+
+async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<MergeResult> {
   const mb = await loadMediabunny();
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
@@ -65,54 +94,33 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
   // Written in pieces, not one ArrayBuffer: Chrome refuses a single buffer past ~2 GB (see sink.ts).
   const sink = new PieceSink();
   const output = new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2 });
+  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2, hardwareAcceleration: acceleration });
   output.addVideoTrack(vsource);
   const asource = acodec ? new AudioBufferSource({ codec: acodec, bitrate: 192_000 }) : null;
   if (asource) output.addAudioTrack(asource);
   await output.start();
 
-  let offset = 0;
-  /** Samples of sound in the film so far. */
-  let written = 0;
-  for (const clip of clips) {
-    // Picture.
-    const frames = new CanvasSink(clip.video, { width, height, fit: 'contain', poolSize: 2 });
-    for await (const { canvas: frame, timestamp, duration } of frames.canvases(0, clip.duration)) {
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(frame as CanvasImageSource, 0, 0);
-      const t = Math.max(0, timestamp);
-      await vsource.add(offset + t, Math.min(duration, Math.max(0.001, clip.duration - t)));
-      onProgress?.(Math.min(0.99, (offset + t) / total));
-    }
-    // Sound, or silence of the clip's length.
-    if (asource) {
-      const end = Math.round((offset + clip.duration) * RATE);
-      if (clip.audio) {
-        for await (const block of soundBlocks(soundPieces(clip.audio, 0, clip.duration))) {
-          const room = end - written;
-          if (room <= 0) break;
-          let b = block;
-          if (b.length > room) {
-            b = new AudioBuffer({ length: room, numberOfChannels: 2, sampleRate: RATE });
-            for (let c = 0; c < 2; c++) b.getChannelData(c).set(block.getChannelData(c).subarray(0, room));
-          }
-          await asource.add(b);
-          written += b.length;
-        }
+  const sound = asource && soundAhead(filmSound(clips), asource);
+  try {
+    let offset = 0;
+    for (const clip of clips) {
+      const frames = new CanvasSink(clip.video, { width, height, fit: 'contain', poolSize: 2 });
+      for await (const { canvas: frame, timestamp, duration } of frames.canvases(0, clip.duration)) {
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(frame as CanvasImageSource, 0, 0);
+        const t = Math.max(0, timestamp);
+        await sound?.until(offset + t);
+        await vsource.add(offset + t, Math.min(duration, Math.max(0.001, clip.duration - t)));
+        onProgress(Math.min(0.99, (offset + t) / total));
       }
-      while (written < end) {
-        const b = new AudioBuffer({ length: Math.min(RATE, end - written), numberOfChannels: 2, sampleRate: RATE });
-        await asource.add(b);
-        written += b.length;
-      }
+      offset += clip.duration;
     }
-    offset += clip.duration;
-  }
-  vsource.close();
-  asource?.close();
+    vsource.close();
+    await sound?.until(Infinity);
+  } finally { await sound?.stop(); }
   await output.finalize();
-  onProgress?.(1);
+  onProgress(1);
 
   if (!sink.size) throw new Error('Nothing was written.');
   return { blob: sink.blob('video/mp4'), width, height, duration: total };

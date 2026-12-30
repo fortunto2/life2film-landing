@@ -4,7 +4,7 @@
  * show a horizontal clip in a vertical feed. Sound: `mp4Sound`. In the browser.
  */
 import type { Conversion, Input } from 'mediabunny';
-import { cannotDecodeVideoMessage, soundLostError } from './failure-text';
+import { cannotDecodeVideoMessage, renderTwice, soundLostError, type Acceleration } from './failure-text';
 import { drawFiltered } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
@@ -55,7 +55,10 @@ export async function mp4Sound(input: Input, file: File) {
   };
 }
 
-export async function blurFill(file: File, shape: Shape, onProgress?: (f: number) => void): Promise<Blob> {
+export const blurFill = (file: File, shape: Shape, onProgress?: (f: number) => void): Promise<Blob> =>
+  renderTwice(onProgress, (acceleration, show) => blurOnce(file, shape, acceleration, show));
+
+async function blurOnce(file: File, shape: Shape, acceleration: Acceleration, onProgress: (f: number) => void): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
@@ -89,6 +92,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
     video: {
       codec,
       bitrate: QUALITY_HIGH,
+      hardwareAcceleration: acceleration,
       processedWidth: w,
       processedHeight: h,
       process: (sample: Frame) => {
@@ -104,7 +108,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
   const conversion = await Conversion.init(options);
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
-  conversion.onProgress = (p) => onProgress?.(p);
+  conversion.onProgress = (p) => onProgress(p);
   // The blurred edges let the picture before them through: a second run starts on clean canvases.
   return executeCanvas(conversion, sink, track, [out, src, small], options, () => {
     bctx.clearRect(0, 0, small.width, small.height);

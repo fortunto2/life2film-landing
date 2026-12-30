@@ -186,6 +186,12 @@ export async function withSoftwareRetry<T>(run: (acceleration: Acceleration) => 
   }
 }
 
+/** A whole render with its progress, run once more in software when the device's video encoder fails. */
+export function renderTwice<T>(onProgress: ((f: number) => void) | undefined, run: (acceleration: Acceleration, show: (f: number) => void) => Promise<T>): Promise<T> {
+  const progress = progressOverRuns((f) => onProgress?.(f));
+  return withSoftwareRetry((acceleration) => run(acceleration, (f) => progress(acceleration, f)));
+}
+
 export const CANNOT_DECODE_SOUND_MESSAGE =
   'This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.';
 

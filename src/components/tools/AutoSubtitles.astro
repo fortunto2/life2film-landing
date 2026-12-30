@@ -40,7 +40,7 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
       <button id="vtt" type="button" class="ghost">{words.vtt}</button>
       <button id="txt" type="button" class="ghost">{words.txt}</button>
       <span class="spacer"></span>
-      <a href={burnHref}>{words.burn}</a>
+      <a id="burn" href={burnHref}>{words.burn}</a>
     </div>
   </div>
   <ToolStatus />
@@ -57,6 +57,7 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
   import { saveBlob, preciseClock } from '../../lib/encode';
   import { transcribe, preselectLanguage, toSrt, toVtt, type Chunk, type ModelSize } from '../../lib/transcribe';
   import { el, toolWords, baseName } from '../../lib/strings';
+  import { handOver } from '../../lib/page/handoff';
   import { showStatus as status, dropHover, onPick } from '../../lib/tool-dom';
 
   const w = toolWords();
@@ -127,6 +128,7 @@ const burnHref = lang === 'en' ? '/tools/burn-subtitles/' : `/${lang}/tools/burn
     saveBlob(new Blob([cues.map((c) => c.text).join('\n') + '\n'], { type: 'text/plain' }), `${base()}.txt`);
     track('result_saved', { placement: 'result', format: 'txt' });
   });
+  el('burn').addEventListener('click', () => handOver(`${base()}.srt`, toSrt(cues)));
   el('run').addEventListener('click', () => void run());
 
   function take(f: File | undefined, how: 'picker' | 'drop') {

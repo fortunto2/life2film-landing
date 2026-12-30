@@ -4,7 +4,8 @@
  * resampled with the picture (pitch moves with speed, like a tape), through OfflineAudioContext.
  */
 import { RATE, requireSound, soundPieces } from './audio-io';
-import { cannotDecodeVideoMessage, noSoundEncoderError } from './failure-text';
+import { cannotDecodeVideoMessage, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { gapless, soundAhead, type Piece } from './sound/timed';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -21,9 +22,10 @@ const BLOCK_S = 20;
 
 /**
  * Decoded sound as 48 kHz stereo at `speed`, in blocks to lay end to end. A block's length comes from the
- * running total, so rounding does not add up over a film. `decoded` is `soundPieces`: it ends where the decoder gave up.
+ * running total, so rounding does not add up over a film. `decoded` is `soundPieces`: it ends where the decoder gave up,
+ * and a piece keeps its own second of the film (`gapless`).
  */
-export async function* soundBlocks(decoded: AsyncIterable<{ buffer: AudioBuffer }>, speed = 1): AsyncGenerator<AudioBuffer> {
+export async function* soundBlocks(decoded: AsyncIterable<Piece>, speed = 1): AsyncGenerator<AudioBuffer> {
   let batch: AudioBuffer[] = [];
   let length = 0;
   let seconds = 0;
@@ -47,7 +49,7 @@ export async function* soundBlocks(decoded: AsyncIterable<{ buffer: AudioBuffer 
     node.start();
     return ctx.startRendering();
   };
-  for await (const { buffer } of decoded) {
+  for await (const buffer of gapless(decoded)) {
     const first = batch[0];
     if (first && (first.sampleRate !== buffer.sampleRate || first.numberOfChannels !== buffer.numberOfChannels)) yield await block();
     batch.push(buffer);
@@ -57,12 +59,10 @@ export async function* soundBlocks(decoded: AsyncIterable<{ buffer: AudioBuffer 
   if (batch.length) yield await block();
 }
 
-export async function changeSpeed(
-  file: File,
-  speed: number,
-  keepSound: boolean,
-  onProgress?: (fraction: number) => void,
-): Promise<SpeedResult> {
+export const changeSpeed = (file: File, speed: number, keepSound: boolean, onProgress?: (fraction: number) => void): Promise<SpeedResult> =>
+  renderTwice(onProgress, (acceleration, show) => speedOnce(file, speed, keepSound, acceleration, show));
+
+async function speedOnce(file: File, speed: number, keepSound: boolean, acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<SpeedResult> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
     AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
@@ -97,30 +97,30 @@ export async function changeSpeed(
   // Written in pieces, not one ArrayBuffer: Chrome refuses a single buffer past ~2 GB (see sink.ts).
   const sink = new PieceSink();
   const output = new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2 });
+  const vsource = new CanvasSource(canvas, { codec: vcodec, bitrate: QUALITY_HIGH, keyFrameInterval: 2, hardwareAcceleration: acceleration });
   output.addVideoTrack(vsource);
   const asource = acodec ? new AudioBufferSource({ codec: acodec, bitrate: 192_000 }) : null;
   if (asource) output.addAudioTrack(asource);
   await output.start();
 
-  // At high speed most frames would land on top of each other: keep at most 60 per output second.
-  let lastOut = -Infinity;
-  for await (const { canvas: frame, timestamp, duration: d } of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvases()) {
-    const t = Math.max(0, timestamp) / speed;
-    if (t - lastOut < 1 / 60 - 1e-6) continue;
-    ctx.drawImage(frame as CanvasImageSource, 0, 0);
-    await vsource.add(t, Math.max(1 / 60, d / speed));
-    lastOut = t;
-    onProgress?.(Math.min(0.95, (timestamp / duration) * (asource ? 0.7 : 0.95)));
-  }
-  vsource.close();
-
-  if (asource && audio) {
-    for await (const block of soundBlocks(soundPieces(audio), speed)) await asource.add(block);
-    asource.close();
-  }
+  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio), speed), asource);
+  try {
+    // At high speed most frames would land on top of each other: keep at most 60 per output second.
+    let lastOut = -Infinity;
+    for await (const { canvas: frame, timestamp, duration: d } of new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 }).canvases()) {
+      const t = Math.max(0, timestamp) / speed;
+      if (t - lastOut < 1 / 60 - 1e-6) continue;
+      ctx.drawImage(frame as CanvasImageSource, 0, 0);
+      await sound?.until(t);
+      await vsource.add(t, Math.max(1 / 60, d / speed));
+      lastOut = t;
+      onProgress(Math.min(0.95, timestamp / duration));
+    }
+    vsource.close();
+    await sound?.until(Infinity);
+  } finally { await sound?.stop(); }
   await output.finalize();
-  onProgress?.(1);
+  onProgress(1);
 
   if (!sink.size) throw new Error('Nothing was written.');
   return { blob: sink.blob('video/mp4'), duration: out };

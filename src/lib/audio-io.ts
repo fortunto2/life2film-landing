@@ -5,6 +5,7 @@
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from './encode';
 import { markSoundFailure, soundLostError } from './failure-text';
+import { JITTER, type Piece } from './sound/timed';
 import { lastSource, noteInput } from './source-facts';
 import { track as report } from './track';
 
@@ -54,14 +55,14 @@ export interface Sound { track: InputAudioTrack; file: File | null; whole?: bool
 const decodes = (track: InputAudioTrack): Promise<boolean> => track.canDecode().catch(() => false);
 
 /** Kept per track: a montage asks for the sound of one clip once per shot. */
-const whole = new WeakMap<InputAudioTrack, Promise<Placed>>();
+const whole = new WeakMap<InputAudioTrack, Promise<Piece>>();
 
 /**
  * The whole track through decodeAudioData, at its second of the film. Safari before 26 has no AudioDecoder
  * but reads AAC and MP3 this way. Throws `soundLostError` when that fails too: a film whose sound was
  * lost must not be saved as a success.
  */
-function wholeSound(track: InputAudioTrack, file: File): Promise<Placed> {
+function wholeSound(track: InputAudioTrack, file: File): Promise<Piece> {
   let found = whole.get(track);
   if (!found) {
     found = (async () => {
@@ -86,7 +87,7 @@ export async function requireSound(sound: Sound | null): Promise<void> {
  * before it gave up is kept, and `onStop` hears why it stopped; a sound it could not read at all comes
  * from `wholeSound`.
  */
-export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown) => void): AsyncGenerator<Placed> {
+export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown) => void): AsyncGenerator<Piece> {
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
@@ -127,7 +128,7 @@ export async function trackStereo(
     s.connect(into);
     s.start(when, offset);
   };
-  const decoded: Placed[] = [];
+  const decoded: Piece[] = [];
   let end = from;
   let stopped: Stereo['stopped'];
   const onStop = (error: unknown) => {
@@ -148,10 +149,6 @@ export async function trackStereo(
   return Object.assign(await finish(off), stopped && { stopped });
 }
 
-interface Placed { buffer: AudioBuffer; timestamp: number }
-
-/** How far a buffer may sit from the end of the one before it and still follow it: timestamps are rounded. */
-const JITTER = 0.02;
 
 /**
  * Buffers that follow each other, copied into one AudioBuffer per run, each at its own second of the
@@ -159,13 +156,13 @@ const JITTER = 0.02;
  * Until 24 Dec 2026 they were laid end to end from 0, so sound that starts late or has a hole ran
  * ahead of the picture by the length of every hole before it.
  */
-function joined(list: Placed[], from: number): Array<{ buffer: AudioBuffer; when: number; offset: number }> {
+function joined(list: Piece[], from: number): Array<{ buffer: AudioBuffer; when: number; offset: number }> {
   const out: Array<{ buffer: AudioBuffer; when: number; offset: number }> = [];
   let end = from;
   for (let i = 0; i < list.length; ) {
     const { sampleRate, numberOfChannels } = list[i].buffer;
     const start = list[i].timestamp;
-    const follows = ({ buffer: b, timestamp }: Placed, at: number) =>
+    const follows = ({ buffer: b, timestamp }: Piece, at: number) =>
       b.sampleRate === sampleRate && b.numberOfChannels === numberOfChannels && Math.abs(timestamp - at) <= JITTER;
     let j = i, length = 0;
     while (j < list.length && follows(list[j], start + length / sampleRate)) length += list[j++].buffer.length;
@@ -362,9 +359,9 @@ async function copiedSound(file: File, start?: number): Promise<ArrayBuffer> {
  * fix, 29 Nov, Safari 18 / iOS, failed both ways): the next door copies the sound into an .m4a,
  * which decodeAudioData reads. It goes before the whole file, which may be gigabytes of picture.
  * A demuxer whose decoder stopped partway is a door that failed; the part it read is handed over only
- * when no other door reads the whole sound.
+ * when no other door reads the whole sound, and not at all when `orPart` is false.
  */
-export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise<AudioBuffer> {
+export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart = true): Promise<AudioBuffer> {
   const viaBrowser = async () => ctx.decodeAudioData(await file.arrayBuffer());
   let partial: AudioBuffer | null = null;
   const viaDemux = async () => {
@@ -377,7 +374,7 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise
     return b.buffer;
   };
   const viaPartial = async () => {
-    if (!partial) throw new Error('no sound was read');
+    if (!partial || !orPart) throw new Error('no sound was read');
     return partial;
   };
   const viaCopy = async () => ctx.decodeAudioData(await copiedSound(file));

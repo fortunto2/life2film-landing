@@ -8,6 +8,7 @@ import { TRANSLATIONS } from './tools/index';
 import * as encode from './encode';
 import * as strings from './strings';
 import * as toolDom from './tool-dom';
+import * as handoff from './page/handoff';
 import * as timeLeft from './page/time-left';
 import * as transcribeLib from './transcribe';
 import { SPEECH_LANGUAGES, speechLanguage } from './transcribe';
@@ -72,8 +73,15 @@ describe('wrap', () => {
     expect(wrap('one two three four', 9, measure)).toEqual(['one two', 'three', 'four']);
     expect(wrap('a\nb c', 10, measure)).toEqual(['a', 'b c']);
   });
-  it('never loses a word longer than the width', () => {
-    expect(wrap('supercalifragilistic', 5, measure)).toEqual(['supercalifragilistic']);
+  it('cuts a word wider than the picture instead of drawing it past both sides', () => {
+    expect(wrap('supercalifragilistic', 5, measure).join('')).toBe('supercalifragilistic');
+    for (const text of ['今日はとても天気がいいので公園に行きましょう', 'วันนี้อากาศดีมากเราไปสวนสาธารณะกันเถอะ', 'an 今日はとても天気がいい day']) {
+      const lines = wrap(text, 8, measure);
+      expect(lines.every((l) => l.length <= 8)).toBe(true);
+      expect(lines.join('').replace(/ /g, '')).toBe(text.replace(/ /g, ''));
+      // a vowel sign never starts a line without its letter
+      expect(lines.some((l) => /^\p{M}/u.test(l))).toBe(false);
+    }
   });
 });
 
@@ -176,6 +184,7 @@ function openPage(component: string, { lang = 'en', browser = [], modules = {}, 
     '../../lib/encode': { saveBlob: vi.fn(), formatBytes: String, preciseClock: String },
     '../../lib/transcribe': transcribeLib,
     '../../lib/page/time-left': timeLeft,
+    '../../lib/page/handoff': handoff,
     '../../lib/decode/clip-still': { clipStill: vi.fn(async () => ({ canvas: null, seconds: NaN, later: false })) },
     ...modules,
     'superduper-tools/shell': shell,
@@ -275,7 +284,8 @@ describe('a file the phone withdraws after the pick', () => {
     const page = openPage('BurnSubtitles', { modules: {
       'superduper-tools/shell': keeping(),
       '../../lib/subtitles': { ...subtitlesLib, burnSubtitles },
-      '../../lib/encode': { saveBlob, formatBytes: String },
+      '../../lib/encode': { formatBytes: String },
+      '../../lib/tool-dom': { ...toolDom, saveResult: saveBlob },
     } });
     pick(page.el('file'), clip('a.mp4'), srt());
     await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(3)); // video, subtitles, their first line
@@ -352,6 +362,28 @@ describe('Burn Subtitles without a usable subtitle file', () => {
   });
   it('has no accept list on the subtitle input', () => {
     expect(readFileSync('src/components/tools/BurnSubtitles.astro', 'utf8')).toMatch(/<input type="file" id="subs" class="sr-only" \/>/);
+  });
+});
+
+describe('from Auto Subtitles to Burn Subtitles', () => {
+  it('the subtitles come along, once', async () => {
+    const kept = new Map<string, string>();
+    vi.stubGlobal('sessionStorage', { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => kept.set(k, v), removeItem: (k: string) => kept.delete(k) });
+    const auto = openPage('AutoSubtitles');
+    pick(auto.el('file'), clip('talk.mp4'));
+    auto.el('run').fire('click');
+    await vi.waitFor(() => expect(auto.el('text').value).toBe('hi'));
+    auto.el('burn').fire('click');
+    const burn = openPage('BurnSubtitles', { modules: { '../../lib/subtitles': subtitlesLib } });
+    await vi.waitFor(() => expect(JSON.stringify(burn.el('facts').children.map((c) => c.textContent))).toContain('talk.srt'));
+    const again = openPage('BurnSubtitles', { modules: { '../../lib/subtitles': subtitlesLib } });
+    await new Promise((r) => setTimeout(r, 5));
+    expect(again.el('facts').children).toHaveLength(0);
+  });
+  it('a browser without storage opens the page as before', () => {
+    vi.stubGlobal('sessionStorage', { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } });
+    expect(() => handoff.handOver('a.srt', SRT)).not.toThrow();
+    expect(handoff.takeOver()).toBeNull();
   });
 });
 

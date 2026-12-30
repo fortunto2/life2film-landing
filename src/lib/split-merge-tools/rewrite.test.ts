@@ -16,11 +16,14 @@ interface Clip {
   picture?: boolean;
   decodes?: boolean;
   /** Seconds of sound decoded before the track ends or, with `error`, before the decoder throws it. */
-  sound?: { rate: number; until: number; channels?: number; error?: Error };
+  sound?: { rate: number; until: number; channels?: number; error?: Error; hole?: [number, number] };
 }
 
 /** What the film written last holds: the start of every picture, and its sound sample by sample. */
 let pictures: number[];
+/** The most seconds by which the picture ran ahead of the sound handed over with it. */
+let ahead: number;
+let refuseHardware: boolean;
 let sound: { rate: number; samples: number[]; closed: boolean };
 /** Audio contexts opened for resampling. */
 let contexts: number;
@@ -36,19 +39,22 @@ class FakeAudioBuffer {
   getChannelData(c: number) { return this.data[c]; }
 }
 
-/** One source played from 0 into the destination, nearest sample, silence after its end. */
+/** Sources played into the destination, each at its second and from its offset: nearest sample, silence elsewhere. */
 class FakeOfflineContext {
   destination = {};
-  private source?: { buffer: FakeAudioBuffer; playbackRate: { value: number } };
+  private sources: { buffer: FakeAudioBuffer; playbackRate: { value: number }; when: number; offset: number }[] = [];
   constructor(readonly channels: number, readonly length: number, readonly sampleRate: number) { contexts++; }
-  createBufferSource() { return (this.source = { buffer: null as never, playbackRate: { value: 1 }, ...{ connect() {}, start() {} } }); }
+  createBufferSource() {
+    const source = { buffer: null as never, playbackRate: { value: 1 }, when: 0, offset: 0, connect() {}, start(when = 0, offset = 0) { Object.assign(source, { when, offset }); } };
+    this.sources.push(source);
+    return source;
+  }
   async startRendering() {
     const out = new FakeAudioBuffer({ length: this.length, numberOfChannels: this.channels, sampleRate: this.sampleRate });
-    const { buffer, playbackRate } = this.source!;
-    for (let c = 0; c < this.channels; c++) {
+    for (const { buffer, playbackRate, when, offset } of this.sources) for (let c = 0; c < this.channels; c++) {
       const from = buffer.getChannelData(Math.min(c, buffer.numberOfChannels - 1));
       const to = out.getChannelData(c);
-      for (let i = 0; i < to.length; i++) to[i] = from[Math.floor((i / this.sampleRate) * buffer.sampleRate * playbackRate.value + 1e-6)] ?? 0;
+      for (let i = 0; i < to.length; i++) if (i / this.sampleRate >= when - 1e-9) to[i] += from[Math.floor(((i / this.sampleRate - when) * playbackRate.value + offset) * buffer.sampleRate + 1e-6)] ?? 0;
     }
     return out;
   }
@@ -86,8 +92,9 @@ const mediabunny = {
   AudioBufferSink: class {
     constructor(readonly track: { clip: Clip }) {}
     async *buffers() {
-      const { rate, until, channels = 2, error } = this.track.clip.sound!;
+      const { rate, until, channels = 2, error, hole = [0, 0] } = this.track.clip.sound!;
       for (let at = 0; at + FRAME <= until * rate; at += FRAME) {
+        if (at / rate >= hole[0] && at / rate < hole[1]) continue;
         const buffer = new FakeAudioBuffer({ length: FRAME, numberOfChannels: channels, sampleRate: rate });
         for (let c = 0; c < channels; c++) buffer.getChannelData(c).forEach((_, i, d) => { d[i] = (at + i) / rate; });
         yield { buffer, timestamp: at / rate };
@@ -95,7 +102,15 @@ const mediabunny = {
       if (error) throw error;
     }
   },
-  CanvasSource: class { async add(at: number) { pictures.push(at); } close() {} },
+  CanvasSource: class {
+    constructor(_: unknown, readonly o: { hardwareAcceleration?: string }) {}
+    async add(at: number) {
+      if (refuseHardware && this.o.hardwareAcceleration !== 'prefer-software') throw new Error('Encoding error.');
+      pictures.push(at);
+      ahead = Math.max(ahead, at - sound.samples.length / (sound.rate || 1));
+    }
+    close() {}
+  },
   AudioBufferSource: class {
     async add(b: FakeAudioBuffer) { sound.rate = b.sampleRate; for (const v of b.getChannelData(1)) sound.samples.push(v); }
     close() { sound.closed = true; }
@@ -116,7 +131,7 @@ const mediabunny = {
 vi.mock('../encode', async (original) => ({ ...(await original<object>()), loadMediabunny: async () => mediabunny, encodableCodec: async () => 'avc' }));
 
 beforeEach(() => {
-  pictures = []; sound = { rate: 0, samples: [], closed: false }; contexts = 0;
+  pictures = []; ahead = 0; refuseHardware = false; sound = { rate: 0, samples: [], closed: false }; contexts = 0;
   vi.stubGlobal('AudioBuffer', FakeAudioBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOfflineContext);
   vi.stubGlobal('OffscreenCanvas', class { getContext() { return { drawImage() {}, fillRect() {} }; } });
@@ -184,6 +199,41 @@ describe('reverse', () => {
     expect(sound.samples).toHaveLength(4 * 48_000);
     expect(heard(1)).toBe(0); // the clip's second 3, never decoded
     expect(heard(3.5)).toBeCloseTo(0.5, 3);
+  });
+});
+
+describe('Speed, Merge and Reverse', () => {
+  const holed = (name = 'a.mp4') => file(name, { duration: 6, sound: { rate: 48_000, until: 6, hole: [2, 3] } });
+  const tools: Record<string, (onProgress?: (f: number) => void) => Promise<unknown>> = {
+    speed: (p) => changeSpeed(holed(), 1, true, p),
+    merge: (p) => mergeVideos([holed(), holed('b.mp4')], p),
+    reverse: (p) => reverseVideo(holed(), true, p),
+  };
+  it.each(['speed', 'merge'])('%s: a hole in the sound stays a hole, and what follows stays under its picture', async (name) => {
+    await tools[name]();
+    expect(heard(1)).toBeCloseTo(1, 1);
+    expect(heard(2.5)).toBe(0);
+    expect(heard(5)).toBeCloseTo(5, 1);
+    if (name === 'merge') expect(heard(6 + 5)).toBeCloseTo(5, 1);
+  });
+  it('reverse: the same, backwards', async () => {
+    await tools.reverse();
+    expect(heard(1)).toBeCloseTo(5, 1);
+    expect(heard(3.5)).toBe(0);
+    expect(heard(5)).toBeCloseTo(1, 1);
+  });
+  it.each(Object.entries(tools))('%s: the sound goes in beside the picture, not after it', async (_name, run) => {
+    await run();
+    expect(ahead).toBeLessThanOrEqual(0.2);
+    expect(sound.closed).toBe(true);
+  });
+  it.each(Object.entries(tools))('%s: starts over in software when the video encoder fails, and the bar only grows', async (_name, run) => {
+    refuseHardware = true;
+    const seen: number[] = [];
+    await run((f) => seen.push(f));
+    expect(pictures.length).toBeGreaterThan(50);
+    expect(seen.every((f, i) => !i || f >= seen[i - 1])).toBe(true);
+    expect(seen.at(-1)).toBe(1);
   });
 });
 
