@@ -3,7 +3,7 @@ import type { EncodedPacket, EncodedPacketSink, VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
-import { cannotDecodeVideoError, explainFailure, isDecoderStop, isEncoderFailure, soundLostError } from './failure-text';
+import { cannotDecodeVideoError, explainFailure, isDecoderStop, isEncoderFailure, noSoundEncoderError, soundLostError } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -633,7 +633,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   const audio = options.discardAudio || soundByHand
     ? { discard: true as const }
     : {
-        ...(audioToAac && { codec: 'aac' as const }),
+        // Named whenever the sound is encoded: left to choose, mediabunny takes Opus where AAC is missing (sound-codec.ts).
+        ...((audioToAac || (!undecodable && (audioBitrate || options.mono) && (options.container === 'mp4' || options.container === 'mov'))) && { codec: 'aac' as const }),
         ...(!undecodable && audioBitrate && { bitrate: audioBitrate }),
         ...(!undecodable && options.mono && { numberOfChannels: 1 }),
       };
@@ -666,9 +667,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     if (noPicture && conversion.isValid) throw new Error(CODEC_REFUSED_MESSAGE);
     // Valid too with the picture alone: a film that lost its sound must not be saved as a success. A second
     // sound track (an iPhone's spatial one) may go.
-    if (!options.discardAudio && !dropVideo && !feed && conversion.discardedTracks.some(({ track }) => track.id === sourceAudio?.id)) {
-      throw soundLostError(file);
-    }
+    const noSound = !options.discardAudio && !dropVideo && !feed && conversion.discardedTracks.find(({ track }) => track.id === sourceAudio?.id)?.reason;
+    if (noSound) throw noSound === 'no_encodable_target_codec' ? noSoundEncoderError() : soundLostError(file);
     if (!conversion.isValid) {
       const reasons = conversion.discardedTracks
         .map((track: { reason?: string }) => track.reason)

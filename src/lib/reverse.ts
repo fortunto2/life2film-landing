@@ -5,8 +5,9 @@
  * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
  * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
+import { soundCodec } from './sound/sound-codec';
 import { RATE, soundBeside, streamStereo, type Sound, type Stereo } from './audio-io';
-import { cannotDecodeVideoError, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -52,7 +53,7 @@ export const reverseVideo = (file: File, keepSound: boolean, onProgress?: (fract
 async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<{ blob: Blob; duration: number } & SoundEnd> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
-    AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
+    AudioBufferSource, QUALITY_HIGH,
   } = await loadMediabunny();
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -76,9 +77,7 @@ async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceler
   const track = keepSound ? await input.getPrimaryAudioTrack() : null;
   const pcm = track && (await reversedSound({ track, file }, duration));
   const acodec = pcm
-    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
-    : null;
-  if (pcm && !acodec) throw noSoundEncoderError();
+    ? await soundCodec('mp4') : null;
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');

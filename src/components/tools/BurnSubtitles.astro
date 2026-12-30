@@ -124,11 +124,12 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   /** A subtitle file is told by its lines, not its name: phones hand over .txt, or no extension at all. */
   let subsPick = 0;
-  /** The latest subtitle read; its answer is why the file was refused, or nothing. */
-  let reading: Promise<string> = Promise.resolve(''), pending = 0, waiting = false;
+  let reading: Promise<unknown> = Promise.resolve(), waiting = false;
+  /** Why the latest subtitle file was refused, until the person has read it: the earlier cues are not what they asked for. */
+  let refusal = '';
   async function takeSubs(f: File): Promise<string> {
     const mine = ++subsPick;
-    pending++;
+    refusal = '';
     try {
       const bytes = f.size <= MAX_SUBS ? new Uint8Array(await f.arrayBuffer()) : new Uint8Array();
       if (mine !== subsPick) return ''; // another file was picked meanwhile
@@ -145,7 +146,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     } catch (error) {
       toolFailed('open', error, f);
       return fill(w.failed, { msg: explainFailure(error) ?? (error instanceof Error ? error.message : String(error)) });
-    } finally { pending--; }
+    }
   }
 
   async function take(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
@@ -166,6 +167,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         const read = takeSubs(f);
         reading = read;
         refused = await read;
+        if (reading === read) refusal = refused;
         stale = reading !== read; // a later pick has its own answer on the line
       }
     }
@@ -173,7 +175,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     drawPreview();
     void openPreview();
     el('makeSubs').hidden = !video || cues.length > 0;
-    if (busy || stale) return; // the line shows the run's progress
+    if (busy || waiting || stale) return; // the line shows the run's progress
+    refusal = '';
     if (refused) status(refused, 0, true);
     else if (video && !cues.length) status(w.needSubs, 0);
     else hideStatus();
@@ -182,14 +185,11 @@ const words = WORDS[lang] ?? WORDS.en!;
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (busy || waiting) return;
     waiting = true;
-    const before = reading, unread = pending > 0;
     if (video && cues.length) status(fill(say.working, { n: 0 }), 0);
     // What was picked before the press belongs to the film: a video and its subtitles, both at rest.
     for (let v, s; v !== ready || s !== reading;) { [v, s] = [ready, reading]; await v; await s; }
     waiting = false;
-    // The subtitles this press waited for were refused: the earlier ones are not what was asked for. The next press takes them.
-    const refused = await reading;
-    if (refused && (unread || reading !== before)) { status(refused, 0, true); return; }
+    if (refusal) { status(refusal, 0, true); refusal = ''; return; } // the next press takes the earlier cues
     if (!video || !cues.length) {
       toolFailed('run', new Error(video ? 'no subtitle file chosen' : 'no video chosen'));
       status(video ? w.needSubs : w.need, 0, true);

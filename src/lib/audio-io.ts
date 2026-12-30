@@ -90,7 +90,7 @@ export async function requireSound(sound: Sound | null): Promise<void> {
 }
 
 /** Whether the track has sound between two seconds, decoded or not. */
-async function hasPackets(track: InputAudioTrack, from: number, to: number): Promise<boolean> {
+export async function hasPackets(track: InputAudioTrack, from: number, to: number): Promise<boolean> {
   const { EncodedPacketSink } = await loadMediabunny();
   const sink = new EncodedPacketSink(track);
   const before = await sink.getPacket(from), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
@@ -104,6 +104,8 @@ async function hasPackets(track: InputAudioTrack, from: number, to: number): Pro
  */
 export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void): AsyncGenerator<Piece> {
   let end = from, gaveUp: { error: unknown } | undefined;
+  // What may be missing at the end: a clipped last packet, not a good part of a short shot.
+  const tail = Math.min(UNREAD_TAIL, (to - from) / 4);
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
@@ -114,7 +116,7 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
     }
     // Some decoders end early with no error: right where the track is quiet, a failure where it has more packets.
     if (!stop) {
-      if ((heard && Math.min(to, await track.computeDuration()) - end <= UNREAD_TAIL) || !(await hasPackets(track, end, to))) return;
+      if ((heard && Math.min(to, await track.computeDuration()) - end <= tail) || !(await hasPackets(track, end, to))) return;
       stop = { error: new Error('the decoder ended before the sound did') };
     }
     if (!file) { onStop?.(stop.error, end); return; }
@@ -136,12 +138,13 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
   for (let i = Math.max(0, first); i < buffer.length && timestamp + i / sampleRate < to; i += sampleRate) {
     const piece = new AudioBuffer({ length: Math.min(sampleRate, buffer.length - i), numberOfChannels, sampleRate });
     for (let c = 0; c < numberOfChannels; c++) piece.getChannelData(c).set(buffer.getChannelData(c).subarray(i, i + piece.length));
+    if (timestamp + (i + piece.length) / sampleRate <= from + JITTER) continue; // before the first second asked for
     given = true;
     yield { buffer: piece, timestamp: timestamp + i / sampleRate };
   }
   // The second way may stop short too, and it says nothing. A clipped tail is forgiven to a sound that gave some of itself.
   end = Math.max(end, timestamp + buffer.duration);
-  if (given ? Math.min(to, await track.computeDuration()) - end > UNREAD_TAIL : await hasPackets(track, from, to)) onStop?.(gaveUp?.error ?? new Error('the sound was not read to its end'), end);
+  if (given ? Math.min(to, await track.computeDuration()) - end > tail : await hasPackets(track, from, to)) onStop?.(gaveUp?.error ?? new Error('the sound was not read to its end'), end);
 }
 
 /**

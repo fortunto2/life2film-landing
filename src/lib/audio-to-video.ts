@@ -3,6 +3,7 @@
  * optionally live level bars that move with the music. For YouTube, which takes no bare MP3, and for
  * podcasts and demos. The picture changes only as much as the bars do, so it encodes small.
  */
+import { soundCodec } from './sound/sound-codec';
 import { drawFiltered } from './decode/canvas-filter';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -54,7 +55,7 @@ export interface AudioToVideoOptions {
 }
 
 export async function audioToVideo(audio: File, o: AudioToVideoOptions): Promise<{ blob: Blob; duration: number }> {
-  const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_MEDIUM } = await loadMediabunny();
+  const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, QUALITY_MEDIUM } = await loadMediabunny();
   const ctx = new AudioContext();
   let song: AudioBuffer;
   try {
@@ -69,8 +70,7 @@ export async function audioToVideo(audio: File, o: AudioToVideoOptions): Promise
   const vcodec = await encodableCodec('mp4', { width: w, height: h });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
   const channels = Math.min(2, song.numberOfChannels);
-  const acodec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: channels, sampleRate: song.sampleRate, bitrate: 192_000 });
-  if (!acodec) throw new Error('This browser cannot encode audio for MP4.');
+  const acodec = await soundCodec('mp4', channels, song.sampleRate);
 
   const canvas = new OffscreenCanvas(w, h);
   const g = canvas.getContext('2d');

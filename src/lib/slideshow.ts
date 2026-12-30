@@ -4,10 +4,11 @@
  * are decoded at a time, each scaled down to the frame on arrival, so a hundred 12-megapixel phone
  * shots do not need gigabytes of memory.
  */
+import { soundCodec } from './sound/sound-codec';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { decodeAnyAudio } from './audio-io';
-import { noSoundEncoderError, SONG_LOST, soundLostError } from './failure-text';
+import { SONG_LOST, soundLostError } from './failure-text';
 import { openPhoto } from './photo';
 
 export type Shape = '9:16' | '16:9' | '1:1';
@@ -62,7 +63,7 @@ function draw(ctx: OffscreenCanvasRenderingContext2D, img: OffscreenCanvas, w: n
 
 export async function makeSlideshow(photos: File[], o: SlideshowOptions): Promise<{ blob: Blob; duration: number }> {
   if (!photos.length) throw new Error('Add at least one photo.');
-  const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH } = await loadMediabunny();
+  const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, QUALITY_HIGH } = await loadMediabunny();
   const [w, h] = SHAPES[o.shape];
   const per = Math.max(1, o.perPhoto);
   const duration = photos.length * per;
@@ -91,8 +92,7 @@ export async function makeSlideshow(photos: File[], o: SlideshowOptions): Promis
       void ctx.close();
     }
   }
-  const acodec = song ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: 48_000, bitrate: 192_000 }) : null;
-  if (song && !acodec) throw noSoundEncoderError();
+  const acodec = song ? await soundCodec('mp4') : null;
 
   const canvas = new OffscreenCanvas(w, h);
   const ctx = canvas.getContext('2d');

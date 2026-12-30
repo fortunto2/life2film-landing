@@ -555,6 +555,8 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
   it('even a short one: no sound at all is not a clipped tail', async () => {
     Object.assign(fake, { decodes: false, first: 0, packets: 10, whole: pieceBuffer(2) });
     await expect(shotStereo(sound(), 1, 5)).rejects.toThrow(/clip\.mov.*silent/);
+    fake.whole = pieceBuffer(2.3);
+    await expect(shotStereo(sound(), 0.5, 2.6)).rejects.toThrow(/clip\.mov.*silent/); // the second before it was read
     fake.packets = 2; // nothing to hear at second 5
     expect(await shotStereo(sound(), 1, 5)).toBeNull();
   });

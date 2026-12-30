@@ -3,12 +3,13 @@
  * video for decoding, and an MP4 that a 2D canvas (and optionally 48 kHz stereo) is encoded into.
  * Each renderer keeps only its own frame loop. The error texts live here once.
  */
+import { soundCodec } from './sound/sound-codec';
 import type { AudioBufferSource, CanvasSource, Input, InputVideoTrack } from 'mediabunny';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { RATE, type Sound } from './audio-io';
 import { noteSource, sourceFacts } from './source-facts';
-import { cannotDecodeVideoError, noSoundEncoderError } from './failure-text';
+import { cannotDecodeVideoError } from './failure-text';
 
 export const FPS = 30;
 
@@ -52,12 +53,11 @@ export interface CanvasMp4 {
 
 /** An MP4 being written from a `width`x`height` canvas at FPS, with a stereo track when `withAudio`. */
 export async function canvasMp4(width: number, height: number, withAudio: boolean, acceleration: 'no-preference' | 'prefer-software' = 'no-preference'): Promise<CanvasMp4> {
-  const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH } = await loadMediabunny();
+  const { Output, StreamTarget, Mp4OutputFormat, CanvasSource, AudioBufferSource, QUALITY_HIGH } = await loadMediabunny();
   const format = new Mp4OutputFormat();
   const vcodec = await encodableCodec('mp4', { width, height });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
-  const acodec = withAudio ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 }) : null;
-  if (withAudio && !acodec) throw noSoundEncoderError();
+  const acodec = withAudio ? await soundCodec('mp4') : null;
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');

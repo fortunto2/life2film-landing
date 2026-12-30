@@ -6,8 +6,9 @@
  * shape differs) and encoded once. Sound is carried at 48 kHz in stereo; where a clip has none, or its
  * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
+import { soundCodec } from './sound/sound-codec';
 import { RATE, releaseSound, requireSound, soundPieces, type Sound } from './audio-io';
-import { cannotDecodeVideoError, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { soundEnd } from './sound/sound-end';
 import { slice, soundAhead } from './sound/timed';
 import { PieceSink } from './sink';
@@ -65,7 +66,7 @@ async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: 
   const mb = await loadMediabunny();
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
-    AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
+    AudioBufferSource, QUALITY_HIGH,
   } = mb;
 
   const inputs = files.map((f) => new Input({ source: new BlobSource(f), formats: ALL_FORMATS }));
@@ -94,9 +95,7 @@ async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: 
   const vcodec = await encodableCodec('mp4', { width, height });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
   const acodec = clips.some((c) => c.audio)
-    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
-    : null;
-  if (!acodec && clips.some((c) => c.audio)) throw noSoundEncoderError();
+    ? await soundCodec('mp4') : null;
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');

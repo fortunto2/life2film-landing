@@ -5,10 +5,11 @@
  */
 import type { AudioSample } from 'mediabunny';
 import { PieceSink } from './sink';
-import { soundPieces, type Stereo } from './audio-io';
+import { hasPackets, soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
-import { soundEnd, type SoundEnd } from './sound/sound-end';
+import { soundCodec } from './sound/sound-codec';
+import { soundEnd, UNREAD_TAIL, type SoundEnd } from './sound/sound-end';
 import { gaplessFrom } from './sound/timed';
 import { noteInput } from './source-facts';
 
@@ -27,7 +28,7 @@ export async function changeVolume(
   gain: Gain,
   onProgress?: (fraction: number) => void,
 ): Promise<{ blob: Blob; ext: string; factor: number } & SoundEnd> {
-  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioSampleSource, getFirstEncodableAudioCodec } = await loadMediabunny();
+  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioSampleSource } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
   const audio = await input.getPrimaryAudioTrack();
@@ -54,9 +55,10 @@ export async function changeVolume(
     return { sink, format, output: new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) }) };
   };
   let stopped: Stereo['stopped'];
-  let heard = false;
+  /** The second of the film its sound was read to; before that, nothing was. */
+  let heard = -1;
   const louder = (sample: AudioSample) => {
-    heard = true;
+    heard = Math.max(heard, sample.timestamp + sample.duration);
     const n = sample.numberOfFrames;
     const ch = sample.numberOfChannels;
     const data = new Float32Array(n * ch);
@@ -71,7 +73,7 @@ export async function changeVolume(
   const progress = (p: number) => onProgress?.(base + p * (1 - base));
 
   let { sink, format, output } = fresh();
-  const conversion = await Conversion.init({ input, output, audio: { process: louder } });
+  const conversion = await Conversion.init({ input, output, audio: { process: louder, codec: await soundCodec(webm ? 'webm' : 'mp4') } });
   if (!conversion.isValid && !conversion.discardedTracks.length) throw new Error('This file cannot be rewritten in this browser.');
   // Valid with the sound alone: MPEG-4 Part 2 and Motion JPEG have no codec here, and the film came out without its picture.
   const picture = await input.getPrimaryVideoTrack();
@@ -80,16 +82,18 @@ export async function changeVolume(
   // And with the picture alone, when no encoder takes the sound.
   if (dropped(audio.id)) throw noSoundEncoderError();
   conversion.onProgress = progress;
+  const first = Math.max(0, await input.getFirstTimestamp()), length = (await audio.computeDuration()) - first;
+  // A decoder may end early and say nothing.
+  const quiet = new Error('the decoder ended before the sound did');
   try {
     await conversion.execute();
+    if ((heard < 0 || length - heard > UNREAD_TAIL) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
   } catch (error) {
-    if (!heard || isFileLost(error)) throw error;
+    if ((heard < 0 && error !== quiet) || isFileLost(error)) throw error;
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
     // the sound fed by hand, the rest of it read another way; the picture is copied again, whole.
     ({ sink, format, output } = fresh());
-    const codec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: 48_000, bitrate: 192_000 });
-    if (!codec) throw error;
-    const start = Math.max(0, await input.getFirstTimestamp());
+    const codec = await soundCodec(webm ? 'webm' : 'mp4'), start = first;
     const again = await Conversion.init({ input, output, composable: true, trim: { start }, audio: { discard: true } });
     again.onProgress = progress;
     const source = new AudioSampleSource({ codec, bitrate: 192_000, transform: { numberOfChannels: 2, sampleRate: 48_000, process: louder } });
@@ -110,5 +114,5 @@ export async function changeVolume(
     }
   }
   if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob(webm ? 'video/webm' : 'video/mp4'), ext: webm ? 'webm' : 'mp4', factor, ...soundEnd(stopped, (await audio.computeDuration()) - Math.max(0, await input.getFirstTimestamp())) };
+  return { blob: sink.blob(webm ? 'video/webm' : 'video/mp4'), ext: webm ? 'webm' : 'mp4', factor, ...soundEnd(stopped, length) };
 }

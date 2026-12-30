@@ -18,7 +18,9 @@ const levelOf = (data: Uint8Array) => new Float32Array(data.slice(0, 4).buffer)[
 
 /** Seconds of a track after which its decoder throws; a level in the file picks the track. */
 const dies = new Map<number, number>();
-beforeEach(() => dies.clear());
+/** The second after which the decoder gives nothing more, and no error. */
+let fallsSilent = Infinity;
+beforeEach(() => { dies.clear(); fallsSilent = Infinity; });
 
 registerDecoder(class extends CustomAudioDecoder {
   static override supports() { return true; }
@@ -26,6 +28,7 @@ registerDecoder(class extends CustomAudioDecoder {
   decode(packet: EncodedPacket) {
     const level = levelOf(packet.data);
     for (const [of, at] of dies) if (Math.abs(level - of) < 1e-3 && packet.timestamp >= at) throw new DOMException('Decoder failure', 'EncodingError');
+    if (packet.timestamp >= fallsSilent) return;
     this.onSample(new AudioSample({
       data: new Float32Array(FRAME * 2).fill(level), format: 'f32-planar', numberOfChannels: 2, sampleRate: RATE, timestamp: packet.timestamp,
     }));
@@ -197,6 +200,17 @@ describe('volume', () => {
     expect(pictures).toBe(20);
     expect(sound.at(-1)!.until).toBeGreaterThan(1.9);
     for (const { level } of sound) expect(level).toBeCloseTo(CLIP * 2, 3);
+  });
+
+  it.each([0, 1])('a decoder that says nothing after second %s is noticed: the rest is read another way, or the film is refused or told', async (second) => {
+    fallsSilent = second;
+    otherDoor = { level: CLIP, seconds: 3 };
+    const { sound } = await inside((await changeVolume(await mp4(3, CLIP, 'avc'), 2)).blob);
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    otherDoor = null;
+    const without = changeVolume(await mp4(3, CLIP, 'avc'), 2);
+    if (second) expect(Math.abs((await without).soundEndsAt! - 1)).toBeLessThan(0.1);
+    else await expect(without).rejects.toThrow(/clip\.mp4.*silent/);
   });
 
   it('a decoder that gives up part-way hands over to the other one, and the whole sound is louder', async () => {

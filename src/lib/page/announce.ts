@@ -10,7 +10,8 @@ export const PROGRESS_GAP_S = 10;
 export function announcer(): (text: string, now: number) => string | null {
   let last = '', at = 0;
   return (text, now) => {
-    const words = text.replace(/[\p{Nd}\s.,:%٪]+/gu, ' ').trim();
+    // A line without a percent is an answer: «1.mp4: no picture» and «2.mp4: no picture» are two.
+    const words = !/[%٪]/.test(text) ? text : text.replace(/[\p{Nd}\s.,:%٪]+/gu, ' ').trim();
     if (words && words === last && now - at < PROGRESS_GAP_S) return null;
     [last, at] = [words, now];
     return text;

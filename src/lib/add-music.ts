@@ -4,11 +4,12 @@
  * whatever audio codec the browser can encode for the container). The video's own sound is dropped,
  * or kept under the music at `keepOwn` (and carried on alone where the music runs out).
  */
+import { soundCodec } from './sound/sound-codec';
 import { PieceSink } from './sink';
 import { copyableCodecs, loadMediabunny } from './encode';
 import { mixInto } from './audio-mix';
 import { RATE, streamStereo } from './audio-io';
-import { cannotDecodeVideoError, noSoundEncoderError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
+import { cannotDecodeVideoError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
 import { UNREAD_TAIL } from './sound/sound-end';
 import { soundAhead } from './sound/timed';
 import { noteInput } from './source-facts';
@@ -37,7 +38,7 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   const mb = await loadMediabunny();
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat,
-    EncodedPacketSink, EncodedVideoPacketSource, AudioBufferSource, getFirstEncodableAudioCodec,
+    EncodedPacketSink, EncodedVideoPacketSource, AudioBufferSource,
   } = mb;
 
   const vin = new Input({ source: new BlobSource(video), formats: ALL_FORMATS });
@@ -57,8 +58,7 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   // them does not play on iPhone or in QuickTime), H.264 and HEVC into MP4, which plays everywhere.
   const webm = copyableCodecs('webm').includes(vcodec);
   const format = webm ? new WebMOutputFormat() : new Mp4OutputFormat();
-  const acodec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 });
-  if (!acodec) throw noSoundEncoderError();
+  const acodec = await soundCodec(webm ? 'webm' : 'mp4');
 
   // Both at 48 kHz stereo on the film's own seconds. Music that cannot be read to its end is told by `covered`;
   // the film's own sound has no such line, so a part of it is refused.

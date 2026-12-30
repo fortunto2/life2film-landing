@@ -16,6 +16,11 @@ describe('announcer', () => {
     expect(next('', 1)).toBe('');
     expect(next('Choose a file', 1.5)).toBe('Choose a file');
   });
+  it('reads two refusals that differ by a number', () => {
+    const next = announcer();
+    next('1.mp4 has no picture', 0);
+    expect(next('2.mp4 has no picture', 1)).toBe('2.mp4 has no picture');
+  });
   it('works in a language without Latin letters', () => {
     const next = announcer();
     next('Готово 5%', 0);

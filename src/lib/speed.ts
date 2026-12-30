@@ -3,8 +3,9 @@
  * nothing is invented or blended; slow motion shows each frame longer. Sound is either dropped or
  * resampled with the picture (pitch moves with speed, like a tape), through OfflineAudioContext.
  */
+import { soundCodec } from './sound/sound-codec';
 import { RATE, requireSound, soundPieces, type Stereo } from './audio-io';
-import { cannotDecodeVideoError, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { gapless, soundAhead, type Piece } from './sound/timed';
 import { PieceSink } from './sink';
@@ -66,7 +67,7 @@ export const changeSpeed = (file: File, speed: number, keepSound: boolean, onPro
 async function speedOnce(file: File, speed: number, keepSound: boolean, acceleration: Acceleration, onProgress: (fraction: number) => void): Promise<SpeedResult> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
-    AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
+    AudioBufferSource, QUALITY_HIGH,
   } = await loadMediabunny();
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -88,9 +89,7 @@ async function speedOnce(file: File, speed: number, keepSound: boolean, accelera
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
 
   const acodec = audio
-    ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
-    : null;
-  if (audio && !acodec) throw noSoundEncoderError();
+    ? await soundCodec('mp4') : null;
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
