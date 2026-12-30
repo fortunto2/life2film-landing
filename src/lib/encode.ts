@@ -222,6 +222,8 @@ export function codecPreference(container: Container): VideoCodec[] {
  * Sound an MP4 or MOV may carry as it is. Opus and Vorbis are legal there, and Chrome plays them,
  * but QuickTime, iPhone and most editors do not: a WebM turned into MP4 kept its Vorbis and played
  * silent (tester, 7 Dec 2026). Anything else is re-encoded to AAC.
+ * Decision, 2026-12-30: when no AAC encoder can be loaded the tools refuse and say what to do (`soundCodec`); a film
+ * silent on an iPhone and called saved is the defect itself, so Opus is no fallback here.
  */
 export function playableAudio(container: Container, codec: string): boolean {
   return container !== 'mp4' && container !== 'mov' ? true : codec === 'aac' || codec === 'mp3';
