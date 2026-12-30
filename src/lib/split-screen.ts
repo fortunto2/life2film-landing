@@ -3,6 +3,7 @@
  * (cropped to cover, never stretched), playing together for as long as the shorter one lasts. Sound
  * from the first, the second, or both mixed. In the browser.
  */
+import { dropRender } from './decode/drop-render';
 import { soundEnd } from './sound/sound-end';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { canvasesAt } from './decode/frames-at';
@@ -137,6 +138,9 @@ async function compose(files: File[], frame: { width: number; height: number; ce
   }
   vsource.close();
   asource?.close();
+  } catch (error) {
+    await dropRender(out, iters);
+    throw error;
   } finally { await Promise.all(streams.map(s => s?.close())); }
   const blob = await out.finish();
   onProgress?.(1);

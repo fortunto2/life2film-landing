@@ -148,8 +148,10 @@ const words = WORDS[lang] ?? WORDS.en!;
 
   async function take(list: FileList | File[] | null | undefined, how: 'picker' | 'drop') {
     let refused = '';
-    for (const f of [...(list ?? [])]) {
-      if (f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) {
+    const files = [...(list ?? [])], isVideo = (f: File) => f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name);
+    // Videos first, before anything is waited for: a pick made while the subtitles are read comes after this one.
+    for (const f of [...files.filter(isVideo), ...files.filter((f) => !isVideo(f))]) {
+      if (isVideo(f)) {
         video = f;
         fileChosen(f, how);
         const pick = (lastPick = newPick());

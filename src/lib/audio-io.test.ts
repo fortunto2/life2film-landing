@@ -148,7 +148,7 @@ class FakeOffline {
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0 };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0, tracks: 1 };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -167,6 +167,7 @@ vi.mock('./encode', async (original) => ({
     BlobSource: class {},
     Input: class {
       getPrimaryAudioTrack = async () => track;
+      getAudioTracks = async () => Array(fake.tracks).fill(track);
       getPrimaryVideoTrack = async () => null;
       computeDuration = async () => fake.duration;
     },
@@ -200,7 +201,7 @@ vi.mock('./encode', async (original) => ({
 const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
 
 beforeEach(() => {
-  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0 });
+  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0, tracks: 1 });
   vi.stubGlobal('AudioBuffer', FakeBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOffline);
 });
@@ -299,6 +300,13 @@ describe('a decoder that stops at 2 s of 10 s', () => {
     await expect(decodeAnyAudio(video, closed)).rejects.toMatchObject({ name: 'EncodingError' });
     fake.duration = 2.5;
     expect((await decodeAnyAudio(video, closed)).duration).toBeCloseTo(2.5);
+  });
+
+  it('a film with several sound tracks is not handed over whole: the browser picks a track of its own', async () => {
+    Object.assign(fake, { pieces: [], tracks: 2 });
+    const reads = vi.fn(async () => pieceBuffer(10));
+    await expect(decodeAnyAudio(video, context(reads))).rejects.toThrow();
+    expect(reads).not.toHaveBeenCalled();
   });
 
   it('keeps the part it read for who only listens to it', async () => {
@@ -529,6 +537,14 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     fake.whole = null;
     await expect(trackStereo(sound(), 1, undefined, 1)).rejects.toThrow(/clip\.mov.*silent/);
     expect(await trackStereo(sound(), 1, undefined, 5)).toBeNull();
+  });
+  it('a second decoder that stops where the first did is not the whole sound', async () => {
+    Object.assign(fake, { decodes: true, first: 0, pieces: [[0, 1], [1, 1]], fails: true, whole: pieceBuffer(2) });
+    expect((await trackStereo(sound(), 10))!.stopped!.at).toBeCloseTo(2);
+    Object.assign(fake, { decodes: false });
+    expect((await trackStereo(sound(), 10))!.stopped!.at).toBeCloseTo(2);
+    const song = new File(['x'], 'song.mp3', { type: 'audio/mpeg' });
+    await expect(laySong({ add: async () => {}, close() {} } as never, song, 10)).rejects.toThrow(/song\.mp3.*Nothing was saved/);
   });
   it('a montage shot that loses its sound midway is refused, and read another way when it can be', async () => {
     Object.assign(fake, { decodes: true, pieces: [[1.5, 0.2]], fails: true, whole: pieceBuffer(3) });

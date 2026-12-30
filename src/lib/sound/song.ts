@@ -25,9 +25,10 @@ export async function songStereo(song: File, seconds: number, { level = 1, fade,
   try {
     const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
     const track = await new Input({ source: new BlobSource(song), formats: ALL_FORMATS }).getPrimaryAudioTrack();
+    const short = (pcm: Stereo | null) => !pcm || (pcm.stopped && seconds - pcm.stopped.at > UNREAD_TAIL);
     let pcm = await read(track, false);
-    if (!pcm || (pcm.stopped && seconds - pcm.stopped.at > UNREAD_TAIL)) pcm = await read(track, true);
-    if (pcm) return pcm;
+    if (short(pcm)) pcm = await read(track, true);
+    if (pcm && !short(pcm)) return pcm;
   } catch (error) { cause = error; }
   throw soundLostError(song, cause, SONG_LOST);
 }

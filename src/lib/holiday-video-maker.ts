@@ -11,7 +11,7 @@
 import type { AudioBufferSource } from 'mediabunny';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { dropRender } from './decode/drop-render';
-import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
+import { progressOverRuns, SONG_LOST, soundLostError, withSoftwareRetry, type Acceleration } from './failure-text';
 import { RATE, addStereo, decodeAnyAudio, pushStereo } from './audio-io';
 import { shotStereo } from './sound/shot';
 import { songStereo } from './sound/song';
@@ -185,7 +185,7 @@ export const steadyBeats = (bpm: number, seconds: number): number[] => Array.fro
 export async function songBeats(song: File, ours: boolean, bpm?: number): Promise<Beats> {
   const ac = new AudioContext();
   let raw: AudioBuffer;
-  try { raw = await decodeAnyAudio(song, ac, true); } catch { throw Object.assign(new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`), { fileNames: [song.name] }); } finally { void ac.close(); }
+  try { raw = await decodeAnyAudio(song, ac, true); } catch (error) { throw soundLostError(song, error, SONG_LOST); } finally { void ac.close(); }
   if (ours && bpm) return { beats: steadyBeats(bpm, raw.duration), bpm, cue: 0, seconds: raw.duration };
   const rate = 22_050;
   const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * rate)), rate);

@@ -348,6 +348,19 @@ describe('Burn Subtitles without a usable subtitle file', () => {
     await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
     expect((page.burnSubtitles.mock.calls as unknown as [File, { text: string }[]][])[0][1].map((c) => c.text)).toEqual(['second']);
   });
+  it('a video picked while the subtitles of an earlier drop are read stays', async () => {
+    const page = open();
+    const subs = new File([SRT], 'a.srt');
+    let go!: () => void;
+    const gate = new Promise<void>((r) => { go = r; });
+    subs.arrayBuffer = async () => { await gate; return new TextEncoder().encode(SRT).buffer as ArrayBuffer; };
+    page.el('drop').fire('drop', { dataTransfer: { files: [subs, new File(['v'], 'A.mp4', { type: 'video/mp4' })] } });
+    pick(page.el('file'), new File(['v'], 'B.mp4', { type: 'video/mp4' }));
+    page.el('run').fire('click');
+    go();
+    await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
+    expect((page.burnSubtitles.mock.calls as unknown as [File][])[0][0].name).toBe('B.mp4');
+  });
   it.each(PAGE_LANGS)('a %s page asks for the file, offers to make one, and counts the refused press', async (lang) => {
     const page = open(lang);
     pick(page.el('file'), clip());

@@ -45,6 +45,14 @@ describe('edit export', () => {
     expect(urls).toEqual(['IMG_1.MOV', 'clip-2/IMG_1.MOV', 'clip-2/IMG_1.MOV']);
   });
 
+  it('the sound of a clip that has no picture in the film keeps its own path, and is no video asset', () => {
+    const one = [{ ...cuts[0], file: 'IMG_1.MOV', source: 1 }], o = { ...opts, song: 'IMG_1.MOV', songSource: 2 };
+    const x = toEditFCPXML(one, o);
+    expect(x.match(/<asset id="s1"[\s\S]*?src="([^"]+)"/)![1]).toBe('./clip-2/IMG_1.MOV');
+    expect(x.match(/<asset id="a/g)).toHaveLength(1);
+    expect(JSON.parse(toEditOTIO(one, o)).tracks.children[1].children[0].media_references.DEFAULT_MEDIA.target_url).toBe('clip-2/IMG_1.MOV');
+  });
+
   it('FCPXML: a name with & # ? is still XML and one path', () => {
     const x = toEditFCPXML([{ ...cuts[0], file: 'Tom & Ann #1?.mp4' }], { ...opts, song: 'R&B.m4a' });
     expect(x).toContain('src="./Tom%20%26%20Ann%20%231%3F.mp4"');

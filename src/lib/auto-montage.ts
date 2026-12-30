@@ -8,6 +8,7 @@
  * by the mean of their frames → the song's beats (detect_beats at 22.05 kHz mono) → the plan → each
  * shot decoded from its clip at 30 fps onto one canvas, cover-fit → the song under it, faded out.
  */
+import { SONG_LOST, soundLostError } from './failure-text';
 import { coverFrame } from './frame-size';
 import { canvasesAt } from './decode/frames-at';
 import { openVideo, type OpenedVideo } from './canvas-out';
@@ -95,7 +96,7 @@ async function scoreClip(p: Planner, clip: OpenedVideo, onFrame: () => void): Pr
 async function songBeats(p: Planner, song: File): Promise<{ beats: number[]; bpm: number; duration: number }> {
   const ac = new AudioContext();
   let raw: AudioBuffer;
-  try { raw = await decodeAnyAudio(song, ac, true); } catch { throw Object.assign(new Error(`${song.name}: this browser cannot decode it. MP3, M4A and WAV work.`), { fileNames: [song.name] }); } finally { void ac.close(); }
+  try { raw = await decodeAnyAudio(song, ac, true); } catch (error) { throw soundLostError(song, error, SONG_LOST); } finally { void ac.close(); }
   const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * 22_050)), 22_050);
   const n = off.createBufferSource();
   n.buffer = raw; n.connect(off.destination); n.start();

@@ -95,8 +95,9 @@ const mediabunny = {
     }
     async getPrimaryAudioTrack() {
       const { sound } = this.clip;
-      return sound ? { clip: this.clip, sampleRate: sound.rate, getFirstTimestamp: async () => 0, canDecode: async () => sound.decodes ?? true } : null;
+      return sound ? { clip: this.clip, sampleRate: sound.rate, getFirstTimestamp: async () => 0, computeDuration: async () => this.clip.duration, canDecode: async () => sound.decodes ?? true } : null;
     }
+    async getAudioTracks() { return [await this.getPrimaryAudioTrack()].filter(Boolean); }
     async computeDuration() { return this.clip.duration; }
   },
   CanvasSink: class {

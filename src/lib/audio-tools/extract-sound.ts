@@ -23,13 +23,13 @@ export function mixdown(channels: Float32Array[], mono: boolean): Float32Array[]
 type SoundOptions = Pick<EncodeOptions, 'container' | 'audioBitrate' | 'mono' | 'onProgress'>;
 
 /**
- * `orPart` false: a file read only partway is refused, not saved short.
+ * A file read only partway is refused, not saved short.
  * `encode` has registered the MP3 encoder by the time it asks for this.
  */
-export async function extractSound(file: File, o: SoundOptions, orPart = true): Promise<PieceSink> {
+export async function extractSound(file: File, o: SoundOptions): Promise<PieceSink> {
   if (o.container !== 'mp3' && o.container !== 'wav') throw new Error(NO_OGG_MESSAGE);
   const { Output, StreamTarget, Mp3OutputFormat, WavOutputFormat, AudioBufferSource } = await loadMediabunny();
-  const sound = await decodeAnyAudio(file, new OfflineAudioContext(2, 1, RATE), orPart).catch((error) => { throw soundDecodeError(error); });
+  const sound = await decodeAnyAudio(file, new OfflineAudioContext(2, 1, RATE)).catch((error) => { throw soundDecodeError(error); });
   const channels = mixdown(Array.from({ length: Math.min(2, sound.numberOfChannels) }, (_, c) => sound.getChannelData(c)), Boolean(o.mono));
 
   const sink = new PieceSink();

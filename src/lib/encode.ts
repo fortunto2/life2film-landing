@@ -732,7 +732,7 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       // canDecode() said yes and the sound decoder stopped partway: the browser's other decoder may read all of it.
       if (dropVideo && !options.trim && isDecoderStop(error) && (options.container === 'mp3' || options.container === 'wav')) {
         const { extractSound } = await import('./audio-tools/extract-sound');
-        buffer = await extractSound(file, options, false).catch(() => { throw describeFailure(error, tried); });
+        buffer = await extractSound(file, options).catch(() => { throw describeFailure(error, tried); });
         break;
       }
       const next = nextAttempt(error, attempt, canCopy);

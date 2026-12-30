@@ -69,7 +69,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
         </div>
         {kind !== 'christmas' && <label class="control"><input type="checkbox" id="captions" checked /><span class="muted">{words.captions}</span></label>}
         {kind === 'daily' && <label class="control"><input type="checkbox" id="daily" checked /><span class="muted">{words.daily}</span></label>}
-        <p class="muted small" id="songName" hidden><label class="pick"><span id="songText"></span><input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" class="sr-only" /></label></p>
+        <p class="muted small" id="songName" hidden><label class="pick"><span id="songText">{words.own}</span><input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" class="sr-only" /></label></p>
       </div>
     </div>
     <p class="muted small" id="count"></p>
@@ -344,7 +344,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
 
   el<HTMLSelectElement>('track').addEventListener('change', (e) => {
     choice++;
-    // Another song later: the name under the list opens the picker again.
+    // The line under the list opens the picker again: for another song, or after a picker closed with none.
+    el('songName').hidden = !own && (e.target as HTMLSelectElement).value !== 'own';
     if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
   });
   onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); const asked = ++choice; keep([f], ([kept]) => setOwn(kept, asked)); });
