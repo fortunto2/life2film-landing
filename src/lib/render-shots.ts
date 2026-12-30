@@ -51,7 +51,10 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
   // Refused before the picture is rendered. One clip's sound in memory at a time, here and below: ten long
   // clips read whole (no AudioDecoder) are gigabytes.
   const audioOf = (s: Shot) => ((s.speed || 1) === 1 ? opened[s.source_id - 1]?.audio ?? null : null);
-  if (clipSound) for (const audio of new Set(shots.map(audioOf))) { await requireSound(audio); releaseSound(audio); }
+  if (clipSound) for (const audio of new Set(shots.map(audioOf))) {
+    for (const s of shots) if (audioOf(s) === audio) await requireSound(audio, s.trim_start, s.trim_start + shotFrames(s) / FPS);
+    releaseSound(audio);
+  }
   const out = await canvasMp4(W, H, !!o.song || clipSound, acceleration);
   const { ctx, vsource, asource } = out;
   let iters: (ReturnType<typeof canvasesAt> | null)[] = [];

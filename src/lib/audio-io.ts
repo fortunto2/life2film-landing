@@ -84,9 +84,9 @@ function wholeSound(track: InputAudioTrack, file: File): Promise<Piece> {
  */
 export const releaseSound = (sound: Sound | null): void => { if (sound) whole.delete(sound.track); };
 
-/** Refuse a film whose sound cannot be read before its picture is rendered, not after. */
-export async function requireSound(sound: Sound | null): Promise<void> {
-  if (sound?.file && !(await decodes(sound.track))) await wholeSound(sound.track, sound.file);
+/** Refuse a film whose sound between two seconds cannot be read before its picture is rendered, not after. */
+export async function requireSound(sound: Sound | null, from = 0, to = Infinity): Promise<void> {
+  if (sound?.file && !(await decodes(sound.track)) && (await hasPackets(sound.track, from, to))) await wholeSound(sound.track, sound.file);
 }
 
 /** Whether the track has more than JITTER of sound between two seconds, decoded or not. */
@@ -140,7 +140,8 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
     if (!file) { tell(stop.error); return; }
     if (heard) gaveUp = stop;
   }
-  if (!file) return;
+  // Nothing was read and there is nothing to read: a part of the film with no sound in it is no loss.
+  if (!file || (!gaveUp && !(await hasPackets(track, from, to)))) return;
   let read: Piece;
   try {
     read = await wholeSound(track, file);

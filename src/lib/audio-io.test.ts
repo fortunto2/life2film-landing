@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { shotStereo } from './sound/shot';
-import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, hasPackets, streamStereo, trackStereo, type Sound } from './audio-io';
+import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, hasPackets, requireSound, streamStereo, trackStereo, type Sound } from './audio-io';
 import { splitScreen } from './split-screen';
 import { laySong } from './holiday-video-maker';
 import { insideBorder, redrawVideo } from './redraw';
@@ -178,8 +178,10 @@ vi.mock('./encode', async (original) => ({
     Conversion: { init: async () => ({ isValid: fake.copy !== null, execute: async () => {} }) },
     /** One packet a second over the first `packets` seconds. */
     EncodedPacketSink: class {
-      private at = (t: number) => (t >= 0 && t < fake.packets ? { timestamp: t, duration: 1 } : null);
-      getPacket = async (t: number) => fake.list ? fake.list.findLast((p) => p.timestamp <= t + 1e-9) ?? null : this.at(Math.min(Math.floor(t), fake.packets - 1));
+      // A sound that cannot be read has packets all the same.
+      private n = () => fake.packets || (fake.decodes && !fake.fails ? 0 : Math.ceil(fake.duration));
+      private at = (t: number) => (t >= 0 && t < this.n() ? { timestamp: t, duration: 1 } : null);
+      getPacket = async (t: number) => fake.list ? fake.list.findLast((p) => p.timestamp <= t + 1e-9) ?? null : this.at(Math.min(Math.floor(t), this.n() - 1));
       getFirstPacket = async () => this.at(0);
       getNextPacket = async (p: { timestamp: number }) => fake.list ? fake.list.find((q) => q.timestamp > p.timestamp) ?? null : this.at(p.timestamp + 1);
     },
@@ -560,6 +562,10 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     await expect(shotStereo(sound(), 0.5, 2.6)).rejects.toThrow(/clip\.mov.*silent/); // the second before it was read
     fake.packets = 2; // nothing to hear at second 5
     expect(await shotStereo(sound(), 1, 5)).toBeNull();
+    fake.whole = null; // and no way to read the rest: still no loss, before the render and in it
+    await expect(requireSound(sound(), 5, 6)).resolves.toBeUndefined();
+    expect(await shotStereo(sound(), 1, 5)).toBeNull();
+    await expect(requireSound(sound(), 1, 6)).rejects.toThrow(/clip\.mov.*silent/);
   });
   it('a decoder that gives only what is before the shot, then fails, has given nothing', async () => {
     Object.assign(fake, { decodes: true, fails: true, first: 0, pieces: [[4, 0.5]], packets: 10, whole: pieceBuffer(2) });

@@ -11,7 +11,7 @@ import { toolFailedProps } from '../track';
 import { changeVolume } from '../volume';
 import { languages } from '../../i18n';
 
-async function film(sound: 'aac' | 'opus'): Promise<File> {
+async function film(sound: 'aac' | 'opus', seconds = 1): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = new EncodedVideoPacketSource('avc');
@@ -25,6 +25,7 @@ async function film(sound: 'aac' | 'opus'): Promise<File> {
   const config = sound === 'aac'
     ? { codec: 'mp4a.40.2', description: new Uint8Array([0x11, 0x90]) }
     : { codec: 'opus', description: new Uint8Array([...new TextEncoder().encode('OpusHead'), 1, 2, 0x38, 1, 0x80, 0xbb, 0, 0, 0, 0, 0]) };
+  for (let t = 1; t < seconds; t++) await video.add(new EncodedPacket(idr, 'key', t, 1));
   await audio.add(new EncodedPacket(new Uint8Array([7, 7, 7, 7]), 'key', 0, 1), { decoderConfig: { numberOfChannels: 2, sampleRate: 48_000, ...config } });
   await output.finalize();
   return new File([target.buffer!], 'Anna.mp4', { type: 'video/mp4' });
@@ -51,6 +52,14 @@ describe('a film whose sound cannot be decoded here', () => {
     const error = await encode(file, { container: 'mp4' }).catch((e: unknown) => e) as Error;
     expect(error.message).toBe(SOUND_LOST.en.replace('{name}', 'Anna.mp4'));
     expect(JSON.stringify(toolFailedProps('run', error, file))).not.toContain('Anna');
+  });
+
+  it('is saved when the part asked for has no sound to lose', async () => {
+    const file = await film('opus', 4);
+    vi.stubGlobal('VideoEncoder', undefined);
+    const cut = (start: number) => encode(file, { container: 'mp4', trim: { start, end: start + 1 } });
+    await expect(cut(0)).rejects.toThrow(/silent/);
+    expect(await soundOf(await cut(2))).toBeNull();
   });
 
   it('is still converted when the person asked for no sound', async () => {
