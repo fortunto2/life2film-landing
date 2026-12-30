@@ -5,7 +5,7 @@
  */
 import {
   ALL_FORMATS, AudioSample, BlobSource, BufferTarget, CustomAudioDecoder, CustomAudioEncoder, EncodedAudioPacketSource, EncodedPacket,
-  EncodedPacketSink, EncodedVideoPacketSource, Input, Mp4OutputFormat, Output, registerDecoder, registerEncoder,
+  EncodedPacketSink, EncodedVideoPacketSource, Input, Mp4OutputFormat, Output, registerDecoder, registerEncoder, WebMOutputFormat,
 } from 'mediabunny';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { addMusic } from '../add-music';
@@ -61,30 +61,34 @@ const PICTURE = {
   vp9: { codec: 'vp09.00.10.08', codedWidth: 64, codedHeight: 64 },
 };
 
-/** An MP4 of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
-async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number] /* its sound left out between two seconds */, commentary?: number, commentaryFirst = false, commentaryEnds = seconds): Promise<File> {
+/** A second soundtrack: its level, whether it comes before the main one, and the seconds it is heard at. */
+interface Commentary { level: number; first?: boolean; at?: (t: number) => boolean }
+
+/** An MP4 (a WebM when the picture is VP9 and there is a commentary) of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
+async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number] /* its sound left out between two seconds */, commentary?: Commentary): Promise<File> {
   const target = new BufferTarget();
-  const output = new Output({ format: new Mp4OutputFormat(), target });
+  const webm = picture === 'vp9' && !!commentary, codec = webm ? 'opus' : 'aac';
+  const output = new Output({ format: webm ? new WebMOutputFormat() : new Mp4OutputFormat(), target });
   const video = picture && new EncodedVideoPacketSource(picture);
   if (video) output.addVideoTrack(video);
-  const audio = new EncodedAudioPacketSource('aac');
-  const second = commentary === undefined ? null : new EncodedAudioPacketSource('aac');
-  if (second && commentaryFirst) output.addAudioTrack(second, { disposition: { default: false } });
+  const audio = new EncodedAudioPacketSource(codec);
+  const second = !commentary ? null : new EncodedAudioPacketSource(codec);
+  if (second && commentary?.first) output.addAudioTrack(second, { disposition: { default: false } });
   output.addAudioTrack(audio);
-  if (second && !commentaryFirst) output.addAudioTrack(second);
+  if (second && !commentary?.first) output.addAudioTrack(second);
   await output.start();
   if (video) {
     for (let i = 0; i < seconds * 10; i++) await video.add(new EncodedPacket(new Uint8Array([0, 0, 0, 1, 0x65]), 'key', i / 10, 0.1), { decoderConfig: PICTURE[picture] });
     video.close();
   }
-  for (let t = 0; t < seconds; t += FRAME / RATE) if (!hole || t < hole[0] || t >= hole[1]) await audio.add(new EncodedPacket(packetOf(level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
+  for (let t = 0; t < seconds; t += FRAME / RATE) if (!hole || t < hole[0] || t >= hole[1]) await audio.add(new EncodedPacket(packetOf(level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig(codec) });
   audio.close();
   if (second) {
-    for (let t = 0; t < commentaryEnds; t += FRAME / RATE) await second.add(new EncodedPacket(packetOf(commentary!), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
+    for (let t = 0; t < seconds; t += FRAME / RATE) if (commentary!.at?.(t) ?? true) await second.add(new EncodedPacket(packetOf(commentary!.level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig(codec) });
     second.close();
   }
   await output.finalize();
-  return new File([target.buffer!], picture ? 'clip.mp4' : 'song.m4a', { type: 'video/mp4' });
+  return new File([target.buffer!], webm ? 'clip.webm' : picture ? 'clip.mp4' : 'song.m4a', { type: webm ? 'video/webm' : 'video/mp4' });
 }
 
 /** What a result holds: its container, pictures, and the level of its sound in each packet with the second it ends at. */
@@ -261,7 +265,7 @@ describe('volume', () => {
 
   it('a second soundtrack read whole does not cover for the first that was not', async () => {
     fallsSilent = 1;
-    const r = await changeVolume(await mp4(3, CLIP, 'avc', undefined, 0.4), 2);
+    const r = await changeVolume(await mp4(3, CLIP, 'avc', undefined, { level: 0.4 }), 2);
     expect(Math.abs(r.soundEndsAt! - 1)).toBeLessThan(0.1);
   });
 
@@ -324,22 +328,28 @@ describe('compress and convert', () => {
 
   it.each([[0, false], [1, false], [0, true], [1, true]])('a second soundtrack does not cover for the first, silent from second %s (commentary first: %s)', async (second, before) => {
     fallsSilent = second;
-    const film = await mp4(3, CLIP, 'avc', undefined, 0.4, before);
+    const film = await mp4(3, CLIP, 'avc', undefined, { level: 0.4, first: before });
     const run = () => encode(film, { container: 'mp4', audioBitrate: 96_000 });
     await expect(run()).rejects.toThrow(/sound/);
   });
 
   it.each([0.4, 0])('a healthy film keeps both its soundtracks, the second at level %s', async (level) => {
-    const blob = await encode(await mp4(3, CLIP, 'avc', undefined, level), { container: 'mp4', audioBitrate: 96_000 });
+    const blob = await encode(await mp4(3, CLIP, 'avc', undefined, { level }), { container: 'mp4', audioBitrate: 96_000 });
     const input = new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS });
     expect(await input.getAudioTracks()).toHaveLength(2);
   });
 
   it('a second soundtrack of a moment is no loss of the first, and stays', async () => {
-    const film = await mp4(3, CLIP, 'avc', undefined, 0.4, true, 0.01);
+    const film = await mp4(3, CLIP, 'avc', undefined, { level: 0.4, first: true, at: (t) => t < 0.01 });
     // its one packet is 21 ms: 16 of it are left after the cut
     const blob = await encode(film, { container: 'mp4', audioBitrate: 96_000, trim: { start: 0.005, end: 3 } });
     expect(await new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS }).getAudioTracks()).toHaveLength(2);
+  });
+
+  it('a commentary that is quiet inside the cut is not a lost one', async () => {
+    const film = await mp4(8, CLIP, 'vp9', undefined, { level: 0.4, at: (t) => t < 2 || t > 6 });
+    const { sound } = await inside(await encode(film, { container: 'webm', audioBitrate: 96_000, trim: { start: 3, end: 5 } }));
+    expect(sound.at(-1)!.until).toBeGreaterThan(1.9);
   });
 
   it('a short clip that lost most of its sound is refused by the second way too', async () => {
@@ -348,7 +358,7 @@ describe('compress and convert', () => {
   });
 
   it('a sound file is made of the film’s own soundtrack, not of the commentary before it', async () => {
-    const wav = await encode(await mp4(3, CLIP, 'avc', undefined, 0.4, true), { container: 'wav' });
+    const wav = await encode(await mp4(3, CLIP, 'avc', undefined, { level: 0.4, first: true }), { container: 'wav' });
     const samples = new Int16Array(await wav.slice(-200).arrayBuffer());
     expect(samples[0] / 32_768).toBeCloseTo(CLIP, 2);
   });

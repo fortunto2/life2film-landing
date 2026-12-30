@@ -16,7 +16,7 @@ export async function soundCutShort(result: Blob, source: InputAudioTrack, used:
   let due = used.filter((track) => track.isAudioTrack());
   if (written.length !== due.length) {
     // However short: here a track is only looked for, its loss is measured below.
-    const heard = await Promise.all(due.map(async (t) => (await t.getFirstTimestamp()) < end && (await t.computeDuration()) > start));
+    const heard = await Promise.all(due.map((track) => hasPackets(track, start, end, 0)));
     due = due.filter((_, i) => heard[i]);
   }
   if (written.length !== due.length) return true;
