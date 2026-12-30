@@ -8,6 +8,7 @@ import { discardResult, PieceSink } from './sink';
 import { soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
+import { marksOf } from './sound/add-sound';
 import { endedEarly } from './sound/cut-short';
 import { soundCodec } from './sound/sound-codec';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
@@ -100,7 +101,7 @@ export async function changeVolume(
     stopped = undefined;
     const source = new AudioSampleSource({ codec, bitrate: 192_000, transform: { numberOfChannels: 2, sampleRate: 48_000, process: louder } });
     // Before the conversion adds its own: the main sound stays ahead of a commentary.
-    output.addAudioTrack(source, { languageCode: await audio.getLanguageCode(), disposition: await audio.getDisposition() });
+    output.addAudioTrack(source, await marksOf(audio));
     const again = await Conversion.init({
       input, output, composable: true, trim: { start: first },
       audio: (track) => (others && track.id !== audio.id ? loud(track) : { discard: true }),

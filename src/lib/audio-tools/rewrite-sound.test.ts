@@ -5,9 +5,9 @@
  */
 import {
   ALL_FORMATS, AudioSample, BlobSource, BufferTarget, CustomAudioDecoder, CustomAudioEncoder, EncodedAudioPacketSource, EncodedPacket,
-  EncodedPacketSink, EncodedVideoPacketSource, Input, Mp4OutputFormat, Output, registerDecoder, registerEncoder, WebMOutputFormat,
+  EncodedPacketSink, EncodedVideoPacketSource, Input, InputTrack, Mp4OutputFormat, Output, registerDecoder, registerEncoder, WebMOutputFormat,
 } from 'mediabunny';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addMusic } from '../add-music';
 import { encode } from '../encode';
 import { changeVolume, limit } from '../volume';
@@ -68,6 +68,7 @@ const PICTURE = {
 
 /** A second soundtrack: its level, whether it comes before the main one, and the seconds it is heard at. */
 interface Commentary { level: number; first?: boolean; at?: (t: number) => boolean }
+afterEach(() => { vi.restoreAllMocks(); });
 
 /** An MP4 (a WebM when the picture is VP9 and there is a commentary) of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
 async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number] /* its sound left out between two seconds */, commentary?: Commentary): Promise<File> {
@@ -314,6 +315,14 @@ describe('volume', () => {
     dies.set(CLIP, 0);
     await expect(changeVolume(await mp4(2, CLIP, 'avc'), 2)).rejects.toThrow('Decoder failure');
   });
+});
+
+it.each(['volume', 'converter'])('a language of two letters is no reason to lose the film: %s', async (tool) => {
+  vi.spyOn(InputTrack.prototype, 'getLanguageCode').mockResolvedValue('en');
+  fallsSilent = 1; otherDoor = { level: CLIP, seconds: 3 };
+  const film = await mp4(3, CLIP, 'avc');
+  const blob = tool === 'volume' ? (await changeVolume(film, 1)).blob : await encode(film, { container: 'mp4', audioBitrate: 96_000 });
+  expect((await inside(blob)).sound.at(-1)!.until).toBeGreaterThan(2.9);
 });
 
 describe('volume of a film with two soundtracks', () => {
