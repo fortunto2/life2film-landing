@@ -7,11 +7,11 @@
 export const PROGRESS_GAP_S = 10;
 
 /** What to read when the line says `text` at second `now`: null for progress that was read a moment ago. */
-export function announcer(): (text: string, now: number) => string | null {
+export function announcer(): (text: string, now: number, error?: boolean) => string | null {
   let last = '', at = 0;
-  return (text, now) => {
-    // A line without a percent is an answer: «1.mp4: no picture» and «2.mp4: no picture» are two.
-    const words = !/[%٪]/.test(text) ? text : text.replace(/[\p{Nd}\s.,:%٪]+/gu, ' ').trim();
+  return (text, now, error = false) => {
+    // Two refusals are two, whatever they share: «1.mp4: no picture» and «2.mp4: no picture».
+    const words = error ? text : text.replace(/[\p{Nd}\s.,:%٪]+/gu, ' ').trim();
     if (words && words === last && now - at < PROGRESS_GAP_S) return null;
     [last, at] = [words, now];
     return text;
@@ -23,7 +23,7 @@ export function announceStatus(): void {
   if (!box || !text || !live) return;
   const next = announcer();
   const read = () => {
-    const said = next(box.hidden ? '' : text.textContent ?? '', performance.now() / 1000);
+    const said = next(box.hidden ? '' : text.textContent ?? '', performance.now() / 1000, box.classList.contains('err'));
     if (said !== null && said !== live.textContent) live.textContent = said;
   };
   new MutationObserver(read).observe(box, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });

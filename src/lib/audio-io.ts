@@ -102,10 +102,10 @@ export async function hasPackets(track: InputAudioTrack, from: number, to: numbe
  * read, or gives up partway, the rest comes from `wholeSound`. When that cannot read it either, a sound that
  * gave nothing is refused; for one that gave a part, `onStop` hears why it stopped and at which second.
  */
-export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void): AsyncGenerator<Piece> {
+export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void, forgiven = UNREAD_TAIL): AsyncGenerator<Piece> {
   let end = from, gaveUp: { error: unknown } | undefined;
   // What may be missing at the end: a clipped last packet, not a good part of a short shot.
-  const tail = Math.min(UNREAD_TAIL, (to - from) / 4);
+  const tail = Math.min(forgiven, (to - from) / 4);
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;

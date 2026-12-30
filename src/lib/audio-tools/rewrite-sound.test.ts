@@ -9,6 +9,7 @@ import {
 } from 'mediabunny';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { addMusic } from '../add-music';
+import { encode } from '../encode';
 import { changeVolume, limit } from '../volume';
 
 const RATE = 48_000;
@@ -18,7 +19,7 @@ const levelOf = (data: Uint8Array) => new Float32Array(data.slice(0, 4).buffer)[
 
 /** Seconds of a track after which its decoder throws; a level in the file picks the track. */
 const dies = new Map<number, number>();
-/** The second after which the decoder gives nothing more, and no error. */
+/** The second after which the decoder of the clip's own sound gives nothing more, and no error. */
 let fallsSilent = Infinity;
 beforeEach(() => { dies.clear(); fallsSilent = Infinity; });
 
@@ -28,7 +29,7 @@ registerDecoder(class extends CustomAudioDecoder {
   decode(packet: EncodedPacket) {
     const level = levelOf(packet.data);
     for (const [of, at] of dies) if (Math.abs(level - of) < 1e-3 && packet.timestamp >= at) throw new DOMException('Decoder failure', 'EncodingError');
-    if (packet.timestamp >= fallsSilent) return;
+    if (packet.timestamp >= fallsSilent && Math.abs(level - CLIP) < 1e-3) return;
     this.onSample(new AudioSample({
       data: new Float32Array(FRAME * 2).fill(level), format: 'f32-planar', numberOfChannels: 2, sampleRate: RATE, timestamp: packet.timestamp,
     }));
@@ -59,13 +60,15 @@ const PICTURE = {
 };
 
 /** An MP4 of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
-async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number]): Promise<File> {
+async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number], commentary?: number): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = picture && new EncodedVideoPacketSource(picture);
   if (video) output.addVideoTrack(video);
   const audio = new EncodedAudioPacketSource('aac');
   output.addAudioTrack(audio);
+  const second = commentary === undefined ? null : new EncodedAudioPacketSource('aac');
+  if (second) output.addAudioTrack(second);
   await output.start();
   if (video) {
     for (let i = 0; i < seconds * 10; i++) await video.add(new EncodedPacket(new Uint8Array([0, 0, 0, 1, 0x65]), 'key', i / 10, 0.1), { decoderConfig: PICTURE[picture] });
@@ -73,6 +76,10 @@ async function mp4(seconds: number, level: number, picture?: keyof typeof PICTUR
   }
   for (let t = 0; t < seconds; t += FRAME / RATE) if (!hole || t < hole[0] || t >= hole[1]) await audio.add(new EncodedPacket(packetOf(level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
   audio.close();
+  if (second) {
+    for (let t = 0; t < seconds; t += FRAME / RATE) await second.add(new EncodedPacket(packetOf(commentary!), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
+    second.close();
+  }
   await output.finalize();
   return new File([target.buffer!], picture ? 'clip.mp4' : 'song.m4a', { type: 'video/mp4' });
 }
@@ -213,6 +220,12 @@ describe('volume', () => {
     else await expect(without).rejects.toThrow(/clip\.mp4.*silent/);
   });
 
+  it('a second soundtrack read whole does not cover for the first that was not', async () => {
+    fallsSilent = 1;
+    const r = await changeVolume(await mp4(3, CLIP, 'avc', undefined, 0.4), 2);
+    expect(Math.abs(r.soundEndsAt! - 1)).toBeLessThan(0.1);
+  });
+
   it('a decoder that gives up part-way hands over to the other one, and the whole sound is louder', async () => {
     dies.set(CLIP, 1);
     otherDoor = { level: CLIP, seconds: 3 };
@@ -252,5 +265,16 @@ describe('volume', () => {
   it('a decoder that gives nothing fails, as there is no sound to change', async () => {
     dies.set(CLIP, 0);
     await expect(changeVolume(await mp4(2, CLIP, 'avc'), 2)).rejects.toThrow('Decoder failure');
+  });
+});
+
+describe('compress and convert', () => {
+  it.each(['mp4', 'wav'] as const)('a decoder that ends early and says nothing: %s is read another way, or refused', async (container) => {
+    fallsSilent = 1;
+    const film = await mp4(3, CLIP, 'avc');
+    const run = () => encode(film, { container, audioBitrate: 96_000 });
+    await expect(run()).rejects.toThrow(/sound/);
+    otherDoor = { level: CLIP, seconds: 3 };
+    expect((await inside(await run())).sound.at(-1)!.until).toBeGreaterThan(2.9);
   });
 });

@@ -18,8 +18,8 @@ describe('announcer', () => {
   });
   it('reads two refusals that differ by a number', () => {
     const next = announcer();
-    next('1.mp4 has no picture', 0);
-    expect(next('2.mp4 has no picture', 1)).toBe('2.mp4 has no picture');
+    next('1.mp4 has no picture', 0, true);
+    expect(next('2.mp4 has no picture', 1, true)).toBe('2.mp4 has no picture');
   });
   it('works in a language without Latin letters', () => {
     const next = announcer();

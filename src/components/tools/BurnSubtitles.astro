@@ -176,8 +176,10 @@ const words = WORDS[lang] ?? WORDS.en!;
     void openPreview();
     el('makeSubs').hidden = !video || cues.length > 0;
     if (busy || waiting || stale) return; // the line shows the run's progress
+    // One that came during a run waits here to be read.
+    const told = refused || refusal;
     refusal = '';
-    if (refused) status(refused, 0, true);
+    if (told) status(told, 0, true);
     else if (video && !cues.length) status(w.needSubs, 0);
     else hideStatus();
   }

@@ -559,6 +559,8 @@ const tune = TUNE[lang];
         track('result_saved', { placement: 'shot', format: 'mp4', method: options().method }, { shot: i + 1, seconds: Math.round(shot.end - shot.start) });
       } catch (error) {
         toolFailed('save', error, m.file);
+        // The line is on the page, which the viewer covers and takes out of reach.
+        if (viewer.open) viewer.close();
         status(error instanceof Error ? error.message : String(error), 1, true);
       } finally {
         if (button) button.textContent = label;

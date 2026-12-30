@@ -6,7 +6,7 @@
 import { soundCodec } from './sound/sound-codec';
 import { RATE, requireSound, soundPieces, type Stereo } from './audio-io';
 import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
-import { soundEnd, type SoundEnd } from './sound/sound-end';
+import { soundEnd, UNREAD_TAIL, type SoundEnd } from './sound/sound-end';
 import { gapless, soundAhead, type Piece } from './sound/timed';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -104,7 +104,7 @@ async function speedOnce(file: File, speed: number, keepSound: boolean, accelera
   await output.start();
 
   let stopped: Stereo['stopped'];
-  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio, 0, Infinity, (error, at) => { stopped = { error, at: at / speed }; }), speed), asource);
+  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio, 0, Infinity, (error, at) => { stopped = { error, at: at / speed }; }, UNREAD_TAIL * Math.min(1, speed)), speed), asource);
   try {
     // At high speed most frames would land on top of each other: keep at most 60 per output second.
     let lastOut = -Infinity;

@@ -112,6 +112,13 @@ const mediabunny = {
       for (const timestamp of times) { if (timestamp < from) missing++; yield timestamp < from ? null : { canvas: {}, timestamp }; }
     }
   },
+  /** The file has sound to the end of the film, whatever its decoder gives. */
+  EncodedPacketSink: class {
+    constructor(readonly track: { clip: Clip }) {}
+    async getPacket(at: number) { return { timestamp: Math.min(at, this.track.clip.duration), duration: Math.max(0, Math.min(0.1, this.track.clip.duration - at)) }; }
+    async getNextPacket() { return null; }
+    async getFirstPacket() { return { timestamp: 0, duration: 0.1 }; }
+  },
   AudioBufferSink: class {
     constructor(readonly track: { clip: Clip }) {}
     async *buffers() {
@@ -204,6 +211,13 @@ describe('speed', () => {
     expect(sound.rate).toBe(48_000);
     expect(Math.abs(heard(29.9) - 59.8)).toBeLessThan(4 / 44_100);
     expect(contexts).toBeLessThanOrEqual(4);
+  });
+
+  it('a missing end is measured in the slowed film: 0.6 s of it is 2.4 s there, and is told', async () => {
+    noOtherDoor = true;
+    const clip = () => file('a.mp4', { duration: 4, sound: { rate: 48_000, until: 3.4 } });
+    expect((await changeSpeed(clip(), 0.25, true)).soundEndsAt).toBeCloseTo(13.6, 0);
+    expect((await changeSpeed(clip(), 2, true)).soundEndsAt).toBeUndefined();
   });
 
   it('a decoder that gives up ends the sound, not the film', async () => {

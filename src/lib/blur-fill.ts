@@ -8,6 +8,7 @@ import { cannotDecodeVideoError, renderTwice, soundLostError, type Acceleration 
 import { drawFiltered } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
+import { soundCutShort } from './sound/cut-short';
 import { loadMediabunny, encodableCodec, playableAudio } from './encode';
 import { fitFactor, frameScale, scaled } from './frame-size';
 import { noteInput } from './source-facts';
@@ -51,6 +52,11 @@ export async function mp4Sound(input: Input, file: File) {
       if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
         throw soundLostError(file);
       }
+    },
+    /** The finished film, unless its sound came out shorter than the source's. */
+    async whole(film: Blob): Promise<Blob> {
+      if (toAac && sound && await soundCutShort(film, sound, Math.max(0, await input.getFirstTimestamp()))) throw soundLostError(file);
+      return film;
     },
   };
 }
@@ -110,8 +116,8 @@ async function blurOnce(file: File, shape: Shape, acceleration: Acceleration, on
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress(p);
   // The blurred edges let the picture before them through: a second run starts on clean canvases.
-  return executeCanvas(conversion, sink, track, [out, src, small], options, () => {
+  return sound.whole(await executeCanvas(conversion, sink, track, [out, src, small], options, () => {
     bctx.clearRect(0, 0, small.width, small.height);
     ctx.clearRect(0, 0, w, h);
-  });
+  }));
 }

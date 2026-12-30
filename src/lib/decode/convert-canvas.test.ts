@@ -15,7 +15,9 @@ let frozen = 0;
 let lost = (_: Canvas) => false;
 const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
-const audio = { id: 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
+/** The second the sound of the film just written ends at; the source's ends at 3 and starts at 2. */
+let writtenEnds = 1;
+const audio = { id: 2, computeDuration: async () => 3, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
 const frames: number[][] = [];
 const captions: string[] = [];
 let passes = 0;
@@ -45,12 +47,13 @@ class Output {
 }
 const library = {
   Input: class {
+    constructor(private o: { source: { blob: Blob } }) {}
     getVideoTracks() { return [video]; }
     getPrimaryVideoTrack() { return video; }
-    getPrimaryAudioTrack() { return audio; }
+    getPrimaryAudioTrack() { return this.o.source.blob === file ? audio : { ...audio, computeDuration: async () => writtenEnds }; }
     getFirstTimestamp() { return 2; }
   },
-  BlobSource: class {}, Output, Mp4OutputFormat: class {},
+  BlobSource: class { constructor(public blob: Blob) {} }, Output, Mp4OutputFormat: class {},
   StreamTarget: class { constructor(public stream: WritableStream) {} },
   Conversion: {
     init({ composable, output, audio: sound, video: picture, trim }: any) {
@@ -74,6 +77,8 @@ const library = {
     },
   },
   EncodedPacketSink: class {
+    async getPacket(t: number) { return { timestamp: t, duration: 0.5 }; }
+    async getNextPacket() { return null; }
     async *packets() {
       if (longClip) {
         for (let i = 0; i < 600; i++) yield { timestamp: 2 + i / 60, duration: 1 / 60 };
@@ -101,9 +106,9 @@ const library = {
   },
 };
 vi.mock('../encode', () => ({
-  loadMediabunny: async () => library, encodableCodec: () => 'avc', playableAudio: () => false,
+  loadMediabunny: async () => library, encodableCodec: () => 'avc', playableAudio: () => false, isFileLost: () => false,
 }));
-vi.mock('../source-facts', () => ({ noteInput() {} }));
+vi.mock('../source-facts', () => ({ noteInput() {}, lastSource: () => '' }));
 const file = new File([], 'clip.mp4');
 const filters = () => filterVideo(file, PRESETS.warm);
 const text = () => burnSubtitles(file, [
@@ -129,6 +134,14 @@ for (const [name, run, w, h] of [
     } finally { vi.unstubAllGlobals(); }
   });
 }
+
+test('a film whose sound came out shorter than its source is refused, not saved', async () => {
+  vi.stubGlobal('OffscreenCanvas', Canvas);
+  try {
+    writtenEnds = 0.4;
+    for (const run of [filters, text, () => blurFill(file, '1:1')]) await assert.rejects(run(), /clip\.mp4.*silent/);
+  } finally { writtenEnds = 1; vi.unstubAllGlobals(); }
+});
 
 test('only decoder stops retry and a discarded soundtrack preserves the original error', async () => {
   vi.stubGlobal('OffscreenCanvas', Canvas);

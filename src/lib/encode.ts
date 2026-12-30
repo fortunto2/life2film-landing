@@ -629,8 +629,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
   // A film whose sound has no decoder here (Safari before 26): a bitrate would make mediabunny decode it and,
   // failing that, drop it. Left alone it is copied; where a copy would not play, `soundByHand` reads it.
   const undecodable = Boolean(sourceAudio && !dropVideo && !(await sourceAudio.canDecode().catch(() => false)));
-  const soundByHand = undecodable && audioToAac;
-  const audio = options.discardAudio || soundByHand
+  let soundByHand = undecodable && audioToAac;
+  const soundOptions = () => options.discardAudio || soundByHand
     ? { discard: true as const }
     : {
         // Named whenever the sound is encoded: left to choose, mediabunny takes Opus where AAC is missing (sound-codec.ts).
@@ -639,13 +639,13 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
         ...(!undecodable && options.mono && { numberOfChannels: 1 }),
       };
 
-  const run = async (attempt: Attempt) => {
+  const run = async (attempt: Attempt): Promise<PieceSink | null> => {
     // A fresh input and output per attempt: a failed conversion leaves both half-consumed.
     const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
     noteInput(input);
     const sink = new PieceSink();
     const output = new Output({ format: format(), target: new StreamTarget(sink.stream(), { chunked: true }) });
-    const video = videoFor(attempt);
+    const video = videoFor(attempt), audio = soundOptions();
     const trim = attempt.nudgeStart
       ? { start: (options.trim?.start ?? 0) + 0.001, ...(options.trim && { end: options.trim.end }) }
       : options.trim;
@@ -688,7 +688,18 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     if (options.onProgress) conversion.onProgress = options.onProgress;
     if (feed) await feed.write(output, conversion);
     else await conversion.execute();
-    return sink.size ? sink : null;
+    if (!sink.size) return null;
+    if (sourceAudio && !feed) {
+      const { soundCutShort } = await import('./sound/cut-short'); // it reads through this file
+      const start = trim?.start ?? Math.max(0, await (dropVideo ? sourceAudio : input).getFirstTimestamp());
+      if (await soundCutShort(sink.blob(CONTAINER_MIME[options.container]), sourceAudio, start, trim?.end)) {
+        if (dropVideo) return (await import('./audio-tools/extract-sound')).extractSound(file, options);
+        if (options.container !== 'mp4' && options.container !== 'mov') throw soundLostError(file);
+        soundByHand = true;
+        return run(attempt);
+      }
+    }
+    return sink;
   };
 
   const audioTrack = dropVideo || options.discardAudio ? null : await input.getPrimaryAudioTrack().catch(() => null);

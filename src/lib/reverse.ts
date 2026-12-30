@@ -39,8 +39,9 @@ async function reversedSound(audio: Sound, duration: number): Promise<Stereo | n
   const stream = await streamStereo(audio, duration);
   if (!stream) return null;
   const length = Math.max(1, Math.round(duration * RATE));
-  const both: Stereo = [new Float32Array(length), new Float32Array(length)];
+  const both = [] as unknown as Stereo;
   try {
+    both.push(new Float32Array(length), new Float32Array(length));
     for (let at = 0; at < length; at += RATE) (await stream.read()).forEach((channel, c) => both[c].set(channel, at));
   } finally { await stream.close(); }
   for (const channel of both) channel.reverse();

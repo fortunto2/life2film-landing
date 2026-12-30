@@ -58,7 +58,6 @@ export async function changeVolume(
   /** The second of the film its sound was read to; before that, nothing was. */
   let heard = -1;
   const louder = (sample: AudioSample) => {
-    heard = Math.max(heard, sample.timestamp + sample.duration);
     const n = sample.numberOfFrames;
     const ch = sample.numberOfChannels;
     const data = new Float32Array(n * ch);
@@ -73,7 +72,14 @@ export async function changeVolume(
   const progress = (p: number) => onProgress?.(base + p * (1 - base));
 
   let { sink, format, output } = fresh();
-  const conversion = await Conversion.init({ input, output, audio: { process: louder, codec: await soundCodec(webm ? 'webm' : 'mp4') } });
+  const codec = await soundCodec(webm ? 'webm' : 'mp4');
+  const conversion = await Conversion.init({ input, output, audio: (track) => ({
+    codec,
+    process: (sample: AudioSample) => {
+      if (track.id === audio.id) heard = Math.max(heard, sample.timestamp + sample.duration);
+      return louder(sample);
+    },
+  }) });
   if (!conversion.isValid && !conversion.discardedTracks.length) throw new Error('This file cannot be rewritten in this browser.');
   // Valid with the sound alone: MPEG-4 Part 2 and Motion JPEG have no codec here, and the film came out without its picture.
   const picture = await input.getPrimaryVideoTrack();
@@ -93,7 +99,7 @@ export async function changeVolume(
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
     // the sound fed by hand, the rest of it read another way; the picture is copied again, whole.
     ({ sink, format, output } = fresh());
-    const codec = await soundCodec(webm ? 'webm' : 'mp4'), start = first;
+    const start = first;
     const again = await Conversion.init({ input, output, composable: true, trim: { start }, audio: { discard: true } });
     again.onProgress = progress;
     const source = new AudioSampleSource({ codec, bitrate: 192_000, transform: { numberOfChannels: 2, sampleRate: 48_000, process: louder } });
@@ -109,6 +115,7 @@ export async function changeVolume(
       await again.execute();
       await output.finalize();
     } catch (failed) {
+      await again.cancel().catch(() => {});
       await output.cancel().catch(() => {});
       throw failed;
     }

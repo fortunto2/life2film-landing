@@ -86,5 +86,5 @@ async function filterOnce(file: File, look: Look, acceleration: Acceleration, on
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
   sound.refuseLoss(conversion);
   conversion.onProgress = (p) => onProgress(p);
-  return executeCanvas(conversion, sink, track, [out, raw], options);
+  return sound.whole(await executeCanvas(conversion, sink, track, [out, raw], options));
 }
