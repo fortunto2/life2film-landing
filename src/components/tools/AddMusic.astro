@@ -192,8 +192,7 @@ const words = christmas ? { ...own, track: XMAS[lang] ?? XMAS.en! } : own;
       const keepOwn = Number(el<HTMLSelectElement>('own').value) || 0;
       track('result_saved', { placement: 'result', format: result.extension, own: result.keptOwn ? String(keepOwn) : '0', track: picked ?? 'own' }, { size_mb: Math.round(result.blob.size / 104_857.6) / 10 });
       const size = formatBytes(result.blob.size);
-      const short = result.covered < result.duration - 0.5;
-      const text = short
+      const text = result.short
         ? (result.keptOwn ? w.shortOwn : w.short).replace('{size}', size).replace('{at}', preciseClock(result.covered))
         : w.saved.replace('{size}', size);
       status(keepOwn > 0 && !result.keptOwn ? `${text} ${w.noOwn}` : text, 1);

@@ -184,6 +184,17 @@ describe('add music', () => {
     await expect(addMusic(await mp4(0.8, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^clip\.mp4.*silent/);
   });
 
+  it.each([
+    ['most of a short song is lost', 1, 1, 0.6, true],
+    ['the last moment of a long one is clipped', 10, 10, 9.2, false],
+    ['the song is shorter than the film', 3, 1, Infinity, true],
+    ['the song is shorter than the film, and clipped', 5, 4, 3.8, true],
+    ['the song is whole', 2, 3, Infinity, false],
+  ] as const)('says that the music ends early or keeps quiet: %s', async (_case, film, song, dead, short) => {
+    dies.set(SONG, dead);
+    expect((await addMusic(await mp4(film, CLIP, 'avc'), await mp4(song, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 0 })).short).toBe(short);
+  });
+
   it('sound that comes late is measured by its own length, not by the silence before it', async () => {
     dies.set(CLIP, 2.3);
     await expect(addMusic(await mp4(3, CLIP, 'avc', [0, 2.2]), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^clip\.mp4.*silent/);

@@ -30,6 +30,8 @@ export interface AddMusicResult {
   covered: number;
   /** The video's own sound was mixed in (false when asked but the video has none; one that cannot be read is refused). */
   keptOwn: boolean;
+  /** The film goes on without music from `covered`: the song is that short, or its end could not be read. */
+  short: boolean;
   duration: number;
 }
 
@@ -124,10 +126,14 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   options.onProgress?.(1);
 
   if (!sink.size) throw new Error('Nothing was written.');
+  const lost = !!song.stopped && !song.stopped.clipped;
+  // A song that is itself shorter than the film; one with a clipped last moment is as long as its track.
+  const reach = song.stopped?.clipped ? (await atrack.computeDuration()) - from : song.end;
   return {
     blob: sink.blob(webm ? 'video/webm' : 'video/mp4'),
     extension: webm ? 'webm' : 'mp4',
-    covered: song?.end ?? 0,
+    covered: song.end,
+    short: lost || reach < duration - 0.5,
     duration,
     keptOwn: !!own,
   };
