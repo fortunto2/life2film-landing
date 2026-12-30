@@ -12,6 +12,9 @@ describe('the line beside «Saved» when the sound ends early', () => {
     expect(line.startsWith('Saved. ')).toBe(true);
     expect(line).toContain('1:23');
     expect(line).not.toContain('{');
+    const starts = savedLine('Saved.', { soundStartsAt: 83 });
+    expect(starts).toContain('1:23');
+    expect(starts).not.toBe(line);
     expect(savedLine('Saved.', { soundEndsAt: 0 })).toContain('0:00');
   });
 

@@ -658,6 +658,8 @@ export interface ToolStatus {
   keptOriginal: string;
   /** Beside «Saved»: the sound decoder gave up at {at}, and the film is silent after it. */
   soundEnds: string;
+  /** The same for a reversed film: silent before {at}. */
+  soundStarts: string;
 }
 
 export const STATUS: Record<Lang, ToolStatus> = {
@@ -680,6 +682,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'Try a lower resolution, or keep the original.',
     keptOriginal: 'Already compressed optimally: a new copy came out {size}, larger, so the download is your original, unchanged.',
     soundEnds: 'The sound ends at {at}: this browser could not read the rest of it.',
+    soundStarts: 'The sound starts at {at}: this browser could not read what comes before.',
   },
   es: {
     reading: 'Leyendo el archivo…',
@@ -700,6 +703,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'Prueba una resolución menor, o quédate con el original.',
     keptOriginal: 'Ya está comprimido de forma óptima: una copia nueva salió de {size}, más grande, así que la descarga es tu original, sin cambios.',
     soundEnds: 'El sonido termina en {at}: este navegador no pudo leer el resto.',
+    soundStarts: 'El sonido empieza en {at}: este navegador no pudo leer lo anterior.',
   },
   pt: {
     reading: 'Lendo o arquivo…',
@@ -720,6 +724,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'Tente uma resolução menor, ou fique com o original.',
     keptOriginal: 'Já está comprimido da melhor forma: uma nova cópia saiu com {size}, maior, então o download é o seu original, sem mudanças.',
     soundEnds: 'O som termina em {at}: este navegador não conseguiu ler o resto.',
+    soundStarts: 'O som começa em {at}: este navegador não conseguiu ler o que vem antes.',
   },
   id: {
     reading: 'Membaca berkas…',
@@ -740,6 +745,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'Coba resolusi lebih rendah, atau pakai yang asli.',
     keptOriginal: 'Sudah terkompres optimal: salinan baru jadi {size}, lebih besar, jadi yang diunduh adalah berkas asli Anda tanpa perubahan.',
     soundEnds: 'Suaranya berakhir di {at}: peramban ini tidak bisa membaca sisanya.',
+    soundStarts: 'Suaranya mulai di {at}: peramban ini tidak bisa membaca bagian sebelumnya.',
   },
   ar: {
     reading: 'جارٍ قراءة الملف…',
@@ -760,6 +766,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'جرّب دقة أقل، أو أبقِ الملف الأصلي.',
     keptOriginal: 'مضغوط على النحو الأمثل أصلًا: خرجت النسخة الجديدة بحجم {size}، أي أكبر، لذا التنزيل هو ملفك الأصلي دون تغيير.',
     soundEnds: 'ينتهي الصوت عند {at}: لم يتمكن هذا المتصفح من قراءة الباقي.',
+    soundStarts: 'يبدأ الصوت عند {at}: لم يتمكن هذا المتصفح من قراءة ما قبله.',
   },
   ru: {
     reading: 'Читаем файл…',
@@ -780,6 +787,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'Попробуйте меньшее разрешение или оставьте оригинал.',
     keptOriginal: 'Уже сжат оптимально: новая копия вышла {size}, больше исходника, поэтому скачается ваш оригинал без изменений.',
     soundEnds: 'Звук заканчивается на {at}: этот браузер не смог прочитать остальное.',
+    soundStarts: 'Звук начинается с {at}: этот браузер не смог прочитать то, что раньше.',
   },
   tr: {
     reading: 'Dosya okunuyor…',
@@ -800,6 +808,7 @@ export const STATUS: Record<Lang, ToolStatus> = {
     tryLower: 'Daha düşük bir çözünürlük deneyin ya da özgün dosyayı saklayın.',
     keptOriginal: 'Zaten en iyi şekilde sıkıştırılmış: yeni kopya {size} çıktı, daha büyük, bu yüzden indirilen dosya özgün dosyanızdır, değişmeden.',
     soundEnds: 'Ses {at} noktasında bitiyor: bu tarayıcı gerisini okuyamadı.',
+    soundStarts: 'Ses {at} noktasında başlıyor: bu tarayıcı öncesini okuyamadı.',
   },
 };
 

@@ -12,7 +12,8 @@ import type { AudioBufferSource } from 'mediabunny';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { dropRender } from './decode/drop-render';
 import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
-import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
+import { RATE, addStereo, decodeAnyAudio, pushStereo } from './audio-io';
+import { shotStereo } from './sound/shot';
 import { songStereo } from './sound/song';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
@@ -215,7 +216,7 @@ export async function photoCanvas(file: File, W: number, H: number): Promise<Off
  */
 export async function shotSound(clip: Pick<OpenedVideo, 'audio'> | null, from: number, n: number): Promise<[Float32Array, Float32Array]> {
   const length = Math.round((n / FPS) * RATE);
-  const pcm = clip && (await trackStereo(clip.audio, n / FPS, undefined, from));
+  const pcm = clip && (await shotStereo(clip.audio, n / FPS, from));
   return [0, 1].map((c) => {
     const out = new Float32Array(length);
     if (pcm) out.set(pcm[c].subarray(0, length));

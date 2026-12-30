@@ -7,7 +7,7 @@
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { decodeAnyAudio } from './audio-io';
-import { noSoundEncoderError } from './failure-text';
+import { noSoundEncoderError, SONG_LOST, soundLostError } from './failure-text';
 import { openPhoto } from './photo';
 
 export type Shape = '9:16' | '16:9' | '1:1';
@@ -85,8 +85,8 @@ export async function makeSlideshow(photos: File[], o: SlideshowOptions): Promis
       node.connect(gain).connect(off.destination);
       node.start();
       song = await off.startRendering();
-    } catch {
-      throw new Error(`${o.music.name}: this browser cannot decode it. Try MP3 or M4A.`);
+    } catch (error) {
+      throw soundLostError(o.music, error, SONG_LOST);
     } finally {
       void ctx.close();
     }

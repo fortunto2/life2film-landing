@@ -3,6 +3,7 @@ import type { InputAudioTrack } from 'mediabunny';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { shotStereo } from './sound/shot';
 import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, streamStereo, trackStereo, type Sound } from './audio-io';
 import { splitScreen } from './split-screen';
 import { laySong } from './holiday-video-maker';
@@ -506,6 +507,12 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     expect(at(x, 0.1)).toBe(LEVEL);
     fake.whole = null;
     await expect(trackStereo(sound(), 1, undefined, 1.5)).rejects.toThrow(/clip\.mov.*silent/);
+  });
+  it('a montage shot that loses its sound midway is refused, and read another way when it can be', async () => {
+    Object.assign(fake, { decodes: true, pieces: [[1.5, 0.2]], fails: true, whole: pieceBuffer(3) });
+    expect(at((await shotStereo(sound(), 1, 1.5))![0], 0.6)).toBe(LEVEL);
+    fake.whole = null;
+    await expect(shotStereo(sound(), 1, 1.5)).rejects.toThrow(/clip\.mov.*silent/);
   });
   it('is the same through the streaming reader', async () => {
     const stream = (await streamStereo(sound(), 2))!;

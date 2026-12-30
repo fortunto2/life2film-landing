@@ -86,6 +86,10 @@ export function toEditFCPXML(cuts: Cut[], { title, rate, duration, song }: EditO
   const src = (name: string, folder = '') => `./${folder}${encodeURIComponent(name)}`;
   // AI-NOTE: a sped-up shot is written at its slot length from its in point (Final Cut plays it at
   // 1x); EDL and OTIO carry the speed. The planner rarely changes speed.
+  const second = files.flatMap(([, f], k) => (files.findIndex(([, name]) => name === f) < k ? [`clip-${k + 1}/${f}`] : []));
+  const note = second.length
+    ? `\n<!-- Two of your clips share a name. Put the second one in the folder named here, beside this file, or relink it: ${second.join(', ').replace(/-{2,}/g, '-')} -->`
+    : '';
   const assets = files.map(([id, f], k) =>
     `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f, files.findIndex(([, name]) => name === f) < k ? `clip-${k + 1}/` : '')}"/>\n    </asset>`);
   if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song)}"/>\n    </asset>`);
@@ -95,7 +99,7 @@ export function toEditFCPXML(cuts: Cut[], { title, rate, duration, song }: EditO
     return `            <asset-clip ref="${ref}" offset="${t(c.recIn)}" start="${t(c.srcIn)}" duration="${t(recLength(c))}" name="${esc(c.file)}">${under}</asset-clip>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE fcpxml>
+<!DOCTYPE fcpxml>${note}
 <fcpxml version="1.10">
   <resources>
     <format id="r1" name="FFVideoFormat" frameDuration="${tick}/${timebase}s"/>

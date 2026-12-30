@@ -25,6 +25,8 @@ let pictures: number[];
 let ahead: number;
 let refuseHardware: boolean;
 let cancelled: number;
+/** decodeAudioData cannot read the sound either. */
+let noOtherDoor: boolean;
 /** Whole soundtracks being decoded at once, now and at most. */
 let decoding: number, most: number;
 let sound: { rate: number; samples: number[]; closed: boolean };
@@ -54,6 +56,7 @@ class FakeOfflineContext {
   }
   /** The whole sound by the browser's own decoder: its sample at second t has the value t. */
   async decodeAudioData() {
+    if (noOtherDoor) throw new DOMException('Decoding failed', 'EncodingError');
     most = Math.max(most, ++decoding);
     await new Promise((r) => setTimeout(r, 2));
     decoding--;
@@ -144,7 +147,7 @@ const mediabunny = {
 vi.mock('../encode', async (original) => ({ ...(await original<object>()), loadMediabunny: async () => mediabunny, encodableCodec: async () => 'avc' }));
 
 beforeEach(() => {
-  pictures = []; ahead = 0; refuseHardware = false; cancelled = decoding = most = 0; sound = { rate: 0, samples: [], closed: false }; contexts = 0;
+  pictures = []; ahead = 0; refuseHardware = false; cancelled = decoding = most = 0; noOtherDoor = false; sound = { rate: 0, samples: [], closed: false }; contexts = 0;
   vi.stubGlobal('AudioBuffer', FakeAudioBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOfflineContext);
   vi.stubGlobal('OffscreenCanvas', class { getContext() { return { drawImage() {}, fillRect() {} }; } });
@@ -249,10 +252,17 @@ describe('Speed, Merge and Reverse', () => {
     expect(seen.at(-1)).toBe(1);
     expect(cancelled).toBe(1); // the first attempt's file is let go
   });
-  it('say where the sound ends when the decoder gave up', async () => {
+  it('read the rest another way when the decoder gives up', async () => {
+    const r = await changeSpeed(file('a.mp4', { duration: 2, sound: { rate: 48_000, until: 1, error: gaveUp() } }), 1, true);
+    expect(r.soundEndsAt).toBeUndefined();
+    expect(heard(0.5)).toBeCloseTo(0.5, 2);
+    expect(heard(1.5)).toBeCloseTo(1.5, 2);
+  });
+  it('say where the sound ends when nothing reads the rest', async () => {
+    noOtherDoor = true;
     const broken = (name: string) => file(name, { duration: 6, sound: { rate: 48_000, until: 2, error: gaveUp() } });
     expect((await changeSpeed(broken('a.mp4'), 2, true)).soundEndsAt).toBeCloseTo(1, 1);
-    expect((await reverseVideo(broken('a.mp4'), true)).soundEndsAt).toBeCloseTo(2, 1);
+    expect(await reverseVideo(broken('a.mp4'), true)).toMatchObject({ soundStartsAt: expect.closeTo(4, 1) }); // 0-2 s of 6, played last
     const { soundEnds } = await mergeVideos([holed(), broken('b.mp4')]);
     expect(soundEnds).toEqual([{ film: 1, soundEndsAt: expect.closeTo(2, 1) }]);
     expect((await changeSpeed(holed(), 2, true)).soundEndsAt).toBeUndefined();
@@ -270,7 +280,7 @@ describe('a failed merge', () => {
   it('an error that names a file says which name, so it can be kept out of analytics', async () => {
     const good = file('a.mp4', { duration: 1 });
     await expect(mergeVideos([good, file('Anna.mov', { duration: 1, decodes: false })]))
-      .rejects.toMatchObject({ message: 'This browser cannot decode Anna.mov (hevc).', fileNames: ['Anna.mov'] });
+      .rejects.toMatchObject({ message: expect.stringMatching(/^Anna\.mov: This browser cannot decode that video\./), fileNames: ['Anna.mov'] });
     await expect(mergeVideos([good, file('voice.mp4', { duration: 1, picture: false })]))
       .rejects.toMatchObject({ message: 'voice.mp4 has no picture.', fileNames: ['voice.mp4'] });
   });

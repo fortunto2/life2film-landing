@@ -380,6 +380,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   trackEl.addEventListener('keydown', (e) => {
     const i = Number((e.target as HTMLElement).closest<HTMLElement>('.blk')?.dataset.i ?? -1);
     if (i < 0 || dragging || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); seek(offsets(shots)[i]); return; }
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key], edge = ({ BracketLeft: 'start', BracketRight: 'end' } as const)[e.code as 'BracketLeft'];
     if (!step && !edge && e.key !== 'Delete' && e.key !== 'Backspace') return;
     e.preventDefault();

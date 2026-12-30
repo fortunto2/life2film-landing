@@ -92,10 +92,11 @@ function hintFor(userAgent: string): keyof typeof DECODE_HINTS {
   return /Chrome\//.test(userAgent) ? 'chromium' : 'other';
 }
 
-/** The sentence for a video this browser has no decoder for, with what the person can still change. */
-export function cannotDecodeVideoError(): Error {
+/** The refusal of a video this browser has no decoder for, with what the person can still change; `file` names one of several. */
+export function cannotDecodeVideoError(file?: { name: string }): Error {
   const hint = DECODE_HINTS[hintFor(typeof navigator === 'undefined' ? '' : navigator.userAgent)];
-  return inPageLanguage(Object.fromEntries(Object.entries(CANNOT_DECODE_VIDEO).map(([lang, text]) => [lang, `${text} ${hint[lang as Lang]}`])) as Record<Lang, string>);
+  const texts = Object.fromEntries(Object.entries(CANNOT_DECODE_VIDEO).map(([lang, text]) => [lang, `${file ? '{name}: ' : ''}${text} ${hint[lang as Lang]}`])) as Record<Lang, string>;
+  return Object.assign(inPageLanguage(texts, file?.name), file && { fileNames: [file.name] });
 }
 
 export const CANNOT_DECODE_VIDEO: Record<Lang, string> = {
@@ -301,6 +302,17 @@ function inPageLanguage(texts: Record<Lang, string>, name = ''): Error & { engli
 }
 
 export const noSoundEncoderError = (): Error => inPageLanguage(NO_SOUND_ENCODER);
+
+/** Add Music was asked to start the song after its end: the film would have no music. */
+export const SONG_STARTS_LATE: Record<Lang, string> = {
+  en: '{name}: the song is shorter than the start you chose, so the video would have no music. Choose an earlier start.',
+  ru: '{name}: песня короче выбранного начала, и видео осталось бы без музыки. Выберите начало раньше.',
+  es: '{name}: la canción es más corta que el inicio elegido, así que el vídeo se quedaría sin música. Elige un inicio anterior.',
+  pt: '{name}: a música é mais curta que o início escolhido, então o vídeo ficaria sem música. Escolha um início mais cedo.',
+  id: '{name}: lagu ini lebih pendek dari titik mulai yang dipilih, jadi videonya akan tanpa musik. Pilih titik mulai yang lebih awal.',
+  tr: '{name}: şarkı seçtiğiniz başlangıçtan kısa, bu yüzden videoda müzik olmazdı. Daha erken bir başlangıç seçin.',
+  ar: '{name}: الأغنية أقصر من نقطة البداية التي اخترتها، فكان الفيديو سيبقى بلا موسيقى. اختر بداية أبكر.',
+};
 
 /**
  * The refusal for `file`, in the page's language. A lost file, a full memory and a page from before a

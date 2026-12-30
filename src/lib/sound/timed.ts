@@ -40,6 +40,13 @@ export async function* gapless(pieces: AsyncIterable<Piece>): AsyncGenerator<Aud
   }
 }
 
+/** The same with each piece's second in the film, counted from the track's second `from`. */
+export async function* gaplessFrom(pieces: AsyncIterable<Piece>, from: number): AsyncGenerator<Piece> {
+  const shifted = async function* () { for await (const { buffer, timestamp } of pieces) yield { buffer, timestamp: timestamp - from }; };
+  let at = 0;
+  for await (const buffer of gapless(shifted())) { yield { buffer, timestamp: at }; at += buffer.duration; }
+}
+
 /**
  * `until(t)` before the picture of second `t`, and `until(Infinity)` at the end, which closes the source. The
  * MP4 writer holds one track's packets until the other reaches their time: a film whose sound came after its

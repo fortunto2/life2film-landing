@@ -121,7 +121,6 @@ export function pickSong(files: File[], song: File | null): { clips: File[]; son
 
 /** The clip whose sound the montage is cut to when nobody gave a song: the largest one that has a sound track. */
 export async function clipWithSound(clips: File[], opened: Pick<OpenedVideo, 'input'>[]): Promise<File | null> {
-  // The track itself, not `OpenedVideo.audio`: that is null for sound WebCodecs cannot decode, and `decodeAnyAudio` often can.
   const tracks = await Promise.all(opened.map((o) => o.input.getPrimaryAudioTrack()));
   return clips.reduce<File | null>((a, b, i) => (tracks[i] && (!a || b.size > a.size) ? b : a), null);
 }

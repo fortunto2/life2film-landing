@@ -3,10 +3,11 @@
  * song under the whole film (faded over its last 1.5 s) and optionally each shot's own sound.
  * Shared by the auto montage (shots from the planner) and the video editor (shots from the timeline).
  */
-import { RATE, pushStereo, requireSound, trackStereo } from './audio-io';
+import { RATE, pushStereo, releaseSound, requireSound } from './audio-io';
 import { FPS, canvasMp4, type OpenedVideo } from './canvas-out';
 import { dropRender } from './decode/drop-render';
 import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
+import { shotStereo } from './sound/shot';
 import { songStereo } from './sound/song';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
@@ -47,7 +48,10 @@ export function renderShots(opened: OpenedVideo[], shots: Shot[], o: RenderOptio
 async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions, acceleration: Acceleration): Promise<{ blob: Blob; duration: number }> {
   const { W, H } = o;
   const clipSound = !!o.keepClipSound && shots.some((s) => opened[s.source_id - 1]?.audio);
-  if (clipSound) for (const i of new Set(shots.map((s) => s.source_id - 1))) await requireSound(opened[i]?.audio ?? null);
+  // Refused before the picture is rendered. One clip's sound in memory at a time, here and below: ten long
+  // clips read whole (no AudioDecoder) are gigabytes.
+  const audioOf = (s: Shot) => ((s.speed || 1) === 1 ? opened[s.source_id - 1]?.audio ?? null : null);
+  if (clipSound) for (const audio of new Set(shots.map(audioOf))) { await requireSound(audio); releaseSound(audio); }
   const out = await canvasMp4(W, H, !!o.song || clipSound, acceleration);
   const { ctx, vsource, asource } = out;
   let iters: (ReturnType<typeof canvasesAt> | null)[] = [];
@@ -75,11 +79,12 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
     let any = false;
     if (clipSound) {
       let at = 0;
-      for (const s of shots) {
+      for (const [k, s] of shots.entries()) {
         const frames = shotFrames(s);
-        const a = opened[s.source_id - 1]?.audio;
-        if (a && (s.speed || 1) === 1) {
-          const pcm = await trackStereo(a, frames / FPS, undefined, s.trim_start);
+        const a = audioOf(s);
+        if (a) {
+          const pcm = await shotStereo(a, frames / FPS, s.trim_start);
+          if (!shots.slice(k + 1).some((later) => audioOf(later) === a)) releaseSound(a);
           if (pcm) { mixInto(L, pcm[0], Math.round((at / FPS) * RATE)); mixInto(R, pcm[1], Math.round((at / FPS) * RATE)); any = true; }
         }
         at += frames;

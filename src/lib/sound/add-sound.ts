@@ -26,16 +26,22 @@ export async function addSound(input: Input, file: File, cut: { start?: number; 
     async write(output: Output, picture: Conversion): Promise<void> {
       const source = new AudioBufferSource({ codec, bitrate });
       output.addAudioTrack(source);
-      await output.start();
-      const sound = pcm && soundBeside(source, pcm[0], pcm[1]);
-      if (!sound) source.close();
-      for (let at = 0; at < end - start; at += STEP) {
-        await sound?.(at);
-        await picture.execute({ until: at + STEP });
+      try {
+        await output.start();
+        const sound = pcm && soundBeside(source, pcm[0], pcm[1]);
+        if (!sound) source.close();
+        for (let at = 0; at < end - start; at += STEP) {
+          await sound?.(at);
+          await picture.execute({ until: at + STEP });
+        }
+        await sound?.(Infinity);
+        await picture.execute();
+        await output.finalize();
+      } catch (error) {
+        // `composable` leaves the output to us; the next attempt opens its own.
+        await output.cancel().catch(() => {});
+        throw error;
       }
-      await sound?.(Infinity);
-      await picture.execute();
-      await output.finalize();
     },
   };
 }

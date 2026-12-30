@@ -8,7 +8,7 @@ import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { RATE, type Sound } from './audio-io';
 import { noteSource, sourceFacts } from './source-facts';
-import { cannotDecodeVideoError, decodeElsewhereHint, noSoundEncoderError } from './failure-text';
+import { cannotDecodeVideoError, noSoundEncoderError } from './failure-text';
 
 export const FPS = 30;
 
@@ -30,10 +30,7 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error(named ? `${file.name}: no picture.` : 'That file has no picture.');
-  if (!(await video.canDecode())) {
-    if (!named) throw cannotDecodeVideoError();
-    throw new Error(`${file.name}: this browser cannot decode it. ${decodeElsewhereHint(typeof navigator === 'undefined' ? '' : navigator.userAgent)}`);
-  }
+  if (!(await video.canDecode())) throw cannotDecodeVideoError(named ? file : undefined);
   const track = await input.getPrimaryAudioTrack();
   const audio = track && { track, file };
   const width = video.displayWidth - (video.displayWidth % 2), height = video.displayHeight - (video.displayHeight % 2);

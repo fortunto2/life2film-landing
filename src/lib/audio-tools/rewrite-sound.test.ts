@@ -39,7 +39,9 @@ registerEncoder(class extends CustomAudioEncoder {
   encode(sample: AudioSample) {
     const plane = new Float32Array(sample.numberOfFrames);
     sample.copyTo(plane, { planeIndex: 0, format: 'f32-planar' });
-    this.onPacket(new EncodedPacket(packetOf(plane[0]), 'key', sample.timestamp, sample.duration), { decoderConfig: soundConfig(this.codec) });
+    for (let i = 0; i < plane.length; i += FRAME) {
+      this.onPacket(new EncodedPacket(packetOf(plane[i]), 'key', sample.timestamp + i / RATE, Math.min(FRAME, plane.length - i) / RATE), { decoderConfig: soundConfig(this.codec) });
+    }
   }
   flush() {}
   close() {}
@@ -54,7 +56,7 @@ const PICTURE = {
 };
 
 /** An MP4 of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
-async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE): Promise<File> {
+async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number]): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = picture && new EncodedVideoPacketSource(picture);
@@ -66,7 +68,7 @@ async function mp4(seconds: number, level: number, picture?: keyof typeof PICTUR
     for (let i = 0; i < seconds * 10; i++) await video.add(new EncodedPacket(new Uint8Array([0, 0, 0, 1, 0x65]), 'key', i / 10, 0.1), { decoderConfig: PICTURE[picture] });
     video.close();
   }
-  for (let t = 0; t < seconds; t += FRAME / RATE) await audio.add(new EncodedPacket(packetOf(level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
+  for (let t = 0; t < seconds; t += FRAME / RATE) if (!hole || t < hole[0] || t >= hole[1]) await audio.add(new EncodedPacket(packetOf(level), 'key', t, FRAME / RATE), { decoderConfig: soundConfig('aac') });
   audio.close();
   await output.finalize();
   return new File([target.buffer!], picture ? 'clip.mp4' : 'song.m4a', { type: 'video/mp4' });
@@ -101,7 +103,35 @@ class FakeAudioBuffer {
   copyToChannel(from: Float32Array, c: number) { this.data[c].set(from); }
   copyFromChannel(to: Float32Array, c: number, at = 0) { to.set(this.data[c].subarray(at, at + to.length)); }
 }
-Object.assign(globalThis, { AudioBuffer: FakeAudioBuffer });
+/** What decodeAudioData reads: a level for the whole of a sound, or nothing. */
+let otherDoor: { level: number; seconds: number } | null = null;
+beforeEach(() => { otherDoor = null; });
+/** Lays its sources out by the second; everything here is 48 kHz. */
+class FakeContext {
+  destination = {};
+  private readonly nodes: Array<{ buffer: FakeAudioBuffer | null; when: number; offset: number }> = [];
+  constructor(private readonly channels: number, private readonly length: number) {}
+  async decodeAudioData() {
+    if (!otherDoor) throw new DOMException('Decoding failed', 'EncodingError');
+    const b = new FakeAudioBuffer({ length: otherDoor.seconds * RATE, numberOfChannels: 2, sampleRate: RATE });
+    for (const c of [0, 1]) b.getChannelData(c).fill(otherDoor.level);
+    return b;
+  }
+  createBufferSource() {
+    const node = { buffer: null as FakeAudioBuffer | null, when: 0, offset: 0, connect() {}, start(when = 0, offset = 0) { node.when = when; node.offset = offset; } };
+    this.nodes.push(node);
+    return node;
+  }
+  async startRendering() {
+    const out = new FakeAudioBuffer({ length: this.length, numberOfChannels: this.channels, sampleRate: RATE });
+    for (const { buffer, when, offset } of this.nodes) for (let c = 0; c < this.channels; c++) {
+      const from = buffer!.getChannelData(c).subarray(Math.round(offset * RATE)), to = out.getChannelData(c), at = Math.round(when * RATE);
+      for (let i = 0; i < from.length && at + i < to.length; i++) to[at + i] += from[i];
+    }
+    return out;
+  }
+}
+Object.assign(globalThis, { AudioBuffer: FakeAudioBuffer, OfflineAudioContext: FakeContext });
 
 const CLIP = 0.2, SONG = 0.5;
 
@@ -129,18 +159,31 @@ describe('add music', () => {
     expect(sound.at(-1)!.until).toBeGreaterThan(0.95);
   });
 
-  it('the clip’s own sound may give up too: the music goes on over the whole clip', async () => {
-    dies.set(CLIP, 1);
-    const r = await addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 });
-    expect(r.covered).toBeCloseTo(2, 1);
+  it('the clip’s own sound that ends early is refused, and nothing is lost when another decoder reads it', async () => {
+    dies.set(CLIP, 0.5);
+    const clip = await mp4(2, CLIP, 'avc');
+    await expect(addMusic(clip, await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^clip\.mp4.*silent/);
+    otherDoor = { level: CLIP, seconds: 2 };
+    const { sound } = await inside((await addMusic(clip, await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).blob);
+    for (const { level, until } of sound) if (until < 2) expect(level).toBeCloseTo(SONG + CLIP, 3);
+  });
+
+  it('a start past the end of the song is refused, not saved without music', async () => {
+    await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 60, fadeOut: 0 })).rejects.toThrow(/shorter than the start/);
+  });
+
+  it('a hole in the music stays a hole, with the clip’s own sound under it', async () => {
+    const r = await addMusic(await mp4(3, CLIP, 'avc'), await mp4(3, SONG, undefined, [1, 2]), { musicStart: 0, fadeOut: 0, keepOwn: 1 });
     const { sound } = await inside(r.blob);
-    expect(sound[10].level).toBeCloseTo(SONG + CLIP, 3);
-    expect(sound.at(-1)!.level).toBeCloseTo(SONG, 3);
+    const at = (t: number) => sound.find((s) => s.until > t)!.level;
+    expect(at(0.5)).toBeCloseTo(SONG + CLIP, 3);
+    expect(at(1.5)).toBeCloseTo(CLIP, 3);
+    expect(at(2.5)).toBeCloseTo(SONG + CLIP, 3);
   });
 
   it('music that gives no sound at all is a failure, not a clip saved without it', async () => {
     dies.set(SONG, 0);
-    await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0 })).rejects.toThrow('cannot decode aac');
+    await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0 })).rejects.toThrow(/^song\.m4a.*no music/);
   });
 });
 
@@ -152,11 +195,22 @@ describe('volume', () => {
     for (const { level } of sound) expect(level).toBeCloseTo(CLIP * 2, 3);
   });
 
+  it('a decoder that gives up part-way hands over to the other one, and the whole sound is louder', async () => {
+    dies.set(CLIP, 1);
+    otherDoor = { level: CLIP, seconds: 3 };
+    const r = await changeVolume(await mp4(3, CLIP, 'avc'), 2);
+    const { sound } = await inside(r.blob);
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    for (const { level } of sound) expect(level).toBeCloseTo(CLIP * 2, 2);
+    expect(r.soundEndsAt).toBeUndefined();
+  });
+
   it('a decoder that gives up part-way costs the rest of the sound, not the film', async () => {
     dies.set(CLIP, 1);
     for (const gain of [2, 'auto'] as const) {
       const done: number[] = [];
       const r = await changeVolume(await mp4(3, CLIP, 'avc'), gain, (f) => done.push(f));
+      expect(Math.abs(r.soundEndsAt! - 1)).toBeLessThan(0.1);
       const { pictures, sound } = await inside(r.blob);
       expect(pictures).toBe(30);
       expect(sound.at(-1)!.until).toBeGreaterThan(0.9);

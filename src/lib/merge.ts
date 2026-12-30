@@ -7,7 +7,7 @@
  * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
 import { RATE, releaseSound, requireSound, soundPieces, type Sound } from './audio-io';
-import { noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
+import { cannotDecodeVideoError, noSoundEncoderError, renderTwice, type Acceleration } from './failure-text';
 import { soundEnd } from './sound/sound-end';
 import { slice, soundAhead } from './sound/timed';
 import { PieceSink } from './sink';
@@ -73,13 +73,14 @@ async function mergeOnce(files: File[], acceleration: Acceleration, onProgress: 
     inputs.map(async (input, i) => {
       const video = await input.getPrimaryVideoTrack();
       if (!video) throw about(files[i], (name) => `${name} has no picture.`);
-      if (!(await video.canDecode())) throw about(files[i], (name) => `This browser cannot decode ${name} (${video.codec ?? 'unknown codec'}).`);
+      if (!(await video.canDecode())) throw cannotDecodeVideoError(files[i]);
       const track = await input.getPrimaryAudioTrack();
       const audio = track && { track, file: files[i] };
       return { video, audio, duration: await input.computeDuration() };
     }),
   );
   // One film at a time, none kept: where the whole sound has to be decoded to know, ten films would fill the memory.
+  // Decoded again for the film: a minute there is less than a long render that ends in a refusal.
   for (const { audio } of clips) { await requireSound(audio); releaseSound(audio); }
   const total = clips.reduce((s, c) => s + c.duration, 0);
 

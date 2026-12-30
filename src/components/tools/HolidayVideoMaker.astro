@@ -341,7 +341,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   }
 
   el<HTMLSelectElement>('track').addEventListener('change', (e) => {
-    if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
+    // Asked again each time: the list is the only way to another song of one's own. Closing the picker keeps the last.
+    if ((e.target as HTMLSelectElement).value === 'own') el<HTMLInputElement>('song').click();
   });
   onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); keep([f], ([kept]) => setOwn(kept)); });
   if (kind === 'daily') el('daily').addEventListener('change', () => { oneShotADay(); render(); void loadFirst(); });

@@ -89,26 +89,37 @@ export async function requireSound(sound: Sound | null): Promise<void> {
 }
 
 /**
- * Decoded pieces of the sound from second `from` to `to`, each with its timestamp. What the decoder read
- * before it gave up is kept, and `onStop` hears why it stopped and at which second; a sound it could not read at all comes
- * from `wholeSound`.
+ * Decoded pieces of the sound from second `from` to `to`, each with its timestamp. Where the decoder cannot
+ * read, or gives up partway, the rest comes from `wholeSound`. When that cannot read it either, a sound that
+ * gave nothing is refused; for one that gave a part, `onStop` hears why it stopped and at which second.
  */
 export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void): AsyncGenerator<Piece> {
+  let end = from, gaveUp: { error: unknown } | undefined;
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
-    let heard = false, end = from, stop: { error: unknown } | undefined;
+    let heard = false, stop: { error: unknown } | undefined;
     for await (const piece of decodedUntilFailure(new AudioBufferSink(track).buffers(from, to), (error) => { stop = { error }; })) {
       heard = true;
       end = piece.timestamp + piece.buffer.duration;
       yield piece;
     }
     if (!stop) return;
-    if (heard || !file) { onStop?.(stop.error, end); return; }
+    if (!file) { onStop?.(stop.error, end); return; }
+    if (heard) gaveUp = stop;
   }
   if (!file) return;
-  const { buffer, timestamp } = await wholeSound(track, file);
+  let read: Piece;
+  try {
+    read = await wholeSound(track, file);
+  } catch (error) {
+    if (!gaveUp || isFileLost(error)) throw error;
+    onStop?.(gaveUp.error, end);
+    return;
+  }
+  const { buffer, timestamp } = read;
   const { sampleRate, numberOfChannels } = buffer;
-  for (let i = Math.max(0, Math.floor(from - timestamp)) * sampleRate; i < buffer.length && timestamp + i / sampleRate < to; i += sampleRate) {
+  const first = gaveUp ? Math.round((end - timestamp) * sampleRate) : Math.floor(from - timestamp) * sampleRate;
+  for (let i = Math.max(0, first); i < buffer.length && timestamp + i / sampleRate < to; i += sampleRate) {
     const piece = new AudioBuffer({ length: Math.min(sampleRate, buffer.length - i), numberOfChannels, sampleRate });
     for (let c = 0; c < numberOfChannels; c++) piece.getChannelData(c).set(buffer.getChannelData(c).subarray(i, i + piece.length));
     yield { buffer: piece, timestamp: timestamp + i / sampleRate };
@@ -194,17 +205,22 @@ async function finish(off: OfflineAudioContext): Promise<[Float32Array, Float32A
   return [r.getChannelData(0), r.getChannelData(1)];
 }
 
-/** Prime once before choosing the output tracks. The owner returns the iterator even on a failed picture. */
-export async function streamStereo(sound: Sound | null, duration: number, gain?: (t: number) => number, onStop?: (stopped: Stereo['stopped']) => void) {
+/** Second 0 is the track's `from`. Prime once before choosing the output tracks. The owner returns the iterator even on a failed picture. */
+export async function streamStereo(sound: Sound | null, duration: number, gain?: (t: number) => number, onStop?: (stopped: NonNullable<Stereo['stopped']>) => void, from = 0) {
   if (!sound) return null;
   let end = 0, at = 0, base = 0;
   let stopped: Stereo['stopped'];
-  const input = soundPieces(sound, 0, duration, error => {
+  const input = soundPieces(sound, from, from + duration, error => {
     stopped = { at: Math.max(0, end), error };
     onStop?.(stopped);
     report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
   });
-  let next = await input.next();
+  const pull = async () => {
+    const piece = await input.next();
+    if (!piece.done) piece.value = { ...piece.value, timestamp: piece.value.timestamp - from };
+    return piece;
+  };
+  let next = await pull();
   if (next.done) return null;
   let runs: {
     start: number; frames: number; sampleRate: number; numberOfChannels: number;
@@ -225,7 +241,7 @@ export async function streamStereo(sound: Sound | null, duration: number, gain?:
       run.parts.push({ first: run.frames, buffer });
       run.frames += buffer.length;
       end = timestamp + buffer.duration;
-      next = await input.next();
+      next = await pull();
     }
     const lead = Math.min(now, 2), off = new OfflineAudioContext(2, lead * RATE + length, RATE);
     let cursor = base;
@@ -260,7 +276,10 @@ export async function streamStereo(sound: Sound | null, duration: number, gain?:
     return pcm;
   }
   return {
-    get stopped() { return stopped; }, read, close: () => input.return(undefined),
+    get stopped() { return stopped; },
+    /** The second the sound read so far ends at. */
+    get end() { return Math.min(end, duration); },
+    read, close: () => input.return(undefined),
     async send(source: AudioBufferSource | null, time: number) {
       if (!source) return;
       while (at < total && at <= time * RATE) await addStereo(source, ...await read());

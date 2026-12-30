@@ -10,6 +10,8 @@ import { fill, toolStrings } from '../strings';
 export interface SoundEnd {
   /** The second of the RESULT its sound ends at; there only when the decoder gave up with more to read. */
   soundEndsAt?: number;
+  /** The same for a film played backwards: what could not be read is its beginning. */
+  soundStartsAt?: number;
 }
 
 /** How much of the end may go unread without a word, in seconds: a clipped last packet is common. */
@@ -21,6 +23,7 @@ export function soundEnd(stopped: Stereo['stopped'], duration: number): SoundEnd
 }
 
 /** The tool's «Saved» line, and where the sound ends when it ends early. */
-export function savedLine(saved: string, { soundEndsAt }: SoundEnd): string {
+export function savedLine(saved: string, { soundEndsAt, soundStartsAt }: SoundEnd): string {
+  if (soundStartsAt !== undefined) return `${saved} ${fill(toolStrings().soundStarts, { at: preciseClock(soundStartsAt) })}`;
   return soundEndsAt === undefined ? saved : `${saved} ${fill(toolStrings().soundEnds, { at: preciseClock(soundEndsAt) })}`;
 }

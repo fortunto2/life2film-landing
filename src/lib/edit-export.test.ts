@@ -49,6 +49,7 @@ describe('edit export', () => {
     expect(x).toContain('<asset-clip ref="a2"');
     expect(x).toContain('src="./IMG_1.MOV"');
     expect(x).toContain('src="./clip-2/IMG_1.MOV"');
+    expect(x).toMatch(/<!-- .*clip-2\/IMG_1\.MOV -->/);
   });
 
   it('FCPXML: one asset per file, shots at their offsets, the song connected below', () => {

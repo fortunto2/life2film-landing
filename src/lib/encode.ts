@@ -661,9 +661,9 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     });
 
     // Still «valid» when the sound can be copied, and the film would come out with no picture.
-    if (conversion.discardedTracks.some(({ track, reason }) => track.type === 'video' && (reason === 'undecodable_source_codec' || reason === 'unknown_source_codec'))) {
-      throw cannotDecodeVideoError();
-    }
+    const noPicture = conversion.discardedTracks.find(({ track }) => track.id === sourceTrack?.id)?.reason;
+    if (noPicture === 'undecodable_source_codec' || noPicture === 'unknown_source_codec') throw cannotDecodeVideoError();
+    if (noPicture && conversion.isValid) throw new Error(CODEC_REFUSED_MESSAGE);
     // Valid too with the picture alone: a film that lost its sound must not be saved as a success. A second
     // sound track (an iPhone's spatial one) may go.
     if (!options.discardAudio && !dropVideo && !feed && conversion.discardedTracks.some(({ track }) => track.id === sourceAudio?.id)) {

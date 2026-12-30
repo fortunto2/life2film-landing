@@ -37,7 +37,8 @@ describe('tool structure', () => {
       const src = readFileSync(f, 'utf8');
       return [...src.matchAll(/<input\b[^>]*type="file"[^>]*\bhidden\b[^>]*>/g)]
         .map((m) => m[0].match(/id="(\w+)"/)?.[1] ?? '?')
-        .filter((id) => !src.includes(`('${id}').click()`)).map((id) => `${f}#${id}`);
+        // Opened on a condition that ends with the first pick (`&& !own`), it cannot be opened again.
+        .filter((id) => !src.split('\n').some((line) => line.includes(`('${id}').click()`) && !/&& !\w+\)/.test(line))).map((id) => `${f}#${id}`);
     });
     expect(unreachable).toEqual([]);
   });

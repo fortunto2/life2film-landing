@@ -5,9 +5,11 @@
  */
 import type { AudioSample } from 'mediabunny';
 import { PieceSink } from './sink';
-import { decodedUntilFailure } from './audio-io';
+import { decodedUntilFailure, soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
-import { cannotDecodeVideoError } from './failure-text';
+import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
+import { soundEnd, type SoundEnd } from './sound/sound-end';
+import { gaplessFrom } from './sound/timed';
 import { noteInput } from './source-facts';
 
 /** `auto` raises the loudest peak to just under full scale (at most 8x). */
@@ -24,13 +26,13 @@ export async function changeVolume(
   file: File,
   gain: Gain,
   onProgress?: (fraction: number) => void,
-): Promise<{ blob: Blob; ext: string; factor: number }> {
-  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioBufferSink, AudioSampleSink, AudioSampleSource, getFirstEncodableAudioCodec } = await loadMediabunny();
+): Promise<{ blob: Blob; ext: string; factor: number } & SoundEnd> {
+  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioBufferSink, AudioSampleSource, getFirstEncodableAudioCodec } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
   const audio = await input.getPrimaryAudioTrack();
   if (!audio) throw new Error('That file has no sound to make louder.');
-  if (!(await audio.canDecode())) throw new Error('This browser cannot decode that sound. Chrome or Edge usually can.');
+  if (!(await audio.canDecode())) throw soundLostError(file);
 
   let factor = typeof gain === 'number' ? gain : 1;
   if (gain === 'auto') {
@@ -51,6 +53,7 @@ export async function changeVolume(
     const format = webm ? new WebMOutputFormat() : new Mp4OutputFormat();
     return { sink, format, output: new Output({ format, target: new StreamTarget(sink.stream(), { chunked: true }) }) };
   };
+  let stopped: Stereo['stopped'];
   let heard = false;
   const louder = (sample: AudioSample) => {
     heard = true;
@@ -69,17 +72,20 @@ export async function changeVolume(
 
   let { sink, format, output } = fresh();
   const conversion = await Conversion.init({ input, output, audio: { process: louder } });
-  if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  if (!conversion.isValid && !conversion.discardedTracks.length) throw new Error('This file cannot be rewritten in this browser.');
   // Valid with the sound alone: MPEG-4 Part 2 and Motion JPEG have no codec here, and the film came out without its picture.
   const picture = await input.getPrimaryVideoTrack();
-  if (picture && conversion.discardedTracks.some(({ track }) => track.id === picture.id)) throw cannotDecodeVideoError();
+  const dropped = (id?: number) => conversion.discardedTracks.some(({ track }) => track.id === id);
+  if (dropped(picture?.id)) throw cannotDecodeVideoError();
+  // And with the picture alone, when no encoder takes the sound.
+  if (dropped(audio.id)) throw noSoundEncoderError();
   conversion.onProgress = progress;
   try {
     await conversion.execute();
   } catch (error) {
     if (!heard || isFileLost(error)) throw error;
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
-    // the sound fed by hand up to that point; the picture is copied again, whole.
+    // the sound fed by hand, the rest of it read another way; the picture is copied again, whole.
     ({ sink, format, output } = fresh());
     const codec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: 48_000, bitrate: 192_000 });
     if (!codec) throw error;
@@ -89,20 +95,20 @@ export async function changeVolume(
     const source = new AudioSampleSource({ codec, bitrate: 192_000, transform: { numberOfChannels: 2, sampleRate: 48_000, process: louder } });
     output.addAudioTrack(source);
     await output.start();
-    for await (const sample of decodedUntilFailure(new AudioSampleSink(audio).samples(start))) {
-      const at = sample.timestamp - start;
-      if (at >= 0) {
+    try {
+      for await (const { buffer, timestamp } of gaplessFrom(soundPieces({ track: audio, file }, start, Infinity, (e, at) => { stopped = { error: e, at: at - start }; }), start)) {
         // In step with the picture, so neither waits whole in memory for the other.
-        await again.execute({ until: at });
-        sample.setTimestamp(at);
-        await source.add(sample);
+        await again.execute({ until: timestamp });
+        for (const sample of AudioSample.fromAudioBuffer(buffer, timestamp)) { await source.add(sample); sample.close(); }
       }
-      sample.close();
+      source.close();
+      await again.execute();
+      await output.finalize();
+    } catch (failed) {
+      await output.cancel().catch(() => {});
+      throw failed;
     }
-    source.close();
-    await again.execute();
-    await output.finalize();
   }
   if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob(webm ? 'video/webm' : 'video/mp4'), ext: webm ? 'webm' : 'mp4', factor };
+  return { blob: sink.blob(webm ? 'video/webm' : 'video/mp4'), ext: webm ? 'webm' : 'mp4', factor, ...soundEnd(stopped, (await audio.computeDuration()) - Math.max(0, await input.getFirstTimestamp())) };
 }

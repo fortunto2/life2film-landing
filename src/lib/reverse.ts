@@ -125,5 +125,6 @@ async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceler
   }
   onProgress(1);
   if (!sink.size) throw new Error('Nothing was written.');
-  return { blob: sink.blob('video/mp4'), duration: count / fps, ...soundEnd(pcm?.stopped, duration) };
+  const unread = soundEnd(pcm?.stopped, duration);
+  return { blob: sink.blob('video/mp4'), duration: count / fps, ...(unread.soundEndsAt !== undefined && { soundStartsAt: duration - unread.soundEndsAt }) };
 }

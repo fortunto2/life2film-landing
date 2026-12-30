@@ -276,6 +276,7 @@ const words = WORDS[lang] ?? WORDS.en!;
     // Photos picked before the press belong to the film.
     for (let seen; seen !== reading;) { seen = reading; await seen; }
     waiting = false;
+    if (!stops.length) return; // the last one was removed meanwhile
     busy = true;
     render();
     try {

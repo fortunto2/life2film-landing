@@ -6,9 +6,11 @@
  */
 import { PieceSink } from './sink';
 import { copyableCodecs, loadMediabunny } from './encode';
-import { AudioPuller, mixInto } from './audio-mix';
-import { decodedUntilFailure, requireSound, soundPieces } from './audio-io';
-import { gapless } from './sound/timed';
+import { mixInto } from './audio-mix';
+import { RATE, streamStereo } from './audio-io';
+import { noSoundEncoderError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
+import { UNREAD_TAIL } from './sound/sound-end';
+import { soundAhead } from './sound/timed';
 import { noteInput } from './source-facts';
 
 export interface AddMusicOptions {
@@ -35,7 +37,7 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   const mb = await loadMediabunny();
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat,
-    EncodedPacketSink, EncodedVideoPacketSource, AudioBufferSink, AudioBufferSource, getFirstEncodableAudioCodec,
+    EncodedPacketSink, EncodedVideoPacketSource, AudioBufferSource, getFirstEncodableAudioCodec,
   } = mb;
 
   const vin = new Input({ source: new BlobSource(video), formats: ALL_FORMATS });
@@ -45,14 +47,8 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   if (!vtrack) throw new Error('That video file has no picture.');
   const atrack = await min.getPrimaryAudioTrack();
   if (!atrack) throw new Error('That music file has no sound.');
-  const cannotDecode = `This browser cannot decode ${atrack.codec ?? 'that audio'}. Try MP3 or M4A.`;
-  if (!(await atrack.canDecode())) throw new Error(cannotDecode);
-
-  // The video's own sound, read alongside the music at the music's rate. Checked before anything is written.
-  const keep = Math.max(0, Math.min(1, options.keepOwn ?? 0));
-  const vaudio = keep > 0 ? await vin.getPrimaryAudioTrack() : null;
-  const ownSound = vaudio && { track: vaudio, file: video };
-  await requireSound(ownSound);
+  const from = Math.max(0, options.musicStart);
+  if (from >= (await atrack.computeDuration())) throw soundLostError(music, undefined, SONG_STARTS_LATE);
 
   const duration = await vin.computeDuration();
   const vcodec = vtrack.codec;
@@ -61,12 +57,31 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   // them does not play on iPhone or in QuickTime), H.264 and HEVC into MP4, which plays everywhere.
   const webm = copyableCodecs('webm').includes(vcodec);
   const format = webm ? new WebMOutputFormat() : new Mp4OutputFormat();
-  const acodec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), {
-    numberOfChannels: Math.min(2, atrack.numberOfChannels),
-    sampleRate: atrack.sampleRate,
-    bitrate: 192_000,
-  });
-  if (!acodec) throw new Error('This browser cannot encode audio for this file. Chrome or Edge usually can.');
+  const acodec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 });
+  if (!acodec) throw noSoundEncoderError();
+
+  // Both at 48 kHz stereo on the film's own seconds. Music that cannot be read to its end is told by `covered`;
+  // the film's own sound has no such line, so a part of it is refused.
+  const keep = Math.max(0, Math.min(1, options.keepOwn ?? 0));
+  const vaudio = keep > 0 ? await vin.getPrimaryAudioTrack() : null;
+  let own = null as Awaited<ReturnType<typeof streamStereo>>, song = null as Awaited<ReturnType<typeof streamStereo>>;
+  const total = Math.max(1, Math.round(duration * RATE));
+  async function* mixed(): AsyncGenerator<AudioBuffer> {
+    for (let at = 0; at < total; at += RATE) {
+      const under = await own?.read();
+      const out = new AudioBuffer({ length: Math.min(RATE, total - at), numberOfChannels: 2, sampleRate: RATE });
+      (await song!.read()).forEach((channel, c) => {
+        const dst = out.getChannelData(c);
+        dst.set(channel);
+        if (under) mixInto(dst, under[c], keep);
+        if (options.fadeOut > 0) for (let i = 0; i < dst.length; i++) {
+          const left = duration - (at + i) / RATE;
+          if (left < options.fadeOut) dst[i] *= Math.max(0, left / options.fadeOut);
+        }
+      });
+      yield out;
+    }
+  }
 
   // Written in pieces, not one ArrayBuffer: Chrome refuses a single buffer past ~2 GB (see sink.ts).
   const sink = new PieceSink();
@@ -75,82 +90,44 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   output.addVideoTrack(vsource, { rotation: vtrack.rotation });
   const asource = new AudioBufferSource({ codec: acodec, bitrate: 192_000 });
   output.addAudioTrack(asource);
-  await output.start();
-
-  // Picture: copied as is, so quality and length are untouched.
-  const decoderConfig = (await vtrack.getDecoderConfig()) ?? undefined;
-  let first = true;
-  for await (const packet of new EncodedPacketSink(vtrack).packets()) {
-    await vsource.add(packet, first && decoderConfig ? { decoderConfig } : undefined);
-    first = false;
-    options.onProgress?.(Math.min(0.5, (packet.timestamp / duration) * 0.5));
-  }
-  vsource.close();
-
-  const outChannels = Math.min(2, atrack.numberOfChannels);
-  const own = ownSound
-    ? new AudioPuller(gapless(soundPieces(ownSound, 0, duration)), atrack.sampleRate, outChannels)
-    : null;
-  const fade = (dst: Float32Array, startAt: number, rate: number) => {
-    if (options.fadeOut <= 0) return;
-    for (let i = 0; i < dst.length; i++) {
-      const left = duration - (startAt + i / rate);
-      if (left < options.fadeOut) dst[i] *= Math.max(0, left / options.fadeOut);
+  const sound = soundAhead(mixed(), asource);
+  try {
+    if (vaudio) {
+      const end = Math.min(duration, await vaudio.computeDuration());
+      own = await streamStereo({ track: vaudio, file: video }, duration, undefined, ({ at, error }) => {
+        if (end - at > UNREAD_TAIL) throw soundLostError(video, error);
+      });
     }
-  };
-
-  // Sound: the music from `musicStart`, as long as the video, faded out at the end.
-  const from = Math.max(0, options.musicStart);
-  const until = from + duration;
-  let covered = 0;
-  for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(atrack).buffers(from, until))) {
-    const local = timestamp - from;
-    if (local + buffer.duration <= 0) continue;
-    const end = Math.min(buffer.duration, duration - local);
-    if (end <= 0) break;
-    const frames = Math.max(1, Math.floor(end * buffer.sampleRate));
-    const channels = outChannels;
-    const out = new AudioBuffer({ length: frames, numberOfChannels: channels, sampleRate: buffer.sampleRate });
-    const ownPart = own ? await own.pull(frames) : null;
-    for (let c = 0; c < channels; c++) {
-      const src = buffer.getChannelData(Math.min(c, buffer.numberOfChannels - 1)).subarray(0, frames);
-      const dst = out.getChannelData(c);
-      dst.set(src);
-      if (ownPart) mixInto(dst, ownPart[c], keep);
-      fade(dst, local, buffer.sampleRate);
+    song = await streamStereo({ track: atrack, file: music }, duration, undefined, undefined, from)
+      .catch((error) => { throw soundLostError(music, error, SONG_LOST); });
+    if (!song) throw soundLostError(music, undefined, SONG_LOST);
+    await output.start();
+    // Picture: copied as is, so quality and length are untouched.
+    const decoderConfig = (await vtrack.getDecoderConfig()) ?? undefined;
+    let first = true;
+    for await (const packet of new EncodedPacketSink(vtrack).packets()) {
+      await sound.until(packet.timestamp);
+      await vsource.add(packet, first && decoderConfig ? { decoderConfig } : undefined);
+      first = false;
+      options.onProgress?.(Math.min(0.99, packet.timestamp / duration));
     }
-    await asource.add(out);
-    covered = Math.max(covered, local + end);
-    options.onProgress?.(0.5 + Math.min(0.5, (covered / duration) * 0.5));
+    vsource.close();
+    await sound.until(Infinity);
+    await output.finalize();
+  } catch (error) {
+    await output.cancel().catch(() => {});
+    throw error;
+  } finally {
+    await sound.stop();
+    await Promise.all([song?.close(), own?.close()]);
   }
-  // A decoder that gives up part-way leaves the music it gave; one that gives none leaves nothing to add.
-  if (!covered && from < (await atrack.computeDuration())) throw new Error(cannotDecode);
-  // The music ran out: the video's own sound goes on alone to the end.
-  if (own && covered < duration - 0.01) {
-    const rate = atrack.sampleRate;
-    let at = covered;
-    while (at < duration - 0.5 / rate) {
-      const frames = Math.max(1, Math.min(rate, Math.round((duration - at) * rate)));
-      const part = await own.pull(frames);
-      const out = new AudioBuffer({ length: frames, numberOfChannels: outChannels, sampleRate: rate });
-      for (let c = 0; c < outChannels; c++) {
-        const dst = out.getChannelData(c);
-        mixInto(dst, part[c], keep);
-        fade(dst, at, rate);
-      }
-      await asource.add(out);
-      at += frames / rate;
-      options.onProgress?.(0.5 + Math.min(0.5, (at / duration) * 0.5));
-    }
-  }
-  asource.close();
-  await output.finalize();
+  options.onProgress?.(1);
 
   if (!sink.size) throw new Error('Nothing was written.');
   return {
     blob: sink.blob(webm ? 'video/webm' : 'video/mp4'),
     extension: webm ? 'webm' : 'mp4',
-    covered,
+    covered: song?.end ?? 0,
     duration,
     keptOwn: !!own,
   };
