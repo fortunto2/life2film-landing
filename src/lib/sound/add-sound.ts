@@ -8,7 +8,7 @@ import { streamStereo } from '../audio-io';
 import { loadMediabunny } from '../encode';
 import { soundLostError } from '../failure-text';
 import { soundCodec } from './sound-codec';
-import { UNREAD_TAIL } from './sound-end';
+import { unreadTail } from './sound-end';
 
 /** Seconds of picture converted between two pieces of sound. */
 const STEP = 1;
@@ -29,7 +29,7 @@ export async function addSound(input: Input, file: File, cut: { start?: number; 
       let pcm: Awaited<ReturnType<typeof streamStereo>> = null;
       try {
         pcm = await streamStereo(track && { track, file }, end - start, undefined, ({ at, error }) => {
-          if (end - start - at > UNREAD_TAIL) throw soundLostError(file, error);
+          if (end - start - at > unreadTail(end - start)) throw soundLostError(file, error);
         }, start);
         await output.start();
         if (!pcm) source.close();

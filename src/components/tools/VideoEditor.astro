@@ -98,6 +98,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   import { addClips, locate, move, offsets, remove, split, totalLength, trim, type TimelineShot } from '../../lib/timeline';
   import { clipIntake, clipLength, exportFilm, failedFile, type EditorShape } from '../../lib/video-editor';
   import { el, toolWords } from '../../lib/strings';
+  import { onPick } from '../../lib/tool-dom';
 
   const MAX_CLIPS = 10;
   const w = toolWords();
@@ -422,12 +423,12 @@ const words = WORDS[lang] ?? WORDS.en!;
   });
   window.addEventListener('resize', draw);
 
-  el<HTMLInputElement>('song').addEventListener('change', (e) => {
-    song = (e.target as HTMLInputElement).files?.[0] ?? null;
+  onPick(el<HTMLInputElement>('song'), ([picked]) => {
+    song = picked!;
     songEl?.pause();
-    songEl = song ? new Audio(URL.createObjectURL(song)) : null;
-    el('songName').textContent = song ? song.name : w.songHint;
-    if (song) fileChosen(song, 'picker');
+    songEl = new Audio(URL.createObjectURL(song));
+    el('songName').textContent = song.name;
+    fileChosen(song, 'picker');
   });
 
   const intake = clipIntake<Clip>({

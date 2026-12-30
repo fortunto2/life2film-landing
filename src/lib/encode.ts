@@ -654,6 +654,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     const conversion = await Conversion.init({
       input,
       output,
+      // A sound file holds one soundtrack: the film's own, where the first in the file may be a commentary.
+      ...(dropVideo && { tracks: 'primary' as const }),
       ...(feed ? { trim: feed.trim, composable: true } : trim ? { trim } : {}),
       // An empty options object would still force a transcode; omitting it lets mediabunny copy
       // the track through untouched when nothing about it needs to change.

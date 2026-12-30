@@ -16,10 +16,12 @@ export interface SoundEnd {
 
 /** How much of the end may go unread without a word, in seconds: a clipped last packet is common. */
 export const UNREAD_TAIL = 1;
+/** The same for a sound `seconds` long: a good part of a short one is not its end. */
+export const unreadTail = (seconds: number, forgiven = UNREAD_TAIL): number => Math.min(forgiven, seconds / 4);
 
 /** `soundEndsAt` for a result `duration` long; empty for sound read whole, or a clipped last moment. */
 export function soundEnd(stopped: Stereo['stopped'], duration: number): SoundEnd {
-  return stopped && duration - stopped.at > UNREAD_TAIL ? { soundEndsAt: stopped.at } : {};
+  return stopped && duration - stopped.at > unreadTail(duration) ? { soundEndsAt: stopped.at } : {};
 }
 
 /** The tool's «Saved» line, and where the sound ends when it ends early. */

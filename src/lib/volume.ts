@@ -9,7 +9,7 @@ import { hasPackets, soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
 import { soundCodec } from './sound/sound-codec';
-import { soundEnd, UNREAD_TAIL, type SoundEnd } from './sound/sound-end';
+import { soundEnd, unreadTail, type SoundEnd } from './sound/sound-end';
 import { gaplessFrom } from './sound/timed';
 import { noteInput } from './source-facts';
 
@@ -93,7 +93,7 @@ export async function changeVolume(
   const quiet = new Error('the decoder ended before the sound did');
   try {
     await conversion.execute();
-    if ((heard < 0 || length - heard > UNREAD_TAIL) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
+    if ((heard < 0 || length - heard > unreadTail(length)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
   } catch (error) {
     if ((heard < 0 && error !== quiet) || isFileLost(error)) throw error;
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with

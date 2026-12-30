@@ -5,7 +5,7 @@
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from './encode';
 import { markSoundFailure, soundLostError } from './failure-text';
-import { UNREAD_TAIL } from './sound/sound-end';
+import { UNREAD_TAIL, unreadTail } from './sound/sound-end';
 import { JITTER, type Piece } from './sound/timed';
 import { lastSource, noteInput } from './source-facts';
 import { track as report } from './track';
@@ -104,12 +104,15 @@ export async function hasPackets(track: InputAudioTrack, from: number, to: numbe
  */
 export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void, forgiven = UNREAD_TAIL): AsyncGenerator<Piece> {
   let end = from, gaveUp: { error: unknown } | undefined;
+  // Both ways may hand over what ends before `from`: it is not heard, so it must not count as the sound.
+  const early = (second: number) => second <= from + 1e-6;
   // What may be missing at the end: a clipped last packet, not a good part of a short shot.
-  const tail = Math.min(forgiven, (to - from) / 4);
+  const tail = unreadTail(to - from, forgiven);
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
     for await (const piece of decodedUntilFailure(new AudioBufferSink(track).buffers(from, to), (error) => { stop = { error }; })) {
+      if (early(piece.timestamp + piece.buffer.duration)) continue;
       heard = true;
       end = piece.timestamp + piece.buffer.duration;
       yield piece;
@@ -138,7 +141,7 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
   for (let i = Math.max(0, first); i < buffer.length && timestamp + i / sampleRate < to; i += sampleRate) {
     const piece = new AudioBuffer({ length: Math.min(sampleRate, buffer.length - i), numberOfChannels, sampleRate });
     for (let c = 0; c < numberOfChannels; c++) piece.getChannelData(c).set(buffer.getChannelData(c).subarray(i, i + piece.length));
-    if (timestamp + (i + piece.length) / sampleRate <= from + JITTER) continue; // before the first second asked for
+    if (early(timestamp + (i + piece.length) / sampleRate)) continue;
     given = true;
     yield { buffer: piece, timestamp: timestamp + i / sampleRate };
   }

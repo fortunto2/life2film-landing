@@ -60,15 +60,16 @@ const PICTURE = {
 };
 
 /** An MP4 of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
-async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number], commentary?: number): Promise<File> {
+async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number], commentary?: number, commentaryFirst = false): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = picture && new EncodedVideoPacketSource(picture);
   if (video) output.addVideoTrack(video);
   const audio = new EncodedAudioPacketSource('aac');
-  output.addAudioTrack(audio);
   const second = commentary === undefined ? null : new EncodedAudioPacketSource('aac');
-  if (second) output.addAudioTrack(second);
+  if (second && commentaryFirst) output.addAudioTrack(second, { disposition: { default: false } });
+  output.addAudioTrack(audio);
+  if (second && !commentaryFirst) output.addAudioTrack(second);
   await output.start();
   if (video) {
     for (let i = 0; i < seconds * 10; i++) await video.add(new EncodedPacket(new Uint8Array([0, 0, 0, 1, 0x65]), 'key', i / 10, 0.1), { decoderConfig: PICTURE[picture] });
@@ -276,5 +277,16 @@ describe('compress and convert', () => {
     await expect(run()).rejects.toThrow(/sound/);
     otherDoor = { level: CLIP, seconds: 3 };
     expect((await inside(await run())).sound.at(-1)!.until).toBeGreaterThan(2.9);
+  });
+
+  it('a short clip that lost most of its sound is refused by the second way too', async () => {
+    fallsSilent = 0.1;
+    await expect(encode(await mp4(3, CLIP, 'avc'), { container: 'mp4', trim: { start: 0, end: 0.8 }, audioBitrate: 96_000 })).rejects.toThrow(/sound/);
+  });
+
+  it('a sound file is made of the film’s own soundtrack, not of the commentary before it', async () => {
+    const wav = await encode(await mp4(3, CLIP, 'avc', undefined, 0.4, true), { container: 'wav' });
+    const samples = new Int16Array(await wav.slice(-200).arrayBuffer());
+    expect(samples[0] / 32_768).toBeCloseTo(CLIP, 2);
   });
 });

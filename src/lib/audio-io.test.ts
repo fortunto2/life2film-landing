@@ -560,6 +560,10 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     fake.packets = 2; // nothing to hear at second 5
     expect(await shotStereo(sound(), 1, 5)).toBeNull();
   });
+  it('a decoder that gives only what is before the shot, then fails, has given nothing', async () => {
+    Object.assign(fake, { decodes: true, fails: true, first: 0, pieces: [[4, 0.5]], packets: 10, whole: pieceBuffer(2) });
+    await expect(shotStereo(sound(), 1, 5)).rejects.toThrow(/clip\.mov.*silent/);
+  });
   it('a decoder that ends early without an error is a failed door for a file to save', async () => {
     Object.assign(fake, { decodes: true, first: 0, pieces: [[0, 1], [1, 1]], packets: 10 });
     const film = new File(['x'], 'clip.mov', { type: 'video/quicktime' });

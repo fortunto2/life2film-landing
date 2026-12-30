@@ -4,10 +4,10 @@
  */
 import { trackStereo, type Sound, type Stereo } from '../audio-io';
 import { soundLostError } from '../failure-text';
-import { UNREAD_TAIL } from './sound-end';
+import { unreadTail } from './sound-end';
 
 export async function shotStereo(sound: Sound | null, duration: number, from: number): Promise<Stereo | null> {
   const pcm = await trackStereo(sound, duration, undefined, from);
-  if (sound?.file && pcm?.stopped && duration - pcm.stopped.at > Math.min(UNREAD_TAIL, duration / 4)) throw soundLostError(sound.file, pcm.stopped.error);
+  if (sound?.file && pcm?.stopped && duration - pcm.stopped.at > unreadTail(duration)) throw soundLostError(sound.file, pcm.stopped.error);
   return pcm;
 }

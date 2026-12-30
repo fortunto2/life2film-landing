@@ -24,7 +24,10 @@ export function announceStatus(): void {
   const next = announcer();
   const read = () => {
     const said = next(box.hidden ? '' : text.textContent ?? '', performance.now() / 1000, box.classList.contains('err'));
-    if (said !== null && said !== live.textContent) live.textContent = said;
+    if (said === null) return;
+    // The same words again are no change to a screen reader: the region is emptied first.
+    if (said && said === live.textContent) { live.textContent = ''; setTimeout(() => { live.textContent ||= said; }, 50); }
+    else live.textContent = said;
   };
   new MutationObserver(read).observe(box, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });
 }
