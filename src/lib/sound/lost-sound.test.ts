@@ -107,7 +107,7 @@ describe('MP3 out of a file whose sound decoder stops midway (canDecode said yes
   });
   it('is refused when no decoder reads all of it', async () => {
     stopping();
-    await expect(encode(await film('aac'), { container: 'wav' })).rejects.toThrow(/decoder stopped|Decoding error/i);
+    await expect(encode(await film('aac'), { container: 'wav' })).rejects.toThrow(/^This browser cannot process that video/);
   });
 });
 
