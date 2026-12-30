@@ -94,15 +94,12 @@ export async function hasPackets(track: InputAudioTrack, from: number, to: numbe
   const { EncodedPacketSink } = await loadMediabunny();
   const sink = new EncodedPacketSink(track);
   let sound = 0;
-  let p = (await sink.getPacket(from)) ?? (await sink.getFirstPacket());
-  while (p && p.timestamp < to && sound <= JITTER) {
-    const next = await sink.getNextPacket(p);
-    // Some WebM packets have no length of their own: they last until the next one.
-    const end = p.duration ? p.timestamp + p.duration : next?.timestamp ?? to;
-    sound += Math.max(0, Math.min(to, end) - Math.max(from, p.timestamp));
-    p = next;
+  for (let p = (await sink.getPacket(from)) ?? (await sink.getFirstPacket()); p && p.timestamp < to; p = await sink.getNextPacket(p)) {
+    sound += Math.max(0, Math.min(to, p.timestamp + p.duration) - Math.max(from, p.timestamp));
+    // A packet well inside counts even without a length of its own, as some WebM files have them.
+    if (sound > JITTER || (p.timestamp > from + JITTER && p.timestamp < to - JITTER)) return true;
   }
-  return sound > JITTER;
+  return false;
 }
 
 /** Where the reading of a sound ended before the sound did, in its own seconds. `lost`: how much of it was not read. `clipped`: only a last moment, which is no loss. */
