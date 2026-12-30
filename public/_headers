@@ -31,3 +31,7 @@
 # A day in the browser, a week at the edge (Pages purges its edge on every deploy).
 /video/*
   Cache-Control: public, max-age=86400, s-maxage=604800
+
+# Calendar reminders open in the phone's calendar only with this type.
+/reminder/*
+  Content-Type: text/calendar; charset=utf-8

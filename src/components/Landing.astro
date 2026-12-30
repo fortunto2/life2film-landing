@@ -7,12 +7,14 @@ import { homeNote } from '../lib/related';
 import { guidePath } from '../lib/guides';
 import { toolPath } from '../lib/tools/index';
 import { SEASON, inSeason } from '../data/season';
+import { REMINDER, googleUrl, icsPath } from '../data/daily-reminder';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const note = homeNote(lang);
 const season = inSeason() ? SEASON[lang] : undefined;
+const reminder = REMINDER[lang];
 // A computer reads the hero's App Store button as a web page it cannot install from: ChatGPT's desktop
 // visitors (13 days to 3 Dec) opened the store 1 time in 30, phones 13 in 48. Desktop gets the QR the
 // tool pages already show, with its own `ct` so App Store Connect counts the installs it brings.
@@ -145,12 +147,13 @@ const feats = [
                 data-sda-event="cta_click" data-sda-placement="site-season-recap">{season.recap.cta} <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           )}
-          {season.greeting && (
+          {reminder && (
             <div class="card">
-              <h3>{season.greeting.t}</h3>
-              <p>{season.greeting.d}</p>
-              <a class="seasonlink" href={toolPath(lang, 'holiday-video-maker')}
-                data-sda-event="cta_click" data-sda-placement="site-season-tool">{season.greeting.cta} <span class="arrow" aria-hidden="true">→</span></a>
+              <h3>{reminder.title}</h3>
+              <p>{reminder.about}</p>
+              <span class="ways"><a class="seasonlink" href={icsPath(lang)} data-sda-event="cta_click" data-sda-placement="reminder-ics-home">{reminder.ics} <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="seasonlink" href={googleUrl(lang)} target="_blank" rel="noopener"
+                data-sda-event="cta_click" data-sda-placement="reminder-google-home">{reminder.google} <span class="arrow" aria-hidden="true">→</span></a></span>
             </div>
           )}
           {season.guide && (
@@ -372,6 +375,7 @@ const feats = [
   .seasoncards .card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .seasoncards .card h3 { margin: 0; }
   .seasoncards .card p { flex: 1; font-size: var(--text-base); }
+  .seasoncards .ways { display: flex; flex-wrap: wrap; column-gap: 24px; }
   .seasonlink { color: var(--color-accent); font-weight: 500; text-decoration: none; padding: 12px 0; }
   .seasonlink:hover { text-decoration: underline; text-underline-offset: 4px; }
   .seasonlink:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-xl); }

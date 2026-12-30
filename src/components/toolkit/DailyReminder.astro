@@ -1,0 +1,26 @@
+---
+/** The line under the year and second-a-day makers: a daily calendar reminder to film one second of 2027. */
+import type { Lang } from '../../i18n';
+import { REMINDER, googleUrl, icsPath } from '../../data/daily-reminder';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = REMINDER[lang];
+---
+{w && (
+  <aside class="reminder" data-film="skip">
+    <p><strong>{w.title}</strong><br />{w.about}</p>
+    <div class="ways">
+      <a class="ghost primary" href={icsPath(lang)} data-sda-event="cta_click" data-sda-placement="reminder-ics-tool">{w.ics}</a>
+      <a class="ghost" href={googleUrl(lang)} target="_blank" rel="noopener" data-sda-event="cta_click" data-sda-placement="reminder-google-tool">{w.google}</a>
+    </div>
+  </aside>
+)}
+
+<style>
+  .reminder { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+  .reminder p { margin: 0 0 12px; font-size: var(--text-sm); color: var(--color-fg-soft); }
+  .reminder strong { color: var(--color-fg); font-size: var(--text-base); }
+  .ways { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ways a { text-decoration: none; }
+</style>

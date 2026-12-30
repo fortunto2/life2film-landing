@@ -8,6 +8,7 @@ import { TRANSLATIONS } from './tools/index';
 import * as encode from './encode';
 import * as strings from './strings';
 import * as toolDom from './tool-dom';
+import * as timeLeft from './page/time-left';
 import * as transcribeLib from './transcribe';
 import { SPEECH_LANGUAGES, speechLanguage } from './transcribe';
 
@@ -174,6 +175,8 @@ function openPage(component: string, { lang = 'en', browser = [], modules = {}, 
     '../../lib/failure-text': { explainFailure: () => null },
     '../../lib/encode': { saveBlob: vi.fn(), formatBytes: String, preciseClock: String },
     '../../lib/transcribe': transcribeLib,
+    '../../lib/page/time-left': timeLeft,
+    '../../lib/decode/clip-still': { clipStill: vi.fn(async () => ({ canvas: null, seconds: NaN, later: false })) },
     ...modules,
     'superduper-tools/shell': shell,
   };
@@ -349,6 +352,65 @@ describe('Burn Subtitles without a usable subtitle file', () => {
   });
   it('has no accept list on the subtitle input', () => {
     expect(readFileSync('src/components/tools/BurnSubtitles.astro', 'utf8')).toMatch(/<input type="file" id="subs" hidden \/>/);
+  });
+});
+
+describe('Burn Subtitles before and during a long run', () => {
+  // 14 days to 30 Dec 2026: 13 of 23 people who pressed «Burn in» left without a word; half of the runs that finished took over 8 minutes.
+  const open = (long: number, lang = 'en') => {
+    const burnSubtitles = vi.fn((_f: File, _c: unknown, _o: subtitlesLib.BurnOptions) => new Promise<never>(() => {}));
+    const drawCue = vi.fn();
+    const clipStill = vi.fn(async (_f: File, _p: string, at: (s: number) => number, fit: (w: number, h: number) => number) => {
+      expect(at(100)).toBe(1.75); // the middle of the first subtitle
+      fit(long, long / 2);
+      return { canvas: {}, width: 720, height: 360 };
+    });
+    const page = openPage('BurnSubtitles', { lang, modules: { '../../lib/subtitles': { ...subtitlesLib, burnSubtitles, drawCue }, '../../lib/decode/clip-still': { clipStill } },
+      before: (el) => {
+        Object.assign(el('preview'), { getContext: () => ({ drawImage() {} }) });
+        el('preview').hidden = el('qualityWrap').hidden = true;
+        [el('size').value, el('pos').value, el('quality').value] = ['m', 'bottom', 'full'];
+      } });
+    pick(page.el('file'), clip(), new File([SRT], 'a.srt'));
+    return { ...page, burnSubtitles, drawCue, clipStill };
+  };
+  it('draws the first subtitle on the video, again when the size changes, without opening the video again', async () => {
+    const page = open(1920);
+    await vi.waitFor(() => expect(page.el('preview').hidden).toBe(false));
+    expect(page.drawCue.mock.lastCall!.slice(1)).toEqual(['Hello there', 720, 360, { size: 'm', position: 'bottom' }]);
+    page.el('size').value = 'l';
+    page.el('size').fire('change');
+    expect(page.drawCue.mock.lastCall![4]).toEqual({ size: 'l', position: 'bottom' });
+    expect(page.clipStill).toHaveBeenCalledOnce();
+  });
+  it('offers 720p only for a bigger video, and passes it on', async () => {
+    const small = open(1280);
+    await vi.waitFor(() => expect(small.el('preview').hidden).toBe(false));
+    expect(small.el('qualityWrap').hidden).toBe(true);
+    const big = open(1920);
+    await vi.waitFor(() => expect(big.el('qualityWrap').hidden).toBe(false));
+    big.el('quality').value = 'fast';
+    big.el('run').fire('click');
+    await vi.waitFor(() => expect(big.burnSubtitles).toHaveBeenCalledOnce());
+    expect(big.burnSubtitles.mock.calls[0][2].maxSide).toBe(subtitlesLib.FAST_SIDE);
+  });
+  it.each(PAGE_LANGS)('a %s page says how many minutes are left', async (lang) => {
+    const page = open(1920, lang);
+    await vi.waitFor(() => expect(page.el('facts').children).toHaveLength(3));
+    const now = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    try {
+      page.el('run').fire('click');
+      await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledOnce());
+      const { onProgress } = page.burnSubtitles.mock.calls[0][2];
+      now.mockReturnValue(2000);
+      onProgress!(0.1);
+      expect(page.status()).toBe('Working 10%');
+      now.mockReturnValue(61_000);
+      onProgress!(0.1);
+      expect(page.status()).toBe(`Working 10% · ${page.words.left.replace('{n}', '9')}`);
+      onProgress!(0.9);
+      expect(page.status()).toContain(page.words.soon);
+    } finally { now.mockRestore(); }
   });
 });
 

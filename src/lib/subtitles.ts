@@ -124,7 +124,34 @@ export interface BurnOptions {
   position: 'bottom' | 'top' | 'middle';
   /** Font weight; 600 by default, 800 for the bold short-caption look. */
   weight?: number;
+  /** Longest side of the result in pixels: 1920 by default, FAST_SIDE for a quicker run. */
+  maxSide?: number;
   onProgress?: (fraction: number) => void;
+}
+
+/** 720p: 2.25 times fewer pixels to draw and encode than 1080p. */
+export const FAST_SIDE = 1280;
+
+/** One caption over a frame already on the canvas: the render and the page's preview draw through here. */
+export function drawCue(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, text: string, width: number, height: number, o: Pick<BurnOptions, 'size' | 'position' | 'weight'>): void {
+  const px = captionPx(width, height, o.size);
+  // Set for every caption: a graphics card that restarts gives the canvas back with none of it.
+  ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  const lines = wrap(text, width * 0.9, (s) => ctx.measureText(s).width);
+  const lh = px * 1.25;
+  const block = lh * lines.length;
+  const top = o.position === 'bottom' ? height - height * 0.07 - block : o.position === 'middle' ? (height - block) / 2 : height * 0.07;
+  lines.forEach((line, i) => {
+    const y = top + lh * (i + 0.5);
+    ctx.lineWidth = px * 0.18;
+    ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+    ctx.strokeText(line, width / 2, y);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(line, width / 2, y);
+  });
 }
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
@@ -138,7 +165,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   if (!video) throw new Error('That file has no picture.');
   if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
 
-  const scale = Math.min(1, 1920 / Math.max(video.displayWidth, video.displayHeight));
+  const scale = Math.min(1, (o.maxSide ?? 1920) / Math.max(video.displayWidth, video.displayHeight));
   const width = even(video.displayWidth * scale);
   const height = even(video.displayHeight * scale);
   const codec = await encodableCodec('mp4', { width, height });
@@ -151,7 +178,6 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
-  const px = captionPx(width, height, o.size);
   const shownCues = new Set<Cue>();
 
   const sink = new PieceSink();
@@ -169,23 +195,7 @@ export async function burnSubtitles(file: File, cues: Cue[], o: BurnOptions): Pr
         const cue = cueAt(cues, sample.timestamp);
         if (cue) {
           shownCues.add(cue);
-          // Set for every caption: a graphics card that restarts gives the canvas back with none of it.
-          ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.lineJoin = 'round';
-          const lines = wrap(cue.text, width * 0.9, (s) => ctx.measureText(s).width);
-          const lh = px * 1.25;
-          const block = lh * lines.length;
-          const top = o.position === 'bottom' ? height - height * 0.07 - block : o.position === 'middle' ? (height - block) / 2 : height * 0.07;
-          lines.forEach((line, i) => {
-            const y = top + lh * (i + 0.5);
-            ctx.lineWidth = px * 0.18;
-            ctx.strokeStyle = 'rgba(0,0,0,0.9)';
-            ctx.strokeText(line, width / 2, y);
-            ctx.fillStyle = '#fff';
-            ctx.fillText(line, width / 2, y);
-          });
+          drawCue(ctx, cue.text, width, height, o);
         }
         return canvas;
       },
