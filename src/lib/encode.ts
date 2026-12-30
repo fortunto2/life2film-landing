@@ -3,7 +3,7 @@ import type { EncodedPacket, EncodedPacketSink, VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
-import { explainFailure, isEncoderFailure } from './failure-text';
+import { cannotDecodeVideoMessage, explainFailure, isEncoderFailure } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -397,7 +397,9 @@ export function isFileLost(error: unknown): boolean {
 }
 
 function describeFailure(error: unknown, tried: string[]): Error {
-  const raw = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  // An error that already carries what the browser said (`soundDecodeError`) keeps it for `tool_failed`.
+  const told = (error as { context?: string } | null)?.context;
+  const raw = told ?? (error instanceof Error ? `${error.name}: ${error.message}` : String(error));
   const out = isCodecRefusal(error)
     ? new Error(CODEC_REFUSED_MESSAGE, { cause: error })
     : explainFailure(error)
@@ -653,11 +655,19 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
       ...(Object.keys(audio).length ? { audio } : {}),
     });
 
+    // Still «valid» when the sound can be copied, and the film would come out with no picture.
+    if (conversion.discardedTracks.some(({ track, reason }) => track.type === 'video' && reason === 'undecodable_source_codec')) {
+      throw new Error(cannotDecodeVideoMessage());
+    }
     if (!conversion.isValid) {
       const reasons = conversion.discardedTracks
         .map((track: { reason?: string }) => track.reason)
         .filter(Boolean)
         .join(', ');
+      if (dropVideo && reasons.includes('undecodable_source_codec')) {
+        // No AudioDecoder here (Safari before 26): the sound has other doors.
+        return (await import('./audio-tools/extract-sound')).extractSound(file, options);
+      }
       throw new Error(
         reasons
           ? `This file cannot be converted that way (${reasons}).`
