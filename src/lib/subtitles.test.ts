@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as subtitlesLib from './subtitles';
-import { captionPx, cueAt, decodeSubtitles, parseCues, wrap } from './subtitles';
+import { captionPx, cueAt, decodeSubtitles, drawCue, parseCues, wrap } from './subtitles';
 import { TOOLS } from './tools';
 import { TRANSLATIONS } from './tools/index';
 import * as encode from './encode';
@@ -64,6 +64,27 @@ describe('cueAt', () => {
     expect(cueAt(cues, 2.6)).toBeNull();
     expect(cueAt(cues, 3.5)?.text).toBe('Second line\ntwo');
     expect(cueAt(cues, 4)).toBeNull();
+  });
+});
+
+describe('drawCue', () => {
+  /** Every letter as wide as the text is high, the way Chinese and Japanese are. */
+  const drawn = (text: string, position: 'bottom' | 'top' | 'middle') => {
+    const lines: Array<{ top: number; bottom: number; width: number; px: number }> = [];
+    const ctx = { font: '', measureText: (s: string) => ({ width: s.length * px() }), strokeText() {}, fillText(s: string, _x: number, y: number) { lines.push({ top: y - px() / 2, bottom: y + px() / 2, width: s.length * px(), px: px() }); } };
+    const px = () => Number(/([\d.]+)px/.exec(ctx.font)![1]);
+    drawCue(ctx as unknown as CanvasRenderingContext2D, text, 1000, 1000, { size: 'l', position });
+    return lines;
+  };
+  it.each(['bottom', 'top', 'middle'] as const)('a caption of many long lines is made smaller until all of it is in the picture: %s', (position) => {
+    const lines = drawn(Array(6).fill('字'.repeat(12)).join('\n'), position);
+    expect(Math.min(...lines.map((l) => l.top))).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...lines.map((l) => l.bottom))).toBeLessThanOrEqual(1000);
+    expect(Math.max(...lines.map((l) => l.width))).toBeLessThanOrEqual(900);
+    expect(lines[0].px).toBeGreaterThan(50);
+  });
+  it('one that fits keeps its size', () => {
+    expect(drawn(Array(9).fill('ab').join('\n'), 'bottom').map((l) => l.px)).toEqual(Array(9).fill(80));
   });
 });
 

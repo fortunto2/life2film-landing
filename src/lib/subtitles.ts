@@ -150,13 +150,19 @@ export const FAST_SIDE = 1280;
 
 /** One caption over a frame already on the canvas: the render and the page's preview draw through here. */
 export function drawCue(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, text: string, width: number, height: number, o: Pick<BurnOptions, 'size' | 'position' | 'weight'>): void {
-  const px = captionPx(width, height, o.size);
-  // Set for every caption: a graphics card that restarts gives the canvas back with none of it.
-  ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
-  const lines = wrap(text, width * 0.9, (s) => ctx.measureText(s).width);
+  let px = captionPx(width, height, o.size), lines: string[];
+  // A caption with more lines than the picture has room for is made smaller until all of it shows.
+  const room = o.position === 'middle' ? height : height * 0.93;
+  for (;;) {
+    // Set for every caption: a graphics card that restarts gives the canvas back with none of it.
+    ctx.font = `${o.weight ?? 600} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif`;
+    lines = wrap(text, width * 0.9, (s) => ctx.measureText(s).width);
+    if (lines.length * px * 1.25 <= room || px <= 8) break;
+    px = Math.max(8, Math.floor(px * 0.92));
+  }
   const lh = px * 1.25;
   const block = lh * lines.length;
   const top = o.position === 'bottom' ? height - height * 0.07 - block : o.position === 'middle' ? (height - block) / 2 : height * 0.07;
