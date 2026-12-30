@@ -11,13 +11,15 @@ import { toolFailedProps } from '../track';
 import { changeVolume } from '../volume';
 import { languages } from '../../i18n';
 
-async function film(sound: 'aac' | 'opus', seconds = 1): Promise<File> {
+async function film(sound: 'aac' | 'opus', seconds = 1, lateCommentary = false): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = new EncodedVideoPacketSource('avc');
   const audio = new EncodedAudioPacketSource(sound);
   output.addVideoTrack(video);
   output.addAudioTrack(audio);
+  const second = lateCommentary ? new EncodedAudioPacketSource(sound) : null;
+  if (second) output.addAudioTrack(second, { disposition: { default: false } });
   await output.start();
   const avcC = new Uint8Array([1, 0x42, 0, 0x1e, 0xff, 0xe1, 0, 4, 0x67, 0x42, 0, 0x1e, 1, 0, 2, 0x68, 0xce]);
   const idr = new Uint8Array([0, 0, 0, 2, 0x65, 0x88]);
@@ -27,6 +29,7 @@ async function film(sound: 'aac' | 'opus', seconds = 1): Promise<File> {
     : { codec: 'opus', description: new Uint8Array([...new TextEncoder().encode('OpusHead'), 1, 2, 0x38, 1, 0x80, 0xbb, 0, 0, 0, 0, 0]) };
   for (let t = 1; t < seconds; t++) await video.add(new EncodedPacket(idr, 'key', t, 1));
   await audio.add(new EncodedPacket(new Uint8Array([7, 7, 7, 7]), 'key', 0, 1), { decoderConfig: { numberOfChannels: 2, sampleRate: 48_000, ...config } });
+  await second?.add(new EncodedPacket(new Uint8Array([9, 9, 9, 9]), 'key', seconds - 1, 1), { decoderConfig: { numberOfChannels: 2, sampleRate: 48_000, ...config } });
   await output.finalize();
   return new File([target.buffer!], 'Anna.mp4', { type: 'video/mp4' });
 }
@@ -52,6 +55,11 @@ describe('a film whose sound cannot be decoded here', () => {
     const error = await encode(file, { container: 'mp4' }).catch((e: unknown) => e) as Error;
     expect(error.message).toBe(SOUND_LOST.en.replace('{name}', 'Anna.mp4'));
     expect(JSON.stringify(toolFailedProps('run', error, file))).not.toContain('Anna');
+  });
+
+  it('is copied also when a commentary has nothing in the part asked for', async () => {
+    const blob = await encode(await film('aac', 4, true), { container: 'mp4', audioBitrate: 128_000, trim: { start: 0, end: 1 } });
+    expect(await soundOf(blob)).toEqual([7, 7, 7, 7]);
   });
 
   it('is saved when the part asked for has no sound to lose', async () => {

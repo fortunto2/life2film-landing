@@ -20,14 +20,8 @@ export const endedEarly = async (track: InputAudioTrack, heard: number, start: n
 export async function soundCutShort(result: Blob, source: InputAudioTrack, used: readonly InputTrack[], start: number, end = Infinity): Promise<boolean> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const written = await new Input({ source: new BlobSource(result), formats: ALL_FORMATS }).getAudioTracks();
-  let due = used.filter((track) => track.isAudioTrack());
-  if (written.length !== due.length) {
-    // One that is quiet between these seconds is not in the file, and that is no loss.
-    const sounds = await Promise.all(due.map((track) => hasPackets(track, start, end)));
-    due = due.filter((_, i) => sounds[i]);
-  }
-  const place = due.findIndex((track) => track.id === source.id);
-  const got = written.length === due.length && place >= 0 ? await written[place].computeDuration() : 0;
+  const asked = used.filter((track) => track.isAudioTrack());
+  const got = written.length === asked.length ? await written[asked.findIndex((track) => track.id === source.id)].computeDuration() : 0;
   const short = await endedEarly(source, got, start, end);
   if (short) await discardResult(result);
   return short;

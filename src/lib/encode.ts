@@ -698,7 +698,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     if (feed) await feed.write(conversion);
     else await conversion.execute();
     if (!sink.size) return null;
-    if (sourceAudio && !feed) {
+    // Sound copied for want of a decoder has none to stop early.
+    if (sourceAudio && !feed && !undecodable) {
       const { endedEarly, soundCutShort } = await import('./sound/cut-short'); // it reads through this file
       const start = trim?.start ?? Math.max(0, await (dropVideo ? sourceAudio : input).getFirstTimestamp());
       if (countSound ? await endedEarly(sourceAudio, heard, start, trim?.end)
