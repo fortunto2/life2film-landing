@@ -598,11 +598,14 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     fake.pieces = [[2.2, 0.55]];
     expect((await trackStereo(sound(), 3))!.stopped?.clipped).toBe(false);
   });
-  it('a last packet and a part of the next one are counted together', async () => {
+  it('short packets left are counted together', async () => {
     const packets = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ timestamp: i / 50, duration: 1 / 50 }));
     fake.list = packets;
     expect(await hasPackets(track, 0.11, 0.135)).toBe(true);
     expect(await hasPackets(track, 0.11, 0.125)).toBe(false);
+    fake.list = Array.from({ length: 300 }, (_, i) => ({ timestamp: i / 200, duration: 1 / 200 })); // 5 ms Opus
+    expect(await hasPackets(track, 1, 1.024)).toBe(true);
+    expect(await hasPackets(track, 1, 1.015)).toBe(false);
   });
   it('a song under a second that came out as a moment of itself is refused too', async () => {
     Object.assign(fake, { decodes: false, first: 0, duration: 0.8 });
