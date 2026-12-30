@@ -7,7 +7,7 @@ import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { RATE, soundBeside, trackStereo, type Stereo } from './audio-io';
 import { noteInput } from './source-facts';
-import { UNREAD_TAIL, soundEnd, type SoundEnd } from './sound/sound-end';
+import { unreadTail, soundEnd, type SoundEnd } from './sound/sound-end';
 import { canvasesAt } from './decode/frames-at';
 
 export const WINDOW = 0.02;
@@ -64,7 +64,7 @@ export const fromDb = (db: number) => 10 ** (db / 20);
  */
 export function heard(rms: Float32Array, duration: number, stopped: Stereo['stopped']): Float32Array {
   if (!stopped) return rms;
-  if (duration - stopped.at > UNREAD_TAIL) throw stopped.error;
+  if (duration - stopped.at > unreadTail(duration)) throw stopped.error;
   return rms.fill(Infinity, Math.floor(stopped.at / WINDOW));
 }
 

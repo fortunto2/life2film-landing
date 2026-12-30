@@ -20,6 +20,7 @@ describe('announcer', () => {
     const next = announcer();
     next('1.mp4 has no picture', 0, true);
     expect(next('2.mp4 has no picture', 1, true)).toBe('2.mp4 has no picture');
+    expect(next('2.mp4 has no picture', 2, true)).toBe('2.mp4 has no picture');
   });
   it('works in a language without Latin letters', () => {
     const next = announcer();

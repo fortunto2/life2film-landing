@@ -426,6 +426,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   onPick(el<HTMLInputElement>('song'), ([picked]) => {
     song = picked!;
     songEl?.pause();
+    if (songEl) URL.revokeObjectURL(songEl.src);
     songEl = new Audio(URL.createObjectURL(song));
     el('songName').textContent = song.name;
     fileChosen(song, 'picker');

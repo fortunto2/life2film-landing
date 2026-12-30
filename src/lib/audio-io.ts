@@ -107,7 +107,7 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
   // Both ways may hand over what ends before `from`: it is not heard, so it must not count as the sound.
   const early = (second: number) => second <= from + 1e-6;
   // What may be missing at the end: a clipped last packet, not a good part of a short shot.
-  const tail = unreadTail(to - from, forgiven);
+  const tail = unreadTail(Math.min(to, await track.computeDuration()) - from, forgiven);
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
@@ -449,8 +449,8 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart =
   /** decodeAudioData stops at a packet it cannot read, and says nothing. */
   const whole = async (bytes: ArrayBuffer) => {
     const b = await ctx.decodeAudioData(bytes);
-    const lost = (await (seconds ??= indexedSeconds(file))) - b.duration;
-    if (lost <= UNREAD_TAIL) return b;
+    const due = await (seconds ??= indexedSeconds(file)), lost = due - b.duration;
+    if (lost <= unreadTail(due)) return b;
     if (!partial || lost < partial.lost) partial = { buffer: b, lost };
     throw new Error('the sound was not read to its end');
   };
@@ -465,7 +465,7 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart =
     return b.buffer;
   };
   const viaPartial = async () => {
-    if (!partial || (!orPart && partial.lost > UNREAD_TAIL)) throw new Error('the sound was not read to its end');
+    if (!partial || (!orPart && partial.lost > unreadTail(partial.lost + partial.buffer.duration))) throw new Error('the sound was not read to its end');
     return partial.buffer;
   };
   const viaCopy = async () => whole(await copiedSound(file));

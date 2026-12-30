@@ -12,7 +12,7 @@ export function announcer(): (text: string, now: number, error?: boolean) => str
   return (text, now, error = false) => {
     // Two refusals are two, whatever they share: «1.mp4: no picture» and «2.mp4: no picture».
     const words = error ? text : text.replace(/[\p{Nd}\s.,:%٪]+/gu, ' ').trim();
-    if (words && words === last && now - at < PROGRESS_GAP_S) return null;
+    if (!error && words && words === last && now - at < PROGRESS_GAP_S) return null;
     [last, at] = [words, now];
     return text;
   };

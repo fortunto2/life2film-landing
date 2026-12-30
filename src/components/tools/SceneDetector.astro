@@ -526,6 +526,7 @@ const tune = TUNE[lang];
       const shot = shots[i];
       if (!m || !shot) return;
       viewing = i;
+      el('viewerGet').textContent = viewerGet;
       if (!viewer.open) viewer.showModal();
       el('viewerTitle').textContent = `#${i + 1} / ${shots.length} · ${timecode(shot.start, fps())} · ${(shot.end - shot.start).toFixed(1)}s`;
       if (player.getAttribute('src') !== m.url) player.src = m.url;
@@ -540,13 +541,13 @@ const tune = TUNE[lang];
       if (shot && player.currentTime >= shot.end - 0.04) player.currentTime = shot.start;
     });
 
-    const saving = new Set<number>();
+    const saving = new Set<object>(); // by shot: another film has shots of its own
     const viewerGet = el('viewerGet').textContent ?? '';
     async function downloadShot(i: number) {
       const m = measured;
       const shot = shots[i];
-      if (!m || !shot || saving.has(i)) return;
-      saving.add(i);
+      if (!m || !shot || saving.has(shot)) return;
+      saving.add(shot);
       const inViewer = el('viewerGet');
       const button = grid.querySelector<HTMLButtonElement>(`[data-get="${i}"]`);
       const label = button?.textContent ?? '';
@@ -560,7 +561,7 @@ const tune = TUNE[lang];
           onProgress: (p) => {
             const done = `${Math.round(p * 100)}%`;
             if (button) button.textContent = done;
-            inViewer.textContent = viewing === i ? done : viewerGet;
+            if (shots[viewing] === shot) inViewer.textContent = done;
           },
         });
         saveBlob(blob, `${fileName}-shot-${i + 1}.mp4`);
@@ -571,9 +572,9 @@ const tune = TUNE[lang];
         if (viewer.open) viewer.close();
         status(error instanceof Error ? error.message : String(error), 1, true);
       } finally {
-        saving.delete(i);
+        saving.delete(shot);
         if (button) button.textContent = label;
-        inViewer.textContent = viewerGet;
+        if (shots[viewing] === shot) inViewer.textContent = viewerGet;
       }
     }
 

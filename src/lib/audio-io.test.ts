@@ -584,6 +584,11 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     await expect(decodeAnyAudio(film, ctx)).rejects.toThrow();
     expect((await decodeAnyAudio(film, ctx, true)).duration).toBe(2);
   });
+  it('a song under a second that came out as a moment of itself is refused too', async () => {
+    Object.assign(fake, { decodes: false, first: 0, duration: 0.8 });
+    const ctx = { decodeAudioData: async () => pieceBuffer(0.1) } as unknown as BaseAudioContext;
+    await expect(decodeAnyAudio(new File(['x'], 'song.m4a', { type: 'audio/mp4' }), ctx)).rejects.toThrow();
+  });
   it('a montage shot that loses its sound midway is refused, and read another way when it can be', async () => {
     Object.assign(fake, { decodes: true, pieces: [[1.5, 0.2]], fails: true, whole: pieceBuffer(3) });
     expect(at((await shotStereo(sound(), 1, 1.5))![0], 0.6)).toBe(LEVEL);

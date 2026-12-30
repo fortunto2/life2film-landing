@@ -179,6 +179,11 @@ describe('add music', () => {
     for (const { level, until } of sound) if (until < 2) expect(level).toBeCloseTo(SONG + CLIP, 3);
   });
 
+  it('of a clip under a second too: most of its sound is not a clipped end', async () => {
+    dies.set(CLIP, 0.1);
+    await expect(addMusic(await mp4(0.8, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^clip\.mp4.*silent/);
+  });
+
   it('a start past the end of the song is refused, not saved without music', async () => {
     await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 60, fadeOut: 0 })).rejects.toThrow(/shorter than the start/);
   });
@@ -219,6 +224,11 @@ describe('volume', () => {
     const without = changeVolume(await mp4(3, CLIP, 'avc'), 2);
     if (second) expect(Math.abs((await without).soundEndsAt! - 1)).toBeLessThan(0.1);
     else await expect(without).rejects.toThrow(/clip\.mp4.*silent/);
+  });
+
+  it('a clip under a second that lost most of its sound says so', async () => {
+    fallsSilent = 0.1;
+    expect((await changeVolume(await mp4(0.8, CLIP, 'avc'), 2)).soundEndsAt).toBeLessThan(0.2);
   });
 
   it('a second soundtrack read whole does not cover for the first that was not', async () => {

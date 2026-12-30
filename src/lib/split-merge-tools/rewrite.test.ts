@@ -220,6 +220,12 @@ describe('speed', () => {
     expect((await changeSpeed(clip(), 2, true)).soundEndsAt).toBeUndefined();
   });
 
+  it('a clip under a second that lost most of its sound says so', async () => {
+    noOtherDoor = true;
+    const r = await changeSpeed(file('a.mp4', { duration: 0.8, sound: { rate: 48_000, until: 0.1 } }), 2, true);
+    expect(r.soundEndsAt).toBeLessThan(0.1);
+  });
+
   it('a decoder that gives up ends the sound, not the film', async () => {
     const r = await changeSpeed(file('a.mp4', { duration: 4, sound: { rate: 48_000, until: 2, error: gaveUp() } }), 2, true);
     expect(r.blob.size).toBeGreaterThan(0);
