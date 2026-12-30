@@ -4,14 +4,13 @@
  * seconds of the source the film was made of.
  */
 import type { InputAudioTrack } from 'mediabunny';
-import { hasPackets } from '../audio-io';
+import { forgivenTail, hasPackets } from '../audio-io';
 import { loadMediabunny } from '../encode';
-import { unreadTail } from './sound-end';
 
 export async function soundCutShort(result: Blob, source: InputAudioTrack, start: number, end = Infinity): Promise<boolean> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const written = await new Input({ source: new BlobSource(result), formats: ALL_FORMATS }).getPrimaryAudioTrack();
   const got = written ? await written.computeDuration() : 0;
   const due = Math.min(end, await source.computeDuration()) - start;
-  return due - got > unreadTail(due) && hasPackets(source, start + got, end);
+  return due - got > await forgivenTail(source, start, end) && hasPackets(source, start + got, end);
 }

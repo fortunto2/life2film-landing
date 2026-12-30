@@ -17,7 +17,7 @@ const cleared: number[][] = [];
 const video = { displayWidth: 1080, displayHeight: 2160, rotation: 90, canDecode: () => true };
 /** The second the sound of the film just written ends at; the source's ends at 3 and starts at 2. */
 let writtenEnds = 1;
-const audio = { id: 2, computeDuration: async () => 3, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
+const audio = { id: 2, computeDuration: async () => 3, getFirstTimestamp: async () => 2, isAudioTrack: () => true, codec: 'opus', canDecode: () => true };
 const frames: number[][] = [];
 const captions: string[] = [];
 let passes = 0;

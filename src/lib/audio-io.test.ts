@@ -148,7 +148,7 @@ class FakeOffline {
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0, tracks: 1 };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0, tracks: 1, film: 0 };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -170,7 +170,7 @@ vi.mock('./encode', async (original) => ({
       getMimeType = async () => 'video/mp4';
       getAudioTracks = async () => Array(fake.tracks).fill(track);
       getPrimaryVideoTrack = async () => null;
-      computeDuration = async () => fake.duration;
+      computeDuration = async () => fake.film || fake.duration; // the film, which may be longer than its sound
     },
     Output: class {},
     Mp4OutputFormat: class {},
@@ -202,7 +202,7 @@ vi.mock('./encode', async (original) => ({
 const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
 
 beforeEach(() => {
-  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0, tracks: 1 });
+  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0, tracks: 1, film: 0 });
   vi.stubGlobal('AudioBuffer', FakeBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOffline);
 });
@@ -325,7 +325,7 @@ describe('a decoder that stops at 2 s of 10 s', () => {
 
   it('a last moment left unread is kept, and a track read whole is left as measured', () => {
     const rms = () => new Float32Array(100);
-    const kept = heard(rms(), 100 * WINDOW, { at: 1.5, error: new Error('x') });
+    const kept = heard(rms(), 100 * WINDOW, { at: 1.5, error: new Error('x'), clipped: true });
     expect(kept[74]).toBe(0);
     expect(kept.slice(75).every((v) => v > 1)).toBe(true);
     expect(heard(rms(), 100 * WINDOW, undefined).every((v) => v === 0)).toBe(true);
@@ -583,6 +583,13 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     const ctx = { decodeAudioData: async () => pieceBuffer(2) } as unknown as BaseAudioContext;
     await expect(decodeAnyAudio(film, ctx)).rejects.toThrow();
     expect((await decodeAnyAudio(film, ctx, true)).duration).toBe(2);
+  });
+  it('a long film with a moment of sound, most of it lost, is refused for a file to save', async () => {
+    Object.assign(fake, { decodes: true, fails: true, first: 0, duration: 0.8, film: 10, pieces: [[0, 0.1]] });
+    const film = new File(['x'], 'clip.mov', { type: 'video/quicktime' });
+    const ctx = { decodeAudioData: async () => { throw new Error('no'); } } as unknown as BaseAudioContext;
+    await expect(decodeAnyAudio(film, ctx)).rejects.toThrow();
+    expect((await decodeAnyAudio(film, ctx, true)).duration).toBe(10);
   });
   it('a song under a second that came out as a moment of itself is refused too', async () => {
     Object.assign(fake, { decodes: false, first: 0, duration: 0.8 });

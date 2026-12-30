@@ -21,7 +21,7 @@ export const unreadTail = (seconds: number, forgiven = UNREAD_TAIL): number => M
 
 /** `soundEndsAt` for a result `duration` long; empty for sound read whole, or a clipped last moment. */
 export function soundEnd(stopped: Stereo['stopped'], duration: number): SoundEnd {
-  return stopped && duration - stopped.at > unreadTail(duration) ? { soundEndsAt: stopped.at } : {};
+  return stopped && !stopped.clipped && stopped.at < duration ? { soundEndsAt: stopped.at } : {};
 }
 
 /** The tool's «Saved» line, and where the sound ends when it ends early. */

@@ -7,7 +7,7 @@
  * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
 import { soundCodec } from './sound/sound-codec';
-import { RATE, releaseSound, requireSound, soundPieces, type Sound } from './audio-io';
+import { RATE, releaseSound, requireSound, soundPieces, type Sound, type SoundStop } from './audio-io';
 import { cannotDecodeVideoError, renderTwice, type Acceleration } from './failure-text';
 import { soundEnd } from './sound/sound-end';
 import { slice, soundAhead } from './sound/timed';
@@ -37,8 +37,8 @@ async function* filmSound(clips: { audio: Sound | null; duration: number }[], en
   for (const [film, { audio, duration }] of clips.entries()) {
     offset += duration;
     const end = Math.round(offset * RATE);
-    const onStop = (error: unknown, at: number) => {
-      const { soundEndsAt } = soundEnd({ error, at }, duration);
+    const onStop = (stop: SoundStop) => {
+      const { soundEndsAt } = soundEnd(stop, duration);
       if (soundEndsAt !== undefined) ends.push({ film, soundEndsAt });
     };
     if (audio) {

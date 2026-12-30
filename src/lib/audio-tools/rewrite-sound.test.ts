@@ -60,7 +60,7 @@ const PICTURE = {
 };
 
 /** An MP4 of `seconds`: ten pictures a second (none without `picture`), sound at a constant `level`. */
-async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number], commentary?: number, commentaryFirst = false): Promise<File> {
+async function mp4(seconds: number, level: number, picture?: keyof typeof PICTURE, hole?: [number, number] /* its sound left out between two seconds */, commentary?: number, commentaryFirst = false): Promise<File> {
   const target = new BufferTarget();
   const output = new Output({ format: new Mp4OutputFormat(), target });
   const video = picture && new EncodedVideoPacketSource(picture);
@@ -184,6 +184,11 @@ describe('add music', () => {
     await expect(addMusic(await mp4(0.8, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^clip\.mp4.*silent/);
   });
 
+  it('sound that comes late is measured by its own length, not by the silence before it', async () => {
+    dies.set(CLIP, 2.3);
+    await expect(addMusic(await mp4(3, CLIP, 'avc', [0, 2.2]), await mp4(3, SONG), { musicStart: 0, fadeOut: 0, keepOwn: 1 })).rejects.toThrow(/^clip\.mp4.*silent/);
+  });
+
   it('a start past the end of the song is refused, not saved without music', async () => {
     await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 60, fadeOut: 0 })).rejects.toThrow(/shorter than the start/);
   });
@@ -229,6 +234,11 @@ describe('volume', () => {
   it('a clip under a second that lost most of its sound says so', async () => {
     fallsSilent = 0.1;
     expect((await changeVolume(await mp4(0.8, CLIP, 'avc'), 2)).soundEndsAt).toBeLessThan(0.2);
+  });
+
+  it.each(['says nothing', 'throws'])('sound that comes late and is mostly lost says so, when the decoder %s', async (how) => {
+    if (how === 'throws') dies.set(CLIP, 2.3); else fallsSilent = 2.3;
+    expect((await changeVolume(await mp4(3, CLIP, 'avc', [0, 2.2]), 2)).soundEndsAt).toBeCloseTo(2.3, 0);
   });
 
   it('a second soundtrack read whole does not cover for the first that was not', async () => {
@@ -287,6 +297,11 @@ describe('compress and convert', () => {
     await expect(run()).rejects.toThrow(/sound/);
     otherDoor = { level: CLIP, seconds: 3 };
     expect((await inside(await run())).sound.at(-1)!.until).toBeGreaterThan(2.9);
+  });
+
+  it('sound that comes late and is mostly lost is refused', async () => {
+    fallsSilent = 2.3;
+    await expect(encode(await mp4(3, CLIP, 'avc', [0, 2.2]), { container: 'mp4', audioBitrate: 96_000 })).rejects.toThrow(/sound/);
   });
 
   it('a short clip that lost most of its sound is refused by the second way too', async () => {

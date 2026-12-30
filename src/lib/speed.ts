@@ -104,7 +104,7 @@ async function speedOnce(file: File, speed: number, keepSound: boolean, accelera
   await output.start();
 
   let stopped: Stereo['stopped'];
-  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio, 0, Infinity, (error, at) => { stopped = { error, at: at / speed }; }, UNREAD_TAIL * Math.min(1, speed)), speed), asource);
+  const sound = asource && audio && soundAhead(soundBlocks(soundPieces(audio, 0, Infinity, (stop) => { stopped = { ...stop, at: stop.at / speed }; }, UNREAD_TAIL * Math.min(1, speed)), speed), asource);
   try {
     // At high speed most frames would land on top of each other: keep at most 60 per output second.
     let lastOut = -Infinity;

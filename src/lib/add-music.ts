@@ -10,7 +10,6 @@ import { copyableCodecs, loadMediabunny } from './encode';
 import { mixInto } from './audio-mix';
 import { RATE, streamStereo } from './audio-io';
 import { cannotDecodeVideoError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
-import { unreadTail } from './sound/sound-end';
 import { soundAhead } from './sound/timed';
 import { noteInput } from './source-facts';
 
@@ -93,9 +92,8 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
   const sound = soundAhead(mixed(), asource);
   try {
     if (vaudio) {
-      const end = Math.min(duration, await vaudio.computeDuration());
-      own = await streamStereo({ track: vaudio, file: video }, duration, undefined, ({ at, error }) => {
-        if (end - at > unreadTail(end)) throw soundLostError(video, error);
+      own = await streamStereo({ track: vaudio, file: video }, duration, undefined, ({ clipped, error }) => {
+        if (!clipped) throw soundLostError(video, error);
       });
     }
     song = await streamStereo({ track: atrack, file: music }, duration, undefined, undefined, from)

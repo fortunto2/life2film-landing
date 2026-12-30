@@ -44,7 +44,7 @@ export async function* decodedUntilFailure<T>(source: AsyncIterable<T>, onStop?:
  * Left and right at 48 kHz. `stopped` is there only when the decoder gave up: `at` is the second the
  * sound ends, and what follows is silence nobody recorded. A track that simply ends has none.
  */
-export type Stereo = [Float32Array, Float32Array] & { stopped?: { at: number; error: unknown } };
+export type Stereo = [Float32Array, Float32Array] & { stopped?: SoundStop };
 
 /**
  * A film's sound: its track, and the file to read it from when WebCodecs cannot. With `file` null there is
@@ -97,17 +97,27 @@ export async function hasPackets(track: InputAudioTrack, from: number, to: numbe
   return (!!before && before.timestamp + before.duration > from + JITTER) || (!!next && next.timestamp < to - JITTER);
 }
 
+/** Where the reading of a sound ended before the sound did, in its own seconds. `clipped`: only a last moment is missing, which is no loss. */
+export interface SoundStop { error: unknown; at: number; clipped: boolean }
+
+/** `unreadTail` of the sound a track has between two seconds: the silence before it starts is not sound. */
+export async function forgivenTail(track: InputAudioTrack, from: number, to: number, forgiven = UNREAD_TAIL): Promise<number> {
+  return unreadTail(Math.min(to, await track.computeDuration()) - Math.max(from, await track.getFirstTimestamp()), forgiven);
+}
+
 /**
  * Decoded pieces of the sound from second `from` to `to`, each with its timestamp. Where the decoder cannot
  * read, or gives up partway, the rest comes from `wholeSound`. When that cannot read it either, a sound that
- * gave nothing is refused; for one that gave a part, `onStop` hears why it stopped and at which second.
+ * gave nothing is refused; for one that gave a part, `onStop` hears why it stopped and at which second, and
+ * whether that is a loss: the one place that decides it, for every tool.
  */
-export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void, forgiven = UNREAD_TAIL): AsyncGenerator<Piece> {
+export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (stop: SoundStop) => void, forgiven = UNREAD_TAIL): AsyncGenerator<Piece> {
   let end = from, gaveUp: { error: unknown } | undefined;
   // Both ways may hand over what ends before `from`: it is not heard, so it must not count as the sound.
   const early = (second: number) => second <= from + 1e-6;
   // What may be missing at the end: a clipped last packet, not a good part of a short shot.
-  const tail = unreadTail(Math.min(to, await track.computeDuration()) - from, forgiven);
+  const due = Math.min(to, await track.computeDuration()), tail = await forgivenTail(track, from, to, forgiven);
+  const tell = (error: unknown) => onStop?.({ error, at: end, clipped: end > from && due - end <= tail });
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
@@ -119,10 +129,10 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
     }
     // Some decoders end early with no error: right where the track is quiet, a failure where it has more packets.
     if (!stop) {
-      if ((heard && Math.min(to, await track.computeDuration()) - end <= tail) || !(await hasPackets(track, end, to))) return;
+      if ((heard && due - end <= tail) || !(await hasPackets(track, end, to))) return;
       stop = { error: new Error('the decoder ended before the sound did') };
     }
-    if (!file) { onStop?.(stop.error, end); return; }
+    if (!file) { tell(stop.error); return; }
     if (heard) gaveUp = stop;
   }
   if (!file) return;
@@ -131,7 +141,7 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
     read = await wholeSound(track, file);
   } catch (error) {
     if (!gaveUp || isFileLost(error)) throw error;
-    onStop?.(gaveUp.error, end);
+    tell(gaveUp.error);
     return;
   }
   const { buffer, timestamp } = read;
@@ -146,8 +156,8 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
     yield { buffer: piece, timestamp: timestamp + i / sampleRate };
   }
   // The second way may stop short too, and it says nothing. A clipped tail is forgiven to a sound that gave some of itself.
-  end = Math.max(end, timestamp + buffer.duration);
-  if (given ? Math.min(to, await track.computeDuration()) - end > tail : await hasPackets(track, from, to)) onStop?.(gaveUp?.error ?? new Error('the sound was not read to its end'), end);
+  if (given) end = Math.max(end, timestamp + buffer.duration);
+  if (given ? due - end > tail : await hasPackets(track, from, to)) tell(gaveUp?.error ?? new Error('the sound was not read to its end'));
 }
 
 /**
@@ -170,14 +180,12 @@ export async function trackStereo(
     s.start(when, offset);
   };
   const decoded: Piece[] = [];
-  let end = from;
   let stopped: Stereo['stopped'];
-  const onStop = (error: unknown) => {
-    stopped = { at: Math.max(0, end - from), error };
+  const onStop = (stop: SoundStop) => {
+    stopped = { ...stop, at: Math.max(0, stop.at - from) };
     report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
   };
   for await (const { buffer, timestamp } of soundPieces(sound, from, from + duration, onStop)) {
-    end = timestamp + buffer.duration;
     decoded.push({ buffer, timestamp });
   }
   if (!decoded.length) {
@@ -237,8 +245,8 @@ export async function streamStereo(sound: Sound | null, duration: number, gain?:
   if (!sound) return null;
   let end = 0, at = 0, base = 0;
   let stopped: Stereo['stopped'];
-  const input = soundPieces(sound, from, from + duration, error => {
-    stopped = { at: Math.max(0, end), error };
+  const input = soundPieces(sound, from, from + duration, stop => {
+    stopped = { ...stop, at: Math.max(0, stop.at - from) };
     onStop?.(stopped);
     report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
   });
@@ -364,7 +372,7 @@ export function isVideoFile(file: { type: string; name: string }): boolean {
 }
 
 /** The track's sound as a 48 kHz stereo AudioBuffer through mediabunny; null when it has none it can decode. */
-async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: Stereo['stopped']; lost: number } | null> {
+async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: Stereo['stopped']; lost: number; clipped: boolean } | null> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
@@ -375,7 +383,7 @@ async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: 
   const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });
   b.getChannelData(0).set(pcm[0]);
   b.getChannelData(1).set(pcm[1]);
-  return { buffer: b, stopped: pcm.stopped, lost: pcm.stopped && track ? (await track.computeDuration()) - pcm.stopped.at : 0 };
+  return { buffer: b, stopped: pcm.stopped, clipped: !!pcm.stopped?.clipped, lost: pcm.stopped && track ? (await track.computeDuration()) - pcm.stopped.at : 0 };
 }
 
 /**
@@ -444,14 +452,14 @@ async function copiedSound(file: File, start?: number): Promise<ArrayBuffer> {
  * preview). One that saves it gets an error: the file would go silent partway without a word.
  */
 export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart = false): Promise<AudioBuffer> {
-  let partial: { buffer: AudioBuffer; lost: number } | null = null;
+  let partial: { buffer: AudioBuffer; lost: number; clipped: boolean } | null = null;
   let seconds: Promise<number> | undefined;
   /** decodeAudioData stops at a packet it cannot read, and says nothing. */
   const whole = async (bytes: ArrayBuffer) => {
     const b = await ctx.decodeAudioData(bytes);
     const due = await (seconds ??= indexedSeconds(file)), lost = due - b.duration;
     if (lost <= unreadTail(due)) return b;
-    if (!partial || lost < partial.lost) partial = { buffer: b, lost };
+    if (!partial || lost < partial.lost) partial = { buffer: b, lost, clipped: false };
     throw new Error('the sound was not read to its end');
   };
   const viaBrowser = async () => whole(await fileOfOneSound(file));
@@ -465,7 +473,7 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart =
     return b.buffer;
   };
   const viaPartial = async () => {
-    if (!partial || (!orPart && partial.lost > unreadTail(partial.lost + partial.buffer.duration))) throw new Error('the sound was not read to its end');
+    if (!partial || (!orPart && !partial.clipped)) throw new Error('the sound was not read to its end');
     return partial.buffer;
   };
   const viaCopy = async () => whole(await copiedSound(file));

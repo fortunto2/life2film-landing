@@ -5,11 +5,11 @@
  */
 import type { AudioSample } from 'mediabunny';
 import { PieceSink } from './sink';
-import { hasPackets, soundPieces, type Stereo } from './audio-io';
+import { forgivenTail, hasPackets, soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
 import { soundCodec } from './sound/sound-codec';
-import { soundEnd, unreadTail, type SoundEnd } from './sound/sound-end';
+import { soundEnd, type SoundEnd } from './sound/sound-end';
 import { gaplessFrom } from './sound/timed';
 import { noteInput } from './source-facts';
 
@@ -93,7 +93,7 @@ export async function changeVolume(
   const quiet = new Error('the decoder ended before the sound did');
   try {
     await conversion.execute();
-    if ((heard < 0 || length - heard > unreadTail(length)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
+    if ((heard < 0 || length - heard > await forgivenTail(audio, first, Infinity)) && await hasPackets(audio, first + Math.max(0, heard), Infinity)) throw quiet;
   } catch (error) {
     if ((heard < 0 && error !== quiet) || isFileLost(error)) throw error;
     // The decoder gave up part-way (see `decodedUntilFailure`), which ends a Conversion. Once more, with
@@ -106,7 +106,7 @@ export async function changeVolume(
     output.addAudioTrack(source);
     await output.start();
     try {
-      for await (const { buffer, timestamp } of gaplessFrom(soundPieces({ track: audio, file }, start, Infinity, (e, at) => { stopped = { error: e, at: at - start }; }), start)) {
+      for await (const { buffer, timestamp } of gaplessFrom(soundPieces({ track: audio, file }, start, Infinity, (stop) => { stopped = { ...stop, at: stop.at - start }; }), start)) {
         // In step with the picture, so neither waits whole in memory for the other.
         await again.execute({ until: timestamp });
         for (const sample of AudioSample.fromAudioBuffer(buffer, timestamp)) { try { await source.add(sample); } finally { sample.close(); } }

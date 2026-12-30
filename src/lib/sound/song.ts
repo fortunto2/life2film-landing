@@ -8,7 +8,6 @@ import type { InputAudioTrack } from 'mediabunny';
 import { trackStereo, type Stereo } from '../audio-io';
 import { loadMediabunny } from '../encode';
 import { SONG_LOST, soundLostError } from '../failure-text';
-import { unreadTail } from './sound-end';
 
 export interface SongMix { level?: number; fade: number; cue?: number }
 
@@ -25,7 +24,7 @@ export async function songStereo(song: File, seconds: number, { level = 1, fade,
   try {
     const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
     const track = await new Input({ source: new BlobSource(song), formats: ALL_FORMATS }).getPrimaryAudioTrack();
-    const short = (pcm: Stereo | null) => !pcm || (pcm.stopped && seconds - pcm.stopped.at > unreadTail(seconds));
+    const short = (pcm: Stereo | null) => !pcm || (pcm.stopped && !pcm.stopped.clipped);
     let pcm = await read(track, false);
     if (short(pcm)) pcm = await read(track, true);
     if (pcm && !short(pcm)) return pcm;
