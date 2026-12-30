@@ -4,7 +4,7 @@
  */
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from './encode';
-import { markSoundFailure } from './failure-text';
+import { markSoundFailure, soundLostError } from './failure-text';
 import { lastSource, noteInput } from './source-facts';
 import { track as report } from './track';
 
@@ -24,7 +24,7 @@ export function placeBuffer(timestamp: number, from: number): { when: number; of
  * decoding failed") and Android's ("Decoding error.") pass it and fail on a packet in the middle
  * of the file: 10 people of 10 in the 7 days to 2 Dec 2026, in 6 tools that render a video with its
  * sound, and each lost the whole render for a sound track. The sound decoded so far is kept; the
- * rest of the render is silent, and a track that fails at the first packet is the same as no track.
+ * rest of the render is silent.
  * `onStop` hears the decoder's error, so a caller can tell that silence from a track that ended.
  */
 export async function* decodedUntilFailure<T>(source: AsyncIterable<T>, onStop?: (error: unknown) => void): AsyncGenerator<T> {
@@ -45,17 +45,80 @@ export async function* decodedUntilFailure<T>(source: AsyncIterable<T>, onStop?:
 export type Stereo = [Float32Array, Float32Array] & { stopped?: { at: number; error: unknown } };
 
 /**
+ * A film's sound: its track, and the file to read it from when WebCodecs cannot. With `file` null there is
+ * no second way: a track that cannot be read is then the same as none, and the caller looks elsewhere.
+ * `whole` skips the decoder, for a track it has already given up on.
+ */
+export interface Sound { track: InputAudioTrack; file: File | null; whole?: boolean }
+
+const decodes = (track: InputAudioTrack): Promise<boolean> => track.canDecode().catch(() => false);
+
+/** Kept per track: a montage asks for the sound of one clip once per shot. */
+const whole = new WeakMap<InputAudioTrack, Promise<Placed>>();
+
+/**
+ * The whole track through decodeAudioData, at its second of the film. Safari before 26 has no AudioDecoder
+ * but reads AAC and MP3 this way. Throws `soundLostError` when that fails too: a film whose sound was
+ * lost must not be saved as a success.
+ */
+function wholeSound(track: InputAudioTrack, file: File): Promise<Placed> {
+  let found = whole.get(track);
+  if (!found) {
+    found = (async () => {
+      const timestamp = Math.max(0, await track.getFirstTimestamp());
+      const ctx = new OfflineAudioContext(1, 1, track.sampleRate);
+      const viaCopy = async () => ctx.decodeAudioData(await copiedSound(file, timestamp));
+      const viaFile = async () => ctx.decodeAudioData(await file.arrayBuffer());
+      return { buffer: await firstThatWorks(isVideoFile(file) ? [viaCopy, viaFile] : [viaFile]), timestamp };
+    })().catch((error) => { throw soundLostError(file, error); });
+    whole.set(track, found);
+  }
+  return found;
+}
+
+/** Refuse a film whose sound cannot be read before its picture is rendered, not after. */
+export async function requireSound(sound: Sound | null): Promise<void> {
+  if (sound?.file && !(await decodes(sound.track))) await wholeSound(sound.track, sound.file);
+}
+
+/**
+ * Decoded pieces of the sound from second `from` to `to`, each with its timestamp. What the decoder read
+ * before it gave up is kept, and `onStop` hears why it stopped; a sound it could not read at all comes
+ * from `wholeSound`.
+ */
+export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown) => void): AsyncGenerator<Placed> {
+  if (!skipDecoder && (await decodes(track))) {
+    const { AudioBufferSink } = await loadMediabunny();
+    let heard = false, stop: { error: unknown } | undefined;
+    for await (const piece of decodedUntilFailure(new AudioBufferSink(track).buffers(from, to), (error) => { stop = { error }; })) {
+      heard = true;
+      yield piece;
+    }
+    if (!stop) return;
+    // Nothing at a later second is a damaged spot in a track that reads; nothing from the start is a lost track.
+    if (heard || from > 0 || !file) { onStop?.(stop.error); return; }
+  }
+  if (!file) return;
+  const { buffer, timestamp } = await wholeSound(track, file);
+  const { sampleRate, numberOfChannels } = buffer;
+  for (let i = Math.max(0, Math.floor(from - timestamp)) * sampleRate; i < buffer.length && timestamp + i / sampleRate < to; i += sampleRate) {
+    const piece = new AudioBuffer({ length: Math.min(sampleRate, buffer.length - i), numberOfChannels, sampleRate });
+    for (let c = 0; c < numberOfChannels; c++) piece.getChannelData(c).set(buffer.getChannelData(c).subarray(i, i + piece.length));
+    yield { buffer: piece, timestamp: timestamp + i / sampleRate };
+  }
+}
+
+/**
  * A track's sound from `from` (default 0) for `duration`, resampled to 48 kHz stereo, through an optional node chain
- * (`chain` gets the context and returns the node the sources connect to). Null when it cannot decode.
+ * (`chain` gets the context and returns the node the sources connect to). Null when there is none to hear.
  */
 export async function trackStereo(
-  track: InputAudioTrack | null,
+  sound: Sound | null,
   duration: number,
   chain?: (ctx: OfflineAudioContext) => AudioNode,
   from = 0,
 ): Promise<Stereo | null> {
-  if (!track || !(await track.canDecode().catch(() => false))) return null;
-  const { AudioBufferSink } = await loadMediabunny();
+  if (!sound) return null;
   const off = new OfflineAudioContext(2, Math.max(1, Math.round(duration * RATE)), RATE);
   const into = chain ? chain(off) : off.destination;
   const play = (buffer: AudioBuffer, when: number, offset = 0) => {
@@ -71,7 +134,7 @@ export async function trackStereo(
     stopped = { at: Math.max(0, end - from), error };
     report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
   };
-  for await (const { buffer, timestamp } of decodedUntilFailure(new AudioBufferSink(track).buffers(from, from + duration), onStop)) {
+  for await (const { buffer, timestamp } of soundPieces(sound, from, from + duration, onStop)) {
     end = timestamp + buffer.duration;
     decoded.push({ buffer, timestamp });
   }
@@ -129,12 +192,11 @@ async function finish(off: OfflineAudioContext): Promise<[Float32Array, Float32A
 }
 
 /** Prime once before choosing the output tracks. The owner returns the iterator even on a failed picture. */
-export async function streamStereo(track: InputAudioTrack | null, duration: number, gain?: (t: number) => number, onStop?: (stopped: Stereo['stopped']) => void) {
-  if (!track || !(await track.canDecode().catch(() => false))) return null;
-  const { AudioBufferSink } = await loadMediabunny();
+export async function streamStereo(sound: Sound | null, duration: number, gain?: (t: number) => number, onStop?: (stopped: Stereo['stopped']) => void) {
+  if (!sound) return null;
   let end = 0, at = 0, base = 0;
   let stopped: Stereo['stopped'];
-  const input = decodedUntilFailure(new AudioBufferSink(track).buffers(0, duration), error => {
+  const input = soundPieces(sound, 0, duration, error => {
     stopped = { at: Math.max(0, end), error };
     onStop?.(stopped);
     report('sound_stopped', { cfg: `src=${lastSource()}` }, { at_s: Math.round(stopped.at), of_s: Math.round(duration) });
@@ -254,7 +316,9 @@ async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: 
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
-  const pcm = await trackStereo(await input.getPrimaryAudioTrack(), await input.computeDuration());
+  const track = await input.getPrimaryAudioTrack();
+  // No file: `decodeAnyAudio` tries the other doors itself, and keeps the part this one read.
+  const pcm = await trackStereo(track && { track, file: null }, await input.computeDuration());
   if (!pcm || !pcm[0].length) return null;
   const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });
   b.getChannelData(0).set(pcm[0]);
@@ -265,21 +329,28 @@ async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: 
 /**
  * The video's sound track copied, not decoded, into an audio-only .m4a: the AAC packets as they are.
  * Needs no WebCodecs, so it is the door for a browser that has no AudioDecoder (Safari 18). Null
- * when the track cannot be copied into MP4.
+ * when the track cannot be copied into MP4. `start`: the second of the film that becomes its zero.
  */
-async function soundAsM4a(file: File): Promise<ArrayBuffer | null> {
+async function soundAsM4a(file: File, start?: number): Promise<ArrayBuffer | null> {
   const { Input, BlobSource, ALL_FORMATS, Output, Mp4OutputFormat, BufferTarget, Conversion } = await loadMediabunny();
   const target = new BufferTarget();
   const conversion = await Conversion.init({
     input: new Input({ source: new BlobSource(file), formats: ALL_FORMATS }),
     output: new Output({ format: new Mp4OutputFormat(), target }),
     video: { discard: true },
+    ...(start !== undefined && { trim: { start } }),
     copy: { mode: 'forced' },
     showWarnings: false,
   });
   if (!conversion.isValid) return null;
   await conversion.execute();
   return target.buffer;
+}
+
+async function copiedSound(file: File, start?: number): Promise<ArrayBuffer> {
+  const m4a = await soundAsM4a(file, start);
+  if (!m4a) throw new Error('no sound track to copy');
+  return m4a;
 }
 
 /**
@@ -309,11 +380,7 @@ export async function decodeAnyAudio(file: File, ctx: BaseAudioContext): Promise
     if (!partial) throw new Error('no sound was read');
     return partial;
   };
-  const viaCopy = async () => {
-    const m4a = await soundAsM4a(file);
-    if (!m4a) throw new Error('no sound track to copy');
-    return ctx.decodeAudioData(m4a);
-  };
+  const viaCopy = async () => ctx.decodeAudioData(await copiedSound(file));
   return firstThatWorks(isVideoFile(file) ? [viaDemux, viaCopy, viaBrowser, viaPartial] : [viaBrowser, viaDemux, viaPartial]);
 }
 

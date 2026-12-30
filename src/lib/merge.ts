@@ -6,7 +6,8 @@
  * shape differs) and encoded once. Sound is carried at 48 kHz in stereo; where a clip has none, or its
  * decoder gives up, silence fills the clip's own length, so picture and sound stay together.
  */
-import { RATE } from './audio-io';
+import { RATE, requireSound, soundPieces } from './audio-io';
+import { noSoundEncoderError } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { soundBlocks } from './speed';
@@ -27,7 +28,7 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
   const mb = await loadMediabunny();
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
-    AudioBufferSink, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
+    AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
   } = mb;
 
   const inputs = files.map((f) => new Input({ source: new BlobSource(f), formats: ALL_FORMATS }));
@@ -36,9 +37,10 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
       const video = await input.getPrimaryVideoTrack();
       if (!video) throw about(files[i], (name) => `${name} has no picture.`);
       if (!(await video.canDecode())) throw about(files[i], (name) => `This browser cannot decode ${name} (${video.codec ?? 'unknown codec'}).`);
-      const audio = await input.getPrimaryAudioTrack();
-      const audible = audio && (await audio.canDecode().catch(() => false)) ? audio : null;
-      return { video, audio: audible, duration: await input.computeDuration() };
+      const track = await input.getPrimaryAudioTrack();
+      const audio = track && { track, file: files[i] };
+      await requireSound(audio);
+      return { video, audio, duration: await input.computeDuration() };
     }),
   );
   const total = clips.reduce((s, c) => s + c.duration, 0);
@@ -55,6 +57,7 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
   const acodec = clips.some((c) => c.audio)
     ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
     : null;
+  if (!acodec && clips.some((c) => c.audio)) throw noSoundEncoderError();
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
@@ -86,7 +89,7 @@ export async function mergeVideos(files: File[], onProgress?: (fraction: number)
     if (asource) {
       const end = Math.round((offset + clip.duration) * RATE);
       if (clip.audio) {
-        for await (const block of soundBlocks(new AudioBufferSink(clip.audio).buffers(0, clip.duration))) {
+        for await (const block of soundBlocks(soundPieces(clip.audio, 0, clip.duration))) {
           const room = end - written;
           if (room <= 0) break;
           let b = block;

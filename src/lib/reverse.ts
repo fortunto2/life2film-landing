@@ -5,8 +5,8 @@
  * the most that finished in reasonable time.) The sound, if kept, is decoded into one buffer per
  * channel and reversed in place: 5 minutes of stereo at 48 kHz is ~115 MB.
  */
-import { decodedUntilFailure } from './audio-io';
-import { cannotDecodeVideoMessage } from './failure-text';
+import { requireSound, soundPieces } from './audio-io';
+import { cannotDecodeVideoMessage, noSoundEncoderError } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -39,7 +39,7 @@ export async function reverseVideo(
 ): Promise<{ blob: Blob; duration: number }> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
-    AudioBufferSink, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
+    AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
   } = await loadMediabunny();
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -60,11 +60,14 @@ export async function reverseVideo(
   const vcodec = await encodableCodec('mp4', { width, height });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
 
-  const audio = keepSound ? await input.getPrimaryAudioTrack() : null;
-  const rate = audio?.sampleRate ?? 48_000;
-  const acodec = audio && (await audio.canDecode().catch(() => false))
+  const track = keepSound ? await input.getPrimaryAudioTrack() : null;
+  const audio = track && { track, file };
+  await requireSound(audio);
+  const rate = track?.sampleRate ?? 48_000;
+  const acodec = audio
     ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: rate, bitrate: 192_000 })
     : null;
+  if (audio && !acodec) throw noSoundEncoderError();
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
@@ -105,7 +108,7 @@ export async function reverseVideo(
     let L = new Float32Array(cap);
     let R = new Float32Array(cap);
     let n = 0;
-    for await (const { buffer } of decodedUntilFailure(new AudioBufferSink(audio).buffers(0, duration))) {
+    for await (const { buffer } of soundPieces(audio, 0, duration)) {
       const m = Math.min(buffer.length, cap - n);
       if (m <= 0) break;
       L.set(buffer.getChannelData(0).subarray(0, m), n);

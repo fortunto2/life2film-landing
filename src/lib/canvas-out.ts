@@ -3,12 +3,12 @@
  * video for decoding, and an MP4 that a 2D canvas (and optionally 48 kHz stereo) is encoded into.
  * Each renderer keeps only its own frame loop. The error texts live here once.
  */
-import type { AudioBufferSource, CanvasSource, Input, InputAudioTrack, InputVideoTrack } from 'mediabunny';
+import type { AudioBufferSource, CanvasSource, Input, InputVideoTrack } from 'mediabunny';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
-import { RATE } from './audio-io';
+import { RATE, type Sound } from './audio-io';
 import { noteSource, sourceFacts } from './source-facts';
-import { decodeElsewhereHint } from './failure-text';
+import { decodeElsewhereHint, noSoundEncoderError } from './failure-text';
 
 export const FPS = 30;
 
@@ -16,8 +16,8 @@ export interface OpenedVideo {
   file: File;
   input: Input;
   video: InputVideoTrack;
-  /** Null when the file has no sound or this browser cannot decode it. */
-  audio: InputAudioTrack | null;
+  /** Null when the file has no sound. One this browser cannot read is refused by whoever reads it. */
+  audio: Sound | null;
   duration: number;
   /** Display size rounded down to even numbers, as encoders want. */
   width: number;
@@ -32,7 +32,7 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
   if (!video) throw new Error(named ? `${file.name}: no picture.` : 'That file has no picture.');
   if (!(await video.canDecode())) throw new Error(`${named ? `${file.name}: this browser cannot decode it.` : 'This browser cannot decode that video.'} ${decodeElsewhereHint(typeof navigator === 'undefined' ? '' : navigator.userAgent)}`);
   const track = await input.getPrimaryAudioTrack();
-  const audio = track && (await track.canDecode().catch(() => false)) ? track : null;
+  const audio = track && { track, file };
   const width = video.displayWidth - (video.displayWidth % 2), height = video.displayHeight - (video.displayHeight % 2);
   const duration = await input.computeDuration();
   const codec = (await video.getCodecParameterString().catch(() => null)) ?? video.codec ?? '?';
@@ -43,7 +43,7 @@ export async function openVideo(file: File, named = false): Promise<OpenedVideo>
 export interface CanvasMp4 {
   ctx: OffscreenCanvasRenderingContext2D;
   vsource: CanvasSource;
-  /** Null when no sound was asked for or no audio codec can encode it. */
+  /** Null when no sound was asked for. */
   asource: AudioBufferSource | null;
   /** Finalize the file; throws when nothing was written. Close the sources first. */
   cancel: () => Promise<void>;
@@ -57,6 +57,7 @@ export async function canvasMp4(width: number, height: number, withAudio: boolea
   const vcodec = await encodableCodec('mp4', { width, height });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
   const acodec = withAudio ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 }) : null;
+  if (withAudio && !acodec) throw noSoundEncoderError();
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');

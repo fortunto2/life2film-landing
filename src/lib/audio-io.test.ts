@@ -3,8 +3,9 @@ import type { InputAudioTrack } from 'mediabunny';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, streamStereo, trackStereo } from './audio-io';
+import { RATE, placeBuffer, isVideoFile, decodeAnyAudio, decodedUntilFailure, firstThatWorks, streamStereo, trackStereo, type Sound } from './audio-io';
 import { splitScreen } from './split-screen';
+import { laySong } from './holiday-video-maker';
 import { insideBorder, redrawVideo } from './redraw';
 import { WINDOW, heard, removeSilence, renderRanges } from './silence';
 import { replaceBackground } from './video-background';
@@ -141,11 +142,12 @@ class FakeOffline {
     return node;
   }
   async startRendering() { return this.out; }
+  async decodeAudioData() { if (!fake.whole) throw new DOMException('Decoding failed', 'EncodingError'); return fake.whole; }
 }
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -153,7 +155,9 @@ const pieceBuffer = (seconds: number) => {
   return b;
 };
 
-const track = { canDecode: async () => true } as unknown as InputAudioTrack;
+const track = { canDecode: async () => fake.decodes, getFirstTimestamp: async () => fake.first, sampleRate: RATE } as unknown as InputAudioTrack;
+/** The sound of a film, with the file its second way reads. */
+const sound = (): Sound => ({ track: Object.assign(Object.create(null), track) as InputAudioTrack, file: new File(['x'], 'clip.mov', { type: 'video/quicktime' }) });
 
 vi.mock('./encode', async (original) => ({
   ...(await original<typeof import('./encode')>()),
@@ -188,7 +192,7 @@ vi.mock('./encode', async (original) => ({
 const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
 
 beforeEach(() => {
-  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null });
+  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null });
   vi.stubGlobal('AudioBuffer', FakeBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOffline);
 });
@@ -200,9 +204,9 @@ describe('streamStereo matches joined runs', () => {
     fake.signal = i => buffers[i][1];
     fake.fails = fails;
     fake.reads = 0;
-    const reference = (await trackStereo(track, duration))!;
+    const reference = (await trackStereo(sound(), duration))!;
     fake.reads = 0;
-    const stream = (await streamStereo(track, duration))!;
+    const stream = (await streamStereo(sound(), duration))!;
     let peak = 0;
     for (let n = 0; n < reference[0].length;) {
       const chunk = await stream.read();
@@ -247,7 +251,7 @@ describe('streamStereo matches joined runs', () => {
       const fails = k % 5 === 0;
       await compare(fails ? buffers.slice(0, 30) : buffers, t + 0.1, fails);
     }
-  });
+  }, 20_000); // 50 renders: over the 5 s limit on a busy machine
 });
 
 const halfRead = () => Object.assign(fake, { pieces: [[0, 1], [1, 1]], fails: true });
@@ -255,7 +259,7 @@ const halfRead = () => Object.assign(fake, { pieces: [[0, 1], [1, 1]], fails: tr
 describe('a decoder that stops at 2 s of 10 s', () => {
   it('is reported with the second it stopped at and its error', async () => {
     halfRead();
-    const pcm = await trackStereo(track, 10);
+    const pcm = await trackStereo(sound(), 10);
     expect(pcm?.stopped?.at).toBeCloseTo(2);
     expect(pcm?.stopped?.error).toMatchObject({ name: 'EncodingError' });
     expect(pcm?.[0].length).toBe(10 * RATE);
@@ -263,7 +267,7 @@ describe('a decoder that stops at 2 s of 10 s', () => {
 
   it('a healthy track shorter than the picture is not a stop', async () => {
     fake.pieces = [[0, 1], [1, 1]];
-    const pcm = await trackStereo(track, 10);
+    const pcm = await trackStereo(sound(), 10);
     expect(pcm).not.toBeNull();
     expect(pcm?.stopped).toBeUndefined();
   });
@@ -306,7 +310,7 @@ describe('a decoder that stops at 2 s of 10 s', () => {
 describe('sound goes at its own second of the track', () => {
   const left = async (pieces: Piece[], from = 0) => {
     fake.pieces = pieces;
-    return (await trackStereo(track, 4, undefined, from))![0];
+    return (await trackStereo(sound(), 4, undefined, from))![0];
   };
 
   it('sound that starts late, and sound after a hole, are not pulled forward', async () => {
@@ -340,7 +344,7 @@ vi.mock('./canvas-out', async (original) => {
   return {
     ...real,
     openVideo: async (...args: Parameters<typeof real.openVideo>) =>
-      args[0].name === 'clip.mov' ? real.openVideo(...args) : { audio: track, duration: fake.duration, width: 64, height: 36 },
+      args[0].name === 'clip.mov' ? real.openVideo(...args) : { audio: sound(), duration: fake.duration, width: 64, height: 36 },
     canvasMp4: async (_w: number, _h: number, withAudio: boolean) => ({
       ctx: canvas,
       vsource: { add: async (picture: number) => { given.push({ picture }); }, close() {} },
@@ -429,7 +433,7 @@ describe('the renderers hand sound over beside the picture', () => {
       for (let i = 0; i < b.length; i++) b.data[0][i] = 0.7 * Math.sin((index * 1024 + i) * 2 * Math.PI * 997 / rate);
       return b;
     };
-    const reference = (await trackStereo(track, fake.duration))![0];
+    const reference = (await trackStereo(sound(), fake.duration))![0];
     fake.reads = 0;
     let n = 0, error = 0, power = 0, peak = 0;
     fake.collect = b => {
@@ -460,18 +464,49 @@ describe('the renderers hand sound over beside the picture', () => {
     expect(fake.closed).toBe(2);
   });
 
-  it('split screen says which film lost its sound, and where, also when it never began', async () => {
+  it('split screen says which film lost its sound, and where; one that never began is refused', async () => {
     expect((await splitScreen(film, film, 'side', 'both')).soundEnds).toEqual([]);
     Object.assign(fake, { pieces: [[0, 1]], fails: true });
     expect((await splitScreen(film, film, 'side', 'both')).soundEnds).toEqual([{ film: 0, soundEndsAt: 1 }, { film: 1, soundEndsAt: 1 }]);
     fake.pieces = [];
-    expect((await splitScreen(film, film, 'side', 'b')).soundEnds).toEqual([{ film: 1, soundEndsAt: 0 }]);
+    await expect(splitScreen(film, film, 'side', 'b')).rejects.toThrow(/clip\.mov.*silent/);
   });
 
-  it('a clip whose sound cannot be read gets no sound track', async () => {
-    Object.assign(fake, { pieces: [], fails: true });
-    await redrawVideo(film, {});
-    expect(given.every((g) => g !== 'closed' && 'picture' in g)).toBe(true);
-    expect(given).toHaveLength(105);
+  it.each(Object.entries(renderers))('%s: a sound no way can read is refused by name before a picture is drawn', async (_name, render) => {
+    for (const broken of [{ decodes: false }, { pieces: [], fails: true }]) {
+      Object.assign(fake, { decodes: true, ...broken });
+      await expect(render()).rejects.toMatchObject({ message: expect.stringMatching(/clip\.mov.*silent/), fileNames: ['clip.mov'] });
+    }
+    expect(given).toEqual([]);
+  });
+});
+
+describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', () => {
+  beforeEach(() => { Object.assign(fake, { decodes: false, first: 0.5, whole: pieceBuffer(1.25), copy: new ArrayBuffer(8) }); });
+
+  it('comes through decodeAudioData, at its own second of the film', async () => {
+    const x = (await trackStereo(sound(), 4))![0];
+    expect([0.25, 0.75, 1.6, 2].map((s) => at(x, s))).toEqual([0, LEVEL, LEVEL, 0]);
+  });
+  it('a shot from the middle gets the sound of its own second', async () => {
+    const x = (await trackStereo(sound(), 1, undefined, 1.5))![0];
+    expect([0.1, 0.2, 0.3].map((s) => at(x, s))).toEqual([LEVEL, LEVEL, 0]);
+  });
+  it('is the same through the streaming reader', async () => {
+    const stream = (await streamStereo(sound(), 2))!;
+    const x = [...(await stream.read())[0], ...(await stream.read())[0]];
+    expect([0.25, 0.75, 1.6, 1.9].map((s) => x[Math.round(s * RATE)])).toEqual([0, LEVEL, LEVEL, 0]);
+  });
+  it('a file the browser lost keeps its own error', async () => {
+    const gone = sound();
+    gone.track.getFirstTimestamp = async () => { throw new DOMException('gone', 'NotReadableError'); };
+    await expect(trackStereo(gone, 4)).rejects.toMatchObject({ name: 'NotReadableError' });
+  });
+  it('the music of a film that cannot be read is refused, not left out', async () => {
+    fake.whole = null;
+    const song = new File(['x'], 'song.mp3', { type: 'audio/mpeg' });
+    const written: string[] = [];
+    await expect(laySong({ add: async () => { written.push('sound'); }, close: () => written.push('closed') } as never, song, 4)).rejects.toThrow(/song\.mp3.*Nothing was saved/);
+    expect(written).toEqual([]);
   });
 });

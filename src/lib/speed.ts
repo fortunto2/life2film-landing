@@ -3,8 +3,8 @@
  * nothing is invented or blended; slow motion shows each frame longer. Sound is either dropped or
  * resampled with the picture (pitch moves with speed, like a tape), through OfflineAudioContext.
  */
-import { decodedUntilFailure, RATE } from './audio-io';
-import { cannotDecodeVideoMessage } from './failure-text';
+import { RATE, requireSound, soundPieces } from './audio-io';
+import { cannotDecodeVideoMessage, noSoundEncoderError } from './failure-text';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { noteInput } from './source-facts';
@@ -21,7 +21,7 @@ const BLOCK_S = 20;
 
 /**
  * Decoded sound as 48 kHz stereo at `speed`, in blocks to lay end to end. A block's length comes from the
- * running total, so rounding does not add up over a film. A decoder that gives up ends the sound there.
+ * running total, so rounding does not add up over a film. `decoded` is `soundPieces`: it ends where the decoder gave up.
  */
 export async function* soundBlocks(decoded: AsyncIterable<{ buffer: AudioBuffer }>, speed = 1): AsyncGenerator<AudioBuffer> {
   let batch: AudioBuffer[] = [];
@@ -47,7 +47,7 @@ export async function* soundBlocks(decoded: AsyncIterable<{ buffer: AudioBuffer 
     node.start();
     return ctx.startRendering();
   };
-  for await (const { buffer } of decodedUntilFailure(decoded)) {
+  for await (const { buffer } of decoded) {
     const first = batch[0];
     if (first && (first.sampleRate !== buffer.sampleRate || first.numberOfChannels !== buffer.numberOfChannels)) yield await block();
     batch.push(buffer);
@@ -65,7 +65,7 @@ export async function changeSpeed(
 ): Promise<SpeedResult> {
   const {
     Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, CanvasSink, CanvasSource,
-    AudioBufferSink, AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
+    AudioBufferSource, getFirstEncodableAudioCodec, QUALITY_HIGH,
   } = await loadMediabunny();
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -73,7 +73,9 @@ export async function changeSpeed(
   const video = await input.getPrimaryVideoTrack();
   if (!video) throw new Error('That file has no picture.');
   if (!(await video.canDecode())) throw new Error(cannotDecodeVideoMessage());
-  const audio = keepSound ? await input.getPrimaryAudioTrack() : null;
+  const track = keepSound ? await input.getPrimaryAudioTrack() : null;
+  const audio = track && { track, file };
+  await requireSound(audio);
   const duration = await input.computeDuration();
   const out = duration / speed;
 
@@ -84,9 +86,10 @@ export async function changeSpeed(
   const vcodec = await encodableCodec('mp4', { width, height });
   if (!vcodec) throw new Error('This browser cannot encode MP4 video. Chrome or Edge usually can.');
 
-  const acodec = audio && (await audio.canDecode().catch(() => false))
+  const acodec = audio
     ? await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: RATE, bitrate: 192_000 })
     : null;
+  if (audio && !acodec) throw noSoundEncoderError();
 
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext('2d');
@@ -113,7 +116,7 @@ export async function changeSpeed(
   vsource.close();
 
   if (asource && audio) {
-    for await (const block of soundBlocks(new AudioBufferSink(audio).buffers(), speed)) await asource.add(block);
+    for await (const block of soundBlocks(soundPieces(audio), speed)) await asource.add(block);
     asource.close();
   }
   await output.finalize();

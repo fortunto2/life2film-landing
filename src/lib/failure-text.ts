@@ -1,6 +1,7 @@
 import { FILE_LOST_MESSAGE, isFileLost, STALE_PAGE_MESSAGE } from './encode';
 import { lastSource } from './source-facts';
 import { isStaleChunkError } from './stale-chunk';
+import type { Lang } from '../i18n';
 
 /**
  * The sentence a person reads for a failure the browser words as a bare exception, or null when the
@@ -199,6 +200,58 @@ export function soundDecodeError(error: unknown): unknown {
   const raw = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
   const source = lastSource();
   return Object.assign(new Error(CANNOT_DECODE_SOUND_MESSAGE), { context: `${source ? `src=${source} | ` : ''}${raw}` });
+}
+
+/**
+ * Sound the person asked for that cannot go into the result: said before anything is saved, never saved
+ * silent as a success. Until 30 Dec 2026 Safari before 26 (no AudioDecoder) got a mute film and «Saved»
+ * from every tool that re-encodes sound, and so did a film with AC-3 sound in Chrome.
+ */
+export const SOUND_LOST: Record<Lang, string> = {
+  en: '{name}: this browser cannot read the sound, so the video would come out silent. Nothing was saved. Convert the file to MP4 with AAC sound, or try an up-to-date Chrome on a computer. If you do not need the sound, remove it first: life2film.com/tools/remove-audio-from-video/',
+  ru: '{name}: этот браузер не может прочитать звук, и видео вышло бы немым. Ничего не сохранено. Переведите файл в MP4 со звуком AAC или попробуйте свежий Chrome на компьютере. Если звук не нужен, сначала уберите его: life2film.com/ru/tools/remove-audio-from-video/',
+  es: '{name}: este navegador no puede leer el sonido, así que el vídeo saldría mudo. No se ha guardado nada. Convierte el archivo a MP4 con sonido AAC o prueba con un Chrome actualizado en un ordenador. Si no necesitas el sonido, quítalo antes: life2film.com/es/tools/remove-audio-from-video/',
+  pt: '{name}: este navegador não consegue ler o som, então o vídeo sairia mudo. Nada foi salvo. Converta o arquivo para MP4 com som AAC ou tente um Chrome atualizado no computador. Se não precisar do som, remova-o antes: life2film.com/pt/tools/remove-audio-from-video/',
+  id: '{name}: peramban ini tidak bisa membaca suaranya, jadi videonya akan bisu. Tidak ada yang disimpan. Ubah berkas ke MP4 dengan suara AAC, atau coba Chrome terbaru di komputer. Jika suaranya tidak diperlukan, hapus dulu: life2film.com/id/tools/remove-audio-from-video/',
+  tr: '{name}: bu tarayıcı sesi okuyamıyor, bu yüzden video sessiz çıkardı. Hiçbir şey kaydedilmedi. Dosyayı AAC sesli MP4’e dönüştürün veya bilgisayarda güncel bir Chrome deneyin. Ses gerekmiyorsa önce kaldırın: life2film.com/tr/tools/remove-audio-from-video/',
+  ar: '{name}: لا يستطيع هذا المتصفح قراءة الصوت، فكان الفيديو سيخرج صامتًا. لم يُحفظ أي شيء. حوّل الملف إلى MP4 بصوت AAC، أو جرّب إصدارًا حديثًا من Chrome على الكمبيوتر. إن لم تكن بحاجة إلى الصوت فأزله أولًا: life2film.com/ar/tools/remove-audio-from-video/',
+};
+/** The same for the music chosen for a film. */
+export const SONG_LOST: Record<Lang, string> = {
+  en: '{name}: this browser cannot read that song, so the video would have no music. Nothing was saved. Choose an MP3, M4A or WAV file.',
+  ru: '{name}: этот браузер не может прочитать песню, и видео осталось бы без музыки. Ничего не сохранено. Выберите файл MP3, M4A или WAV.',
+  es: '{name}: este navegador no puede leer esa canción, así que el vídeo se quedaría sin música. No se ha guardado nada. Elige un archivo MP3, M4A o WAV.',
+  pt: '{name}: este navegador não consegue ler essa música, então o vídeo ficaria sem música. Nada foi salvo. Escolha um arquivo MP3, M4A ou WAV.',
+  id: '{name}: peramban ini tidak bisa membaca lagu itu, jadi videonya akan tanpa musik. Tidak ada yang disimpan. Pilih berkas MP3, M4A, atau WAV.',
+  tr: '{name}: bu tarayıcı şarkıyı okuyamıyor, bu yüzden videoda müzik olmazdı. Hiçbir şey kaydedilmedi. MP3, M4A veya WAV dosyası seçin.',
+  ar: '{name}: لا يستطيع هذا المتصفح قراءة هذه الأغنية، فكان الفيديو سيبقى بلا موسيقى. لم يُحفظ أي شيء. اختر ملف MP3 أو M4A أو WAV.',
+};
+
+/** No sound encoder: every browser has one or gets ours (`withAac` in encode.ts), so its download failed. */
+export const NO_SOUND_ENCODER: Record<Lang, string> = {
+  en: 'The sound encoder did not load, so the video would come out silent. Nothing was saved. Check the connection, reload the page and run it again.',
+  ru: 'Кодировщик звука не загрузился, и видео вышло бы немым. Ничего не сохранено. Проверьте соединение, перезагрузите страницу и запустите ещё раз.',
+  es: 'El codificador de sonido no se cargó, así que el vídeo saldría mudo. No se ha guardado nada. Revisa la conexión, recarga la página y vuelve a intentarlo.',
+  pt: 'O codificador de som não carregou, então o vídeo sairia mudo. Nada foi salvo. Verifique a conexão, recarregue a página e tente de novo.',
+  id: 'Pengode suara tidak termuat, jadi videonya akan bisu. Tidak ada yang disimpan. Periksa koneksi, muat ulang halaman, lalu jalankan lagi.',
+  tr: 'Ses kodlayıcı yüklenmedi, bu yüzden video sessiz çıkardı. Hiçbir şey kaydedilmedi. Bağlantıyı kontrol edin, sayfayı yenileyin ve yeniden çalıştırın.',
+  ar: 'لم يُحمَّل مُرمِّز الصوت، فكان الفيديو سيخرج صامتًا. لم يُحفظ أي شيء. تحقق من الاتصال وأعد تحميل الصفحة ثم شغّل الأداة من جديد.',
+};
+
+const inPageLanguage = (texts: Record<Lang, string>): string =>
+  texts[(typeof document === 'undefined' ? 'en' : document.documentElement.lang) as Lang] ?? texts.en;
+
+export const noSoundEncoderError = (): Error => new Error(inPageLanguage(NO_SOUND_ENCODER));
+
+/**
+ * The refusal for `file`, in the page's language. A lost file, a full memory and a page from before a
+ * deploy keep their own error, as in `soundDecodeError`. `fileNames` keeps the name out of analytics.
+ */
+export function soundLostError(file: { name: string }, cause?: unknown, texts = SOUND_LOST): unknown {
+  if (isFileLost(cause) || isOutOfMemory(cause) || isStaleChunkError(cause)) return cause;
+  const raw = cause instanceof Error ? `${cause.name}: ${cause.message}` : 'no sound';
+  const source = lastSource();
+  return Object.assign(new Error(inPageLanguage(texts).replace('{name}', () => file.name)), { fileNames: [file.name], context: `${source ? `src=${source} | ` : ''}${raw}` });
 }
 
 export function explainFailure(error: unknown): string | null {

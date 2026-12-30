@@ -73,7 +73,8 @@ async function decodeStereo(file: File): Promise<Stereo> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
-  const pcm = await trackStereo(await input.getPrimaryAudioTrack(), await input.computeDuration());
+  const track = await input.getPrimaryAudioTrack();
+  const pcm = await trackStereo(track && { track, file }, await input.computeDuration());
   if (!pcm) throw new Error('This browser cannot decode the sound of that file. MP4 and MOV usually work.');
   return pcm;
 }

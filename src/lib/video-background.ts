@@ -7,6 +7,7 @@
 import type { ImageSegmenter } from '@mediapipe/tasks-vision';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { streamStereo } from './audio-io';
+import { drawFiltered } from './decode/canvas-filter';
 import { canvasesAt } from './decode/frames-at';
 import { cover } from './blur-fill';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
@@ -104,9 +105,7 @@ export async function replaceBackground(file: File, backdrop: Backdrop, onProgre
 
       // Background.
       if (backdrop.kind === 'blur') {
-        ctx.filter = `blur(${backdrop.radius}px)`;
-        ctx.drawImage(frame, 0, 0, W, H);
-        ctx.filter = 'none';
+        drawFiltered(ctx, frame, 0, 0, W, H, [['blur', backdrop.radius]]);
       } else if (backdrop.kind === 'color') {
         ctx.fillStyle = backdrop.color;
         ctx.fillRect(0, 0, W, H);

@@ -3,6 +3,7 @@
  * optionally live level bars that move with the music. For YouTube, which takes no bare MP3, and for
  * podcasts and demos. The picture changes only as much as the bars do, so it encodes small.
  */
+import { drawFiltered } from './decode/canvas-filter';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
 import { decodeAnyAudio } from './audio-io';
@@ -86,9 +87,7 @@ export async function audioToVideo(audio: File, o: AudioToVideoOptions): Promise
       throw Object.assign(new Error(`${name}: this browser cannot open that image. JPG, PNG and WebP work.`), { fileNames: [name] });
     });
     const cover = Math.max(w / bmp.width, h / bmp.height);
-    bgc.filter = 'blur(30px) brightness(0.5)';
-    bgc.drawImage(bmp, (w - bmp.width * cover) / 2, (h - bmp.height * cover) / 2, bmp.width * cover, bmp.height * cover);
-    bgc.filter = 'none';
+    drawFiltered(bgc, bmp, (w - bmp.width * cover) / 2, (h - bmp.height * cover) / 2, bmp.width * cover, bmp.height * cover, [['blur', 30], ['brightness', 0.5]]);
     const fit = Math.min((w * 0.8) / bmp.width, (h * (o.bars ? 0.62 : 0.8)) / bmp.height);
     const dw = bmp.width * fit;
     const dh = bmp.height * fit;

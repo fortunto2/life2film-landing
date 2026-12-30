@@ -54,7 +54,7 @@ export async function addWatermark(video: File, logo: File, o: WatermarkOptions)
 
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const sound = await mp4Sound(input);
+  const sound = await mp4Sound(input, video);
   const conversion = await Conversion.init({
     input,
     output,

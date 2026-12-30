@@ -4,7 +4,8 @@
  * show a horizontal clip in a vertical feed. Sound: `mp4Sound`. In the browser.
  */
 import type { Conversion, Input } from 'mediabunny';
-import { cannotDecodeVideoMessage } from './failure-text';
+import { cannotDecodeVideoMessage, soundLostError } from './failure-text';
+import { drawFiltered } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec, playableAudio } from './encode';
@@ -40,7 +41,7 @@ export function shapeFor(shape: Shape, sw: number, sh: number): [number, number]
  * WebM's), which become AAC, because iPhone and QuickTime play an MP4 that holds them silent. Sound this
  * browser cannot decode is still copied: asked for AAC, it would be dropped.
  */
-export async function mp4Sound(input: Input) {
+export async function mp4Sound(input: Input, file: File) {
   const sound = await input.getPrimaryAudioTrack();
   const toAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (await sound.canDecode());
   return {
@@ -48,7 +49,7 @@ export async function mp4Sound(input: Input) {
     /** Throws when the conversion would leave this sound out: a silent film must not be saved as a success. */
     refuseLoss(conversion: Pick<Conversion, 'discardedTracks'>): void {
       if (sound && conversion.discardedTracks.some((d) => d.track.id === sound.id)) {
-        throw new Error('This browser cannot put the sound of that file into an MP4, so the result would be silent.');
+        throw soundLostError(file);
       }
     },
   };
@@ -80,7 +81,7 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
 
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const sound = await mp4Sound(input);
+  const sound = await mp4Sound(input, file);
   const options = {
     input,
     output,
@@ -92,10 +93,8 @@ export async function blurFill(file: File, shape: Shape, onProgress?: (f: number
       processedHeight: h,
       process: (sample: Frame) => {
         sample.drawWithFit(sctx, { fit: 'fill' });
-        // Set for every picture: a graphics card that restarts gives the canvas back with none of it.
-        bctx.filter = 'blur(4px) brightness(0.6)';
+        drawFiltered(bctx, src, bg.x, bg.y, bg.w, bg.h, [['blur', 4], ['brightness', 0.6]]);
         ctx.imageSmoothingQuality = 'high';
-        bctx.drawImage(src, bg.x, bg.y, bg.w, bg.h);
         ctx.drawImage(small, -w * 0.05, -h * 0.05, w * 1.1, h * 1.1);
         ctx.drawImage(src, fg.x, fg.y, fg.w, fg.h);
         return out;

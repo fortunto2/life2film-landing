@@ -1,0 +1,99 @@
+/** The converter, the compressor and the trimmer on films whose sound or picture this browser cannot read. Node has no AudioDecoder, like Safari before 26. */
+import { BufferSource, BufferTarget, EncodedAudioPacketSource, EncodedPacket, EncodedPacketSink, EncodedVideoPacketSource, Input, ALL_FORMATS, Mp4OutputFormat, Output } from 'mediabunny';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as encodeLib from '../encode';
+import { encode } from '../encode';
+import { NO_SOUND_ENCODER, SONG_LOST, SOUND_LOST, soundLostError } from '../failure-text';
+import { toolFailedProps } from '../track';
+import { changeVolume } from '../volume';
+import { languages } from '../../i18n';
+
+async function film(sound: 'aac' | 'opus'): Promise<File> {
+  const target = new BufferTarget();
+  const output = new Output({ format: new Mp4OutputFormat(), target });
+  const video = new EncodedVideoPacketSource('avc');
+  const audio = new EncodedAudioPacketSource(sound);
+  output.addVideoTrack(video);
+  output.addAudioTrack(audio);
+  await output.start();
+  const avcC = new Uint8Array([1, 0x42, 0, 0x1e, 0xff, 0xe1, 0, 4, 0x67, 0x42, 0, 0x1e, 1, 0, 2, 0x68, 0xce]);
+  const idr = new Uint8Array([0, 0, 0, 2, 0x65, 0x88]);
+  await video.add(new EncodedPacket(idr, 'key', 0, 1), { decoderConfig: { codec: 'avc1.42001e', codedWidth: 64, codedHeight: 64, description: avcC } });
+  const config = sound === 'aac'
+    ? { codec: 'mp4a.40.2', description: new Uint8Array([0x11, 0x90]) }
+    : { codec: 'opus', description: new Uint8Array([...new TextEncoder().encode('OpusHead'), 1, 2, 0x38, 1, 0x80, 0xbb, 0, 0, 0, 0, 0]) };
+  await audio.add(new EncodedPacket(new Uint8Array([7, 7, 7, 7]), 'key', 0, 1), { decoderConfig: { numberOfChannels: 2, sampleRate: 48_000, ...config } });
+  await output.finalize();
+  return new File([target.buffer!], 'Anna.mp4', { type: 'video/mp4' });
+}
+
+const soundOf = async (blob: Blob) => {
+  const track = await new Input({ source: new BufferSource(await blob.arrayBuffer()), formats: ALL_FORMATS }).getPrimaryAudioTrack();
+  return track && [...(await new EncodedPacketSink(track).getFirstPacket())!.data];
+};
+
+beforeEach(() => {
+  vi.stubGlobal('OfflineAudioContext', class { async decodeAudioData() { throw new DOMException('Decoding failed', 'EncodingError'); } });
+});
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+describe('a film whose sound cannot be decoded here', () => {
+  it('keeps the sound as it is when a bitrate was asked for (the compressor and the trimmer always do)', async () => {
+    expect(await soundOf(await encode(await film('aac'), { container: 'mp4', audioBitrate: 128_000 }))).toEqual([7, 7, 7, 7]);
+    expect(await soundOf(await encode(await film('aac'), { container: 'mov', mono: true }))).toEqual([7, 7, 7, 7]);
+  });
+
+  it('is refused by name when the sound cannot be copied either, and the name stays out of analytics', async () => {
+    const file = await film('opus');
+    const error = await encode(file, { container: 'mp4' }).catch((e: unknown) => e) as Error;
+    expect(error.message).toBe(SOUND_LOST.en.replace('{name}', 'Anna.mp4'));
+    expect(JSON.stringify(toolFailedProps('run', error, file))).not.toContain('Anna');
+  });
+
+  it('is still converted when the person asked for no sound', async () => {
+    expect(await soundOf(await encode(await film('opus'), { container: 'mp4', discardAudio: true }))).toBeNull();
+  });
+});
+
+vi.mock('../encode', { spy: true });
+
+describe('a film whose picture has no codec here (MPEG-4 Part 2, Motion JPEG)', () => {
+  const strange = async () => {
+    const bytes = new Uint8Array(await (await film('aac')).arrayBuffer());
+    const at = new TextDecoder('latin1').decode(bytes).indexOf('avc1', 60);
+    bytes.set(new TextEncoder().encode('mp4v'), at);
+    return new File([bytes], 'old.mp4', { type: 'video/mp4' });
+  };
+  it('is refused, not saved as sound alone', async () => {
+    await expect(encode(await strange(), { container: 'mp4' })).rejects.toThrow(/cannot decode that video/);
+  });
+  it('is refused by the volume booster too', async () => {
+    const conversion = { isValid: true, discardedTracks: [{ track: { id: 1 }, reason: 'unknown_source_codec' }], execute: async () => {} };
+    vi.spyOn(encodeLib, 'loadMediabunny').mockResolvedValue({
+      ALL_FORMATS: [], BlobSource: class {}, Output: class {}, StreamTarget: class {}, Mp4OutputFormat: class {},
+      Input: class {
+        getPrimaryVideoTrack = async () => ({ id: 1 });
+        getPrimaryAudioTrack = async () => ({ id: 2, canDecode: async () => true });
+        getMimeType = async () => 'video/mp4';
+      },
+      Conversion: { init: async () => conversion },
+    } as never);
+    await expect(changeVolume(new File(['x'], 'old.mp4'), 2)).rejects.toThrow(/cannot decode that video/);
+  });
+});
+
+describe('the refusals', () => {
+  it('exist in every language, name the file once, and say that nothing was saved', () => {
+    const langs = Object.keys(languages).sort();
+    for (const texts of [SOUND_LOST, SONG_LOST]) {
+      expect(Object.keys(texts).sort()).toEqual(langs);
+      for (const text of Object.values(texts)) expect(text.split('{name}')).toHaveLength(2);
+    }
+    expect(Object.keys(NO_SOUND_ENCODER).sort()).toEqual(langs);
+    expect(new Set(Object.values(SOUND_LOST)).size).toBe(langs.length);
+  });
+  it('are in the language of the page', () => {
+    vi.stubGlobal('document', { documentElement: { lang: 'ru' } });
+    expect((soundLostError({ name: '$&.mp4' }) as Error).message).toBe(SOUND_LOST.ru.replace('{name}', () => '$&.mp4'));
+  });
+});

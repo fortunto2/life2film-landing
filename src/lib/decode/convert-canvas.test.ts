@@ -25,7 +25,8 @@ class Canvas {
   getContext() {
     return {
       canvas: this, filter: '',
-      drawImage() { if (this.filter) filter = this.filter; },
+      drawImage() { if (this.filter && this.filter !== 'none') filter = this.filter; },
+      fillRect() {}, getImageData: () => ({ data: [0, 0, 0, 255] }), // a filter that works
       isContextLost: () => lost(this),
       clearRect: (_x: number, _y: number, w: number, h: number) => { cleared.push([w, h]); },
       measureText: () => ({ width: 1 }), strokeText() {},

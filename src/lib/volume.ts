@@ -7,6 +7,7 @@ import type { AudioSample } from 'mediabunny';
 import { PieceSink } from './sink';
 import { decodedUntilFailure } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
+import { cannotDecodeVideoMessage } from './failure-text';
 import { noteInput } from './source-facts';
 
 /** `auto` raises the loudest peak to just under full scale (at most 8x). */
@@ -69,6 +70,9 @@ export async function changeVolume(
   let { sink, format, output } = fresh();
   const conversion = await Conversion.init({ input, output, audio: { process: louder } });
   if (!conversion.isValid) throw new Error('This file cannot be rewritten in this browser.');
+  // Valid with the sound alone: MPEG-4 Part 2 and Motion JPEG have no codec here, and the film came out without its picture.
+  const picture = await input.getPrimaryVideoTrack();
+  if (picture && conversion.discardedTracks.some(({ track }) => track.id === picture.id)) throw new Error(cannotDecodeVideoMessage());
   conversion.onProgress = progress;
   try {
     await conversion.execute();
@@ -80,8 +84,8 @@ export async function changeVolume(
     const codec = await getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: 48_000, bitrate: 192_000 });
     if (!codec) throw error;
     const start = Math.max(0, await input.getFirstTimestamp());
-    const picture = await Conversion.init({ input, output, composable: true, trim: { start }, audio: { discard: true } });
-    picture.onProgress = progress;
+    const again = await Conversion.init({ input, output, composable: true, trim: { start }, audio: { discard: true } });
+    again.onProgress = progress;
     const source = new AudioSampleSource({ codec, bitrate: 192_000, transform: { numberOfChannels: 2, sampleRate: 48_000, process: louder } });
     output.addAudioTrack(source);
     await output.start();
@@ -89,14 +93,14 @@ export async function changeVolume(
       const at = sample.timestamp - start;
       if (at >= 0) {
         // In step with the picture, so neither waits whole in memory for the other.
-        await picture.execute({ until: at });
+        await again.execute({ until: at });
         sample.setTimestamp(at);
         await source.add(sample);
       }
       sample.close();
     }
     source.close();
-    await picture.execute();
+    await again.execute();
     await output.finalize();
   }
   if (!sink.size) throw new Error('Nothing was written.');

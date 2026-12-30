@@ -3,11 +3,11 @@
  * song under the whole film (faded over its last 1.5 s) and optionally each shot's own sound.
  * Shared by the auto montage (shots from the planner) and the video editor (shots from the timeline).
  */
-import { loadMediabunny } from './encode';
-import { RATE, pushStereo, trackStereo } from './audio-io';
+import { RATE, pushStereo, requireSound, trackStereo } from './audio-io';
 import { FPS, canvasMp4, type OpenedVideo } from './canvas-out';
 import { dropRender } from './decode/drop-render';
 import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
+import { songStereo } from './sound/song';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
 
@@ -47,6 +47,7 @@ export function renderShots(opened: OpenedVideo[], shots: Shot[], o: RenderOptio
 async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions, acceleration: Acceleration): Promise<{ blob: Blob; duration: number }> {
   const { W, H } = o;
   const clipSound = !!o.keepClipSound && shots.some((s) => opened[s.source_id - 1]?.audio);
+  if (clipSound) for (const i of new Set(shots.map((s) => s.source_id - 1))) await requireSound(opened[i]?.audio ?? null);
   const out = await canvasMp4(W, H, !!o.song || clipSound, acceleration);
   const { ctx, vsource, asource } = out;
   let iters: (ReturnType<typeof canvasesAt> | null)[] = [];
@@ -85,18 +86,8 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
       }
     }
     if (o.song) {
-      const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
-      const track = await new Input({ source: new BlobSource(o.song), formats: ALL_FORMATS }).getPrimaryAudioTrack();
-      const level = clipSound ? SONG_UNDER : 1;
-      const pcm = await trackStereo(track, duration, (off) => {
-        const g = off.createGain();
-        g.gain.setValueAtTime(level, 0);
-        g.gain.setValueAtTime(level, Math.max(0, duration - FADE_OUT));
-        g.gain.linearRampToValueAtTime(0, duration);
-        g.connect(off.destination);
-        return g;
-      });
-      if (pcm) { mixInto(L, pcm[0], 0); mixInto(R, pcm[1], 0); any = true; }
+      const pcm = await songStereo(o.song, duration, { level: clipSound ? SONG_UNDER : 1, fade: FADE_OUT });
+      mixInto(L, pcm[0], 0); mixInto(R, pcm[1], 0); any = true;
     }
     if (any) await pushStereo(asource, L, R);
     else asource.close();

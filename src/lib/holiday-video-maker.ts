@@ -6,14 +6,14 @@
  * Pieces shared with the other tools: the song's beats come from the engine's `detect_beats` (the
  * same call add-music-to-video makes), a user's own song starts at its first drop (`music-cue`),
  * the photos get the slideshow's slow zoom, clips are opened and the MP4 written through
- * `canvas-out`, the song resampled through `trackStereo`.
+ * `canvas-out`, the song resampled through `songStereo`.
  */
 import type { AudioBufferSource } from 'mediabunny';
-import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo, type OpenedVideo } from './canvas-out';
 import { dropRender } from './decode/drop-render';
 import { progressOverRuns, withSoftwareRetry, type Acceleration } from './failure-text';
 import { RATE, addStereo, decodeAnyAudio, pushStereo, trackStereo } from './audio-io';
+import { songStereo } from './sound/song';
 import { cover } from './blur-fill';
 import { canvasesAt } from './decode/frames-at';
 import { namingFiles } from './split-screen';
@@ -245,17 +245,8 @@ export async function sizeOf(f: File): Promise<{ width: number; height: number }
 
 /** Put `song` under a film of `seconds`, from its second `cue`, faded out over the last second and a half. Closes the source. */
 export async function laySong(asource: AudioBufferSource, song: File, seconds: number, cue = 0): Promise<void> {
-  const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
-  const track = await new Input({ source: new BlobSource(song), formats: ALL_FORMATS }).getPrimaryAudioTrack();
-  const pcm = await trackStereo(track, seconds, (off) => {
-    const g = off.createGain();
-    g.gain.setValueAtTime(1, Math.max(0, seconds - 1.5));
-    g.gain.linearRampToValueAtTime(0, seconds);
-    g.connect(off.destination);
-    return g;
-  }, cue);
-  if (pcm) await pushStereo(asource, pcm[0], pcm[1]);
-  else asource.close();
+  const pcm = await songStereo(song, seconds, { fade: 1.5, cue });
+  await pushStereo(asource, pcm[0], pcm[1]);
 }
 
 /** `song` null: every clip keeps its own sound, and nothing but `max` bounds the length. */

@@ -3,6 +3,7 @@
  * filter applied to every frame. Sound: `mp4Sound`. In the browser.
  */
 import { cannotDecodeVideoMessage } from './failure-text';
+import { cssFilter, drawFiltered, type Step } from './decode/canvas-filter';
 import { executeCanvas, type Frame } from './decode/convert-canvas';
 import { PieceSink } from './sink';
 import { loadMediabunny, encodableCodec } from './encode';
@@ -28,13 +29,16 @@ export const PRESETS: Record<string, Look> = {
   vintage: { brightness: 1.05, contrast: 0.9, saturation: 0.7, warmth: 0.7 },
 };
 
-/** The CSS filter string for a look. Warmth is a sepia wash plus a hue nudge back toward neutral. */
-export function filterOf(l: Look): string {
-  const parts = [`brightness(${l.brightness})`, `contrast(${l.contrast})`, `saturate(${l.saturation})`];
-  if (l.warmth > 0) parts.push(`sepia(${(0.35 * l.warmth).toFixed(3)})`);
-  if (l.warmth < 0) parts.push(`hue-rotate(${Math.round(-20 * l.warmth)}deg)`, `saturate(${(1 + 0.15 * -l.warmth).toFixed(3)})`);
-  return parts.join(' ');
+/** A look as filter steps. Warmth is a sepia wash plus a hue nudge back toward neutral. */
+export function stepsOf(l: Look): Step[] {
+  const steps: Step[] = [['brightness', l.brightness], ['contrast', l.contrast], ['saturate', l.saturation]];
+  if (l.warmth > 0) steps.push(['sepia', Number((0.35 * l.warmth).toFixed(3))]);
+  if (l.warmth < 0) steps.push(['hue-rotate', Math.round(-20 * l.warmth)], ['saturate', Number((1 + 0.15 * -l.warmth).toFixed(3))]);
+  return steps;
 }
+
+/** The same as CSS, for the preview. */
+export const filterOf = (l: Look): string => cssFilter(stepsOf(l));
 
 export async function filterVideo(file: File, look: Look, onProgress?: (f: number) => void): Promise<Blob> {
   const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, Conversion, QUALITY_HIGH } = await loadMediabunny();
@@ -56,7 +60,8 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
   if (!rctx || !ctx) throw new Error('Canvas is unavailable in this browser.');
   const sink = new PieceSink();
   const output = new Output({ format: new Mp4OutputFormat(), target: new StreamTarget(sink.stream(), { chunked: true }) });
-  const sound = await mp4Sound(input);
+  const sound = await mp4Sound(input, file);
+  const steps = stepsOf(look);
   const options = {
     input,
     output,
@@ -68,9 +73,7 @@ export async function filterVideo(file: File, look: Look, onProgress?: (f: numbe
       processedHeight: h,
       process: (sample: Frame) => {
         sample.drawWithFit(rctx, { fit: 'fill' });
-        // Set for every picture: a graphics card that restarts gives the canvas back with none of it.
-        ctx.filter = filterOf(look);
-        ctx.drawImage(raw, 0, 0);
+        drawFiltered(ctx, raw, 0, 0, w, h, steps);
         return out;
       },
     },

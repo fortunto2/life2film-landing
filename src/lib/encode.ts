@@ -3,7 +3,7 @@ import type { EncodedPacket, EncodedPacketSink, VideoCodec } from 'mediabunny';
 import { PieceSink } from './sink';
 import { withDequeueEvent } from './decoder-dequeue';
 import { noteInput } from './source-facts';
-import { cannotDecodeVideoMessage, explainFailure, isEncoderFailure } from './failure-text';
+import { cannotDecodeVideoMessage, explainFailure, isEncoderFailure, soundLostError } from './failure-text';
 /**
  * Reading and re-encoding media in the browser.
  *
@@ -626,12 +626,16 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
 
   const sourceAudio = options.discardAudio ? null : await input.getPrimaryAudioTrack();
   const audioToAac = Boolean(sourceAudio && !playableAudio(options.container, sourceAudio.codec ?? ''));
-  const audio = options.discardAudio
+  // A film whose sound has no decoder here (Safari before 26): a bitrate would make mediabunny decode it and,
+  // failing that, drop it. Left alone it is copied; where a copy would not play, `soundByHand` reads it.
+  const undecodable = Boolean(sourceAudio && !dropVideo && !(await sourceAudio.canDecode().catch(() => false)));
+  const soundByHand = undecodable && audioToAac;
+  const audio = options.discardAudio || soundByHand
     ? { discard: true as const }
     : {
         ...(audioToAac && { codec: 'aac' as const }),
-        ...(audioBitrate && { bitrate: audioBitrate }),
-        ...(options.mono && { numberOfChannels: 1 }),
+        ...(!undecodable && audioBitrate && { bitrate: audioBitrate }),
+        ...(!undecodable && options.mono && { numberOfChannels: 1 }),
       };
 
   const run = async (attempt: Attempt) => {
@@ -644,11 +648,12 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     const trim = attempt.nudgeStart
       ? { start: (options.trim?.start ?? 0) + 0.001, ...(options.trim && { end: options.trim.end }) }
       : options.trim;
+    const feed = soundByHand ? await (await import('./sound/add-sound')).addSound(input, file, trim, audioBitrate) : null;
 
     const conversion = await Conversion.init({
       input,
       output,
-      ...(trim ? { trim } : {}),
+      ...(feed ? { trim: feed.trim, composable: true } : trim ? { trim } : {}),
       // An empty options object would still force a transcode; omitting it lets mediabunny copy
       // the track through untouched when nothing about it needs to change.
       ...(Object.keys(video).length ? { video } : {}),
@@ -656,8 +661,13 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     });
 
     // Still «valid» when the sound can be copied, and the film would come out with no picture.
-    if (conversion.discardedTracks.some(({ track, reason }) => track.type === 'video' && reason === 'undecodable_source_codec')) {
+    if (conversion.discardedTracks.some(({ track, reason }) => track.type === 'video' && (reason === 'undecodable_source_codec' || reason === 'unknown_source_codec'))) {
       throw new Error(cannotDecodeVideoMessage());
+    }
+    // Valid too with the picture alone: a film that lost its sound must not be saved as a success. A second
+    // sound track (an iPhone's spatial one) may go.
+    if (!options.discardAudio && !dropVideo && !feed && conversion.discardedTracks.some(({ track }) => track.id === sourceAudio?.id)) {
+      throw soundLostError(file);
     }
     if (!conversion.isValid) {
       const reasons = conversion.discardedTracks
@@ -676,7 +686,8 @@ export async function encodeDetailed(file: File, options: EncodeOptions): Promis
     }
 
     if (options.onProgress) conversion.onProgress = options.onProgress;
-    await conversion.execute();
+    if (feed) await feed.write(output, conversion);
+    else await conversion.execute();
     return sink.size ? sink : null;
   };
 

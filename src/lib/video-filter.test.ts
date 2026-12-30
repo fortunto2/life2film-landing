@@ -9,7 +9,7 @@ describe('filterOf', () => {
     expect(filterOf(PRESETS.bw)).toContain('saturate(0)');
   });
   it('warm adds sepia, cool rotates hue, neither does the other', () => {
-    expect(filterOf(PRESETS.warm)).toMatch(/sepia\(0\.210\)/);
+    expect(filterOf(PRESETS.warm)).toMatch(/sepia\(0\.21\)/);
     expect(filterOf(PRESETS.warm)).not.toContain('hue-rotate');
     expect(filterOf(PRESETS.cool)).toContain('hue-rotate(12deg)');
     expect(filterOf(PRESETS.cool)).not.toContain('sepia');
