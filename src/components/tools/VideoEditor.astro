@@ -143,6 +143,8 @@ const words = WORDS[lang] ?? WORDS.en!;
   let playing = false;
   let song: File | null = null;
   let songEl: HTMLAudioElement | null = null;
+  /** `draw` puts the focus back on a block it made anew: not a visit, so the playhead stays. */
+  let refocusing = false;
   let pps = 1; // pixels per second, frozen while dragging
 
   const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
@@ -215,7 +217,11 @@ const words = WORDS[lang] ?? WORDS.en!;
     splitBtn.disabled = !shots.length;
     seek(Math.min(now, total));
     // The blocks were made anew: the keyboard stays on the one it was on.
-    if (focused) (trackEl.children[Math.min(Math.max(0, selected), shots.length - 1)] as HTMLElement | undefined)?.focus({ preventScroll: true });
+    if (focused) {
+      refocusing = true;
+      (trackEl.children[Math.min(Math.max(0, selected), shots.length - 1)] as HTMLElement | undefined)?.focus({ preventScroll: true });
+      refocusing = false;
+    }
   }
 
   /** Show the frame at film time `t` in the preview (not frame-exact; the export is). */
@@ -373,7 +379,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   // The same from the keyboard. Focus selects a block and brings the playhead to it.
   trackEl.addEventListener('focusin', (e) => {
     const i = Number((e.target as HTMLElement).closest<HTMLElement>('.blk')?.dataset.i ?? -1);
-    if (i < 0 || dragging) return;
+    if (i < 0 || dragging || refocusing) return;
     selected = i;
     [...trackEl.children].forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     if (!playing && locate(shots, now)?.index !== i) seek(offsets(shots)[i]);
