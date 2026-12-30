@@ -348,6 +348,22 @@ describe('Burn Subtitles without a usable subtitle file', () => {
     await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
     expect((page.burnSubtitles.mock.calls as unknown as [File, { text: string }[]][])[0][1].map((c) => c.text)).toEqual(['second']);
   });
+  it('a drop of two subtitle files does not come back over a later pick', async () => {
+    const page = open();
+    const cue = (text: string) => `1\n00:00:00,000 --> 00:00:01,000\n${text}\n`;
+    const late = (name: string) => {
+      const f = new File([cue(name)], `${name}.srt`);
+      f.arrayBuffer = async () => { await new Promise((r) => setTimeout(r, 5)); return new TextEncoder().encode(cue(name)).buffer as ArrayBuffer; };
+      return f;
+    };
+    pick(page.el('file'), clip());
+    page.el('drop').fire('drop', { dataTransfer: { files: [late('one'), late('two')] } });
+    pick(page.el('subs'), new File([cue('three')], 'three.srt'));
+    await new Promise((r) => setTimeout(r, 30));
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
+    expect((page.burnSubtitles.mock.calls as unknown as [File, { text: string }[]][])[0][1].map((c) => c.text)).toEqual(['three']);
+  });
   it('a video picked while the subtitles of an earlier drop are read stays', async () => {
     const page = open();
     const subs = new File([SRT], 'a.srt');

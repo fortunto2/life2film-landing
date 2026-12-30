@@ -53,6 +53,11 @@ describe('edit export', () => {
     expect(JSON.parse(toEditOTIO(one, o)).tracks.children[1].children[0].media_references.DEFAULT_MEDIA.target_url).toBe('clip-2/IMG_1.MOV');
   });
 
+  it('a song that shares its name with a clip is not that clip', () => {
+    const x = toEditFCPXML([{ ...cuts[0], file: 'a.mp4', source: 1 }], { ...opts, song: 'a.mp4', songSource: 0 });
+    expect(x.match(/<asset id="s1"[\s\S]*?src="([^"]+)"/)![1]).toBe('./clip-2/a.mp4');
+  });
+
   it('FCPXML: a name with & # ? is still XML and one path', () => {
     const x = toEditFCPXML([{ ...cuts[0], file: 'Tom & Ann #1?.mp4' }], { ...opts, song: 'R&B.m4a' });
     expect(x).toContain('src="./Tom%20%26%20Ann%20%231%3F.mp4"');

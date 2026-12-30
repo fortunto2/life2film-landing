@@ -150,7 +150,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     let refused = '';
     const files = [...(list ?? [])], isVideo = (f: File) => f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name);
     // Videos first, before anything is waited for: a pick made while the subtitles are read comes after this one.
-    for (const f of [...files.filter(isVideo), ...files.filter((f) => !isVideo(f))]) {
+    // Of several subtitle files the last one counts.
+    for (const f of [...files.filter(isVideo), ...files.filter((f) => !isVideo(f)).slice(-1)]) {
       if (isVideo(f)) {
         video = f;
         fileChosen(f, how);
@@ -178,8 +179,9 @@ const words = WORDS[lang] ?? WORDS.en!;
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
     if (busy || waiting) return;
     waiting = true;
-    // Subtitles picked before the press belong to the film.
-    for (let seen; seen !== reading;) { seen = reading; await seen; }
+    if (video && cues.length) status(fill(say.working, { n: 0 }), 0);
+    // What was picked before the press belongs to the film: a video and its subtitles, both at rest.
+    for (let v, s; v !== ready || s !== reading;) { [v, s] = [ready, reading]; await v; await s; }
     waiting = false;
     if (!video || !cues.length) {
       toolFailed('run', new Error(video ? 'no subtitle file chosen' : 'no video chosen'));
@@ -189,8 +191,6 @@ const words = WORDS[lang] ?? WORDS.en!;
     busy = true;
     el<HTMLButtonElement>('run').disabled = true;
     status(fill(say.working, { n: 0 }), 0);
-    let copying: Promise<void> | undefined;
-    while (copying !== ready) { copying = ready; await copying; }
     runningPick = lastPick;
     const source = video; // `video` may change while this run is in flight
     const began = performance.now();

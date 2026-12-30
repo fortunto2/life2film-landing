@@ -98,11 +98,13 @@ async function reverseOnce(file: File, keepSound: boolean, acceleration: Acceler
   try {
     const held = Array.from({ length: PIECE_FRAMES }, () => new OffscreenCanvas(width, height));
     const reader = new CanvasSink(video, { width, height, fit: 'fill', poolSize: 2 });
+    // Sound may start before the picture: nothing is drawn for those seconds, and the canvas held a picture of another piece.
+    const firstPicture = await video.getFirstTimestamp();
     let i = 0;
     for (const piece of pieces) {
       // `piece` ascends; frame k of it lands at position piece.length - 1 - k of the output.
       let k = 0;
-      for await (const wrapped of reader.canvasesAtTimestamps(piece)) {
+      for await (const wrapped of reader.canvasesAtTimestamps(piece.map((t) => Math.max(t, firstPicture)))) {
         const hold = held[k]!.getContext('2d');
         if (wrapped && hold) hold.drawImage(wrapped.canvas as CanvasImageSource, 0, 0);
         k++;

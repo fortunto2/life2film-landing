@@ -14,6 +14,8 @@ interface Clip {
   /** Seconds of the film. */
   duration: number;
   picture?: boolean;
+  /** The second of its first picture; the sound may start before it. */
+  pictureFrom?: number;
   decodes?: boolean;
   /** Seconds of sound decoded before the track ends or, with `error`, before the decoder throws it. */
   sound?: { rate: number; until: number; channels?: number; error?: Error; hole?: [number, number]; decodes?: boolean };
@@ -24,6 +26,8 @@ let pictures: number[];
 /** The most seconds by which the picture ran ahead of the sound handed over with it. */
 let ahead: number;
 let refuseHardware: boolean;
+/** Pictures asked for before the first one there is. */
+let missing = 0;
 let cancelled: number;
 /** decodeAudioData cannot read the sound either. */
 let noOtherDoor: boolean;
@@ -91,7 +95,7 @@ const mediabunny = {
     constructor(o: { source: { file: File } }) { this.clip = clips.get(o.source.file)!; }
     async getPrimaryVideoTrack() {
       const { picture = true, decodes = true } = this.clip;
-      return picture ? { clip: this.clip, codec: 'hevc', displayWidth: 64, displayHeight: 36, canDecode: async () => decodes, computePacketStats: async () => ({ averagePacketRate: 10 }) } : null;
+      return picture ? { clip: this.clip, codec: 'hevc', displayWidth: 64, displayHeight: 36, canDecode: async () => decodes, getFirstTimestamp: async () => this.clip.pictureFrom ?? 0, computePacketStats: async () => ({ averagePacketRate: 10 }) } : null;
     }
     async getPrimaryAudioTrack() {
       const { sound } = this.clip;
@@ -103,7 +107,10 @@ const mediabunny = {
   CanvasSink: class {
     constructor(readonly track: { clip: Clip }) {}
     async *canvases() { for (let i = 0; i < Math.round(this.track.clip.duration * 10); i++) yield { canvas: {}, timestamp: i / 10, duration: 0.1 }; }
-    async *canvasesAtTimestamps(times: number[]) { for (const timestamp of times) yield { canvas: {}, timestamp }; }
+    async *canvasesAtTimestamps(times: number[]) {
+      const from = this.track.clip.pictureFrom ?? 0;
+      for (const timestamp of times) { if (timestamp < from) missing++; yield timestamp < from ? null : { canvas: {}, timestamp }; }
+    }
   },
   AudioBufferSink: class {
     constructor(readonly track: { clip: Clip }) {}
@@ -210,6 +217,11 @@ describe('speed', () => {
 });
 
 describe('reverse', () => {
+  it('sound that starts before the picture ends over the first picture, not over one of another piece', async () => {
+    missing = 0;
+    await reverseVideo(file('a.mp4', { duration: 4, pictureFrom: 1.5 }), false);
+    expect(missing).toBe(0);
+  });
   it('a decoder that gives up leaves the sound that was decoded under its own pictures', async () => {
     const r = await reverseVideo(file('a.mp4', { duration: 4, sound: { rate: 48_000, until: 1, error: gaveUp() } }), true);
     expect(r.blob.size).toBeGreaterThan(0);

@@ -104,13 +104,13 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
       end = piece.timestamp + piece.buffer.duration;
       yield piece;
     }
+    // Some decoders end early with no error: right where the track is quiet, a failure where it has more packets.
     if (!stop) {
-      if (heard || !file) return;
-      // Neither a sample nor an error. Right for a second without sound; a decoder's failure where packets are.
+      if (!file || (heard && Math.min(to, await track.computeDuration()) - end <= UNREAD_TAIL)) return;
       const sink = new EncodedPacketSink(track);
-      const before = await sink.getPacket(from), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
-      const here = (before && before.timestamp + before.duration > from + JITTER) || (next && next.timestamp < to - JITTER);
-      if (!here) return;
+      const before = await sink.getPacket(end), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
+      if (!((before && before.timestamp + before.duration > end + JITTER) || (next && next.timestamp < to - JITTER))) return;
+      stop = { error: new Error('the decoder ended before the sound did') };
     } else if (!file) { onStop?.(stop.error, end); return; }
     if (heard) gaveUp = stop;
   }
@@ -166,7 +166,10 @@ export async function trackStereo(
     end = timestamp + buffer.duration;
     decoded.push({ buffer, timestamp });
   }
-  if (!decoded.length) return null;
+  if (!decoded.length) {
+    if (stopped && sound.file) throw soundLostError(sound.file, stopped.error);
+    return null;
+  }
   // Joined into a few long sources: one node per AAC frame (~8,400 for 3 minutes) made startRendering
   // take 52 of the 68 s that remove-background-noise needed for a 3-min MP4 (10 Dec 2026), and people
   // left at a frozen bar.
@@ -231,7 +234,10 @@ export async function streamStereo(sound: Sound | null, duration: number, gain?:
     return piece;
   };
   let next = await pull();
-  if (next.done) return null;
+  if (next.done) {
+    if (stopped && sound.file) throw soundLostError(sound.file, stopped.error);
+    return null;
+  }
   let runs: {
     start: number; frames: number; sampleRate: number; numberOfChannels: number;
     parts: { first: number; buffer: AudioBuffer }[];
@@ -344,7 +350,7 @@ export function isVideoFile(file: { type: string; name: string }): boolean {
 }
 
 /** The track's sound as a 48 kHz stereo AudioBuffer through mediabunny; null when it has none it can decode. */
-async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: Stereo['stopped']; lost: number; seconds: number } | null> {
+async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: Stereo['stopped']; lost: number } | null> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
@@ -355,9 +361,7 @@ async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: 
   const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });
   b.getChannelData(0).set(pcm[0]);
   b.getChannelData(1).set(pcm[1]);
-  if (!pcm.stopped || !track) return { buffer: b, stopped: undefined, lost: 0, seconds: 0 };
-  const end = await track.computeDuration();
-  return { buffer: b, stopped: pcm.stopped, lost: end - pcm.stopped.at, seconds: end - Math.max(0, await track.getFirstTimestamp()) };
+  return { buffer: b, stopped: pcm.stopped, lost: pcm.stopped && track ? (await track.computeDuration()) - pcm.stopped.at : 0 };
 }
 
 /**
@@ -381,6 +385,20 @@ async function soundAsM4a(file: File, start?: number): Promise<ArrayBuffer | nul
   if (!conversion.isValid) return null;
   await conversion.execute();
   return target.buffer;
+}
+
+/**
+ * How long the film's sound is by the index of its container; 0 when there is none to trust: an MP3 cut from
+ * a longer one keeps the old length in its header, and a WAV written as a stream has none.
+ */
+async function indexedSeconds(file: File): Promise<number> {
+  try {
+    const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
+    const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+    if (!/mp4|quicktime|webm|matroska/.test(await input.getMimeType())) return 0;
+    const track = await input.getPrimaryAudioTrack();
+    return track ? (await track.computeDuration()) - Math.max(0, await track.getFirstTimestamp()) : 0;
+  } catch { return 0; }
 }
 
 /** The file for decodeAudioData, which reads one sound track of its own choice: refused when a film has several. */
@@ -412,12 +430,15 @@ async function copiedSound(file: File, start?: number): Promise<ArrayBuffer> {
  * preview). One that saves it gets an error: the file would go silent partway without a word.
  */
 export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart = false): Promise<AudioBuffer> {
-  let partial: { buffer: AudioBuffer; lost: number; seconds: number } | null = null;
-  /** A second decoder may stop where the first did, and say nothing. */
+  let partial: { buffer: AudioBuffer; lost: number } | null = null;
+  let seconds: Promise<number> | undefined;
+  /** decodeAudioData stops at a packet it cannot read, and says nothing. */
   const whole = async (bytes: ArrayBuffer) => {
     const b = await ctx.decodeAudioData(bytes);
-    if (partial && b.duration < partial.seconds - UNREAD_TAIL) throw new Error('the sound was not read to its end');
-    return b;
+    const lost = (await (seconds ??= indexedSeconds(file))) - b.duration;
+    if (lost <= UNREAD_TAIL) return b;
+    if (!partial || lost < partial.lost) partial = { buffer: b, lost };
+    throw new Error('the sound was not read to its end');
   };
   const viaBrowser = async () => whole(await fileOfOneSound(file));
   const viaDemux = async () => {

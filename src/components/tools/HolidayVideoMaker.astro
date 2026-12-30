@@ -289,7 +289,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     own = f;
     if (asked === choice) el<HTMLSelectElement>('track').value = 'own';
     el('songText').textContent = f.name;
-    el('songName').hidden = false;
+    el('songName').hidden = el<HTMLSelectElement>('track').value !== 'own';
   }
 
   /** Dated pages: read the new files' dates, put the whole film in order, name it unless the person already did. */
@@ -345,7 +345,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   el<HTMLSelectElement>('track').addEventListener('change', (e) => {
     choice++;
     // The line under the list opens the picker again: for another song, or after a picker closed with none.
-    el('songName').hidden = !own && (e.target as HTMLSelectElement).value !== 'own';
+    el('songName').hidden = (e.target as HTMLSelectElement).value !== 'own';
     if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
   });
   onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); const asked = ++choice; keep([f], ([kept]) => setOwn(kept, asked)); });

@@ -46,17 +46,18 @@ const clipOf = (c: Cut) => c.source ?? c.file;
 /** Each clip of the cuts once, with its path beside the edit file. A second clip of the same name gets a folder of its own. */
 function media(cuts: Cut[], { song, songSource }: EditOptions) {
   const files = [...new Map(cuts.map((c): [string | number, string] => [clipOf(c), c.file]))];
-  // The clip under the film may have no picture in it.
-  if (song && songSource && !files.some(([id]) => id === songSource)) files.push([songSource, song]);
+  // The clip under the film may have no picture in it, and a song of its own may share a clip's name.
+  const under = songSource || 'song';
+  if (song && !files.some(([id]) => id === under)) files.push([under, song]);
   const list = files.map(([id, name], k) => ({ id, name, folder: files.findIndex(([, n]) => n === name) < k ? `clip-${k + 1}/` : '' }));
-  const folderOf = (id: string | number | undefined) => list.find((f) => f.id === id)?.folder ?? '';
-  return { list, folderOf, moved: list.filter((f) => f.folder).map((f) => f.folder + f.name) };
+  const folderOf = (id: string | number) => list.find((f) => f.id === id)?.folder ?? '';
+  return { list, folderOf, songFolder: folderOf(under), moved: list.filter((f) => f.folder).map((f) => f.folder + f.name) };
 }
 
 /** OpenTimelineIO: a video track of clips and an audio track with the song. Resolve, Avid, Premiere. */
 export function toEditOTIO(cuts: Cut[], options: EditOptions): string {
-  const { title, rate, duration, song, songSource } = options;
-  const { folderOf, moved } = media(cuts, options);
+  const { title, rate, duration, song } = options;
+  const { folderOf, songFolder, moved } = media(cuts, options);
   const time = (s: number) => ({ OTIO_SCHEMA: 'RationalTime.1', rate, value: frames(s, rate) });
   const range = (start: number, dur: number) => ({ OTIO_SCHEMA: 'TimeRange.1', start_time: time(start), duration: time(dur) });
   const clip = (name: string, folder: string, start: number, dur: number, speed = 1) => ({
@@ -77,7 +78,7 @@ export function toEditOTIO(cuts: Cut[], options: EditOptions): string {
   }
   const track = (name: string, kind: string, children: unknown[]) => ({ OTIO_SCHEMA: 'Track.1', name, kind, children, effects: [], markers: [], metadata: {} });
   const tracks = [track('Shots', 'Video', video)];
-  if (song) tracks.push(track('Song', 'Audio', [clip(song, folderOf(songSource), 0, duration)]));
+  if (song) tracks.push(track('Song', 'Audio', [clip(song, songFolder, 0, duration)]));
   return JSON.stringify({
     OTIO_SCHEMA: 'Timeline.1', name: title, global_start_time: time(0), metadata: { source: 'life2film.com/tools/auto-montage', ...(moved.length && { same_name_put_here_or_relink: moved }) },
     tracks: { OTIO_SCHEMA: 'Stack.1', name: 'tracks', children: tracks, effects: [], markers: [], metadata: {} },
@@ -86,14 +87,14 @@ export function toEditOTIO(cuts: Cut[], options: EditOptions): string {
 
 /** FCPXML 1.10: one asset per clip, the shots in the spine, the song connected under the first. */
 export function toEditFCPXML(cuts: Cut[], options: EditOptions): string {
-  const { title, rate, duration, song, songSource } = options;
+  const { title, rate, duration, song } = options;
   const nominal = Math.round(rate);
   const fractional = Math.abs(rate - nominal) > 0.001;
   const timebase = fractional ? `${nominal * 1000}` : `${nominal}`;
   const tick = fractional ? 1001 : 1;
   const t = (s: number) => `${frames(s, rate) * tick}/${timebase}s`;
   const esc = (s: string) => s.replace(/[<>&"]/g, (c) => `&${{ '<': 'lt', '>': 'gt', '&': 'amp', '"': 'quot' }[c]};`);
-  const { list, folderOf, moved } = media(cuts, options);
+  const { list, songFolder, moved } = media(cuts, options);
   const longest = (id: string | number) => Math.max(...cuts.filter((c) => clipOf(c) === id).map((c) => c.srcOut)) + 1;
   // Not encodeURI: it leaves `&`, `#` and `?` alone, which break the XML and the path.
   const src = (name: string, folder: string) => `./${folder}${encodeURIComponent(name)}`;
@@ -104,7 +105,7 @@ export function toEditFCPXML(cuts: Cut[], options: EditOptions): string {
     : '';
   const assets = list.filter(({ id }) => cuts.some((c) => clipOf(c) === id)).map(({ id, name: f, folder }, k) =>
     `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f, folder)}"/>\n    </asset>`);
-  if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song, folderOf(songSource))}"/>\n    </asset>`);
+  if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song, songFolder)}"/>\n    </asset>`);
   const spine = [...cuts].sort((a, b) => a.recIn - b.recIn).map((c, i) => {
     const ref = `a${list.findIndex((f) => f.id === clipOf(c)) + 1}`;
     const under = i === 0 && song ? `\n              <asset-clip ref="s1" lane="-1" offset="${t(c.srcIn)}" start="0s" duration="${t(duration)}" name="${esc(song)}"/>\n            ` : '';

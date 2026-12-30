@@ -41,6 +41,7 @@ export async function addSound(input: Input, file: File, cut: { start?: number; 
         await output.finalize();
       } catch (error) {
         // `composable` leaves the output to us; the next attempt opens its own.
+        await picture.cancel().catch(() => {});
         await output.cancel().catch(() => {});
         throw error;
       } finally { await pcm?.close(); }

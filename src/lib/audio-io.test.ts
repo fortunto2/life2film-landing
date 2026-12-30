@@ -167,6 +167,7 @@ vi.mock('./encode', async (original) => ({
     BlobSource: class {},
     Input: class {
       getPrimaryAudioTrack = async () => track;
+      getMimeType = async () => 'video/mp4';
       getAudioTracks = async () => Array(fake.tracks).fill(track);
       getPrimaryVideoTrack = async () => null;
       computeDuration = async () => fake.duration;
@@ -545,6 +546,26 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     expect((await trackStereo(sound(), 10))!.stopped!.at).toBeCloseTo(2);
     const song = new File(['x'], 'song.mp3', { type: 'audio/mpeg' });
     await expect(laySong({ add: async () => {}, close() {} } as never, song, 10)).rejects.toThrow(/song\.mp3.*Nothing was saved/);
+  });
+  it('a shot past the second both decoders stop at is refused, not left out', async () => {
+    Object.assign(fake, { decodes: false, first: 0, whole: pieceBuffer(2) });
+    await expect(shotStereo(sound(), 3, 5)).rejects.toThrow(/clip\.mov.*silent/);
+    await expect(streamStereo(sound(), 3, undefined, undefined, 5)).rejects.toThrow(/clip\.mov.*silent/);
+  });
+  it('a decoder that ends early without an error is noticed by the packets it left', async () => {
+    Object.assign(fake, { decodes: true, first: 0, pieces: [[0, 1], [1, 1]], packets: 10, whole: pieceBuffer(10) });
+    const x = (await trackStereo(sound(), 10))!;
+    expect(at(x[0], 7)).toBe(LEVEL);
+    expect(x.stopped).toBeUndefined();
+    fake.packets = 2; // the track is quiet from there on
+    expect(at((await trackStereo(sound(), 10))![0], 7)).toBe(0);
+  });
+  it('a film whose only decoder stops short is refused for a file to save, and given to a listener', async () => {
+    Object.assign(fake, { decodes: false, first: 0 });
+    const film = new File(['x'], 'clip.mov', { type: 'video/quicktime' });
+    const ctx = { decodeAudioData: async () => pieceBuffer(2) } as unknown as BaseAudioContext;
+    await expect(decodeAnyAudio(film, ctx)).rejects.toThrow();
+    expect((await decodeAnyAudio(film, ctx, true)).duration).toBe(2);
   });
   it('a montage shot that loses its sound midway is refused, and read another way when it can be', async () => {
     Object.assign(fake, { decodes: true, pieces: [[1.5, 0.2]], fails: true, whole: pieceBuffer(3) });
