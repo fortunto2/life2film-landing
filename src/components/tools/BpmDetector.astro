@@ -379,7 +379,7 @@ const montage = localesFor('auto-montage').includes(lang) ? MONTAGE[lang] : unde
       try {
         status(say.decoding);
 
-        const decoded = await decodeAnyAudio(file, ctx);
+        const decoded = await decodeAnyAudio(file, ctx, true);
         if (file !== latest) return;
 
         status(say.loadingAnalyser);

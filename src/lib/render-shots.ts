@@ -79,15 +79,15 @@ async function renderOnce(opened: OpenedVideo[], shots: Shot[], o: RenderOptions
     let any = false;
     if (clipSound) {
       let at = 0;
-      for (const [k, s] of shots.entries()) {
-        const frames = shotFrames(s);
-        const a = audioOf(s);
-        if (a) {
-          const pcm = await shotStereo(a, frames / FPS, s.trim_start);
-          if (!shots.slice(k + 1).some((later) => audioOf(later) === a)) releaseSound(a);
-          if (pcm) { mixInto(L, pcm[0], Math.round((at / FPS) * RATE)); mixInto(R, pcm[1], Math.round((at / FPS) * RATE)); any = true; }
+      const placed = shots.map((s) => { const frames = shotFrames(s), start = at; at += frames; return { s, frames, start }; });
+      // Clip by clip, not in the film's order: a clip read whole is let go of before the next one.
+      for (const audio of new Set(shots.map(audioOf))) {
+        if (!audio) continue;
+        for (const { s, frames, start } of placed.filter((p) => audioOf(p.s) === audio)) {
+          const pcm = await shotStereo(audio, frames / FPS, s.trim_start), first = Math.round((start / FPS) * RATE);
+          if (pcm) { mixInto(L, pcm[0], first); mixInto(R, pcm[1], first); any = true; }
         }
-        at += frames;
+        releaseSound(audio);
       }
     }
     if (o.song) {

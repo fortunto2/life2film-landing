@@ -8,7 +8,7 @@ import { PieceSink } from './sink';
 import { copyableCodecs, loadMediabunny } from './encode';
 import { mixInto } from './audio-mix';
 import { RATE, streamStereo } from './audio-io';
-import { noSoundEncoderError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
+import { cannotDecodeVideoError, noSoundEncoderError, SONG_LOST, SONG_STARTS_LATE, soundLostError } from './failure-text';
 import { UNREAD_TAIL } from './sound/sound-end';
 import { soundAhead } from './sound/timed';
 import { noteInput } from './source-facts';
@@ -52,7 +52,7 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
 
   const duration = await vin.computeDuration();
   const vcodec = vtrack.codec;
-  if (!vcodec) throw new Error('The video codec is not one this tool can copy.');
+  if (!vcodec) throw cannotDecodeVideoError();
   // The picture is copied, so its codec picks the container: VP8, VP9 and AV1 go into WebM (an MP4 with
   // them does not play on iPhone or in QuickTime), H.264 and HEVC into MP4, which plays everywhere.
   const webm = copyableCodecs('webm').includes(vcodec);
@@ -113,6 +113,8 @@ export async function addMusic(video: File, music: File, options: AddMusicOption
     }
     vsource.close();
     await sound.until(Infinity);
+    // The song has a pause here longer than the film: only what comes before the start was read.
+    if (song.end <= 0) throw soundLostError(music, undefined, SONG_LOST);
     await output.finalize();
   } catch (error) {
     await output.cancel().catch(() => {});

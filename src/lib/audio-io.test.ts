@@ -148,7 +148,7 @@ class FakeOffline {
 
 /** A buffer of constant sound: [timestamp, seconds]. */
 type Piece = [number, number];
-const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false };
+const fake = { signal: null as null | ((index: number) => FakeBuffer), collect: null as null | ((b: FakeBuffer) => void), reads: 0, closed: 0, opens: 0, pieces: [] as Piece[], fails: false, duration: 10, copy: null as ArrayBuffer | null, decodes: true, first: 0, whole: null as FakeBuffer | null, silent: false, packets: 0 };
 
 const pieceBuffer = (seconds: number) => {
   const b = new FakeBuffer({ length: Math.round(seconds * RATE), numberOfChannels: 2, sampleRate: RATE });
@@ -156,7 +156,7 @@ const pieceBuffer = (seconds: number) => {
   return b;
 };
 
-const track = { canDecode: async () => fake.decodes, getFirstTimestamp: async () => fake.first, sampleRate: RATE } as unknown as InputAudioTrack;
+const track = { canDecode: async () => fake.decodes, getFirstTimestamp: async () => fake.first, computeDuration: async () => fake.duration, sampleRate: RATE } as unknown as InputAudioTrack;
 /** The sound of a film, with the file its second way reads. */
 const sound = (): Sound => ({ track: Object.assign(Object.create(null), track) as InputAudioTrack, file: new File(['x'], 'clip.mov', { type: 'video/quicktime' }) });
 
@@ -174,6 +174,13 @@ vi.mock('./encode', async (original) => ({
     Mp4OutputFormat: class {},
     BufferTarget: class { buffer = fake.copy; },
     Conversion: { init: async () => ({ isValid: fake.copy !== null, execute: async () => {} }) },
+    /** One packet a second over the first `packets` seconds. */
+    EncodedPacketSink: class {
+      private at = (t: number) => (t >= 0 && t < fake.packets ? { timestamp: t, duration: 1 } : null);
+      getPacket = async (t: number) => this.at(Math.min(Math.floor(t), fake.packets - 1));
+      getFirstPacket = async () => this.at(0);
+      getNextPacket = async (p: { timestamp: number }) => this.at(p.timestamp + 1);
+    },
     AudioBufferSink: class {
       async *buffers() {
         fake.opens++;
@@ -193,7 +200,7 @@ vi.mock('./encode', async (original) => ({
 const at = (x: Float32Array, second: number) => x[Math.round(second * RATE)];
 
 beforeEach(() => {
-  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null });
+  Object.assign(fake, { signal: null, collect: null, reads: 0, closed: 0, opens: 0, pieces: [], fails: false, duration: 10, copy: null, decodes: true, first: 0, whole: null, packets: 0 });
   vi.stubGlobal('AudioBuffer', FakeBuffer);
   vi.stubGlobal('OfflineAudioContext', FakeOffline);
 });
@@ -286,9 +293,17 @@ describe('a decoder that stops at 2 s of 10 s', () => {
     expect(seen).toEqual([fake.copy]);
   });
 
-  it('keeps the part it read when no door opens', async () => {
+  it('is refused when no door opens and the sound is to be saved; a clipped last moment is not', async () => {
     halfRead();
-    const got = await decodeAnyAudio(video, context(async () => { throw new Error('Decoding failed'); }));
+    const closed = context(async () => { throw new Error('Decoding failed'); });
+    await expect(decodeAnyAudio(video, closed)).rejects.toMatchObject({ name: 'EncodingError' });
+    fake.duration = 2.5;
+    expect((await decodeAnyAudio(video, closed)).duration).toBeCloseTo(2.5);
+  });
+
+  it('keeps the part it read for who only listens to it', async () => {
+    halfRead();
+    const got = await decodeAnyAudio(video, context(async () => { throw new Error('Decoding failed'); }), true);
     expect(got.duration).toBeCloseTo(10);
     expect(at(got.getChannelData(0), 1.5)).toBe(LEVEL);
     expect(at(got.getChannelData(0), 5)).toBe(0);
@@ -507,6 +522,13 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     expect(at(x, 0.1)).toBe(LEVEL);
     fake.whole = null;
     await expect(trackStereo(sound(), 1, undefined, 1.5)).rejects.toThrow(/clip\.mov.*silent/);
+  });
+  it('a decoder that gives nothing and says nothing is a failure where the track has packets, and only there', async () => {
+    Object.assign(fake, { decodes: true, pieces: [], packets: 2, whole: pieceBuffer(3) });
+    expect(at((await trackStereo(sound(), 1, undefined, 1))![0], 0.5)).toBe(LEVEL);
+    fake.whole = null;
+    await expect(trackStereo(sound(), 1, undefined, 1)).rejects.toThrow(/clip\.mov.*silent/);
+    expect(await trackStereo(sound(), 1, undefined, 5)).toBeNull();
   });
   it('a montage shot that loses its sound midway is refused, and read another way when it can be', async () => {
     Object.assign(fake, { decodes: true, pieces: [[1.5, 0.2]], fails: true, whole: pieceBuffer(3) });

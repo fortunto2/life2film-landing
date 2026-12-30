@@ -172,6 +172,10 @@ describe('add music', () => {
     await expect(addMusic(await mp4(2, CLIP, 'avc'), await mp4(3, SONG), { musicStart: 60, fadeOut: 0 })).rejects.toThrow(/shorter than the start/);
   });
 
+  it('a start inside a pause longer than the film is refused, not saved without music', async () => {
+    await expect(addMusic(await mp4(1, CLIP, 'avc'), await mp4(5, SONG, undefined, [1, 4]), { musicStart: 2, fadeOut: 0 })).rejects.toThrow(/^song\.m4a.*no music/);
+  });
+
   it('a hole in the music stays a hole, with the clip’s own sound under it', async () => {
     const r = await addMusic(await mp4(3, CLIP, 'avc'), await mp4(3, SONG, undefined, [1, 2]), { musicStart: 0, fadeOut: 0, keepOwn: 1 });
     const { sound } = await inside(r.blob);

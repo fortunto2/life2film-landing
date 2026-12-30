@@ -89,11 +89,11 @@ const words = WORDS[lang] ?? WORDS.en!;
   });
 
   // the edit itself, for Premiere / Resolve / Final Cut: the clips stay on the user's disk
-  let last: { cuts: Cut[]; duration: number; song?: string } | null = null;
+  let last: { cuts: Cut[]; duration: number; song?: string; songSource?: number } | null = null;
   el<HTMLButtonElement>('editSave').addEventListener('click', () => {
     if (!last) return;
     const format = el<HTMLSelectElement>('editFormat').value as EditFormat;
-    download(renderEdit(format, last.cuts, { title: 'Life2Film montage', rate: 30, duration: last.duration, song: last.song }), `life2film-montage.${EDIT_EXTENSION[format]}`);
+    download(renderEdit(format, last.cuts, { title: 'Life2Film montage', rate: 30, duration: last.duration, song: last.song, songSource: last.songSource }), `life2film-montage.${EDIT_EXTENSION[format]}`);
     track('result_saved', { placement: 'edit', format }, { shots: last.cuts.length });
   });
 
@@ -122,7 +122,7 @@ const words = WORDS[lang] ?? WORDS.en!;
         else status(w.render.replace('{n}', pct(f)), 0.5 + f * 0.48);
       }).finally(() => holdStills(false));
       saveBlob(r.blob, 'life2film-montage.mp4');
-      last = { cuts: r.cuts, duration: r.duration, song: r.song?.name };
+      last = { cuts: r.cuts, duration: r.duration, song: r.song?.name, songSource: r.song ? clips.indexOf(r.song) + 1 : 0 };
       el('edit').hidden = false;
       track('result_saved', { placement: 'result', shape, song: source }, { clips: clips.length, clips_used: r.clipsUsed, shots: r.shots, seconds: Math.round(r.duration) });
       status(w.saved.replace('{shots}', String(r.shots)).replace('{clips}', String(r.clipsUsed)).replace('{bpm}', String(Math.round(r.bpm))).replace('{len}', preciseClock(r.duration)).replace('{size}', formatBytes(r.blob.size)), 1);

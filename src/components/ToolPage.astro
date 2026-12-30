@@ -666,8 +666,8 @@ const jsonLd = {
     .drop:hover, .drop.over { border-color: var(--color-accent); background: rgba(0, 242, 224, .04); }
     .drop strong { font-size: var(--text-base); }
     /* A picker is a label around its file input: the input takes the focus, the label shows it. */
-    .drop, .ghost { position: relative; }
-    :is(.drop, .ghost):has(> input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .drop, .ghost, .pick { position: relative; }
+    :is(.drop, .ghost, .pick):has(> input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
     .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
     .control { display: flex; gap: 8px; align-items: center; font-size: var(--text-sm); }

@@ -14,7 +14,7 @@ export interface Cut {
   srcIn: number; srcOut: number; recIn: number; speed?: number;
 }
 
-export interface EditOptions { title: string; rate: number; duration: number; song?: string }
+export interface EditOptions { title: string; rate: number; duration: number; song?: string; /** `Cut.source` of the clip whose own sound is the song. */ songSource?: number }
 
 export type EditFormat = 'edl' | 'fcpxml' | 'otio';
 export const EDIT_EXTENSION: Record<EditFormat, string> = { edl: 'edl', fcpxml: 'fcpxml', otio: 'otio' };
@@ -41,13 +41,24 @@ export function toEditEDL(cuts: Cut[], { title, rate, duration, song }: EditOpti
   return lines.join('\n');
 }
 
+const clipOf = (c: Cut) => c.source ?? c.file;
+
+/** Each clip of the cuts once, with its path beside the edit file. A second clip of the same name gets a folder of its own. */
+function media(cuts: Cut[]) {
+  const files = [...new Map(cuts.map((c) => [clipOf(c), c.file]))];
+  const list = files.map(([id, name], k) => ({ id, name, folder: files.findIndex(([, n]) => n === name) < k ? `clip-${k + 1}/` : '' }));
+  const folderOf = (id: string | number | undefined) => list.find((f) => f.id === id)?.folder ?? '';
+  return { list, folderOf, moved: list.filter((f) => f.folder).map((f) => f.folder + f.name) };
+}
+
 /** OpenTimelineIO: a video track of clips and an audio track with the song. Resolve, Avid, Premiere. */
-export function toEditOTIO(cuts: Cut[], { title, rate, duration, song }: EditOptions): string {
+export function toEditOTIO(cuts: Cut[], { title, rate, duration, song, songSource }: EditOptions): string {
+  const { folderOf, moved } = media(cuts);
   const time = (s: number) => ({ OTIO_SCHEMA: 'RationalTime.1', rate, value: frames(s, rate) });
   const range = (start: number, dur: number) => ({ OTIO_SCHEMA: 'TimeRange.1', start_time: time(start), duration: time(dur) });
-  const clip = (name: string, start: number, dur: number, speed = 1) => ({
+  const clip = (name: string, folder: string, start: number, dur: number, speed = 1) => ({
     OTIO_SCHEMA: 'Clip.2', name, source_range: range(start, dur),
-    media_references: { DEFAULT_MEDIA: { OTIO_SCHEMA: 'ExternalReference.1', target_url: name, available_range: null, metadata: {} } },
+    media_references: { DEFAULT_MEDIA: { OTIO_SCHEMA: 'ExternalReference.1', target_url: folder + name, available_range: null, metadata: {} } },
     active_media_reference_key: 'DEFAULT_MEDIA',
     effects: Math.abs(speed - 1) > 0.001 ? [{ OTIO_SCHEMA: 'LinearTimeWarp.1', name: 'speed', effect_name: 'LinearTimeWarp', time_scalar: speed, metadata: {} }] : [],
     markers: [], metadata: {},
@@ -58,43 +69,40 @@ export function toEditOTIO(cuts: Cut[], { title, rate, duration, song }: EditOpt
   for (const c of [...cuts].sort((a, b) => a.recIn - b.recIn)) {
     if (c.recIn - at > 0.5 / rate) video.push(gap(c.recIn - at));
     // a sped-up shot keeps its source range; the warp makes it fit its slot
-    video.push(clip(c.file, c.srcIn, recLength(c) * (c.speed || 1), c.speed || 1));
+    video.push(clip(c.file, folderOf(clipOf(c)), c.srcIn, recLength(c) * (c.speed || 1), c.speed || 1));
     at = c.recIn + recLength(c);
   }
   const track = (name: string, kind: string, children: unknown[]) => ({ OTIO_SCHEMA: 'Track.1', name, kind, children, effects: [], markers: [], metadata: {} });
   const tracks = [track('Shots', 'Video', video)];
-  if (song) tracks.push(track('Song', 'Audio', [clip(song, 0, duration)]));
+  if (song) tracks.push(track('Song', 'Audio', [clip(song, folderOf(songSource), 0, duration)]));
   return JSON.stringify({
-    OTIO_SCHEMA: 'Timeline.1', name: title, global_start_time: time(0), metadata: { source: 'life2film.com/tools/auto-montage' },
+    OTIO_SCHEMA: 'Timeline.1', name: title, global_start_time: time(0), metadata: { source: 'life2film.com/tools/auto-montage', ...(moved.length && { same_name_put_here_or_relink: moved }) },
     tracks: { OTIO_SCHEMA: 'Stack.1', name: 'tracks', children: tracks, effects: [], markers: [], metadata: {} },
   }, null, 2);
 }
 
 /** FCPXML 1.10: one asset per clip, the shots in the spine, the song connected under the first. */
-export function toEditFCPXML(cuts: Cut[], { title, rate, duration, song }: EditOptions): string {
+export function toEditFCPXML(cuts: Cut[], { title, rate, duration, song, songSource }: EditOptions): string {
   const nominal = Math.round(rate);
   const fractional = Math.abs(rate - nominal) > 0.001;
   const timebase = fractional ? `${nominal * 1000}` : `${nominal}`;
   const tick = fractional ? 1001 : 1;
   const t = (s: number) => `${frames(s, rate) * tick}/${timebase}s`;
   const esc = (s: string) => s.replace(/[<>&"]/g, (c) => `&${{ '<': 'lt', '>': 'gt', '&': 'amp', '"': 'quot' }[c]};`);
-  const clipOf = (c: Cut) => c.source ?? c.file;
-  const files = [...new Map(cuts.map((c) => [clipOf(c), c.file]))];
+  const { list, folderOf, moved } = media(cuts);
   const longest = (id: string | number) => Math.max(...cuts.filter((c) => clipOf(c) === id).map((c) => c.srcOut)) + 1;
   // Not encodeURI: it leaves `&`, `#` and `?` alone, which break the XML and the path.
-  // A second clip of the same name gets a folder of its own: one path would show the first clip for both.
-  const src = (name: string, folder = '') => `./${folder}${encodeURIComponent(name)}`;
+  const src = (name: string, folder: string) => `./${folder}${encodeURIComponent(name)}`;
   // AI-NOTE: a sped-up shot is written at its slot length from its in point (Final Cut plays it at
   // 1x); EDL and OTIO carry the speed. The planner rarely changes speed.
-  const second = files.flatMap(([, f], k) => (files.findIndex(([, name]) => name === f) < k ? [`clip-${k + 1}/${f}`] : []));
-  const note = second.length
-    ? `\n<!-- Two of your clips share a name. Put the second one in the folder named here, beside this file, or relink it: ${second.join(', ').replace(/-{2,}/g, '-')} -->`
+  const note = moved.length
+    ? `\n<!-- Two of your clips share a name. Put the second one in the folder named here, beside this file, or relink it: ${moved.join(', ').replace(/-{2,}/g, '-')} -->`
     : '';
-  const assets = files.map(([id, f], k) =>
-    `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f, files.findIndex(([, name]) => name === f) < k ? `clip-${k + 1}/` : '')}"/>\n    </asset>`);
-  if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song)}"/>\n    </asset>`);
+  const assets = list.map(({ id, name: f, folder }, k) =>
+    `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f, folder)}"/>\n    </asset>`);
+  if (song) assets.push(`    <asset id="s1" name="${esc(song)}" start="0s" duration="${t(duration)}" hasAudio="1">\n      <media-rep kind="original-media" src="${src(song, folderOf(songSource))}"/>\n    </asset>`);
   const spine = [...cuts].sort((a, b) => a.recIn - b.recIn).map((c, i) => {
-    const ref = `a${files.findIndex(([id]) => id === clipOf(c)) + 1}`;
+    const ref = `a${list.findIndex((f) => f.id === clipOf(c)) + 1}`;
     const under = i === 0 && song ? `\n              <asset-clip ref="s1" lane="-1" offset="${t(c.srcIn)}" start="0s" duration="${t(duration)}" name="${esc(song)}"/>\n            ` : '';
     return `            <asset-clip ref="${ref}" offset="${t(c.recIn)}" start="${t(c.srcIn)}" duration="${t(recLength(c))}" name="${esc(c.file)}">${under}</asset-clip>`;
   });

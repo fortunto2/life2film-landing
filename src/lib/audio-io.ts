@@ -5,6 +5,7 @@
 import type { AudioBufferSource, InputAudioTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from './encode';
 import { markSoundFailure, soundLostError } from './failure-text';
+import { UNREAD_TAIL } from './sound/sound-end';
 import { JITTER, type Piece } from './sound/timed';
 import { lastSource, noteInput } from './source-facts';
 import { track as report } from './track';
@@ -96,15 +97,21 @@ export async function requireSound(sound: Sound | null): Promise<void> {
 export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void): AsyncGenerator<Piece> {
   let end = from, gaveUp: { error: unknown } | undefined;
   if (!skipDecoder && (await decodes(track))) {
-    const { AudioBufferSink } = await loadMediabunny();
+    const { AudioBufferSink, EncodedPacketSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
     for await (const piece of decodedUntilFailure(new AudioBufferSink(track).buffers(from, to), (error) => { stop = { error }; })) {
       heard = true;
       end = piece.timestamp + piece.buffer.duration;
       yield piece;
     }
-    if (!stop) return;
-    if (!file) { onStop?.(stop.error, end); return; }
+    if (!stop) {
+      if (heard || !file) return;
+      // Neither a sample nor an error. Right for a second without sound; a decoder's failure where packets are.
+      const sink = new EncodedPacketSink(track);
+      const before = await sink.getPacket(from), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
+      const here = (before && before.timestamp + before.duration > from + JITTER) || (next && next.timestamp < to - JITTER);
+      if (!here) return;
+    } else if (!file) { onStop?.(stop.error, end); return; }
     if (heard) gaveUp = stop;
   }
   if (!file) return;
@@ -334,7 +341,7 @@ export function isVideoFile(file: { type: string; name: string }): boolean {
 }
 
 /** The track's sound as a 48 kHz stereo AudioBuffer through mediabunny; null when it has none it can decode. */
-async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: Stereo['stopped'] } | null> {
+async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: Stereo['stopped']; lost: number } | null> {
   const { Input, BlobSource, ALL_FORMATS } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
@@ -345,7 +352,7 @@ async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: 
   const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });
   b.getChannelData(0).set(pcm[0]);
   b.getChannelData(1).set(pcm[1]);
-  return { buffer: b, stopped: pcm.stopped };
+  return { buffer: b, stopped: pcm.stopped, lost: pcm.stopped && track ? (await track.computeDuration()) - pcm.stopped.at : 0 };
 }
 
 /**
@@ -384,23 +391,24 @@ async function copiedSound(file: File, start?: number): Promise<ArrayBuffer> {
  * fix, 29 Nov, Safari 18 / iOS, failed both ways): the next door copies the sound into an .m4a,
  * which decodeAudioData reads. It goes before the whole file, which may be gigabytes of picture.
  * A demuxer whose decoder stopped partway is a door that failed; the part it read is handed over only
- * when no other door reads the whole sound, and not at all when `orPart` is false.
+ * when no other door reads the whole sound, and only to a caller that listens to it (`orPart`: a tempo, a key, a
+ * preview). One that saves it gets an error: the file would go silent partway without a word.
  */
-export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart = true): Promise<AudioBuffer> {
+export async function decodeAnyAudio(file: File, ctx: BaseAudioContext, orPart = false): Promise<AudioBuffer> {
   const viaBrowser = async () => ctx.decodeAudioData(await file.arrayBuffer());
-  let partial: AudioBuffer | null = null;
+  let partial: { buffer: AudioBuffer; lost: number } | null = null;
   const viaDemux = async () => {
     const b = await demuxBuffer(file);
     if (b?.stopped) {
-      partial = b.buffer;
+      partial = b;
       throw b.stopped.error;
     }
     if (!b) throw new Error('This browser cannot decode the sound of that file. MP3, M4A, WAV, MP4 and MOV usually work.');
     return b.buffer;
   };
   const viaPartial = async () => {
-    if (!partial || !orPart) throw new Error('no sound was read');
-    return partial;
+    if (!partial || (!orPart && partial.lost > UNREAD_TAIL)) throw new Error('the sound was not read to its end');
+    return partial.buffer;
   };
   const viaCopy = async () => ctx.decodeAudioData(await copiedSound(file));
   return firstThatWorks(isVideoFile(file) ? [viaDemux, viaCopy, viaBrowser, viaPartial] : [viaBrowser, viaDemux, viaPartial]);

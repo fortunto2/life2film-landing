@@ -62,7 +62,6 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
               {tracksOf(kind === 'christmas' ? 'christmas' : 'travel').map((t, i) => <option value={t.id} selected={i === 0 && kind !== 'daily'}>{trackName(t, lang)}</option>)}
               <option value="own">{words.own}</option>
             </select></label>
-          <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" hidden />
           <label class="control"><span class="muted">{words.shape}</span>
             <select id="shape"><option value="auto" selected>{words.auto}</option><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></label>
           {kind === 'year' && <label class="control" id="lengthRow" hidden><span class="muted">{words.length}</span>
@@ -70,7 +69,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
         </div>
         {kind !== 'christmas' && <label class="control"><input type="checkbox" id="captions" checked /><span class="muted">{words.captions}</span></label>}
         {kind === 'daily' && <label class="control"><input type="checkbox" id="daily" checked /><span class="muted">{words.daily}</span></label>}
-        <p class="muted small" id="songName" hidden></p>
+        <p class="muted small" id="songName" hidden><label class="pick"><span id="songText"></span><input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" class="sr-only" /></label></p>
       </div>
     </div>
     <p class="muted small" id="count"></p>
@@ -284,10 +283,12 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     el('editor').hidden = items.length === 0;
   }
 
-  function setOwn(f: File) {
+  /** The last choice of music: a song still being copied does not take the list back from a later one. */
+  let choice = 0;
+  function setOwn(f: File, asked: number) {
     own = f;
-    el<HTMLSelectElement>('track').value = 'own';
-    el('songName').textContent = f.name;
+    if (asked === choice) el<HTMLSelectElement>('track').value = 'own';
+    el('songText').textContent = f.name;
     el('songName').hidden = false;
   }
 
@@ -329,8 +330,9 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     if (song) fileChosen(song, 'picker');
     if (chosen.length) fileChosen(chosen[0], how);
     if (!song && !chosen.length) return;
+    const asked = song ? ++choice : 0;
     keep(song ? [song, ...chosen] : chosen, async (kept) => {
-      if (song) setOwn(kept.shift()!);
+      if (song) setOwn(kept.shift()!, asked);
       if (!kept.length) return;
       const first = items[0];
       items.push(...kept);
@@ -341,10 +343,11 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   }
 
   el<HTMLSelectElement>('track').addEventListener('change', (e) => {
-    // Asked again each time: the list is the only way to another song of one's own. Closing the picker keeps the last.
-    if ((e.target as HTMLSelectElement).value === 'own') el<HTMLInputElement>('song').click();
+    choice++;
+    // Another song later: the name under the list opens the picker again.
+    if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
   });
-  onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); keep([f], ([kept]) => setOwn(kept)); });
+  onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); const asked = ++choice; keep([f], ([kept]) => setOwn(kept, asked)); });
   if (kind === 'daily') el('daily').addEventListener('change', () => { oneShotADay(); render(); void loadFirst(); });
   el('title').addEventListener('input', () => (looks ? playLooks('line') : drawPreview()));
   if (looks) {

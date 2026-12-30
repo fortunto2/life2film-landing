@@ -5,7 +5,7 @@
  */
 import type { AudioSample } from 'mediabunny';
 import { PieceSink } from './sink';
-import { decodedUntilFailure, soundPieces, type Stereo } from './audio-io';
+import { soundPieces, type Stereo } from './audio-io';
 import { isFileLost, loadMediabunny } from './encode';
 import { cannotDecodeVideoError, noSoundEncoderError, soundLostError } from './failure-text';
 import { soundEnd, type SoundEnd } from './sound/sound-end';
@@ -27,7 +27,7 @@ export async function changeVolume(
   gain: Gain,
   onProgress?: (fraction: number) => void,
 ): Promise<{ blob: Blob; ext: string; factor: number } & SoundEnd> {
-  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioBufferSink, AudioSampleSource, getFirstEncodableAudioCodec } = await loadMediabunny();
+  const { Input, BlobSource, ALL_FORMATS, Output, StreamTarget, Mp4OutputFormat, WebMOutputFormat, Conversion, AudioSample, AudioSampleSource, getFirstEncodableAudioCodec } = await loadMediabunny();
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   noteInput(input);
   const audio = await input.getPrimaryAudioTrack();
@@ -37,7 +37,7 @@ export async function changeVolume(
   let factor = typeof gain === 'number' ? gain : 1;
   if (gain === 'auto') {
     let peak = 0;
-    for await (const { buffer } of decodedUntilFailure(new AudioBufferSink(audio).buffers())) {
+    for await (const { buffer } of soundPieces({ track: audio, file })) {
       for (let c = 0; c < buffer.numberOfChannels; c++) {
         const d = buffer.getChannelData(c);
         for (let i = 0; i < d.length; i++) { const v = Math.abs(d[i]); if (v > peak) peak = v; }
@@ -99,7 +99,7 @@ export async function changeVolume(
       for await (const { buffer, timestamp } of gaplessFrom(soundPieces({ track: audio, file }, start, Infinity, (e, at) => { stopped = { error: e, at: at - start }; }), start)) {
         // In step with the picture, so neither waits whole in memory for the other.
         await again.execute({ until: timestamp });
-        for (const sample of AudioSample.fromAudioBuffer(buffer, timestamp)) { await source.add(sample); sample.close(); }
+        for (const sample of AudioSample.fromAudioBuffer(buffer, timestamp)) { try { await source.add(sample); } finally { sample.close(); } }
       }
       source.close();
       await again.execute();

@@ -99,7 +99,7 @@ const words = christmas ? { ...own, track: XMAS[lang] ?? XMAS.en! } : own;
     note.textContent = w.cueing;
     const ctx = new AudioContext();
     try {
-      const buffer = await decodeAnyAudio(music, ctx);
+      const buffer = await decodeAnyAudio(music, ctx, true);
       const engine = await loadEngine();
       const rate = 22050;
       const mono = await toMono(buffer, rate);

@@ -36,6 +36,15 @@ describe('edit export', () => {
     expect(audio.children[0].name).toBe('song.m4a');
   });
 
+  it('the sound of the second clip of one name is that clip, in FCPXML and OTIO', () => {
+    const two = [{ ...cuts[0], file: 'IMG_1.MOV', source: 1 }, { ...cuts[1], file: 'IMG_1.MOV', source: 2 }];
+    const x = toEditFCPXML(two, { ...opts, song: 'IMG_1.MOV', songSource: 2 });
+    expect(x.match(/<asset id="s1"[\s\S]*?src="([^"]+)"/)![1]).toBe('./clip-2/IMG_1.MOV');
+    const [video, audio] = JSON.parse(toEditOTIO(two, { ...opts, song: 'IMG_1.MOV', songSource: 2 })).tracks.children;
+    const urls = [...video.children, ...audio.children].flatMap((c) => c.media_references?.DEFAULT_MEDIA.target_url ?? []);
+    expect(urls).toEqual(['IMG_1.MOV', 'clip-2/IMG_1.MOV', 'clip-2/IMG_1.MOV']);
+  });
+
   it('FCPXML: a name with & # ? is still XML and one path', () => {
     const x = toEditFCPXML([{ ...cuts[0], file: 'Tom & Ann #1?.mp4' }], { ...opts, song: 'R&B.m4a' });
     expect(x).toContain('src="./Tom%20%26%20Ann%20%231%3F.mp4"');

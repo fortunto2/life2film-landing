@@ -244,6 +244,23 @@ describe('Holiday Video Maker and a pick whose copy outlives the render', () => 
     expect(tool.status()).toContain(message);
   });
 
+  it('a song still being copied does not take the list back from the track chosen after it', async () => {
+    const copy = later<void>(), render = vi.fn(async (_files: File[]) => {});
+    const tool = TOOLS.HolidayVideoMaker(render);
+    tool.drop(image('a.png'));
+    await settle();
+    tool.copyAfter(copy.promise);
+    tool.drop(sound('song.mp3'));
+    tool.el('track').value = 'ours';
+    tool.el('track').fire('change');
+    copy.resolve();
+    await settle();
+    expect(tool.el('songText').textContent).toBe('song.mp3');
+    tool.el('run').fire('click');
+    await settle();
+    expect(names(render.mock.calls[0][0])).toEqual(['a.png', 'ours.mp3']);
+  });
+
   it('still takes its own «reading» line away when the copy is made', async () => {
     const tool = TOOLS.HolidayVideoMaker(async () => {});
     tool.drop(image('a.png'));

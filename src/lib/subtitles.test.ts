@@ -328,13 +328,33 @@ describe('Burn Subtitles without a usable subtitle file', () => {
     const burnSubtitles = vi.fn(async () => ({ blob: new Blob(['x']), shown: 1 }));
     return { burnSubtitles, ...openPage('BurnSubtitles', { lang, modules: { '../../lib/subtitles': { ...subtitlesLib, burnSubtitles } } }) };
   };
+  it('burns the file picked last, though an earlier one is read after it, and waits for it', async () => {
+    const page = open();
+    const slow = (text: string, name: string) => {
+      const f = new File([text], name);
+      let go!: () => void;
+      const gate = new Promise<void>((r) => { go = r; });
+      f.arrayBuffer = async () => { await gate; return new TextEncoder().encode(text).buffer as ArrayBuffer; };
+      return { f, go };
+    };
+    const a = slow(SRT.replace(/[a-zа-я]+/i, 'first'), 'a.srt'), b = slow('1\n00:00:00,000 --> 00:00:01,000\nsecond\n', 'b.srt');
+    pick(page.el('file'), clip());
+    pick(page.el('subs'), a.f);
+    pick(page.el('subs'), b.f);
+    page.el('run').fire('click');
+    b.go();
+    await new Promise((r) => setTimeout(r));
+    a.go();
+    await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
+    expect((page.burnSubtitles.mock.calls as unknown as [File, { text: string }[]][])[0][1].map((c) => c.text)).toEqual(['second']);
+  });
   it.each(PAGE_LANGS)('a %s page asks for the file, offers to make one, and counts the refused press', async (lang) => {
     const page = open(lang);
     pick(page.el('file'), clip());
     await vi.waitFor(() => expect(page.status()).toBe(page.words.needSubs));
     expect(page.el('makeSubs').hidden).toBe(false);
     page.el('run').fire('click');
-    expect(page.track.toolFailed).toHaveBeenCalledWith('run', new Error('no subtitle file chosen'));
+    await vi.waitFor(() => expect(page.track.toolFailed).toHaveBeenCalledWith('run', new Error('no subtitle file chosen')));
     expect(page.burnSubtitles).not.toHaveBeenCalled();
     pick(page.el('subs'), new File([SRT], 'a.srt'));
     await vi.waitFor(() => expect(page.el('makeSubs').hidden).toBe(true));

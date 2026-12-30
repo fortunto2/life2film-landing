@@ -140,7 +140,7 @@ export function toVtt(cues: Chunk[]): string {
 async function pcm16k(file: File): Promise<Float32Array> {
   const ctx = new AudioContext();
   try {
-    const raw = await decodeAnyAudio(file, ctx);
+    const raw = await decodeAnyAudio(file, ctx, true);
     const off = new OfflineAudioContext(1, Math.max(1, Math.round(raw.duration * 16_000)), 16_000);
     const node = off.createBufferSource();
     node.buffer = raw;

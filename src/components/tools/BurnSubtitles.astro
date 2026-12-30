@@ -123,9 +123,13 @@ const words = WORDS[lang] ?? WORDS.en!;
   }
 
   /** A subtitle file is told by its lines, not its name: phones hand over .txt, or no extension at all. */
+  let subsPick = 0;
+  let reading: Promise<unknown> = Promise.resolve(), waiting = false;
   async function takeSubs(f: File): Promise<string> {
+    const mine = ++subsPick;
     try {
       const bytes = f.size <= MAX_SUBS ? new Uint8Array(await f.arrayBuffer()) : new Uint8Array();
+      if (mine !== subsPick) return ''; // another file was picked meanwhile
       const read = decodeSubtitles(bytes, [document.documentElement.lang, ...navigator.languages]);
       const found = parseCues(read.text);
       if (!found.length) {
@@ -153,7 +157,11 @@ const words = WORDS[lang] ?? WORDS.en!;
         el('qualityWrap').hidden = true;
         el<HTMLSelectElement>('quality').value = 'full';
         ready = keepReadable([f], pick, runningPick ? [runningPick] : []).then(([kept]) => { if (pick === lastPick) video = kept; });
-      } else refused = await takeSubs(f);
+      } else {
+        const read = takeSubs(f);
+        reading = read;
+        refused = await read;
+      }
     }
     facts();
     drawPreview();
@@ -166,7 +174,11 @@ const words = WORDS[lang] ?? WORDS.en!;
   }
 
   el<HTMLButtonElement>('run').addEventListener('click', async () => {
-    if (busy) return;
+    if (busy || waiting) return;
+    waiting = true;
+    // Subtitles picked before the press belong to the film.
+    for (let seen; seen !== reading;) { seen = reading; await seen; }
+    waiting = false;
     if (!video || !cues.length) {
       toolFailed('run', new Error(video ? 'no subtitle file chosen' : 'no video chosen'));
       status(video ? w.needSubs : w.need, 0, true);
