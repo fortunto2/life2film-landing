@@ -11,6 +11,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { addMusic } from '../add-music';
 import { encode } from '../encode';
 import { changeVolume, limit } from '../volume';
+import { PieceSink } from '../sink';
+import { soundCutShort } from '../sound/cut-short';
 
 const RATE = 48_000;
 const FRAME = 1024;
@@ -352,6 +354,20 @@ describe('compress and convert', () => {
     const tracks = await new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS }).getAudioTracks();
     expect(tracks).toHaveLength(2);
     expect(await tracks[1].computeDuration()).toBeGreaterThan(2.9);
+  });
+
+  it.each([[1, true], [3, false]])('a big film refused for its lost sound is off the disk before the next one is written: %s s of 3', async (seconds, refused) => {
+    const removed = () => new Promise<void>((done) => setTimeout(() => { gone = true; done(); }, 5));
+    let gone = false;
+    const written = await mp4(seconds, CLIP, 'avc');
+    const sink = new PieceSink({ spillAt: 1, openDisk: async () => ({ write: async () => {}, close: async () => written, remove: removed }) });
+    const writer = sink.stream().getWriter();
+    await writer.write({ data: new Uint8Array(await written.arrayBuffer()), position: 0 });
+    await writer.close();
+    const input = new Input({ source: new BlobSource(await mp4(3, CLIP, 'avc'), { useStreamReader: false }), formats: ALL_FORMATS });
+    const source = (await input.getPrimaryAudioTrack())!;
+    expect(await soundCutShort(sink.blob('video/mp4'), source, [source], 0)).toBe(refused);
+    expect(gone).toBe(refused);
   });
 
   it.each([0.4, 0])('a healthy film keeps both its soundtracks, the second at level %s', async (level) => {

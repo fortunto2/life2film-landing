@@ -77,10 +77,10 @@ function drop(h: DiskResult): Promise<void> {
   return h.disk.remove();
 }
 
-/** Deletes a result nobody will save (the losing pass of a size fit). One held in memory needs nothing. */
-export function discardResult(blob: Blob): void {
+/** Deletes a result nobody will save (the losing pass of a size fit, a film that lost its sound). One held in memory needs nothing. */
+export async function discardResult(blob: Blob): Promise<void> {
   const h = fileOf.get(blob);
-  if (h) void drop(h);
+  if (h) await drop(h);
 }
 
 /**

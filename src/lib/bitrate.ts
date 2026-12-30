@@ -215,7 +215,7 @@ export async function encodeToTargetSize(options: {
   const second = await run(corrected, (p) =>
     onStatus?.({ pass: 'second', fraction: 0.5 + p * 0.5, percent: Math.round(p * 100) }),
   ).catch((error) => {
-    discardResult(first);
+    void discardResult(first);
     throw error;
   });
 
@@ -225,6 +225,6 @@ export async function encodeToTargetSize(options: {
   const chosen = fits.length
     ? fits.reduce((a, b) => (b.size > a.size ? b : a))
     : second.size < first.size ? second : first;
-  discardResult(chosen === first ? second : first);
+  void discardResult(chosen === first ? second : first);
   return chosen;
 }
