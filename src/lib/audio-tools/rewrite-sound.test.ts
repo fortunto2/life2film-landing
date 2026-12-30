@@ -346,6 +346,13 @@ describe('compress and convert', () => {
     expect(await new Input({ source: new BlobSource(blob, { useStreamReader: false }), formats: ALL_FORMATS }).getAudioTracks()).toHaveLength(2);
   });
 
+  it.each(['mp4', 'webm'] as const)('a commentary whose decoder says nothing does not cost the film its main sound: %s', async (container) => {
+    fallsSilent = 0; silentIs = 0.4;
+    const { sound } = await inside(await encode(await mp4(3, CLIP, 'vp9', undefined, { level: 0.4 }), { container, audioBitrate: 96_000 }));
+    expect(sound.at(-1)!.until).toBeGreaterThan(2.9);
+    expect(sound[0].level).toBeCloseTo(CLIP, 2);
+  });
+
   it('a commentary that is quiet inside the cut is not a lost one', async () => {
     const film = await mp4(8, CLIP, 'vp9', undefined, { level: 0.4, at: (t) => t < 2 || t > 6 });
     const { sound } = await inside(await encode(film, { container: 'webm', audioBitrate: 96_000, trim: { start: 3, end: 5 } }));
