@@ -449,6 +449,13 @@ describe('compress and convert', () => {
     await expect(run()).rejects.toThrow(/sound/);
   });
 
+  it('a cut that copies the sound copies it also when a commentary begins later', async () => {
+    dies.set(CLIP, 0); // nothing may decode it
+    const film = await mp4(4, CLIP, 'avc', undefined, { level: 0.4, at: (t) => t > 3 });
+    const { sound } = await inside(await encode(film, { container: 'mp4', trim: { start: 0, end: 2 } }));
+    expect(sound.at(-1)!.until).toBeGreaterThan(1.9);
+  });
+
   it('a commentary of a moment at the end of the cut is not taken for the main sound', async () => {
     fallsSilent = 0;
     const film = await mp4(3, CLIP, 'avc', undefined, { level: 0.4, at: (t) => t > 1.98 });
