@@ -38,12 +38,12 @@ export function shapeFor(shape: Shape, sw: number, sh: number): [number, number]
 
 /**
  * The sound of a video whose picture is redrawn into an MP4: copied as it is, except Opus and Vorbis (a
- * WebM's), which become AAC, because iPhone and QuickTime play an MP4 that holds them silent. Sound this
- * browser cannot decode is still copied: asked for AAC, it would be dropped.
+ * WebM's), which become AAC, because iPhone and QuickTime play an MP4 that holds them silent; where this
+ * browser cannot decode them, `refuseLoss` refuses. Other sound it cannot decode (AC-3) is copied.
  */
 export async function mp4Sound(input: Input, file: File) {
   const sound = await input.getPrimaryAudioTrack();
-  const toAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (await sound.canDecode());
+  const toAac = !!sound && !playableAudio('mp4', sound.codec ?? '') && (sound.codec === 'opus' || sound.codec === 'vorbis' || (await sound.canDecode()));
   return {
     options: toAac ? { audio: { codec: 'aac' as const } } : {},
     /** Throws when the conversion would leave this sound out: a silent film must not be saved as a success. */

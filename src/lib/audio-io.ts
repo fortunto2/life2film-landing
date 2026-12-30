@@ -89,6 +89,14 @@ export async function requireSound(sound: Sound | null): Promise<void> {
   if (sound?.file && !(await decodes(sound.track))) await wholeSound(sound.track, sound.file);
 }
 
+/** Whether the track has sound between two seconds, decoded or not. */
+async function hasPackets(track: InputAudioTrack, from: number, to: number): Promise<boolean> {
+  const { EncodedPacketSink } = await loadMediabunny();
+  const sink = new EncodedPacketSink(track);
+  const before = await sink.getPacket(from), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
+  return (!!before && before.timestamp + before.duration > from + JITTER) || (!!next && next.timestamp < to - JITTER);
+}
+
 /**
  * Decoded pieces of the sound from second `from` to `to`, each with its timestamp. Where the decoder cannot
  * read, or gives up partway, the rest comes from `wholeSound`. When that cannot read it either, a sound that
@@ -97,7 +105,7 @@ export async function requireSound(sound: Sound | null): Promise<void> {
 export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, from = 0, to = Infinity, onStop?: (error: unknown, at: number) => void): AsyncGenerator<Piece> {
   let end = from, gaveUp: { error: unknown } | undefined;
   if (!skipDecoder && (await decodes(track))) {
-    const { AudioBufferSink, EncodedPacketSink } = await loadMediabunny();
+    const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
     for await (const piece of decodedUntilFailure(new AudioBufferSink(track).buffers(from, to), (error) => { stop = { error }; })) {
       heard = true;
@@ -106,12 +114,10 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
     }
     // Some decoders end early with no error: right where the track is quiet, a failure where it has more packets.
     if (!stop) {
-      if (!file || (heard && Math.min(to, await track.computeDuration()) - end <= UNREAD_TAIL)) return;
-      const sink = new EncodedPacketSink(track);
-      const before = await sink.getPacket(end), next = before ? await sink.getNextPacket(before) : await sink.getFirstPacket();
-      if (!((before && before.timestamp + before.duration > end + JITTER) || (next && next.timestamp < to - JITTER))) return;
+      if ((heard && Math.min(to, await track.computeDuration()) - end <= UNREAD_TAIL) || !(await hasPackets(track, end, to))) return;
       stop = { error: new Error('the decoder ended before the sound did') };
-    } else if (!file) { onStop?.(stop.error, end); return; }
+    }
+    if (!file) { onStop?.(stop.error, end); return; }
     if (heard) gaveUp = stop;
   }
   if (!file) return;
@@ -126,14 +132,16 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
   const { buffer, timestamp } = read;
   const { sampleRate, numberOfChannels } = buffer;
   const first = gaveUp ? Math.round((end - timestamp) * sampleRate) : Math.floor(from - timestamp) * sampleRate;
+  let given = !!gaveUp;
   for (let i = Math.max(0, first); i < buffer.length && timestamp + i / sampleRate < to; i += sampleRate) {
     const piece = new AudioBuffer({ length: Math.min(sampleRate, buffer.length - i), numberOfChannels, sampleRate });
     for (let c = 0; c < numberOfChannels; c++) piece.getChannelData(c).set(buffer.getChannelData(c).subarray(i, i + piece.length));
+    given = true;
     yield { buffer: piece, timestamp: timestamp + i / sampleRate };
   }
-  // The second way may stop short too, and it says nothing.
+  // The second way may stop short too, and it says nothing. A clipped tail is forgiven to a sound that gave some of itself.
   end = Math.max(end, timestamp + buffer.duration);
-  if (Math.min(to, await track.computeDuration()) - end > UNREAD_TAIL) onStop?.(gaveUp?.error ?? new Error('the sound was not read to its end'), end);
+  if (given ? Math.min(to, await track.computeDuration()) - end > UNREAD_TAIL : await hasPackets(track, from, to)) onStop?.(gaveUp?.error ?? new Error('the sound was not read to its end'), end);
 }
 
 /**

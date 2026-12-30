@@ -548,9 +548,20 @@ describe('sound WebCodecs cannot read (Safari before 26 has no AudioDecoder)', (
     await expect(laySong({ add: async () => {}, close() {} } as never, song, 10)).rejects.toThrow(/song\.mp3.*Nothing was saved/);
   });
   it('a shot past the second both decoders stop at is refused, not left out', async () => {
-    Object.assign(fake, { decodes: false, first: 0, whole: pieceBuffer(2) });
+    Object.assign(fake, { decodes: false, first: 0, packets: 10, whole: pieceBuffer(2) });
     await expect(shotStereo(sound(), 3, 5)).rejects.toThrow(/clip\.mov.*silent/);
     await expect(streamStereo(sound(), 3, undefined, undefined, 5)).rejects.toThrow(/clip\.mov.*silent/);
+  });
+  it('even a short one: no sound at all is not a clipped tail', async () => {
+    Object.assign(fake, { decodes: false, first: 0, packets: 10, whole: pieceBuffer(2) });
+    await expect(shotStereo(sound(), 1, 5)).rejects.toThrow(/clip\.mov.*silent/);
+    fake.packets = 2; // nothing to hear at second 5
+    expect(await shotStereo(sound(), 1, 5)).toBeNull();
+  });
+  it('a decoder that ends early without an error is a failed door for a file to save', async () => {
+    Object.assign(fake, { decodes: true, first: 0, pieces: [[0, 1], [1, 1]], packets: 10 });
+    const film = new File(['x'], 'clip.mov', { type: 'video/quicktime' });
+    await expect(decodeAnyAudio(film, { decodeAudioData: async () => { throw new Error('no'); } } as unknown as BaseAudioContext)).rejects.toThrow(/ended before/);
   });
   it('a decoder that ends early without an error is noticed by the packets it left', async () => {
     Object.assign(fake, { decodes: true, first: 0, pieces: [[0, 1], [1, 1]], packets: 10, whole: pieceBuffer(10) });

@@ -348,6 +348,19 @@ describe('Burn Subtitles without a usable subtitle file', () => {
     await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
     expect((page.burnSubtitles.mock.calls as unknown as [File, { text: string }[]][])[0][1].map((c) => c.text)).toEqual(['second']);
   });
+  it('a press that waited for a file with no subtitles does not burn the earlier ones; the next press does', async () => {
+    const page = open();
+    pick(page.el('file'), clip());
+    pick(page.el('subs'), new File([SRT], 'a.srt'));
+    await vi.waitFor(() => expect(page.el('makeSubs').hidden).toBe(true));
+    pick(page.el('subs'), new File(['nothing here'], 'b.srt'));
+    page.el('run').fire('click');
+    await new Promise((r) => setTimeout(r, 20));
+    expect(page.burnSubtitles).not.toHaveBeenCalled();
+    expect(page.status()).toContain('b.srt');
+    page.el('run').fire('click');
+    await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledTimes(1));
+  });
   it('a drop of two subtitle files does not come back over a later pick', async () => {
     const page = open();
     const cue = (text: string) => `1\n00:00:00,000 --> 00:00:01,000\n${text}\n`;

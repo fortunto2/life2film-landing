@@ -101,7 +101,7 @@ export function toEditFCPXML(cuts: Cut[], options: EditOptions): string {
   // AI-NOTE: a sped-up shot is written at its slot length from its in point (Final Cut plays it at
   // 1x); EDL and OTIO carry the speed. The planner rarely changes speed.
   const note = moved.length
-    ? `\n<!-- Two of your clips share a name. Put the second one in the folder named here, beside this file, or relink it: ${moved.join(', ').replace(/-{2,}/g, '-')} -->`
+    ? `\n<!-- Two of your clips share a name. Put the second one in the folder named here, beside this file, or relink it: ${moved.join(', ').replace(/--/g, '-%2D')} -->`
     : '';
   const assets = list.filter(({ id }) => cuts.some((c) => clipOf(c) === id)).map(({ id, name: f, folder }, k) =>
     `    <asset id="a${k + 1}" name="${esc(f)}" start="0s" duration="${t(longest(id))}" hasVideo="1" hasAudio="1" format="r1">\n      <media-rep kind="original-media" src="${src(f, folder)}"/>\n    </asset>`);

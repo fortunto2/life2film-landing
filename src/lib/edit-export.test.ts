@@ -58,6 +58,11 @@ describe('edit export', () => {
     expect(x.match(/<asset id="s1"[\s\S]*?src="([^"]+)"/)![1]).toBe('./clip-2/a.mp4');
   });
 
+  it('the note about two files of one name stays XML with hyphens in the name', () => {
+    const two = [{ ...cuts[0], file: 'a---b.mp4', source: 1 }, { ...cuts[1], file: 'a---b.mp4', source: 2 }];
+    expect(toEditFCPXML(two, opts).match(/<!--([\s\S]*?)-->/)![1]).toMatch(/clip-2\/a-%2D-b\.mp4 $/);
+  });
+
   it('FCPXML: a name with & # ? is still XML and one path', () => {
     const x = toEditFCPXML([{ ...cuts[0], file: 'Tom & Ann #1?.mp4' }], { ...opts, song: 'R&B.m4a' });
     expect(x).toContain('src="./Tom%20%26%20Ann%20%231%3F.mp4"');
