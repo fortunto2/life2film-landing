@@ -31,6 +31,16 @@ describe('tool structure', () => {
     }).map((f) => f.slice(0, -6));
     expect(original).toEqual(NOT_YET);
   });
+  it('every file can be picked from the keyboard: no `hidden` file input, unless a script opens it (`<id>.click()`)', () => {
+    const files = [...readdirSync('src/components/tools').map((f) => `src/components/tools/${f}`), 'src/components/toolkit/ToolDrop.astro'];
+    const unreachable = files.flatMap((f) => {
+      const src = readFileSync(f, 'utf8');
+      return [...src.matchAll(/<input\b[^>]*type="file"[^>]*\bhidden\b[^>]*>/g)]
+        .map((m) => m[0].match(/id="(\w+)"/)?.[1] ?? '?')
+        .filter((id) => !src.includes(`('${id}').click()`)).map((id) => `${f}#${id}`);
+    });
+    expect(unreachable).toEqual([]);
+  });
   it('the component each page names exists', () => {
     const broken = [...en].filter((s) => {
       const m = readFileSync(`src/pages/tools/${s}.astro`, 'utf8').match(/components\/tools\/(\w+)\.astro/);

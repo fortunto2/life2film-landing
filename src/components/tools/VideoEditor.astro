@@ -36,7 +36,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <p class="muted small">{words.hint}</p>
 
   <label class="drop song" for="song">
-    <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" hidden />
+    <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" class="sr-only" />
     <strong>{words.song}</strong>
     <span class="muted" id="songName">{words.songHint}</span>
   </label>

@@ -23,7 +23,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <ToolStrings lang={lang} words={words} />
   <ToolDrop lang={lang} accept="video/*" formats="MP4, MOV, WebM" />
   <div class="controls">
-    <label class="ghost" for="logo">{words.logo}<input type="file" id="logo" accept="image/*" hidden /></label>
+    <label class="ghost" for="logo">{words.logo}<input type="file" id="logo" accept="image/*" class="sr-only" /></label>
     <img id="thumb" alt="" hidden />
     <label class="control"><span class="muted">{words.where}</span>
       <select id="corner"><option value="br" selected>{words.br}</option><option value="bl">{words.bl}</option><option value="tr">{words.tr}</option><option value="tl">{words.tl}</option><option value="c">{words.c}</option></select></label>

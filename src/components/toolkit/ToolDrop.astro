@@ -3,7 +3,8 @@ import { CHROME } from '../../lib/tools-i18n';
 import type { Lang } from '../../i18n';
 
 /**
- * The dropzone every file tool opens with: a label around a hidden file input, ids `drop` and
+ * The dropzone every file tool opens with: a label around a file input out of sight but not `hidden`, so Tab
+ * reaches it and Enter or Space opens the picker, ids `drop` and
  * `file` (what `mountTool` and the hand-wired tools look up). Styled by `.drop` in ToolPage.
  */
 interface Props {
@@ -22,4 +23,4 @@ const chrome = CHROME[lang];
 const label = Astro.props.label ?? (video ? chrome.chooseVideo : chrome.chooseFile);
 ---
 {/* `multiple={false}` would render multiple="false", which a browser reads as multiple: '' renders the bare attribute, undefined none. */}
-<label class="drop" id="drop" for="file"><input type="file" id="file" accept={accept} multiple={multiple ? '' : undefined} hidden /><strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>
+<label class="drop" id="drop" for="file"><input type="file" id="file" accept={accept} multiple={multiple ? '' : undefined} class="sr-only" /><strong>{label}</strong><span class="muted">{chrome.dragHint} — {formats}</span></label>

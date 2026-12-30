@@ -26,8 +26,8 @@ const words = WORDS[lang] ?? WORDS.en!;
     <ol class="clips" id="clips"></ol>
     <p class="muted" id="songName" hidden></p>
     <div class="controls">
-      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="image/*" multiple hidden /></label>
-      <label class="ghost" for="song">{words.music}<input type="file" id="song" accept="audio/*" hidden /></label>
+      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="image/*" multiple class="sr-only" /></label>
+      <label class="ghost" for="song">{words.music}<input type="file" id="song" accept="audio/*" class="sr-only" /></label>
       <label class="control"><span class="muted">{words.shape}</span>
         <select id="shape"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></label>
       <label class="control"><span class="muted">{words.per}</span>

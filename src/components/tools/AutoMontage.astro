@@ -23,7 +23,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <ToolDrop lang={lang} accept="video/*" multiple label={words.clips} formats="MP4, MOV, WebM" />
   <div class="strip" id="strip" hidden></div>
   <label class="drop song" for="song">
-    <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" hidden />
+    <input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" class="sr-only" />
     <strong>{words.song}</strong>
     <span class="muted" id="songName">{words.songHint}</span>
   </label>

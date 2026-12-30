@@ -25,7 +25,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <div id="editor" hidden>
     <ol class="clips" id="clips"></ol>
     <div class="controls">
-      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="video/*" multiple hidden /></label>
+      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="video/*" multiple class="sr-only" /></label>
       <span class="spacer"></span>
       <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
     </div>

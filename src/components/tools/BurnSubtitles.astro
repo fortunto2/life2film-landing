@@ -27,7 +27,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <div class="facts" id="facts"></div>
   <canvas id="preview" role="img" aria-label={words.preview} hidden></canvas>
   <div class="controls">
-    <label class="ghost" for="subs">{words.pickSubs}{/* No `accept`: phones grey out an .srt whose type they do not know. */}<input type="file" id="subs" hidden /></label>
+    <label class="ghost" for="subs">{words.pickSubs}{/* No `accept`: phones grey out an .srt whose type they do not know. */}<input type="file" id="subs" class="sr-only" /></label>
     <label class="control" id="encWrap" hidden><span class="muted">{words.enc}</span>
       <select id="enc">{SUBTITLE_ENCODINGS.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
     <label class="control"><span class="muted">{words.size}</span>

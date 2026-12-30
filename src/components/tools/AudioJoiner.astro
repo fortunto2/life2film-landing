@@ -25,7 +25,7 @@ const words = WORDS[lang] ?? WORDS.en!;
   <div id="editor" hidden>
     <ol class="clips" id="clips"></ol>
     <div class="controls">
-      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="audio/*,video/*" multiple hidden /></label>
+      <label class="ghost" for="more">{words.add}<input type="file" id="more" accept="audio/*,video/*" multiple class="sr-only" /></label>
       <label class="control"><span class="muted">{words.fade}</span>
         <select id="fade"><option value="0">{words.none}</option><option value="1">1 s</option><option value="3" selected>3 s</option><option value="5">5 s</option></select></label>
       <label class="control"><span class="muted">{words.format}</span>

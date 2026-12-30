@@ -30,7 +30,7 @@ const photoUrl = photoTool && toolAbsoluteUrl(photoTool, lang);
         <option value="image">{words.image}</option>
       </select></label>
     <input type="color" id="color" value="#ffffff" hidden aria-label={words.color} />
-    <label class="ghost" id="imageLabel" for="image" hidden>{words.pick}<input type="file" id="image" accept="image/*" hidden /></label>
+    <label class="ghost" id="imageLabel" for="image" hidden>{words.pick}<input type="file" id="image" accept="image/*" class="sr-only" /></label>
     <span class="spacer"></span>
     <button id="run" type="button" class="ghost primary" data-sda-event="tool_run" data-sda-placement="controls">{words.run}</button>
   </div>

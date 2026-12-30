@@ -351,7 +351,7 @@ describe('Burn Subtitles without a usable subtitle file', () => {
     await vi.waitFor(() => expect(page.burnSubtitles).toHaveBeenCalledOnce());
   });
   it('has no accept list on the subtitle input', () => {
-    expect(readFileSync('src/components/tools/BurnSubtitles.astro', 'utf8')).toMatch(/<input type="file" id="subs" hidden \/>/);
+    expect(readFileSync('src/components/tools/BurnSubtitles.astro', 'utf8')).toMatch(/<input type="file" id="subs" class="sr-only" \/>/);
   });
 });
 
