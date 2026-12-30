@@ -22,11 +22,13 @@ export function announceStatus(): void {
   const box = document.getElementById('status'), text = document.getElementById('statusText'), live = document.getElementById('statusLive');
   if (!box || !text || !live) return;
   const next = announcer();
+  let again: ReturnType<typeof setTimeout> | undefined;
   const read = () => {
     const said = next(box.hidden ? '' : text.textContent ?? '', performance.now() / 1000, box.classList.contains('err'));
     if (said === null) return;
+    clearTimeout(again);
     // The same words again are no change to a screen reader: the region is emptied first.
-    if (said && said === live.textContent) { live.textContent = ''; setTimeout(() => { live.textContent ||= said; }, 50); }
+    if (said && said === live.textContent) { live.textContent = ''; again = setTimeout(() => { live.textContent = said; }, 50); }
     else live.textContent = said;
   };
   new MutationObserver(read).observe(box, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });

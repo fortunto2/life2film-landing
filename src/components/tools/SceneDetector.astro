@@ -487,12 +487,14 @@ const tune = TUNE[lang];
     // shots on screen are saved from stays until the next video is read.
     let lastPick = '';
     let shownPick = '';
+    /** Shots being saved, each with the pick whose copy it reads: that copy stays although another film is open. */
+    const saving = new Map<object, string>();
     async function take(file: File, via: 'picker' | 'drop') {
       if (busy) return;
       fileChosen(file, via);
       const pick = (lastPick = newPick());
       status('Opening video…', 0);
-      const [kept] = await keepReadable([file], pick, shownPick ? [shownPick] : []);
+      const [kept] = await keepReadable([file], pick, [shownPick, ...saving.values()].filter(Boolean));
       if (pick !== lastPick) return;
       shownPick = pick;
       void analyse(kept);
@@ -541,13 +543,13 @@ const tune = TUNE[lang];
       if (shot && player.currentTime >= shot.end - 0.04) player.currentTime = shot.start;
     });
 
-    const saving = new Set<object>(); // by shot: another film has shots of its own
     const viewerGet = el('viewerGet').textContent ?? '';
     async function downloadShot(i: number) {
       const m = measured;
       const shot = shots[i];
       if (!m || !shot || saving.has(shot)) return;
-      saving.add(shot);
+      saving.set(shot, shownPick);
+      const name = `${fileName}-shot-${i + 1}.mp4`; // another film may be open by the time it is made
       const inViewer = el('viewerGet');
       const button = grid.querySelector<HTMLButtonElement>(`[data-get="${i}"]`);
       const label = button?.textContent ?? '';
@@ -564,12 +566,12 @@ const tune = TUNE[lang];
             if (shots[viewing] === shot) inViewer.textContent = done;
           },
         });
-        saveBlob(blob, `${fileName}-shot-${i + 1}.mp4`);
+        saveBlob(blob, name);
         track('result_saved', { placement: 'shot', format: 'mp4', method: options().method }, { shot: i + 1, seconds: Math.round(shot.end - shot.start) });
       } catch (error) {
         toolFailed('save', error, m.file);
         // The line is on the page, which the viewer covers and takes out of reach.
-        if (viewer.open) viewer.close();
+        if (shots[viewing] === shot) viewer.close();
         status(error instanceof Error ? error.message : String(error), 1, true);
       } finally {
         saving.delete(shot);

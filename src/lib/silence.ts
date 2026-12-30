@@ -6,6 +6,7 @@
 import { loadMediabunny } from './encode';
 import { FPS, canvasMp4, openVideo } from './canvas-out';
 import { RATE, soundBeside, trackStereo, type Stereo } from './audio-io';
+import { soundLostError } from './failure-text';
 import { noteInput } from './source-facts';
 import { unreadTail, soundEnd, type SoundEnd } from './sound/sound-end';
 import { canvasesAt } from './decode/frames-at';
@@ -85,7 +86,8 @@ export async function removeSilence(file: File, thresholdDb: number, minSilence:
   const mono = new Float32Array(L.length);
   for (let i = 0; i < L.length; i++) mono[i] = (L[i] + R[i]) / 2;
   const before = L.length / RATE;
-  const ranges = keepRanges(heard(windowRms(mono, RATE), before, pcm.stopped), before, fromDb(thresholdDb), minSilence);
+  const stopped = pcm.stopped && { ...pcm.stopped, error: soundLostError(file, pcm.stopped.error) };
+  const ranges = keepRanges(heard(windowRms(mono, RATE), before, stopped), before, fromDb(thresholdDb), minSilence);
   if (!ranges.length) throw new Error('Nothing louder than the threshold was found. Try a lower threshold.');
   const r = await renderRanges(file, ranges, onProgress, pcm);
   return { blob: r.blob, before: r.before, after: r.after, cuts: Math.max(0, ranges.length - 1) };

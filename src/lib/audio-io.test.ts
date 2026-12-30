@@ -318,9 +318,9 @@ describe('a decoder that stops at 2 s of 10 s', () => {
     expect(at(got.getChannelData(0), 5)).toBe(0);
   });
 
-  it('is refused by Remove Silence with the decoder error, not cut as a pause', async () => {
+  it('is refused by Remove Silence in the page’s language, not cut as a pause', async () => {
     halfRead();
-    await expect(removeSilence(video, -40, 0.5)).rejects.toMatchObject({ name: 'EncodingError' });
+    await expect(removeSilence(video, -40, 0.5)).rejects.toThrow(/clip\.mov.*silent/);
   });
 
   it('a last moment left unread is kept, and a track read whole is left as measured', () => {
