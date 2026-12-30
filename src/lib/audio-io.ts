@@ -97,8 +97,8 @@ export async function hasPackets(track: InputAudioTrack, from: number, to: numbe
   return (!!before && before.timestamp + before.duration > from + JITTER) || (!!next && next.timestamp < to - JITTER);
 }
 
-/** Where the reading of a sound ended before the sound did, in its own seconds. `clipped`: only a last moment is missing, which is no loss. */
-export interface SoundStop { error: unknown; at: number; clipped: boolean }
+/** Where the reading of a sound ended before the sound did, in its own seconds. `lost`: how much of it was not read. `clipped`: only a last moment, which is no loss. */
+export interface SoundStop { error: unknown; at: number; lost: number; clipped: boolean }
 
 /** `unreadTail` of the sound a track has between two seconds: the silence before it starts is not sound. */
 export async function forgivenTail(track: InputAudioTrack, from: number, to: number, forgiven = UNREAD_TAIL): Promise<number> {
@@ -117,7 +117,7 @@ export async function* soundPieces({ track, file, whole: skipDecoder }: Sound, f
   const early = (second: number) => second <= from + 1e-6;
   // What may be missing at the end: a clipped last packet, not a good part of a short shot.
   const due = Math.min(to, await track.computeDuration()), tail = await forgivenTail(track, from, to, forgiven);
-  const tell = (error: unknown) => onStop?.({ error, at: end, clipped: end > from && due - end <= tail });
+  const tell = (error: unknown) => onStop?.({ error, at: end, lost: Math.max(0, due - end), clipped: end > from && due - end <= tail });
   if (!skipDecoder && (await decodes(track))) {
     const { AudioBufferSink } = await loadMediabunny();
     let heard = false, stop: { error: unknown } | undefined;
@@ -383,7 +383,7 @@ async function demuxBuffer(file: File): Promise<{ buffer: AudioBuffer; stopped: 
   const b = new AudioBuffer({ length: pcm[0].length, numberOfChannels: 2, sampleRate: RATE });
   b.getChannelData(0).set(pcm[0]);
   b.getChannelData(1).set(pcm[1]);
-  return { buffer: b, stopped: pcm.stopped, clipped: !!pcm.stopped?.clipped, lost: pcm.stopped && track ? (await track.computeDuration()) - pcm.stopped.at : 0 };
+  return { buffer: b, stopped: pcm.stopped, clipped: !!pcm.stopped?.clipped, lost: pcm.stopped?.lost ?? 0 };
 }
 
 /**

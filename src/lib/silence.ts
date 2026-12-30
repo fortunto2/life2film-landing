@@ -60,13 +60,13 @@ export const fromDb = (db: number) => 10 ** (db / 20);
 
 /**
  * The levels, with what the decoder never read counted as loud: its zeros are not a pause, and cutting
- * them deleted the rest of the film. More than a moment unread is refused with the decoder's own error:
+ * them deleted the rest of the film. What follows the sound's own end is a pause like any other. More than a moment unread is refused with the decoder's own error:
  * the tool cannot find pauses in sound it did not hear.
  */
-export function heard(rms: Float32Array, duration: number, stopped: Stereo['stopped']): Float32Array {
+export function heard(rms: Float32Array, stopped: Stereo['stopped']): Float32Array {
   if (!stopped) return rms;
   if (!stopped.clipped) throw stopped.error;
-  return rms.fill(Infinity, Math.floor(stopped.at / WINDOW));
+  return rms.fill(Infinity, Math.floor(stopped.at / WINDOW), Math.ceil((stopped.at + stopped.lost) / WINDOW));
 }
 
 /** The file's sound as 48 kHz stereo, read through mediabunny (the video itself is never loaded whole). */
@@ -87,7 +87,7 @@ export async function removeSilence(file: File, thresholdDb: number, minSilence:
   for (let i = 0; i < L.length; i++) mono[i] = (L[i] + R[i]) / 2;
   const before = L.length / RATE;
   const stopped = pcm.stopped && { ...pcm.stopped, error: soundLostError(file, pcm.stopped.error) };
-  const ranges = keepRanges(heard(windowRms(mono, RATE), before, stopped), before, fromDb(thresholdDb), minSilence);
+  const ranges = keepRanges(heard(windowRms(mono, RATE), stopped), before, fromDb(thresholdDb), minSilence);
   if (!ranges.length) throw new Error('Nothing louder than the threshold was found. Try a lower threshold.');
   const r = await renderRanges(file, ranges, onProgress, pcm);
   return { blob: r.blob, before: r.before, after: r.after, cuts: Math.max(0, ranges.length - 1) };

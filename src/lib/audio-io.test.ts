@@ -325,10 +325,11 @@ describe('a decoder that stops at 2 s of 10 s', () => {
 
   it('a last moment left unread is kept, and a track read whole is left as measured', () => {
     const rms = () => new Float32Array(100);
-    const kept = heard(rms(), 100 * WINDOW, { at: 1.5, error: new Error('x'), clipped: true });
+    const kept = heard(rms(), { at: 1.5, lost: 0.2, error: new Error('x'), clipped: true });
     expect(kept[74]).toBe(0);
-    expect(kept.slice(75).every((v) => v > 1)).toBe(true);
-    expect(heard(rms(), 100 * WINDOW, undefined).every((v) => v === 0)).toBe(true);
+    expect(kept.slice(75, 85).every((v) => v > 1)).toBe(true);
+    expect(kept.slice(86).every((v) => v === 0)).toBe(true); // the sound had ended: a quiet end of the film is a pause
+    expect(heard(rms(), undefined).every((v) => v === 0)).toBe(true);
   });
 });
 
