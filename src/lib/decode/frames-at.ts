@@ -7,6 +7,11 @@
  * to 24 Dec 2026, in 13 tools, 20 of them left with no result. Many were saved by pressing Run again,
  * so a fresh decoder comes first; a file that stops the same way twice goes to `<video>`, the system
  * player, which plays most of them. Boomerang had this alone from 16 Dec 2026.
+ *
+ * On an iPhone the decoder also stops when the page goes to the background: of the three people whose Burn
+ * Subtitles run ended this way in the nine days to 31 Dec 2026, two had left the page seconds after the start
+ * (`run_left` hidden) and the third sent nothing else. That a fresh decoder is stopped there too is inferred.
+ * So one that brings nothing while the page is hidden is asked again when the page is back (`onScreen`).
  */
 import type { InputVideoTrack } from 'mediabunny';
 import { isFileLost, loadMediabunny } from '../encode';
@@ -19,6 +24,18 @@ import { track } from '../track';
 export type Picture = { canvas: HTMLCanvasElement | OffscreenCanvas } | null;
 
 export interface PictureSize { width?: number; height?: number }
+
+/** Resolves when the page is on screen: at once when it is. */
+export function onScreen(page: Pick<Document, 'hidden' | 'addEventListener' | 'removeEventListener'> | undefined = globalThis.document): Promise<void> {
+  if (!page?.hidden) return Promise.resolve();
+  return new Promise((resolve) => {
+    const seen = () => { if (!page.hidden) { page.removeEventListener('visibilitychange', seen); resolve(); } };
+    page.addEventListener('visibilitychange', seen);
+  });
+}
+
+/** A decoder that brought this many pictures did real work: the attempts are counted anew after it (10 s of a 30 fps clip). */
+export const REAL_WORK = 300;
 
 /** Fresh decoders tried before the player takes over. Each one starts again from the last keyframe. */
 export const FRESH_DECODERS = 2;
@@ -54,7 +71,11 @@ export async function* survivingPictures<T>(
       if (!isDecoderStop(error)) throw error;
       stopped ??= error;
       // Not one picture further than the decoder before it: the file stops them all here.
-      if (fresh && i === from) break;
+      if (fresh && i === from) {
+        if (!globalThis.document?.hidden) break;
+        await onScreen();
+        fresh = 0;
+      } else if (i - from >= REAL_WORK) fresh = 0;
     }
   }
   if (!player) throw stopped;

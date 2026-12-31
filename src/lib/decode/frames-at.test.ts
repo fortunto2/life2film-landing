@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { FRESH_DECODERS, survivingPictures, type Rescue } from './frames-at';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { FRESH_DECODERS, REAL_WORK, survivingPictures, type Rescue } from './frames-at';
 
 const stop = (message = 'Decoder failure') => Object.assign(new Error(message), { name: 'EncodingError' });
 
@@ -57,6 +57,40 @@ describe('survivingPictures', () => {
   it('passes every other error through at once', async () => {
     const lost = Object.assign(new Error('The requested file could not be read'), { name: 'NotReadableError' });
     await expect(run((from) => reading(from, 10, 4, lost), unused)).rejects.toBe(lost);
+  });
+
+  it('goes on past any number of stops when each decoder did real work, as a long film on a phone needs', async () => {
+    const count = REAL_WORK * 5, got: number[] = [];
+    for await (const p of survivingPictures(count, (from) => reading(from, count, from + REAL_WORK))) got.push(p);
+    expect(got).toEqual(Array.from({ length: count }, (_, i) => i));
+  });
+
+  describe('a page in the background', () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('waits for the page to come back instead of giving up, then goes on from the same picture', async () => {
+      const page = Object.assign(new EventTarget(), { hidden: true });
+      vi.stubGlobal('document', page);
+      let asked = 0;
+      const film = run((from) => { asked++; return reading(from, 10, page.hidden ? 4 : Infinity); }, unused);
+      await new Promise((r) => setTimeout(r, 20));
+      expect(asked).toBe(2); // tried once in the background, where a computer often succeeds; no loop while hidden
+      page.hidden = false;
+      page.dispatchEvent(new Event('visibilitychange'));
+      const r = await film;
+      expect(r.got).toEqual(all);
+      expect(r.asked).toEqual([0, 4, 4]);
+    });
+
+    it('still hands a broken file to the player once the page is back', async () => {
+      const page = Object.assign(new EventTarget(), { hidden: true });
+      vi.stubGlobal('document', page);
+      const film = run((from) => reading(from, 10, 4), (from) => reading(from, 10));
+      await new Promise((r) => setTimeout(r, 20));
+      page.hidden = false;
+      page.dispatchEvent(new Event('visibilitychange'));
+      expect((await film).got).toEqual(all);
+    });
   });
 
   it('knows a frame with no picture in it as a decoder that stopped', async () => {

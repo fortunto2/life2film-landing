@@ -2,7 +2,7 @@ import type { Conversion, ConversionOptions, InputVideoTrack, VideoCodec, VideoS
 import { loadMediabunny } from '../encode';
 import { isDecoderStop } from '../failure-text';
 import { PieceSink } from '../sink';
-import { survivingPictures } from './frames-at';
+import { onScreen, survivingPictures } from './frames-at';
 
 export type Frame = Pick<VideoSample, 'timestamp' | 'drawWithFit'>;
 
@@ -24,6 +24,7 @@ export async function executeCanvas(
   } catch (first) {
     if (!isDecoderStop(first)) throw first;
     try {
+      await onScreen(); // the second run would be stopped too while the page is in the background
       reset?.();
       const { EncodedPacketSink, CanvasSink, Output, Mp4OutputFormat, StreamTarget, CanvasSource, Conversion, QUALITY_HIGH } = await loadMediabunny();
       const { input, audio } = options;
