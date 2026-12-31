@@ -9,15 +9,18 @@
 The voice is Rustam's own (`lib:voices/rustam-ads`, his word of 2026-12-26). His standing permission for
 ElevenLabs takes covers projects of the studio space, so the films are built in
 `studio-space/projects/life2film-tool-demos`; this file is the source of their briefs and recordings.
-Inputs come from scenery_fixtures.py: run it first."""
+Inputs come from scenery_fixtures.py: run it first. A page that is not live yet is recorded from a preview of
+the build: DEMO_SITE=http://localhost:4321 (only the camera goes there, the film names the real address)."""
 import json
+import os
 import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
-import factory as F
+import factory as F  # ty: ignore[import-not-found]  the script's own folder is on the path when it runs, not when it is checked from the root
 
 SPACE = Path.home() / "startups/studio-space/projects/life2film-tool-demos"
 STUDIO = shutil.which("studio") or str(F.STUDIO)
@@ -29,6 +32,7 @@ DAYS = [f"{SC}/days/IMG_{3100 + i}.mp4" for i in range(1, 11)]
 
 NAME = {"travel-map-video": "Travel Map Video", "year-recap-video-maker": "Year Recap Video Maker",
         "one-second-a-day-video-maker": "One Second a Day", "travel-video-maker": "Travel Video Maker",
+        "photo-dump-video-maker": "Photo Dump Video Maker",
         "add-christmas-music-to-video": "Christmas Music for Video", "add-snow-to-video": "Add Snow to Video"}
 
 # the problem's scene, without its label
@@ -37,18 +41,21 @@ SCENE = {
     "year-recap-video-maker": {"kind": "many", "pics": [YEAR[i] for i in (0, 4, 6, 7, 11)]},
     "one-second-a-day-video-maker": {"kind": "many", "pics": [TRIP[i] for i in (0, 4, 6, 3, 8)]},
     "travel-video-maker": {"kind": "many", "pics": [TRIP[i] for i in (0, 2, 3, 6, 8)]},
+    "photo-dump-video-maker": {"kind": "many", "pics": [TRIP[i] for i in (4, 0, 5, 7, 8)]},
     "add-christmas-music-to-video": {"kind": "muted", "asset": f"{SC}/winter.mp4"},
     "add-snow-to-video": {"kind": "plain", "asset": f"{SC}/palm.mp4"},
 }
 # what stands beside the result; the map has no picture before it
 BEFORE = {"year-recap-video-maker": f"{SC}/year.jpg", "travel-video-maker": f"{SC}/trip.jpg",
+          "photo-dump-video-maker": f"{SC}/trip.jpg",
           "add-christmas-music-to-video": f"{SC}/winter.mp4", "add-snow-to-video": f"{SC}/palm.jpg"}
 ICONS = {"travel-map-video": ("drop", "spark", "check"), "add-christmas-music-to-video": ("drop", "music"),
-         "year-recap-video-maker": ("drop", "spark", "music"), "travel-video-maker": ("drop", "spark", "music")}
+         "year-recap-video-maker": ("drop", "spark", "music"), "travel-video-maker": ("drop", "spark", "music"),
+         "photo-dump-video-maker": ("drop", "spark", "music")}
 
 # slug → lang → problem (heading, line, red label), hook (heading, value, unit, line, labels), steps (line, badge),
 # type: what is typed on camera
-COPY = {
+COPY: dict[str, dict[str, dict[str, Any]]] = {
     "travel-map-video": {
         "en": {"problem": ("Seven cities in a year?", "Seven cities in one year. How do you show the whole route?", "Where was this?"),
                "hook": ("Your route draws itself", "7", "cities", "Your route draws itself on a map, city by city.", ["", "7 cities, one map"]),
@@ -110,6 +117,12 @@ COPY = {
                "steps": [("Drop the photos. They line up by the time you took them.", "Drop the trip"), ("Day one, day two: the captions write themselves.", "Days, captioned"), ("One click, and it's cut to the music.", "Cut to the music")],
                "type": ("Three days by the sea",)},
     },
+    "photo-dump-video-maker": {
+        "en": {"problem": ("A month of random photos?", "A whole month of random photos, and nowhere to post them?", "Still in the camera roll"),
+               "hook": ("Your month, in seconds", "1", "sec", "Your month as one quick video, about a second a photo.", ["9 photos", "One video"]),
+               "steps": [("Drop your camera roll. The page keeps one month.", "Drop the photos"), ("The month becomes the title. Change it if you like.", "Title, written"), ("One click, and it's cut to the music.", "Cut to the music")],
+               "type": ("June, unfiltered",)},
+    },
     "add-christmas-music-to-video": {
         "en": {"problem": ("A silent holiday video?", "A holiday video with no music in it?", "No music"),
                "hook": ("Now it's Christmas", "+1", "carol", "Now it's Christmas.", ["Silent", "With a carol"]),
@@ -143,7 +156,7 @@ def key(slug: str, lang: str) -> str:
 def recording(slug: str, lang: str) -> list:
     typed = COPY[slug][lang]["type"]
     pick = {"files": "[data-film=subject] input[type=file]", "at": "#drop"}
-    many = {"year-recap-video-maker": YEAR, "travel-video-maker": TRIP, "one-second-a-day-video-maker": DAYS}
+    many = {"year-recap-video-maker": YEAR, "travel-video-maker": TRIP, "photo-dump-video-maker": TRIP, "one-second-a-day-video-maker": DAYS}
     start = [{"only": "[data-film=subject]"}, {"wait": 700, "mark": "drop"}]
     if slug == "travel-map-video":
         middle = [{"focus": ["#addPlace", "#stops"]}, {"type": "#place", "text": typed[0] + "\n"},
@@ -197,8 +210,9 @@ def write(slug: str, lang: str) -> None:
         "music": {"file": "lib:music/beat-128.m4a", "gain": 0.12},
         "youtube": {"title": f"{NAME[slug]}: free, online, in your browser", "description": c["hook"][3], "tags": [NAME[slug].lower(), "free", "online"], "links": [url]},
     }
+    camera = url.replace("https://life2film.com", os.environ.get("DEMO_SITE", "https://life2film.com"))
     product = {"name": NAME[slug], "brand": "life2film", "platform": "web", "site": url,
-               "demo": {"web": {"url": url, "scenarios": {"run": {"must_work": True, "viewport": {"9:16": [470, 665, 2]}, "steps": recording(slug, lang)}}}}}
+               "demo": {"web": {"url": camera, "scenarios": {"run": {"must_work": True, "viewport": {"9:16": [470, 665, 2]}, "steps": recording(slug, lang)}}}}}
     for folder, doc in (("briefs", brief), ("products", product)):
         (SPACE / folder).mkdir(exist_ok=True)
         (SPACE / folder / f"{k}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")

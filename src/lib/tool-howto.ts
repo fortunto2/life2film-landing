@@ -113,6 +113,19 @@ export const HOWTO: Record<string, HowTo> = {
       { h: "A greeting, or the film of the day", p: "A greeting goes out before the 25th: the year in a minute, January to December, the people in it more than the views. Our <a href=\"/guides/christmas-greeting-video/\">guide to the Christmas greeting video</a> has the rules that make it watchable, and how the Life2Film app cuts it from the whole camera roll. The film of the day itself is cut after, from the clips of the 24th and 25th: <a href=\"/tools/auto-montage/\">auto montage</a> picks their best moments and cuts them to the beat." },
     ],
   },
+  'photo-dump-video-maker': {
+    heading: "How to make a photo dump video",
+    steps: [
+      "Select a month in your gallery, or just the last few hundred pictures, and drop them on the box. Photos and clips go in together.",
+      "The page keeps the month most of them come from and puts it in order. Untick the box to keep everything.",
+      "Remove what nobody needs to see with the cross. Rewrite the title or clear it.",
+      "Pick a track or your own song, press Make the video and save the MP4.",
+    ],
+    sections: [
+      { h: "What makes a good dump", p: "The pictures you would not post alone. One good portrait, then a receipt, a dog, somebody's shoes, the view from a bad seat. Leave the blur in and take out the near-duplicates: five of the same sunset stop the film." },
+      { h: "Every month, then the year", p: "Do it on the last day of each month while you still remember it. In December the twelve months become one film: the <a href=\"/tools/year-recap-video-maker/\">year recap video maker</a> gives each of them an equal share. For a trip there is the <a href=\"/tools/travel-video-maker/\">travel video maker</a>, with its days on screen." },
+    ],
+  },
   'one-second-a-day-video-maker': {
     heading: "How to make a one second a day video",
     steps: [

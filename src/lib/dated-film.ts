@@ -1,7 +1,8 @@
 /**
  * Films ordered by the date each shot was taken, read from the file itself (a photo's EXIF, a phone clip's
  * MP4/MOV header) in the browser: a trip with its days (travel-video-maker), a year with its months
- * (year-recap-video-maker), one second of every day (one-second-a-day-video-maker). The film is cut by
+ * (year-recap-video-maker), one second of every day (one-second-a-day-video-maker), the month most files
+ * come from (photo-dump-video-maker). The film is cut by
  * `makeHolidayVideo` (holiday-video-maker.ts).
  */
 import { isPhoto } from './holiday-video-maker';
@@ -153,6 +154,19 @@ export function spreadMonths(shots: Shot[], max: number): Shot[] {
   }));
   // in the page's order: a shot moved into another month with the arrows stays there
   return shots.filter((s) => film.has(s));
+}
+
+/**
+ * The month most of the shots come from, the latest one on a tie, and the shots of other months. A dump is one
+ * month: a screenshot-era photo dropped with it stays out. Undated files stay in, since nothing says they do not belong.
+ */
+export function busiestMonth(shots: Shot[]): { at: Date | null; kept: Shot[]; rest: Shot[] } {
+  const months = new Map<number, number>();
+  for (const s of shots) { const m = monthKey(s); if (m !== null) months.set(m, (months.get(m) ?? 0) + 1); }
+  const top = [...months].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0];
+  if (top === undefined) return { at: null, kept: shots, rest: [] };
+  const inside = (s: Shot) => !s.at || monthKey(s) === top;
+  return { at: new Date(Math.floor(top / 12), top % 12, 1), kept: shots.filter(inside), rest: shots.filter((s) => !inside(s)) };
 }
 
 /** The month's name on its first shot, '' elsewhere; one month in all: no captions. */

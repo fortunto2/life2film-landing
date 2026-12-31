@@ -65,6 +65,66 @@ export const HOLIDAY_TOOLS: Tool[] = [
     agentJob: 'Making a holiday greeting video from photos, clips and a song, locally',
   },
   {
+    // 31 Dec 2026, the loop's site experiment. Autocomplete that day: «photo dump video maker», «photo dump video app»,
+    // «photo dump video template free», «photo dump video with music», «monthly photo dump app».
+    slug: 'photo-dump-video-maker',
+    group: 'create',
+    after: 'photos',
+    starts: 'none',
+    name: 'Photo Dump Video Maker',
+    appName: 'Photo Dump Video Maker',
+    blurb: 'A month of your camera roll as one quick video: a second a shot, cut to music.',
+
+    searchPhrase: 'Photo Dump Video Maker Free',
+    title: 'Photo Dump Video Maker Free Online | with music, no app',
+    description: 'Photo dump video maker, free and online: drop your camera roll, the page keeps one month, puts it in order and cuts a quick video to music, a second a shot. Photos and clips together. Saves an MP4 in your browser; nothing is uploaded, no watermark.',
+    heading: 'Photo dump',
+    accent: 'video maker',
+    lede: 'Drop your camera roll. One month becomes a quick video cut to music. Your files stay on your device.',
+    featureList: [
+      'Finds the month most of your files come from and leaves the others out; untick to keep them all',
+      'About a second a shot, up to 60 shots, every cut on a beat',
+      'Photos and clips together, in the order they were taken',
+      'Three tracks of ours, free to post anywhere, or your own song',
+      'The month as the title, or your own words, or none',
+      '9:16 for Reels, TikTok and Stories, 16:9, or 1:1',
+      'Nothing uploaded, no watermark, no sign-up',
+    ],
+    faq: [
+      {
+        q: 'What is a photo dump video?',
+        a: 'A month of ordinary pictures played fast: coffee, the bus stop, a friend mid-sentence, one good sunset. On Instagram a dump is a carousel people swipe; as a video it plays by itself, with music, and works as a Reel, a TikTok or a Story.',
+      },
+      {
+        q: 'How many photos should I put in?',
+        a: 'Twenty to forty: at about a second each that is under a minute. Sixty is the most, and a short song holds fewer. When there are more than fit, the page takes them evenly across the month, so the last week is not cut off.',
+      },
+      {
+        q: 'How does it know the month?',
+        a: 'From the date inside each file, which the phone writes when you take it. Your browser reads it. Screenshots and pictures saved from a messenger usually have none: they stay in and go to the end, where the arrows move them and the cross removes them.',
+      },
+      {
+        q: 'Can I add clips as well as photos?',
+        a: 'Yes. A clip gives about a second from its middle, a photo moves slowly, and the music plays over both. For the clips with their own sound, one from each day, there is the one second a day maker.',
+      },
+      {
+        q: 'Do I need an app or a CapCut template?',
+        a: 'No. It is this page, on a phone or a computer. A template has a fixed number of slots to fill; here the film is as long as what you drop in.',
+      },
+      {
+        q: 'Is anything uploaded?',
+        a: 'No. Your browser reads the dates, decodes the photos and clips, draws each frame and encodes the MP4. Only our music file is downloaded, once, when you make the video with it.',
+      },
+    ],
+
+    summary: 'Photo dump video in the browser: photos and clips of one month (found by capture date: EXIF, MP4/MOV header), about one second a shot, up to 60 shots, cut on the beats of a song (3 original CC0 tracks or your own), MP4 at 1080p, 30 fps.',
+    facts: [
+      'Keeps the calendar month most files come from; files of other months can be put back with one box.',
+      'About 1 s per shot, the first 2 s, the last 2.5 s; up to 60 shots, taken evenly across the month when there are more.',
+    ],
+    agentJob: 'Making a photo dump video of one month from photos, clips and a song, locally',
+  },
+  {
     // 24 Dec 2026, the loop's site experiment: people start this habit on 1 January. Autocomplete that day: «one
     // second a day video app free», «one second a day video», «1 second a day video app free»; pt «video 1 segundo
     // por dia app», ru «1 секунда в день приложение». The page answers the «app» they look for: none is needed.

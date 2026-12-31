@@ -8,10 +8,10 @@ import type { Lang } from '../../i18n';
 import { localePath } from '../../i18n';
 import { tracksOf, trackName } from '../../lib/site-tracks';
 
-// `kind`: the travel, year and second-a-day pages (travel-video-maker, year-recap-video-maker,
-// one-second-a-day-video-maker) sort the files by the date they were shot and caption each new day or month;
+// `kind`: the travel, year, second-a-day and photo dump pages (travel-video-maker, year-recap-video-maker,
+// one-second-a-day-video-maker, photo-dump-video-maker) sort the files by the date they were shot and caption each new day or month;
 // their words and guide differ, the film is cut by the same code.
-interface Props { lang?: Lang; kind?: 'christmas' | 'travel' | 'year' | 'daily' }
+interface Props { lang?: Lang; kind?: 'christmas' | 'travel' | 'year' | 'daily' | 'dump' }
 const { lang = 'en', kind = 'christmas' } = Astro.props;
 
 const WORDS: Partial<Record<Lang, Record<string, string>>> = {
@@ -36,12 +36,16 @@ const DAILY: Partial<Record<Lang, Record<string, string>>> = {
   ru: { opening: 'Секунда в день', closing: 'Продолжение следует', captions: 'Подписывать дату каждого дня', daily: 'По одному кадру с каждого дня', song: 'Звук', clips: 'Звук самих роликов', count: 'Кадров: {n}, в порядке съёмки', more: 'Из тех же дней не вошло: {n}', undated: 'Без даты съёмки: {n}, они в конце, их можно передвинуть стрелками.', render: 'Соединяем дни… {n}%', saved: 'Сохранено: кадров {shots}, {len}, {size}.', some: 'В эту песню влезли первые {n}. Со звуком самих роликов войдут все.' },
   pt: { opening: 'Um segundo por dia', closing: 'Continua', captions: 'Escrever a data de cada dia', daily: 'Uma cena de cada dia', song: 'Som', clips: 'O som dos próprios clipes', count: '{n} cenas, na ordem em que foram feitas', more: 'Fora do filme, dos mesmos dias: {n}', undated: '{n} sem data foram para o fim: mova com as setas.', render: 'Juntando os dias… {n}%', saved: 'Salvo: {shots} cenas, {len}, {size}.', some: 'Esta música comporta as primeiras {n}. Com o som dos próprios clipes entram todas.' },
 };
-const own = { christmas: {}, travel: TRAVEL, year: YEAR[lang] ?? YEAR.en!, daily: DAILY[lang] ?? DAILY.en! }[kind];
+const DUMP: Record<string, string> = {
+  opening: '{month} dump', undatedTitle: 'Photo dump', closing: '', captions: 'Write the date on every day', daily: 'Only the month most files come from', count: '{n} photos and clips, in the order they were taken',
+  more: 'Left out, from other months: {n}', undated: '{n} without a date went to the end: move them with the arrows.', guide: 'More than a month? The year, month by month', some: '{n} shots fit, picked evenly across the month.',
+};
+const own = { christmas: {}, travel: TRAVEL, year: YEAR[lang] ?? YEAR.en!, daily: DAILY[lang] ?? DAILY.en!, dump: DUMP }[kind];
 const words: Record<string, string> = { ...(WORDS[lang] ?? WORDS.en!), ...own };
 const newYear = localePath(lang, '/guides/new-year-video/');
 // The guide that fits the locale's holiday: Christmas where it is the big one, the New Year in ru and tr.
 const holiday = lang === 'ru' || lang === 'tr' ? newYear : ['en', 'es', 'pt'].includes(lang) ? localePath(lang, '/guides/christmas-greeting-video/') : null;
-const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', year: newYear, daily: null }[kind];
+const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', year: newYear, daily: null, dump: localePath(lang, '/tools/year-recap-video-maker/') }[kind];
 ---
 
 <div class="tool" slot="tool" data-film="subject">
@@ -67,8 +71,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
           {kind === 'year' && <label class="control" id="lengthRow" hidden><span class="muted">{words.length}</span>
             <select id="length"><option value="full" selected>{words.full}</option><option value="short">{words.short}</option></select></label>}
         </div>
-        {kind !== 'christmas' && <label class="control"><input type="checkbox" id="captions" checked /><span class="muted">{words.captions}</span></label>}
-        {kind === 'daily' && <label class="control"><input type="checkbox" id="daily" checked /><span class="muted">{words.daily}</span></label>}
+        {kind !== 'christmas' && <label class="control"><input type="checkbox" id="captions" checked={kind !== 'dump'} /><span class="muted">{words.captions}</span></label>}
+        {(kind === 'daily' || kind === 'dump') && <label class="control"><input type="checkbox" id="daily" checked /><span class="muted">{words.daily}</span></label>}
         <p class="muted small" id="songName" hidden><label class="pick"><span id="songText">{words.own}</span><input type="file" id="song" accept="audio/*,.mp3,.m4a,.wav" class="sr-only" /></label></p>
       </div>
     </div>
@@ -121,17 +125,17 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   import { makeRecapLook } from '../../lib/recap-looks';
   import { liveLooks } from '../../lib/recap-looks/live';
   import { yearly, type LookId, type LookWords } from '../../lib/recap-looks/words';
-  import { dateCaptions, dayCaptions, inOrder, keepOrder, monthCaptions, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
+  import { busiestMonth, dateCaptions, dayCaptions, inOrder, keepOrder, monthCaptions, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from '../../lib/dated-film';
   import type { Lang } from '../../i18n';
 
   const w = toolWords();
   const say = toolStrings();
   const lang = (el('hv').dataset.lang ?? 'en') as Lang;
   const drop = el<HTMLLabelElement>('drop');
-  const kind = el('hv').dataset.kind as 'christmas' | 'travel' | 'year' | 'daily';
+  const kind = el('hv').dataset.kind as 'christmas' | 'travel' | 'year' | 'daily' | 'dump';
   const dated = kind !== 'christmas';
-  /** Seconds a shot aims for and the most shots: a year of days at one second each, or the maker's own. */
-  const pace = kind === 'daily' ? { per: 1, max: 366 } : { max: MAX_SHOTS };
+  /** Seconds a shot aims for and the most shots: a year of days or a quick dump at one second each, or the maker's own. */
+  const pace = kind === 'daily' ? { per: 1, max: 366 } : kind === 'dump' ? { per: 1, max: 60 } : { max: MAX_SHOTS };
   /** The year page's looks; every other page makes the one film it always made. */
   const looks = kind === 'year' ? (JSON.parse(el('looks').dataset.words!) as Record<LookId, LookWords>) : null;
   const look = (): LookId => (looks && (document.querySelector<HTMLInputElement>('input[name="look"]:checked')?.value as LookId | undefined)) || 'months';
@@ -143,6 +147,10 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     if (kind === 'christmas') return greeting(lang, new Date());
     if (kind === 'travel') return { title: tripTitle(s, lang, w.opening), end: w.closing };
     if (kind === 'daily') return { title: w.opening, end: w.closing };
+    if (kind === 'dump') {
+      const { at } = busiestMonth(s);
+      return { title: at ? w.opening.replace('{month}', at.toLocaleDateString(lang, { month: 'long' })) : w.undatedTitle, end: w.closing };
+    }
     const y = recapYear(s, new Date()), its = looks![look()];
     return { title: yearly(its.line, y), end: yearly(its.end, y) };
   };
@@ -154,7 +162,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
   for (const id of ['title', 'endLine']) el(id).addEventListener('input', () => typed.add(id));
 
   let items: File[] = [];
-  let rest: File[] = []; // the second-a-day page: the other files of a day that already has its shot
+  let rest: File[] = []; // the second-a-day page: the other files of a day that already has its shot; the dump: other months
   let urls: string[] = [];
   let own: File | null = null;
   const dates = new Map<File, Date | null>(); // the dated pages only: when each file was shot
@@ -297,7 +305,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     await Promise.all(chosen.map(async (f) => dates.set(f, await shotDate(f))));
     const before = items.filter((f) => !chosen.includes(f));
     items = keepOrder(before, inOrder(shots()).map((s) => s.file));
-    oneShotADay(before);
+    holdBack(before);
     nameFilm();
   }
 
@@ -310,16 +318,16 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     drawPreview();
   }
 
-  /** The second-a-day page keeps one shot of each day while its box is ticked; the others wait in `rest`. */
-  function oneShotADay(before = items) {
-    if (kind !== 'daily') return;
+  /** While its box is ticked the second-a-day page keeps one shot of each day, the dump one month; the others wait in `rest`. */
+  function holdBack(before = items) {
+    if (kind !== 'daily' && kind !== 'dump') return;
     const film = () => { items = keepOrder(before, items); };
     items = inOrder([...items, ...rest].map((file) => ({ file, at: dates.get(file) ?? null }))).map((s) => s.file);
     rest = [];
     if (!el<HTMLInputElement>('daily').checked) return film();
-    const days = onePerDay(shots());
-    items = days.kept.map((s) => s.file);
-    rest = days.rest.map((s) => s.file);
+    const split = kind === 'daily' ? onePerDay(shots()) : busiestMonth(shots());
+    items = split.kept.map((s) => s.file);
+    rest = split.rest.map((s) => s.file);
     film();
   }
 
@@ -349,7 +357,7 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
     if ((e.target as HTMLSelectElement).value === 'own' && !own) el<HTMLInputElement>('song').click();
   });
   onPick(el<HTMLInputElement>('song'), ([f]) => { fileChosen(f, 'picker'); const asked = ++choice; keep([f], ([kept]) => setOwn(kept, asked)); });
-  if (kind === 'daily') el('daily').addEventListener('change', () => { oneShotADay(); render(); void loadFirst(); });
+  if (kind === 'daily' || kind === 'dump') el('daily').addEventListener('change', () => { holdBack(); nameFilm(); render(); void loadFirst(); });
   el('title').addEventListener('input', () => (looks ? playLooks('line') : drawPreview()));
   if (looks) {
     el('endLine').addEventListener('input', () => playLooks('end'));
@@ -408,8 +416,8 @@ const guide = { christmas: holiday, travel: '/blog/travel-recap-video-app/', yea
         title: el<HTMLInputElement>('title').value,
         end: el<HTMLInputElement>('endLine').value,
         pick: (most) => {
-          film = kind === 'travel' ? spread(whole, Math.min(most, longest)) : kind === 'year' ? spreadMonths(whole, Math.min(most, longest)) : whole;
-          const captions = !named ? undefined : kind === 'daily' ? dateCaptions(film, lang) : kind === 'year' ? monthCaptions(film, lang) : dayCaptions(film, (n) => w.day.replace('{n}', String(n)), whole);
+          film = kind === 'travel' || kind === 'dump' ? spread(whole, Math.min(most, longest)) : kind === 'year' ? spreadMonths(whole, Math.min(most, longest)) : whole;
+          const captions = !named ? undefined : kind === 'daily' || kind === 'dump' ? dateCaptions(film, lang) : kind === 'year' ? monthCaptions(film, lang) : dayCaptions(film, (n) => w.day.replace('{n}', String(n)), whole);
           return { files: film.map((s) => s.file), captions };
         },
         shape,

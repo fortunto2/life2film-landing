@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateCaptions, dayCaptions, exifDate, inOrder, keepOrder, monthCaptions, movieDate, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
+import { busiestMonth, dateCaptions, dayCaptions, exifDate, inOrder, keepOrder, monthCaptions, movieDate, onePerDay, recapYear, shotDate, spread, spreadMonths, tripTitle, type Shot } from './dated-film';
 import { shotsThatFit } from './holiday-video-maker';
 
 const shot = (name: string, at: Date | null): Shot => ({ file: new File([], name), at });
@@ -18,6 +18,23 @@ const mvhd = (d: Date) => {
   new DataView(body.buffer).setUint32(4, d.getTime() / 1000 + 2_082_844_800);
   return box('mvhd', body);
 };
+
+describe('a photo dump is one month', () => {
+  const july = (d: number) => new Date(2026, 6, d);
+  it('keeps the month most files come from and the undated ones, in the order given; the rest waits', () => {
+    const { at, kept, rest } = busiestMonth([shot('a', june(3)), shot('x', july(1)), shot('b', june(9)), shot('screen', null)]);
+    expect([at!.getFullYear(), at!.getMonth()]).toEqual([2026, 5]);
+    expect(names(kept)).toEqual(['a', 'b', 'screen']);
+    expect(names(rest)).toEqual(['x']);
+  });
+  it('takes the later month on a tie, and tells the same month of two years apart', () => {
+    expect(names(busiestMonth([shot('a', june(3)), shot('b', july(1))]).kept)).toEqual(['b']);
+    expect(names(busiestMonth([shot('old', new Date(2025, 5, 1)), shot('a', june(3)), shot('b', june(4))]).kept)).toEqual(['a', 'b']);
+  });
+  it('without a single date everything stays and there is no month to name', () => {
+    expect(busiestMonth([shot('a', null)])).toMatchObject({ at: null, rest: [] });
+  });
+});
 
 describe('the date a file was shot', () => {
   it('EXIF: the earliest of the dates, since an edited photo carries a later one too', () => {
