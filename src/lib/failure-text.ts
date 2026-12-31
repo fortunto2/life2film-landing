@@ -207,8 +207,9 @@ const isSoundFailure = (error: unknown): boolean => error instanceof Error && so
 
 export function isEncoderFailure(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
+  // «Encoding task did not complete» is Safari on iOS: boomerang and add-border, 3 people in the 7 days to 31 Dec 2026.
   // «Encoding error. (Failed to initialize video encode accelerator.)» has its own retry in `nextAttempt`.
-  return /^encoding error\.?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
+  return /^encoding error\.?$|^encoding task did not complete\.?$|^encoder (initialization error|creation failed)\.?$/i.test(error.message.trim());
 }
 
 export type Acceleration = 'no-preference' | 'prefer-software';

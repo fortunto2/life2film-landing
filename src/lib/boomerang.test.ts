@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boomerangTimes, boomerangWindow } from './boomerang';
+import { boomerangFrame, boomerangTimes, boomerangWindow } from './boomerang';
 
 describe('boomerangTimes', () => {
   it('goes forward then back without repeating the turnaround frames', () => {
@@ -30,5 +30,19 @@ describe('boomerangWindow', () => {
   it('a negative or empty start means the beginning', () => {
     expect(boomerangWindow(20, -2)).toEqual({ from: 0, len: 6 });
     expect(boomerangWindow(20, Number.NaN)).toEqual({ from: 0, len: 6 });
+  });
+});
+
+describe('boomerangFrame', () => {
+  it('brings a 4K phone clip down to 1080p, either way up', () => {
+    expect(boomerangFrame(2160, 3840)).toEqual([1080, 1920]);
+    expect(boomerangFrame(3840, 2160)).toEqual([1920, 1080]);
+  });
+  it('leaves 1080p and smaller alone, never enlarges', () => {
+    expect(boomerangFrame(1080, 1920)).toEqual([1080, 1920]);
+    expect(boomerangFrame(464, 832)).toEqual([464, 832]);
+  });
+  it('gives the encoder even numbers', () => {
+    expect(boomerangFrame(2160, 3838).every((n) => n % 2 === 0)).toBe(true);
   });
 });

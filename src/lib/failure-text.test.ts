@@ -63,6 +63,11 @@ describe('an encoder that stopped mid-file', () => {
     expect(out).toBe('file');
     expect(asked).toEqual(['no-preference', 'prefer-software']);
   });
+  test('Safari on iOS words it another way, and it is no less an encoder failure', async () => {
+    const safari = err('EncodingError', 'Encoding task did not complete');
+    expect(await withSoftwareRetry(async (a) => { if (a !== 'prefer-software') throw safari; return 'file'; })).toBe('file');
+    expect(explainFailure(safari)).toBe(ENCODER_FAILED_MESSAGE);
+  });
   test('when software fails too, the first error is reported', async () => {
     await expect(withSoftwareRetry(async (a) => { throw a === 'prefer-software' ? new Error('other') : dead; })).rejects.toBe(dead);
   });
